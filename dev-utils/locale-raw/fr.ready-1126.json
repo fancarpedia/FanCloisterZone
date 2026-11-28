@@ -1,0 +1,6 @@
+{
+  "game-setup.open-game.ready": "Prêt",
+  "game-setup.open-game.ready-title": "Indiquez à l’hôte que vous êtes prêt à jouer",
+  "game-setup.open-game.not-ready-title": "Vous êtes prêt – cliquez pour annuler",
+  "game-setup.open-game.waiting-for-ready": "Pas encore prêts : {names}"
+}

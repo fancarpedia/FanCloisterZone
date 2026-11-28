@@ -1,1 +1,20 @@
-{}
+{
+  "button.yes": {
+    "kind": "untranslated",
+    "en": "Yes",
+    "why": "memory was made from different English",
+    "value": ""
+  },
+  "game.resign.resign": {
+    "kind": "untranslated",
+    "en": "Resign",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game-setup.open-game.not-ready": {
+    "kind": "untranslated",
+    "en": "Not ready",
+    "why": "not in memory",
+    "value": ""
+  }
+}

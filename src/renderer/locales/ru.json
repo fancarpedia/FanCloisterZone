@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11-ai",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -48,6 +48,7 @@
     "may-deploy": "Может разместить",
     "must-remove": "Необходимо убрать",
     "next": "Далее",
+    "no": "Нет",
     "open": "Открыть",
     "pass": "Пропустить",
     "play-again": "Играть снова",
@@ -78,7 +79,8 @@
     "start": "Начать",
     "stop-running": "Остановить запущенные",
     "undo": "Отменить",
-    "test-runner": "Тестер"
+    "test-runner": "Тестер",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Чат",
@@ -89,6 +91,29 @@
     "new-message": "Новое сообщение",
     "open": "Открыть чат",
     "send": "Отправить",
+    "system": {
+      "added": "добавил {name}",
+      "changed": "изменил {name}",
+      "option-on": "включил: {option}",
+      "option-off": "выключил: {option}",
+      "option-value": "установил {option}: {value}",
+      "removed": "убрал {name}",
+      "rule": "изменил правило: {rule}",
+      "set-to": "установил {name} на {value}",
+      "setup": "изменил настройки игры: {changes}",
+      "setup-sets": "дополнения",
+      "setup-tiles": "количество тайлов",
+      "setup-elements": "игровые элементы",
+      "setup-rules": "правила",
+      "setup-timer": "таймер",
+      "setup-start": "начальные тайлы",
+      "start": "изменил начальные тайлы",
+      "timer-set": "установил таймер на {value}",
+      "timer-removed": "убрал таймер",
+      "tile": "тайл {tile}",
+      "tile-reset": "вернул {name} к количеству по умолчанию",
+      "tiles": "изменил количество тайлов"
+    },
     "take-slot-hint": "Займите слот чтобы начать общение"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "Вы действительно хотите сдаться? Игра сразу закончится, и другие игроки победят.",
       "player-resigned": "{name} сдался.",
+      "resign": "Resign",
       "winner": "Побеждает {name}.",
       "you-resigned": "Вы сдались.",
       "you-win": "Вы победили!"
@@ -563,7 +589,7 @@
       "turn-start": "начало хода"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Игра была создана с опцией, которая не позволяет показывать количество оставшихся тайлов.",
+      "disabled-show-remaining": "Турнирный режим: тайлы игры не показываются.",
       "discarded-tiles": "Сброшенные тайлы",
       "game-tiles": "Тайлы в игре",
       "hidden-tiles-under-hill-plural": "Под холмами нет спрятанных тайлов. | Не забудьте, что 1 неизвестный тайл из списка скрыт под холмом. | Не забудьте, что {count} неизвестных тайла из списка скрыты под холмами. | Не забудьте, что {count} неизвестных тайлов из списка скрыты под холмами.",
@@ -572,10 +598,29 @@
       "tiles-plural": "тайлов | тайл | тайла | тайлов"
     },
     "tiles-progress": "Выложенные тайлы",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Принять",
+      "accepted": "Все игроки согласны - остаток игры без ограничения времени.",
+      "all-must-accept": "Согласиться должны все игроки - до тех пор ограничение времени остаётся.",
+      "decline": "Отклонить",
+      "declined": "{name} отклонил - ограничение времени остаётся.",
+      "leave-anyway": "Всё равно выйти",
+      "leave-detail": "Вы можете предложить доиграть игру без ограничения времени. Все остальные игроки должны согласиться.",
+      "leave-message": "Пока вас нет, ваши часы продолжают идти в ваши ходы, и вы можете проиграть по времени.",
+      "leave-title": "Игра с ограничением времени",
+      "lost-on-time-already": "Один из игроков уже проиграл по времени",
+      "my-proposal": "Вы предложили доиграть игру без ограничения времени.",
+      "old-app": "Переход на игру без ограничения времени невозможен: {names} используют старую версию приложения.",
+      "propose-and-leave": "Предложить без ограничения и выйти",
+      "propose-question": "Предложить доиграть игру без ограничения времени?",
+      "proposal": "{name} предлагает доиграть игру без ограничения времени.",
+      "waiting": "Ожидание: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "Недоступно с ИИ-игроками этой игры",
       "not-available": "ИИ недоступен",
       "not-available-hint": "Игроки ИИ недоступны для этой настройки игры",
       "not-supported": "ИИ не играет",
@@ -634,21 +679,29 @@
     "mechanics": "Механики",
     "modifiers": "Модификаторы",
     "open-game": {
+      "allow-ai": "Разрешить ИИ-игроков",
       "assign-all-players-to-start": "Назначить всех игроков на старт",
       "hide-remaining-tiles-cheat-sheet": "Скрыть обзор оставшихся тайлов",
-      "max-players": "Макс. игроков (публичная)",
+      "max-players": "Макс. игроков",
       "max-players-no-limit": "Без ограничения",
       "name": "Имя",
       "no-ai-in-game": "Игра без ИИ",
       "no-human-player": "Нет человека в игре",
       "no-player-in-game": "Нет игрока в игре",
+      "not-ready": "Not ready",
+      "not-ready-title": "Вы готовы — нажмите, чтобы отменить",
       "options": "Опции",
       "public-game": "Публичная игра",
       "randomize-seating-order": "Случайный порядок сидения",
+      "ready": "Готов",
+      "ready-title": "Сообщите хосту, что вы готовы играть",
       "set-game-title": "Задать название игры",
       "share-the-key": "Поделитесь ключом с другими игроками, чтобы позволить им подключиться к игре.",
+      "tournament-mode": "Турнирный режим",
+      "tournament-mode-hint": "Без списка тайлов, без подсказок объектов и полей (большинства), без возможного итогового счёта",
       "untitled-game": "Игра без названия",
-      "waiting-for-host-to-start-the-game": "Ожидание хоста, чтобы начать игру."
+      "waiting-for-host-to-start-the-game": "Ожидание хоста, чтобы начать игру.",
+      "waiting-for-ready": "Ещё не готовы: {names}"
     },
     "required-expansion": "Необходимое дополнение {expansions}",
     "requires-expansion": "Необходимо дополнение {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Самые популярные компоненты",
       "your-score": "Ваш счёт — лучший {best}, последний {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "Недоступно с веб-игроками этой игры"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Чат во время игры",
       "connecting": "Подключение к серверу…",
       "connected-to": "Подключен к {0}",
+      "disconnect-title": "Отключиться от сервера",
+      "disconnect-message": "У вас открыто игр онлайн: {count}. При отключении они будут закрыты.",
+      "disconnect-confirm": "Отключиться и закрыть игры",
+      "disconnect-cancel": "Остаться подключённым",
       "game-id": "Идентификатор игры",
-      "games-in-progress": "Игры в процессе",
+      "game-incompatible-version": "Эта игра создана в другой версии приложения. Игроки с несовместимыми версиями не могут играть вместе - обновите приложение.",
       "game-not-found": "Игра не найдена. Проверьте ключ игры и попробуйте снова.",
+      "game-deleted-title": "Игра удалена",
+      "game-deleted": "Игра удалена её создателем.",
+      "game-deleted-by": "{name} удалил эту игру.",
+      "games-in-progress": "Игры в процессе",
       "incompatible-version-older": "Более старая версия, совместная игра невозможна (протокол {version})",
       "incompatible-version-newer": "Более новая версия, совместная игра невозможна (протокол {version})",
       "incompatible-version-unknown": "Неизвестная версия, совместная игра невозможна",
       "join-game": "Присоединиться к игре",
       "local-game": "Локальная игра",
       "loading-game-data": "Загрузка данных игры…",
-      "max-players-title": "Игроки (макс.)",
+      "leave-seats": "Освободить моё место",
       "lobby": "Лобби",
+      "max-players-title": "Игроки (макс.)",
+      "missing-addons-title": "Отсутствуют дополнения",
+      "missing-addons": "Для этой игры нужны неустановленные дополнения: {names}",
+      "missing-addon-version": "{name} (версия {version} или новее)",
       "no-clients": "Никто не подключён",
       "no-public-games": "Нет публичных игр",
       "no-random-discovery": "это означает отсутствие случайного обнаружения игроков",
+      "not-in-this-app": "В этом приложении нет тайлов для: {names}",
+      "not-in-this-app-title": "Игра здесь недоступна",
       "not-yet-started": "Ещё не началась",
       "offline": "Офлайн – нет подключения к {0}",
       "offline-lobby-hidden": "Подключитесь к серверу, чтобы увидеть публичное лобби и свои текущие игры.",
@@ -958,10 +1028,6 @@
       "title-local": "Игры на локальном dev-сервере",
       "welcome": "Добро пожаловать, {name}",
       "you-have-no-game-in-progress": "У вас нет активных игр.",
-      "disconnect-title": "Отключиться от сервера",
-      "disconnect-message": "У вас открыто игр онлайн: {count}. При отключении они будут закрыты.",
-      "disconnect-confirm": "Отключиться и закрыть игры",
-      "disconnect-cancel": "Остаться подключённым",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Отключиться",
     "potential-final-score": "Возможный итоговый счёт",
     "report-bug": "Сообщить об ошибке",
+    "propose-turn-based": "Предложить игру без ограничения времени",
     "resign-game": "Сдаться",
     "rotate": "Повернуть",
     "rules": "Правила",

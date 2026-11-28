@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11-ai",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -48,6 +48,7 @@
     "may-deploy": "Lahko postaviš",
     "must-remove": "Moraš odstraniti",
     "next": "Naprej",
+    "no": "Ne",
     "open": "Odpri",
     "pass": "Preskoči",
     "play-again": "Igraj ponovno",
@@ -78,7 +79,8 @@
     "start": "Začni",
     "stop-running": "Ustavi izvajanje",
     "undo": "Razveljavi",
-    "test-runner": "Izvajalnik testov"
+    "test-runner": "Izvajalnik testov",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Klepet",
@@ -89,6 +91,29 @@
     "new-message": "Novo sporočilo",
     "open": "Odpri klepet",
     "send": "Pošlji",
+    "system": {
+      "added": "je dodal {name}",
+      "changed": "je spremenil {name}",
+      "option-on": "je vklopil: {option}",
+      "option-off": "je izklopil: {option}",
+      "option-value": "je nastavil {option}: {value}",
+      "removed": "je odstranil {name}",
+      "rule": "je spremenil pravilo: {rule}",
+      "set-to": "je nastavil {name} na {value}",
+      "setup": "je spremenil nastavitve igre: {changes}",
+      "setup-sets": "razširitve",
+      "setup-tiles": "število ploščic",
+      "setup-elements": "elementi igre",
+      "setup-rules": "pravila",
+      "setup-timer": "časovnik",
+      "setup-start": "začetne ploščice",
+      "start": "je spremenil začetne ploščice",
+      "timer-set": "je nastavil časovnik na {value}",
+      "timer-removed": "je odstranil časovnik",
+      "tile": "ploščica {tile}",
+      "tile-reset": "je ponastavil {name} na privzeto število",
+      "tiles": "je spremenil število ploščic"
+    },
     "take-slot-hint": "Zasedite mesto za začetek klepeta"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "Ali se res želiš predati? Igra se takoj konča in drugi igralci zmagajo.",
       "player-resigned": "{name} se je predal.",
+      "resign": "Resign",
       "winner": "Zmaga {name}.",
       "you-resigned": "Predal si igro.",
       "you-win": "Zmagal si!"
@@ -563,7 +589,7 @@
       "turn-start": "začetek poteze"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Igra je bila ustvarjena z možnostjo, ki ne dovoljuje prikazovanja števila preostalih ploščic.",
+      "disabled-show-remaining": "Turnirski način: ploščice igre niso prikazane.",
       "discarded-tiles": "Zavrnjene ploščice",
       "game-tiles": "Igralne ploščice",
       "hidden-tiles-under-hill-plural": "Ni neznanih ploščic pod hribom. | Ne pozabi, da je 1 neznana ploščica s seznama skrita pod hribom. | Ne pozabi, da so {count} neznane ploščice s seznama skrite pod hribi.",
@@ -572,10 +598,29 @@
       "tiles-plural": "ploščice | ploščica | ploščice"
     },
     "tiles-progress": "Položene ploščice",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Sprejmi",
+      "accepted": "Vsi igralci se strinjajo - preostanek igre je brez časovne omejitve.",
+      "all-must-accept": "Strinjati se morajo vsi igralci - do takrat časovna omejitev ostane.",
+      "decline": "Zavrni",
+      "declined": "{name} je zavrnil - časovna omejitev ostane.",
+      "leave-anyway": "Vseeno zapusti",
+      "leave-detail": "Predlagate lahko, da preostanek igre igrate brez časovne omejitve. Strinjati se morajo vsi drugi igralci.",
+      "leave-message": "Medtem ko vas ni, vaša ura v vaših potezah teče naprej in lahko izgubite zaradi časa.",
+      "leave-title": "Igra s časovno omejitvijo",
+      "lost-on-time-already": "Eden od igralcev je že izgubil zaradi časa",
+      "my-proposal": "Predlagali ste, da preostanek igre igrate brez časovne omejitve.",
+      "old-app": "Prehod na igro brez časovne omejitve ni mogoč: {names} uporabljajo starejšo različico aplikacije.",
+      "propose-and-leave": "Predlagaj brez omejitve in zapusti",
+      "propose-question": "Predlagate, da preostanek igre igrate brez časovne omejitve?",
+      "proposal": "{name} predlaga, da preostanek igre igrate brez časovne omejitve.",
+      "waiting": "Čaka se na: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "Ni mogoče z AI igralci te igre",
       "not-available": "AI ni na voljo",
       "not-available-hint": "AI igralci za to nastavitev igre niso na voljo",
       "not-supported": "AI ne igra",
@@ -634,21 +679,29 @@
     "mechanics": "Mehanike",
     "modifiers": "Modifikatorji",
     "open-game": {
+      "allow-ai": "Dovoli AI igralce",
       "assign-all-players-to-start": "Dodeli vse igralce za začetek",
       "hide-remaining-tiles-cheat-sheet": "Skrij preostale ploščice",
-      "max-players": "Najv. igralcev (javna)",
+      "max-players": "Največ igralcev",
       "max-players-no-limit": "Brez omejitve",
       "name": "Ime",
       "no-ai-in-game": "Brez AI v igri",
       "no-human-player": "Ni človeškega igralca v igri",
       "no-player-in-game": "Ni igralcev v igri",
+      "not-ready": "Not ready",
+      "not-ready-title": "Pripravljen si – klikni za preklic",
       "options": "Možnosti",
       "public-game": "Javna igra",
       "randomize-seating-order": "Naključen vrstni red igralcev",
+      "ready": "Pripravljen",
+      "ready-title": "Sporoči gostitelju, da si pripravljen na igro",
       "set-game-title": "Nastavi Naslov Igre",
       "share-the-key": "Deli ključ z drugimi igralci, da se lahko povežejo v igro.",
+      "tournament-mode": "Turnirski način",
+      "tournament-mode-hint": "Brez seznama ploščic, brez namigov za objekte in polja (večine), brez možnega končnega rezultata",
       "untitled-game": "neimenovana igra",
-      "waiting-for-host-to-start-the-game": "Čakanje na gostitelja, da začne igro."
+      "waiting-for-host-to-start-the-game": "Čakanje na gostitelja, da začne igro.",
+      "waiting-for-ready": "Še niso pripravljeni: {names}"
     },
     "required-expansion": "Zahtevana razširitev {expansions}",
     "requires-expansion": "Zahteva razširitev {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Najbolj priljubljene komponente",
       "your-score": "Tvoj izid — najboljši {best}, zadnji {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "Ni mogoče s spletnimi igralci te igre"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Klepetaj med igro",
       "connecting": "Povezovanje s strežnikom…",
       "connected-to": "Povezan z {0}",
+      "disconnect-title": "Prekini povezavo s strežnikom",
+      "disconnect-message": "Odprtih imaš {count} spletnih iger. Ob prekinitvi se bodo zaprle.",
+      "disconnect-confirm": "Prekini in zapri igre",
+      "disconnect-cancel": "Ostani povezan",
       "game-id": "ID igre",
-      "games-in-progress": "Igre v teku",
+      "game-incompatible-version": "To igro je ustvarila druga različica aplikacije. Igralci z nezdružljivimi različicami ne morejo igrati skupaj - posodobite aplikacijo.",
       "game-not-found": "Igre ni mogoče najti. Preverite ključ igre in poskusite znova.",
+      "game-deleted-title": "Igra izbrisana",
+      "game-deleted": "Igro je izbrisal njen ustvarjalec.",
+      "game-deleted-by": "{name} je izbrisal to igro.",
+      "games-in-progress": "Igre v teku",
       "incompatible-version-older": "Starejša različica, skupna igra ni mogoča (protokol {version})",
       "incompatible-version-newer": "Novejša različica, skupna igra ni mogoča (protokol {version})",
       "incompatible-version-unknown": "Neznana različica, skupna igra ni mogoča",
       "join-game": "Pridruži se igri",
       "local-game": "Lokalna igra",
       "loading-game-data": "Nalaganje podatkov igre…",
-      "max-players-title": "Igralci (najv.)",
+      "leave-seats": "Sprosti moje mesto",
       "lobby": "Avla",
+      "max-players-title": "Igralci (najv.)",
+      "missing-addons-title": "Manjkajoči dodatki",
+      "missing-addons": "Ta igra potrebuje dodatke, ki niso nameščeni: {names}",
+      "missing-addon-version": "{name} (različica {version} ali novejša)",
       "no-clients": "Nihče ni povezan",
       "no-public-games": "Ni javnih iger",
       "no-random-discovery": "to pomeni brez odkrivanja naključnih igralcev",
+      "not-in-this-app": "Ta aplikacija nima ploščic za: {names}",
+      "not-in-this-app-title": "Igra tu ni na voljo",
       "not-yet-started": "Se še ni začelo",
       "offline": "Brez povezave – ni povezave z {0}",
       "offline-lobby-hidden": "Poveži se s strežnikom, da vidiš javno predsobo in svoje tekoče igre.",
@@ -958,10 +1028,6 @@
       "title-local": "Igre na lokalnem dev strežniku",
       "welcome": "Dobrodošli, {name}",
       "you-have-no-game-in-progress": "Nimaš igre v teku.",
-      "disconnect-title": "Prekini povezavo s strežnikom",
-      "disconnect-message": "Odprtih imaš {count} spletnih iger. Ob prekinitvi se bodo zaprle.",
-      "disconnect-confirm": "Prekini in zapri igre",
-      "disconnect-cancel": "Ostani povezan",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Prekini Povezavo",
     "potential-final-score": "Možen končni izid",
     "report-bug": "Prijavi napako",
+    "propose-turn-based": "Predlagaj igro brez časovne omejitve",
     "resign-game": "Predaj Igro",
     "rotate": "Zasukaj",
     "rules": "Pravila",

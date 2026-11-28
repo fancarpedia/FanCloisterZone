@@ -1,0 +1,6 @@
+{
+  "game-setup.open-game.ready": "Pasiruošęs",
+  "game-setup.open-game.ready-title": "Praneškite šeimininkui, kad esate pasiruošę žaisti",
+  "game-setup.open-game.not-ready-title": "Esate pasiruošę – spustelėkite, kad atšauktumėte",
+  "game-setup.open-game.waiting-for-ready": "Dar nepasiruošę: {names}"
+}

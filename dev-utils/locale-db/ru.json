@@ -4,6 +4,11 @@
     "value": "Далее",
     "source": "manual"
   },
+  "button.no": {
+    "en": "No",
+    "value": "Нет",
+    "source": "manual"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Играть онлайн на локальном dev-сервере",
@@ -12,6 +17,11 @@
   "button.show": {
     "en": "Show",
     "value": "Показать",
+    "source": "manual"
+  },
+  "button.yes": {
+    "en": "Yespropose-question",
+    "value": "Да",
     "source": "manual"
   },
   "chat.close": {
@@ -42,6 +52,111 @@
   "chat.send": {
     "en": "Send",
     "value": "Отправить",
+    "source": "manual"
+  },
+  "chat.system.added": {
+    "en": "added {name}",
+    "value": "добавил {name}",
+    "source": "manual"
+  },
+  "chat.system.changed": {
+    "en": "changed {name}",
+    "value": "изменил {name}",
+    "source": "manual"
+  },
+  "chat.system.option-off": {
+    "en": "turned off: {option}",
+    "value": "выключил: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-on": {
+    "en": "turned on: {option}",
+    "value": "включил: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-value": {
+    "en": "set {option}: {value}",
+    "value": "установил {option}: {value}",
+    "source": "manual"
+  },
+  "chat.system.removed": {
+    "en": "removed {name}",
+    "value": "убрал {name}",
+    "source": "manual"
+  },
+  "chat.system.rule": {
+    "en": "changed a rule: {rule}",
+    "value": "изменил правило: {rule}",
+    "source": "manual"
+  },
+  "chat.system.set-to": {
+    "en": "set {name} to {value}",
+    "value": "установил {name} на {value}",
+    "source": "manual"
+  },
+  "chat.system.setup": {
+    "en": "changed the setup: {changes}",
+    "value": "изменил настройки игры: {changes}",
+    "source": "manual"
+  },
+  "chat.system.setup-elements": {
+    "en": "game elements",
+    "value": "игровые элементы",
+    "source": "manual"
+  },
+  "chat.system.setup-rules": {
+    "en": "rules",
+    "value": "правила",
+    "source": "manual"
+  },
+  "chat.system.setup-sets": {
+    "en": "expansions",
+    "value": "дополнения",
+    "source": "manual"
+  },
+  "chat.system.setup-start": {
+    "en": "starting tiles",
+    "value": "начальные тайлы",
+    "source": "manual"
+  },
+  "chat.system.setup-tiles": {
+    "en": "tile counts",
+    "value": "количество тайлов",
+    "source": "manual"
+  },
+  "chat.system.setup-timer": {
+    "en": "timer",
+    "value": "таймер",
+    "source": "manual"
+  },
+  "chat.system.start": {
+    "en": "changed the starting tiles",
+    "value": "изменил начальные тайлы",
+    "source": "manual"
+  },
+  "chat.system.tile": {
+    "en": "tile {tile}",
+    "value": "тайл {tile}",
+    "source": "manual"
+  },
+  "chat.system.tile-reset": {
+    "en": "reset {name} to the default count",
+    "value": "вернул {name} к количеству по умолчанию",
+    "source": "manual"
+  },
+  "chat.system.tiles": {
+    "en": "changed the tile counts",
+    "value": "изменил количество тайлов",
+    "source": "manual"
+  },
+  "chat.system.timer-removed": {
+    "en": "removed the timer",
+    "value": "убрал таймер",
+    "source": "manual"
+  },
+  "chat.system.timer-set": {
+    "en": "set the timer to {value}",
+    "value": "установил таймер на {value}",
     "source": "manual"
   },
   "core-messages.figures": {
@@ -174,6 +289,11 @@
     "value": "Кусты завершают дороги и делят поля, цветы вашего цвета дают +3 очка, осёл не даёт завершить объекты на своём тайле, а окружённые мельницы приносят очки.",
     "source": "manual"
   },
+  "game-setup.ai.locked": {
+    "en": "Not with the AI players of this game",
+    "value": "Недоступно с ИИ-игроками этой игры",
+    "source": "manual"
+  },
   "game-setup.ai.not-available": {
     "en": "AI not available",
     "value": "ИИ недоступен",
@@ -274,9 +394,14 @@
     "value": "Модификаторы",
     "source": "manual"
   },
+  "game-setup.open-game.allow-ai": {
+    "en": "Allow AI players",
+    "value": "Разрешить ИИ-игроков",
+    "source": "manual"
+  },
   "game-setup.open-game.max-players": {
-    "en": "Max players (public)",
-    "value": "Макс. игроков (публичная)",
+    "en": "Max players",
+    "value": "Макс. игроков",
     "source": "manual"
   },
   "game-setup.open-game.max-players-no-limit": {
@@ -287,6 +412,36 @@
   "game-setup.open-game.no-human-player": {
     "en": "No human in game",
     "value": "Нет человека в игре",
+    "source": "manual"
+  },
+  "game-setup.open-game.not-ready-title": {
+    "en": "You are ready - click to take it back",
+    "value": "Вы готовы — нажмите, чтобы отменить",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready": {
+    "en": "Ready",
+    "value": "Готов",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready-title": {
+    "en": "Let the host know you are ready to play",
+    "value": "Сообщите хосту, что вы готовы играть",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode": {
+    "en": "Tournament mode",
+    "value": "Турнирный режим",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode-hint": {
+    "en": "No tile list, no feature and farm hints (majorities), no potential final score",
+    "value": "Без списка тайлов, без подсказок объектов и полей (большинства), без возможного итогового счёта",
+    "source": "manual"
+  },
+  "game-setup.open-game.waiting-for-ready": {
+    "en": "Waiting for {names} to be ready",
+    "value": "Ещё не готовы: {names}",
     "source": "manual"
   },
   "game-setup.rules.city-description": {
@@ -552,6 +707,11 @@
   "game-setup.variant.your-score": {
     "en": "Your score — best {best}, latest {latest}",
     "value": "Ваш счёт — лучший {best}, последний {latest}",
+    "source": "manual"
+  },
+  "game-setup.web.locked": {
+    "en": "Not with the web players of this game",
+    "value": "Недоступно с веб-игроками этой игры",
     "source": "manual"
   },
   "game.action.bards-place-a-note": {
@@ -1044,9 +1204,94 @@
     "value": "выплата",
     "source": "manual"
   },
+  "game.tile-pack-dialog.disabled-show-remaining": {
+    "en": "Tournament mode: the tiles of the game are not shown.",
+    "value": "Турнирный режим: тайлы игры не показываются.",
+    "source": "manual"
+  },
   "game.tiles-progress": {
     "en": "Tiles placed",
     "value": "Выложенные тайлы",
+    "source": "manual"
+  },
+  "game.turn-based.accept": {
+    "en": "Accept",
+    "value": "Принять",
+    "source": "manual"
+  },
+  "game.turn-based.accepted": {
+    "en": "All players agreed - the rest of the game has no time limit.",
+    "value": "Все игроки согласны - остаток игры без ограничения времени.",
+    "source": "manual"
+  },
+  "game.turn-based.all-must-accept": {
+    "en": "All players must accept it - until then the time limit stays.",
+    "value": "Согласиться должны все игроки - до тех пор ограничение времени остаётся.",
+    "source": "manual"
+  },
+  "game.turn-based.decline": {
+    "en": "Decline",
+    "value": "Отклонить",
+    "source": "manual"
+  },
+  "game.turn-based.declined": {
+    "en": "{name} declined - the time limit stays.",
+    "value": "{name} отклонил - ограничение времени остаётся.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-anyway": {
+    "en": "Leave anyway",
+    "value": "Всё равно выйти",
+    "source": "manual"
+  },
+  "game.turn-based.leave-detail": {
+    "en": "You can propose to play the rest of the game without the time limit. All other players must accept it.",
+    "value": "Вы можете предложить доиграть игру без ограничения времени. Все остальные игроки должны согласиться.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-message": {
+    "en": "Your clock keeps running on your turns while you are away, and you can lose on time.",
+    "value": "Пока вас нет, ваши часы продолжают идти в ваши ходы, и вы можете проиграть по времени.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-title": {
+    "en": "Game with a time limit",
+    "value": "Игра с ограничением времени",
+    "source": "manual"
+  },
+  "game.turn-based.lost-on-time-already": {
+    "en": "A player has already lost on time",
+    "value": "Один из игроков уже проиграл по времени",
+    "source": "manual"
+  },
+  "game.turn-based.my-proposal": {
+    "en": "You proposed to play the rest of the game without the time limit.",
+    "value": "Вы предложили доиграть игру без ограничения времени.",
+    "source": "manual"
+  },
+  "game.turn-based.old-app": {
+    "en": "Switching to turn-based play is not possible: {names} use an older version of the app.",
+    "value": "Переход на игру без ограничения времени невозможен: {names} используют старую версию приложения.",
+    "source": "manual"
+  },
+  "game.turn-based.proposal": {
+    "en": "{name} proposes to play the rest of the game without the time limit.",
+    "value": "{name} предлагает доиграть игру без ограничения времени.",
+    "source": "manual"
+  },
+  "game.turn-based.propose-and-leave": {
+    "en": "Propose turn-based and leave",
+    "value": "Предложить без ограничения и выйти",
+    "source": "manual"
+  },
+  "game.turn-based.propose-question": {
+    "en": "Propose to play the rest of the game without the time limit?",
+    "value": "Предложить доиграть игру без ограничения времени?",
+    "source": "manual"
+  },
+  "game.turn-based.waiting": {
+    "en": "Waiting for: {names}",
+    "value": "Ожидание: {names}",
     "source": "manual"
   },
   "index.local.new-local-game": {
@@ -1084,6 +1329,26 @@
     "value": "Отключиться от сервера",
     "source": "manual"
   },
+  "index.online.game-deleted": {
+    "en": "The game was deleted by its creator.",
+    "value": "Игра удалена её создателем.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-by": {
+    "en": "{name} deleted this game.",
+    "value": "{name} удалил эту игру.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-title": {
+    "en": "Game deleted",
+    "value": "Игра удалена",
+    "source": "manual"
+  },
+  "index.online.game-incompatible-version": {
+    "en": "This game was created in a different app version. Players with incompatible versions cannot play together - update the app.",
+    "value": "Эта игра создана в другой версии приложения. Игроки с несовместимыми версиями не могут играть вместе - обновите приложение.",
+    "source": "manual"
+  },
   "index.online.game-not-found": {
     "en": "Game not found. Check the game key and try again.",
     "value": "Игра не найдена. Проверьте ключ игры и попробуйте снова.",
@@ -1104,6 +1369,11 @@
     "value": "Неизвестная версия, совместная игра невозможна",
     "source": "manual"
   },
+  "index.online.leave-seats": {
+    "en": "Give up my seat",
+    "value": "Освободить моё место",
+    "source": "manual"
+  },
   "index.online.loading-game-data": {
     "en": "Loading game data…",
     "value": "Загрузка данных игры…",
@@ -1119,9 +1389,34 @@
     "value": "Игроки (макс.)",
     "source": "manual"
   },
+  "index.online.missing-addon-version": {
+    "en": "{name} (version {version} or newer)",
+    "value": "{name} (версия {version} или новее)",
+    "source": "manual"
+  },
+  "index.online.missing-addons": {
+    "en": "This game needs add-ons that are not installed: {names}",
+    "value": "Для этой игры нужны неустановленные дополнения: {names}",
+    "source": "manual"
+  },
+  "index.online.missing-addons-title": {
+    "en": "Missing add-ons",
+    "value": "Отсутствуют дополнения",
+    "source": "manual"
+  },
   "index.online.no-clients": {
     "en": "No one connected",
     "value": "Никто не подключён",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app": {
+    "en": "This app has no tiles for: {names}",
+    "value": "В этом приложении нет тайлов для: {names}",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app-title": {
+    "en": "Game not available here",
+    "value": "Игра здесь недоступна",
     "source": "manual"
   },
   "index.online.offline": {
@@ -1197,6 +1492,11 @@
   "menu.potential-final-score": {
     "en": "Potential Final Score",
     "value": "Возможный итоговый счёт",
+    "source": "manual"
+  },
+  "menu.propose-turn-based": {
+    "en": "Propose Turn-Based Game",
+    "value": "Предложить игру без ограничения времени",
     "source": "manual"
   },
   "menu.resign-game": {

@@ -1,7 +1,122 @@
 {
+  "button.no": {
+    "en": "No",
+    "value": "Nu",
+    "source": "manual"
+  },
+  "button.yes": {
+    "en": "Yespropose-question",
+    "value": "Da",
+    "source": "manual"
+  },
   "chat.game-chat": {
     "en": "Game chat",
     "value": "Chatul jocului",
+    "source": "manual"
+  },
+  "chat.system.added": {
+    "en": "added {name}",
+    "value": "a adăugat {name}",
+    "source": "manual"
+  },
+  "chat.system.changed": {
+    "en": "changed {name}",
+    "value": "a modificat {name}",
+    "source": "manual"
+  },
+  "chat.system.option-off": {
+    "en": "turned off: {option}",
+    "value": "a dezactivat: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-on": {
+    "en": "turned on: {option}",
+    "value": "a activat: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-value": {
+    "en": "set {option}: {value}",
+    "value": "a setat {option}: {value}",
+    "source": "manual"
+  },
+  "chat.system.removed": {
+    "en": "removed {name}",
+    "value": "a eliminat {name}",
+    "source": "manual"
+  },
+  "chat.system.rule": {
+    "en": "changed a rule: {rule}",
+    "value": "a modificat o regulă: {rule}",
+    "source": "manual"
+  },
+  "chat.system.set-to": {
+    "en": "set {name} to {value}",
+    "value": "a setat {name} la {value}",
+    "source": "manual"
+  },
+  "chat.system.setup": {
+    "en": "changed the setup: {changes}",
+    "value": "a modificat configurația: {changes}",
+    "source": "manual"
+  },
+  "chat.system.setup-elements": {
+    "en": "game elements",
+    "value": "elemente de joc",
+    "source": "manual"
+  },
+  "chat.system.setup-rules": {
+    "en": "rules",
+    "value": "reguli",
+    "source": "manual"
+  },
+  "chat.system.setup-sets": {
+    "en": "expansions",
+    "value": "extensii",
+    "source": "manual"
+  },
+  "chat.system.setup-start": {
+    "en": "starting tiles",
+    "value": "cartonașe de pornire",
+    "source": "manual"
+  },
+  "chat.system.setup-tiles": {
+    "en": "tile counts",
+    "value": "numărul de cartonașe",
+    "source": "manual"
+  },
+  "chat.system.setup-timer": {
+    "en": "timer",
+    "value": "cronometru",
+    "source": "manual"
+  },
+  "chat.system.start": {
+    "en": "changed the starting tiles",
+    "value": "a modificat cartonașele de pornire",
+    "source": "manual"
+  },
+  "chat.system.tile": {
+    "en": "tile {tile}",
+    "value": "cartonașul {tile}",
+    "source": "manual"
+  },
+  "chat.system.tile-reset": {
+    "en": "reset {name} to the default count",
+    "value": "a resetat {name} la numărul implicit",
+    "source": "manual"
+  },
+  "chat.system.tiles": {
+    "en": "changed the tile counts",
+    "value": "a modificat numărul de cartonașe",
+    "source": "manual"
+  },
+  "chat.system.timer-removed": {
+    "en": "removed the timer",
+    "value": "a eliminat cronometrul",
+    "source": "manual"
+  },
+  "chat.system.timer-set": {
+    "en": "set the timer to {value}",
+    "value": "a setat cronometrul la {value}",
     "source": "manual"
   },
   "core-messages.figures": {
@@ -74,6 +189,11 @@
     "value": "Tufișurile închid drumuri și împart câmpuri, florile culorii tale dau +3 puncte, măgarul blochează finalizarea pe cartonașul lui, iar morile înconjurate aduc puncte.",
     "source": "manual"
   },
+  "game-setup.ai.locked": {
+    "en": "Not with the AI players of this game",
+    "value": "Nu cu jucătorii IA ai acestei partide",
+    "source": "manual"
+  },
   "game-setup.ai.not-available": {
     "en": "AI not available",
     "value": "IA indisponibilă",
@@ -107,6 +227,46 @@
   "game-setup.create.release-slot": {
     "en": "Release slot",
     "value": "Eliberează locul",
+    "source": "manual"
+  },
+  "game-setup.open-game.allow-ai": {
+    "en": "Allow AI players",
+    "value": "Permite jucători IA",
+    "source": "manual"
+  },
+  "game-setup.open-game.max-players": {
+    "en": "Max players",
+    "value": "Jucători max.",
+    "source": "manual"
+  },
+  "game-setup.open-game.not-ready-title": {
+    "en": "You are ready - click to take it back",
+    "value": "Ești gata – dă clic pentru a anula",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready": {
+    "en": "Ready",
+    "value": "Gata",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready-title": {
+    "en": "Let the host know you are ready to play",
+    "value": "Anunță gazda că ești gata de joc",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode": {
+    "en": "Tournament mode",
+    "value": "Mod turneu",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode-hint": {
+    "en": "No tile list, no feature and farm hints (majorities), no potential final score",
+    "value": "Fără lista cartonașelor, fără indicii pentru zone și câmpuri (majorități), fără scorul final potențial",
+    "source": "manual"
+  },
+  "game-setup.open-game.waiting-for-ready": {
+    "en": "Waiting for {names} to be ready",
+    "value": "Încă nu sunt gata: {names}",
     "source": "manual"
   },
   "game-setup.rules.watchtower-description": {
@@ -147,6 +307,11 @@
   "game-setup.timer.turn-short": {
     "en": "Each turn",
     "value": "Fiecare tură",
+    "source": "manual"
+  },
+  "game-setup.web.locked": {
+    "en": "Not with the web players of this game",
+    "value": "Nu cu jucătorii web ai acestei partide",
     "source": "manual"
   },
   "game.action.choose-a-tile-from-your-hand": {
@@ -409,6 +574,91 @@
     "value": "Ai câștigat!",
     "source": "manual"
   },
+  "game.tile-pack-dialog.disabled-show-remaining": {
+    "en": "Tournament mode: the tiles of the game are not shown.",
+    "value": "Mod turneu: cartonașele partidei nu sunt afișate.",
+    "source": "manual"
+  },
+  "game.turn-based.accept": {
+    "en": "Accept",
+    "value": "Acceptă",
+    "source": "manual"
+  },
+  "game.turn-based.accepted": {
+    "en": "All players agreed - the rest of the game has no time limit.",
+    "value": "Toți jucătorii au fost de acord - restul partidei nu are limită de timp.",
+    "source": "manual"
+  },
+  "game.turn-based.all-must-accept": {
+    "en": "All players must accept it - until then the time limit stays.",
+    "value": "Toți jucătorii trebuie să accepte - până atunci limita de timp rămâne.",
+    "source": "manual"
+  },
+  "game.turn-based.decline": {
+    "en": "Decline",
+    "value": "Refuză",
+    "source": "manual"
+  },
+  "game.turn-based.declined": {
+    "en": "{name} declined - the time limit stays.",
+    "value": "{name} a refuzat - limita de timp rămâne.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-anyway": {
+    "en": "Leave anyway",
+    "value": "Ieși oricum",
+    "source": "manual"
+  },
+  "game.turn-based.leave-detail": {
+    "en": "You can propose to play the rest of the game without the time limit. All other players must accept it.",
+    "value": "Poți propune ca restul partidei să se joace fără limită de timp. Toți ceilalți jucători trebuie să accepte.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-message": {
+    "en": "Your clock keeps running on your turns while you are away, and you can lose on time.",
+    "value": "Ceasul tău continuă să meargă în turele tale cât lipsești și poți pierde la timp.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-title": {
+    "en": "Game with a time limit",
+    "value": "Partidă cu limită de timp",
+    "source": "manual"
+  },
+  "game.turn-based.lost-on-time-already": {
+    "en": "A player has already lost on time",
+    "value": "Un jucător a pierdut deja la timp",
+    "source": "manual"
+  },
+  "game.turn-based.my-proposal": {
+    "en": "You proposed to play the rest of the game without the time limit.",
+    "value": "Ai propus ca restul partidei să se joace fără limită de timp.",
+    "source": "manual"
+  },
+  "game.turn-based.old-app": {
+    "en": "Switching to turn-based play is not possible: {names} use an older version of the app.",
+    "value": "Trecerea la joc fără limită de timp nu este posibilă: {names} folosesc o versiune mai veche a aplicației.",
+    "source": "manual"
+  },
+  "game.turn-based.proposal": {
+    "en": "{name} proposes to play the rest of the game without the time limit.",
+    "value": "{name} propune ca restul partidei să se joace fără limită de timp.",
+    "source": "manual"
+  },
+  "game.turn-based.propose-and-leave": {
+    "en": "Propose turn-based and leave",
+    "value": "Propune fără limită de timp și ieși",
+    "source": "manual"
+  },
+  "game.turn-based.propose-question": {
+    "en": "Propose to play the rest of the game without the time limit?",
+    "value": "Propui ca restul partidei să se joace fără limită de timp?",
+    "source": "manual"
+  },
+  "game.turn-based.waiting": {
+    "en": "Waiting for: {names}",
+    "value": "Se așteaptă: {names}",
+    "source": "manual"
+  },
   "index.local.new-local-game": {
     "en": "New local game",
     "value": "Partidă locală nouă",
@@ -419,6 +669,56 @@
     "value": "Abandonează jocul",
     "source": "manual"
   },
+  "index.online.game-deleted": {
+    "en": "The game was deleted by its creator.",
+    "value": "Partida a fost ștearsă de creatorul ei.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-by": {
+    "en": "{name} deleted this game.",
+    "value": "{name} a șters această partidă.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-title": {
+    "en": "Game deleted",
+    "value": "Partidă ștearsă",
+    "source": "manual"
+  },
+  "index.online.game-incompatible-version": {
+    "en": "This game was created in a different app version. Players with incompatible versions cannot play together - update the app.",
+    "value": "Această partidă a fost creată cu o altă versiune a aplicației. Jucătorii cu versiuni incompatibile nu pot juca împreună - actualizează aplicația.",
+    "source": "manual"
+  },
+  "index.online.leave-seats": {
+    "en": "Give up my seat",
+    "value": "Eliberează locul meu",
+    "source": "manual"
+  },
+  "index.online.missing-addon-version": {
+    "en": "{name} (version {version} or newer)",
+    "value": "{name} (versiunea {version} sau mai nouă)",
+    "source": "manual"
+  },
+  "index.online.missing-addons": {
+    "en": "This game needs add-ons that are not installed: {names}",
+    "value": "Această partidă necesită add-on-uri care nu sunt instalate: {names}",
+    "source": "manual"
+  },
+  "index.online.missing-addons-title": {
+    "en": "Missing add-ons",
+    "value": "Add-on-uri lipsă",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app": {
+    "en": "This app has no tiles for: {names}",
+    "value": "Această aplicație nu are cartonașe pentru: {names}",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app-title": {
+    "en": "Game not available here",
+    "value": "Partida nu este disponibilă aici",
+    "source": "manual"
+  },
   "index.online.welcome": {
     "en": "Welcome, {name}",
     "value": "Bun venit, {name}",
@@ -427,6 +727,11 @@
   "menu.new-local-game": {
     "en": "New local game",
     "value": "Partidă locală nouă",
+    "source": "manual"
+  },
+  "menu.propose-turn-based": {
+    "en": "Propose Turn-Based Game",
+    "value": "Propune partidă fără limită de timp",
     "source": "manual"
   },
   "menu.resign-game": {

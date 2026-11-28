@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -48,6 +48,7 @@
     "may-deploy": "are posibilitatea de a plasa",
     "must-remove": "trebuie să îndepărteze",
     "next": "Înainte",
+    "no": "Nu",
     "open": "Deschide",
     "pass": "Omite",
     "play-again": "Joacă din nou",
@@ -78,7 +79,8 @@
     "start": "Începe",
     "stop-running": "Oprește rularea",
     "undo": "Anulează",
-    "test-runner": "Rulator de test"
+    "test-runner": "Rulator de test",
+    "yes": "Da"
   },
   "chat": {
     "chat": "Chat",
@@ -89,6 +91,29 @@
     "new-message": "Mesaj nou",
     "open": "Deschide chatul",
     "send": "Trimite",
+    "system": {
+      "added": "a adăugat {name}",
+      "changed": "a schimbat {name}",
+      "option-on": "a pornit: {option}",
+      "option-off": "a oprit: {option}",
+      "option-value": "a setat {option}: {value}",
+      "removed": "a înlăturat {name}",
+      "rule": "a adăugat o regulă: {rule}",
+      "set-to": "a setat {name} la {value}",
+      "setup": "a schimbat configurația: {changes}",
+      "setup-sets": "extensii",
+      "setup-tiles": "numere de cartonașe",
+      "setup-elements": "elemente de joc",
+      "setup-rules": "reguli",
+      "setup-timer": "cronometru",
+      "setup-start": "cartonașe de pornire",
+      "start": "a schimbat cartonașele de pornire",
+      "timer-set": "a setat cronometrul la {value}",
+      "timer-removed": "a înlăturat cronometrul",
+      "tile": "cartonașul {tile}",
+      "tile-reset": "a resetat {name} la numărul prestabilit",
+      "tiles": "a schimbat numerele de cartonașe"
+    },
     "take-slot-hint": "Ia un loc pentru a începe să conversezi"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "Chiar vrei să te retragi? Partida se sfârșește de numaidecât și câștigă ceilalți jucători.",
       "player-resigned": "{name} s-a retras din partidă.",
+      "resign": "Retrage-te",
       "winner": "{name} câștigă.",
       "you-resigned": "Te-ai retras din partidă.",
       "you-win": "Tu câștigi!"
@@ -563,7 +589,7 @@
       "turn-start": "începutul turei"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Partida a fost creată cu o opțiune care nu permite afișarea numerelor cartonașelor rămase.",
+      "disabled-show-remaining": "Modul turneu: cartonașele partidei nu sunt afișate.",
       "discarded-tiles": "Cartonașe decartate",
       "game-tiles": "Cartonașe de joc",
       "hidden-tiles-under-hill-plural": "Nu există niciun cartonaș necunoscut sub deal. | Nu uita că 1 cartonaș necunoscut din listă este ascuns sub un deal. | Nu uita că {count} cartonașe necunoscute din listă sunt ascunse sub dealuri. | Nu uita că {count} de cartonașe necunoscute din listă sunt ascunse sub dealuri.",
@@ -572,10 +598,29 @@
       "tiles-plural": "cartonașe | cartonaș | cartonașe | de cartonașe"
     },
     "tiles-progress": "Cartonașe plasate",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Accept",
+      "accepted": "Toți jucătorii au fost de acord – restul partidei nu are limită de timp.",
+      "all-must-accept": "Toți jucătorii trebuie să accepte – până atunci, limita de timp rămâne.",
+      "decline": "Refuz",
+      "declined": "{name} a refuzat – limita de timp rămâne.",
+      "leave-anyway": "Pleacă oricum",
+      "leave-detail": "Poți propune să jucați restul partidei fără limita de timp. Toți ceilalți jucători trebuie să accepte.",
+      "leave-message": "Ceasul tău continuă să meargă în turele tale cât timp ești plecat(ă) și poți să pierzi timp.",
+      "leave-title": "Partidă cu o limită de timp",
+      "lost-on-time-already": "Un jucător deja a pierdut din cauza timpului",
+      "my-proposal": "Ai propus să jucați restul partidei fără limita de timp.",
+      "old-app": "Trecerea la jocul pe bază de ture nu este posibilă: {names} folosește o versiune mai veche a aplicației.",
+      "propose-and-leave": "Propune jocul pe bază de ture și pleacă",
+      "propose-question": "Propui să jucați restul partidei fără limita de timp?",
+      "proposal": "{name} propune să jucați restul partidei fără limita de timp.",
+      "waiting": "Se așteaptă după: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "Nu cu jucătorii cu IA ai acestei partide",
       "not-available": "IA nu este disponibilă",
       "not-available-hint": "Jucătorii cu IA nu sunt disponibili pentru configurația partidei",
       "not-supported": "IA nu joacă",
@@ -634,21 +679,29 @@
     "mechanics": "Mecanisme",
     "modifiers": "Modificatori",
     "open-game": {
+      "allow-ai": "Permite jucători cu IA",
       "assign-all-players-to-start": "Atribuie toți jucătorii pentru a începe",
       "hide-remaining-tiles-cheat-sheet": "Ascunde fițuica cartonașelor rămase",
-      "max-players": "Maximul de jucători (public)",
+      "max-players": "Maximul de jucători",
       "max-players-no-limit": "Fără limită",
       "name": "Nume",
       "no-ai-in-game": "Nicio IA în partidă",
       "no-human-player": "Nu este niciun om în joc",
       "no-player-in-game": "Niciun jucător în partidă",
+      "not-ready": "Nu este gata",
+      "not-ready-title": "Ești gata - apasă pentru a retracta",
       "options": "Opțiuni",
       "public-game": "Partidă publică",
       "randomize-seating-order": "Fă aleatorie ordinea turelor jucătorilor",
+      "ready": "Gata",
+      "ready-title": "Dă-i gazdei de știre când ești gata să joci",
       "set-game-title": "Setează titlul partidei",
       "share-the-key": "Împărtășește cheia cu alți jucători pentru a îi lăsa să se conecteze la partidă.",
+      "tournament-mode": "Modul turneu",
+      "tournament-mode-hint": "Fără listă de cartonașe, fără indicii pentru teritorii și pentru câmpuri (majorități), fără evaluare finală potențială",
       "untitled-game": "partidă fără titlu",
-      "waiting-for-host-to-start-the-game": "Se așteaptă ca gazda să înceapă partida."
+      "waiting-for-host-to-start-the-game": "Se așteaptă ca gazda să înceapă partida.",
+      "waiting-for-ready": "Se așteaptă ca {names} să fie pregătiți"
     },
     "required-expansion": "Este necesară extensia {expansions}",
     "requires-expansion": "Este necesară extensia {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Cele mai populare componente",
       "your-score": "Punctajul tău — cel mai bun este de {best}, cel mai recent este de {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "Nu cu jucătorii web ai acestei partide"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Discută în timpul partidei",
       "connecting": "Se face conecțiunea la server…",
       "connected-to": "Conectat la {0}",
+      "disconnect-title": "Deconectează-te de la server",
+      "disconnect-message": "Numărul partidelor online deschise ale tale este de {count}. Deconectarea le va închide.",
+      "disconnect-confirm": "Deconectează-te și închide partidele",
+      "disconnect-cancel": "Rămâi conectat(ă)",
       "game-id": "ID-ul partidei",
-      "games-in-progress": "Partide în curs de jucare",
+      "game-incompatible-version": "Această partidă a fost creată într-o versiune diferită a aplicației. Jucătorii cu versiuni incompatibile nu pot juca împreună – actualizează aplicația.",
       "game-not-found": "Partida nu a fost găsită. Verifică cheia partidei și încearcă din nou.",
+      "game-deleted-title": "Partidă ștearsă",
+      "game-deleted": "Partida a fost ștearsă de creatorul său.",
+      "game-deleted-by": "{name} a șters această partidă.",
+      "games-in-progress": "Partide în curs de jucare",
       "incompatible-version-older": "Versiune mai veche, nu se poate juca împreună (protocolul {version})",
       "incompatible-version-newer": "Versiune mai nouă, nu se poate juca împreună (protocolul {version})",
       "incompatible-version-unknown": "Versiune necunoscută, nu se poate juca împreună",
       "join-game": "Alătură-te partidei",
       "local-game": "Partidă locală",
       "loading-game-data": "Se încarcă datele partidei…",
-      "max-players-title": "Jucători (max)",
+      "leave-seats": "Renunță la locul meu",
       "lobby": "Lobby",
+      "max-players-title": "Jucători (max)",
+      "missing-addons-title": "Add-on-uri lipsă",
+      "missing-addons": "Această partidă are nevoie de add-on-uri care nu sunt instalate: {names}",
+      "missing-addon-version": "{name} (versiunea {version} sau mai nouă)",
       "no-clients": "Nimeni nu este conectat",
       "no-public-games": "Nicio partidă publică",
       "no-random-discovery": "înseamnă că nu se pot descoperi jucători aleatorii",
+      "not-in-this-app": "Această aplicație nu are niciun cartonaș pentru: {names}",
+      "not-in-this-app-title": "Partida nu este disponibilă aici",
       "not-yet-started": "Nu a început încă",
       "offline": "Offline – neconectat la {0}",
       "offline-lobby-hidden": "Conectează-te la server pentru a vedea lobbyul public și partidele care îți sunt în curs de desfășurare.",
@@ -958,10 +1028,6 @@
       "title-local": "Partide găzduite pe dispozitivul local",
       "welcome": "Bun-venit, {name}",
       "you-have-no-game-in-progress": "Nu ai nicio partidă în curs de desfășurare.",
-      "disconnect-title": "Deconectează-te de la server",
-      "disconnect-message": "Numărul partidelor online deschise ale tale este de {count}. Deconectarea le va închide.",
-      "disconnect-confirm": "Deconectează-te și închide partidele",
-      "disconnect-cancel": "Rămâi conectat(ă)",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Deconectează-te",
     "potential-final-score": "Punctaj final potențial",
     "report-bug": "Raportează un bug",
+    "propose-turn-based": "Propune partidă fără limită de timp",
     "resign-game": "Retrage-te din partidă",
     "rotate": "Rotește",
     "rules": "Reguli",

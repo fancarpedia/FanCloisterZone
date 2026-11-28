@@ -48,6 +48,7 @@
     "may-deploy": "Může přiložit",
     "must-remove": "Musí odstranit",
     "next": "<span lang="en" dir="ltr" class="mw-content-ltr">Next</span>",
+    "no": "<span lang="en" dir="ltr" class="mw-content-ltr">No</span>",
     "open": "Otevři",
     "pass": "Přenechat",
     "play-again": "Hrát znovu",
@@ -78,7 +79,8 @@
     "start": "Spustit hru",
     "stop-running": "Pozastavit",
     "undo": "vrátit zpět",
-    "test-runner": "Test Runner"
+    "test-runner": "Test Runner",
+    "yes": "<span lang="en" dir="ltr" class="mw-content-ltr">Yes</span>"
   },
   "chat": {
     "chat": "Chat",
@@ -89,6 +91,29 @@
     "new-message": "Nový dopis",
     "open": "Otevřít chat",
     "send": "<span lang="en" dir="ltr" class="mw-content-ltr">Send</span>",
+    "system": {
+      "added": "<span lang="en" dir="ltr" class="mw-content-ltr">added {name}</span>",
+      "changed": "<span lang="en" dir="ltr" class="mw-content-ltr">changed {name}</span>",
+      "option-on": "<span lang="en" dir="ltr" class="mw-content-ltr">turned on: {option}</span>",
+      "option-off": "<span lang="en" dir="ltr" class="mw-content-ltr">turned off: {option}</span>",
+      "option-value": "<span lang="en" dir="ltr" class="mw-content-ltr">set {option}: {value}</span>",
+      "removed": "<span lang="en" dir="ltr" class="mw-content-ltr">removed {name}</span>",
+      "rule": "<span lang="en" dir="ltr" class="mw-content-ltr">changed a rule: {rule}</span>",
+      "set-to": "<span lang="en" dir="ltr" class="mw-content-ltr">set {name} to {value}</span>",
+      "setup": "<span lang="en" dir="ltr" class="mw-content-ltr">changed the setup: {changes}</span>",
+      "setup-sets": "<span lang="en" dir="ltr" class="mw-content-ltr">expansions</span>",
+      "setup-tiles": "<span lang="en" dir="ltr" class="mw-content-ltr">tile counts</span>",
+      "setup-elements": "<span lang="en" dir="ltr" class="mw-content-ltr">game elements</span>",
+      "setup-rules": "<span lang="en" dir="ltr" class="mw-content-ltr">rules</span>",
+      "setup-timer": "<span lang="en" dir="ltr" class="mw-content-ltr">timer</span>",
+      "setup-start": "<span lang="en" dir="ltr" class="mw-content-ltr">starting tiles</span>",
+      "start": "<span lang="en" dir="ltr" class="mw-content-ltr">changed the starting tiles</span>",
+      "timer-set": "<span lang="en" dir="ltr" class="mw-content-ltr">set the timer to {value}</span>",
+      "timer-removed": "<span lang="en" dir="ltr" class="mw-content-ltr">removed the timer</span>",
+      "tile": "<span lang="en" dir="ltr" class="mw-content-ltr">tile {tile}</span>",
+      "tile-reset": "<span lang="en" dir="ltr" class="mw-content-ltr">reset {name} to the default count</span>",
+      "tiles": "<span lang="en" dir="ltr" class="mw-content-ltr">changed the tile counts</span>"
+    },
     "take-slot-hint": "Nejprve vyber hráče, až potom můžeš chatovat"
   },
   "core-messages": {
@@ -527,6 +552,7 @@
     "resign": {
       "confirm": "<span lang="en" dir="ltr" class="mw-content-ltr">Do you really want to resign? The game ends at once and the other players win.</span>",
       "player-resigned": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} resigned the game.</span>",
+      "resign": "<span lang="en" dir="ltr" class="mw-content-ltr">Resign</span>",
       "winner": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} wins.</span>",
       "you-resigned": "<span lang="en" dir="ltr" class="mw-content-ltr">You resigned the game.</span>",
       "you-win": "<span lang="en" dir="ltr" class="mw-content-ltr">You win!</span>"
@@ -558,7 +584,7 @@
       "turn-start": "otočit startovní kartičku"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Hra byla nastavena, aby neumožňovala zobrazit zbývající počet kartiček.",
+      "disabled-show-remaining": "<span lang="en" dir="ltr" class="mw-content-ltr">Tournament mode: the tiles of the game are not shown.</span>",
       "discarded-tiles": "Vyřazené kartičky",
       "game-tiles": "Kartičky ke hře",
       "hidden-tiles-under-hill-plural": "Pod kopcem není žádná kartička. | Nezapomeňte, že pod kopcem se skrývá 1 neznámá kartička ze seznamu. | Nezapomeňte, že pod kopcem se skrývají {count} neznámé kartičky ze seznamu. | Nezapomeňte, že pod kopcem se skrývá {count} neznámých kartiček ze seznamu.",
@@ -567,10 +593,29 @@
       "tiles-plural": "kartiček | kartička | kartičky | kartiček"
     },
     "tiles-progress": "<span lang="en" dir="ltr" class="mw-content-ltr">Tiles placed</span>",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "<span lang="en" dir="ltr" class="mw-content-ltr">Accept</span>",
+      "accepted": "<span lang="en" dir="ltr" class="mw-content-ltr">All players agreed - the rest of the game has no time limit.</span>",
+      "all-must-accept": "<span lang="en" dir="ltr" class="mw-content-ltr">All players must accept it - until then the time limit stays.</span>",
+      "decline": "<span lang="en" dir="ltr" class="mw-content-ltr">Decline</span>",
+      "declined": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} declined - the time limit stays.</span>",
+      "leave-anyway": "<span lang="en" dir="ltr" class="mw-content-ltr">Leave anyway</span>",
+      "leave-detail": "<span lang="en" dir="ltr" class="mw-content-ltr">You can propose to play the rest of the game without the time limit. All other players must accept it.</span>",
+      "leave-message": "<span lang="en" dir="ltr" class="mw-content-ltr">Your clock keeps running on your turns while you are away, and you can lose on time.</span>",
+      "leave-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Game with a time limit</span>",
+      "lost-on-time-already": "<span lang="en" dir="ltr" class="mw-content-ltr">A player has already lost on time</span>",
+      "my-proposal": "<span lang="en" dir="ltr" class="mw-content-ltr">You proposed to play the rest of the game without the time limit.</span>",
+      "old-app": "<span lang="en" dir="ltr" class="mw-content-ltr">Switching to turn-based play is not possible: {names} use an older version of the app.</span>",
+      "propose-and-leave": "<span lang="en" dir="ltr" class="mw-content-ltr">Propose turn-based and leave</span>",
+      "propose-question": "<span lang="en" dir="ltr" class="mw-content-ltr">Propose to play the rest of the game without the time limit?</span>",
+      "proposal": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} proposes to play the rest of the game without the time limit.</span>",
+      "waiting": "<span lang="en" dir="ltr" class="mw-content-ltr">Waiting for: {names}</span>"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "<span lang="en" dir="ltr" class="mw-content-ltr">Not with the AI players of this game</span>",
       "not-available": "<span lang="en" dir="ltr" class="mw-content-ltr">AI not available</span>",
       "not-available-hint": "<span lang="en" dir="ltr" class="mw-content-ltr">AI players are not available for game setup</span>",
       "not-supported": "<span lang="en" dir="ltr" class="mw-content-ltr">The AI does not play</span>",
@@ -629,21 +674,30 @@
     "mechanics": "<span lang="en" dir="ltr" class="mw-content-ltr">Mechanics</span>",
     "modifiers": "<span lang="en" dir="ltr" class="mw-content-ltr">Modifiers</span>",
     "open-game": {
+      "allow-ai": "<span lang="en" dir="ltr" class="mw-content-ltr">Allow AI players</span>",
       "assign-all-players-to-start": "Přiřaďte všechny hráče a spusťte hru",
       "hide-remaining-tiles-cheat-sheet": "Skrýt zbývající kartičky",
-      "max-players": "<span lang="en" dir="ltr" class="mw-content-ltr">Max players (public)</span>",
+      "max-players": "<span lang="en" dir="ltr" class="mw-content-ltr">Max players</span>",
       "max-players-no-limit": "<span lang="en" dir="ltr" class="mw-content-ltr">No limit</span>",
       "name": "Název",
       "no-ai-in-game": "Bez AI ve hře",
       "no-human-player": "<span lang="en" dir="ltr" class="mw-content-ltr">No human in game</span>",
       "no-player-in-game": "Žádný hráč ve hře",
+      "not-ready": "<span lang="en" dir="ltr" class="mw-content-ltr">Not ready</span>",
+      "not-ready-title": "<span lang="en" dir="ltr" class="mw-content-ltr">You are ready - click to take it back</span>",
       "options": "Možnosti",
       "public-game": "Veřejná hra",
       "randomize-seating-order": "Náhodné pořadí hráčů",
+      "ready": "<span lang="en" dir="ltr" class="mw-content-ltr">Ready</span>",
+      "ready-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Let the host know you are ready to play</span>",
       "set-game-title": "Nastavte název hry",
       "share-the-key": "Nasdílejte kód hry ostatním hráčům, aby se mohli připojit ke hře.",
+      "tournament-mode": "<span lang="en" dir="ltr" class="mw-content-ltr">Tournament mode</span>",
+      "tournament-mode-hint": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile list, no feature and farm hints (majorities), no potential final score</span>",
       "untitled-game": "nepojmenovaná hra",
-      "waiting-for-host-to-start-the-game": "Čeká se, až hostitel spustí hru."
+      "waiting-for-host-to-start-the-game": "Čeká se, až hostitel spustí hru.",
+      "waiting-for-ready": "<span lang="en" dir="ltr" class="mw-content-ltr">Waiting for {names} to be ready</span>"
+
     },
     "required-expansion": "Požadované doplnky: {expansions}",
     "requires-expansion": "Vyžaduje rozšíření {expansions}",
@@ -892,6 +946,9 @@
       "popular-components": "<span lang="en" dir="ltr" class="mw-content-ltr">Most popular components</span>",
       "your-score": "<span lang="en" dir="ltr" class="mw-content-ltr">Your score — best {best}, latest {latest}</span>",
 "all-previous-move": 1
+    },
+    "web": {
+      "locked": "<span lang="en" dir="ltr" class="mw-content-ltr">Not with the web players of this game</span>"
     }
   },
   "index": {
@@ -914,20 +971,34 @@
       "chat-during-game": "Chat s hráči v průběhu hry",
       "connecting": "<span lang="en" dir="ltr" class="mw-content-ltr">Connecting to server…</span>",
       "connected-to": "Připojeno k {0}",
+      "disconnect-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Disconnect from server</span>",
+      "disconnect-message": "<span lang="en" dir="ltr" class="mw-content-ltr">You have {count} online game(s) open. Disconnecting will close them.</span>",
+      "disconnect-confirm": "<span lang="en" dir="ltr" class="mw-content-ltr">Disconnect and close games</span>",
+      "disconnect-cancel": "<span lang="en" dir="ltr" class="mw-content-ltr">Stay connected</span>",
       "game-id": "Kód hry",
-      "games-in-progress": "Probíhající hry",
+      "game-incompatible-version": "<span lang="en" dir="ltr" class="mw-content-ltr">This game was created in a different app version. Players with incompatible versions cannot play together - update the app.</span>",
       "game-not-found": "<span lang="en" dir="ltr" class="mw-content-ltr">Game not found. Check the game key and try again.</span>",
+      "game-deleted-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Game deleted</span>",
+      "game-deleted": "<span lang="en" dir="ltr" class="mw-content-ltr">The game was deleted by its creator.</span>",
+      "game-deleted-by": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} deleted this game.</span>",
+      "games-in-progress": "Probíhající hry",
       "incompatible-version-older": "<span lang="en" dir="ltr" class="mw-content-ltr">Older version, cannot play together (protocol {version})</span>",
       "incompatible-version-newer": "<span lang="en" dir="ltr" class="mw-content-ltr">Newer version, cannot play together (protocol {version})</span>",
       "incompatible-version-unknown": "<span lang="en" dir="ltr" class="mw-content-ltr">Unknown version, cannot play together</span>",
       "join-game": "Připojit se do hry",
       "local-game": "<span lang="en" dir="ltr" class="mw-content-ltr">Local game</span>",
       "loading-game-data": "<span lang="en" dir="ltr" class="mw-content-ltr">Loading game data…</span>",
-      "max-players-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Players (max)</span>",
+      "leave-seats": "<span lang="en" dir="ltr" class="mw-content-ltr">Give up my seat</span>",
       "lobby": "Lobby",
+      "max-players-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Players (max)</span>",
+      "missing-addons-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Missing add-ons</span>",
+      "missing-addons": "<span lang="en" dir="ltr" class="mw-content-ltr">This game needs add-ons that are not installed: {names}</span>",
+      "missing-addon-version": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} (version {version} or newer)</span>",
       "no-clients": "<span lang="en" dir="ltr" class="mw-content-ltr">No one connected</span>",
       "no-public-games": "Žádná veřejná hra",
       "no-random-discovery": "Nespustíte žádné hry vytvořené jinými hráči",
+      "not-in-this-app": "<span lang="en" dir="ltr" class="mw-content-ltr">This app has no tiles for: {names}</span>",
+      "not-in-this-app-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Game not available here</span>",
       "not-yet-started": "Ještě nezahájeno",
       "offline": "<span lang="en" dir="ltr" class="mw-content-ltr">Offline – not connected to {0}</span>",
       "offline-lobby-hidden": "<span lang="en" dir="ltr" class="mw-content-ltr">Connect to the server to see the public lobby and your games in progress.</span>",
@@ -947,12 +1018,7 @@
       "title-fan": "Hry na fanouškovském serveru",
       "title-local": "<span lang="en" dir="ltr" class="mw-content-ltr">Games hosted on dev local</span>",
       "welcome": "<span lang="en" dir="ltr" class="mw-content-ltr">Welcome, {name}</span>",
-      "you-have-no-game-in-progress": "Nemáte rozehranou žádnou hru.",
-      "disconnect-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Disconnect from server</span>",
-      "disconnect-message": "<span lang="en" dir="ltr" class="mw-content-ltr">You have {count} online game(s) open. Disconnecting will close them.</span>",
-      "disconnect-confirm": "<span lang="en" dir="ltr" class="mw-content-ltr">Disconnect and close games</span>",
-      "disconnect-cancel": "<span lang="en" dir="ltr" class="mw-content-ltr">Stay connected</span>",
-      "disconnect-move": 1
+      "you-have-no-game-in-progress": "Nemáte rozehranou žádnou hru."
     },
     "update": {
       "download": "Stáhnut",
@@ -993,6 +1059,7 @@
     "playonline-disconnect": "Odpojit se",
     "potential-final-score": "<span lang="en" dir="ltr" class="mw-content-ltr">Potential Final Score</span>",
     "report-bug": "Nahlášení chyby",
+    "propose-turn-based": "<span lang="en" dir="ltr" class="mw-content-ltr">Propose Turn-Based Game</span>",
     "resign-game": "<span lang="en" dir="ltr" class="mw-content-ltr">Resign Game</span>",
     "rotate": "Otočit",
     "rules": "Pravidla",

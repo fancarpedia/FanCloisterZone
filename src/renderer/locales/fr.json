@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11-ai",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -48,6 +48,7 @@
     "may-deploy": "Peut poser",
     "must-remove": "Doit le retirer",
     "next": "Suivant",
+    "no": "Non",
     "open": "Ouvrir",
     "pass": "Passer",
     "play-again": "Jouer à nouveau",
@@ -78,7 +79,8 @@
     "start": "Démarrer",
     "stop-running": "Arrêtez l’exécution",
     "undo": "Annuler",
-    "test-runner": "Exécuteur de tests"
+    "test-runner": "Exécuteur de tests",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Discuter",
@@ -89,6 +91,29 @@
     "new-message": "Nouveau message",
     "open": "Ouvrir une discussion",
     "send": "Envoyer",
+    "system": {
+      "added": "a ajouté {name}",
+      "changed": "a modifié {name}",
+      "option-on": "a activé : {option}",
+      "option-off": "a désactivé : {option}",
+      "option-value": "a réglé {option} : {value}",
+      "removed": "a retiré {name}",
+      "rule": "a modifié une règle : {rule}",
+      "set-to": "a réglé {name} sur {value}",
+      "setup": "a modifié la configuration : {changes}",
+      "setup-sets": "extensions",
+      "setup-tiles": "nombre de tuiles",
+      "setup-elements": "éléments de jeu",
+      "setup-rules": "règles",
+      "setup-timer": "minuteur",
+      "setup-start": "tuiles de départ",
+      "start": "a modifié les tuiles de départ",
+      "timer-set": "a réglé le minuteur sur {value}",
+      "timer-removed": "a retiré le minuteur",
+      "tile": "tuile {tile}",
+      "tile-reset": "a remis {name} au nombre par défaut",
+      "tiles": "a modifié le nombre de tuiles"
+    },
     "take-slot-hint": "Réserver un créneau pour démarrer une discussion"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "Voulez-vous vraiment abandonner ? La partie se termine aussitôt et les autres joueurs gagnent.",
       "player-resigned": "{name} a abandonné la partie.",
+      "resign": "Resign",
       "winner": "{name} gagne.",
       "you-resigned": "Vous avez abandonné la partie.",
       "you-win": "Vous avez gagné !"
@@ -563,7 +589,7 @@
       "turn-start": "début du tour"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "La partie a été créée avec une option qui ne permet pas d’afficher le nombre de tuiles restantes.",
+      "disabled-show-remaining": "Mode tournoi : les tuiles de la partie ne sont pas affichées.",
       "discarded-tiles": "Tuiles défaussées",
       "game-tiles": "Tuiles de la partie",
       "hidden-tiles-under-hill-plural": "Il n’y a aucune tuile cachée sous une colline. | N’oubliez pas qu’une tuile inconnue de la liste est cachée sous une colline. | N’oubliez pas que {count} tuiles inconnues de la liste sont cachées sous des collines.",
@@ -572,10 +598,29 @@
       "tiles-plural": "tuile | tuile | tuiles"
     },
     "tiles-progress": "Tuiles placées",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Accepter",
+      "accepted": "Tous les joueurs sont d'accord - le reste de la partie n'a pas de limite de temps.",
+      "all-must-accept": "Tous les joueurs doivent l'accepter - d'ici là, la limite de temps reste.",
+      "decline": "Refuser",
+      "declined": "{name} a refusé - la limite de temps reste.",
+      "leave-anyway": "Quitter quand même",
+      "leave-detail": "Vous pouvez proposer de jouer le reste de la partie sans limite de temps. Tous les autres joueurs doivent l'accepter.",
+      "leave-message": "Votre horloge continue de tourner pendant vos tours en votre absence, et vous pouvez perdre au temps.",
+      "leave-title": "Partie avec limite de temps",
+      "lost-on-time-already": "Un joueur a déjà perdu au temps",
+      "my-proposal": "Vous avez proposé de jouer le reste de la partie sans limite de temps.",
+      "old-app": "Le passage au jeu sans limite de temps est impossible : {names} utilisent une ancienne version de l'application.",
+      "propose-and-leave": "Proposer sans limite de temps et quitter",
+      "propose-question": "Proposer de jouer le reste de la partie sans limite de temps ?",
+      "proposal": "{name} propose de jouer le reste de la partie sans limite de temps.",
+      "waiting": "En attente de : {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "Pas avec les joueurs IA de cette partie",
       "not-available": "IA non disponible",
       "not-available-hint": "Les joueurs IA ne sont pas disponibles pour cette configuration de partie",
       "not-supported": "L'IA ne joue pas",
@@ -634,21 +679,29 @@
     "mechanics": "Mécaniques",
     "modifiers": "Modificateurs",
     "open-game": {
+      "allow-ai": "Autoriser les joueurs IA",
       "assign-all-players-to-start": "Répartir tous les joueurs pour commencer",
       "hide-remaining-tiles-cheat-sheet": "Cacher l’aide-mémoire des tuiles restantes",
-      "max-players": "Nombre maximal de joueurs (public)",
+      "max-players": "Joueurs max.",
       "max-players-no-limit": "Sans limite",
       "name": "Nom",
       "no-ai-in-game": "Aucune IA en jeu",
       "no-human-player": "Aucun humain en jeu",
       "no-player-in-game": "Aucun joueur en jeu",
+      "not-ready": "Not ready",
+      "not-ready-title": "Vous êtes prêt – cliquez pour annuler",
       "options": "Options",
       "public-game": "Partie publique",
       "randomize-seating-order": "Rendre aléatoire l’ordre de jeu",
+      "ready": "Prêt",
+      "ready-title": "Indiquez à l’hôte que vous êtes prêt à jouer",
       "set-game-title": "Définir le titre de la partie",
       "share-the-key": "Partagez la clé avec d’autres joueurs pour leur permettre de se connecter à la partie.",
+      "tournament-mode": "Mode tournoi",
+      "tournament-mode-hint": "Pas de liste des tuiles, pas d'aide pour les zones et les prés (majorités), pas de score final potentiel",
       "untitled-game": "partie sans titre",
-      "waiting-for-host-to-start-the-game": "En attente de l’hôte pour commencer la partie."
+      "waiting-for-host-to-start-the-game": "En attente de l’hôte pour commencer la partie.",
+      "waiting-for-ready": "Pas encore prêts : {names}"
     },
     "required-expansion": "Extension {expansions} requise",
     "requires-expansion": "Nécessite une extension {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Matériels les plus populaires",
       "your-score": "Votre score — meilleur {best}, dernier {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "Pas avec les joueurs web de cette partie"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Discuter pendant la partie",
       "connecting": "Connexion au serveur…",
       "connected-to": "Connecté à {0}",
+      "disconnect-title": "Se déconnecter du serveur",
+      "disconnect-message": "Vous avez {count} partie(s) en ligne ouverte(s). Si vous vous déconnectez, elles seront fermées.",
+      "disconnect-confirm": "Se déconnecter et fermer les parties en cours",
+      "disconnect-cancel": "Rester connecté",
       "game-id": "Identifiant de la partie",
-      "games-in-progress": "Parties en cours",
+      "game-incompatible-version": "Cette partie a été créée avec une autre version de l'application. Les joueurs aux versions incompatibles ne peuvent pas jouer ensemble - mettez l'application à jour.",
       "game-not-found": "Partie non trouvée. Vérifiez la clé et essayez à nouveau.",
+      "game-deleted-title": "Partie supprimée",
+      "game-deleted": "La partie a été supprimée par son créateur.",
+      "game-deleted-by": "{name} a supprimé cette partie.",
+      "games-in-progress": "Parties en cours",
       "incompatible-version-older": "Version plus ancienne, impossible de jouer ensemble (protocole {version})",
       "incompatible-version-newer": "Version plus récente, impossible de jouer ensemble (protocole {version})",
       "incompatible-version-unknown": "Version inconnue, impossible de jouer ensemble",
       "join-game": "Rejoindre une partie",
       "local-game": "Partie locale",
       "loading-game-data": "Chargement des données de la partie…",
-      "max-players-title": "Joueurs (max.)",
+      "leave-seats": "Libérer ma place",
       "lobby": "Salon",
+      "max-players-title": "Joueurs (max.)",
+      "missing-addons-title": "Modules complémentaires manquants",
+      "missing-addons": "Cette partie nécessite des modules complémentaires non installés : {names}",
+      "missing-addon-version": "{name} (version {version} ou plus récente)",
       "no-clients": "Personne n’est connecté",
       "no-public-games": "Pas de parties publiques",
       "no-random-discovery": "cela signifie qu’il n’y a pas de découverte de joueurs aléatoires",
+      "not-in-this-app": "Cette application n'a pas de tuiles pour : {names}",
+      "not-in-this-app-title": "Partie non disponible ici",
       "not-yet-started": "Pas encore commencé",
       "offline": "Hors ligne – non connecté à {0}",
       "offline-lobby-hidden": "Connectez-vous au serveur pour voir le salon public et vos parties en cours.",
@@ -958,10 +1028,6 @@
       "title-local": "Parties hébergées sur un serveur local de développement",
       "welcome": "Bienvenue, {name}",
       "you-have-no-game-in-progress": "Vous n’avez pas de partie en cours.",
-      "disconnect-title": "Se déconnecter du serveur",
-      "disconnect-message": "Vous avez {count} partie(s) en ligne ouverte(s). Si vous vous déconnectez, elles seront fermées.",
-      "disconnect-confirm": "Se déconnecter et fermer les parties en cours",
-      "disconnect-cancel": "Rester connecté",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Se déconnecter",
     "potential-final-score": "Score final probable",
     "report-bug": "Signaler un bug",
+    "propose-turn-based": "Proposer une partie sans limite de temps",
     "resign-game": "Abandonner la partie",
     "rotate": "Pivoter",
     "rules": "Règles",

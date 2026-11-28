@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11",
+  "@version": "0.14.15",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -48,6 +48,7 @@
     "may-deploy": "May Deploy",
     "must-remove": "Must Remove",
     "next": "Next",
+    "no": "No",
     "open": "Open",
     "pass": "Pass",
     "play-again": "Play Again",
@@ -78,7 +79,8 @@
     "start": "Start",
     "stop-running": "Stop Running",
     "undo": "Undo",
-    "test-runner": "Test Runner"
+    "test-runner": "Test Runner",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Chat",
@@ -89,6 +91,29 @@
     "new-message": "New message",
     "open": "Open chat",
     "send": "Send",
+    "system": {
+      "added": "added {name}",
+      "changed": "changed {name}",
+      "option-on": "turned on: {option}",
+      "option-off": "turned off: {option}",
+      "option-value": "set {option}: {value}",
+      "removed": "removed {name}",
+      "rule": "changed a rule: {rule}",
+      "set-to": "set {name} to {value}",
+      "setup": "changed the setup: {changes}",
+      "setup-sets": "expansions",
+      "setup-tiles": "tile counts",
+      "setup-elements": "game elements",
+      "setup-rules": "rules",
+      "setup-timer": "timer",
+      "setup-start": "starting tiles",
+      "start": "changed the starting tiles",
+      "timer-set": "set the timer to {value}",
+      "timer-removed": "removed the timer",
+      "tile": "tile {tile}",
+      "tile-reset": "reset {name} to the default count",
+      "tiles": "changed the tile counts"
+    },
     "take-slot-hint": "Take a slot to start chat"
   },
   "core-messages": {
@@ -527,6 +552,7 @@
     "resign": {
       "confirm": "Do you really want to resign? The game ends at once and the other players win.",
       "player-resigned": "{name} resigned the game.",
+      "resign": "Resign",
       "winner": "{name} wins.",
       "you-resigned": "You resigned the game.",
       "you-win": "You win!"
@@ -558,7 +584,7 @@
       "turn-start": "turn start"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "The game was created with an option that doesn't allow showing remaining tiles count.",
+      "disabled-show-remaining": "Tournament mode: the tiles of the game are not shown.",
       "discarded-tiles": "Discarded tiles",
       "game-tiles": "Game tiles",
       "hidden-tiles-under-hill-plural": "There is no unknown tile under hill. | Don't forget that 1 unknown tile from the list is hidden under a hill. | Don't forget that {count} unknown tiles from the list are hidden under hills.",
@@ -567,10 +593,29 @@
       "tiles-plural": "tiles | tile | tiles"
     },
     "tiles-progress": "Tiles placed",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Accept",
+      "accepted": "All players agreed - the rest of the game has no time limit.",
+      "all-must-accept": "All players must accept it - until then the time limit stays.",
+      "decline": "Decline",
+      "declined": "{name} declined - the time limit stays.",
+      "leave-anyway": "Leave anyway",
+      "leave-detail": "You can propose to play the rest of the game without the time limit. All other players must accept it.",
+      "leave-message": "Your clock keeps running on your turns while you are away, and you can lose on time.",
+      "leave-title": "Game with a time limit",
+      "lost-on-time-already": "A player has already lost on time",
+      "my-proposal": "You proposed to play the rest of the game without the time limit.",
+      "old-app": "Switching to turn-based play is not possible: {names} use an older version of the app.",
+      "propose-and-leave": "Propose turn-based and leave",
+      "propose-question": "Propose to play the rest of the game without the time limit?",
+      "proposal": "{name} proposes to play the rest of the game without the time limit.",
+      "waiting": "Waiting for: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "Not with the AI players of this game",
       "not-available": "AI not available",
       "not-available-hint": "AI players are not available for game setup",
       "not-supported": "The AI does not play",
@@ -629,21 +674,30 @@
     "mechanics": "Mechanics",
     "modifiers": "Modifiers",
     "open-game": {
+      "allow-ai": "Allow AI players",
       "assign-all-players-to-start": "Assign all players to start",
       "hide-remaining-tiles-cheat-sheet": "Hide remaining tiles cheat sheet",
-      "max-players": "Max players (public)",
+      "max-players": "Max players",
       "max-players-no-limit": "No limit",
       "name": "Name",
       "no-ai-in-game": "No AI in game",
       "no-human-player": "No human in game",
       "no-player-in-game": "No player in game",
+      "not-ready": "Not ready",
+      "not-ready-title": "You are ready - click to take it back",
       "options": "Options",
       "public-game": "Public game",
       "randomize-seating-order": "Randomize seating order",
+      "ready": "Ready",
+      "ready-title": "Let the host know you are ready to play",
       "set-game-title": "Set Game Title",
       "share-the-key": "Share the key with other players to let them connect to the game.",
+      "tournament-mode": "Tournament mode",
+      "tournament-mode-hint": "No tile list, no feature and farm hints (majorities), no potential final score",
       "untitled-game": "untitled game",
-      "waiting-for-host-to-start-the-game": "Waiting for host to start the game."
+      "waiting-for-host-to-start-the-game": "Waiting for host to start the game.",
+      "waiting-for-ready": "Waiting for {names} to be ready"
+
     },
     "required-expansion": "Required expansion {expansions}",
     "requires-expansion": "Requires expansion {expansions}",
@@ -892,6 +946,9 @@
       "popular-components": "Most popular components",
       "your-score": "Your score — best {best}, latest {latest}",
 "all-previous-move": 1
+    },
+    "web": {
+      "locked": "Not with the web players of this game"
     }
   },
   "index": {
@@ -914,20 +971,34 @@
       "chat-during-game": "Chat during game",
       "connecting": "Connecting to server…",
       "connected-to": "Connected to {0}",
+      "disconnect-title": "Disconnect from server",
+      "disconnect-message": "You have {count} online game(s) open. Disconnecting will close them.",
+      "disconnect-confirm": "Disconnect and close games",
+      "disconnect-cancel": "Stay connected",
       "game-id": "Game ID",
-      "games-in-progress": "Games in progress",
+      "game-incompatible-version": "This game was created in a different app version. Players with incompatible versions cannot play together - update the app.",
       "game-not-found": "Game not found. Check the game key and try again.",
+      "game-deleted-title": "Game deleted",
+      "game-deleted": "The game was deleted by its creator.",
+      "game-deleted-by": "{name} deleted this game.",
+      "games-in-progress": "Games in progress",
       "incompatible-version-older": "Older version, cannot play together (protocol {version})",
       "incompatible-version-newer": "Newer version, cannot play together (protocol {version})",
       "incompatible-version-unknown": "Unknown version, cannot play together",
       "join-game": "Join game",
       "local-game": "Local game",
       "loading-game-data": "Loading game data…",
-      "max-players-title": "Players (max)",
+      "leave-seats": "Give up my seat",
       "lobby": "Lobby",
+      "max-players-title": "Players (max)",
+      "missing-addons-title": "Missing add-ons",
+      "missing-addons": "This game needs add-ons that are not installed: {names}",
+      "missing-addon-version": "{name} (version {version} or newer)",
       "no-clients": "No one connected",
       "no-public-games": "No public games",
       "no-random-discovery": "it means no random player discovery",
+      "not-in-this-app": "This app has no tiles for: {names}",
+      "not-in-this-app-title": "Game not available here",
       "not-yet-started": "Not yet started",
       "offline": "Offline – not connected to {0}",
       "offline-lobby-hidden": "Connect to the server to see the public lobby and your games in progress.",
@@ -947,12 +1018,7 @@
       "title-fan": "Games hosted on fan-server",
       "title-local": "Games hosted on dev local",
       "welcome": "Welcome, {name}",
-      "you-have-no-game-in-progress": "You have no game in progress.",
-      "disconnect-title": "Disconnect from server",
-      "disconnect-message": "You have {count} online game(s) open. Disconnecting will close them.",
-      "disconnect-confirm": "Disconnect and close games",
-      "disconnect-cancel": "Stay connected",
-      "disconnect-move": 1
+      "you-have-no-game-in-progress": "You have no game in progress."
     },
     "update": {
       "download": "Download",
@@ -993,6 +1059,7 @@
     "playonline-disconnect": "Disconnect",
     "potential-final-score": "Potential Final Score",
     "report-bug": "Report a bug",
+    "propose-turn-based": "Propose Turn-Based Game",
     "resign-game": "Resign Game",
     "rotate": "Rotate",
     "rules": "Rules",

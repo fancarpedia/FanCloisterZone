@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11-ai",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -48,6 +48,7 @@
     "may-deploy": "Pot col·locar",
     "must-remove": "Ha de traure",
     "next": "Següent",
+    "no": "No",
     "open": "Obre",
     "pass": "Passa",
     "play-again": "Juga una altra vegada",
@@ -78,7 +79,8 @@
     "start": "Comença",
     "stop-running": "Para l'execució",
     "undo": "Desfés",
-    "test-runner": "Execució de proves"
+    "test-runner": "Execució de proves",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Xat",
@@ -89,6 +91,29 @@
     "new-message": "Missatge nou",
     "open": "Obre el xat",
     "send": "Envia",
+    "system": {
+      "added": "ha afegit {name}",
+      "changed": "ha canviat {name}",
+      "option-on": "ha activat: {option}",
+      "option-off": "ha desactivat: {option}",
+      "option-value": "ha establert {option}: {value}",
+      "removed": "ha tret {name}",
+      "rule": "ha canviat una regla: {rule}",
+      "set-to": "ha establert {name} a {value}",
+      "setup": "ha canviat la configuració: {changes}",
+      "setup-sets": "expansions",
+      "setup-tiles": "nombre de peces",
+      "setup-elements": "elements del joc",
+      "setup-rules": "regles",
+      "setup-timer": "cronòmetre",
+      "setup-start": "peces inicials",
+      "start": "ha canviat les peces inicials",
+      "timer-set": "ha establert el cronòmetre a {value}",
+      "timer-removed": "ha tret el cronòmetre",
+      "tile": "peça {tile}",
+      "tile-reset": "ha restablert {name} al nombre per defecte",
+      "tiles": "ha canviat el nombre de peces"
+    },
     "take-slot-hint": "Trieu una ranura per a escriure al xat"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "Segur que voleu abandonar? La partida acaba ara mateix i guanyen els altres jugadors.",
       "player-resigned": "{name} ha abandonat la partida.",
+      "resign": "Resign",
       "winner": "Guanya {name}.",
       "you-resigned": "Heu abandonat la partida.",
       "you-win": "Heu guanyat!"
@@ -563,7 +589,7 @@
       "turn-start": "inici del torn"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "La partida fou creada amb l'opció que no permet que es mostri el nombre de peces que queden.",
+      "disabled-show-remaining": "Mode torneig: les peces de la partida no es mostren.",
       "discarded-tiles": "Peces descartades",
       "game-tiles": "Peces de territori de la partida",
       "hidden-tiles-under-hill-plural": "No hi ha cap peça desconeguda a sota d'un turó. | No oblideu que hi ha una peça desconeguda d'aquesta llista a sota d'un turó. | No oblideu que hi ha {count} peces desconegudes d'aquesta llista a sota de turons.",
@@ -572,10 +598,29 @@
       "tiles-plural": "peces | peces | peça"
     },
     "tiles-progress": "Peces col·locades",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Accepta",
+      "accepted": "Tots els jugadors hi estan d'acord - la resta de la partida no té límit de temps.",
+      "all-must-accept": "Tots els jugadors ho han d'acceptar - fins aleshores es manté el límit de temps.",
+      "decline": "Rebutja",
+      "declined": "{name} ho ha rebutjat - es manté el límit de temps.",
+      "leave-anyway": "Surt igualment",
+      "leave-detail": "Podeu proposar jugar la resta de la partida sense límit de temps. Tots els altres jugadors ho han d'acceptar.",
+      "leave-message": "El vostre rellotge continua corrent en els vostres torns mentre no hi sou, i podeu perdre per temps.",
+      "leave-title": "Partida amb límit de temps",
+      "lost-on-time-already": "Un jugador ja ha perdut per temps",
+      "my-proposal": "Heu proposat jugar la resta de la partida sense límit de temps.",
+      "old-app": "No és possible canviar a joc per torns: {names} fan servir una versió antiga de l'aplicació.",
+      "propose-and-leave": "Proposa joc per torns i surt",
+      "propose-question": "Voleu proposar jugar la resta de la partida sense límit de temps?",
+      "proposal": "{name} proposa jugar la resta de la partida sense límit de temps.",
+      "waiting": "S'espera: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "No amb els jugadors IA d'aquesta partida",
       "not-available": "IA no disponible",
       "not-available-hint": "Els jugadors IA no estan disponibles per a aquesta configuració de partida",
       "not-supported": "La IA no juga",
@@ -634,21 +679,29 @@
     "mechanics": "Mecàniques",
     "modifiers": "Modificadors",
     "open-game": {
+      "allow-ai": "Permet jugadors IA",
       "assign-all-players-to-start": "Assigneu tots els jugadors per a començar",
       "hide-remaining-tiles-cheat-sheet": "Amaga la llista de peces que queden per jugar",
-      "max-players": "Màx. jugadors (pública)",
+      "max-players": "Màxim de jugadors",
       "max-players-no-limit": "Sense límit",
       "name": "Nom",
       "no-ai-in-game": "No hi ha IA a la partida",
       "no-human-player": "No hi ha cap humà a la partida",
       "no-player-in-game": "No hi ha jugadors a la partida",
+      "not-ready": "Not ready",
+      "not-ready-title": "Esteu preparat – feu clic per desfer-ho",
       "options": "Opcions",
       "public-game": "Partida pública",
       "randomize-seating-order": "Ordre de jugadors a l'atzar",
+      "ready": "Preparat",
+      "ready-title": "Feu saber a l'amfitrió que esteu preparat per jugar",
       "set-game-title": "Escriviu el nom de la partida",
       "share-the-key": "Compartiu la clau amb els altres jugadors per tal que puguin connectar a la partida.",
+      "tournament-mode": "Mode torneig",
+      "tournament-mode-hint": "Sense llista de peces, sense ajudes de zones i camps (majories), sense puntuació final potencial",
       "untitled-game": "partida sense nom",
-      "waiting-for-host-to-start-the-game": "S'espera que l'amfitrió comenci la partida."
+      "waiting-for-host-to-start-the-game": "S'espera que l'amfitrió comenci la partida.",
+      "waiting-for-ready": "Encara no estan preparats: {names}"
     },
     "required-expansion": "Expansió obligatòria: {expansions}",
     "requires-expansion": "Cal l'expansió {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Components més populars",
       "your-score": "La vostra puntuació — millor {best}, última {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "No amb els jugadors web d'aquesta partida"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Xat durant la partida",
       "connecting": "S'està connectant al servidor…",
       "connected-to": "Connectat a {0}",
+      "disconnect-title": "Desconnecta del servidor",
+      "disconnect-message": "Teniu {count} partides en línia obertes. Si us desconnecteu, es tancaran.",
+      "disconnect-confirm": "Desconnecta i tanca les partides",
+      "disconnect-cancel": "Mantén la connexió",
       "game-id": "ID de la partida",
-      "games-in-progress": "Partides en curs",
+      "game-incompatible-version": "Aquesta partida es va crear amb una altra versió de l'aplicació. Els jugadors amb versions incompatibles no poden jugar junts - actualitzeu l'aplicació.",
       "game-not-found": "No s'ha trobat la partida. Comproveu la clau de la partida i torneu-ho a provar.",
+      "game-deleted-title": "Partida eliminada",
+      "game-deleted": "El creador ha eliminat la partida.",
+      "game-deleted-by": "{name} ha eliminat aquesta partida.",
+      "games-in-progress": "Partides en curs",
       "incompatible-version-older": "Versió més antiga, no podeu jugar junts (protocol {version})",
       "incompatible-version-newer": "Versió més nova, no podeu jugar junts (protocol {version})",
       "incompatible-version-unknown": "Versió desconeguda, no podeu jugar junts",
       "join-game": "Uneix-me a la partida",
       "local-game": "Partida local",
       "loading-game-data": "S'estan carregant les dades de la partida…",
-      "max-players-title": "Jugadors (màx.)",
+      "leave-seats": "Deixa el meu lloc",
       "lobby": "Sala d'espera",
+      "max-players-title": "Jugadors (màx.)",
+      "missing-addons-title": "Falten complements",
+      "missing-addons": "Aquesta partida necessita complements que no estan instal·lats: {names}",
+      "missing-addon-version": "{name} (versió {version} o posterior)",
       "no-clients": "Ningú connectat",
       "no-public-games": "No hi ha partides públiques",
       "no-random-discovery": "això vol dir que no es troben jugadors a l'atzar",
+      "not-in-this-app": "Aquesta aplicació no té peces per a: {names}",
+      "not-in-this-app-title": "Partida no disponible aquí",
       "not-yet-started": "Encara no ha començat",
       "offline": "Fora de línia – no connectat a {0}",
       "offline-lobby-hidden": "Connecteu-vos al servidor per veure la sala pública i les vostres partides en curs.",
@@ -958,10 +1028,6 @@
       "title-local": "Partides allotjades en local de desenvolupament",
       "welcome": "Et donem la benvinguda, {name}",
       "you-have-no-game-in-progress": "No teniu cap partida en curs.",
-      "disconnect-title": "Desconnecta del servidor",
-      "disconnect-message": "Teniu {count} partides en línia obertes. Si us desconnecteu, es tancaran.",
-      "disconnect-confirm": "Desconnecta i tanca les partides",
-      "disconnect-cancel": "Mantén la connexió",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Desconnecta",
     "potential-final-score": "Puntuació final potencial",
     "report-bug": "Informa d'un error",
+    "propose-turn-based": "Proposa partida per torns",
     "resign-game": "Abandonar la partida",
     "rotate": "Gira",
     "rules": "Regles",

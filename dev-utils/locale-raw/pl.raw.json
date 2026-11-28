@@ -48,6 +48,7 @@
     "may-deploy": "Może dodać",
     "must-remove": "Musi usunąć",
     "next": "<span lang="en" dir="ltr" class="mw-content-ltr">Next</span>",
+    "no": "<span lang="en" dir="ltr" class="mw-content-ltr">No</span>",
     "open": "Otwórz",
     "pass": "Pasuj",
     "play-again": "Graj ponownie",
@@ -78,7 +79,8 @@
     "start": "Start",
     "stop-running": "Zatrzymaj",
     "undo": "Cofnij",
-    "test-runner": "Przetestuj"
+    "test-runner": "Przetestuj",
+    "yes": "<span lang="en" dir="ltr" class="mw-content-ltr">Yes</span>"
   },
   "chat": {
     "chat": "Czat",
@@ -89,6 +91,29 @@
     "new-message": "Nowa wiadomość",
     "open": "<span lang="en" dir="ltr" class="mw-content-ltr">Open chat</span>",
     "send": "<span lang="en" dir="ltr" class="mw-content-ltr">Send</span>",
+    "system": {
+      "added": "<span lang="en" dir="ltr" class="mw-content-ltr">added {name}</span>",
+      "changed": "<span lang="en" dir="ltr" class="mw-content-ltr">changed {name}</span>",
+      "option-on": "<span lang="en" dir="ltr" class="mw-content-ltr">turned on: {option}</span>",
+      "option-off": "<span lang="en" dir="ltr" class="mw-content-ltr">turned off: {option}</span>",
+      "option-value": "<span lang="en" dir="ltr" class="mw-content-ltr">set {option}: {value}</span>",
+      "removed": "<span lang="en" dir="ltr" class="mw-content-ltr">removed {name}</span>",
+      "rule": "<span lang="en" dir="ltr" class="mw-content-ltr">changed a rule: {rule}</span>",
+      "set-to": "<span lang="en" dir="ltr" class="mw-content-ltr">set {name} to {value}</span>",
+      "setup": "<span lang="en" dir="ltr" class="mw-content-ltr">changed the setup: {changes}</span>",
+      "setup-sets": "<span lang="en" dir="ltr" class="mw-content-ltr">expansions</span>",
+      "setup-tiles": "<span lang="en" dir="ltr" class="mw-content-ltr">tile counts</span>",
+      "setup-elements": "<span lang="en" dir="ltr" class="mw-content-ltr">game elements</span>",
+      "setup-rules": "<span lang="en" dir="ltr" class="mw-content-ltr">rules</span>",
+      "setup-timer": "<span lang="en" dir="ltr" class="mw-content-ltr">timer</span>",
+      "setup-start": "<span lang="en" dir="ltr" class="mw-content-ltr">starting tiles</span>",
+      "start": "<span lang="en" dir="ltr" class="mw-content-ltr">changed the starting tiles</span>",
+      "timer-set": "<span lang="en" dir="ltr" class="mw-content-ltr">set the timer to {value}</span>",
+      "timer-removed": "<span lang="en" dir="ltr" class="mw-content-ltr">removed the timer</span>",
+      "tile": "<span lang="en" dir="ltr" class="mw-content-ltr">tile {tile}</span>",
+      "tile-reset": "<span lang="en" dir="ltr" class="mw-content-ltr">reset {name} to the default count</span>",
+      "tiles": "<span lang="en" dir="ltr" class="mw-content-ltr">changed the tile counts</span>"
+    },
     "take-slot-hint": "Wybierz miejsce by rozpocząć czat"
   },
   "core-messages": {
@@ -527,6 +552,7 @@
     "resign": {
       "confirm": "<span lang="en" dir="ltr" class="mw-content-ltr">Do you really want to resign? The game ends at once and the other players win.</span>",
       "player-resigned": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} resigned the game.</span>",
+      "resign": "<span lang="en" dir="ltr" class="mw-content-ltr">Resign</span>",
       "winner": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} wins.</span>",
       "you-resigned": "<span lang="en" dir="ltr" class="mw-content-ltr">You resigned the game.</span>",
       "you-win": "<span lang="en" dir="ltr" class="mw-content-ltr">You win!</span>"
@@ -558,7 +584,7 @@
       "turn-start": "start tury"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Gra została stworzona z opcją, która nie pozwala na wyświetlanie liczby pozostałych płytek terenu.",
+      "disabled-show-remaining": "<span lang="en" dir="ltr" class="mw-content-ltr">Tournament mode: the tiles of the game are not shown.</span>",
       "discarded-tiles": "Odrzucone płytki",
       "game-tiles": "Płytki gry",
       "hidden-tiles-under-hill-plural": "Nie ma nieznanych płytek pod wzgórzem. | Nie zapomnij, że {count} nieznana płytka z listy jest ukryta pod wzgórzem. | Nie zapomnij, że {count} nieznane płytki z listy są ukryte pod wzgórzami. | Nie zapomnij, że {count} nieznanych płytek z listy jest ukrytych pod wzgórzami.",
@@ -567,10 +593,29 @@
       "tiles-plural": "płytek | płytka | płytki | płytek"
     },
     "tiles-progress": "<span lang="en" dir="ltr" class="mw-content-ltr">Tiles placed</span>",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "<span lang="en" dir="ltr" class="mw-content-ltr">Accept</span>",
+      "accepted": "<span lang="en" dir="ltr" class="mw-content-ltr">All players agreed - the rest of the game has no time limit.</span>",
+      "all-must-accept": "<span lang="en" dir="ltr" class="mw-content-ltr">All players must accept it - until then the time limit stays.</span>",
+      "decline": "<span lang="en" dir="ltr" class="mw-content-ltr">Decline</span>",
+      "declined": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} declined - the time limit stays.</span>",
+      "leave-anyway": "<span lang="en" dir="ltr" class="mw-content-ltr">Leave anyway</span>",
+      "leave-detail": "<span lang="en" dir="ltr" class="mw-content-ltr">You can propose to play the rest of the game without the time limit. All other players must accept it.</span>",
+      "leave-message": "<span lang="en" dir="ltr" class="mw-content-ltr">Your clock keeps running on your turns while you are away, and you can lose on time.</span>",
+      "leave-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Game with a time limit</span>",
+      "lost-on-time-already": "<span lang="en" dir="ltr" class="mw-content-ltr">A player has already lost on time</span>",
+      "my-proposal": "<span lang="en" dir="ltr" class="mw-content-ltr">You proposed to play the rest of the game without the time limit.</span>",
+      "old-app": "<span lang="en" dir="ltr" class="mw-content-ltr">Switching to turn-based play is not possible: {names} use an older version of the app.</span>",
+      "propose-and-leave": "<span lang="en" dir="ltr" class="mw-content-ltr">Propose turn-based and leave</span>",
+      "propose-question": "<span lang="en" dir="ltr" class="mw-content-ltr">Propose to play the rest of the game without the time limit?</span>",
+      "proposal": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} proposes to play the rest of the game without the time limit.</span>",
+      "waiting": "<span lang="en" dir="ltr" class="mw-content-ltr">Waiting for: {names}</span>"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "<span lang="en" dir="ltr" class="mw-content-ltr">Not with the AI players of this game</span>",
       "not-available": "<span lang="en" dir="ltr" class="mw-content-ltr">AI not available</span>",
       "not-available-hint": "<span lang="en" dir="ltr" class="mw-content-ltr">AI players are not available for game setup</span>",
       "not-supported": "<span lang="en" dir="ltr" class="mw-content-ltr">The AI does not play</span>",
@@ -629,21 +674,30 @@
     "mechanics": "<span lang="en" dir="ltr" class="mw-content-ltr">Mechanics</span>",
     "modifiers": "<span lang="en" dir="ltr" class="mw-content-ltr">Modifiers</span>",
     "open-game": {
+      "allow-ai": "<span lang="en" dir="ltr" class="mw-content-ltr">Allow AI players</span>",
       "assign-all-players-to-start": "Przydziel wszystkich graczy by zacząć",
       "hide-remaining-tiles-cheat-sheet": "Ukryj listę pozostałych płytek",
-      "max-players": "<span lang="en" dir="ltr" class="mw-content-ltr">Max players (public)</span>",
+      "max-players": "<span lang="en" dir="ltr" class="mw-content-ltr">Max players</span>",
       "max-players-no-limit": "<span lang="en" dir="ltr" class="mw-content-ltr">No limit</span>",
       "name": "Nazwa",
       "no-ai-in-game": "Brak AI w grze",
       "no-human-player": "<span lang="en" dir="ltr" class="mw-content-ltr">No human in game</span>",
       "no-player-in-game": "Brak graczy",
+      "not-ready": "<span lang="en" dir="ltr" class="mw-content-ltr">Not ready</span>",
+      "not-ready-title": "<span lang="en" dir="ltr" class="mw-content-ltr">You are ready - click to take it back</span>",
       "options": "Opcje",
       "public-game": "Gra publiczna",
       "randomize-seating-order": "Losowa kolejność miejsc siedzących",
+      "ready": "<span lang="en" dir="ltr" class="mw-content-ltr">Ready</span>",
+      "ready-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Let the host know you are ready to play</span>",
       "set-game-title": "Ustaw nazwe gry",
       "share-the-key": "Podziel się kluczem z innymi graczami, aby umożliwić im połączenie się z grą.",
+      "tournament-mode": "<span lang="en" dir="ltr" class="mw-content-ltr">Tournament mode</span>",
+      "tournament-mode-hint": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile list, no feature and farm hints (majorities), no potential final score</span>",
       "untitled-game": "gra bez nazwy",
-      "waiting-for-host-to-start-the-game": "Czekanie na rozpoczęcie gry przez gospodarza."
+      "waiting-for-host-to-start-the-game": "Czekanie na rozpoczęcie gry przez gospodarza.",
+      "waiting-for-ready": "<span lang="en" dir="ltr" class="mw-content-ltr">Waiting for {names} to be ready</span>"
+
     },
     "required-expansion": "Wymagane rozszerzenie {expansions}",
     "requires-expansion": "Wymaga rozszerzenia {expansions}",
@@ -892,6 +946,9 @@
       "popular-components": "<span lang="en" dir="ltr" class="mw-content-ltr">Most popular components</span>",
       "your-score": "<span lang="en" dir="ltr" class="mw-content-ltr">Your score — best {best}, latest {latest}</span>",
 "all-previous-move": 1
+    },
+    "web": {
+      "locked": "<span lang="en" dir="ltr" class="mw-content-ltr">Not with the web players of this game</span>"
     }
   },
   "index": {
@@ -914,20 +971,34 @@
       "chat-during-game": "Czat podczas gry",
       "connecting": "<span lang="en" dir="ltr" class="mw-content-ltr">Connecting to server…</span>",
       "connected-to": "Połączono z {0}",
+      "disconnect-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Disconnect from server</span>",
+      "disconnect-message": "<span lang="en" dir="ltr" class="mw-content-ltr">You have {count} online game(s) open. Disconnecting will close them.</span>",
+      "disconnect-confirm": "<span lang="en" dir="ltr" class="mw-content-ltr">Disconnect and close games</span>",
+      "disconnect-cancel": "<span lang="en" dir="ltr" class="mw-content-ltr">Stay connected</span>",
       "game-id": "Klucz",
-      "games-in-progress": "Gry w toku",
+      "game-incompatible-version": "<span lang="en" dir="ltr" class="mw-content-ltr">This game was created in a different app version. Players with incompatible versions cannot play together - update the app.</span>",
       "game-not-found": "<span lang="en" dir="ltr" class="mw-content-ltr">Game not found. Check the game key and try again.</span>",
+      "game-deleted-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Game deleted</span>",
+      "game-deleted": "<span lang="en" dir="ltr" class="mw-content-ltr">The game was deleted by its creator.</span>",
+      "game-deleted-by": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} deleted this game.</span>",
+      "games-in-progress": "Gry w toku",
       "incompatible-version-older": "<span lang="en" dir="ltr" class="mw-content-ltr">Older version, cannot play together (protocol {version})</span>",
       "incompatible-version-newer": "<span lang="en" dir="ltr" class="mw-content-ltr">Newer version, cannot play together (protocol {version})</span>",
       "incompatible-version-unknown": "<span lang="en" dir="ltr" class="mw-content-ltr">Unknown version, cannot play together</span>",
       "join-game": "Dołącz do gry",
       "local-game": "<span lang="en" dir="ltr" class="mw-content-ltr">Local game</span>",
       "loading-game-data": "<span lang="en" dir="ltr" class="mw-content-ltr">Loading game data…</span>",
-      "max-players-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Players (max)</span>",
+      "leave-seats": "<span lang="en" dir="ltr" class="mw-content-ltr">Give up my seat</span>",
       "lobby": "Poczekalnia",
+      "max-players-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Players (max)</span>",
+      "missing-addons-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Missing add-ons</span>",
+      "missing-addons": "<span lang="en" dir="ltr" class="mw-content-ltr">This game needs add-ons that are not installed: {names}</span>",
+      "missing-addon-version": "<span lang="en" dir="ltr" class="mw-content-ltr">{name} (version {version} or newer)</span>",
       "no-clients": "<span lang="en" dir="ltr" class="mw-content-ltr">No one connected</span>",
       "no-public-games": "Brak gier publicznych",
       "no-random-discovery": "oznacza to brak możliwości odkrycia przypadkowych graczy",
+      "not-in-this-app": "<span lang="en" dir="ltr" class="mw-content-ltr">This app has no tiles for: {names}</span>",
+      "not-in-this-app-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Game not available here</span>",
       "not-yet-started": "Jeszcze nie rozpoczęto",
       "offline": "<span lang="en" dir="ltr" class="mw-content-ltr">Offline – not connected to {0}</span>",
       "offline-lobby-hidden": "<span lang="en" dir="ltr" class="mw-content-ltr">Connect to the server to see the public lobby and your games in progress.</span>",
@@ -947,12 +1018,7 @@
       "title-fan": "Gry na fanowskim serwerze",
       "title-local": "<span lang="en" dir="ltr" class="mw-content-ltr">Games hosted on dev local</span>",
       "welcome": "<span lang="en" dir="ltr" class="mw-content-ltr">Welcome, {name}</span>",
-      "you-have-no-game-in-progress": "Nie masz żadnej gry w toku.",
-      "disconnect-title": "<span lang="en" dir="ltr" class="mw-content-ltr">Disconnect from server</span>",
-      "disconnect-message": "<span lang="en" dir="ltr" class="mw-content-ltr">You have {count} online game(s) open. Disconnecting will close them.</span>",
-      "disconnect-confirm": "<span lang="en" dir="ltr" class="mw-content-ltr">Disconnect and close games</span>",
-      "disconnect-cancel": "<span lang="en" dir="ltr" class="mw-content-ltr">Stay connected</span>",
-      "disconnect-move": 1
+      "you-have-no-game-in-progress": "Nie masz żadnej gry w toku."
     },
     "update": {
       "download": "Pobierz",
@@ -993,6 +1059,7 @@
     "playonline-disconnect": "Rozłącz",
     "potential-final-score": "<span lang="en" dir="ltr" class="mw-content-ltr">Potential Final Score</span>",
     "report-bug": "Zgłoś błąd",
+    "propose-turn-based": "<span lang="en" dir="ltr" class="mw-content-ltr">Propose Turn-Based Game</span>",
     "resign-game": "<span lang="en" dir="ltr" class="mw-content-ltr">Resign Game</span>",
     "rotate": "Obrócić",
     "rules": "Zasady",

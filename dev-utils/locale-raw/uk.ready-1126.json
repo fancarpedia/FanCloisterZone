@@ -1,0 +1,6 @@
+{
+  "game-setup.open-game.ready": "Готовий",
+  "game-setup.open-game.ready-title": "Повідомте господаря, що ви готові грати",
+  "game-setup.open-game.not-ready-title": "Ви готові — натисніть, щоб скасувати",
+  "game-setup.open-game.waiting-for-ready": "Ще не готові: {names}"
+}

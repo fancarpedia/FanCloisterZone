@@ -1,0 +1,6 @@
+{
+  "game-setup.open-game.ready": "Klaar",
+  "game-setup.open-game.ready-title": "Laat de host weten dat je klaar bent om te spelen",
+  "game-setup.open-game.not-ready-title": "Je bent klaar – klik om het terug te nemen",
+  "game-setup.open-game.waiting-for-ready": "Nog niet klaar: {names}"
+}

@@ -1,0 +1,206 @@
+{
+  "ca": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ],
+  "cs": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ],
+  "de": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ],
+  "es": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ],
+  "fr": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ],
+  "lt": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ],
+  "nl": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ],
+  "pl": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ],
+  "ru": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ],
+  "sk": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ],
+  "sl": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ],
+  "uk": [
+    {
+      "keyPath": "button.yes",
+      "kind": "untranslated",
+      "en": "Yes"
+    },
+    {
+      "keyPath": "game.resign.resign",
+      "kind": "untranslated",
+      "en": "Resign"
+    },
+    {
+      "keyPath": "game-setup.open-game.not-ready",
+      "kind": "untranslated",
+      "en": "Not ready"
+    }
+  ]
+}

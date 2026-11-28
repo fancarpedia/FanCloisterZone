@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11-ai",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -48,6 +48,7 @@
     "may-deploy": "Puede colocar",
     "must-remove": "Debe remover",
     "next": "Siguiente",
+    "no": "No",
     "open": "Abrir",
     "pass": "Pasar",
     "play-again": "Jugar otra vez",
@@ -78,7 +79,8 @@
     "start": "Comenzar",
     "stop-running": "Detener Ejecución",
     "undo": "Deshacer",
-    "test-runner": "Probador"
+    "test-runner": "Probador",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Conversar",
@@ -89,6 +91,29 @@
     "new-message": "Nuevo mensaje",
     "open": "Abrir el chat",
     "send": "Enviar",
+    "system": {
+      "added": "ha añadido {name}",
+      "changed": "ha cambiado {name}",
+      "option-on": "ha activado: {option}",
+      "option-off": "ha desactivado: {option}",
+      "option-value": "ha establecido {option}: {value}",
+      "removed": "ha quitado {name}",
+      "rule": "ha cambiado una regla: {rule}",
+      "set-to": "ha establecido {name} en {value}",
+      "setup": "ha cambiado la configuración: {changes}",
+      "setup-sets": "expansiones",
+      "setup-tiles": "número de losetas",
+      "setup-elements": "elementos del juego",
+      "setup-rules": "reglas",
+      "setup-timer": "temporizador",
+      "setup-start": "losetas de inicio",
+      "start": "ha cambiado las losetas de inicio",
+      "timer-set": "ha establecido el temporizador en {value}",
+      "timer-removed": "ha quitado el temporizador",
+      "tile": "loseta {tile}",
+      "tile-reset": "ha restablecido {name} al número por defecto",
+      "tiles": "ha cambiado el número de losetas"
+    },
     "take-slot-hint": "Selecciona un puesto para iniciar conversación"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "¿Seguro que quieres rendirte? La partida termina al instante y ganan los demás jugadores.",
       "player-resigned": "{name} se ha rendido.",
+      "resign": "Resign",
       "winner": "Gana {name}.",
       "you-resigned": "Te has rendido.",
       "you-win": "¡Has ganado!"
@@ -563,7 +589,7 @@
       "turn-start": "comienzo del turno"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "La partida fue creada con una opción que no permite mostrar el número de losetas restantes.",
+      "disabled-show-remaining": "Modo torneo: las losetas de la partida no se muestran.",
       "discarded-tiles": "Losetas descartadas",
       "game-tiles": "Losetas en la partida",
       "hidden-tiles-under-hill-plural": "No hay ninguna loseta desconocida bajo losetas de colina. | No olvidar que 1 loseta desconocida está oculta bajo una loseta de colina. | No olvidar que {count} losetas desconocidas están ocultas bajo losetas de colina.",
@@ -572,10 +598,29 @@
       "tiles-plural": "losetas | loseta | losetas"
     },
     "tiles-progress": "Losetas colocadas",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Aceptar",
+      "accepted": "Todos los jugadores están de acuerdo - el resto de la partida no tiene límite de tiempo.",
+      "all-must-accept": "Todos los jugadores deben aceptarlo - hasta entonces se mantiene el límite de tiempo.",
+      "decline": "Rechazar",
+      "declined": "{name} lo ha rechazado - se mantiene el límite de tiempo.",
+      "leave-anyway": "Salir de todos modos",
+      "leave-detail": "Puedes proponer jugar el resto de la partida sin límite de tiempo. Todos los demás jugadores deben aceptarlo.",
+      "leave-message": "Tu reloj sigue corriendo en tus turnos mientras no estás, y puedes perder por tiempo.",
+      "leave-title": "Partida con límite de tiempo",
+      "lost-on-time-already": "Un jugador ya ha perdido por tiempo",
+      "my-proposal": "Has propuesto jugar el resto de la partida sin límite de tiempo.",
+      "old-app": "No es posible cambiar a juego por turnos: {names} usan una versión antigua de la aplicación.",
+      "propose-and-leave": "Proponer juego por turnos y salir",
+      "propose-question": "¿Proponer jugar el resto de la partida sin límite de tiempo?",
+      "proposal": "{name} propone jugar el resto de la partida sin límite de tiempo.",
+      "waiting": "Esperando a: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "No con los jugadores IA de esta partida",
       "not-available": "IA no disponible",
       "not-available-hint": "Los jugadores IA no están disponibles para esta configuración de partida",
       "not-supported": "La IA no juega",
@@ -634,21 +679,29 @@
     "mechanics": "Mecánicas",
     "modifiers": "Modificadores",
     "open-game": {
+      "allow-ai": "Permitir jugadores IA",
       "assign-all-players-to-start": "Asignar todos los jugadores a la salida",
       "hide-remaining-tiles-cheat-sheet": "Ocultar referencia con las losetas restantes",
-      "max-players": "Máx. jugadores (pública)",
+      "max-players": "Máximo de jugadores",
       "max-players-no-limit": "Sin límite",
       "name": "Nombre",
       "no-ai-in-game": "Sin IA en partida",
       "no-human-player": "Ningún humano en la partida",
       "no-player-in-game": "Ningún jugador en la partida",
+      "not-ready": "Not ready",
+      "not-ready-title": "Está listo: haga clic para deshacerlo",
       "options": "Opciones",
       "public-game": "Partida pública",
       "randomize-seating-order": "Ordenar los asientos al azar",
+      "ready": "Listo",
+      "ready-title": "Avise al anfitrión de que está listo para jugar",
       "set-game-title": "Establecer título de la partida",
       "share-the-key": "Comparta la clave con otros jugadores para que puedan conectarse a la partida.",
+      "tournament-mode": "Modo torneo",
+      "tournament-mode-hint": "Sin lista de losetas, sin ayudas de zonas y campos (mayorías), sin puntuación final potencial",
       "untitled-game": "partida sin título",
-      "waiting-for-host-to-start-the-game": "Esperando a que el servidor inicie la partida."
+      "waiting-for-host-to-start-the-game": "Esperando a que el servidor inicie la partida.",
+      "waiting-for-ready": "Aún no están listos: {names}"
     },
     "required-expansion": "Se requiere expansión {expansions}",
     "requires-expansion": "Se requiere expansión {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Componentes más populares",
       "your-score": "Tu puntuación — mejor {best}, última {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "No con los jugadores web de esta partida"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Charlar durante la partida",
       "connecting": "Conectando al servidor…",
       "connected-to": "Conectado a {0}",
+      "disconnect-title": "Desconectar del servidor",
+      "disconnect-message": "Tienes {count} partidas en línea abiertas. Al desconectar se cerrarán.",
+      "disconnect-confirm": "Desconectar y cerrar partidas",
+      "disconnect-cancel": "Seguir conectado",
       "game-id": "ID de la partida",
-      "games-in-progress": "Partida en curso",
+      "game-incompatible-version": "Esta partida se creó con otra versión de la aplicación. Los jugadores con versiones incompatibles no pueden jugar juntos - actualiza la aplicación.",
       "game-not-found": "No se ha encontrado la partida. Comprueba la clave de la partida e inténtalo de nuevo.",
+      "game-deleted-title": "Partida eliminada",
+      "game-deleted": "Su creador ha eliminado la partida.",
+      "game-deleted-by": "{name} ha eliminado esta partida.",
+      "games-in-progress": "Partida en curso",
       "incompatible-version-older": "Versión anterior, no se puede jugar juntos (protocolo {version})",
       "incompatible-version-newer": "Versión más reciente, no se puede jugar juntos (protocolo {version})",
       "incompatible-version-unknown": "Versión desconocida, no se puede jugar juntos",
       "join-game": "Unirse a la partida",
       "local-game": "Partida local",
       "loading-game-data": "Cargando los datos de la partida…",
-      "max-players-title": "Jugadores (máx.)",
+      "leave-seats": "Dejar mi puesto",
       "lobby": "Sala de espera",
+      "max-players-title": "Jugadores (máx.)",
+      "missing-addons-title": "Faltan add-ons",
+      "missing-addons": "Esta partida necesita add-ons que no están instalados: {names}",
+      "missing-addon-version": "{name} (versión {version} o posterior)",
       "no-clients": "Nadie conectado",
       "no-public-games": "No hay partidas públicas",
       "no-random-discovery": "significa que no se buscan jugadores al azar",
+      "not-in-this-app": "Esta aplicación no tiene losetas para: {names}",
+      "not-in-this-app-title": "Partida no disponible aquí",
       "not-yet-started": "Sin comenzar",
       "offline": "Sin conexión – no conectado a {0}",
       "offline-lobby-hidden": "Conéctate al servidor para ver la sala pública y tus partidas en curso.",
@@ -958,10 +1028,6 @@
       "title-local": "Partidas alojadas en el dev local",
       "welcome": "Te damos la bienvenida, {name}",
       "you-have-no-game-in-progress": "No hay partidas en curso.",
-      "disconnect-title": "Desconectar del servidor",
-      "disconnect-message": "Tienes {count} partidas en línea abiertas. Al desconectar se cerrarán.",
-      "disconnect-confirm": "Desconectar y cerrar partidas",
-      "disconnect-cancel": "Seguir conectado",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Desconectar",
     "potential-final-score": "Puntuación final potencial",
     "report-bug": "Reporte un error",
+    "propose-turn-based": "Proponer partida por turnos",
     "resign-game": "Rendirse",
     "rotate": "Rotar",
     "rules": "Reglas",

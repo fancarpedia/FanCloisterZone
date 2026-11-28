@@ -1,0 +1,6 @@
+{
+  "game-setup.open-game.ready": "Gotowy",
+  "game-setup.open-game.ready-title": "Daj znać gospodarzowi, że jesteś gotowy do gry",
+  "game-setup.open-game.not-ready-title": "Jesteś gotowy – kliknij, aby to cofnąć",
+  "game-setup.open-game.waiting-for-ready": "Czekanie na gotowość: {names}"
+}

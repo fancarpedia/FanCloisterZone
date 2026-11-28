@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11-ai",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -48,6 +48,7 @@
     "may-deploy": "Może dodać",
     "must-remove": "Musi usunąć",
     "next": "Dalej",
+    "no": "Nie",
     "open": "Otwórz",
     "pass": "Pasuj",
     "play-again": "Graj ponownie",
@@ -78,7 +79,8 @@
     "start": "Start",
     "stop-running": "Zatrzymaj",
     "undo": "Cofnij",
-    "test-runner": "Przetestuj"
+    "test-runner": "Przetestuj",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Czat",
@@ -89,6 +91,29 @@
     "new-message": "Nowa wiadomość",
     "open": "Otwórz czat",
     "send": "Wyślij",
+    "system": {
+      "added": "dodał {name}",
+      "changed": "zmienił {name}",
+      "option-on": "włączył: {option}",
+      "option-off": "wyłączył: {option}",
+      "option-value": "ustawił {option}: {value}",
+      "removed": "usunął {name}",
+      "rule": "zmienił zasadę: {rule}",
+      "set-to": "ustawił {name} na {value}",
+      "setup": "zmienił ustawienia gry: {changes}",
+      "setup-sets": "rozszerzenia",
+      "setup-tiles": "liczby płytek",
+      "setup-elements": "elementy gry",
+      "setup-rules": "zasady",
+      "setup-timer": "minutnik",
+      "setup-start": "płytki startowe",
+      "start": "zmienił płytki startowe",
+      "timer-set": "ustawił minutnik na {value}",
+      "timer-removed": "usunął minutnik",
+      "tile": "płytka {tile}",
+      "tile-reset": "przywrócił {name} do domyślnej liczby",
+      "tiles": "zmienił liczby płytek"
+    },
     "take-slot-hint": "Wybierz miejsce by rozpocząć czat"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "Czy na pewno chcesz się poddać? Gra natychmiast się kończy, a pozostali gracze wygrywają.",
       "player-resigned": "{name} poddał grę.",
+      "resign": "Resign",
       "winner": "Wygrywa {name}.",
       "you-resigned": "Poddałeś grę.",
       "you-win": "Wygrałeś!"
@@ -563,7 +589,7 @@
       "turn-start": "start tury"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Gra została stworzona z opcją, która nie pozwala na wyświetlanie liczby pozostałych płytek terenu.",
+      "disabled-show-remaining": "Tryb turniejowy: płytki gry nie są wyświetlane.",
       "discarded-tiles": "Odrzucone płytki",
       "game-tiles": "Płytki gry",
       "hidden-tiles-under-hill-plural": "Nie ma nieznanych płytek pod wzgórzem. | Nie zapomnij, że {count} nieznana płytka z listy jest ukryta pod wzgórzem. | Nie zapomnij, że {count} nieznane płytki z listy są ukryte pod wzgórzami. | Nie zapomnij, że {count} nieznanych płytek z listy jest ukrytych pod wzgórzami.",
@@ -572,10 +598,29 @@
       "tiles-plural": "płytek | płytka | płytki | płytek"
     },
     "tiles-progress": "Ułożone płytki",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Akceptuj",
+      "accepted": "Wszyscy gracze się zgodzili - reszta gry jest bez limitu czasu.",
+      "all-must-accept": "Wszyscy gracze muszą się zgodzić - do tego czasu limit czasu obowiązuje.",
+      "decline": "Odrzuć",
+      "declined": "{name} odrzucił - limit czasu pozostaje.",
+      "leave-anyway": "Wyjdź mimo to",
+      "leave-detail": "Możesz zaproponować rozegranie reszty gry bez limitu czasu. Wszyscy pozostali gracze muszą się zgodzić.",
+      "leave-message": "Podczas Twojej nieobecności Twój zegar dalej odlicza w Twoich turach i możesz przegrać na czas.",
+      "leave-title": "Gra z limitem czasu",
+      "lost-on-time-already": "Jeden z graczy już przegrał na czas",
+      "my-proposal": "Zaproponowałeś rozegranie reszty gry bez limitu czasu.",
+      "old-app": "Przejście na grę bez limitu czasu nie jest możliwe: {names} używają starszej wersji aplikacji.",
+      "propose-and-leave": "Zaproponuj grę bez limitu i wyjdź",
+      "propose-question": "Zaproponować rozegranie reszty gry bez limitu czasu?",
+      "proposal": "{name} proponuje rozegranie reszty gry bez limitu czasu.",
+      "waiting": "Oczekiwanie na: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "Niedostępne z graczami AI tej gry",
       "not-available": "AI niedostępne",
       "not-available-hint": "Gracze AI nie są dostępni w tej konfiguracji gry",
       "not-supported": "AI nie gra",
@@ -634,21 +679,29 @@
     "mechanics": "Mechaniki",
     "modifiers": "Modyfikatory",
     "open-game": {
+      "allow-ai": "Zezwól na graczy AI",
       "assign-all-players-to-start": "Przydziel wszystkich graczy by zacząć",
       "hide-remaining-tiles-cheat-sheet": "Ukryj listę pozostałych płytek",
-      "max-players": "Maks. graczy (publiczna)",
+      "max-players": "Maks. graczy",
       "max-players-no-limit": "Bez limitu",
       "name": "Nazwa",
       "no-ai-in-game": "Brak AI w grze",
       "no-human-player": "Brak ludzkich graczy",
       "no-player-in-game": "Brak graczy",
+      "not-ready": "Not ready",
+      "not-ready-title": "Jesteś gotowy – kliknij, aby to cofnąć",
       "options": "Opcje",
       "public-game": "Gra publiczna",
       "randomize-seating-order": "Losowa kolejność miejsc siedzących",
+      "ready": "Gotowy",
+      "ready-title": "Daj znać gospodarzowi, że jesteś gotowy do gry",
       "set-game-title": "Ustaw nazwe gry",
       "share-the-key": "Podziel się kluczem z innymi graczami, aby umożliwić im połączenie się z grą.",
+      "tournament-mode": "Tryb turniejowy",
+      "tournament-mode-hint": "Bez listy płytek, bez podpowiedzi obszarów i pól (większości), bez potencjalnego wyniku końcowego",
       "untitled-game": "gra bez nazwy",
-      "waiting-for-host-to-start-the-game": "Czekanie na rozpoczęcie gry przez gospodarza."
+      "waiting-for-host-to-start-the-game": "Czekanie na rozpoczęcie gry przez gospodarza.",
+      "waiting-for-ready": "Czekanie na gotowość: {names}"
     },
     "required-expansion": "Wymagane rozszerzenie {expansions}",
     "requires-expansion": "Wymaga rozszerzenia {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Najpopularniejsze komponenty",
       "your-score": "Twój wynik — najlepszy {best}, ostatni {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "Niedostępne z graczami webowymi tej gry"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Czat podczas gry",
       "connecting": "Łączenie z serwerem…",
       "connected-to": "Połączono z {0}",
+      "disconnect-title": "Rozłącz się z serwerem",
+      "disconnect-message": "Masz otwarte {count} gier online. Rozłączenie je zamknie.",
+      "disconnect-confirm": "Rozłącz i zamknij gry",
+      "disconnect-cancel": "Zostań połączony",
       "game-id": "Klucz",
-      "games-in-progress": "Gry w toku",
+      "game-incompatible-version": "Ta gra została utworzona w innej wersji aplikacji. Gracze z niekompatybilnymi wersjami nie mogą grać razem - zaktualizuj aplikację.",
       "game-not-found": "Nie znaleziono gry. Sprawdź klucz gry i spróbuj ponownie.",
+      "game-deleted-title": "Gra usunięta",
+      "game-deleted": "Gra została usunięta przez jej twórcę.",
+      "game-deleted-by": "{name} usunął tę grę.",
+      "games-in-progress": "Gry w toku",
       "incompatible-version-older": "Starsza wersja, wspólna gra niemożliwa (protokół {version})",
       "incompatible-version-newer": "Nowsza wersja, wspólna gra niemożliwa (protokół {version})",
       "incompatible-version-unknown": "Nieznana wersja, wspólna gra niemożliwa",
       "join-game": "Dołącz do gry",
       "local-game": "Gra lokalna",
       "loading-game-data": "Wczytywanie danych gry…",
-      "max-players-title": "Gracze (maks.)",
+      "leave-seats": "Zwolnij moje miejsce",
       "lobby": "Poczekalnia",
+      "max-players-title": "Gracze (maks.)",
+      "missing-addons-title": "Brakujące dodatki",
+      "missing-addons": "Ta gra wymaga dodatków, które nie są zainstalowane: {names}",
+      "missing-addon-version": "{name} (wersja {version} lub nowsza)",
       "no-clients": "Nikt nie jest połączony",
       "no-public-games": "Brak gier publicznych",
       "no-random-discovery": "oznacza to brak możliwości odkrycia przypadkowych graczy",
+      "not-in-this-app": "Ta aplikacja nie ma płytek dla: {names}",
+      "not-in-this-app-title": "Gra niedostępna tutaj",
       "not-yet-started": "Jeszcze nie rozpoczęto",
       "offline": "Offline – brak połączenia z {0}",
       "offline-lobby-hidden": "Połącz się z serwerem, aby zobaczyć publiczną poczekalnię i swoje trwające gry.",
@@ -958,10 +1028,6 @@
       "title-local": "Gry na lokalnym serwerze dev",
       "welcome": "Witaj, {name}",
       "you-have-no-game-in-progress": "Nie masz żadnej gry w toku.",
-      "disconnect-title": "Rozłącz się z serwerem",
-      "disconnect-message": "Masz otwarte {count} gier online. Rozłączenie je zamknie.",
-      "disconnect-confirm": "Rozłącz i zamknij gry",
-      "disconnect-cancel": "Zostań połączony",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Rozłącz",
     "potential-final-score": "Potencjalny wynik końcowy",
     "report-bug": "Zgłoś błąd",
+    "propose-turn-based": "Zaproponuj grę bez limitu czasu",
     "resign-game": "Poddaj grę",
     "rotate": "Obrócić",
     "rules": "Zasady",

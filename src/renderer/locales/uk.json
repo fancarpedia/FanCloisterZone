@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11-ai",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -48,6 +48,7 @@
     "may-deploy": "Може розмістити",
     "must-remove": "Мусить забрати",
     "next": "Далі",
+    "no": "Ні",
     "open": "Відкрити",
     "pass": "Пропустити",
     "play-again": "Грати знову",
@@ -78,7 +79,8 @@
     "start": "Почати",
     "stop-running": "Зупинити виконання",
     "undo": "Скасувати хід",
-    "test-runner": "Запуск тестів"
+    "test-runner": "Запуск тестів",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Чат",
@@ -89,6 +91,29 @@
     "new-message": "Нове повідомлення",
     "open": "Відкрити чат",
     "send": "Надіслати",
+    "system": {
+      "added": "додав {name}",
+      "changed": "змінив {name}",
+      "option-on": "увімкнув: {option}",
+      "option-off": "вимкнув: {option}",
+      "option-value": "встановив {option}: {value}",
+      "removed": "прибрав {name}",
+      "rule": "змінив правило: {rule}",
+      "set-to": "встановив {name} на {value}",
+      "setup": "змінив налаштування гри: {changes}",
+      "setup-sets": "доповнення",
+      "setup-tiles": "кількість плиток",
+      "setup-elements": "ігрові елементи",
+      "setup-rules": "правила",
+      "setup-timer": "таймер",
+      "setup-start": "початкові плитки",
+      "start": "змінив початкові плитки",
+      "timer-set": "встановив таймер на {value}",
+      "timer-removed": "прибрав таймер",
+      "tile": "плитка {tile}",
+      "tile-reset": "повернув {name} до типової кількості",
+      "tiles": "змінив кількість плиток"
+    },
     "take-slot-hint": "Займіть місце, щоб почати чат"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "Ви справді хочете здатися? Гра одразу закінчиться, і інші гравці переможуть.",
       "player-resigned": "{name} здався.",
+      "resign": "Resign",
       "winner": "Перемагає {name}.",
       "you-resigned": "Ви здалися.",
       "you-win": "Ви перемогли!"
@@ -563,7 +589,7 @@
       "turn-start": "початок ходу"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Гру створено з налаштуванням, що не дозволяє показувати кількість плиток, які залишилися.",
+      "disabled-show-remaining": "Турнірний режим: плитки гри не показуються.",
       "discarded-tiles": "Відкинуті плитки",
       "game-tiles": "Плитки гри",
       "hidden-tiles-under-hill-plural": "Під пагорбом немає невідомих плиток. | Не забувайте, що {count} невідома плитка зі списку схована під пагорбом. | Не забувайте, що {count} невідомі плитки зі списку сховані під пагорбами. | Не забувайте, що {count} невідомих плиток зі списку сховано під пагорбами.",
@@ -572,10 +598,29 @@
       "tiles-plural": "плиток | плитка | плитки | плиток"
     },
     "tiles-progress": "Викладені плитки",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Прийняти",
+      "accepted": "Усі гравці погодилися - решта гри без обмеження часу.",
+      "all-must-accept": "Погодитися мають усі гравці - доти обмеження часу залишається.",
+      "decline": "Відхилити",
+      "declined": "{name} відхилив - обмеження часу залишається.",
+      "leave-anyway": "Усе одно вийти",
+      "leave-detail": "Ви можете запропонувати дограти гру без обмеження часу. Усі інші гравці мають погодитися.",
+      "leave-message": "Поки вас немає, ваш годинник продовжує йти у ваші ходи, і ви можете програти за часом.",
+      "leave-title": "Гра з обмеженням часу",
+      "lost-on-time-already": "Один із гравців уже програв за часом",
+      "my-proposal": "Ви запропонували дограти гру без обмеження часу.",
+      "old-app": "Перехід на гру без обмеження часу неможливий: {names} використовують старішу версію застосунку.",
+      "propose-and-leave": "Запропонувати без обмеження і вийти",
+      "propose-question": "Запропонувати дограти гру без обмеження часу?",
+      "proposal": "{name} пропонує дограти гру без обмеження часу.",
+      "waiting": "Очікування: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "Недоступно з комп'ютерними гравцями цієї гри",
       "not-available": "Комп'ютерний гравець недоступний",
       "not-available-hint": "Комп'ютерні гравці недоступні для цього налаштування гри",
       "not-supported": "Комп'ютерний гравець не грає",
@@ -634,21 +679,29 @@
     "mechanics": "Механіки",
     "modifiers": "Модифікатори",
     "open-game": {
+      "allow-ai": "Дозволити комп'ютерних гравців",
       "assign-all-players-to-start": "Призначте всіх гравців, щоб почати",
       "hide-remaining-tiles-cheat-sheet": "Сховати підказку про плитки, що залишилися",
-      "max-players": "Макс. гравців (публічна)",
+      "max-players": "Макс. гравців",
       "max-players-no-limit": "Без обмеження",
       "name": "Назва",
       "no-ai-in-game": "Без комп’ютерних гравців",
       "no-human-player": "У грі немає людей",
       "no-player-in-game": "У грі немає гравців",
+      "not-ready": "Not ready",
+      "not-ready-title": "Ви готові — натисніть, щоб скасувати",
       "options": "Параметри",
       "public-game": "Публічна гра",
       "randomize-seating-order": "Випадковий порядок розсадження",
+      "ready": "Готовий",
+      "ready-title": "Повідомте господаря, що ви готові грати",
       "set-game-title": "Задати назву гри",
       "share-the-key": "Поділіться ключем з іншими гравцями, щоб вони могли приєднатися до гри.",
+      "tournament-mode": "Турнірний режим",
+      "tournament-mode-hint": "Без списку плиток, без підказок об'єктів і полів (більшості), без можливого підсумкового рахунку",
       "untitled-game": "гра без назви",
-      "waiting-for-host-to-start-the-game": "Очікування, доки господар почне гру."
+      "waiting-for-host-to-start-the-game": "Очікування, доки господар почне гру.",
+      "waiting-for-ready": "Ще не готові: {names}"
     },
     "required-expansion": "Потрібне доповнення {expansions}",
     "requires-expansion": "Потребує доповнення {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Найпопулярніші компоненти",
       "your-score": "Ваш рахунок — найкращий {best}, останній {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "Недоступно з веб-гравцями цієї гри"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Чат під час гри",
       "connecting": "Підключення до сервера…",
       "connected-to": "Підключено до {0}",
+      "disconnect-title": "Відключитися від сервера",
+      "disconnect-message": "У вас відкрито ігор онлайн: {count}. Після відключення вони закриються.",
+      "disconnect-confirm": "Відключитися й закрити ігри",
+      "disconnect-cancel": "Залишитися підключеним",
       "game-id": "ID гри",
-      "games-in-progress": "Ігри, що тривають",
+      "game-incompatible-version": "Цю гру створено в іншій версії застосунку. Гравці з несумісними версіями не можуть грати разом - оновіть застосунок.",
       "game-not-found": "Гру не знайдено. Перевірте ключ гри та спробуйте ще раз.",
+      "game-deleted-title": "Гру видалено",
+      "game-deleted": "Гру видалив її творець.",
+      "game-deleted-by": "{name} видалив цю гру.",
+      "games-in-progress": "Ігри, що тривають",
       "incompatible-version-older": "Старіша версія, спільна гра неможлива (протокол {version})",
       "incompatible-version-newer": "Новіша версія, спільна гра неможлива (протокол {version})",
       "incompatible-version-unknown": "Невідома версія, спільна гра неможлива",
       "join-game": "Приєднатися до гри",
       "local-game": "Локальна гра",
       "loading-game-data": "Завантаження даних гри…",
-      "max-players-title": "Гравці (макс.)",
+      "leave-seats": "Звільнити моє місце",
       "lobby": "Лобі",
+      "max-players-title": "Гравці (макс.)",
+      "missing-addons-title": "Відсутні додатки",
+      "missing-addons": "Для цієї гри потрібні не встановлені додатки: {names}",
+      "missing-addon-version": "{name} (версія {version} або новіша)",
       "no-clients": "Нікого не підключено",
       "no-public-games": "Публічних ігор немає",
       "no-random-discovery": "це означає, що випадкові гравці вас не знайдуть",
+      "not-in-this-app": "У цьому застосунку немає плиток для: {names}",
+      "not-in-this-app-title": "Гра тут недоступна",
       "not-yet-started": "Ще не почалася",
       "offline": "Не в мережі — немає підключення до {0}",
       "offline-lobby-hidden": "Підключіться до сервера, щоб побачити публічне лобі та свої ігри, що тривають.",
@@ -958,10 +1028,6 @@
       "title-local": "Ігри на локальному сервері розробника",
       "welcome": "Ласкаво просимо, {name}",
       "you-have-no-game-in-progress": "У вас немає ігор, що тривають.",
-      "disconnect-title": "Відключитися від сервера",
-      "disconnect-message": "У вас відкрито ігор онлайн: {count}. Після відключення вони закриються.",
-      "disconnect-confirm": "Відключитися й закрити ігри",
-      "disconnect-cancel": "Залишитися підключеним",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Відключитися",
     "potential-final-score": "Можливий підсумковий рахунок",
     "report-bug": "Повідомити про помилку",
+    "propose-turn-based": "Запропонувати гру без обмеження часу",
     "resign-game": "Здатися",
     "rotate": "Повернути",
     "rules": "Правила",

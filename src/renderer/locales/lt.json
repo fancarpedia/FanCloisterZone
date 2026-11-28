@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11-ai",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -48,6 +48,7 @@
     "may-deploy": "Gali padėti",
     "must-remove": "Turi pašalinti",
     "next": "Toliau",
+    "no": "Ne",
     "open": "Atidaryti",
     "pass": "Praleisti",
     "play-again": "Žaisti dar",
@@ -78,7 +79,8 @@
     "start": "Pradėti",
     "stop-running": "Sustabdyti",
     "undo": "Atšaukti",
-    "test-runner": "Išbandyti"
+    "test-runner": "Išbandyti",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Pokalbis",
@@ -89,6 +91,29 @@
     "new-message": "Naujas pranešimas",
     "open": "Atidaryti pokalbį",
     "send": "Siųsti",
+    "system": {
+      "added": "pridėjo {name}",
+      "changed": "pakeitė {name}",
+      "option-on": "įjungė: {option}",
+      "option-off": "išjungė: {option}",
+      "option-value": "nustatė {option}: {value}",
+      "removed": "pašalino {name}",
+      "rule": "pakeitė taisyklę: {rule}",
+      "set-to": "nustatė {name} į {value}",
+      "setup": "pakeitė žaidimo nustatymus: {changes}",
+      "setup-sets": "papildymai",
+      "setup-tiles": "kortelių skaičius",
+      "setup-elements": "žaidimo elementai",
+      "setup-rules": "taisyklės",
+      "setup-timer": "laikmatis",
+      "setup-start": "pradžios kortelės",
+      "start": "pakeitė pradžios korteles",
+      "timer-set": "nustatė laikmatį į {value}",
+      "timer-removed": "pašalino laikmatį",
+      "tile": "kortelė {tile}",
+      "tile-reset": "grąžino {name} į numatytąjį skaičių",
+      "tiles": "pakeitė kortelių skaičių"
+    },
     "take-slot-hint": "Užimkite vietą, kad galėtumėte kalbėtis"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "Ar tikrai norite pasiduoti? Žaidimas iškart baigsis, o kiti žaidėjai laimės.",
       "player-resigned": "{name} pasidavė.",
+      "resign": "Resign",
       "winner": "Laimi {name}.",
       "you-resigned": "Jūs pasidavėte.",
       "you-win": "Jūs laimėjote!"
@@ -563,7 +589,7 @@
       "turn-start": "prasideda ėjimas"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Žaidimas buvo sukurtas naudojant parinktį, kuri neleidžia rodyti likusių kortelių skaičiaus.",
+      "disabled-show-remaining": "Turnyro režimas: žaidimo kortelės nerodomos.",
       "discarded-tiles": "Pašalintos plytelės",
       "game-tiles": "Žaidimo kortelės",
       "hidden-tiles-under-hill-plural": "Po kalva nėra nežinomos kortelės. | Nepamirškite, kad 1 nežinoma kortelė iš sąrašo yra paslėpta po kalva. | Nepamirškite, kad {count} nežinomos kortelės iš sąrašo yra paslėpta po kalva.",
@@ -572,10 +598,29 @@
       "tiles-plural": "kortelės | kortelė | kortelės"
     },
     "tiles-progress": "Padėtos kortelės",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Priimti",
+      "accepted": "Visi žaidėjai sutiko - likusi žaidimo dalis be laiko limito.",
+      "all-must-accept": "Turi sutikti visi žaidėjai - iki tol laiko limitas lieka.",
+      "decline": "Atmesti",
+      "declined": "{name} atmetė - laiko limitas lieka.",
+      "leave-anyway": "Vis tiek išeiti",
+      "leave-detail": "Galite pasiūlyti likusią žaidimo dalį žaisti be laiko limito. Turi sutikti visi kiti žaidėjai.",
+      "leave-message": "Jums nesant, jūsų laikrodis per jūsų ėjimus toliau eina ir galite pralaimėti dėl laiko.",
+      "leave-title": "Žaidimas su laiko limitu",
+      "lost-on-time-already": "Vienas žaidėjas jau pralaimėjo dėl laiko",
+      "my-proposal": "Pasiūlėte likusią žaidimo dalį žaisti be laiko limito.",
+      "old-app": "Pereiti prie žaidimo be laiko limito negalima: {names} naudoja senesnę programos versiją.",
+      "propose-and-leave": "Pasiūlyti be laiko limito ir išeiti",
+      "propose-question": "Pasiūlyti likusią žaidimo dalį žaisti be laiko limito?",
+      "proposal": "{name} siūlo likusią žaidimo dalį žaisti be laiko limito.",
+      "waiting": "Laukiama: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "Negalima su šio žaidimo DI žaidėjais",
       "not-available": "DI negalimas",
       "not-available-hint": "DI žaidėjai negalimi šiai žaidimo sąrankai",
       "not-supported": "DI nežaidžia",
@@ -634,21 +679,29 @@
     "mechanics": "Mechanika",
     "modifiers": "Modifikatoriai",
     "open-game": {
+      "allow-ai": "Leisti DI žaidėjus",
       "assign-all-players-to-start": "Pradėti žaidimą",
       "hide-remaining-tiles-cheat-sheet": "Paslėpti likusių kortelių sąrašą (špargalkę)",
-      "max-players": "Daugiausia žaidėjų (vieša)",
+      "max-players": "Daugiausia žaidėjų",
       "max-players-no-limit": "Be ribos",
       "name": "Vardas",
       "no-ai-in-game": "Nėra DI žaidime",
       "no-human-player": "Žaidime nėra žmogaus",
       "no-player-in-game": "Žaidimė nėra žaidėjų",
+      "not-ready": "Not ready",
+      "not-ready-title": "Esate pasiruošę – spustelėkite, kad atšauktumėte",
       "options": "Nustatymai",
       "public-game": "Viešas žaidimas",
       "randomize-seating-order": "Atsitiktinė žaidėjų tvarka",
+      "ready": "Pasiruošęs",
+      "ready-title": "Praneškite šeimininkui, kad esate pasiruošę žaisti",
       "set-game-title": "Žaidimo pavadinimas",
       "share-the-key": "Pasidalykite raktu su kitais žaidėjais, kad jie galėtų prisijungti prie žaidimo.",
+      "tournament-mode": "Turnyro režimas",
+      "tournament-mode-hint": "Be kortelių sąrašo, be objektų ir laukų užuominų (daugumos), be galimo galutinio rezultato",
       "untitled-game": "Nepavadintas žaidimas",
-      "waiting-for-host-to-start-the-game": "Laukiama, kol šeimininkas pradės žaidimą."
+      "waiting-for-host-to-start-the-game": "Laukiama, kol šeimininkas pradės žaidimą.",
+      "waiting-for-ready": "Dar nepasiruošę: {names}"
     },
     "required-expansion": "Būtinas papildymas {expansions}",
     "requires-expansion": "Reikalingas papildymas {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Populiariausi komponentai",
       "your-score": "Jūsų rezultatas — geriausias {best}, paskutinis {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "Negalima su šio žaidimo žiniatinklio žaidėjais"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Pokalbis žaidimo metu",
       "connecting": "Jungiamasi prie serverio…",
       "connected-to": "Prisijungia prie {0}",
+      "disconnect-title": "Atsijungti nuo serverio",
+      "disconnect-message": "Turite atidarytų žaidimų internete: {count}. Atsijungus jie bus uždaryti.",
+      "disconnect-confirm": "Atsijungti ir uždaryti žaidimus",
+      "disconnect-cancel": "Likti prisijungus",
       "game-id": "Žaidimo ID",
-      "games-in-progress": "Žaidimas jau vyksta",
+      "game-incompatible-version": "Šis žaidimas sukurtas kita programos versija. Žaidėjai su nesuderinamomis versijomis negali žaisti kartu - atnaujinkite programą.",
       "game-not-found": "Žaidimas nerastas. Patikrinkite žaidimo raktą ir bandykite dar kartą.",
+      "game-deleted-title": "Žaidimas ištrintas",
+      "game-deleted": "Žaidimą ištrynė jo kūrėjas.",
+      "game-deleted-by": "{name} ištrynė šį žaidimą.",
+      "games-in-progress": "Žaidimas jau vyksta",
       "incompatible-version-older": "Senesnė versija, žaisti kartu negalima (protokolas {version})",
       "incompatible-version-newer": "Naujesnė versija, žaisti kartu negalima (protokolas {version})",
       "incompatible-version-unknown": "Nežinoma versija, žaisti kartu negalima",
       "join-game": "Prisijungti prie žaidimo",
       "local-game": "Vietinis žaidimas",
       "loading-game-data": "Įkeliami žaidimo duomenys…",
-      "max-players-title": "Žaidėjai (daugiausia)",
+      "leave-seats": "Atlaisvinti mano vietą",
       "lobby": "Laukiamasis",
+      "max-players-title": "Žaidėjai (daugiausia)",
+      "missing-addons-title": "Trūksta priedų",
+      "missing-addons": "Šiam žaidimui reikia neįdiegtų priedų: {names}",
+      "missing-addon-version": "{name} ({version} ar naujesnė versija)",
       "no-clients": "Nėra prisijungusių",
       "no-public-games": "Nėra viešų žaidimų",
       "no-random-discovery": "Tai reiškia jokių atsitiktinių žaidėjų",
+      "not-in-this-app": "Ši programa neturi kortelių: {names}",
+      "not-in-this-app-title": "Žaidimas čia negalimas",
       "not-yet-started": "Dar nepradėta",
       "offline": "Neprisijungta – nėra ryšio su {0}",
       "offline-lobby-hidden": "Prisijunkite prie serverio, kad pamatytumėte viešą Laukiamąjį ir savo vykstančius žaidimus.",
@@ -958,10 +1028,6 @@
       "title-local": "Žaidimai vietiniame kūrėjo serveryje",
       "welcome": "Sveiki, {name}",
       "you-have-no-game-in-progress": "Jūs neturite vykstančio žaidimo",
-      "disconnect-title": "Atsijungti nuo serverio",
-      "disconnect-message": "Turite atidarytų žaidimų internete: {count}. Atsijungus jie bus uždaryti.",
-      "disconnect-confirm": "Atsijungti ir uždaryti žaidimus",
-      "disconnect-cancel": "Likti prisijungus",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Atsijungti",
     "potential-final-score": "Galimas galutinis rezultatas",
     "report-bug": "Pranešti apie klaidą",
+    "propose-turn-based": "Pasiūlyti žaidimą be laiko limito",
     "resign-game": "Pasiduoti",
     "rotate": "Pasukti",
     "rules": "Taisyklės",

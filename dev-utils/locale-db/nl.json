@@ -4,6 +4,11 @@
     "value": "Volgende",
     "source": "manual"
   },
+  "button.no": {
+    "en": "No",
+    "value": "Nee",
+    "source": "manual"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Online spelen op lokale dev-server",
@@ -12,6 +17,11 @@
   "button.show": {
     "en": "Show",
     "value": "Weergeven",
+    "source": "manual"
+  },
+  "button.yes": {
+    "en": "Yespropose-question",
+    "value": "Ja",
     "source": "manual"
   },
   "chat.close": {
@@ -42,6 +52,111 @@
   "chat.send": {
     "en": "Send",
     "value": "Verzenden",
+    "source": "manual"
+  },
+  "chat.system.added": {
+    "en": "added {name}",
+    "value": "heeft {name} toegevoegd",
+    "source": "manual"
+  },
+  "chat.system.changed": {
+    "en": "changed {name}",
+    "value": "heeft {name} gewijzigd",
+    "source": "manual"
+  },
+  "chat.system.option-off": {
+    "en": "turned off: {option}",
+    "value": "heeft uitgeschakeld: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-on": {
+    "en": "turned on: {option}",
+    "value": "heeft ingeschakeld: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-value": {
+    "en": "set {option}: {value}",
+    "value": "heeft {option} ingesteld: {value}",
+    "source": "manual"
+  },
+  "chat.system.removed": {
+    "en": "removed {name}",
+    "value": "heeft {name} verwijderd",
+    "source": "manual"
+  },
+  "chat.system.rule": {
+    "en": "changed a rule: {rule}",
+    "value": "heeft een spelregel gewijzigd: {rule}",
+    "source": "manual"
+  },
+  "chat.system.set-to": {
+    "en": "set {name} to {value}",
+    "value": "heeft {name} op {value} gezet",
+    "source": "manual"
+  },
+  "chat.system.setup": {
+    "en": "changed the setup: {changes}",
+    "value": "heeft de spelinstellingen gewijzigd: {changes}",
+    "source": "manual"
+  },
+  "chat.system.setup-elements": {
+    "en": "game elements",
+    "value": "spelelementen",
+    "source": "manual"
+  },
+  "chat.system.setup-rules": {
+    "en": "rules",
+    "value": "spelregels",
+    "source": "manual"
+  },
+  "chat.system.setup-sets": {
+    "en": "expansions",
+    "value": "uitbreidingen",
+    "source": "manual"
+  },
+  "chat.system.setup-start": {
+    "en": "starting tiles",
+    "value": "starttegels",
+    "source": "manual"
+  },
+  "chat.system.setup-tiles": {
+    "en": "tile counts",
+    "value": "aantallen tegels",
+    "source": "manual"
+  },
+  "chat.system.setup-timer": {
+    "en": "timer",
+    "value": "timer",
+    "source": "manual"
+  },
+  "chat.system.start": {
+    "en": "changed the starting tiles",
+    "value": "heeft de starttegels gewijzigd",
+    "source": "manual"
+  },
+  "chat.system.tile": {
+    "en": "tile {tile}",
+    "value": "tegel {tile}",
+    "source": "manual"
+  },
+  "chat.system.tile-reset": {
+    "en": "reset {name} to the default count",
+    "value": "heeft {name} teruggezet naar het standaardaantal",
+    "source": "manual"
+  },
+  "chat.system.tiles": {
+    "en": "changed the tile counts",
+    "value": "heeft de aantallen tegels gewijzigd",
+    "source": "manual"
+  },
+  "chat.system.timer-removed": {
+    "en": "removed the timer",
+    "value": "heeft de timer verwijderd",
+    "source": "manual"
+  },
+  "chat.system.timer-set": {
+    "en": "set the timer to {value}",
+    "value": "heeft de timer op {value} gezet",
     "source": "manual"
   },
   "core-messages.figures": {
@@ -174,6 +289,11 @@
     "value": "Struiken beëindigen wegen en delen weiden, bloemen in jouw kleur geven +3 punten, de ezel blokkeert voltooiing op zijn tegel en windmolens scoren als ze omringd zijn.",
     "source": "manual"
   },
+  "game-setup.ai.locked": {
+    "en": "Not with the AI players of this game",
+    "value": "Niet met de AI-spelers van dit spel",
+    "source": "manual"
+  },
   "game-setup.ai.not-available": {
     "en": "AI not available",
     "value": "AI niet beschikbaar",
@@ -274,9 +394,14 @@
     "value": "Modificatoren",
     "source": "manual"
   },
+  "game-setup.open-game.allow-ai": {
+    "en": "Allow AI players",
+    "value": "AI-spelers toestaan",
+    "source": "manual"
+  },
   "game-setup.open-game.max-players": {
-    "en": "Max players (public)",
-    "value": "Max. spelers (openbaar)",
+    "en": "Max players",
+    "value": "Max. spelers",
     "source": "manual"
   },
   "game-setup.open-game.max-players-no-limit": {
@@ -287,6 +412,36 @@
   "game-setup.open-game.no-human-player": {
     "en": "No human in game",
     "value": "Er zijn geen menselijke spelers",
+    "source": "manual"
+  },
+  "game-setup.open-game.not-ready-title": {
+    "en": "You are ready - click to take it back",
+    "value": "Je bent klaar – klik om het terug te nemen",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready": {
+    "en": "Ready",
+    "value": "Klaar",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready-title": {
+    "en": "Let the host know you are ready to play",
+    "value": "Laat de host weten dat je klaar bent om te spelen",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode": {
+    "en": "Tournament mode",
+    "value": "Toernooimodus",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode-hint": {
+    "en": "No tile list, no feature and farm hints (majorities), no potential final score",
+    "value": "Geen tegellijst, geen hulp voor gebieden en weiden (meerderheden), geen mogelijke eindscore",
+    "source": "manual"
+  },
+  "game-setup.open-game.waiting-for-ready": {
+    "en": "Waiting for {names} to be ready",
+    "value": "Nog niet klaar: {names}",
     "source": "manual"
   },
   "game-setup.rules.city-description": {
@@ -552,6 +707,11 @@
   "game-setup.variant.your-score": {
     "en": "Your score — best {best}, latest {latest}",
     "value": "Jouw score — beste {best}, laatste {latest}",
+    "source": "manual"
+  },
+  "game-setup.web.locked": {
+    "en": "Not with the web players of this game",
+    "value": "Niet met de webspelers van dit spel",
     "source": "manual"
   },
   "game.action.bards-place-a-note": {
@@ -1044,9 +1204,94 @@
     "value": "betaling",
     "source": "manual"
   },
+  "game.tile-pack-dialog.disabled-show-remaining": {
+    "en": "Tournament mode: the tiles of the game are not shown.",
+    "value": "Toernooimodus: de tegels van het spel worden niet getoond.",
+    "source": "manual"
+  },
   "game.tiles-progress": {
     "en": "Tiles placed",
     "value": "Geplaatste tegels",
+    "source": "manual"
+  },
+  "game.turn-based.accept": {
+    "en": "Accept",
+    "value": "Accepteren",
+    "source": "manual"
+  },
+  "game.turn-based.accepted": {
+    "en": "All players agreed - the rest of the game has no time limit.",
+    "value": "Alle spelers zijn akkoord - de rest van het spel heeft geen tijdslimiet.",
+    "source": "manual"
+  },
+  "game.turn-based.all-must-accept": {
+    "en": "All players must accept it - until then the time limit stays.",
+    "value": "Alle spelers moeten akkoord gaan - tot dan blijft de tijdslimiet.",
+    "source": "manual"
+  },
+  "game.turn-based.decline": {
+    "en": "Decline",
+    "value": "Weigeren",
+    "source": "manual"
+  },
+  "game.turn-based.declined": {
+    "en": "{name} declined - the time limit stays.",
+    "value": "{name} heeft geweigerd - de tijdslimiet blijft.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-anyway": {
+    "en": "Leave anyway",
+    "value": "Toch verlaten",
+    "source": "manual"
+  },
+  "game.turn-based.leave-detail": {
+    "en": "You can propose to play the rest of the game without the time limit. All other players must accept it.",
+    "value": "Je kunt voorstellen de rest van het spel zonder tijdslimiet te spelen. Alle andere spelers moeten akkoord gaan.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-message": {
+    "en": "Your clock keeps running on your turns while you are away, and you can lose on time.",
+    "value": "Je klok blijft in je beurten doorlopen terwijl je weg bent, en je kunt op tijd verliezen.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-title": {
+    "en": "Game with a time limit",
+    "value": "Spel met tijdslimiet",
+    "source": "manual"
+  },
+  "game.turn-based.lost-on-time-already": {
+    "en": "A player has already lost on time",
+    "value": "Een speler heeft al op tijd verloren",
+    "source": "manual"
+  },
+  "game.turn-based.my-proposal": {
+    "en": "You proposed to play the rest of the game without the time limit.",
+    "value": "Je hebt voorgesteld de rest van het spel zonder tijdslimiet te spelen.",
+    "source": "manual"
+  },
+  "game.turn-based.old-app": {
+    "en": "Switching to turn-based play is not possible: {names} use an older version of the app.",
+    "value": "Overschakelen naar spelen zonder tijdslimiet is niet mogelijk: {names} gebruiken een oudere versie van de app.",
+    "source": "manual"
+  },
+  "game.turn-based.proposal": {
+    "en": "{name} proposes to play the rest of the game without the time limit.",
+    "value": "{name} stelt voor de rest van het spel zonder tijdslimiet te spelen.",
+    "source": "manual"
+  },
+  "game.turn-based.propose-and-leave": {
+    "en": "Propose turn-based and leave",
+    "value": "Zonder tijdslimiet voorstellen en verlaten",
+    "source": "manual"
+  },
+  "game.turn-based.propose-question": {
+    "en": "Propose to play the rest of the game without the time limit?",
+    "value": "Voorstellen de rest van het spel zonder tijdslimiet te spelen?",
+    "source": "manual"
+  },
+  "game.turn-based.waiting": {
+    "en": "Waiting for: {names}",
+    "value": "Wachten op: {names}",
     "source": "manual"
   },
   "index.local.new-local-game": {
@@ -1084,6 +1329,26 @@
     "value": "Verbinding met server verbreken",
     "source": "manual"
   },
+  "index.online.game-deleted": {
+    "en": "The game was deleted by its creator.",
+    "value": "Het spel is verwijderd door de maker.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-by": {
+    "en": "{name} deleted this game.",
+    "value": "{name} heeft dit spel verwijderd.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-title": {
+    "en": "Game deleted",
+    "value": "Spel verwijderd",
+    "source": "manual"
+  },
+  "index.online.game-incompatible-version": {
+    "en": "This game was created in a different app version. Players with incompatible versions cannot play together - update the app.",
+    "value": "Dit spel is gemaakt met een andere versie van de app. Spelers met incompatibele versies kunnen niet samen spelen - werk de app bij.",
+    "source": "manual"
+  },
   "index.online.game-not-found": {
     "en": "Game not found. Check the game key and try again.",
     "value": "Spel niet gevonden. Controleer de spelsleutel en probeer het opnieuw.",
@@ -1104,6 +1369,11 @@
     "value": "Onbekende versie, samen spelen niet mogelijk",
     "source": "manual"
   },
+  "index.online.leave-seats": {
+    "en": "Give up my seat",
+    "value": "Mijn plaats vrijgeven",
+    "source": "manual"
+  },
   "index.online.loading-game-data": {
     "en": "Loading game data…",
     "value": "Spelgegevens worden geladen…",
@@ -1119,9 +1389,34 @@
     "value": "Spelers (max.)",
     "source": "manual"
   },
+  "index.online.missing-addon-version": {
+    "en": "{name} (version {version} or newer)",
+    "value": "{name} (versie {version} of nieuwer)",
+    "source": "manual"
+  },
+  "index.online.missing-addons": {
+    "en": "This game needs add-ons that are not installed: {names}",
+    "value": "Dit spel heeft add-ons nodig die niet geïnstalleerd zijn: {names}",
+    "source": "manual"
+  },
+  "index.online.missing-addons-title": {
+    "en": "Missing add-ons",
+    "value": "Ontbrekende add-ons",
+    "source": "manual"
+  },
   "index.online.no-clients": {
     "en": "No one connected",
     "value": "Niemand verbonden",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app": {
+    "en": "This app has no tiles for: {names}",
+    "value": "Deze app heeft geen tegels voor: {names}",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app-title": {
+    "en": "Game not available here",
+    "value": "Spel hier niet beschikbaar",
     "source": "manual"
   },
   "index.online.offline": {
@@ -1197,6 +1492,11 @@
   "menu.potential-final-score": {
     "en": "Potential Final Score",
     "value": "Mogelijke eindscore",
+    "source": "manual"
+  },
+  "menu.propose-turn-based": {
+    "en": "Propose Turn-Based Game",
+    "value": "Spel zonder tijdslimiet voorstellen",
     "source": "manual"
   },
   "menu.resign-game": {

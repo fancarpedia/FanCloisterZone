@@ -1,7 +1,122 @@
 {
+  "button.no": {
+    "en": "No",
+    "value": "Non",
+    "source": "manual"
+  },
+  "button.yes": {
+    "en": "Yespropose-question",
+    "value": "Oui",
+    "source": "manual"
+  },
   "chat.game-chat": {
     "en": "Game chat",
     "value": "Discussion de la partie",
+    "source": "manual"
+  },
+  "chat.system.added": {
+    "en": "added {name}",
+    "value": "a ajouté {name}",
+    "source": "manual"
+  },
+  "chat.system.changed": {
+    "en": "changed {name}",
+    "value": "a modifié {name}",
+    "source": "manual"
+  },
+  "chat.system.option-off": {
+    "en": "turned off: {option}",
+    "value": "a désactivé : {option}",
+    "source": "manual"
+  },
+  "chat.system.option-on": {
+    "en": "turned on: {option}",
+    "value": "a activé : {option}",
+    "source": "manual"
+  },
+  "chat.system.option-value": {
+    "en": "set {option}: {value}",
+    "value": "a réglé {option} : {value}",
+    "source": "manual"
+  },
+  "chat.system.removed": {
+    "en": "removed {name}",
+    "value": "a retiré {name}",
+    "source": "manual"
+  },
+  "chat.system.rule": {
+    "en": "changed a rule: {rule}",
+    "value": "a modifié une règle : {rule}",
+    "source": "manual"
+  },
+  "chat.system.set-to": {
+    "en": "set {name} to {value}",
+    "value": "a réglé {name} sur {value}",
+    "source": "manual"
+  },
+  "chat.system.setup": {
+    "en": "changed the setup: {changes}",
+    "value": "a modifié la configuration : {changes}",
+    "source": "manual"
+  },
+  "chat.system.setup-elements": {
+    "en": "game elements",
+    "value": "éléments de jeu",
+    "source": "manual"
+  },
+  "chat.system.setup-rules": {
+    "en": "rules",
+    "value": "règles",
+    "source": "manual"
+  },
+  "chat.system.setup-sets": {
+    "en": "expansions",
+    "value": "extensions",
+    "source": "manual"
+  },
+  "chat.system.setup-start": {
+    "en": "starting tiles",
+    "value": "tuiles de départ",
+    "source": "manual"
+  },
+  "chat.system.setup-tiles": {
+    "en": "tile counts",
+    "value": "nombre de tuiles",
+    "source": "manual"
+  },
+  "chat.system.setup-timer": {
+    "en": "timer",
+    "value": "minuteur",
+    "source": "manual"
+  },
+  "chat.system.start": {
+    "en": "changed the starting tiles",
+    "value": "a modifié les tuiles de départ",
+    "source": "manual"
+  },
+  "chat.system.tile": {
+    "en": "tile {tile}",
+    "value": "tuile {tile}",
+    "source": "manual"
+  },
+  "chat.system.tile-reset": {
+    "en": "reset {name} to the default count",
+    "value": "a remis {name} au nombre par défaut",
+    "source": "manual"
+  },
+  "chat.system.tiles": {
+    "en": "changed the tile counts",
+    "value": "a modifié le nombre de tuiles",
+    "source": "manual"
+  },
+  "chat.system.timer-removed": {
+    "en": "removed the timer",
+    "value": "a retiré le minuteur",
+    "source": "manual"
+  },
+  "chat.system.timer-set": {
+    "en": "set the timer to {value}",
+    "value": "a réglé le minuteur sur {value}",
     "source": "manual"
   },
   "core-messages.figures": {
@@ -74,6 +189,11 @@
     "value": "Les buissons ferment les routes et divisent les prés, vos fleurs rapportent +3 points, l'âne bloque l'achèvement sur sa tuile et les moulins entourés marquent des points.",
     "source": "manual"
   },
+  "game-setup.ai.locked": {
+    "en": "Not with the AI players of this game",
+    "value": "Pas avec les joueurs IA de cette partie",
+    "source": "manual"
+  },
   "game-setup.ai.not-available": {
     "en": "AI not available",
     "value": "IA non disponible",
@@ -139,9 +259,49 @@
     "value": "Modificateurs",
     "source": "manual"
   },
+  "game-setup.open-game.allow-ai": {
+    "en": "Allow AI players",
+    "value": "Autoriser les joueurs IA",
+    "source": "manual"
+  },
+  "game-setup.open-game.max-players": {
+    "en": "Max players",
+    "value": "Joueurs max.",
+    "source": "manual"
+  },
   "game-setup.open-game.no-human-player": {
     "en": "No human in game",
     "value": "Aucun humain en jeu",
+    "source": "manual"
+  },
+  "game-setup.open-game.not-ready-title": {
+    "en": "You are ready - click to take it back",
+    "value": "Vous êtes prêt – cliquez pour annuler",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready": {
+    "en": "Ready",
+    "value": "Prêt",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready-title": {
+    "en": "Let the host know you are ready to play",
+    "value": "Indiquez à l’hôte que vous êtes prêt à jouer",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode": {
+    "en": "Tournament mode",
+    "value": "Mode tournoi",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode-hint": {
+    "en": "No tile list, no feature and farm hints (majorities), no potential final score",
+    "value": "Pas de liste des tuiles, pas d'aide pour les zones et les prés (majorités), pas de score final potentiel",
+    "source": "manual"
+  },
+  "game-setup.open-game.waiting-for-ready": {
+    "en": "Waiting for {names} to be ready",
+    "value": "Pas encore prêts : {names}",
     "source": "manual"
   },
   "game-setup.rules.city-description": {
@@ -257,6 +417,11 @@
   "game-setup.variant.black-fairy-placement.on-tile": {
     "en": "on a tile",
     "value": "est déplacée sur une tuile",
+    "source": "manual"
+  },
+  "game-setup.web.locked": {
+    "en": "Not with the web players of this game",
+    "value": "Pas avec les joueurs web de cette partie",
     "source": "manual"
   },
   "game.action.bards-place-a-note": {
@@ -644,6 +809,91 @@
     "value": "Loup",
     "source": "manual"
   },
+  "game.tile-pack-dialog.disabled-show-remaining": {
+    "en": "Tournament mode: the tiles of the game are not shown.",
+    "value": "Mode tournoi : les tuiles de la partie ne sont pas affichées.",
+    "source": "manual"
+  },
+  "game.turn-based.accept": {
+    "en": "Accept",
+    "value": "Accepter",
+    "source": "manual"
+  },
+  "game.turn-based.accepted": {
+    "en": "All players agreed - the rest of the game has no time limit.",
+    "value": "Tous les joueurs sont d'accord - le reste de la partie n'a pas de limite de temps.",
+    "source": "manual"
+  },
+  "game.turn-based.all-must-accept": {
+    "en": "All players must accept it - until then the time limit stays.",
+    "value": "Tous les joueurs doivent l'accepter - d'ici là, la limite de temps reste.",
+    "source": "manual"
+  },
+  "game.turn-based.decline": {
+    "en": "Decline",
+    "value": "Refuser",
+    "source": "manual"
+  },
+  "game.turn-based.declined": {
+    "en": "{name} declined - the time limit stays.",
+    "value": "{name} a refusé - la limite de temps reste.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-anyway": {
+    "en": "Leave anyway",
+    "value": "Quitter quand même",
+    "source": "manual"
+  },
+  "game.turn-based.leave-detail": {
+    "en": "You can propose to play the rest of the game without the time limit. All other players must accept it.",
+    "value": "Vous pouvez proposer de jouer le reste de la partie sans limite de temps. Tous les autres joueurs doivent l'accepter.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-message": {
+    "en": "Your clock keeps running on your turns while you are away, and you can lose on time.",
+    "value": "Votre horloge continue de tourner pendant vos tours en votre absence, et vous pouvez perdre au temps.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-title": {
+    "en": "Game with a time limit",
+    "value": "Partie avec limite de temps",
+    "source": "manual"
+  },
+  "game.turn-based.lost-on-time-already": {
+    "en": "A player has already lost on time",
+    "value": "Un joueur a déjà perdu au temps",
+    "source": "manual"
+  },
+  "game.turn-based.my-proposal": {
+    "en": "You proposed to play the rest of the game without the time limit.",
+    "value": "Vous avez proposé de jouer le reste de la partie sans limite de temps.",
+    "source": "manual"
+  },
+  "game.turn-based.old-app": {
+    "en": "Switching to turn-based play is not possible: {names} use an older version of the app.",
+    "value": "Le passage au jeu sans limite de temps est impossible : {names} utilisent une ancienne version de l'application.",
+    "source": "manual"
+  },
+  "game.turn-based.proposal": {
+    "en": "{name} proposes to play the rest of the game without the time limit.",
+    "value": "{name} propose de jouer le reste de la partie sans limite de temps.",
+    "source": "manual"
+  },
+  "game.turn-based.propose-and-leave": {
+    "en": "Propose turn-based and leave",
+    "value": "Proposer sans limite de temps et quitter",
+    "source": "manual"
+  },
+  "game.turn-based.propose-question": {
+    "en": "Propose to play the rest of the game without the time limit?",
+    "value": "Proposer de jouer le reste de la partie sans limite de temps ?",
+    "source": "manual"
+  },
+  "game.turn-based.waiting": {
+    "en": "Waiting for: {names}",
+    "value": "En attente de : {names}",
+    "source": "manual"
+  },
   "index.local.new-local-game": {
     "en": "New local game",
     "value": "Nouvelle partie locale",
@@ -652,6 +902,26 @@
   "index.local.resign-game": {
     "en": "Resign game",
     "value": "Abandonner la partie",
+    "source": "manual"
+  },
+  "index.online.game-deleted": {
+    "en": "The game was deleted by its creator.",
+    "value": "La partie a été supprimée par son créateur.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-by": {
+    "en": "{name} deleted this game.",
+    "value": "{name} a supprimé cette partie.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-title": {
+    "en": "Game deleted",
+    "value": "Partie supprimée",
+    "source": "manual"
+  },
+  "index.online.game-incompatible-version": {
+    "en": "This game was created in a different app version. Players with incompatible versions cannot play together - update the app.",
+    "value": "Cette partie a été créée avec une autre version de l'application. Les joueurs aux versions incompatibles ne peuvent pas jouer ensemble - mettez l'application à jour.",
     "source": "manual"
   },
   "index.online.game-not-found": {
@@ -674,6 +944,36 @@
     "value": "Version inconnue, impossible de jouer ensemble",
     "source": "manual"
   },
+  "index.online.leave-seats": {
+    "en": "Give up my seat",
+    "value": "Libérer ma place",
+    "source": "manual"
+  },
+  "index.online.missing-addon-version": {
+    "en": "{name} (version {version} or newer)",
+    "value": "{name} (version {version} ou plus récente)",
+    "source": "manual"
+  },
+  "index.online.missing-addons": {
+    "en": "This game needs add-ons that are not installed: {names}",
+    "value": "Cette partie nécessite des modules complémentaires non installés : {names}",
+    "source": "manual"
+  },
+  "index.online.missing-addons-title": {
+    "en": "Missing add-ons",
+    "value": "Modules complémentaires manquants",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app": {
+    "en": "This app has no tiles for: {names}",
+    "value": "Cette application n'a pas de tuiles pour : {names}",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app-title": {
+    "en": "Game not available here",
+    "value": "Partie non disponible ici",
+    "source": "manual"
+  },
   "index.online.welcome": {
     "en": "Welcome, {name}",
     "value": "Bienvenue, {name}",
@@ -687,6 +987,11 @@
   "menu.new-local-game": {
     "en": "New local game",
     "value": "Nouvelle partie locale",
+    "source": "manual"
+  },
+  "menu.propose-turn-based": {
+    "en": "Propose Turn-Based Game",
+    "value": "Proposer une partie sans limite de temps",
     "source": "manual"
   },
   "menu.resign-game": {

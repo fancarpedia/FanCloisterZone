@@ -9,6 +9,11 @@
     "value": "Toliau",
     "source": "manual"
   },
+  "button.no": {
+    "en": "No",
+    "value": "Ne",
+    "source": "manual"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Žaisti internete vietiniame kūrėjo serveryje",
@@ -17,6 +22,11 @@
   "button.show": {
     "en": "Show",
     "value": "Rodyti",
+    "source": "manual"
+  },
+  "button.yes": {
+    "en": "Yespropose-question",
+    "value": "Taip",
     "source": "manual"
   },
   "chat.chat": {
@@ -52,6 +62,111 @@
   "chat.send": {
     "en": "Send",
     "value": "Siųsti",
+    "source": "manual"
+  },
+  "chat.system.added": {
+    "en": "added {name}",
+    "value": "pridėjo {name}",
+    "source": "manual"
+  },
+  "chat.system.changed": {
+    "en": "changed {name}",
+    "value": "pakeitė {name}",
+    "source": "manual"
+  },
+  "chat.system.option-off": {
+    "en": "turned off: {option}",
+    "value": "išjungė: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-on": {
+    "en": "turned on: {option}",
+    "value": "įjungė: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-value": {
+    "en": "set {option}: {value}",
+    "value": "nustatė {option}: {value}",
+    "source": "manual"
+  },
+  "chat.system.removed": {
+    "en": "removed {name}",
+    "value": "pašalino {name}",
+    "source": "manual"
+  },
+  "chat.system.rule": {
+    "en": "changed a rule: {rule}",
+    "value": "pakeitė taisyklę: {rule}",
+    "source": "manual"
+  },
+  "chat.system.set-to": {
+    "en": "set {name} to {value}",
+    "value": "nustatė {name} į {value}",
+    "source": "manual"
+  },
+  "chat.system.setup": {
+    "en": "changed the setup: {changes}",
+    "value": "pakeitė žaidimo nustatymus: {changes}",
+    "source": "manual"
+  },
+  "chat.system.setup-elements": {
+    "en": "game elements",
+    "value": "žaidimo elementai",
+    "source": "manual"
+  },
+  "chat.system.setup-rules": {
+    "en": "rules",
+    "value": "taisyklės",
+    "source": "manual"
+  },
+  "chat.system.setup-sets": {
+    "en": "expansions",
+    "value": "papildymai",
+    "source": "manual"
+  },
+  "chat.system.setup-start": {
+    "en": "starting tiles",
+    "value": "pradžios kortelės",
+    "source": "manual"
+  },
+  "chat.system.setup-tiles": {
+    "en": "tile counts",
+    "value": "kortelių skaičius",
+    "source": "manual"
+  },
+  "chat.system.setup-timer": {
+    "en": "timer",
+    "value": "laikmatis",
+    "source": "manual"
+  },
+  "chat.system.start": {
+    "en": "changed the starting tiles",
+    "value": "pakeitė pradžios korteles",
+    "source": "manual"
+  },
+  "chat.system.tile": {
+    "en": "tile {tile}",
+    "value": "kortelė {tile}",
+    "source": "manual"
+  },
+  "chat.system.tile-reset": {
+    "en": "reset {name} to the default count",
+    "value": "grąžino {name} į numatytąjį skaičių",
+    "source": "manual"
+  },
+  "chat.system.tiles": {
+    "en": "changed the tile counts",
+    "value": "pakeitė kortelių skaičių",
+    "source": "manual"
+  },
+  "chat.system.timer-removed": {
+    "en": "removed the timer",
+    "value": "pašalino laikmatį",
+    "source": "manual"
+  },
+  "chat.system.timer-set": {
+    "en": "set the timer to {value}",
+    "value": "nustatė laikmatį į {value}",
     "source": "manual"
   },
   "chat.take-slot-hint": {
@@ -299,6 +414,11 @@
     "value": "Testų scenarijai",
     "source": "manual"
   },
+  "game-setup.ai.locked": {
+    "en": "Not with the AI players of this game",
+    "value": "Negalima su šio žaidimo DI žaidėjais",
+    "source": "manual"
+  },
   "game-setup.ai.not-available": {
     "en": "AI not available",
     "value": "DI negalimas",
@@ -409,9 +529,14 @@
     "value": "Modifikatoriai",
     "source": "manual"
   },
+  "game-setup.open-game.allow-ai": {
+    "en": "Allow AI players",
+    "value": "Leisti DI žaidėjus",
+    "source": "manual"
+  },
   "game-setup.open-game.max-players": {
-    "en": "Max players (public)",
-    "value": "Daugiausia žaidėjų (vieša)",
+    "en": "Max players",
+    "value": "Daugiausia žaidėjų",
     "source": "manual"
   },
   "game-setup.open-game.max-players-no-limit": {
@@ -422,6 +547,36 @@
   "game-setup.open-game.no-human-player": {
     "en": "No human in game",
     "value": "Žaidime nėra žmogaus",
+    "source": "manual"
+  },
+  "game-setup.open-game.not-ready-title": {
+    "en": "You are ready - click to take it back",
+    "value": "Esate pasiruošę – spustelėkite, kad atšauktumėte",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready": {
+    "en": "Ready",
+    "value": "Pasiruošęs",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready-title": {
+    "en": "Let the host know you are ready to play",
+    "value": "Praneškite šeimininkui, kad esate pasiruošę žaisti",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode": {
+    "en": "Tournament mode",
+    "value": "Turnyro režimas",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode-hint": {
+    "en": "No tile list, no feature and farm hints (majorities), no potential final score",
+    "value": "Be kortelių sąrašo, be objektų ir laukų užuominų (daugumos), be galimo galutinio rezultato",
+    "source": "manual"
+  },
+  "game-setup.open-game.waiting-for-ready": {
+    "en": "Waiting for {names} to be ready",
+    "value": "Dar nepasiruošę: {names}",
     "source": "manual"
   },
   "game-setup.required-expansion": {
@@ -712,6 +867,11 @@
   "game-setup.variant.your-score": {
     "en": "Your score — best {best}, latest {latest}",
     "value": "Jūsų rezultatas — geriausias {best}, paskutinis {latest}",
+    "source": "manual"
+  },
+  "game-setup.web.locked": {
+    "en": "Not with the web players of this game",
+    "value": "Negalima su šio žaidimo žiniatinklio žaidėjais",
     "source": "manual"
   },
   "game.action.bards-place-a-note": {
@@ -1224,9 +1384,94 @@
     "value": "išmoka",
     "source": "manual"
   },
+  "game.tile-pack-dialog.disabled-show-remaining": {
+    "en": "Tournament mode: the tiles of the game are not shown.",
+    "value": "Turnyro režimas: žaidimo kortelės nerodomos.",
+    "source": "manual"
+  },
   "game.tiles-progress": {
     "en": "Tiles placed",
     "value": "Padėtos kortelės",
+    "source": "manual"
+  },
+  "game.turn-based.accept": {
+    "en": "Accept",
+    "value": "Priimti",
+    "source": "manual"
+  },
+  "game.turn-based.accepted": {
+    "en": "All players agreed - the rest of the game has no time limit.",
+    "value": "Visi žaidėjai sutiko - likusi žaidimo dalis be laiko limito.",
+    "source": "manual"
+  },
+  "game.turn-based.all-must-accept": {
+    "en": "All players must accept it - until then the time limit stays.",
+    "value": "Turi sutikti visi žaidėjai - iki tol laiko limitas lieka.",
+    "source": "manual"
+  },
+  "game.turn-based.decline": {
+    "en": "Decline",
+    "value": "Atmesti",
+    "source": "manual"
+  },
+  "game.turn-based.declined": {
+    "en": "{name} declined - the time limit stays.",
+    "value": "{name} atmetė - laiko limitas lieka.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-anyway": {
+    "en": "Leave anyway",
+    "value": "Vis tiek išeiti",
+    "source": "manual"
+  },
+  "game.turn-based.leave-detail": {
+    "en": "You can propose to play the rest of the game without the time limit. All other players must accept it.",
+    "value": "Galite pasiūlyti likusią žaidimo dalį žaisti be laiko limito. Turi sutikti visi kiti žaidėjai.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-message": {
+    "en": "Your clock keeps running on your turns while you are away, and you can lose on time.",
+    "value": "Jums nesant, jūsų laikrodis per jūsų ėjimus toliau eina ir galite pralaimėti dėl laiko.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-title": {
+    "en": "Game with a time limit",
+    "value": "Žaidimas su laiko limitu",
+    "source": "manual"
+  },
+  "game.turn-based.lost-on-time-already": {
+    "en": "A player has already lost on time",
+    "value": "Vienas žaidėjas jau pralaimėjo dėl laiko",
+    "source": "manual"
+  },
+  "game.turn-based.my-proposal": {
+    "en": "You proposed to play the rest of the game without the time limit.",
+    "value": "Pasiūlėte likusią žaidimo dalį žaisti be laiko limito.",
+    "source": "manual"
+  },
+  "game.turn-based.old-app": {
+    "en": "Switching to turn-based play is not possible: {names} use an older version of the app.",
+    "value": "Pereiti prie žaidimo be laiko limito negalima: {names} naudoja senesnę programos versiją.",
+    "source": "manual"
+  },
+  "game.turn-based.proposal": {
+    "en": "{name} proposes to play the rest of the game without the time limit.",
+    "value": "{name} siūlo likusią žaidimo dalį žaisti be laiko limito.",
+    "source": "manual"
+  },
+  "game.turn-based.propose-and-leave": {
+    "en": "Propose turn-based and leave",
+    "value": "Pasiūlyti be laiko limito ir išeiti",
+    "source": "manual"
+  },
+  "game.turn-based.propose-question": {
+    "en": "Propose to play the rest of the game without the time limit?",
+    "value": "Pasiūlyti likusią žaidimo dalį žaisti be laiko limito?",
+    "source": "manual"
+  },
+  "game.turn-based.waiting": {
+    "en": "Waiting for: {names}",
+    "value": "Laukiama: {names}",
     "source": "manual"
   },
   "index.local.new-local-game": {
@@ -1264,6 +1509,26 @@
     "value": "Atsijungti nuo serverio",
     "source": "manual"
   },
+  "index.online.game-deleted": {
+    "en": "The game was deleted by its creator.",
+    "value": "Žaidimą ištrynė jo kūrėjas.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-by": {
+    "en": "{name} deleted this game.",
+    "value": "{name} ištrynė šį žaidimą.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-title": {
+    "en": "Game deleted",
+    "value": "Žaidimas ištrintas",
+    "source": "manual"
+  },
+  "index.online.game-incompatible-version": {
+    "en": "This game was created in a different app version. Players with incompatible versions cannot play together - update the app.",
+    "value": "Šis žaidimas sukurtas kita programos versija. Žaidėjai su nesuderinamomis versijomis negali žaisti kartu - atnaujinkite programą.",
+    "source": "manual"
+  },
   "index.online.game-not-found": {
     "en": "Game not found. Check the game key and try again.",
     "value": "Žaidimas nerastas. Patikrinkite žaidimo raktą ir bandykite dar kartą.",
@@ -1284,6 +1549,11 @@
     "value": "Nežinoma versija, žaisti kartu negalima",
     "source": "manual"
   },
+  "index.online.leave-seats": {
+    "en": "Give up my seat",
+    "value": "Atlaisvinti mano vietą",
+    "source": "manual"
+  },
   "index.online.loading-game-data": {
     "en": "Loading game data…",
     "value": "Įkeliami žaidimo duomenys…",
@@ -1299,9 +1569,34 @@
     "value": "Žaidėjai (daugiausia)",
     "source": "manual"
   },
+  "index.online.missing-addon-version": {
+    "en": "{name} (version {version} or newer)",
+    "value": "{name} ({version} ar naujesnė versija)",
+    "source": "manual"
+  },
+  "index.online.missing-addons": {
+    "en": "This game needs add-ons that are not installed: {names}",
+    "value": "Šiam žaidimui reikia neįdiegtų priedų: {names}",
+    "source": "manual"
+  },
+  "index.online.missing-addons-title": {
+    "en": "Missing add-ons",
+    "value": "Trūksta priedų",
+    "source": "manual"
+  },
   "index.online.no-clients": {
     "en": "No one connected",
     "value": "Nėra prisijungusių",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app": {
+    "en": "This app has no tiles for: {names}",
+    "value": "Ši programa neturi kortelių: {names}",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app-title": {
+    "en": "Game not available here",
+    "value": "Žaidimas čia negalimas",
     "source": "manual"
   },
   "index.online.offline": {
@@ -1382,6 +1677,11 @@
   "menu.potential-final-score": {
     "en": "Potential Final Score",
     "value": "Galimas galutinis rezultatas",
+    "source": "manual"
+  },
+  "menu.propose-turn-based": {
+    "en": "Propose Turn-Based Game",
+    "value": "Pasiūlyti žaidimą be laiko limito",
     "source": "manual"
   },
   "menu.resign-game": {

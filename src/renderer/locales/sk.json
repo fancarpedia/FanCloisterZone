@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11-ai",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -48,6 +48,7 @@
     "may-deploy": "Môže priložiť",
     "must-remove": "Musí odstrániť",
     "next": "Ďalej",
+    "no": "Nie",
     "open": "Otvor",
     "pass": "Prenechať",
     "play-again": "Hrať znova",
@@ -78,7 +79,8 @@
     "start": "Štart",
     "stop-running": "Pozastaviť",
     "undo": "Späť",
-    "test-runner": "Test Runner"
+    "test-runner": "Test Runner",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Chat",
@@ -89,6 +91,29 @@
     "new-message": "Nová správa",
     "open": "Otvoriť chat",
     "send": "Odoslať",
+    "system": {
+      "added": "pridal {name}",
+      "changed": "zmenil {name}",
+      "option-on": "zapol: {option}",
+      "option-off": "vypol: {option}",
+      "option-value": "nastavil {option}: {value}",
+      "removed": "odobral {name}",
+      "rule": "zmenil pravidlo: {rule}",
+      "set-to": "nastavil {name} na {value}",
+      "setup": "zmenil nastavenie hry: {changes}",
+      "setup-sets": "rozšírenia",
+      "setup-tiles": "počty kartičiek",
+      "setup-elements": "herné prvky",
+      "setup-rules": "pravidlá",
+      "setup-timer": "časovač",
+      "setup-start": "štartovacie kartičky",
+      "start": "zmenil štartovacie kartičky",
+      "timer-set": "nastavil časovač na {value}",
+      "timer-removed": "zrušil časovač",
+      "tile": "kartička {tile}",
+      "tile-reset": "vrátil {name} na predvolený počet",
+      "tiles": "zmenil počty kartičiek"
+    },
     "take-slot-hint": "Vyber hráča, až potom môžeš chatovať"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "Naozaj sa chcete vzdať? Hra sa hneď skončí a ostatní hráči vyhrajú.",
       "player-resigned": "{name} sa vzdal hry.",
+      "resign": "Resign",
       "winner": "Vyhráva {name}.",
       "you-resigned": "Vzdali ste hru.",
       "you-win": "Vyhrali ste!"
@@ -563,7 +589,7 @@
       "turn-start": "začiatok ťahu"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Hra bola vytvorená s nastavením, ktoré neumožňuje zobrazenie zostávajúceho počtu kartičiek.",
+      "disabled-show-remaining": "Turnajový režim: kartičky hry sa nezobrazujú.",
       "discarded-tiles": "Vyradené kartičky",
       "game-tiles": "Hracie kartičky",
       "hidden-tiles-under-hill-plural": "Pod kopcami nie je žiadna kartička. | Nezabudnite, že pod kopcom sa skrýva 1 neznáma kartička zo zoznamu. | Nezabudnite, že pod kopcami sa skrývajú {count} neznáme kartičky zo zoznamu. | Nezabudnite, že pod kopcami sa skrýva {count} neznámych kartičiek zo zoznamu.",
@@ -572,10 +598,29 @@
       "tiles-plural": "kartičiek | kartička | kartičky | kartičiek"
     },
     "tiles-progress": "Položené kartičky",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Prijať",
+      "accepted": "Všetci hráči súhlasia – zvyšok hry je bez časového limitu.",
+      "all-must-accept": "Musia súhlasiť všetci hráči – dovtedy časový limit platí.",
+      "decline": "Odmietnuť",
+      "declined": "{name} odmietol – časový limit zostáva.",
+      "leave-anyway": "Napriek tomu odísť",
+      "leave-detail": "Môžete navrhnúť dohrať zvyšok hry bez časového limitu. Musia súhlasiť všetci ostatní hráči.",
+      "leave-message": "Počas vašej neprítomnosti vám na vašich ťahoch ďalej beží čas a môžete prehrať na čas.",
+      "leave-title": "Hra s časovým limitom",
+      "lost-on-time-already": "Jeden z hráčov už prehral na čas",
+      "my-proposal": "Navrhli ste dohrať zvyšok hry bez časového limitu.",
+      "old-app": "Prechod na hru bez časového limitu nie je možný: {names} používajú staršiu verziu aplikácie.",
+      "propose-and-leave": "Navrhnúť hru bez limitu a odísť",
+      "propose-question": "Navrhnúť dohrať zvyšok hry bez časového limitu?",
+      "proposal": "{name} navrhuje dohrať zvyšok hry bez časového limitu.",
+      "waiting": "Čaká sa na: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "Nie s AI hráčmi tejto hry",
       "not-available": "AI nie je k dispozícii",
       "not-available-hint": "AI hráči nie sú pre toto nastavenie hry k dispozícii",
       "not-supported": "AI nehrá",
@@ -634,21 +679,29 @@
     "mechanics": "Mechaniky",
     "modifiers": "Modifikátory",
     "open-game": {
+      "allow-ai": "Povoliť AI hráčov",
       "assign-all-players-to-start": "Priraďte všetkých hráčov, aby začali",
       "hide-remaining-tiles-cheat-sheet": "Skryť zostávajúce kartičky",
-      "max-players": "Max. hráčov (verejné)",
+      "max-players": "Max. hráčov",
       "max-players-no-limit": "Bez limitu",
       "name": "Názov",
       "no-ai-in-game": "V hre nie je AI hráč",
       "no-human-player": "Žiaden človek v hre",
       "no-player-in-game": "Žiaden hráč v hre",
+      "not-ready": "Not ready",
+      "not-ready-title": "Ste pripravení – kliknutím to vezmete späť",
       "options": "možnosti",
       "public-game": "Verejná hra",
       "randomize-seating-order": "Náhodné poradie hráčov",
+      "ready": "Pripravený",
+      "ready-title": "Dajte hostiteľovi vedieť, že ste pripravení hrať",
       "set-game-title": "Nastavte názov hry",
       "share-the-key": "Zdieľajte kód hry s ostatnými hráčmi, aby sa mohli pripojiť k hre.",
+      "tournament-mode": "Turnajový režim",
+      "tournament-mode-hint": "Bez zoznamu kartičiek, bez nápovedy útvarov a polí (väčšín), bez možného konečného skóre",
       "untitled-game": "nepomenovaná hra",
-      "waiting-for-host-to-start-the-game": "Čaká sa, kým hostiteľ spustí hru."
+      "waiting-for-host-to-start-the-game": "Čaká sa, kým hostiteľ spustí hru.",
+      "waiting-for-ready": "Čaká sa na pripravenosť: {names}"
     },
     "required-expansion": "Požadované doplnky: {expansions}",
     "requires-expansion": "Požadované doplnky: {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Najpopulárnejšie komponenty",
       "your-score": "Vaše skóre — najlepšie {best}, posledné {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "Nie s webovými hráčmi tejto hry"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Chat s hráčmi počas hry",
       "connecting": "Pripája sa k serveru…",
       "connected-to": "Pripojené k {0}",
+      "disconnect-title": "Odpojiť sa od servera",
+      "disconnect-message": "Máte otvorených {count} online hier. Odpojením sa zatvoria.",
+      "disconnect-confirm": "Odpojiť a zatvoriť hry",
+      "disconnect-cancel": "Zostať pripojený",
       "game-id": "Kód hry",
-      "games-in-progress": "Prebiehajúce hry",
+      "game-incompatible-version": "Túto hru vytvorila iná verzia aplikácie. Hráči s nekompatibilnými verziami spolu hrať nemôžu – aktualizujte aplikáciu.",
       "game-not-found": "Hra sa nenašla. Skontrolujte kľúč hry a skúste to znova.",
+      "game-deleted-title": "Hra zmazaná",
+      "game-deleted": "Hru zmazal jej zakladateľ.",
+      "game-deleted-by": "{name} zmazal túto hru.",
+      "games-in-progress": "Prebiehajúce hry",
       "incompatible-version-older": "Staršia verzia, nemožno hrať spolu (protokol {version})",
       "incompatible-version-newer": "Novšia verzia, nemožno hrať spolu (protokol {version})",
       "incompatible-version-unknown": "Neznáma verzia, nemožno hrať spolu",
       "join-game": "Pripojiť sa do hry",
       "local-game": "Lokálna hra",
       "loading-game-data": "Načítavajú sa údaje hry…",
-      "max-players-title": "Hráči (max.)",
+      "leave-seats": "Uvoľniť moje miesto",
       "lobby": "Lobby",
+      "max-players-title": "Hráči (max.)",
+      "missing-addons-title": "Chýbajúce doplnky",
+      "missing-addons": "Táto hra vyžaduje doplnky, ktoré nie sú nainštalované: {names}",
+      "missing-addon-version": "{name} (verzia {version} alebo novšia)",
       "no-clients": "Nikto nie je pripojený",
       "no-public-games": "Žiadna verejná hra",
       "no-random-discovery": "Nezobrazia sa žiadne hry iných hráčov.",
+      "not-in-this-app": "Táto aplikácia nemá kartičky pre: {names}",
+      "not-in-this-app-title": "Hra tu nie je dostupná",
       "not-yet-started": "Ešte nezačaté",
       "offline": "Offline – nepripojené k {0}",
       "offline-lobby-hidden": "Pripojte sa k serveru, aby ste videli verejnú lobby a svoje prebiehajúce hry.",
@@ -958,10 +1028,6 @@
       "title-local": "Hry hostované na lokálnom dev serveri",
       "welcome": "Vitajte, {name}",
       "you-have-no-game-in-progress": "Nemáte rozohranú žiadnu hru.",
-      "disconnect-title": "Odpojiť sa od servera",
-      "disconnect-message": "Máte otvorených {count} online hier. Odpojením sa zatvoria.",
-      "disconnect-confirm": "Odpojiť a zatvoriť hry",
-      "disconnect-cancel": "Zostať pripojený",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Odpojte sa zo servera",
     "potential-final-score": "Koncové skóre",
     "report-bug": "Nahlásenie chyby",
+    "propose-turn-based": "Navrhnúť hru bez časového limitu",
     "resign-game": "Vzdať hru",
     "rotate": "Otočiť",
     "rules": "Pravidlá",

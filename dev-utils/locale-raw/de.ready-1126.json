@@ -1,0 +1,6 @@
+{
+  "game-setup.open-game.ready": "Bereit",
+  "game-setup.open-game.ready-title": "Teilen Sie dem Host mit, dass Sie spielbereit sind",
+  "game-setup.open-game.not-ready-title": "Sie sind bereit – klicken, um es zurückzunehmen",
+  "game-setup.open-game.waiting-for-ready": "Noch nicht bereit: {names}"
+}

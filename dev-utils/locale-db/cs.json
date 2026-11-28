@@ -4,6 +4,11 @@
     "value": "Další",
     "source": "manual"
   },
+  "button.no": {
+    "en": "No",
+    "value": "Ne",
+    "source": "manual"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Hrajte online na místním dev serveru",
@@ -12,6 +17,11 @@
   "button.show": {
     "en": "Show",
     "value": "Zobrazit",
+    "source": "manual"
+  },
+  "button.yes": {
+    "en": "Yespropose-question",
+    "value": "Ano",
     "source": "manual"
   },
   "chat.empty": {
@@ -32,6 +42,111 @@
   "chat.send": {
     "en": "Send",
     "value": "Odeslat",
+    "source": "manual"
+  },
+  "chat.system.added": {
+    "en": "added {name}",
+    "value": "přidal {name}",
+    "source": "manual"
+  },
+  "chat.system.changed": {
+    "en": "changed {name}",
+    "value": "změnil {name}",
+    "source": "manual"
+  },
+  "chat.system.option-off": {
+    "en": "turned off: {option}",
+    "value": "vypnul: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-on": {
+    "en": "turned on: {option}",
+    "value": "zapnul: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-value": {
+    "en": "set {option}: {value}",
+    "value": "nastavil {option}: {value}",
+    "source": "manual"
+  },
+  "chat.system.removed": {
+    "en": "removed {name}",
+    "value": "odebral {name}",
+    "source": "manual"
+  },
+  "chat.system.rule": {
+    "en": "changed a rule: {rule}",
+    "value": "změnil pravidlo: {rule}",
+    "source": "manual"
+  },
+  "chat.system.set-to": {
+    "en": "set {name} to {value}",
+    "value": "nastavil {name} na {value}",
+    "source": "manual"
+  },
+  "chat.system.setup": {
+    "en": "changed the setup: {changes}",
+    "value": "změnil nastavení hry: {changes}",
+    "source": "manual"
+  },
+  "chat.system.setup-elements": {
+    "en": "game elements",
+    "value": "herní prvky",
+    "source": "manual"
+  },
+  "chat.system.setup-rules": {
+    "en": "rules",
+    "value": "pravidla",
+    "source": "manual"
+  },
+  "chat.system.setup-sets": {
+    "en": "expansions",
+    "value": "rozšíření",
+    "source": "manual"
+  },
+  "chat.system.setup-start": {
+    "en": "starting tiles",
+    "value": "startovní kartičky",
+    "source": "manual"
+  },
+  "chat.system.setup-tiles": {
+    "en": "tile counts",
+    "value": "počty kartiček",
+    "source": "manual"
+  },
+  "chat.system.setup-timer": {
+    "en": "timer",
+    "value": "časovač",
+    "source": "manual"
+  },
+  "chat.system.start": {
+    "en": "changed the starting tiles",
+    "value": "změnil startovní kartičky",
+    "source": "manual"
+  },
+  "chat.system.tile": {
+    "en": "tile {tile}",
+    "value": "kartička {tile}",
+    "source": "manual"
+  },
+  "chat.system.tile-reset": {
+    "en": "reset {name} to the default count",
+    "value": "vrátil {name} na výchozí počet",
+    "source": "manual"
+  },
+  "chat.system.tiles": {
+    "en": "changed the tile counts",
+    "value": "změnil počty kartiček",
+    "source": "manual"
+  },
+  "chat.system.timer-removed": {
+    "en": "removed the timer",
+    "value": "zrušil časovač",
+    "source": "manual"
+  },
+  "chat.system.timer-set": {
+    "en": "set the timer to {value}",
+    "value": "nastavil časovač na {value}",
     "source": "manual"
   },
   "core-messages.figures": {
@@ -154,6 +269,11 @@
     "value": "Keře ukončují cesty a dělí louky, květiny vaší barvy přidají +3 body, osel brání dokončení prvků na své kartičce a větrné mlýny bodují, když jsou obklopené.",
     "source": "manual"
   },
+  "game-setup.ai.locked": {
+    "en": "Not with the AI players of this game",
+    "value": "Ne s AI hráči této hry",
+    "source": "manual"
+  },
   "game-setup.ai.not-available": {
     "en": "AI not available",
     "value": "AI není k dispozici",
@@ -254,9 +374,14 @@
     "value": "Modifikátory",
     "source": "manual"
   },
+  "game-setup.open-game.allow-ai": {
+    "en": "Allow AI players",
+    "value": "Povolit AI hráče",
+    "source": "manual"
+  },
   "game-setup.open-game.max-players": {
-    "en": "Max players (public)",
-    "value": "Max. hráčů (veřejné)",
+    "en": "Max players",
+    "value": "Max. hráčů",
     "source": "manual"
   },
   "game-setup.open-game.max-players-no-limit": {
@@ -267,6 +392,36 @@
   "game-setup.open-game.no-human-player": {
     "en": "No human in game",
     "value": "Žádný člověk ve hře",
+    "source": "manual"
+  },
+  "game-setup.open-game.not-ready-title": {
+    "en": "You are ready - click to take it back",
+    "value": "Jste připraveni – kliknutím to vezmete zpět",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready": {
+    "en": "Ready",
+    "value": "Připraven",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready-title": {
+    "en": "Let the host know you are ready to play",
+    "value": "Dejte hostiteli vědět, že jste připraveni hrát",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode": {
+    "en": "Tournament mode",
+    "value": "Turnajový režim",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode-hint": {
+    "en": "No tile list, no feature and farm hints (majorities), no potential final score",
+    "value": "Bez seznamu kartiček, bez nápovědy útvarů a polí (většin), bez možného konečného skóre",
+    "source": "manual"
+  },
+  "game-setup.open-game.waiting-for-ready": {
+    "en": "Waiting for {names} to be ready",
+    "value": "Čeká se na připravenost: {names}",
     "source": "manual"
   },
   "game-setup.rules.city-description": {
@@ -532,6 +687,11 @@
   "game-setup.variant.your-score": {
     "en": "Your score — best {best}, latest {latest}",
     "value": "Vaše skóre — nejlepší {best}, poslední {latest}",
+    "source": "manual"
+  },
+  "game-setup.web.locked": {
+    "en": "Not with the web players of this game",
+    "value": "Ne s webovými hráči této hry",
     "source": "manual"
   },
   "game.action.bards-place-a-note": {
@@ -999,9 +1159,94 @@
     "value": "Vlk",
     "source": "manual"
   },
+  "game.tile-pack-dialog.disabled-show-remaining": {
+    "en": "Tournament mode: the tiles of the game are not shown.",
+    "value": "Turnajový režim: kartičky hry se nezobrazují.",
+    "source": "manual"
+  },
   "game.tiles-progress": {
     "en": "Tiles placed",
     "value": "Položené kartičky",
+    "source": "manual"
+  },
+  "game.turn-based.accept": {
+    "en": "Accept",
+    "value": "Přijmout",
+    "source": "manual"
+  },
+  "game.turn-based.accepted": {
+    "en": "All players agreed - the rest of the game has no time limit.",
+    "value": "Všichni hráči souhlasí – zbytek hry je bez časového limitu.",
+    "source": "manual"
+  },
+  "game.turn-based.all-must-accept": {
+    "en": "All players must accept it - until then the time limit stays.",
+    "value": "Musí souhlasit všichni hráči – do té doby časový limit platí.",
+    "source": "manual"
+  },
+  "game.turn-based.decline": {
+    "en": "Decline",
+    "value": "Odmítnout",
+    "source": "manual"
+  },
+  "game.turn-based.declined": {
+    "en": "{name} declined - the time limit stays.",
+    "value": "{name} odmítl – časový limit zůstává.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-anyway": {
+    "en": "Leave anyway",
+    "value": "Přesto odejít",
+    "source": "manual"
+  },
+  "game.turn-based.leave-detail": {
+    "en": "You can propose to play the rest of the game without the time limit. All other players must accept it.",
+    "value": "Můžete navrhnout dohrát zbytek hry bez časového limitu. Musí souhlasit všichni ostatní hráči.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-message": {
+    "en": "Your clock keeps running on your turns while you are away, and you can lose on time.",
+    "value": "Během vaší nepřítomnosti vám na vašich tazích dál běží čas a můžete prohrát na čas.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-title": {
+    "en": "Game with a time limit",
+    "value": "Hra s časovým limitem",
+    "source": "manual"
+  },
+  "game.turn-based.lost-on-time-already": {
+    "en": "A player has already lost on time",
+    "value": "Jeden z hráčů už prohrál na čas",
+    "source": "manual"
+  },
+  "game.turn-based.my-proposal": {
+    "en": "You proposed to play the rest of the game without the time limit.",
+    "value": "Navrhli jste dohrát zbytek hry bez časového limitu.",
+    "source": "manual"
+  },
+  "game.turn-based.old-app": {
+    "en": "Switching to turn-based play is not possible: {names} use an older version of the app.",
+    "value": "Přechod na hru bez časového limitu není možný: {names} používají starší verzi aplikace.",
+    "source": "manual"
+  },
+  "game.turn-based.proposal": {
+    "en": "{name} proposes to play the rest of the game without the time limit.",
+    "value": "{name} navrhuje dohrát zbytek hry bez časového limitu.",
+    "source": "manual"
+  },
+  "game.turn-based.propose-and-leave": {
+    "en": "Propose turn-based and leave",
+    "value": "Navrhnout hru bez limitu a odejít",
+    "source": "manual"
+  },
+  "game.turn-based.propose-question": {
+    "en": "Propose to play the rest of the game without the time limit?",
+    "value": "Navrhnout dohrát zbytek hry bez časového limitu?",
+    "source": "manual"
+  },
+  "game.turn-based.waiting": {
+    "en": "Waiting for: {names}",
+    "value": "Čeká se na: {names}",
     "source": "manual"
   },
   "index.local.new-local-game": {
@@ -1039,6 +1284,26 @@
     "value": "Odpojit se od serveru",
     "source": "manual"
   },
+  "index.online.game-deleted": {
+    "en": "The game was deleted by its creator.",
+    "value": "Hru smazal její zakladatel.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-by": {
+    "en": "{name} deleted this game.",
+    "value": "{name} smazal tuto hru.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-title": {
+    "en": "Game deleted",
+    "value": "Hra smazána",
+    "source": "manual"
+  },
+  "index.online.game-incompatible-version": {
+    "en": "This game was created in a different app version. Players with incompatible versions cannot play together - update the app.",
+    "value": "Tuto hru vytvořila jiná verze aplikace. Hráči s nekompatibilními verzemi spolu hrát nemohou – aktualizujte aplikaci.",
+    "source": "manual"
+  },
   "index.online.game-not-found": {
     "en": "Game not found. Check the game key and try again.",
     "value": "Hra nebyla nalezena. Zkontrolujte klíč hry a zkuste to znovu.",
@@ -1059,6 +1324,11 @@
     "value": "Neznámá verze, nelze hrát společně",
     "source": "manual"
   },
+  "index.online.leave-seats": {
+    "en": "Give up my seat",
+    "value": "Uvolnit mé místo",
+    "source": "manual"
+  },
   "index.online.loading-game-data": {
     "en": "Loading game data…",
     "value": "Načítají se data hry…",
@@ -1074,9 +1344,34 @@
     "value": "Hráči (max.)",
     "source": "manual"
   },
+  "index.online.missing-addon-version": {
+    "en": "{name} (version {version} or newer)",
+    "value": "{name} (verze {version} nebo novější)",
+    "source": "manual"
+  },
+  "index.online.missing-addons": {
+    "en": "This game needs add-ons that are not installed: {names}",
+    "value": "Tato hra vyžaduje doplňky, které nejsou nainstalované: {names}",
+    "source": "manual"
+  },
+  "index.online.missing-addons-title": {
+    "en": "Missing add-ons",
+    "value": "Chybějící doplňky",
+    "source": "manual"
+  },
   "index.online.no-clients": {
     "en": "No one connected",
     "value": "Nikdo není připojen",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app": {
+    "en": "This app has no tiles for: {names}",
+    "value": "Tato aplikace nemá kartičky pro: {names}",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app-title": {
+    "en": "Game not available here",
+    "value": "Hra zde není dostupná",
     "source": "manual"
   },
   "index.online.offline": {
@@ -1142,6 +1437,11 @@
   "menu.potential-final-score": {
     "en": "Potential Final Score",
     "value": "Koncové skóre",
+    "source": "manual"
+  },
+  "menu.propose-turn-based": {
+    "en": "Propose Turn-Based Game",
+    "value": "Navrhnout hru bez časového limitu",
     "source": "manual"
   },
   "menu.resign-game": {

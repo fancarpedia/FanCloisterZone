@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11-ai",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -48,6 +48,7 @@
     "may-deploy": "Darf einsetzen",
     "must-remove": "Muss entfernen",
     "next": "Weiter",
+    "no": "Nein",
     "open": "Öffnen",
     "pass": "Passen",
     "play-again": "Nochmal spielen",
@@ -78,7 +79,8 @@
     "start": "Start",
     "stop-running": "Anhalten",
     "undo": "Rückgängig machen",
-    "test-runner": "Testläufer"
+    "test-runner": "Testläufer",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Chat",
@@ -89,6 +91,29 @@
     "new-message": "Neue Nachricht",
     "open": "Chat öffnen",
     "send": "Senden",
+    "system": {
+      "added": "hat {name} hinzugefügt",
+      "changed": "hat {name} geändert",
+      "option-on": "hat eingeschaltet: {option}",
+      "option-off": "hat ausgeschaltet: {option}",
+      "option-value": "hat {option} gesetzt: {value}",
+      "removed": "hat {name} entfernt",
+      "rule": "hat eine Regel geändert: {rule}",
+      "set-to": "hat {name} auf {value} gesetzt",
+      "setup": "hat die Spieleinstellungen geändert: {changes}",
+      "setup-sets": "Erweiterungen",
+      "setup-tiles": "Plättchenanzahl",
+      "setup-elements": "Spielelemente",
+      "setup-rules": "Regeln",
+      "setup-timer": "Timer",
+      "setup-start": "Startplättchen",
+      "start": "hat die Startplättchen geändert",
+      "timer-set": "hat den Timer auf {value} gesetzt",
+      "timer-removed": "hat den Timer entfernt",
+      "tile": "Plättchen {tile}",
+      "tile-reset": "hat {name} auf die Standardanzahl zurückgesetzt",
+      "tiles": "hat die Plättchenanzahl geändert"
+    },
     "take-slot-hint": "Nimm einen Slot zum Start des Chats"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "Willst du wirklich aufgeben? Das Spiel endet sofort und die anderen Spieler gewinnen.",
       "player-resigned": "{name} hat das Spiel aufgegeben.",
+      "resign": "Resign",
       "winner": "{name} gewinnt.",
       "you-resigned": "Du hast das Spiel aufgegeben.",
       "you-win": "Du hast gewonnen!"
@@ -563,7 +589,7 @@
       "turn-start": "Beginn des Zugs"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Für das Spiel wurde die Option gewählt, dass die Anzahl der restlichen Plättchen nicht angezeigt werden darf.",
+      "disabled-show-remaining": "Turniermodus: Die Plättchen des Spiels werden nicht angezeigt.",
       "discarded-tiles": "Verworfene Plättchen",
       "game-tiles": "Spielplättchen",
       "hidden-tiles-under-hill-plural": "Es gibt kein unbekanntes Plättchen unter einem Hügel. | Vergiss nicht, dass 1 unbekanntes Plättchen unter einem Hügel versteckt ist. | Vergiss nicht, dass {count} unbekannte Plättchen aus der Liste unter Hügeln versteckt sind.",
@@ -572,10 +598,29 @@
       "tiles-plural": "Plättchen | Plättchen | Plättchen"
     },
     "tiles-progress": "Gelegte Plättchen",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Annehmen",
+      "accepted": "Alle Spieler sind einverstanden - der Rest des Spiels hat kein Zeitlimit.",
+      "all-must-accept": "Alle Spieler müssen zustimmen - bis dahin bleibt das Zeitlimit.",
+      "decline": "Ablehnen",
+      "declined": "{name} hat abgelehnt - das Zeitlimit bleibt.",
+      "leave-anyway": "Trotzdem verlassen",
+      "leave-detail": "Du kannst vorschlagen, den Rest des Spiels ohne Zeitlimit zu spielen. Alle anderen Spieler müssen zustimmen.",
+      "leave-message": "Deine Uhr läuft in deinen Zügen weiter, während du weg bist, und du kannst auf Zeit verlieren.",
+      "leave-title": "Spiel mit Zeitlimit",
+      "lost-on-time-already": "Ein Spieler hat bereits auf Zeit verloren",
+      "my-proposal": "Du hast vorgeschlagen, den Rest des Spiels ohne Zeitlimit zu spielen.",
+      "old-app": "Ein Wechsel zum Spiel ohne Zeitlimit ist nicht möglich: {names} nutzen eine ältere Version der App.",
+      "propose-and-leave": "Ohne Zeitlimit vorschlagen und verlassen",
+      "propose-question": "Vorschlagen, den Rest des Spiels ohne Zeitlimit zu spielen?",
+      "proposal": "{name} schlägt vor, den Rest des Spiels ohne Zeitlimit zu spielen.",
+      "waiting": "Warten auf: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "Nicht mit den Computergegnern dieses Spiels",
       "not-available": "Computergegner nicht verfügbar",
       "not-available-hint": "Computergegner sind für diese Spieleinstellung nicht verfügbar",
       "not-supported": "Der Computergegner spielt nicht",
@@ -634,21 +679,29 @@
     "mechanics": "Mechaniken",
     "modifiers": "Modifikatoren",
     "open-game": {
+      "allow-ai": "Computergegner erlauben",
       "assign-all-players-to-start": "Setzen Sie alle Spieler an den Start",
       "hide-remaining-tiles-cheat-sheet": "Liste der verbleibenden Plättchen ausblenden",
-      "max-players": "Max. Spieler (öffentlich)",
+      "max-players": "Max. Spieler",
       "max-players-no-limit": "Kein Limit",
       "name": "Name",
       "no-ai-in-game": "Kein Computergegner im Spiel",
       "no-human-player": "Kein menschlicher Spieler im Spiel",
       "no-player-in-game": "Kein Spieler im Spiel",
+      "not-ready": "Not ready",
+      "not-ready-title": "Sie sind bereit – klicken, um es zurückzunehmen",
       "options": "Optionen",
       "public-game": "Öffentliches Spiel",
       "randomize-seating-order": "zufällige Sitzreihenfolge",
+      "ready": "Bereit",
+      "ready-title": "Teilen Sie dem Host mit, dass Sie spielbereit sind",
       "set-game-title": "Spielnamen festlegen",
       "share-the-key": "Teilen Sie den Spielschlüssel mit anderen Spielern, damit sie sich mit dem Spiel verbinden können.",
+      "tournament-mode": "Turniermodus",
+      "tournament-mode-hint": "Keine Plättchenliste, keine Gebiets- und Wiesenhinweise (Mehrheiten), keine mögliche Endwertung",
       "untitled-game": "unbenanntes Spiel",
-      "waiting-for-host-to-start-the-game": "Warten, dass der Host das Spiel startet."
+      "waiting-for-host-to-start-the-game": "Warten, dass der Host das Spiel startet.",
+      "waiting-for-ready": "Noch nicht bereit: {names}"
     },
     "required-expansion": "Benötigte Erweiterung {expansions}",
     "requires-expansion": "Benötigt Erweiterung {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Beliebteste Komponenten",
       "your-score": "Deine Punkte — beste {best}, letzte {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "Nicht mit den Web-Spielern dieses Spiels"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Chat während des Spiels",
       "connecting": "Verbinde mit Server…",
       "connected-to": "Verbunden mit {0}",
+      "disconnect-title": "Vom Server trennen",
+      "disconnect-message": "Du hast {count} Online-Spiele offen. Beim Trennen werden sie geschlossen.",
+      "disconnect-confirm": "Trennen und Spiele schließen",
+      "disconnect-cancel": "Verbunden bleiben",
       "game-id": "Spiel-ID",
-      "games-in-progress": "Laufende Spiele",
+      "game-incompatible-version": "Dieses Spiel wurde mit einer anderen App-Version erstellt. Spieler mit inkompatiblen Versionen können nicht zusammen spielen - aktualisiere die App.",
       "game-not-found": "Spiel nicht gefunden. Prüfe den Spielschlüssel und versuche es erneut.",
+      "game-deleted-title": "Spiel gelöscht",
+      "game-deleted": "Das Spiel wurde von seinem Ersteller gelöscht.",
+      "game-deleted-by": "{name} hat dieses Spiel gelöscht.",
+      "games-in-progress": "Laufende Spiele",
       "incompatible-version-older": "Ältere Version, gemeinsames Spielen nicht möglich (Protokoll {version})",
       "incompatible-version-newer": "Neuere Version, gemeinsames Spielen nicht möglich (Protokoll {version})",
       "incompatible-version-unknown": "Unbekannte Version, gemeinsames Spielen nicht möglich",
       "join-game": "einem Spiel beitreten",
       "local-game": "Lokales Spiel",
       "loading-game-data": "Spieldaten werden geladen…",
-      "max-players-title": "Spieler (max.)",
+      "leave-seats": "Meinen Platz freigeben",
       "lobby": "Lobby",
+      "max-players-title": "Spieler (max.)",
+      "missing-addons-title": "Fehlende Add-Ons",
+      "missing-addons": "Dieses Spiel benötigt Add-Ons, die nicht installiert sind: {names}",
+      "missing-addon-version": "{name} (Version {version} oder neuer)",
       "no-clients": "Niemand verbunden",
       "no-public-games": "Keine öffentlichen Spiele",
       "no-random-discovery": "Das bedeutet, dass keine zufälligen Spieler gesucht werden",
+      "not-in-this-app": "Diese App hat keine Plättchen für: {names}",
+      "not-in-this-app-title": "Spiel hier nicht verfügbar",
       "not-yet-started": "Noch nicht gestartet",
       "offline": "Offline – nicht verbunden mit {0}",
       "offline-lobby-hidden": "Verbinde dich mit dem Server, um die öffentliche Lobby und deine laufenden Spiele zu sehen.",
@@ -958,10 +1028,6 @@
       "title-local": "Spiele auf dem lokalen Dev-Server",
       "welcome": "Willkommen, {name}",
       "you-have-no-game-in-progress": "Du hast kein laufendes Spiel.",
-      "disconnect-title": "Vom Server trennen",
-      "disconnect-message": "Du hast {count} Online-Spiele offen. Beim Trennen werden sie geschlossen.",
-      "disconnect-confirm": "Trennen und Spiele schließen",
-      "disconnect-cancel": "Verbunden bleiben",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Onlinespiel Trennen",
     "potential-final-score": "Möglicher Endstand",
     "report-bug": "einen Fehler melden",
+    "propose-turn-based": "Spiel ohne Zeitlimit vorschlagen",
     "resign-game": "Spiel aufgeben",
     "rotate": "Rotieren",
     "rules": "Regeln",

@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.11-ai",
+  "@version": "0.14.15-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -48,6 +48,7 @@
     "may-deploy": "Mag zetten",
     "must-remove": "Moet verwijderen",
     "next": "Volgende",
+    "no": "Nee",
     "open": "Openen",
     "pass": "Passen",
     "play-again": "Opnieuw spelen",
@@ -78,7 +79,8 @@
     "start": "Begin",
     "stop-running": "Uitvoeren stoppen",
     "undo": "Ongedaan maken",
-    "test-runner": "Uitvoering testen"
+    "test-runner": "Uitvoering testen",
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Chat",
@@ -89,6 +91,29 @@
     "new-message": "Nieuw bericht",
     "open": "Chat openen",
     "send": "Verzenden",
+    "system": {
+      "added": "heeft {name} toegevoegd",
+      "changed": "heeft {name} gewijzigd",
+      "option-on": "heeft ingeschakeld: {option}",
+      "option-off": "heeft uitgeschakeld: {option}",
+      "option-value": "heeft {option} ingesteld: {value}",
+      "removed": "heeft {name} verwijderd",
+      "rule": "heeft een spelregel gewijzigd: {rule}",
+      "set-to": "heeft {name} op {value} gezet",
+      "setup": "heeft de spelinstellingen gewijzigd: {changes}",
+      "setup-sets": "uitbreidingen",
+      "setup-tiles": "aantallen tegels",
+      "setup-elements": "spelelementen",
+      "setup-rules": "spelregels",
+      "setup-timer": "timer",
+      "setup-start": "starttegels",
+      "start": "heeft de starttegels gewijzigd",
+      "timer-set": "heeft de timer op {value} gezet",
+      "timer-removed": "heeft de timer verwijderd",
+      "tile": "tegel {tile}",
+      "tile-reset": "heeft {name} teruggezet naar het standaardaantal",
+      "tiles": "heeft de aantallen tegels gewijzigd"
+    },
     "take-slot-hint": "Neem een plaats om een chat te starten"
   },
   "core-messages": {
@@ -532,6 +557,7 @@
     "resign": {
       "confirm": "Wil je echt opgeven? Het spel eindigt meteen en de andere spelers winnen.",
       "player-resigned": "{name} heeft opgegeven.",
+      "resign": "Resign",
       "winner": "{name} wint.",
       "you-resigned": "Je hebt opgegeven.",
       "you-win": "Je hebt gewonnen!"
@@ -563,7 +589,7 @@
       "turn-start": "start beurt"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Het spel is gestart met de optie die het tonen van het aantal resterende tegels niet toestaat.",
+      "disabled-show-remaining": "Toernooimodus: de tegels van het spel worden niet getoond.",
       "discarded-tiles": "Weggelegde tegels",
       "game-tiles": "Speltegels",
       "hidden-tiles-under-hill-plural": "Er ligt geen gedekte tegel onder een heuvel. |  Vergeet niet dat 1 gedekte tegel uit de lijst verborgen ligt onder een heuvel. | Vergeet niet dat {count} gedekte tegels van de lijst verborgen liggen onder heuvels.",
@@ -572,10 +598,29 @@
       "tiles-plural": "tegels | tegel | tegels"
     },
     "tiles-progress": "Geplaatste tegels",
-    "tiles-progress-move": "Tiles placed"
+    "tiles-progress-move": "Tiles placed",
+    "turn-based": {
+      "accept": "Accepteren",
+      "accepted": "Alle spelers zijn akkoord - de rest van het spel heeft geen tijdslimiet.",
+      "all-must-accept": "Alle spelers moeten akkoord gaan - tot dan blijft de tijdslimiet.",
+      "decline": "Weigeren",
+      "declined": "{name} heeft geweigerd - de tijdslimiet blijft.",
+      "leave-anyway": "Toch verlaten",
+      "leave-detail": "Je kunt voorstellen de rest van het spel zonder tijdslimiet te spelen. Alle andere spelers moeten akkoord gaan.",
+      "leave-message": "Je klok blijft in je beurten doorlopen terwijl je weg bent, en je kunt op tijd verliezen.",
+      "leave-title": "Spel met tijdslimiet",
+      "lost-on-time-already": "Een speler heeft al op tijd verloren",
+      "my-proposal": "Je hebt voorgesteld de rest van het spel zonder tijdslimiet te spelen.",
+      "old-app": "Overschakelen naar spelen zonder tijdslimiet is niet mogelijk: {names} gebruiken een oudere versie van de app.",
+      "propose-and-leave": "Zonder tijdslimiet voorstellen en verlaten",
+      "propose-question": "Voorstellen de rest van het spel zonder tijdslimiet te spelen?",
+      "proposal": "{name} stelt voor de rest van het spel zonder tijdslimiet te spelen.",
+      "waiting": "Wachten op: {names}"
+    }
   },
   "game-setup": {
     "ai": {
+      "locked": "Niet met de AI-spelers van dit spel",
       "not-available": "AI niet beschikbaar",
       "not-available-hint": "AI-spelers zijn niet beschikbaar voor deze spelinstelling",
       "not-supported": "De AI speelt niet",
@@ -634,21 +679,29 @@
     "mechanics": "Mechanismes",
     "modifiers": "Modificatoren",
     "open-game": {
+      "allow-ai": "AI-spelers toestaan",
       "assign-all-players-to-start": "Alle spelers aan het begin toewijzen",
       "hide-remaining-tiles-cheat-sheet": "Afkijklijst met overgebleven tegels verbergen",
-      "max-players": "Max. spelers (openbaar)",
+      "max-players": "Max. spelers",
       "max-players-no-limit": "Geen limiet",
       "name": "Naam",
       "no-ai-in-game": "Geen ai in het spel",
       "no-human-player": "Er zijn geen menselijke spelers",
       "no-player-in-game": "Er zijn geen spelers",
+      "not-ready": "Not ready",
+      "not-ready-title": "Je bent klaar – klik om het terug te nemen",
       "options": "Opties",
       "public-game": "Openbaar spel",
       "randomize-seating-order": "Speelvolgorde husselen",
+      "ready": "Klaar",
+      "ready-title": "Laat de host weten dat je klaar bent om te spelen",
       "set-game-title": "Naam spel instellen",
       "share-the-key": "Deel de sleutel met andere spelers om ze met het spel te laten verbinden.",
+      "tournament-mode": "Toernooimodus",
+      "tournament-mode-hint": "Geen tegellijst, geen hulp voor gebieden en weiden (meerderheden), geen mogelijke eindscore",
       "untitled-game": "naamloos spel",
-      "waiting-for-host-to-start-the-game": "Wacht op host om het spel te starten."
+      "waiting-for-host-to-start-the-game": "Wacht op host om het spel te starten.",
+      "waiting-for-ready": "Nog niet klaar: {names}"
     },
     "required-expansion": "Vereiste uitbreiding {expanstions}",
     "requires-expansion": "Vereist uitbreiding {expansions}",
@@ -901,6 +954,9 @@
       "popular-components": "Populairste componenten",
       "your-score": "Jouw score — beste {best}, laatste {latest}",
       "all-previous-move": 1
+    },
+    "web": {
+      "locked": "Niet met de webspelers van dit spel"
     }
   },
   "index": {
@@ -924,20 +980,34 @@
       "chat-during-game": "Chatten tijdens het spel",
       "connecting": "Verbinden met server…",
       "connected-to": "Verbonden met {0}",
+      "disconnect-title": "Verbinding met server verbreken",
+      "disconnect-message": "Je hebt {count} online spellen open. Bij het verbreken worden ze gesloten.",
+      "disconnect-confirm": "Verbreken en spellen sluiten",
+      "disconnect-cancel": "Verbonden blijven",
       "game-id": "Spel ID",
-      "games-in-progress": "Lopende spellen",
+      "game-incompatible-version": "Dit spel is gemaakt met een andere versie van de app. Spelers met incompatibele versies kunnen niet samen spelen - werk de app bij.",
       "game-not-found": "Spel niet gevonden. Controleer de spelsleutel en probeer het opnieuw.",
+      "game-deleted-title": "Spel verwijderd",
+      "game-deleted": "Het spel is verwijderd door de maker.",
+      "game-deleted-by": "{name} heeft dit spel verwijderd.",
+      "games-in-progress": "Lopende spellen",
       "incompatible-version-older": "Oudere versie, samen spelen niet mogelijk (protocol {version})",
       "incompatible-version-newer": "Nieuwere versie, samen spelen niet mogelijk (protocol {version})",
       "incompatible-version-unknown": "Onbekende versie, samen spelen niet mogelijk",
       "join-game": "Met spel verbinden",
       "local-game": "Lokaal spel",
       "loading-game-data": "Spelgegevens worden geladen…",
-      "max-players-title": "Spelers (max.)",
+      "leave-seats": "Mijn plaats vrijgeven",
       "lobby": "Lobby",
+      "max-players-title": "Spelers (max.)",
+      "missing-addons-title": "Ontbrekende add-ons",
+      "missing-addons": "Dit spel heeft add-ons nodig die niet geïnstalleerd zijn: {names}",
+      "missing-addon-version": "{name} (versie {version} of nieuwer)",
       "no-clients": "Niemand verbonden",
       "no-public-games": "Geen openbare spellen",
       "no-random-discovery": "dat wil zeggen geen willekeurig zoeken naar spelers",
+      "not-in-this-app": "Deze app heeft geen tegels voor: {names}",
+      "not-in-this-app-title": "Spel hier niet beschikbaar",
       "not-yet-started": "Nog niet begonnen",
       "offline": "Offline – niet verbonden met {0}",
       "offline-lobby-hidden": "Maak verbinding met de server om de openbare lobby en je lopende spellen te zien.",
@@ -958,10 +1028,6 @@
       "title-local": "Spellen op de lokale dev-server",
       "welcome": "Welkom, {name}",
       "you-have-no-game-in-progress": "Je hebt geen lopende spellen.",
-      "disconnect-title": "Verbinding met server verbreken",
-      "disconnect-message": "Je hebt {count} online spellen open. Bij het verbreken worden ze gesloten.",
-      "disconnect-confirm": "Verbreken en spellen sluiten",
-      "disconnect-cancel": "Verbonden blijven",
       "disconnect-move": 1
     },
     "update": {
@@ -1003,6 +1069,7 @@
     "playonline-disconnect": "Verbinding verbreken",
     "potential-final-score": "Mogelijke eindscore",
     "report-bug": "Probleem melden",
+    "propose-turn-based": "Spel zonder tijdslimiet voorstellen",
     "resign-game": "Spel opgeven",
     "rotate": "Draaien",
     "rules": "Spelregels",

@@ -169,6 +169,11 @@
     "value": "Далі",
     "source": "manual"
   },
+  "button.no": {
+    "en": "No",
+    "value": "Ні",
+    "source": "manual"
+  },
   "button.open": {
     "en": "Open",
     "value": "Відкрити",
@@ -324,6 +329,11 @@
     "value": "Скасувати хід",
     "source": "manual"
   },
+  "button.yes": {
+    "en": "Yespropose-question",
+    "value": "Так",
+    "source": "manual"
+  },
   "chat.chat": {
     "en": "Chat",
     "value": "Чат",
@@ -362,6 +372,111 @@
   "chat.send": {
     "en": "Send",
     "value": "Надіслати",
+    "source": "manual"
+  },
+  "chat.system.added": {
+    "en": "added {name}",
+    "value": "додав {name}",
+    "source": "manual"
+  },
+  "chat.system.changed": {
+    "en": "changed {name}",
+    "value": "змінив {name}",
+    "source": "manual"
+  },
+  "chat.system.option-off": {
+    "en": "turned off: {option}",
+    "value": "вимкнув: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-on": {
+    "en": "turned on: {option}",
+    "value": "увімкнув: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-value": {
+    "en": "set {option}: {value}",
+    "value": "встановив {option}: {value}",
+    "source": "manual"
+  },
+  "chat.system.removed": {
+    "en": "removed {name}",
+    "value": "прибрав {name}",
+    "source": "manual"
+  },
+  "chat.system.rule": {
+    "en": "changed a rule: {rule}",
+    "value": "змінив правило: {rule}",
+    "source": "manual"
+  },
+  "chat.system.set-to": {
+    "en": "set {name} to {value}",
+    "value": "встановив {name} на {value}",
+    "source": "manual"
+  },
+  "chat.system.setup": {
+    "en": "changed the setup: {changes}",
+    "value": "змінив налаштування гри: {changes}",
+    "source": "manual"
+  },
+  "chat.system.setup-elements": {
+    "en": "game elements",
+    "value": "ігрові елементи",
+    "source": "manual"
+  },
+  "chat.system.setup-rules": {
+    "en": "rules",
+    "value": "правила",
+    "source": "manual"
+  },
+  "chat.system.setup-sets": {
+    "en": "expansions",
+    "value": "доповнення",
+    "source": "manual"
+  },
+  "chat.system.setup-start": {
+    "en": "starting tiles",
+    "value": "початкові плитки",
+    "source": "manual"
+  },
+  "chat.system.setup-tiles": {
+    "en": "tile counts",
+    "value": "кількість плиток",
+    "source": "manual"
+  },
+  "chat.system.setup-timer": {
+    "en": "timer",
+    "value": "таймер",
+    "source": "manual"
+  },
+  "chat.system.start": {
+    "en": "changed the starting tiles",
+    "value": "змінив початкові плитки",
+    "source": "manual"
+  },
+  "chat.system.tile": {
+    "en": "tile {tile}",
+    "value": "плитка {tile}",
+    "source": "manual"
+  },
+  "chat.system.tile-reset": {
+    "en": "reset {name} to the default count",
+    "value": "повернув {name} до типової кількості",
+    "source": "manual"
+  },
+  "chat.system.tiles": {
+    "en": "changed the tile counts",
+    "value": "змінив кількість плиток",
+    "source": "manual"
+  },
+  "chat.system.timer-removed": {
+    "en": "removed the timer",
+    "value": "прибрав таймер",
+    "source": "manual"
+  },
+  "chat.system.timer-set": {
+    "en": "set the timer to {value}",
+    "value": "встановив таймер на {value}",
     "source": "manual"
   },
   "chat.take-slot-hint": {
@@ -1149,6 +1264,11 @@
     "value": "Додаткові елементи",
     "source": "manual"
   },
+  "game-setup.ai.locked": {
+    "en": "Not with the AI players of this game",
+    "value": "Недоступно з комп'ютерними гравцями цієї гри",
+    "source": "manual"
+  },
   "game-setup.ai.not-available": {
     "en": "AI not available",
     "value": "Комп'ютерний гравець недоступний",
@@ -1364,6 +1484,11 @@
     "value": "Модифікатори",
     "source": "manual"
   },
+  "game-setup.open-game.allow-ai": {
+    "en": "Allow AI players",
+    "value": "Дозволити комп'ютерних гравців",
+    "source": "manual"
+  },
   "game-setup.open-game.assign-all-players-to-start": {
     "en": "Assign all players to start",
     "value": "Призначте всіх гравців, щоб почати",
@@ -1375,8 +1500,8 @@
     "source": "manual"
   },
   "game-setup.open-game.max-players": {
-    "en": "Max players (public)",
-    "value": "Макс. гравців (публічна)",
+    "en": "Max players",
+    "value": "Макс. гравців",
     "source": "manual"
   },
   "game-setup.open-game.max-players-no-limit": {
@@ -1404,6 +1529,11 @@
     "value": "У грі немає гравців",
     "source": "manual"
   },
+  "game-setup.open-game.not-ready-title": {
+    "en": "You are ready - click to take it back",
+    "value": "Ви готові — натисніть, щоб скасувати",
+    "source": "manual"
+  },
   "game-setup.open-game.options": {
     "en": "Options",
     "value": "Параметри",
@@ -1419,6 +1549,16 @@
     "value": "Випадковий порядок розсадження",
     "source": "manual"
   },
+  "game-setup.open-game.ready": {
+    "en": "Ready",
+    "value": "Готовий",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready-title": {
+    "en": "Let the host know you are ready to play",
+    "value": "Повідомте господаря, що ви готові грати",
+    "source": "manual"
+  },
   "game-setup.open-game.set-game-title": {
     "en": "Set Game Title",
     "value": "Задати назву гри",
@@ -1429,6 +1569,16 @@
     "value": "Поділіться ключем з іншими гравцями, щоб вони могли приєднатися до гри.",
     "source": "manual"
   },
+  "game-setup.open-game.tournament-mode": {
+    "en": "Tournament mode",
+    "value": "Турнірний режим",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode-hint": {
+    "en": "No tile list, no feature and farm hints (majorities), no potential final score",
+    "value": "Без списку плиток, без підказок об'єктів і полів (більшості), без можливого підсумкового рахунку",
+    "source": "manual"
+  },
   "game-setup.open-game.untitled-game": {
     "en": "untitled game",
     "value": "гра без назви",
@@ -1437,6 +1587,11 @@
   "game-setup.open-game.waiting-for-host-to-start-the-game": {
     "en": "Waiting for host to start the game.",
     "value": "Очікування, доки господар почне гру.",
+    "source": "manual"
+  },
+  "game-setup.open-game.waiting-for-ready": {
+    "en": "Waiting for {names} to be ready",
+    "value": "Ще не готові: {names}",
     "source": "manual"
   },
   "game-setup.removed-elements": {
@@ -2382,6 +2537,11 @@
   "game-setup.variant.your-score": {
     "en": "Your score — best {best}, latest {latest}",
     "value": "Ваш рахунок — найкращий {best}, останній {latest}",
+    "source": "manual"
+  },
+  "game-setup.web.locked": {
+    "en": "Not with the web players of this game",
+    "value": "Недоступно з веб-гравцями цієї гри",
     "source": "manual"
   },
   "game.action.bards-place-a-note": {
@@ -3730,8 +3890,8 @@
     "source": "manual"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
-    "en": "The game was created with an option that doesn't allow showing remaining tiles count.",
-    "value": "Гру створено з налаштуванням, що не дозволяє показувати кількість плиток, які залишилися.",
+    "en": "Tournament mode: the tiles of the game are not shown.",
+    "value": "Турнірний режим: плитки гри не показуються.",
     "source": "manual"
   },
   "game.tile-pack-dialog.discarded-tiles": {
@@ -3767,6 +3927,86 @@
   "game.tiles-progress": {
     "en": "Tiles placed",
     "value": "Викладені плитки",
+    "source": "manual"
+  },
+  "game.turn-based.accept": {
+    "en": "Accept",
+    "value": "Прийняти",
+    "source": "manual"
+  },
+  "game.turn-based.accepted": {
+    "en": "All players agreed - the rest of the game has no time limit.",
+    "value": "Усі гравці погодилися - решта гри без обмеження часу.",
+    "source": "manual"
+  },
+  "game.turn-based.all-must-accept": {
+    "en": "All players must accept it - until then the time limit stays.",
+    "value": "Погодитися мають усі гравці - доти обмеження часу залишається.",
+    "source": "manual"
+  },
+  "game.turn-based.decline": {
+    "en": "Decline",
+    "value": "Відхилити",
+    "source": "manual"
+  },
+  "game.turn-based.declined": {
+    "en": "{name} declined - the time limit stays.",
+    "value": "{name} відхилив - обмеження часу залишається.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-anyway": {
+    "en": "Leave anyway",
+    "value": "Усе одно вийти",
+    "source": "manual"
+  },
+  "game.turn-based.leave-detail": {
+    "en": "You can propose to play the rest of the game without the time limit. All other players must accept it.",
+    "value": "Ви можете запропонувати дограти гру без обмеження часу. Усі інші гравці мають погодитися.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-message": {
+    "en": "Your clock keeps running on your turns while you are away, and you can lose on time.",
+    "value": "Поки вас немає, ваш годинник продовжує йти у ваші ходи, і ви можете програти за часом.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-title": {
+    "en": "Game with a time limit",
+    "value": "Гра з обмеженням часу",
+    "source": "manual"
+  },
+  "game.turn-based.lost-on-time-already": {
+    "en": "A player has already lost on time",
+    "value": "Один із гравців уже програв за часом",
+    "source": "manual"
+  },
+  "game.turn-based.my-proposal": {
+    "en": "You proposed to play the rest of the game without the time limit.",
+    "value": "Ви запропонували дограти гру без обмеження часу.",
+    "source": "manual"
+  },
+  "game.turn-based.old-app": {
+    "en": "Switching to turn-based play is not possible: {names} use an older version of the app.",
+    "value": "Перехід на гру без обмеження часу неможливий: {names} використовують старішу версію застосунку.",
+    "source": "manual"
+  },
+  "game.turn-based.proposal": {
+    "en": "{name} proposes to play the rest of the game without the time limit.",
+    "value": "{name} пропонує дограти гру без обмеження часу.",
+    "source": "manual"
+  },
+  "game.turn-based.propose-and-leave": {
+    "en": "Propose turn-based and leave",
+    "value": "Запропонувати без обмеження і вийти",
+    "source": "manual"
+  },
+  "game.turn-based.propose-question": {
+    "en": "Propose to play the rest of the game without the time limit?",
+    "value": "Запропонувати дограти гру без обмеження часу?",
+    "source": "manual"
+  },
+  "game.turn-based.waiting": {
+    "en": "Waiting for: {names}",
+    "value": "Очікування: {names}",
     "source": "manual"
   },
   "index.automatic-updates-linux-only": {
@@ -3874,9 +4114,29 @@
     "value": "Відключитися від сервера",
     "source": "manual"
   },
+  "index.online.game-deleted": {
+    "en": "The game was deleted by its creator.",
+    "value": "Гру видалив її творець.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-by": {
+    "en": "{name} deleted this game.",
+    "value": "{name} видалив цю гру.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-title": {
+    "en": "Game deleted",
+    "value": "Гру видалено",
+    "source": "manual"
+  },
   "index.online.game-id": {
     "en": "Game ID",
     "value": "ID гри",
+    "source": "manual"
+  },
+  "index.online.game-incompatible-version": {
+    "en": "This game was created in a different app version. Players with incompatible versions cannot play together - update the app.",
+    "value": "Цю гру створено в іншій версії застосунку. Гравці з несумісними версіями не можуть грати разом - оновіть застосунок.",
     "source": "manual"
   },
   "index.online.game-not-found": {
@@ -3909,6 +4169,11 @@
     "value": "Приєднатися до гри",
     "source": "manual"
   },
+  "index.online.leave-seats": {
+    "en": "Give up my seat",
+    "value": "Звільнити моє місце",
+    "source": "manual"
+  },
   "index.online.loading-game-data": {
     "en": "Loading game data…",
     "value": "Завантаження даних гри…",
@@ -3929,6 +4194,21 @@
     "value": "Гравці (макс.)",
     "source": "manual"
   },
+  "index.online.missing-addon-version": {
+    "en": "{name} (version {version} or newer)",
+    "value": "{name} (версія {version} або новіша)",
+    "source": "manual"
+  },
+  "index.online.missing-addons": {
+    "en": "This game needs add-ons that are not installed: {names}",
+    "value": "Для цієї гри потрібні не встановлені додатки: {names}",
+    "source": "manual"
+  },
+  "index.online.missing-addons-title": {
+    "en": "Missing add-ons",
+    "value": "Відсутні додатки",
+    "source": "manual"
+  },
   "index.online.no-clients": {
     "en": "No one connected",
     "value": "Нікого не підключено",
@@ -3942,6 +4222,16 @@
   "index.online.no-random-discovery": {
     "en": "it means no random player discovery",
     "value": "це означає, що випадкові гравці вас не знайдуть",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app": {
+    "en": "This app has no tiles for: {names}",
+    "value": "У цьому застосунку немає плиток для: {names}",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app-title": {
+    "en": "Game not available here",
+    "value": "Гра тут недоступна",
     "source": "manual"
   },
   "index.online.not-yet-started": {
@@ -4197,6 +4487,11 @@
   "menu.potential-final-score": {
     "en": "Potential Final Score",
     "value": "Можливий підсумковий рахунок",
+    "source": "manual"
+  },
+  "menu.propose-turn-based": {
+    "en": "Propose Turn-Based Game",
+    "value": "Запропонувати гру без обмеження часу",
     "source": "manual"
   },
   "menu.report-bug": {

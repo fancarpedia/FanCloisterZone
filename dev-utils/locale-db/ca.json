@@ -1,7 +1,122 @@
 {
+  "button.no": {
+    "en": "No",
+    "value": "No",
+    "source": "manual"
+  },
+  "button.yes": {
+    "en": "Yespropose-question",
+    "value": "Sí",
+    "source": "manual"
+  },
   "chat.game-chat": {
     "en": "Game chat",
     "value": "Xat de la partida",
+    "source": "manual"
+  },
+  "chat.system.added": {
+    "en": "added {name}",
+    "value": "ha afegit {name}",
+    "source": "manual"
+  },
+  "chat.system.changed": {
+    "en": "changed {name}",
+    "value": "ha canviat {name}",
+    "source": "manual"
+  },
+  "chat.system.option-off": {
+    "en": "turned off: {option}",
+    "value": "ha desactivat: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-on": {
+    "en": "turned on: {option}",
+    "value": "ha activat: {option}",
+    "source": "manual"
+  },
+  "chat.system.option-value": {
+    "en": "set {option}: {value}",
+    "value": "ha establert {option}: {value}",
+    "source": "manual"
+  },
+  "chat.system.removed": {
+    "en": "removed {name}",
+    "value": "ha tret {name}",
+    "source": "manual"
+  },
+  "chat.system.rule": {
+    "en": "changed a rule: {rule}",
+    "value": "ha canviat una regla: {rule}",
+    "source": "manual"
+  },
+  "chat.system.set-to": {
+    "en": "set {name} to {value}",
+    "value": "ha establert {name} a {value}",
+    "source": "manual"
+  },
+  "chat.system.setup": {
+    "en": "changed the setup: {changes}",
+    "value": "ha canviat la configuració: {changes}",
+    "source": "manual"
+  },
+  "chat.system.setup-elements": {
+    "en": "game elements",
+    "value": "elements del joc",
+    "source": "manual"
+  },
+  "chat.system.setup-rules": {
+    "en": "rules",
+    "value": "regles",
+    "source": "manual"
+  },
+  "chat.system.setup-sets": {
+    "en": "expansions",
+    "value": "expansions",
+    "source": "manual"
+  },
+  "chat.system.setup-start": {
+    "en": "starting tiles",
+    "value": "peces inicials",
+    "source": "manual"
+  },
+  "chat.system.setup-tiles": {
+    "en": "tile counts",
+    "value": "nombre de peces",
+    "source": "manual"
+  },
+  "chat.system.setup-timer": {
+    "en": "timer",
+    "value": "cronòmetre",
+    "source": "manual"
+  },
+  "chat.system.start": {
+    "en": "changed the starting tiles",
+    "value": "ha canviat les peces inicials",
+    "source": "manual"
+  },
+  "chat.system.tile": {
+    "en": "tile {tile}",
+    "value": "peça {tile}",
+    "source": "manual"
+  },
+  "chat.system.tile-reset": {
+    "en": "reset {name} to the default count",
+    "value": "ha restablert {name} al nombre per defecte",
+    "source": "manual"
+  },
+  "chat.system.tiles": {
+    "en": "changed the tile counts",
+    "value": "ha canviat el nombre de peces",
+    "source": "manual"
+  },
+  "chat.system.timer-removed": {
+    "en": "removed the timer",
+    "value": "ha tret el cronòmetre",
+    "source": "manual"
+  },
+  "chat.system.timer-set": {
+    "en": "set the timer to {value}",
+    "value": "ha establert el cronòmetre a {value}",
     "source": "manual"
   },
   "core-messages.figures": {
@@ -87,6 +202,11 @@
   "file.save-game-setup": {
     "en": "Save Game Setup",
     "value": "Desa la configuració de la partida",
+    "source": "manual"
+  },
+  "game-setup.ai.locked": {
+    "en": "Not with the AI players of this game",
+    "value": "No amb els jugadors IA d'aquesta partida",
     "source": "manual"
   },
   "game-setup.ai.not-available": {
@@ -194,9 +314,14 @@
     "value": "Modificadors",
     "source": "manual"
   },
+  "game-setup.open-game.allow-ai": {
+    "en": "Allow AI players",
+    "value": "Permet jugadors IA",
+    "source": "manual"
+  },
   "game-setup.open-game.max-players": {
-    "en": "Max players (public)",
-    "value": "Màx. jugadors (pública)",
+    "en": "Max players",
+    "value": "Màxim de jugadors",
     "source": "manual"
   },
   "game-setup.open-game.max-players-no-limit": {
@@ -207,6 +332,36 @@
   "game-setup.open-game.no-human-player": {
     "en": "No human in game",
     "value": "No hi ha cap humà a la partida",
+    "source": "manual"
+  },
+  "game-setup.open-game.not-ready-title": {
+    "en": "You are ready - click to take it back",
+    "value": "Esteu preparat – feu clic per desfer-ho",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready": {
+    "en": "Ready",
+    "value": "Preparat",
+    "source": "manual"
+  },
+  "game-setup.open-game.ready-title": {
+    "en": "Let the host know you are ready to play",
+    "value": "Feu saber a l'amfitrió que esteu preparat per jugar",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode": {
+    "en": "Tournament mode",
+    "value": "Mode torneig",
+    "source": "manual"
+  },
+  "game-setup.open-game.tournament-mode-hint": {
+    "en": "No tile list, no feature and farm hints (majorities), no potential final score",
+    "value": "Sense llista de peces, sense ajudes de zones i camps (majories), sense puntuació final potencial",
+    "source": "manual"
+  },
+  "game-setup.open-game.waiting-for-ready": {
+    "en": "Waiting for {names} to be ready",
+    "value": "Encara no estan preparats: {names}",
     "source": "manual"
   },
   "game-setup.requires-one-from-group": {
@@ -447,6 +602,11 @@
   "game-setup.variant.your-score": {
     "en": "Your score — best {best}, latest {latest}",
     "value": "La vostra puntuació — millor {best}, última {latest}",
+    "source": "manual"
+  },
+  "game-setup.web.locked": {
+    "en": "Not with the web players of this game",
+    "value": "No amb els jugadors web d'aquesta partida",
     "source": "manual"
   },
   "game.action.bards-place-a-note": {
@@ -919,9 +1079,94 @@
     "value": "Llop",
     "source": "manual"
   },
+  "game.tile-pack-dialog.disabled-show-remaining": {
+    "en": "Tournament mode: the tiles of the game are not shown.",
+    "value": "Mode torneig: les peces de la partida no es mostren.",
+    "source": "manual"
+  },
   "game.tiles-progress": {
     "en": "Tiles placed",
     "value": "Peces col·locades",
+    "source": "manual"
+  },
+  "game.turn-based.accept": {
+    "en": "Accept",
+    "value": "Accepta",
+    "source": "manual"
+  },
+  "game.turn-based.accepted": {
+    "en": "All players agreed - the rest of the game has no time limit.",
+    "value": "Tots els jugadors hi estan d'acord - la resta de la partida no té límit de temps.",
+    "source": "manual"
+  },
+  "game.turn-based.all-must-accept": {
+    "en": "All players must accept it - until then the time limit stays.",
+    "value": "Tots els jugadors ho han d'acceptar - fins aleshores es manté el límit de temps.",
+    "source": "manual"
+  },
+  "game.turn-based.decline": {
+    "en": "Decline",
+    "value": "Rebutja",
+    "source": "manual"
+  },
+  "game.turn-based.declined": {
+    "en": "{name} declined - the time limit stays.",
+    "value": "{name} ho ha rebutjat - es manté el límit de temps.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-anyway": {
+    "en": "Leave anyway",
+    "value": "Surt igualment",
+    "source": "manual"
+  },
+  "game.turn-based.leave-detail": {
+    "en": "You can propose to play the rest of the game without the time limit. All other players must accept it.",
+    "value": "Podeu proposar jugar la resta de la partida sense límit de temps. Tots els altres jugadors ho han d'acceptar.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-message": {
+    "en": "Your clock keeps running on your turns while you are away, and you can lose on time.",
+    "value": "El vostre rellotge continua corrent en els vostres torns mentre no hi sou, i podeu perdre per temps.",
+    "source": "manual"
+  },
+  "game.turn-based.leave-title": {
+    "en": "Game with a time limit",
+    "value": "Partida amb límit de temps",
+    "source": "manual"
+  },
+  "game.turn-based.lost-on-time-already": {
+    "en": "A player has already lost on time",
+    "value": "Un jugador ja ha perdut per temps",
+    "source": "manual"
+  },
+  "game.turn-based.my-proposal": {
+    "en": "You proposed to play the rest of the game without the time limit.",
+    "value": "Heu proposat jugar la resta de la partida sense límit de temps.",
+    "source": "manual"
+  },
+  "game.turn-based.old-app": {
+    "en": "Switching to turn-based play is not possible: {names} use an older version of the app.",
+    "value": "No és possible canviar a joc per torns: {names} fan servir una versió antiga de l'aplicació.",
+    "source": "manual"
+  },
+  "game.turn-based.proposal": {
+    "en": "{name} proposes to play the rest of the game without the time limit.",
+    "value": "{name} proposa jugar la resta de la partida sense límit de temps.",
+    "source": "manual"
+  },
+  "game.turn-based.propose-and-leave": {
+    "en": "Propose turn-based and leave",
+    "value": "Proposa joc per torns i surt",
+    "source": "manual"
+  },
+  "game.turn-based.propose-question": {
+    "en": "Propose to play the rest of the game without the time limit?",
+    "value": "Voleu proposar jugar la resta de la partida sense límit de temps?",
+    "source": "manual"
+  },
+  "game.turn-based.waiting": {
+    "en": "Waiting for: {names}",
+    "value": "S'espera: {names}",
     "source": "manual"
   },
   "index.local.new-local-game": {
@@ -954,6 +1199,26 @@
     "value": "Teniu {count} partides en línia obertes. Si us desconnecteu, es tancaran.",
     "source": "manual"
   },
+  "index.online.game-deleted": {
+    "en": "The game was deleted by its creator.",
+    "value": "El creador ha eliminat la partida.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-by": {
+    "en": "{name} deleted this game.",
+    "value": "{name} ha eliminat aquesta partida.",
+    "source": "manual"
+  },
+  "index.online.game-deleted-title": {
+    "en": "Game deleted",
+    "value": "Partida eliminada",
+    "source": "manual"
+  },
+  "index.online.game-incompatible-version": {
+    "en": "This game was created in a different app version. Players with incompatible versions cannot play together - update the app.",
+    "value": "Aquesta partida es va crear amb una altra versió de l'aplicació. Els jugadors amb versions incompatibles no poden jugar junts - actualitzeu l'aplicació.",
+    "source": "manual"
+  },
   "index.online.game-not-found": {
     "en": "Game not found. Check the game key and try again.",
     "value": "No s'ha trobat la partida. Comproveu la clau de la partida i torneu-ho a provar.",
@@ -974,6 +1239,11 @@
     "value": "Versió desconeguda, no podeu jugar junts",
     "source": "manual"
   },
+  "index.online.leave-seats": {
+    "en": "Give up my seat",
+    "value": "Deixa el meu lloc",
+    "source": "manual"
+  },
   "index.online.loading-game-data": {
     "en": "Loading game data…",
     "value": "S'estan carregant les dades de la partida…",
@@ -984,9 +1254,34 @@
     "value": "Jugadors (màx.)",
     "source": "manual"
   },
+  "index.online.missing-addon-version": {
+    "en": "{name} (version {version} or newer)",
+    "value": "{name} (versió {version} o posterior)",
+    "source": "manual"
+  },
+  "index.online.missing-addons": {
+    "en": "This game needs add-ons that are not installed: {names}",
+    "value": "Aquesta partida necessita complements que no estan instal·lats: {names}",
+    "source": "manual"
+  },
+  "index.online.missing-addons-title": {
+    "en": "Missing add-ons",
+    "value": "Falten complements",
+    "source": "manual"
+  },
   "index.online.no-clients": {
     "en": "No one connected",
     "value": "Ningú connectat",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app": {
+    "en": "This app has no tiles for: {names}",
+    "value": "Aquesta aplicació no té peces per a: {names}",
+    "source": "manual"
+  },
+  "index.online.not-in-this-app-title": {
+    "en": "Game not available here",
+    "value": "Partida no disponible aquí",
     "source": "manual"
   },
   "index.online.offline": {
@@ -1047,6 +1342,11 @@
   "menu.potential-final-score": {
     "en": "Potential Final Score",
     "value": "Puntuació final potencial",
+    "source": "manual"
+  },
+  "menu.propose-turn-based": {
+    "en": "Propose Turn-Based Game",
+    "value": "Proposa partida per torns",
     "source": "manual"
   },
   "menu.resign-game": {
