@@ -438,6 +438,7 @@ import CountryFlag from '@/components/CountryFlag'
 import AddonsReloadObserverMixin from '@/components/AddonsReloadObserverMixin'
 import GameSetupOverviewInline from '@/components/game-setup/overview/GameSetupOverviewInline'
 import { clientSupport, supportBlockerNames } from '@/utils/web-support'
+import { joinErrorText } from '@/utils/networking'
 import OnlineStatus from '@/components/OnlineStatus'
 import Meeple from '@/components/game/Meeple'
 import ScoringIcon from '@/components/game/ScoringIcon'
@@ -804,9 +805,7 @@ export default {
           // answered (joined, or refused by this app: a game it has no tiles for) — the dialog goes
           if (res.ok) this.showJoinDialog = false
           if (!res.ok) {
-            this.joinError = res.reason === 'error' && res.error?.message
-              ? res.error.message
-              : this.$t('index.online.game-not-found')
+            this.joinError = joinErrorText(res, this.$t.bind(this))
           }
         })
     },

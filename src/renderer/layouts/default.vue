@@ -86,6 +86,7 @@ import ErrorDialog from '@/components/ErrorDialog'
 import JoinGameDialog from '@/components/JoinGameDialog'
 import SettingsDialog from '@/components/SettingsDialog'
 import { getAppVersion, getBuildBadge, isWeb } from '@/utils/version'
+import { joinErrorText } from '@/utils/networking'
 import { installReloadHook, takePendingRejoin } from '@/utils/reload-rejoin'
 import { markAutoDark } from '@/utils/auto-dark'
 
@@ -709,9 +710,7 @@ export default {
 
       const error = {
         title: this.$t('index.online.join-game'),
-        content: res.reason === 'error' && res.error?.message
-          ? res.error.message
-          : this.$t('index.online.game-not-found')
+        content: joinErrorText(res, this.$t.bind(this))
       }
       if (this.$windows.isGameWindow() && !isWeb()) {
         ipcRenderer.send('report-error-to-lobby', error)

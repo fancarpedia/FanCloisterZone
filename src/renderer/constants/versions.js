@@ -8,7 +8,7 @@
 // Keep Building, rule fixes) — a 7.1 replay is no longer guaranteed to end in the same state.
 // 7.3.0: Watchtowers became an opt-out element (`watchtower`) — a 7.2 save never sets it, so its
 // replay would be played without Watchtowers on the 7.3 engine and end in a different state.
-// (The network protocol stays 7.2.0.)
+// (The network protocol is 7.3.0 too - see below.)
 export const SAVED_GAME_COMPATIBILITY = '7.3.0-alpha.1'
 
 // The network protocol version. It is BOTH the current and the minimum accepted version: the
@@ -20,9 +20,12 @@ export const SAVED_GAME_COMPATIBILITY = '7.3.0-alpha.1'
 // 7.2.0: every client runs its own engine on the same moves, and the 7.2 engine plays some of them
 // differently (supply tiles, Kingdom Palace, pre-draw, Keep Building, rule fixes) — a 7.1 peer
 // would drift out of sync mid-game, so it is refused.
-export const NETWORK_PROTOCOL_COMPATIBILITY = '7.2.0'
+// 7.3.0: Watchtowers became an opt-out element (the 7.3 engine plays a 7.2 setup differently) and the
+// online game gained Ready, turn-based proposals, live setup edits, web seats - a 7.2 peer is refused
+// (the server records the creator's protocol with the game and refuses joins that do not fit it).
+export const NETWORK_PROTOCOL_COMPATIBILITY = '7.3.0'
 
 // The lowest protocol this app can play with, announced in HELLO next to protocolVersion. The
 // server passes both on in the online players list, where the client marks incompatible players
 // (utils/protocol-compat.js). Equal to the current protocol while nothing older is supported.
-export const NETWORK_PROTOCOL_MINIMUM = '7.2.0'
+export const NETWORK_PROTOCOL_MINIMUM = '7.3.0'

@@ -20,6 +20,11 @@
             <v-list-item-icon><v-icon small>fas fa-cog</v-icon></v-list-item-icon>
             <v-list-item-title>{{ $t('menu.settings') }}</v-list-item-title>
           </v-list-item>
+          <!-- the game setup dialog (tile sets, elements, changed rules, timer) -->
+          <v-list-item @click="showGameSetup = true">
+            <v-list-item-icon><v-icon small>fas fa-list</v-icon></v-list-item-icon>
+            <v-list-item-title>{{ $t('menu.show-game-setup') }}</v-list-item-title>
+          </v-list-item>
           <v-list-item @click="leave">
             <v-list-item-icon><v-icon small>fas fa-house</v-icon></v-list-item-icon>
             <v-list-item-title>{{ $t('menu.home') }}</v-list-item-title>
@@ -40,7 +45,7 @@
       <!-- same collapsed class as the aside below: the deck counter sits directly above the
            player panels, so the two must share a width or the column looks broken -->
       <TilePackSize
-        :class="{ 'supply-collapsed': !showPlayerSupply }"
+        :class="{ 'supply-collapsed': !showPlayerSupply, 'with-web-menu': isWeb && !showGameStats }"
         :size="tilePackSize"
         :removed-tiles-size="removedTilesSize"
         :game-key="$store.state.game.key"
@@ -122,7 +127,7 @@
 
     <v-dialog
       v-model="showGameSetup"
-      max-width="800"
+      max-width="600"
     >
       <GameSetupDialog @close="showGameSetup = false" />
     </v-dialog>

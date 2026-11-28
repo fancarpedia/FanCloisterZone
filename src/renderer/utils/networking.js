@@ -16,3 +16,14 @@ export function connectExceptionToMessage (e) {
   }
   return e.message || 'Connection failed'
 }
+
+// Why JOIN_GAME failed (a sendAndAwait result), in the reader's language: an app version that
+// cannot play the game (the server compares the network protocols), the server's own message,
+// or - no answer - a wrong or stale key.
+export function joinErrorText (res, $t) {
+  if (res && res.reason === 'error' && res.error) {
+    if (res.error.code === 'incompatible-version') return $t('index.online.game-incompatible-version')
+    if (res.error.message) return res.error.message
+  }
+  return $t('index.online.game-not-found')
+}
