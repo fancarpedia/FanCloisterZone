@@ -145,6 +145,16 @@
             :disabled="!isOwner"
           />
         </div>
+        <!-- a public game: AI players only when the owner allows them (off by default) -->
+        <v-checkbox
+          v-if="gameKey && publicGame && !readOnly && !isRematch"
+          v-model="allowAi"
+          dense hide-details
+          class="allow-ai"
+          :label="$t('game-setup.open-game.allow-ai')"
+          :disabled="!isOwner"
+          :class="{ 'just-changed': changedOption === 'allowAi' }"
+        />
         <v-checkbox
           v-if="!readOnly && !isRematch"
           v-model="randomizeSeating"
@@ -189,6 +199,7 @@ import HeaderLeaveGameButton from '@/components/game-setup/HeaderLeaveGameButton
 import HeaderMessage from '@/components/game-setup/HeaderMessage'
 import OpenGameChat from '@/components/game-setup/OpenGameChat'
 import PlayerSlot from '@/components/game-setup/PlayerSlot'
+import { aiAllowedIn } from '@/utils/ai-support'
 
 const LOCAL_PLAYERS_LIMIT = 4
 // how long the owner's last change stays highlighted (the highlight fades out over it)
@@ -446,10 +457,47 @@ export default {
       get () {
         return this.options.maxPlayers || 0 // 0 = no limit
       }
+    },
+
+    allowAi: {
+      set (value) {
+        this.$store.commit('game/options', { allowAi: value })
+        this.$connection.send({
+          type: 'GAME_OPTION',
+          payload: {
+            gameId: this.gameId,
+            key: 'allowAi',
+            value
+          }
+        })
+      },
+
+      get () {
+        return !!this.options.allowAi
+      }
+    },
+
+    // a public game without the owner's leave: no AI players in it
+    aiForbidden () {
+      return !aiAllowedIn(this.options)
+    },
+
+    // the AI seats there are while AI players are not allowed (to free them)
+    forbiddenAiSlots () {
+      return this.aiForbidden ? (this.slots || []).filter(s => s.ai && s.clientId).map(s => s.number) : []
     }
   },
 
   watch: {
+    // the owner made the game public or turned AI players off: the AI seats become open seats
+    forbiddenAiSlots: {
+      immediate: true,
+      handler (numbers) {
+        if (!this.isOwner || this.readOnly) return
+        numbers.forEach(number => this.$store.dispatch('gameSetup/releaseSlot', { number }))
+      }
+    },
+
     shouldAutoStart: {
       immediate: true,
       handler (val) {
@@ -683,6 +731,10 @@ h2
   // "Max players (public)" belongs to "Public game": indented under it like the checkbox labels
   // (past the 32px checkbox), with room above for the select's floating label — which otherwise
   // sat on top of the "Public game" checkbox
+  // under Public game, like Max players
+  .allow-ai
+    margin-left: 32px
+
   // the label, its select on the right
   .max-players
     display: flex

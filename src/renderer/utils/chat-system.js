@@ -13,7 +13,8 @@ const OPTION_LABELS = {
   publicGame: 'game-setup.open-game.public-game',
   randomizeSeating: 'game-setup.open-game.randomize-seating-order',
   puristTiles: 'game-setup.open-game.tournament-mode',
-  maxPlayers: 'game-setup.open-game.max-players'
+  maxPlayers: 'game-setup.open-game.max-players',
+  allowAi: 'game-setup.open-game.allow-ai'
 }
 
 export const SETUP_CHANGE_CATEGORIES = ['sets', 'tiles', 'elements', 'rules', 'timer', 'start']

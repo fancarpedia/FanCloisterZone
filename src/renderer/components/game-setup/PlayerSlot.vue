@@ -122,7 +122,8 @@
       </v-btn>
       <!-- the wrapper only carries the tooltip (a disabled button shows none); laid out as a plain
            flex box around the button, so both buttons sit and look exactly alike -->
-      <span class="ai-btn-tooltip" :title="canMakeAi ? null : $t('game-setup.ai.not-available-hint')">
+      <!-- a public game without the owner's leave for AI players: no AI button at all -->
+      <span v-if="!aiForbidden" class="ai-btn-tooltip" :title="canMakeAi ? null : $t('game-setup.ai.not-available-hint')">
         <v-btn
           class="kick-btn ai-btn"
           x-small
@@ -159,7 +160,7 @@
 <script>
 import { mapState } from 'vuex'
 
-import { aiSupport } from '@/utils/ai-support'
+import { aiAllowedIn, aiSupport } from '@/utils/ai-support'
 import Meeple from '@/components/game/Meeple'
 
 export default {
@@ -224,9 +225,16 @@ export default {
       return this.slotState === 'open' && !this.capReached && !this.colorUnavailable
     },
 
-    // ...and it works only when the AI plays everything in this game's setup
+    // ...and it works only when the AI plays everything in this game's setup - and, in a public
+    // game, only when its owner allowed AI players
     aiSupported () {
-      return aiSupport(this.$store.state.game.setup, this.$tiles).ok
+      const setup = this.$store.state.game.setup
+      return !this.aiForbidden && aiSupport(setup, this.$tiles).ok
+    },
+
+    aiForbidden () {
+      const setup = this.$store.state.game.setup
+      return !aiAllowedIn(setup && setup.options)
     },
 
     canMakeAi () {

@@ -39,6 +39,16 @@ export const isAiElement = item => {
   return !!id && (ids(GameElement, AI_ELEMENT_KEYS).has(id) || AI_ELEMENT_IDS.includes(id))
 }
 
+/**
+ * May AI players sit in a game with these options (setup.options)? Always in a private game; in a
+ * public one only when its owner allowed them (allowAi, off by default). The server checks the same.
+ */
+export const aiAllowedIn = options => {
+  const on = v => v === true || v === 'true' || v === 1 || v === '1'
+  const o = options || {}
+  return !on(o.publicGame) || on(o.allowAi)
+}
+
 /** Does the AI play this rule (a Rule, or its id) at any value? (else only at its default) */
 export const isAiRule = rule => {
   const id = typeof rule === 'string' ? rule : rule && rule.id
