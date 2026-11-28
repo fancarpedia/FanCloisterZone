@@ -8,6 +8,9 @@ import { Expansion } from '@/models/expansions'
 import { getSelectedEdition, getSelectedStartingTiles, getStartingTilesOptions } from '@/utils/gameSetupUtils'
 import { isAiElement, isAiExpansion, isAiRule, isSwitchable } from '@/utils/ai-support'
 
+// an element the web app does not offer (models/elements.js notOnWeb)
+const isNotOnWeb = id => GameElement.all().some(e => e.id === id && e.notOnWeb)
+
 const DEFAULT_SETS = {
   basic: 1
 }
@@ -361,6 +364,8 @@ export const actions = {
     const { $tiles } = this._vm
     // changing the setup of a game with AI players: no tile set the AI cannot play (Kingdoms)
     if (getters.aiLocked && quantity > 0 && release.expansion && !isAiExpansion(release.expansion)) return
+    // ...and with web players in it: no tile set the web app has no tiles for (Abbey & Mayor)
+    if (getters.webLocked && quantity > 0 && release.expansion && !release.expansion.simplified) return
     const enabledStateChanged = (!!release.sets.find(id => !!state.sets[id])) !== (quantity > 0)
     const before = enabledStateChanged ? $tiles.getDefaultElements(state.sets) : null
     release.sets.forEach(id => {
@@ -549,6 +554,8 @@ export const actions = {
   setElementConfig ({ commit, state, getters, dispatch }, { id, config }) {
     // changing the setup of a game with AI players: nothing on that the AI does not play
     if (getters.aiLocked && isConfigValueEnabled(config) && !isAiElement(id)) return
+    // ...nor one the web app does not offer, while web players sit in the game
+    if (getters.webLocked && isConfigValueEnabled(config) && isNotOnWeb(id)) return
     commit('elementConfig', { id, config })
 
     const linkedPairs = {
@@ -612,6 +619,11 @@ export const actions = {
     if (getters.aiLocked && !isAiRule(id)) {
       const rule = Rule.all().find(r => r.id === id)
       if (rule && config !== rule.default) return
+    }
+    // ...and with web players in it, one the web app does not offer stays at its default too
+    if (getters.webLocked) {
+      const rule = Rule.all().find(r => r.id === id)
+      if (rule && rule.options && rule.options.notOnWeb && config !== rule.default) return
     }
     commit('ruleConfig', { id, config })
   },
@@ -763,6 +775,9 @@ export const getters = {
   // changing the setup of an online game that has AI players: only what the AI plays may be chosen
   aiLocked: (state, getters, rootState) => !!state.editingGameId &&
     (rootState.game?.slots || []).some(s => s && s.ai),
+  // ...that has web players (the server marks their seats `web`): only what the web app can show
+  webLocked: (state, getters, rootState) => !!state.editingGameId &&
+    (rootState.game?.slots || []).some(s => s && s.clientId && s.web),
   getSelectedEdition: state => getSelectedEdition(state.elements),
   startingTilesOptions: state => getStartingTilesOptions(state.elements, state.sets),
   selectedStartingTiles: state => getSelectedStartingTiles(state.elements, state.sets, state.start)

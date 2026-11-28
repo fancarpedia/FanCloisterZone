@@ -29,6 +29,12 @@
             <v-list-item-icon><v-icon small>fas fa-flag</v-icon></v-list-item-icon>
             <v-list-item-title>{{ $t('menu.resign-game') }}</v-list-item-title>
           </v-list-item>
+          <!-- a timed online game: propose to play on without the time limit (asks Yes / No, stays
+               in the game) -->
+          <v-list-item v-if="canProposeTurnBased" @click="proposeTurnBased">
+            <v-list-item-icon><v-icon small>fas fa-hourglass-half</v-icon></v-list-item-icon>
+            <v-list-item-title>{{ $t('menu.propose-turn-based') }}</v-list-item-title>
+          </v-list-item>
         </v-list>
       </v-menu>
       <!-- same collapsed class as the aside below: the deck counter sits directly above the
@@ -185,6 +191,12 @@ export default {
     canResign () {
       const game = this.$store.state.game
       return this.online && !!game.id && !game.resignation && game.phase !== 'GameOverPhase'
+    },
+
+    // a timed online game I sit in, no proposal open, every player's app knows turn-based play
+    canProposeTurnBased () {
+      return this.online && this.$store.getters['game/canProposeTurnBased'] &&
+        !this.$store.getters['game/turnBasedBlockers'].length
     },
 
     ...mapState({
@@ -362,6 +374,10 @@ export default {
 
     resign () {
       ipcRenderer.emit('menu.resign-game')
+    },
+
+    proposeTurnBased () {
+      ipcRenderer.emit('menu.propose-turn-based')
     },
 
     openSettings () {

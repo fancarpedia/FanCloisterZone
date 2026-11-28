@@ -3,7 +3,7 @@
     v-if="!hideOnWeb"
     :class="{
       'game-mechanics-box': true,
-      'disabled': !enabled,
+      'disabled': !enabled || !!lockReason,
       'mandatory': mandatory,
       'selected': selected,
     }"
@@ -26,6 +26,7 @@
     </div>
     <div class="toggle">
       <div v-if="selected"><v-icon>fas fa-check</v-icon></div>
+      <div v-else-if="lockReason" class="disabled-message ai-locked">{{ lockReason }}</div>
       <div v-else-if="enabled" class="add-first">{{ $t('button.set') }}</div>
       <div v-else class="disabled-message">
         <slot name="disabled" />
@@ -73,6 +74,15 @@ export default {
       return !!this.fixedFeature || isAiElement(this.item)
     },
 
+    // changing the setup of a game with AI players: the AI does not play it; with web players: the
+    // web app does not offer it (once on, it can go off). The reason, or null
+    lockReason () {
+      if (this.selected) return null
+      if (!this.aiPlayable && this.$store.getters['gameSetup/aiLocked']) return this.$t('game-setup.ai.locked')
+      if (!this.fixedFeature && this.item.notOnWeb && this.$store.getters['gameSetup/webLocked']) return this.$t('game-setup.web.locked')
+      return null
+    },
+
     ...mapState({
       sets: state => state.gameSetup.sets,
       // null until the setup store is initialised; a reload can re-mount this first
@@ -103,7 +113,7 @@ export default {
     featureTitleKey,
 
     toggle () {
-      if (this.enabled && !this.mandatory) {
+      if (this.enabled && !this.mandatory && !this.lockReason) {
         this.$store.dispatch('gameSetup/setElementConfig', { id: this.item.id, config: !this.selected })
       }
     }

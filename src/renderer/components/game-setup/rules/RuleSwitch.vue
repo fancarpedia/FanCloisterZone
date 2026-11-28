@@ -4,7 +4,8 @@
     v-model="value"
     class="rule-switch"
     :label="$t(['game-setup.variant',rule.id,'description'].join('.'))"
-    :disabled="!enabled"
+    :disabled="!enabled || !!lockReason"
+    :title="lockReason"
     hide-details
     :color="theme === 'light' ? '#3E2723' : '#bbb'"
   />
@@ -13,6 +14,7 @@
 
 <script>
 import { mapState } from 'vuex'
+import { ruleLockReason } from '@/utils/setup-lock'
 
 export default {
   props: {
@@ -23,6 +25,11 @@ export default {
   },
 
   computed: {
+    // changing the setup of a game with AI / web players: a rule they do not have stays at its default
+    lockReason () {
+      return this.readOnly ? null : ruleLockReason(this, this.rule, this.setup)
+    },
+
     ...mapState({
       theme: state => state.settings.theme
     }),

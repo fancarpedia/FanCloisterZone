@@ -168,6 +168,29 @@ ipcMain.handle('confirm-leave-timed-game', async (ev, texts = {}) => {
   }
 })
 
+// Propose to play the rest of a timed online game without the time limit (Game menu): Yes / No,
+// the player stays in the game either way. The renderer passes the translated texts; true = propose.
+ipcMain.handle('confirm-propose-turn-based', async (ev, texts = {}) => {
+  const win = BrowserWindow.fromWebContents(ev.sender)
+  const opts = {
+    type: 'question',
+    buttons: [texts.confirm || 'Yes', texts.cancel || 'No'],
+    defaultId: 0,
+    cancelId: 1,
+    title: texts.title || 'Turn-based game',
+    message: texts.message || 'Propose to play the rest of the game without the time limit?',
+    detail: texts.detail || ''
+  }
+  try {
+    const target = win && !win.isDestroyed() ? win : null
+    const result = target ? await dialog.showMessageBox(target, opts) : await dialog.showMessageBox(opts)
+    return result.response === 0
+  } catch (err) {
+    console.error('Dialog error:', err)
+    return false
+  }
+})
+
 ipcMain.handle('confirm-leave-game', async (ev) => {
   const choice = await showUnfinishedGameDialog(BrowserWindow.fromWebContents(ev.sender))
   // choice === 0 → user confirmed leaving

@@ -12,7 +12,8 @@
       v-if="!readOnly"
       v-model="value"
       :items="values"
-      :disabled="!enabled"
+      :disabled="!enabled || !!lockReason"
+      :title="lockReason"
       dense
       hide-details
     />
@@ -21,6 +22,8 @@
 </template>
 
 <script>
+import { ruleLockReason } from '@/utils/setup-lock'
+
 export default {
   props: {
     setup: { type: Object, required: true },
@@ -33,6 +36,11 @@ export default {
   },
 
   computed: {
+    // changing the setup of a game with AI / web players: a rule they do not have stays at its default
+    lockReason () {
+      return this.readOnly ? null : ruleLockReason(this, this.rule, this.setup)
+    },
+
     value: {
       get () {
         const val = this.setup.rules[this.rule.id]

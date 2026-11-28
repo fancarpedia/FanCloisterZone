@@ -3,6 +3,8 @@ import last from 'lodash/last'
 import { ENGINE_MESSAGES } from '@/constants/messages'
 import { connectExceptionToMessage } from '@/utils/networking'
 import { claimableRematchSlots } from '@/store/rematch'
+import { clientSupport, supportBlockerNames } from '@/utils/web-support'
+import { isWeb } from '@/utils/version'
 
 /**
  * The seat to take automatically on entering a new game: the preferred colour when it is free,
@@ -68,6 +70,45 @@ class ConnectionHandler {
       }
       this.onMessageLock = false
     }
+  }
+
+  // A game this app cannot show (no tile images for part of it: the web build and Abbey & Mayor,
+  // Princess & Dragon, …) — refused: this client's seats are given up, the game left, the reason
+  // shown, back to the lobby. Returns true when refused.
+  refuseUnsupportedGame (gameId, setup, slots) {
+    const { rootState } = this.ctx
+    const support = clientSupport(setup, this.$tiles, { web: isWeb(), hasClassicAddon: rootState.hasClassicAddon })
+    if (support.ok) return false
+    const vm = this.i18nVm()
+    this.refuseGame(gameId, slots, vm.$t('index.online.not-in-this-app-title'),
+      vm.$t('index.online.not-in-this-app', { names: supportBlockerNames(support, vm).join(', ') }))
+    return true
+  }
+
+  // $t / $te of the app's translations (this handler is not a component)
+  i18nVm () {
+    const i18n = this.i18n
+    return {
+      $t: (k, p) => (i18n ? i18n.t(k, p) : k),
+      $te: k => !!(i18n && i18n.te(k))
+    }
+  }
+
+  // Leave a game this app cannot play: give up my seats in it, leave it, show why. The lobby goes
+  // back to /online; a desktop game window closes itself once the message is closed (`closeWindow`)
+  // instead of staying open blank.
+  refuseGame (gameId, slots, title, content) {
+    const { commit, rootState } = this.ctx
+    const clientId = rootState.settings.clientId
+    for (const slot of (slots || [])) {
+      if (slot && slot.clientId && slot.clientId === clientId) {
+        this.$connection.send({ type: 'LEAVE_SLOT', payload: { gameId, number: slot.number } })
+      }
+    }
+    if (gameId) this.$connection.send({ type: 'LEAVE_GAME', payload: { gameId } })
+    commit('errorMessage', { title, content, closeWindow: true }, { root: true })
+    const gameWindow = !!(this.$windows && this.$windows.isGameWindow && this.$windows.isGameWindow())
+    if (!rootState.runningTests && !gameWindow && this.$router.currentRoute.path !== '/online') this.$router.push('/online')
   }
 
   async processMessage (message) {
@@ -142,12 +183,23 @@ class ConnectionHandler {
       if (payload.setup.addons) {
         const missing = this.$addons.findMissingAddons(payload.setup.addons)
         if (missing.length) {
-          await dispatch('close')
-          const msg = `Remote game requires addon(s) which are not installed:\n\n${missing.join(', ')}`
-          commit('errorMessage', { title: 'Missing addons', content: msg }, { root: true })
+          // the add-ons by their expansion names ('the-flying-machines-2' → The Flying Machines II),
+          // a too old one with the version it needs
+          const vm = this.i18nVm()
+          const names = missing.map(entry => {
+            const [, id, version] = /^(\S+)(?: \(requires v(.+)\))?$/.exec(entry) || [null, entry, null]
+            const name = vm.$te('expansion.' + id) ? vm.$t('expansion.' + id) : id
+            return version ? vm.$t('index.online.missing-addon-version', { name, version }) : name
+          })
+          this.refuseGame(payload.gameId, [], vm.$t('index.online.missing-addons-title'),
+            vm.$t('index.online.missing-addons', { names: names.join(', ') }))
           return
         }
       }
+
+      // a game this app cannot show (no tile images: the web build and Princess & Dragon, …):
+      // not even as an observer - leave it again and say why
+      if (this.refuseUnsupportedGame(payload.gameId, payload.setup, payload.slots)) return
 
       if (payload.replay === true) {
         payload.replay = rootState.game.gameMessages
@@ -211,7 +263,18 @@ class ConnectionHandler {
       if (payload.preDraw) {
         await dispatch('predraw/handleGame', payload, { root: true })
       }
+    } else if (type === 'GAME_DELETED') {
+      // the owner deleted the game I am in (still before the start): say so, back to the lobby
+      // (a desktop game window closes once the message is closed)
+      if (payload.gameId && payload.gameId === rootState.game.id) {
+        const vm = this.i18nVm()
+        this.refuseGame(null, [], vm.$t('index.online.game-deleted-title'),
+          payload.name ? vm.$t('index.online.game-deleted-by', { name: payload.name }) : vm.$t('index.online.game-deleted'))
+      }
     } else if (type === 'GAME_UPDATE') {
+      // the owner changed the setup to something this app cannot show (Abbey & Mayor on the web):
+      // give the seats up, leave and say why
+      if (this.refuseUnsupportedGame(payload.gameId, payload.setup, rootState.game.slots)) return
       commit('game/updateSetup', payload.setup, { root: true })
       // Live setup edits arrive continuously: don't yank the editing owner off /game-setup,
       // and don't re-navigate players who are already on the slot page.
@@ -412,6 +475,8 @@ export const actions = {
     rootState.onlineHostName = (new URL(host)).hostname
     return new Promise((resolve, reject) => {
       const handler = new ConnectionHandler(ctx, host, this.$router, $addons, $connection, resolve, $windows, $tiles)
+      // the app's translations (texts of messages the handler shows), the store's Nuxt app
+      handler.i18n = (this.app && this.app.i18n) || (this._vm && this._vm.$i18n) || null
       $connection.connect(host, {
         onMessage: handler.onMessage.bind(handler),
         onClose: handler.onClose.bind(handler)

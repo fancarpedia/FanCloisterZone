@@ -1223,7 +1223,9 @@ export const actions = {
       name: payload.name || '',
       seats,
       results: payload.results || [],
-      mine
+      mine,
+      // when the game ended here: the clock of the player on turn stops at this moment
+      endedAt: Date.now()
     })
   },
 

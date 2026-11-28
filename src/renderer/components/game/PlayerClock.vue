@@ -31,8 +31,13 @@ export default {
       return this.$store.state.game.history.reduce((acc, h) => acc + (h.player === this.player ? 1 : 0), 0)
     },
 
+    // a resigned game is over: no clock runs any more (the turn it ended on stays the "action")
+    resignation () {
+      return this.$store.state.game.resignation
+    },
+
     running () {
-      return this.$store.state.game.action?.player === this.player
+      return !this.resignation && this.$store.state.game.action?.player === this.player
     },
 
     clockMilis () {
@@ -73,6 +78,10 @@ export default {
         this.start()
       } else {
         this.stop()
+        // stopped by a resignation: the time used up to the moment the game ended
+        if (old && this.resignation && this.resignation.endedAt) {
+          this.milis = this.clockMilis + this.resignation.endedAt - this.lastMessageClockLocal
+        }
       }
     }
   },

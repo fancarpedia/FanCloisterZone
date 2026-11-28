@@ -40,15 +40,7 @@
         @click="changeGameSetup"
       />
 
-      <HeaderGameButton
-        v-if="isOwner"
-        :title="$t('button.start')"
-        :sets="sets"
-        :disabled="!canStart"
-        @click="startGame"
-      />
-
-      <template v-else>
+      <template v-if="!isOwner">
         <!-- a seated player tells the host they are ready. The button shows the player's state —
              ✗ Not ready / ✓ Ready — and a click switches it -->
         <div v-if="canSetReady" class="header-ready-button">
@@ -66,8 +58,18 @@
         <span class="text">{{ $t('game-setup.open-game.waiting-for-host-to-start-the-game') }}</span>
       </template>
 
-      <HeaderLeaveGameButton :title="$t('menu.leave-game')" @click="leaveGame" />
+    </template>
 
+    <!-- after the tile count (above the aside), as on the setup page: Start and Leave -->
+    <template #tiles-header-actions>
+      <HeaderGameButton
+        v-if="isOwner"
+        :title="$t('button.start')"
+        :sets="sets"
+        :disabled="!canStart"
+        @click="startGame"
+      />
+      <HeaderLeaveGameButton :title="$t('menu.leave-game')" @click="leaveGame" />
     </template>
 
     <template #main>

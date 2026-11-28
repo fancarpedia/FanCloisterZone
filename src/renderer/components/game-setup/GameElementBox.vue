@@ -3,7 +3,7 @@
     v-if="!hideOnWeb"
     :class="{
       'element-box': true,
-      'disabled': !enabled || !!blockedReason,
+      'disabled': !enabled || !!blockReason,
       'mandatory': mandatory,
       'selected': selected,
     }"
@@ -22,7 +22,7 @@
       <v-icon small>fa-solid fa-robot</v-icon>
     </div>
     <GameElementButtons
-      :mutable="mutable && enabled && !blockedReason"
+      :mutable="mutable && enabled && !blockReason"
       :item="item"
       :max="max"
       :min="min"
@@ -37,8 +37,8 @@
         <h3>{{ $t(titleKey) }}</h3>
       </div>
 
-      <template v-if="blockedReason" #hover>
-        <div class="text text-disabled">{{ blockedReason }}</div>
+      <template v-if="blockReason" #hover>
+        <div class="text text-disabled">{{ blockReason }}</div>
       </template>
 
       <template v-else-if="!enabled" #hover>
@@ -86,6 +86,20 @@ export default {
 
     aiPlayable () {
       return isAiElement(this.item)
+    },
+
+    // why it cannot be switched on: the parent's reason, or the game's AI players (changing the
+    // setup of a game with AI players — the AI does not play it; once on, it can still go off)
+    blockReason () {
+      if (this.blockedReason) return this.blockedReason
+      if (!this.aiPlayable && !this.selected && this.$store.getters['gameSetup/aiLocked']) {
+        return this.$t('game-setup.ai.locked')
+      }
+      // ...or its web players (the web app does not offer it)
+      if (this.item.notOnWeb && !this.selected && this.$store.getters['gameSetup/webLocked']) {
+        return this.$t('game-setup.web.locked')
+      }
+      return null
     },
 
     ...mapState({

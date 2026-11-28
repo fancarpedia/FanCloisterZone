@@ -4,6 +4,7 @@
       'exp-box': true,
       [expansion.name]: true,
       'selected': selected,
+      'ai-locked': !!lockReason,
       'multiset': expansion.releases.length > 1,
       ['multiset-' + expansion.releases.length]: expansion.releases.length > 1
     }"
@@ -18,6 +19,7 @@
       <span v-else-if="aiLevel.level === 'allowed'" class="ai-mark ai-info-mark">i</span>
       <span v-else-if="aiLevel.level === 'implied'" class="ai-mark ai-excl">!</span>
     </div>
+    <div v-if="lockReason" class="ai-locked-note">{{ lockReason }}</div>
     <a href="#" class="detail-link" @click.prevent="open">
       <v-icon>fas fa-layer-group</v-icon>
     </a>
@@ -100,6 +102,15 @@ export default {
 
     aiPlayable () {
       return this.aiLevel.level !== 'none'
+    },
+
+    // changing the setup of a game with AI players: a tile set the AI cannot play cannot be added;
+    // with web players: one the web app has no tiles for. The reason, or null
+    lockReason () {
+      if (this.selected) return null
+      if (!this.aiPlayable && this.$store.getters['gameSetup/aiLocked']) return this.$t('game-setup.ai.locked')
+      if (!this.expansion.simplified && this.$store.getters['gameSetup/webLocked']) return this.$t('game-setup.web.locked')
+      return null
     },
 
     aiTitle () {
@@ -356,4 +367,22 @@ export default {
   .v-icon
     font-size: 0.9em
 
+
+// a game with AI players: the AI cannot play this tile set — it cannot be added
+.exp-box.ai-locked
+  > *:not(.ai-locked-note):not(.detail-link)
+    opacity: 0.4
+    pointer-events: none
+
+  .ai-locked-note
+    position: absolute
+    left: 0
+    right: 0
+    bottom: 4px
+    z-index: 2
+    padding: 0 6px
+    font-size: 11px
+    line-height: 1.2
+    text-align: center
+    color: #c62828
 </style>

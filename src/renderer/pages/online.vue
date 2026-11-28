@@ -102,7 +102,7 @@
 
         <div class="game-list public">
           <div
-            v-for="{ game, slots, valid, isOwner, isStarted, isOpen } in verifiedGamePublicList"
+            v-for="{ game, slots, valid, unsupported, isOwner, isStarted, isOpen } in verifiedGamePublicList"
             :key="game.gameId + '#' + addonsReloadTick"
             class="game"
             :class="{ 'open-in-window': isOpen }"
@@ -160,10 +160,16 @@
             <div :class="{ invalid: !valid }">
               <GameSetupOverviewInline :sets="game.setup.sets" :elements="game.setup.elements" :tile-overrides="game.setup.tileOverrides" />
             </div>
+            <!-- this app has no tile images for part of the game (the web build: no Princess & Dragon…) -->
+            <div v-if="unsupported" class="unsupported-info">
+              <v-icon small>fas fa-ban</v-icon>
+              <span>{{ $t('index.online.not-in-this-app', { names: unsupported }) }}</span>
+            </div>
 
             <div class="buttons">
               <v-btn color="primary" :disabled="!valid || !connected" @click="resume(game)"><v-icon left>fa-play</v-icon> {{ $t('button.join-game') }}</v-btn>
-              <v-btn v-if="!isStarted" color="secondary" :disabled="!isOwner || !connected" :title="$t('index.online.abandon-game')" @click="del(game)"><v-icon>fa-trash-alt</v-icon></v-btn>
+              <!-- only the creator can delete a public game that has not started: nobody else sees the button -->
+              <v-btn v-if="!isStarted && isOwner" color="secondary" :disabled="!connected" :title="$t('index.online.abandon-game')" @click="del(game)"><v-icon>fa-trash-alt</v-icon></v-btn>
             </div>
           </div>
         </div>
@@ -188,7 +194,7 @@
 
         <div class="game-list player">
           <div
-            v-for="{ game, slots, valid, isOwner, isStarted, isOpen, isSeated, resigned } in verifiedGameList"
+            v-for="{ game, slots, valid, unsupported, isOwner, isStarted, isOpen, isSeated, resigned } in verifiedGameList"
             :key="game.gameId + '#' + addonsReloadTick"
             class="game"
             :class="{ 'open-in-window': isOpen }"
@@ -246,6 +252,11 @@
             <div :class="{ invalid: !valid }">
               <GameSetupOverviewInline :sets="game.setup.sets" :elements="game.setup.elements" :tile-overrides="game.setup.tileOverrides" />
             </div>
+            <!-- this app has no tile images for part of the game (the web build: no Princess & Dragon…) -->
+            <div v-if="unsupported" class="unsupported-info">
+              <v-icon small>fas fa-ban</v-icon>
+              <span>{{ $t('index.online.not-in-this-app', { names: unsupported }) }}</span>
+            </div>
 
             <!-- resigned while this player was away: who resigned and who won, until dismissed -->
             <div v-if="resigned" class="resigned-info">
@@ -261,6 +272,9 @@
               <v-btn v-if="resigned" color="secondary" :disabled="!connected" :title="$t('button.close')" @click="dismissResigned(game)"><v-icon>fa-times</v-icon></v-btn>
               <!-- a started game: resign it (all of this player's seats) -->
               <v-btn v-else-if="isStarted" color="secondary" :disabled="!isSeated || !connected" :title="$t('menu.resign-game')" @click="resign(game)"><v-icon>fas fa-flag</v-icon></v-btn>
+              <!-- not started, someone else's game this app cannot open (a missing add-on, no tiles):
+                   give my seats up from here, the slot page is out of reach -->
+              <v-btn v-else-if="!isOwner && !valid && isSeated" color="secondary" :disabled="!connected" :title="$t('index.online.leave-seats')" @click="leaveSeats(game)"><v-icon>fas fa-sign-out-alt</v-icon></v-btn>
               <!-- not started yet: the owner can delete it -->
               <v-btn v-else color="secondary" :disabled="!isOwner || !connected" :title="$t('index.online.abandon-game')" @click="del(game)"><v-icon>fa-trash-alt</v-icon></v-btn>
             </div>
@@ -423,6 +437,7 @@ import CountryFlag from '@/components/CountryFlag'
 
 import AddonsReloadObserverMixin from '@/components/AddonsReloadObserverMixin'
 import GameSetupOverviewInline from '@/components/game-setup/overview/GameSetupOverviewInline'
+import { clientSupport, supportBlockerNames } from '@/utils/web-support'
 import OnlineStatus from '@/components/OnlineStatus'
 import Meeple from '@/components/game/Meeple'
 import ScoringIcon from '@/components/game/ScoringIcon'
@@ -551,27 +566,32 @@ export default {
     verifiedGameList () {
       return this.gameList.map(game => {
         const edition = game.setup.elements.garden ? 2 : 1
-        const valid = !this.$tiles.getExpansions(game.setup.sets, edition)._UNKNOWN
+        const unsupported = this.unsupportedText(game.setup)
+        const valid = !this.$tiles.getExpansions(game.setup.sets, edition)._UNKNOWN && !unsupported
         const slots = sortBy(game.slots.filter(s => s.clientId), 'order')
         const isOwner = game.owner === this.$store.state.settings.clientId
         const isStarted = !(game.started == null || game.started === '')
         const isOpen = this.openGameIds.has(game.gameId)
         const clientId = this.$store.state.settings.clientId
         const isSeated = slots.some(s => s.clientId === clientId)
-        return { game, valid, slots, isOwner, isStarted, isOpen, isSeated, resigned: this.resignedInfo(game, clientId) }
+        return { game, valid, unsupported, slots, isOwner, isStarted, isOpen, isSeated, resigned: this.resignedInfo(game, clientId) }
       })
     },
 
     verifiedGamePublicList () {
       return this.gamePublicList.map(game => {
         const edition = game.setup.elements.garden ? 2 : 1
-        const valid = !this.$tiles.getExpansions(game.setup.sets, edition)._UNKNOWN
+        const unsupported = this.unsupportedText(game.setup)
+        const valid = !this.$tiles.getExpansions(game.setup.sets, edition)._UNKNOWN && !unsupported
         const slots = sortBy(game.slots.filter(s => s.clientId), 'order')
         const isOwner = game.owner === this.$store.state.settings.clientId
         const isStarted = !(game.started == null || game.started === '')
         const isOpen = this.openGameIds.has(game.gameId)
-        return { game, valid, slots, isOwner, isStarted, isOpen }
+        return { game, valid, unsupported, slots, isOwner, isStarted, isOpen }
       })
+        // a public game this app cannot play - no tiles for it, or an expansion it does not know
+        // (a missing add-on) - is not offered at all (my own games in progress still show)
+        .filter(({ valid }) => valid)
     }
   },
 
@@ -646,6 +666,12 @@ export default {
   },
 
   methods: {
+    // what of this game this app cannot show (no tile images), as readable names - null when all is fine
+    unsupportedText (setup) {
+      const support = clientSupport(setup, this.$tiles, { web: isWeb(), hasClassicAddon: this.$store.state.hasClassicAddon })
+      return support.ok ? null : supportBlockerNames(support, this).join(', ')
+    },
+
     // Called by AddonsReloadObserverMixin when $tiles / $theme finish loading — force the game
     // lists to re-render so validity and the setup overview reflect the now-loaded addons.
     afterAddonsReloaded () {
@@ -775,6 +801,8 @@ export default {
       this.$connection
         .sendAndAwait({ type: 'JOIN_GAME', payload: { gameKey: this.joinGameId } }, { expect: 'GAME' })
         .then(res => {
+          // answered (joined, or refused by this app: a game it has no tiles for) — the dialog goes
+          if (res.ok) this.showJoinDialog = false
           if (!res.ok) {
             this.joinError = res.reason === 'error' && res.error?.message
               ? res.error.message
@@ -849,6 +877,15 @@ export default {
     dismissResigned (game) {
       this.$store.commit('online/dismissResigned', game.gameId) // gone at once, whatever the server answers
       this.$connection.send({ type: 'DISMISS_RESIGNED', payload: { gameId: game.gameId } })
+    },
+
+    // give up every seat of mine (an AI seat I added too) in a game I cannot open; it leaves my list
+    async leaveSeats (game) {
+      const clientId = this.$store.state.settings.clientId
+      for (const slot of game.slots.filter(s => s.clientId === clientId)) {
+        await this.$connection.send({ type: 'LEAVE_SLOT', payload: { gameId: game.gameId, number: slot.number } })
+      }
+      await this.$connection.send({ type: 'LIST_GAMES', payload: {} })
     },
 
     del (game) {
@@ -1019,6 +1056,18 @@ h2
   .invalid
     opacity: 0.4
 
+  // the game needs tile images this app does not have
+  .unsupported-info
+    display: flex
+    align-items: center
+    gap: 6px
+    margin: 4px 6px 6px
+    font-size: 12px
+    color: var(--v-error-base)
+
+    .v-icon
+      color: var(--v-error-base)
+
   .buttons
     margin: 0 6px
 
@@ -1100,25 +1149,26 @@ h2
     .meeple
       position: relative
 
-    // Ready (slot page): a green check over the meeple's top right
+    // Ready (slot page): a green check over the meeple's bottom left (the top right is where an
+    // AI seat shows its "AI" head)
     .ready-mark
       position: absolute
-      top: 0
-      right: 0
-      width: 16px
-      height: 16px
+      bottom: 1px
+      left: 3px // inside the slot, so the white ring is not cropped
+      width: 12px
+      height: 12px
       border-radius: 50%
       display: flex
       align-items: center
       justify-content: center
       background: var(--v-success-base)
-      box-shadow: 0 0 0 1.5px white
+      box-shadow: 0 0 0 1px white
 
       &.not-ready
         background: var(--v-error-base)
 
       .v-icon
-        font-size: 9px
+        font-size: 7px
         color: white
 
     &.local

@@ -152,6 +152,12 @@ export default {
       return this.onlineConnected && !!game.id && !game.resignation && game.phase !== 'GameOverPhase'
     },
 
+    // a timed online game I sit in, no proposal open, every player's app knows turn-based play
+    turnBasedProposable () {
+      return this.onlineConnected && this.$store.getters['game/canProposeTurnBased'] &&
+        !this.$store.getters['game/turnBasedBlockers'].length
+    },
+
     showJoinDialog: {
       get () {
         return this.$store.state.showJoinDialog
@@ -178,7 +184,14 @@ export default {
       },
 
       set (value) {
+        const closeWindow = this.errorMessage && this.errorMessage.closeWindow
         this.$store.commit('errorMessage', null)
+        // a game this app cannot play was refused (missing add-on, no tiles): a desktop game
+        // window has nothing left to show - close it rather than stay open blank
+        if (closeWindow && !isWeb() && this.$windows.isGameWindow()) {
+          this.$store.dispatch('networking/close', { redirect: false })
+          this.$windows.closeSelf()
+        }
       }
     },
 
@@ -239,6 +252,10 @@ export default {
     },
 
     resignAllowed () {
+      this.updateMenu()
+    },
+
+    turnBasedProposable () {
       this.updateMenu()
     },
 
@@ -391,6 +408,9 @@ export default {
     })
     ipcRenderer.on('menu.resign-game', () => {
       this.resignGame()
+    })
+    ipcRenderer.on('menu.propose-turn-based', () => {
+      this.proposeTurnBased()
     })
     ipcRenderer.on('menu.save-game', () => {
       this.$store.dispatch('game/save')
@@ -783,6 +803,7 @@ export default {
         'join-game': onlineReady,
         'leave-game': gameOpen,
         'resign-game': gameRunning && this.resignAllowed,
+        'propose-turn-based': gameRunning && this.turnBasedProposable,
         'save-game': gameRunning,
         'load-game': !gameOpen && this.engine?.ok,
         'undo': gameRunning && this.undoAllowed,
@@ -905,14 +926,30 @@ export default {
       this.$store.dispatch('game/resign')
     },
 
+    // Propose to play the rest of this timed online game without the time limit (Game menu, the
+    // web menu): Yes sends the proposal, No does nothing - the player stays in the game either way
+    async proposeTurnBased () {
+      if (!this.turnBasedProposable) return
+      const ok = await ipcRenderer.invoke('confirm-propose-turn-based', {
+        title: this.$t('menu.propose-turn-based'),
+        message: this.$t('game.turn-based.propose-question'),
+        detail: this.$t('game.turn-based.all-must-accept'),
+        confirm: this.$t('button.yes'),
+        cancel: this.$t('button.no')
+      })
+      if (!ok) return
+      this.$connection.send({ type: 'PROPOSE_TURN_BASED', payload: { gameId: this.$store.state.game.id } })
+    },
+
     async leaveGame () {
       if (this.onlineConnected) {
         const { $connection } = this
         const gameId = this.$store.state.game.id
         const connected = this.$store.state.networking.connectionStatus === STATUS_CONNECTED
         // a time limit keeps counting on my turns while I am away: offer to propose turn-based play
-        // (every other player must accept; until then the timer stays on)
-        if (gameId && connected && this.$store.getters['game/canProposeTurnBased']) {
+        // (every other player must accept; until then the timer stays on). Not on the web: Home
+        // just goes home - the proposal is in the menu there
+        if (gameId && connected && !isWeb() && this.$store.getters['game/canProposeTurnBased']) {
           const answer = await ipcRenderer.invoke('confirm-leave-timed-game', leaveTimedGameTexts(this.$t.bind(this), this.$store.getters['game/turnBasedBlockers']))
           if (answer === 'cancel') return
           if (answer === 'propose') {

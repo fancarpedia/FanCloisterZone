@@ -39,9 +39,15 @@ export const isAiElement = item => {
   return !!id && (ids(GameElement, AI_ELEMENT_KEYS).has(id) || AI_ELEMENT_IDS.includes(id))
 }
 
+/** Does the AI play this rule (a Rule, or its id) at any value? (else only at its default) */
+export const isAiRule = rule => {
+  const id = typeof rule === 'string' ? rule : rule && rule.id
+  return !!id && ids(Rule, AI_RULE_KEYS).has(id)
+}
+
 // can the player switch this element off in the setup? (an element without a GameElement of its
 // own — a bare tile feature like the river — cannot: implied, it is as good as enforced)
-const isSwitchable = id => GameElement.all().some(e => e.id === id)
+export const isSwitchable = id => GameElement.all().some(e => e.id === id)
 
 /**
  * A fan add-on's `<minimumVersionForAI>`: met by this app version? No tag → nothing to meet (the
