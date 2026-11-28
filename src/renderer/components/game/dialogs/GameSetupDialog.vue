@@ -4,7 +4,9 @@
       {{ $t('game-setup.title') }}
     </v-card-title>
     <v-card-text>
-      <GameSetupOverview :setup="setup" />
+      <!-- compact, as on the take-slot page: sets and elements in one row, then the timer and
+           the rules changed from the defaults (variants) -->
+      <GameSetupOverview :setup="setup" compact />
     </v-card-text>
     <v-card-actions>
       <v-spacer />

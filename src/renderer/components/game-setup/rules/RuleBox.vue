@@ -48,8 +48,10 @@ export default {
       return this.rules.every(flagged)
     },
 
+    // a rule missing from the setup counts as default: a running game's setup keeps only the rules
+    // that apply to it, so "show changed" must not list the rest as changed
     defaultValue () {
-      return this.rules.every(r => r.default === this.setup.rules[r.id])
+      return this.rules.every(r => this.setup.rules[r.id] === undefined || r.default === this.setup.rules[r.id])
     },
 
     available () {

@@ -79,6 +79,11 @@ section
     font-weight: bold
     margin-left: 4px
 
+  // the web build's burger menu takes the top-right corner: the discarded tiles go top-left
+  .with-web-menu &
+    right: auto
+    left: 6px
+
   // a tile (square) with a cross centred on it, the cross ~60% of the square at any size
   .ico-wrapper
     position: relative
