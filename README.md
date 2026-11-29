@@ -8,23 +8,41 @@ All issues on FanCloisterZone report on [Discord](https://discord.gg/CswNeVg3eS)
 
 ## Supported Fan Expansions
 
-* [Black Tower](https://wikicarpedia.com/car/Black_Tower_(Fan_Expansion))
-* [City Gates, The](https://wikicarpedia.com/car/The_City_Gates_(1st_edition))
-* [Courier, The](https://wikicarpedia.com/car/The_Courier_(Fan_Expansion)) (by Add-on from v6.2.0)
-* [Decinsky Sneznik](https://wikicarpedia.com/car/D%C4%9B%C4%8D%C3%ADnsk%C3%BD_Sn%C4%9B%C5%BEn%C3%ADk_(Fan_Expansion))
-* [Family Feud](https://wikicarpedia.com/car/Family_Feud_(Fan_Expansion))
-* [Fish Huts](https://wikicarpedia.com/car/Fish_Huts_(Fan_Expansion))
-* [Fishermen](https://wikicarpedia.com/car/Fishermen_(Fan_Expansion))
-* [Flying Machines 2, The](https://wikicarpedia.com/car/The_Flying_Machines_2_(Fan_Expansion))
-* [Gambler's Luck](https://wikicarpedia.com/car/Gambler's_Luck_(Fan_Expansion))
-* [Labyrinths, The](https://wikicarpedia.com/car/The_Labyrinths_(Fan_Expansion))
-* [Meteorites](https://wikicarpedia.com/car/Meteorites_(Fan_Expansion))
-* [Obelisk, The](https://wikicarpedia.com/car/The_Obelisk_(Fan_Expansion))
-* [Robber's Son](https://wikicarpedia.com/car/Robber%27s_Son_(Fan_Expansion))
-* [Village Life](https://wikicarpedia.com/car/Village_Life_(Fan_Expansion))
-* [Wells, The](https://wikicarpedia.com/car/The_Wells_(Fan_Expansion))
+*Add-on* expansions are downloaded automatically by the app (or installed in Settings → Add-ons).
+*Built-in* expansions are part of the app itself. **Supported from** is the first app version
+that can play the expansion.
 
-### Upcomming
+| Expansion | Type | Supported from |
+| --- | --- | --- |
+| [Bards of Carcassonne](https://wikicarpedia.com/car/Bards_of_Carcassonne_(Fan_Expansion)) | Add-on | 7.3.0 |
+| [Black Tower](https://wikicarpedia.com/car/Black_Tower_(Fan_Expansion)) | Built-in | 6.1.0 |
+| Butterfly Tiles | Add-on | 6.0.0 |
+| [City Gates, The](https://wikicarpedia.com/car/The_City_Gates_(1st_edition)) | Add-on | 6.0.0 |
+| [Courier, The](https://wikicarpedia.com/car/The_Courier_(Fan_Expansion)) | Add-on | 6.2.0 |
+| [Děčínský Sněžník](https://wikicarpedia.com/car/D%C4%9B%C4%8D%C3%ADnsk%C3%BD_Sn%C4%9B%C5%BEn%C3%ADk_(Fan_Expansion)) | Add-on | 6.0.0 |
+| [Family Feud](https://wikicarpedia.com/car/Family_Feud_(Fan_Expansion)) | Add-on | 6.0.0 |
+| Farmers Heaven | Add-on | 6.0.0 |
+| [Fish Huts](https://wikicarpedia.com/car/Fish_Huts_(Fan_Expansion)) | Add-on | 6.2.0 |
+| [Fishermen](https://wikicarpedia.com/car/Fishermen_(Fan_Expansion)) | Add-on | 6.1.0 |
+| [Flying Machines 2, The](https://wikicarpedia.com/car/The_Flying_Machines_2_(Fan_Expansion)) | Add-on | 6.2.0 |
+| [Kingdoms, The](https://wikicarpedia.com/car/The_Kingdoms_(Fan_Expansion)) | Add-on | 7.2.0 |
+| [Labyrinths, The](https://wikicarpedia.com/car/The_Labyrinths_(Fan_Expansion)) | Built-in | 6.0.0 |
+| [Meteorites](https://wikicarpedia.com/car/Meteorites_(Fan_Expansion)) | Add-on | 6.0.0 |
+| [Mini Meeples](https://wikicarpedia.com/car/Mini_Meeples_(Fan_Expansion)) | Built-in | 7.0.0 |
+| [Obelisk, The](https://wikicarpedia.com/car/The_Obelisk_(Fan_Expansion)) | Built-in | 6.0.0 |
+| [Robber's Son](https://wikicarpedia.com/car/Robber%27s_Son_(Fan_Expansion)) | Add-on | 6.2.0 |
+| [Wells, The](https://wikicarpedia.com/car/The_Wells_(Fan_Expansion)) | Add-on | 6.0.0 |
+
+### In development
+
+Available only in development mode, not yet in released versions.
+
+* Action Tiles
+* [Cliffs and Waterfalls](https://wikicarpedia.com/car/Cliffs_and_Waterfalls_(Fan_Expansion))
+* [Gambler's Luck](https://wikicarpedia.com/car/Gambler's_Luck_(Fan_Expansion))
+* [Village Life](https://wikicarpedia.com/car/Village_Life_(Fan_Expansion))
+
+### Upcoming
 
 * The Carousel
 * Castle Lords
