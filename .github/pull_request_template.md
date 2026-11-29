@@ -7,7 +7,14 @@
 ---
 
 ## Before You Start
-- [ ] I discussed this change on Discord before implementation (if applicable)
+
+We really appreciate every contribution! To avoid you spending time on something
+that may not fit the project's direction (or that someone is already working on),
+please **discuss new features and larger changes on [Discord](https://discord.gg/CswNeVg3eS) first**.
+Small bug fixes and typo corrections are welcome without prior discussion.
+
+- [ ] I discussed this change on Discord before implementation
+- [ ] This is a small bug fix / typo correction that doesn't need prior discussion
 
 ---
 
