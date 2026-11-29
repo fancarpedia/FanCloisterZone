@@ -68,9 +68,13 @@ export default {
       return (this.resignation.results || []).filter(r => r.position === 1 && !r.resigned && this.players[r.seat])
     },
 
-    // one of this client's seats is among the winners
+    // one of this client's HUMAN seats is among the winners — an AI player this client added is not
+    // "you" (resigning against my own bot: the bot wins, "Adda1 wins.")
     iWon () {
-      return this.winners.some(w => this.players[w.seat]?.sessionId === this.mySession)
+      return this.winners.some(w => {
+        const p = this.players[w.seat]
+        return p?.sessionId === this.mySession && !p.ai
+      })
     }
   },
 

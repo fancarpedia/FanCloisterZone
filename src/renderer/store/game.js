@@ -102,6 +102,8 @@ export const finalResults = (state, ranks) => {
     seat: p.index,
     name: p.name,
     clientId: p.clientId || null,
+    // an AI player shares its owner's clientId: the flag keeps it from counting as that player
+    ai: !!p.ai,
     points: p.points,
     position: r.rank,
     lostOnTime: !!r.timedOut,
@@ -222,7 +224,7 @@ export const state = () => ({
   // that player's time left (seconds, negative) when it happened — what the final stats show for them
   timedOutSec: null,
   // an online game ended by a resignation (server GAME_RESIGNED): { clientId, name, seats, results,
-  // mine } — `seats` all the resigning client's seats (its AI players too), `mine` this client
+  // mine } — `seats` the resigning client's human seats (not its AI players), `mine` this client
   resignation: null,
   // the owner just changed the game on the slot page (a system chat line from the server):
   // { system: 'option', key } | { system: 'setup', changes }, with `at` — highlighted for a moment
@@ -1187,12 +1189,13 @@ export const actions = {
     $connection.send({ type: 'RENAME_GAME', payload: { gameId: state.id, name: name.trim() } })
   },
 
-  // Resign an online game: every seat of this client (its AI players too) resigns, the game ends
-  // (server state FX) and the others win. The final order goes with it, for the stored result.
+  // Resign an online game: every HUMAN seat of this client resigns, the game ends (server state FX)
+  // and the others win. AI players this client added stay in: resigning against a bot means the bot
+  // wins. The final order goes with it, for the stored result.
   resign ({ state, getters, rootState }) {
     if (!state.id || state.resignation) return
     const mySession = rootState.networking.sessionId
-    const seats = (state.players || []).map((p, i) => (p.sessionId === mySession ? i : null)).filter(i => i !== null)
+    const seats = (state.players || []).map((p, i) => (p.sessionId === mySession && !p.ai ? i : null)).filter(i => i !== null)
     if (!seats.length) return
     const { $connection } = this._vm
     $connection.send({

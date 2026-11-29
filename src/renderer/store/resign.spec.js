@@ -32,6 +32,32 @@ describe('resignResults', () => {
   })
 })
 
+// Resigning against my own AI bot: only my human seat resigns, the bot stays in and wins
+describe('resign', () => {
+  it('resigns only the human seats of this client, not its AI players', () => {
+    const sent = []
+    const st = {
+      id: 'g1',
+      resignation: null,
+      timedOut: null,
+      setup: { timer: null },
+      players: [
+        { name: 'Adda1', sessionId: 'me', ai: true, points: 2 },
+        { name: 'Tester', sessionId: 'me', ai: false, points: 10 }
+      ]
+    }
+    actions.resign.call(
+      { _vm: { $connection: { send: m => sent.push(m) } } },
+      { state: st, getters: { ranks: getters.ranks(st) }, rootState: { networking: { sessionId: 'me' } } }
+    )
+    expect(sent[0].payload.seats).toEqual([1])
+    expect(sent[0].payload.results.map(r => [r.name, r.position, r.resigned])).toEqual([
+      ['Adda1', 1, false],
+      ['Tester', 2, true]
+    ])
+  })
+})
+
 // GAME_RESIGNED names the resigning seats by SLOT number (colour seat); the client works with PLAYER
 // indexes. Using the slot number as an index crashed the panel ("reading 'slot'" of undefined).
 describe('handleResigned', () => {

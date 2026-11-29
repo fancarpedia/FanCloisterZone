@@ -270,7 +270,7 @@
               <v-btn color="primary" :disabled="!valid || !connected" @click="resume(game)"><v-icon left>fa-play</v-icon> {{ $t('button.resume') }}</v-btn>
               <!-- a resigned game: dismiss it from the list -->
               <v-btn v-if="resigned" color="secondary" :disabled="!connected" :title="$t('button.close')" @click="dismissResigned(game)"><v-icon>fa-times</v-icon></v-btn>
-              <!-- a started game: resign it (all of this player's seats) -->
+              <!-- a started game: resign it (all of this player's human seats; their AI players stay in) -->
               <v-btn v-else-if="isStarted" color="secondary" :disabled="!isSeated || !connected" :title="$t('menu.resign-game')" @click="resign(game)"><v-icon>fas fa-flag</v-icon></v-btn>
               <!-- not started, someone else's game this app cannot open (a missing add-on, no tiles):
                    give my seats up from here, the slot page is out of reach -->
@@ -860,7 +860,8 @@ export default {
       return {
         name: r.name || '',
         winners: winners.map(w => w.name).join(', '),
-        iWon: winners.some(w => w.clientId === clientId)
+        // my own AI player winning is not "you" (it shares my clientId)
+        iWon: winners.some(w => w.clientId === clientId && !w.ai)
       }
     },
 
