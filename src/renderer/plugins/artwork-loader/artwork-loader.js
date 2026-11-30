@@ -57,6 +57,11 @@ export default class ArtworkLoader {
       }
       return origAdd(type, listener, options)
     }
+    // Keep it out of the page layout: appended as a plain 300×150 element at the end of <body>, it
+    // made the page taller than the window for the whole (re)load — a vertical scrollbar flashed in
+    // EVERY window whenever add-ons changed (download start / end, uninstall). Fixed + invisible
+    // takes it out of the flow; paper.js still only needs it for offscreen geometry.
+    canvas.style.cssText = 'position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none;'
     document.body.appendChild(canvas)
 
     let scope = PaperScope.get(1)

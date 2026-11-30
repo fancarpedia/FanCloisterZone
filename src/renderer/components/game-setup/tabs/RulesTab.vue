@@ -177,6 +177,13 @@
           <template #description>{{ $t('game-setup.rules.watchtower-description') }}</template>
           <template #disabled>{{ $t('game-setup.rules.watchtower-disabled') }}</template>
         </GameMechanicsBox>
+
+        <!-- river flow: offered when a tile in the pack has a river with a flow direction (a waterfall);
+             its icon is the shared element icon (models/elements.js) -->
+        <GameMechanicsBox :item="GameElement.WATERFALL">
+          <template #description>{{ $t('game-setup.rules.waterfall-description') }}</template>
+          <template #disabled>{{ $t('game-setup.rules.waterfall-disabled') }}</template>
+        </GameMechanicsBox>
       </div>
     </ConfigSection>
 

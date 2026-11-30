@@ -2,14 +2,28 @@
   <div
     :class="{ 'with-artwork': showArtwork, 'addon-box': true }"
   >
-    <h5>{{ addon.title || addon.id }} <small class="version">v{{ addon.json.version }}</small></h5>
+    <div class="addon-row">
+      <!-- the add-on's icon: its expansion symbol (the same as in the "available" list and the game
+           setup), else its artwork icon, else a generic puzzle piece -->
+      <div class="addon-icon">
+        <ExpansionSymbol v-if="iconExpansion" :expansion="iconExpansion" />
+        <img v-else-if="artworkIcon" :src="artworkIcon" alt="">
+        <v-icon v-else>fas fa-puzzle-piece</v-icon>
+      </div>
 
-    <div
-      v-if="addon.removable && !disabled"
-      class="remove"
-      @click="$emit('uninstall', addon)"
-    >
-      <v-icon>fas fa-trash</v-icon>
+      <div class="addon-info">
+        <h5>{{ title }} <small class="version">v{{ addon.json.version }}</small></h5>
+        <!-- first line only; "…" shows the rest -->
+        <ClampedText v-if="description" class="description" :text="description" />
+      </div>
+
+      <div
+        v-if="addon.removable && !disabled"
+        class="remove"
+        @click="$emit('uninstall', addon)"
+      >
+        <v-icon>fas fa-trash</v-icon>
+      </div>
     </div>
 
     <v-alert
@@ -41,9 +55,11 @@
 
 <script>
 import ExpansionSymbol from '@/components/ExpansionSymbol'
+import ClampedText from '@/components/settings/ClampedText'
 
 export default {
   components: {
+    ClampedText,
     ExpansionSymbol
   },
 
@@ -54,6 +70,27 @@ export default {
   },
 
   computed: {
+    // translated name when the add-on is a known one (expansion.<id>), else its own title
+    title () {
+      const key = `expansion.${this.addon.id}`
+      return this.$te(key) ? this.$t(key) : (this.addon.title || this.addon.id)
+    },
+
+    // the same description the "available add-ons" list shows (expansion.<id>-description)
+    description () {
+      const key = `expansion.${this.addon.id}-description`
+      if (this.$te(key)) return this.$t(key)
+      return this.addon.json?.description || ''
+    },
+
+    iconExpansion () {
+      return (this.addon.expansions || [])[0] || null
+    },
+
+    artworkIcon () {
+      const artwork = (this.addon.artworks || []).find(a => a.json && a.json.icon)
+      return artwork ? artwork.json.icon : null
+    }
   }
 }
 </script>
@@ -61,23 +98,53 @@ export default {
 <style lang="sass" scoped>
 .addon-box
   position: relative
-  //display: flex
-  padding: 16px
+  padding: 12px 16px
   margin-top: 10px
 
   +theme using ($theme)
     background: map-get($theme, 'board-bg')
 
+  .addon-row
+    display: flex
+    align-items: center
+    gap: 12px
+
+  .addon-icon
+    flex: none
+    width: 40px
+    height: 40px
+    display: flex
+    align-items: center
+    justify-content: center
+
+    .exp-symbol, img
+      width: 40px
+      height: 40px
+
+    .exp-symbol
+      +theme using ($theme)
+        fill: map-get($theme, 'overview-tile-fill')
+
+    .v-icon
+      font-size: 28px
+
+  .addon-info
+    flex: 1
+    min-width: 0
+
+  .description
+    font-size: 13px
+    opacity: 0.8
+
   .remove
-    position: absolute
-    top: 16px
-    right: 16px
+    flex: none
+    align-self: flex-start
     cursor: pointer
 
     &:hover i
       +theme using ($theme)
         color: map-get($theme, 'removed-color')
-        
+
     .v-icon
       font-size: 14px
 
@@ -87,11 +154,11 @@ export default {
 
     .version
       opacity: 0.5
-  
+
   &.with-artwork
-    h5
+    .addon-row
       margin-bottom: 10px
-  
+
 .items
   display: flex
 

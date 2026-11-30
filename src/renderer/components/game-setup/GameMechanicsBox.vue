@@ -21,7 +21,9 @@
       <FeatureInfoDialog v-if="infoOpen" :feature-id="featureId" @close="infoOpen = false" />
     </v-dialog>
     <div class="box-title">
-      <slot name="icon" />
+      <!-- no icon slot given: the element's own icon (models/elements.js ELEMENT_ICONS), the same one
+           the element boxes, overview and final stats show -->
+      <slot name="icon"><GameElementIcon v-if="item" :item="item" /></slot>
       <h3>{{ $t(featureTitleKey(featureId)) }}</h3>
     </div>
     <div class="toggle">
@@ -40,11 +42,13 @@ import { mapState } from 'vuex'
 import { isWeb } from '@/utils/version'
 import { isAiElement } from '@/utils/ai-support'
 import FeatureInfoDialog from '@/components/game-setup/FeatureInfoDialog'
+import GameElementIcon from '@/components/game/GameElementIcon'
 import { featureTitleKey } from '@/utils/feature-title'
 
 export default {
   components: {
-    FeatureInfoDialog
+    FeatureInfoDialog,
+    GameElementIcon
   },
 
   props: {
