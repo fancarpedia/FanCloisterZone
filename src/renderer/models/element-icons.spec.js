@@ -46,6 +46,18 @@ describe('ELEMENT_ICONS', () => {
     }
   })
 
+  // Both consumers must draw every kind the table uses. GameElementIcon once had no `feature` case:
+  // the River flow (waterfall) box, the watchtower / fishermen final-stats rows… rendered blank.
+  it('is drawn by both consumers for every icon kind the table uses', () => {
+    const used = KINDS.filter(k => entries.some(([, i]) => i[k] !== undefined))
+    for (const file of ['components/game/GameElementIcon.vue', 'components/game-setup/overview/OverviewElementTile.vue']) {
+      const src = readFileSync(join(RENDERER, file), 'utf8')
+      for (const kind of used) {
+        expect(src, `${file} must handle icon.${kind}`).toContain(`icon.${kind}`)
+      }
+    }
+  })
+
   it('references feature images that exist on disk', () => {
     for (const [id, icon] of entries.filter(([, i]) => i.feature)) {
       const file = join(RENDERER, 'assets', 'features', icon.feature)

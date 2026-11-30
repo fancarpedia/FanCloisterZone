@@ -17,7 +17,9 @@ import { Rule } from '@/models/rules'
 // (LegacyAiPlayer / LegacyRanking) really handles it.
 const AI_ELEMENT_KEYS = [
   'SMALL_FOLLOWER', 'BIG_FOLLOWER', 'BUILDER', 'PIG', 'PIG_HERD', 'TRADERS', 'FARMERS', 'CATHEDRAL',
-  'INN', 'SHRINE', 'WELL'
+  'INN', 'SHRINE', 'WELL',
+  // river flow only limits WHERE a tile may go — the AI picks among the placements the engine allows
+  'WATERFALL'
 ]
 // …and the expansion elements with no GameElement of their own (only tile features) that the AI
 // plays: the River, Wind Roses, Labyrinth and Darmstadt (churches). NOT the watchtower: a meeple may

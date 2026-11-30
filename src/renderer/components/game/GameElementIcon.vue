@@ -14,6 +14,9 @@
   />
   <StandaloneTileImage v-else-if="icon && icon.tile" class="gei" :tile-id="icon.tile" :size="size" />
   <img v-else-if="icon && icon.fig" class="gei fig" :src="figSrc(icon.fig)" :height="icon.h || size" :width="icon.w || null">
+  <!-- tile-feature artwork (assets/features/C1|C2/…, e.g. the waterfall, watchtower): scaled to the
+       requested size, never above its own height -->
+  <img v-else-if="icon && icon.feature" class="gei fig" :src="featureSrc(icon.feature)" :height="Math.min(icon.h || size, size)">
   <v-icon v-else class="gei fallback">fas fa-puzzle-piece</v-icon>
 </template>
 
@@ -27,6 +30,7 @@ const TOKENS_SVG = require('~/assets/tokens.svg')
 // static-prefixed context require so webpack bundles assets/figures/*.png (relative path — a
 // require.context directory can't use the '~' webpack alias)
 const figureCtx = require.context('../../assets/figures', false, /\.png$/)
+const featureCtx = require.context('../../assets/features', true, /\.(png|jpg)$/)
 
 export default {
   components: {
@@ -56,6 +60,14 @@ export default {
     figSrc (file) {
       try {
         return figureCtx('./' + file)
+      } catch (e) {
+        return null
+      }
+    },
+
+    featureSrc (file) {
+      try {
+        return featureCtx('./' + file)
       } catch (e) {
         return null
       }

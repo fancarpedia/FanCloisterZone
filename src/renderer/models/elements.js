@@ -201,6 +201,13 @@ export const WATCHTOWER = GameElement.WATCHTOWER = new GameElement('watchtower',
   selector: 'watchtower'
 })
 
+// River flow (Cliffs and Waterfalls): offered as soon as a tile in the pack has a river with a flow
+// direction (a waterfall, <river flow="S">). On by default (impliesAllowed), can be switched off;
+// on = the engine's river flow rules (water from springs to lakes, junctions need in- and outflow)
+export const WATERFALL = GameElement.WATERFALL = new GameElement('waterfall', 'River flow', Boolean, {
+  selector: 'river[flow]'
+})
+
 export const COURIER = GameElement.COURIER = new GameElement('courier', 'Courier', Number, {
   selector: 'courier-letter'
 })
@@ -289,7 +296,9 @@ export const ELEMENT_ICONS = {
   'fishermen': { feature: 'C1/fishermen.png', h: 55 },
   'fishhut': { feature: 'C1/fishhut.png', h: 55 },
   // the Edition 1 watchtower artwork (108×119), like the other tile features above
-  'watchtower': { feature: 'C1/watchtower.png', h: 55 }
+  'watchtower': { feature: 'C1/watchtower.png', h: 55 },
+  // river flow: the Cliffs and Waterfalls waterfall artwork (100×68)
+  'waterfall': { feature: 'C1/waterfall.png', h: 55 }
 }
 /* eslint-enable quote-props */
 
