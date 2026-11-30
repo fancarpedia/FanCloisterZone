@@ -511,6 +511,7 @@
       "vodyanoy": "<span lang="en" dir="ltr" class="mw-content-ltr">Vodyanoy</span>",
       "watchtower": "<span lang="en" dir="ltr" class="mw-content-ltr">Watchtower</span>",
       "watchtowers": "<span lang="en" dir="ltr" class="mw-content-ltr">Watchtowers</span>",
+      "waterfall": "<span lang="en" dir="ltr" class="mw-content-ltr">River flow</span>",
       "well": "<span lang="en" dir="ltr" class="mw-content-ltr">Well</span>",
       "wells": "<span lang="en" dir="ltr" class="mw-content-ltr">Wells</span>",
       "wind-rose": "<span lang="en" dir="ltr" class="mw-content-ltr">Wind Rose</span>",
@@ -763,6 +764,8 @@
       "vineyard-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with Vineyard is in the game.</span>",
       "watchtower-description": "<span lang="en" dir="ltr" class="mw-content-ltr">A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.</span>",
       "watchtower-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with Watchtower is in game.</span>",
+      "waterfall-description": "<span lang="en" dir="ltr" class="mw-content-ltr">Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.</span>",
+      "waterfall-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with a waterfall (a river with flow direction) is in the game.</span>",
       "well-description": "<span lang="en" dir="ltr" class="mw-content-ltr">Add point per Well on roads. Roads with Inn get 2 points when completed and optionally no points during final scoring.</span>",
       "well-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with Well is in the game.</span>"
     },

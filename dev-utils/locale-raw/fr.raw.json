@@ -511,6 +511,7 @@
       "vodyanoy": "Vodianoï",
       "watchtower": "Tour de guet",
       "watchtowers": "Tours de guet",
+      "waterfall": "<span lang="en" dir="ltr" class="mw-content-ltr">River flow</span>",
       "well": "Puits",
       "wells": "Puits",
       "wind-rose": "Rose des vents",
@@ -763,6 +764,8 @@
       "vineyard-disabled": "Aucune tuile Vignoble n’est en jeu.",
       "watchtower-description": "<span lang="en" dir="ltr" class="mw-content-ltr">A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.</span>",
       "watchtower-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with Watchtower is in game.</span>",
+      "waterfall-description": "<span lang="en" dir="ltr" class="mw-content-ltr">Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.</span>",
+      "waterfall-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with a waterfall (a river with flow direction) is in the game.</span>",
       "well-description": "Ajoute un point par puits sur les routes. Une route avec une auberge au lac rapporte 2 points lorsqu’elle est terminée et éventuellement aucun point lors de l'évaluation finale.",
       "well-disabled": "Aucune tuile Puits n’est en jeu."
     },

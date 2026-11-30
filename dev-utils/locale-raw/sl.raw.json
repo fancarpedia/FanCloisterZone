@@ -511,6 +511,7 @@
       "vodyanoy": "Vodyanoy",
       "watchtower": "Stražni Stolp",
       "watchtowers": "Stražni Stolpi",
+      "waterfall": "<span lang="en" dir="ltr" class="mw-content-ltr">River flow</span>",
       "well": "Vodnjak",
       "wells": "Vodnjaki",
       "wind-rose": "Vetrna roža",
@@ -763,6 +764,8 @@
       "vineyard-disabled": "Nobena ploščica z vinogradom ni v igri.",
       "watchtower-description": "<span lang="en" dir="ltr" class="mw-content-ltr">A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.</span>",
       "watchtower-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with Watchtower is in game.</span>",
+      "waterfall-description": "<span lang="en" dir="ltr" class="mw-content-ltr">Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.</span>",
+      "waterfall-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with a waterfall (a river with flow direction) is in the game.</span>",
       "well-description": "Dodaj 1 točko za vsak vodnjak na cestah. Ceste z gostilno dobijo 2 točki, ko so dokončane, in po izbiri nobene točke pri končnem točkovanju.",
       "well-disabled": "Nobena ploščica z vodnjakom ni v igri."
     },

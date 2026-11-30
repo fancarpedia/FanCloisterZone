@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.15",
+  "@version": "0.14.16",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -75,14 +75,14 @@
     "set": "Set",
     "show": "Show",
     "show-all": "Show All",
-    "show-less": "Show Less",
-    "show-more": "Show More",
     "show-stats": "Show Stats",
     "start": "Start",
     "stop-running": "Stop Running",
     "undo": "Undo",
     "test-runner": "Test Runner",
-    "yes": "Yes"
+    "yes": "Yes",
+    "show-less": "Show Less",
+    "show-more": "Show More"
   },
   "chat": {
     "chat": "Chat",

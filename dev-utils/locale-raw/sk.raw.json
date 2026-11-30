@@ -511,6 +511,7 @@
       "vodyanoy": "Vodník",
       "watchtower": "Strážna veža",
       "watchtowers": "Strážne veže",
+      "waterfall": "<span lang="en" dir="ltr" class="mw-content-ltr">River flow</span>",
       "well": "Studňa",
       "wells": "Studne",
       "wind-rose": "Veterná ružica",
@@ -763,6 +764,8 @@
       "vineyard-disabled": "V hre nie je žiadna kartička s vinicami.",
       "watchtower-description": "<span lang="en" dir="ltr" class="mw-content-ltr">A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.</span>",
       "watchtower-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with Watchtower is in game.</span>",
+      "waterfall-description": "<span lang="en" dir="ltr" class="mw-content-ltr">Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.</span>",
+      "waterfall-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with a waterfall (a river with flow direction) is in the game.</span>",
       "well-description": "Bonusový bod za každú studňu pri ceste. Na ceste s hostincom 2 body, ak je ukončená a voliteľne žiaden bod pri záverečnom hodnotení.",
       "well-disabled": "V hre nie je žiadna kartička so studňou."
     },

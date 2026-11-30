@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.15-ai",
+  "@version": "0.14.16-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -80,7 +80,7 @@
     "stop-running": "Sustabdyti",
     "undo": "Atšaukti",
     "test-runner": "Išbandyti",
-    "yes": "Yes"
+    "yes": "Taip"
   },
   "chat": {
     "chat": "Pokalbis",
@@ -516,6 +516,7 @@
       "vodyanoy": "Vodyanoy",
       "watchtower": "Sargybos bokštas",
       "watchtowers": "Sargybos bokštai",
+      "waterfall": "Upės tėkmė",
       "well": "Šulinys",
       "wells": "Šuliniai",
       "wind-rose": "Vėjo rožė",
@@ -557,7 +558,7 @@
     "resign": {
       "confirm": "Ar tikrai norite pasiduoti? Žaidimas iškart baigsis, o kiti žaidėjai laimės.",
       "player-resigned": "{name} pasidavė.",
-      "resign": "Resign",
+      "resign": "Pasiduoti",
       "winner": "Laimi {name}.",
       "you-resigned": "Jūs pasidavėte.",
       "you-win": "Jūs laimėjote!"
@@ -688,7 +689,7 @@
       "no-ai-in-game": "Nėra DI žaidime",
       "no-human-player": "Žaidime nėra žmogaus",
       "no-player-in-game": "Žaidimė nėra žaidėjų",
-      "not-ready": "Not ready",
+      "not-ready": "Nepasiruošęs",
       "not-ready-title": "Esate pasiruošę – spustelėkite, kad atšauktumėte",
       "options": "Nustatymai",
       "public-game": "Viešas žaidimas",
@@ -767,6 +768,8 @@
       "vineyard-disabled": "Žaidime nėra kortelių su Vynuogynu.",
       "watchtower-description": "Miplas ant kortelės su sargybos bokštu gauna premiją, kai vertinama jo vietovė: taškus už kiekvieną atitinkamą dalyką (skydo žymeklį, vienuolyną, miestą, kelią ar miplą) kortelėse aplink sargybos bokštą.",
       "watchtower-disabled": "Kortelių su sargybos bokštu nėra šiame žaidime",
+      "waterfall-description": "Kriokliai suteikia upėms kryptį: vanduo teka nuo šaltinių į ežerus, o kiekvienai upės išsišakojimo vietai reikia upės, kuri įteka, ir upės, kuri išteka. Plyteles galima dėti tik ten, kur vanduo dar gali tekėti.",
+      "waterfall-disabled": "Žaidime nėra plytelės su kriokliu (upe su tėkmės kryptimi).",
       "well-description": "Pridėkite tašką už kiekvieną šulinį keliuose. Keliai su užeiga gauna 2 taškus, kai yra užbaigti ir pasirinktinai   taškų negaunama galutiniame taškų skaičiavime.",
       "well-disabled": "Žaidime nėra kortelių su Šuliniu.",
       "features": "Elementai",

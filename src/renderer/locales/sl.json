@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.15-ai",
+  "@version": "0.14.16-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -80,7 +80,7 @@
     "stop-running": "Ustavi izvajanje",
     "undo": "Razveljavi",
     "test-runner": "Izvajalnik testov",
-    "yes": "Yes"
+    "yes": "Da"
   },
   "chat": {
     "chat": "Klepet",
@@ -516,6 +516,7 @@
       "vodyanoy": "Vodyanoy",
       "watchtower": "Stražni Stolp",
       "watchtowers": "Stražni Stolpi",
+      "waterfall": "Tok reke",
       "well": "Vodnjak",
       "wells": "Vodnjaki",
       "wind-rose": "Vetrna roža",
@@ -557,7 +558,7 @@
     "resign": {
       "confirm": "Ali se res želiš predati? Igra se takoj konča in drugi igralci zmagajo.",
       "player-resigned": "{name} se je predal.",
-      "resign": "Resign",
+      "resign": "Predaj se",
       "winner": "Zmaga {name}.",
       "you-resigned": "Predal si igro.",
       "you-win": "Zmagal si!"
@@ -688,7 +689,7 @@
       "no-ai-in-game": "Brez AI v igri",
       "no-human-player": "Ni človeškega igralca v igri",
       "no-player-in-game": "Ni igralcev v igri",
-      "not-ready": "Not ready",
+      "not-ready": "Nepripravljen",
       "not-ready-title": "Pripravljen si – klikni za preklic",
       "options": "Možnosti",
       "public-game": "Javna igra",
@@ -767,6 +768,8 @@
       "vineyard-disabled": "Nobena ploščica z vinogradom ni v igri.",
       "watchtower-description": "Človeček na ploščici s stražnim stolpom ob točkovanju svojega območja dobi bonus: točke za vsak ustrezen element (grb, samostan, mesto, cesto ali človečka) na ploščicah okoli stražnega stolpa.",
       "watchtower-disabled": "Nobena ploščica s stražnim stolpom ni v igri.",
+      "waterfall-description": "Slapovi rekam dajo smer: voda teče od izvirov do jezer, vsako razcepišče reke pa potrebuje reko, ki vanj priteka, in reko, ki iz njega odteka. Ploščice lahko položiš le tja, kjer voda še lahko teče.",
+      "waterfall-disabled": "V igri ni nobene ploščice s slapom (reke s smerjo toka).",
       "well-description": "Dodaj 1 točko za vsak vodnjak na cestah. Ceste z gostilno dobijo 2 točki, ko so dokončane, in po izbiri nobene točke pri končnem točkovanju.",
       "well-disabled": "Nobena ploščica z vodnjakom ni v igri.",
       "features": "Elementi",

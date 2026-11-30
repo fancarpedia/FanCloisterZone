@@ -511,6 +511,7 @@
       "vodyanoy": "Vodyanoy",
       "watchtower": "Atalaya",
       "watchtowers": "Atalayas",
+      "waterfall": "<span lang="en" dir="ltr" class="mw-content-ltr">River flow</span>",
       "well": "Pozo",
       "wells": "Pozos",
       "wind-rose": "Rosa de los Vientos",
@@ -763,6 +764,8 @@
       "vineyard-disabled": "No hay ninguna loseta con Viñedo en la partida.",
       "watchtower-description": "<span lang="en" dir="ltr" class="mw-content-ltr">A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.</span>",
       "watchtower-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with Watchtower is in game.</span>",
+      "waterfall-description": "<span lang="en" dir="ltr" class="mw-content-ltr">Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.</span>",
+      "waterfall-disabled": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile with a waterfall (a river with flow direction) is in the game.</span>",
       "well-description": "Añade un punto por cada pozo en un camino. Los caminos con posadas obtienen 2 puntos cuando se completan, y opcionalmente no obtienen puntos en la puntuación final.",
       "well-disabled": "No hay ninguna loseta con Pozo en la partida."
     },

@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.15-ai",
+  "@version": "0.14.16-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -80,7 +80,7 @@
     "stop-running": "Detener Ejecución",
     "undo": "Deshacer",
     "test-runner": "Probador",
-    "yes": "Yes"
+    "yes": "Sí"
   },
   "chat": {
     "chat": "Conversar",
@@ -516,6 +516,7 @@
       "vodyanoy": "Vodyanoy",
       "watchtower": "Atalaya",
       "watchtowers": "Atalayas",
+      "waterfall": "Corriente del río",
       "well": "Pozo",
       "wells": "Pozos",
       "wind-rose": "Rosa de los Vientos",
@@ -557,7 +558,7 @@
     "resign": {
       "confirm": "¿Seguro que quieres rendirte? La partida termina al instante y ganan los demás jugadores.",
       "player-resigned": "{name} se ha rendido.",
-      "resign": "Resign",
+      "resign": "Rendirse",
       "winner": "Gana {name}.",
       "you-resigned": "Te has rendido.",
       "you-win": "¡Has ganado!"
@@ -688,7 +689,7 @@
       "no-ai-in-game": "Sin IA en partida",
       "no-human-player": "Ningún humano en la partida",
       "no-player-in-game": "Ningún jugador en la partida",
-      "not-ready": "Not ready",
+      "not-ready": "No listo",
       "not-ready-title": "Está listo: haga clic para deshacerlo",
       "options": "Opciones",
       "public-game": "Partida pública",
@@ -767,6 +768,8 @@
       "vineyard-disabled": "No hay ninguna loseta con Viñedo en la partida.",
       "watchtower-description": "Un seguidor en una loseta con atalaya obtiene un bonus cuando se puntúa su construcción: puntos por cada elemento correspondiente (escudo, monasterio, ciudad, camino o seguidor) en las losetas alrededor de la atalaya.",
       "watchtower-disabled": "No hay ninguna loseta con Atalaya en la partida.",
+      "waterfall-description": "Las cascadas dan dirección a los ríos: el agua fluye de los manantiales a los lagos, y cada bifurcación del río necesita un río que entre y otro que salga. Las losetas solo se pueden colocar donde el agua todavía pueda fluir.",
+      "waterfall-disabled": "No hay losetas con cascada (un río con dirección de corriente) en la partida.",
       "well-description": "Añade un punto por cada pozo en un camino. Los caminos con posadas obtienen 2 puntos cuando se completan, y opcionalmente no obtienen puntos en la puntuación final.",
       "well-disabled": "No hay ninguna loseta con Pozo en la partida.",
       "features": "Elementos",

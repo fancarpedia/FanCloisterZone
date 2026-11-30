@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.15-ai",
+  "@version": "0.14.16-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -80,7 +80,7 @@
     "stop-running": "Pozastaviť",
     "undo": "Späť",
     "test-runner": "Test Runner",
-    "yes": "Yes"
+    "yes": "Áno"
   },
   "chat": {
     "chat": "Chat",
@@ -516,6 +516,7 @@
       "vodyanoy": "Vodník",
       "watchtower": "Strážna veža",
       "watchtowers": "Strážne veže",
+      "waterfall": "Tok rieky",
       "well": "Studňa",
       "wells": "Studne",
       "wind-rose": "Veterná ružica",
@@ -557,7 +558,7 @@
     "resign": {
       "confirm": "Naozaj sa chcete vzdať? Hra sa hneď skončí a ostatní hráči vyhrajú.",
       "player-resigned": "{name} sa vzdal hry.",
-      "resign": "Resign",
+      "resign": "Vzdať sa",
       "winner": "Vyhráva {name}.",
       "you-resigned": "Vzdali ste hru.",
       "you-win": "Vyhrali ste!"
@@ -688,7 +689,7 @@
       "no-ai-in-game": "V hre nie je AI hráč",
       "no-human-player": "Žiaden človek v hre",
       "no-player-in-game": "Žiaden hráč v hre",
-      "not-ready": "Not ready",
+      "not-ready": "Nepripravený",
       "not-ready-title": "Ste pripravení – kliknutím to vezmete späť",
       "options": "možnosti",
       "public-game": "Verejná hra",
@@ -767,6 +768,8 @@
       "vineyard-disabled": "V hre nie je žiadna kartička s vinicami.",
       "watchtower-description": "Spoločník na kartičke so strážnou vežou získa pri vyhodnotení svojho územia bonus: body za každú zodpovedajúcu vec (erb, kláštor, mesto, cestu alebo spoločníka) na kartičkách okolo strážnej veže.",
       "watchtower-disabled": "V hre nie je žiadna kartička so strážnou vežou.",
+      "waterfall-description": "Vodopády dávajú riekam smer: voda tečie od prameňov k jazerám a každé rozvetvenie rieky potrebuje rieku, ktorá do neho priteká, a rieku, ktorá z neho odteká. Kartičky možno položiť len tam, kadiaľ voda ešte môže tiecť.",
+      "waterfall-disabled": "V hre nie je žiadna kartička s vodopádom (riekou so smerom toku).",
       "well-description": "Bonusový bod za každú studňu pri ceste. Na ceste s hostincom 2 body, ak je ukončená a voliteľne žiaden bod pri záverečnom hodnotení.",
       "well-disabled": "V hre nie je žiadna kartička so studňou.",
       "features": "Prvky",

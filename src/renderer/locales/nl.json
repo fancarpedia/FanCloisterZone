@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.15-ai",
+  "@version": "0.14.16-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -80,7 +80,7 @@
     "stop-running": "Uitvoeren stoppen",
     "undo": "Ongedaan maken",
     "test-runner": "Uitvoering testen",
-    "yes": "Yes"
+    "yes": "Ja"
   },
   "chat": {
     "chat": "Chat",
@@ -516,6 +516,7 @@
       "vodyanoy": "Vodyanoy",
       "watchtower": "Wachttoren",
       "watchtowers": "Wachttorens",
+      "waterfall": "Stroomrichting",
       "well": "Waterput",
       "wells": "Waterputten",
       "wind-rose": "Windroos",
@@ -557,7 +558,7 @@
     "resign": {
       "confirm": "Wil je echt opgeven? Het spel eindigt meteen en de andere spelers winnen.",
       "player-resigned": "{name} heeft opgegeven.",
-      "resign": "Resign",
+      "resign": "Opgeven",
       "winner": "{name} wint.",
       "you-resigned": "Je hebt opgegeven.",
       "you-win": "Je hebt gewonnen!"
@@ -688,7 +689,7 @@
       "no-ai-in-game": "Geen ai in het spel",
       "no-human-player": "Er zijn geen menselijke spelers",
       "no-player-in-game": "Er zijn geen spelers",
-      "not-ready": "Not ready",
+      "not-ready": "Niet klaar",
       "not-ready-title": "Je bent klaar – klik om het terug te nemen",
       "options": "Opties",
       "public-game": "Openbaar spel",
@@ -767,6 +768,8 @@
       "vineyard-disabled": "Er zijn geen tegels met wijngaarden in het spel.",
       "watchtower-description": "Een meeple op een tegel met een wachttoren krijgt een bonus wanneer zijn gebied wordt gewaardeerd: punten voor elk passend element (wapen, klooster, stad, weg of meeple) op de tegels rond de wachttoren.",
       "watchtower-disabled": "Er zijn geen wachttorentegels in het spel.",
+      "waterfall-description": "Watervallen geven rivieren een richting: het water stroomt van de bronnen naar de meren, en elke splitsing van een rivier heeft een rivier nodig die erin stroomt en een die eruit stroomt. Tegels mogen alleen worden gelegd waar het water nog kan stromen.",
+      "waterfall-disabled": "Er zijn geen tegels met een waterval (een rivier met stroomrichting) in het spel.",
       "well-description": "Tel punt per put aan wegen. Wegen met een herberg krijgen twee punten als ze zijn afgebouwd, maar mogelijk geen punten bij de eindtelling.",
       "well-disabled": "Er zijn geen tegels met putten in het spel.",
       "features": "Elementen",

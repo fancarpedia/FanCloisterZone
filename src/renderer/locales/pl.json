@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.15-ai",
+  "@version": "0.14.16-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -80,7 +80,7 @@
     "stop-running": "Zatrzymaj",
     "undo": "Cofnij",
     "test-runner": "Przetestuj",
-    "yes": "Yes"
+    "yes": "Tak"
   },
   "chat": {
     "chat": "Czat",
@@ -516,6 +516,7 @@
       "vodyanoy": "Utopiec",
       "watchtower": "Strażnica",
       "watchtowers": "Strażnice",
+      "waterfall": "Nurt rzeki",
       "well": "Studnia",
       "wells": "Studnie",
       "wind-rose": "Róża wiatrów",
@@ -557,7 +558,7 @@
     "resign": {
       "confirm": "Czy na pewno chcesz się poddać? Gra natychmiast się kończy, a pozostali gracze wygrywają.",
       "player-resigned": "{name} poddał grę.",
-      "resign": "Resign",
+      "resign": "Poddaj się",
       "winner": "Wygrywa {name}.",
       "you-resigned": "Poddałeś grę.",
       "you-win": "Wygrałeś!"
@@ -688,7 +689,7 @@
       "no-ai-in-game": "Brak AI w grze",
       "no-human-player": "Brak ludzkich graczy",
       "no-player-in-game": "Brak graczy",
-      "not-ready": "Not ready",
+      "not-ready": "Niegotowy",
       "not-ready-title": "Jesteś gotowy – kliknij, aby to cofnąć",
       "options": "Opcje",
       "public-game": "Gra publiczna",
@@ -767,6 +768,8 @@
       "vineyard-disabled": "Nie wybrano płytek z winiarnią.",
       "watchtower-description": "Podwładny na kafelku ze strażnicą otrzymuje premię, gdy jego obszar jest punktowany: punkty za każdy pasujący element (proporzec, klasztor, miasto, drogę lub podwładnego) na kafelkach wokół strażnicy.",
       "watchtower-disabled": "Nie wybrano płytek ze strażnicą.",
+      "waterfall-description": "Wodospady nadają rzekom kierunek: woda płynie od źródeł do jezior, a każde rozwidlenie rzeki potrzebuje rzeki, która do niego wpływa, i rzeki, która z niego wypływa. Płytki można kłaść tylko tam, gdzie woda wciąż może płynąć.",
+      "waterfall-disabled": "Nie wybrano płytek z wodospadem (rzeką z kierunkiem nurtu).",
       "well-description": "Dodaj punkt za każdą studnię przy drodze. Droga z karczmą dostaję 2 punkty przy ukończeniu, opcjonalnie żadnych przy punktach na koniec gry.",
       "well-disabled": "Brak płytek ze studniami w tej grze.",
       "features": "Elementy",

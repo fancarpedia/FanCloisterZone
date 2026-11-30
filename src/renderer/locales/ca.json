@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.15-ai",
+  "@version": "0.14.16-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -80,7 +80,7 @@
     "stop-running": "Para l'execució",
     "undo": "Desfés",
     "test-runner": "Execució de proves",
-    "yes": "Yes"
+    "yes": "Sí"
   },
   "chat": {
     "chat": "Xat",
@@ -516,6 +516,7 @@
       "vodyanoy": "Vodyanoy",
       "watchtower": "Talaia",
       "watchtowers": "Talaies",
+      "waterfall": "Corrent del riu",
       "well": "Pou",
       "wells": "Pous",
       "wind-rose": "Rosa dels vents",
@@ -557,7 +558,7 @@
     "resign": {
       "confirm": "Segur que voleu abandonar? La partida acaba ara mateix i guanyen els altres jugadors.",
       "player-resigned": "{name} ha abandonat la partida.",
-      "resign": "Resign",
+      "resign": "Abandonar",
       "winner": "Guanya {name}.",
       "you-resigned": "Heu abandonat la partida.",
       "you-win": "Heu guanyat!"
@@ -688,7 +689,7 @@
       "no-ai-in-game": "No hi ha IA a la partida",
       "no-human-player": "No hi ha cap humà a la partida",
       "no-player-in-game": "No hi ha jugadors a la partida",
-      "not-ready": "Not ready",
+      "not-ready": "No preparat",
       "not-ready-title": "Esteu preparat – feu clic per desfer-ho",
       "options": "Opcions",
       "public-game": "Partida pública",
@@ -767,6 +768,8 @@
       "vineyard-disabled": "A la partida no hi ha cap peça amb vinyes.",
       "watchtower-description": "Un seguidor en una casella amb talaia obté un bonus quan es puntua la seva construcció: punts per cada element corresponent (escut, monestir, ciutat, camí o seguidor) a les caselles del voltant de la talaia.",
       "watchtower-disabled": "No hi ha caselles amb talaia a la partida.",
+      "waterfall-description": "Les cascades donen direcció als rius: l'aigua flueix de les fonts als llacs, i cada bifurcació del riu necessita un riu que hi entri i un que en surti. Les peces només es poden col·locar on l'aigua encara pot fluir.",
+      "waterfall-disabled": "A la partida no hi ha peces amb cascada (un riu amb direcció de corrent).",
       "well-description": "Un punt addicional per cada pou als camins. Si el camí té una fonda quan es completa, se sumen 2 punts. En el recompte final, es puntuarà per fondes de manera opcional.",
       "well-disabled": "A la partida no hi ha cap peça amb pous.",
       "features": "Elements",
