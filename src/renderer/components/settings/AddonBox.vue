@@ -56,6 +56,7 @@
 <script>
 import ExpansionSymbol from '@/components/ExpansionSymbol'
 import ClampedText from '@/components/settings/ClampedText'
+import { addonTitle } from '@/utils/display-names'
 
 export default {
   components: {
@@ -70,10 +71,10 @@ export default {
   },
 
   computed: {
-    // translated name when the add-on is a known one (expansion.<id>), else its own title
+    // translated name when the add-on is a known one (expansion.<id>), else its own title — the
+    // same name the Settings list sorts by (utils/display-names.js)
     title () {
-      const key = `expansion.${this.addon.id}`
-      return this.$te(key) ? this.$t(key) : (this.addon.title || this.addon.id)
+      return addonTitle(this, this.addon)
     },
 
     // the same description the "available add-ons" list shows (expansion.<id>-description)

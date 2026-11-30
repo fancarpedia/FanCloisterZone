@@ -80,6 +80,8 @@ import ConfigSection from '@/components/game-setup/ConfigSection'
 import { Expansion } from '@/models/expansions'
 import ExpansionBox from '@/components/game-setup/ExpansionBox'
 import ExpansionDetailDialog from '@/components/game-setup/ExpansionDetailDialog'
+import { expansionTitle } from '@/utils/display-names'
+import { sortByName } from '@/utils/natural-sort'
 
 export default {
   components: {
@@ -112,7 +114,9 @@ export default {
     fanExpansions () {
       // re-read when the expansions are reloaded (an add-on installed / removed meanwhile)
       void this.$store.state.tilesVersion // eslint-disable-line no-void
-      return this.$tiles.expansions.filter(e => (!this.ai || e.ai) && this.simplifiedOk(e))
+      const list = this.$tiles.expansions.filter(e => (!this.ai || e.ai) && this.simplifiedOk(e))
+      // by the title shown, naturally in the current language (re-sorts when it is switched)
+      return sortByName(list, e => expansionTitle(this, e), this.$i18n.locale)
     }
   },
 

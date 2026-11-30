@@ -67,6 +67,7 @@ import { mapState } from 'vuex'
 import ExpansionSymbol from '@/components/ExpansionSymbol'
 import ReleaseButtons from '@/components/game-setup/buttons/ReleaseButtons'
 import { aiExpansionLevel, aiLevelText } from '@/utils/ai-support'
+import { expansionTitleById } from '@/utils/display-names'
 
 export default {
   components: {
@@ -196,8 +197,8 @@ export default {
     },
 
     title (originalTitle, id) {
-      const langId = ['expansion', id].join('.')
-      return this.$te(langId) ? this.$t(langId) : originalTitle
+      // the same lookup the Tile sets tab sorts by (utils/display-names.js)
+      return expansionTitleById(this, id, originalTitle)
     }
   }
 }

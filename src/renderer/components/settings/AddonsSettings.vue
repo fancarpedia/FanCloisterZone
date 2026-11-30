@@ -33,7 +33,7 @@
 
     <h4>{{ $t('settings.add-ons.available-new-add-ons') }}</h4>
     <div
-      v-for="addon in availableAddonsList"
+      v-for="addon in sortedAvailableAddons"
       class="available-addon"
       @click="installAddon(addon)"
     >
@@ -90,6 +90,8 @@
 import { shell, ipcRenderer } from 'electron'
 import AddonBox from '@/components/settings/AddonBox'
 import AddonsReloadObserverMixin from '@/components/AddonsReloadObserverMixin'
+import { addonTitle } from '@/utils/display-names'
+import { sortByName } from '@/utils/natural-sort'
 
 const JCA_FILTERS = [{ name: 'JCloisterZone add-on ', extensions: ['jca'] }]
 
@@ -112,6 +114,11 @@ export default {
   computed: {
     availableAddons() {
       return this.availableAddonsList.length>0
+    },
+
+    // by the (translated) name shown, naturally in the current language
+    sortedAvailableAddons () {
+      return sortByName(this.availableAddonsList, a => a.name, this.$i18n.locale)
     },
 
     gameOpen () {
@@ -201,8 +208,9 @@ export default {
     },
 
     getAddons () {
-      // hide default
-      return this.$addons.addons.filter(addon => (!addon.hidden && addon.id != 'classic'))
+      // hide default; by the (translated) name shown, naturally in the current language
+      const list = this.$addons.addons.filter(addon => (!addon.hidden && addon.id != 'classic'))
+      return sortByName(list, a => addonTitle(this, a), this.$i18n.locale)
     },
     
     async loadAvailableAddons () {
