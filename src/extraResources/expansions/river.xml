@@ -3,11 +3,11 @@
   <tiles>
     <tile id="RI/s" max="1" group="river-spring">
       <field>NL NR EL ER SL SR WL WR</field>
-      <river>E</river>
+      <river end="spring">E</river>
     </tile>
     <tile id="RI.1/I.e" max="1" group="river-lake">
       <field>NL NR EL ER SL SR WL WR</field>
-      <river>W</river>
+      <river end="lake">W</river>
     </tile>
     <tile id="RI.1/CICI" group="river">
       <city>N</city>
@@ -75,20 +75,20 @@
       <city>E</city>
       <field city="E">NL NR WR</field>
       <field city="E">SL SR WL</field>
-      <river>W</river>
+      <river end="lake">W</river>
     </tile>
     <tile id="RI.2/I.v" max="1" group="river-lake">
       <volcano />
       <field>NL NR EL ER SL SR WL WR</field>
-      <river>W</river>
+      <river end="lake">W</river>
     </tile>
     <tile id="RI.2/III" group="river-fork">
       <field>WR NL</field>
       <field>NR EL</field>
       <field>ER SL SR WL</field>
-      <river>W</river>
-      <river>N</river>
-      <river>E</river>
+      <river end="fork">W</river>
+      <river end="fork">N</river>
+      <river end="fork">E</river>
     </tile>
     <tile id="RI.2/CIcI" group="river">
       <city>W E</city>
