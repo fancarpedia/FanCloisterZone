@@ -25,7 +25,7 @@
     "source": "manual"
   },
   "button.yes": {
-    "en": "Yespropose-question",
+    "en": "Yes",
     "value": "Taip",
     "source": "manual"
   },
@@ -549,6 +549,11 @@
     "value": "Žaidime nėra žmogaus",
     "source": "manual"
   },
+  "game-setup.open-game.not-ready": {
+    "en": "Not ready",
+    "value": "Nepasiruošęs",
+    "source": "manual"
+  },
   "game-setup.open-game.not-ready-title": {
     "en": "You are ready - click to take it back",
     "value": "Esate pasiruošę – spustelėkite, kad atšauktumėte",
@@ -662,6 +667,16 @@
   "game-setup.rules.watchtower-disabled": {
     "en": "No tile with Watchtower is in game.",
     "value": "Kortelių su sargybos bokštu nėra šiame žaidime",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-description": {
+    "en": "Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.",
+    "value": "Kriokliai suteikia upėms kryptį: vanduo teka nuo šaltinių į ežerus, o kiekvienai upės išsišakojimo vietai reikia upės, kuri įteka, ir upės, kuri išteka. Plyteles galima dėti tik ten, kur vanduo dar gali tekėti.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-disabled": {
+    "en": "No tile with a waterfall (a river with flow direction) is in the game.",
+    "value": "Žaidime nėra plytelės su kriokliu (upe su tėkmės kryptimi).",
     "source": "manual"
   },
   "game-setup.tiles.custom-pack": {
@@ -1154,6 +1169,11 @@
     "value": "Vienuolyno / Šventovės iššūkis",
     "source": "manual"
   },
+  "game.feature.waterfall": {
+    "en": "River flow",
+    "value": "Upės tėkmė",
+    "source": "manual"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Stebi",
@@ -1282,6 +1302,11 @@
   "game.resign.player-resigned": {
     "en": "{name} resigned the game.",
     "value": "{name} pasidavė.",
+    "source": "manual"
+  },
+  "game.resign.resign": {
+    "en": "Resign",
+    "value": "Pasiduoti",
     "source": "manual"
   },
   "game.resign.winner": {

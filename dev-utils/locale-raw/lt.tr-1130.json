@@ -1,0 +1,8 @@
+{
+  "button.yes": "Taip",
+  "game.feature.waterfall": "Upės tėkmė",
+  "game.resign.resign": "Pasiduoti",
+  "game-setup.open-game.not-ready": "Nepasiruošęs",
+  "game-setup.rules.waterfall-description": "Kriokliai suteikia upėms kryptį: vanduo teka nuo šaltinių į ežerus, o kiekvienai upės išsišakojimo vietai reikia upės, kuri įteka, ir upės, kuri išteka. Plyteles galima dėti tik ten, kur vanduo dar gali tekėti.",
+  "game-setup.rules.waterfall-disabled": "Žaidime nėra plytelės su kriokliu (upe su tėkmės kryptimi)."
+}

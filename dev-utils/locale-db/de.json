@@ -20,7 +20,7 @@
     "source": "manual"
   },
   "button.yes": {
-    "en": "Yespropose-question",
+    "en": "Yes",
     "value": "Ja",
     "source": "manual"
   },
@@ -414,6 +414,11 @@
     "value": "Kein menschlicher Spieler im Spiel",
     "source": "manual"
   },
+  "game-setup.open-game.not-ready": {
+    "en": "Not ready",
+    "value": "Nicht bereit",
+    "source": "manual"
+  },
   "game-setup.open-game.not-ready-title": {
     "en": "You are ready - click to take it back",
     "value": "Sie sind bereit – klicken, um es zurückzunehmen",
@@ -502,6 +507,16 @@
   "game-setup.rules.watchtower-disabled": {
     "en": "No tile with Watchtower is in game.",
     "value": "Kein Plättchen mit Wachturm ist im Spiel.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-description": {
+    "en": "Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.",
+    "value": "Wasserfälle geben Flüssen eine Richtung: Das Wasser fließt von den Quellen zu den Seen, und jede Flussgabelung braucht einen zufließenden und einen abfließenden Fluss. Plättchen dürfen nur dort angelegt werden, wo das Wasser noch fließen kann.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-disabled": {
+    "en": "No tile with a waterfall (a river with flow direction) is in the game.",
+    "value": "Kein Plättchen mit Wasserfall (einem Fluss mit Fließrichtung) ist im Spiel.",
     "source": "manual"
   },
   "game-setup.tiles.custom-pack": {
@@ -969,6 +984,11 @@
     "value": "Gelegte Plättchen",
     "source": "manual"
   },
+  "game.feature.waterfall": {
+    "en": "River flow",
+    "value": "Fließrichtung",
+    "source": "manual"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Zuschauer",
@@ -1097,6 +1117,11 @@
   "game.resign.player-resigned": {
     "en": "{name} resigned the game.",
     "value": "{name} hat das Spiel aufgegeben.",
+    "source": "manual"
+  },
+  "game.resign.resign": {
+    "en": "Resign",
+    "value": "Aufgeben",
     "source": "manual"
   },
   "game.resign.winner": {

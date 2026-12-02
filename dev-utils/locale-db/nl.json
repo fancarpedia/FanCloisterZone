@@ -20,7 +20,7 @@
     "source": "manual"
   },
   "button.yes": {
-    "en": "Yespropose-question",
+    "en": "Yes",
     "value": "Ja",
     "source": "manual"
   },
@@ -414,6 +414,11 @@
     "value": "Er zijn geen menselijke spelers",
     "source": "manual"
   },
+  "game-setup.open-game.not-ready": {
+    "en": "Not ready",
+    "value": "Niet klaar",
+    "source": "manual"
+  },
   "game-setup.open-game.not-ready-title": {
     "en": "You are ready - click to take it back",
     "value": "Je bent klaar – klik om het terug te nemen",
@@ -502,6 +507,16 @@
   "game-setup.rules.watchtower-disabled": {
     "en": "No tile with Watchtower is in game.",
     "value": "Er zijn geen wachttorentegels in het spel.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-description": {
+    "en": "Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.",
+    "value": "Watervallen geven rivieren een richting: het water stroomt van de bronnen naar de meren, en elke splitsing van een rivier heeft een rivier nodig die erin stroomt en een die eruit stroomt. Tegels mogen alleen worden gelegd waar het water nog kan stromen.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-disabled": {
+    "en": "No tile with a waterfall (a river with flow direction) is in the game.",
+    "value": "Er zijn geen tegels met een waterval (een rivier met stroomrichting) in het spel.",
     "source": "manual"
   },
   "game-setup.tiles.custom-pack": {
@@ -974,6 +989,11 @@
     "value": "Geplaatste tegels",
     "source": "manual"
   },
+  "game.feature.waterfall": {
+    "en": "River flow",
+    "value": "Stroomrichting",
+    "source": "manual"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Kijkt mee",
@@ -1102,6 +1122,11 @@
   "game.resign.player-resigned": {
     "en": "{name} resigned the game.",
     "value": "{name} heeft opgegeven.",
+    "source": "manual"
+  },
+  "game.resign.resign": {
+    "en": "Resign",
+    "value": "Opgeven",
     "source": "manual"
   },
   "game.resign.winner": {

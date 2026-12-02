@@ -20,7 +20,7 @@
     "source": "manual"
   },
   "button.yes": {
-    "en": "Yespropose-question",
+    "en": "Yes",
     "value": "Sí",
     "source": "manual"
   },
@@ -414,6 +414,11 @@
     "value": "Ningún humano en la partida",
     "source": "manual"
   },
+  "game-setup.open-game.not-ready": {
+    "en": "Not ready",
+    "value": "No listo",
+    "source": "manual"
+  },
   "game-setup.open-game.not-ready-title": {
     "en": "You are ready - click to take it back",
     "value": "Está listo: haga clic para deshacerlo",
@@ -502,6 +507,16 @@
   "game-setup.rules.watchtower-disabled": {
     "en": "No tile with Watchtower is in game.",
     "value": "No hay ninguna loseta con Atalaya en la partida.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-description": {
+    "en": "Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.",
+    "value": "Las cascadas dan dirección a los ríos: el agua fluye de los manantiales a los lagos, y cada bifurcación del río necesita un río que entre y otro que salga. Las losetas solo se pueden colocar donde el agua todavía pueda fluir.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-disabled": {
+    "en": "No tile with a waterfall (a river with flow direction) is in the game.",
+    "value": "No hay losetas con cascada (un río con dirección de corriente) en la partida.",
     "source": "manual"
   },
   "game-setup.tiles.custom-pack": {
@@ -974,6 +989,11 @@
     "value": "Losetas colocadas",
     "source": "manual"
   },
+  "game.feature.waterfall": {
+    "en": "River flow",
+    "value": "Corriente del río",
+    "source": "manual"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Observando",
@@ -1102,6 +1122,11 @@
   "game.resign.player-resigned": {
     "en": "{name} resigned the game.",
     "value": "{name} se ha rendido.",
+    "source": "manual"
+  },
+  "game.resign.resign": {
+    "en": "Resign",
+    "value": "Rendirse",
     "source": "manual"
   },
   "game.resign.winner": {

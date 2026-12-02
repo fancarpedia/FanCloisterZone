@@ -1,0 +1,8 @@
+{
+  "button.yes": "Oui",
+  "game.feature.waterfall": "Sens du courant",
+  "game.resign.resign": "Abandonner",
+  "game-setup.open-game.not-ready": "Pas prêt",
+  "game-setup.rules.waterfall-description": "Les cascades donnent un sens aux rivières : l'eau coule des sources vers les lacs, et chaque embranchement de rivière a besoin d'une rivière qui y entre et d'une qui en sort. Les tuiles ne peuvent être posées que là où l'eau peut encore couler.",
+  "game-setup.rules.waterfall-disabled": "Aucune tuile avec cascade (une rivière avec un sens du courant) n'est en jeu."
+}

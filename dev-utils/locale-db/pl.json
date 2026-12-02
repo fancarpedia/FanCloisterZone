@@ -20,7 +20,7 @@
     "source": "manual"
   },
   "button.yes": {
-    "en": "Yespropose-question",
+    "en": "Yes",
     "value": "Tak",
     "source": "manual"
   },
@@ -414,6 +414,11 @@
     "value": "Brak ludzkich graczy",
     "source": "manual"
   },
+  "game-setup.open-game.not-ready": {
+    "en": "Not ready",
+    "value": "Niegotowy",
+    "source": "manual"
+  },
   "game-setup.open-game.not-ready-title": {
     "en": "You are ready - click to take it back",
     "value": "Jesteś gotowy – kliknij, aby to cofnąć",
@@ -502,6 +507,16 @@
   "game-setup.rules.watchtower-disabled": {
     "en": "No tile with Watchtower is in game.",
     "value": "Nie wybrano płytek ze strażnicą.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-description": {
+    "en": "Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.",
+    "value": "Wodospady nadają rzekom kierunek: woda płynie od źródeł do jezior, a każde rozwidlenie rzeki potrzebuje rzeki, która do niego wpływa, i rzeki, która z niego wypływa. Płytki można kłaść tylko tam, gdzie woda wciąż może płynąć.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-disabled": {
+    "en": "No tile with a waterfall (a river with flow direction) is in the game.",
+    "value": "Nie wybrano płytek z wodospadem (rzeką z kierunkiem nurtu).",
     "source": "manual"
   },
   "game-setup.tiles.custom-pack": {
@@ -974,6 +989,11 @@
     "value": "Ułożone płytki",
     "source": "manual"
   },
+  "game.feature.waterfall": {
+    "en": "River flow",
+    "value": "Nurt rzeki",
+    "source": "manual"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Obserwują",
@@ -1102,6 +1122,11 @@
   "game.resign.player-resigned": {
     "en": "{name} resigned the game.",
     "value": "{name} poddał grę.",
+    "source": "manual"
+  },
+  "game.resign.resign": {
+    "en": "Resign",
+    "value": "Poddaj się",
     "source": "manual"
   },
   "game.resign.winner": {

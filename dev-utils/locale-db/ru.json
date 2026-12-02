@@ -20,7 +20,7 @@
     "source": "manual"
   },
   "button.yes": {
-    "en": "Yespropose-question",
+    "en": "Yes",
     "value": "Да",
     "source": "manual"
   },
@@ -414,6 +414,11 @@
     "value": "Нет человека в игре",
     "source": "manual"
   },
+  "game-setup.open-game.not-ready": {
+    "en": "Not ready",
+    "value": "Не готов",
+    "source": "manual"
+  },
   "game-setup.open-game.not-ready-title": {
     "en": "You are ready - click to take it back",
     "value": "Вы готовы — нажмите, чтобы отменить",
@@ -502,6 +507,16 @@
   "game-setup.rules.watchtower-disabled": {
     "en": "No tile with Watchtower is in game.",
     "value": "В игре нет тайлов со смотровой башней.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-description": {
+    "en": "Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.",
+    "value": "Водопады задают рекам направление: вода течёт от истоков к озёрам, а каждой развилке реки нужна река, которая в неё втекает, и река, которая из неё вытекает. Тайлы можно класть только там, где вода ещё может течь.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-disabled": {
+    "en": "No tile with a waterfall (a river with flow direction) is in the game.",
+    "value": "В игре нет тайлов с водопадом (рекой с направлением течения).",
     "source": "manual"
   },
   "game-setup.tiles.custom-pack": {
@@ -974,6 +989,11 @@
     "value": "Выложенные тайлы",
     "source": "manual"
   },
+  "game.feature.waterfall": {
+    "en": "River flow",
+    "value": "Течение реки",
+    "source": "manual"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Наблюдают",
@@ -1102,6 +1122,11 @@
   "game.resign.player-resigned": {
     "en": "{name} resigned the game.",
     "value": "{name} сдался.",
+    "source": "manual"
+  },
+  "game.resign.resign": {
+    "en": "Resign",
+    "value": "Сдаться",
     "source": "manual"
   },
   "game.resign.winner": {

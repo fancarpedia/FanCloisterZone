@@ -1,0 +1,8 @@
+{
+  "button.yes": "Tak",
+  "game.feature.waterfall": "Nurt rzeki",
+  "game.resign.resign": "Poddaj się",
+  "game-setup.open-game.not-ready": "Niegotowy",
+  "game-setup.rules.waterfall-description": "Wodospady nadają rzekom kierunek: woda płynie od źródeł do jezior, a każde rozwidlenie rzeki potrzebuje rzeki, która do niego wpływa, i rzeki, która z niego wypływa. Płytki można kłaść tylko tam, gdzie woda wciąż może płynąć.",
+  "game-setup.rules.waterfall-disabled": "Nie wybrano płytek z wodospadem (rzeką z kierunkiem nurtu)."
+}

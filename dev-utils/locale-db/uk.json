@@ -330,7 +330,7 @@
     "source": "manual"
   },
   "button.yes": {
-    "en": "Yespropose-question",
+    "en": "Yes",
     "value": "Так",
     "source": "manual"
   },
@@ -1529,6 +1529,11 @@
     "value": "У грі немає гравців",
     "source": "manual"
   },
+  "game-setup.open-game.not-ready": {
+    "en": "Not ready",
+    "value": "Не готовий",
+    "source": "manual"
+  },
   "game-setup.open-game.not-ready-title": {
     "en": "You are ready - click to take it back",
     "value": "Ви готові — натисніть, щоб скасувати",
@@ -1907,6 +1912,16 @@
   "game-setup.rules.watchtower-disabled": {
     "en": "No tile with Watchtower is in game.",
     "value": "У грі немає плиток із вартовою вежею.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-description": {
+    "en": "Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.",
+    "value": "Водоспади задають річкам напрямок: вода тече від витоків до озер, а кожному розгалуженню річки потрібна річка, що в нього втікає, і річка, що з нього витікає. Плитки можна класти лише там, де вода ще може текти.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-disabled": {
+    "en": "No tile with a waterfall (a river with flow direction) is in the game.",
+    "value": "У грі немає плиток із водоспадом (річкою з напрямком течії).",
     "source": "manual"
   },
   "game-setup.rules.well-description": {
@@ -3599,6 +3614,11 @@
     "value": "Вартові вежі",
     "source": "manual"
   },
+  "game.feature.waterfall": {
+    "en": "River flow",
+    "value": "Течія річки",
+    "source": "manual"
+  },
   "game.feature.well": {
     "en": "Well",
     "value": "Колодязь",
@@ -3752,6 +3772,11 @@
   "game.resign.player-resigned": {
     "en": "{name} resigned the game.",
     "value": "{name} здався.",
+    "source": "manual"
+  },
+  "game.resign.resign": {
+    "en": "Resign",
+    "value": "Здатися",
     "source": "manual"
   },
   "game.resign.winner": {

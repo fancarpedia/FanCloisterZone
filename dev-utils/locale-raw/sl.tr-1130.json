@@ -1,0 +1,8 @@
+{
+  "button.yes": "Da",
+  "game.feature.waterfall": "Tok reke",
+  "game.resign.resign": "Predaj se",
+  "game-setup.open-game.not-ready": "Nepripravljen",
+  "game-setup.rules.waterfall-description": "Slapovi rekam dajo smer: voda teče od izvirov do jezer, vsako razcepišče reke pa potrebuje reko, ki vanj priteka, in reko, ki iz njega odteka. Ploščice lahko položiš le tja, kjer voda še lahko teče.",
+  "game-setup.rules.waterfall-disabled": "V igri ni nobene ploščice s slapom (reke s smerjo toka)."
+}

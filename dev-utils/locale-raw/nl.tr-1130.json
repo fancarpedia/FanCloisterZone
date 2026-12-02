@@ -1,0 +1,8 @@
+{
+  "button.yes": "Ja",
+  "game.feature.waterfall": "Stroomrichting",
+  "game.resign.resign": "Opgeven",
+  "game-setup.open-game.not-ready": "Niet klaar",
+  "game-setup.rules.waterfall-description": "Watervallen geven rivieren een richting: het water stroomt van de bronnen naar de meren, en elke splitsing van een rivier heeft een rivier nodig die erin stroomt en een die eruit stroomt. Tegels mogen alleen worden gelegd waar het water nog kan stromen.",
+  "game-setup.rules.waterfall-disabled": "Er zijn geen tegels met een waterval (een rivier met stroomrichting) in het spel."
+}

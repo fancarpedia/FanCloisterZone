@@ -20,7 +20,7 @@
     "source": "manual"
   },
   "button.yes": {
-    "en": "Yespropose-question",
+    "en": "Yes",
     "value": "Áno",
     "source": "manual"
   },
@@ -394,6 +394,11 @@
     "value": "Žiaden človek v hre",
     "source": "manual"
   },
+  "game-setup.open-game.not-ready": {
+    "en": "Not ready",
+    "value": "Nepripravený",
+    "source": "manual"
+  },
   "game-setup.open-game.not-ready-title": {
     "en": "You are ready - click to take it back",
     "value": "Ste pripravení – kliknutím to vezmete späť",
@@ -482,6 +487,16 @@
   "game-setup.rules.watchtower-disabled": {
     "en": "No tile with Watchtower is in game.",
     "value": "V hre nie je žiadna kartička so strážnou vežou.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-description": {
+    "en": "Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.",
+    "value": "Vodopády dávajú riekam smer: voda tečie od prameňov k jazerám a každé rozvetvenie rieky potrebuje rieku, ktorá do neho priteká, a rieku, ktorá z neho odteká. Kartičky možno položiť len tam, kadiaľ voda ešte môže tiecť.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-disabled": {
+    "en": "No tile with a waterfall (a river with flow direction) is in the game.",
+    "value": "V hre nie je žiadna kartička s vodopádom (riekou so smerom toku).",
     "source": "manual"
   },
   "game-setup.tiles.custom-pack": {
@@ -949,6 +964,11 @@
     "value": "Položené kartičky",
     "source": "manual"
   },
+  "game.feature.waterfall": {
+    "en": "River flow",
+    "value": "Tok rieky",
+    "source": "manual"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Sledujú",
@@ -1077,6 +1097,11 @@
   "game.resign.player-resigned": {
     "en": "{name} resigned the game.",
     "value": "{name} sa vzdal hry.",
+    "source": "manual"
+  },
+  "game.resign.resign": {
+    "en": "Resign",
+    "value": "Vzdať sa",
     "source": "manual"
   },
   "game.resign.winner": {

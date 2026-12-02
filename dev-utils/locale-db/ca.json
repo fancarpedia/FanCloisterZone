@@ -5,7 +5,7 @@
     "source": "manual"
   },
   "button.yes": {
-    "en": "Yespropose-question",
+    "en": "Yes",
     "value": "Sí",
     "source": "manual"
   },
@@ -334,6 +334,11 @@
     "value": "No hi ha cap humà a la partida",
     "source": "manual"
   },
+  "game-setup.open-game.not-ready": {
+    "en": "Not ready",
+    "value": "No preparat",
+    "source": "manual"
+  },
   "game-setup.open-game.not-ready-title": {
     "en": "You are ready - click to take it back",
     "value": "Esteu preparat – feu clic per desfer-ho",
@@ -437,6 +442,16 @@
   "game-setup.rules.watchtower-disabled": {
     "en": "No tile with Watchtower is in game.",
     "value": "No hi ha caselles amb talaia a la partida.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-description": {
+    "en": "Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.",
+    "value": "Les cascades donen direcció als rius: l'aigua flueix de les fonts als llacs, i cada bifurcació del riu necessita un riu que hi entri i un que en surti. Les peces només es poden col·locar on l'aigua encara pot fluir.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-disabled": {
+    "en": "No tile with a waterfall (a river with flow direction) is in the game.",
+    "value": "A la partida no hi ha peces amb cascada (un riu amb direcció de corrent).",
     "source": "manual"
   },
   "game-setup.tiles.custom-pack": {
@@ -864,6 +879,11 @@
     "value": "Desafiament monestir/santuari",
     "source": "manual"
   },
+  "game.feature.waterfall": {
+    "en": "River flow",
+    "value": "Corrent del riu",
+    "source": "manual"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Observant",
@@ -992,6 +1012,11 @@
   "game.resign.player-resigned": {
     "en": "{name} resigned the game.",
     "value": "{name} ha abandonat la partida.",
+    "source": "manual"
+  },
+  "game.resign.resign": {
+    "en": "Resign",
+    "value": "Abandonar",
     "source": "manual"
   },
   "game.resign.winner": {

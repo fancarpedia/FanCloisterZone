@@ -5,7 +5,7 @@
     "source": "manual"
   },
   "button.yes": {
-    "en": "Yespropose-question",
+    "en": "Yes",
     "value": "Oui",
     "source": "manual"
   },
@@ -274,6 +274,11 @@
     "value": "Aucun humain en jeu",
     "source": "manual"
   },
+  "game-setup.open-game.not-ready": {
+    "en": "Not ready",
+    "value": "Pas prêt",
+    "source": "manual"
+  },
   "game-setup.open-game.not-ready-title": {
     "en": "You are ready - click to take it back",
     "value": "Vous êtes prêt – cliquez pour annuler",
@@ -362,6 +367,16 @@
   "game-setup.rules.watchtower-disabled": {
     "en": "No tile with Watchtower is in game.",
     "value": "Aucune tuile Tour de guet n’est en jeu.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-description": {
+    "en": "Waterfalls give rivers a direction: water flows from springs to lakes, and every river junction needs a river flowing in and one flowing out. Tiles can only be placed where the water can still flow.",
+    "value": "Les cascades donnent un sens aux rivières : l'eau coule des sources vers les lacs, et chaque embranchement de rivière a besoin d'une rivière qui y entre et d'une qui en sort. Les tuiles ne peuvent être posées que là où l'eau peut encore couler.",
+    "source": "manual"
+  },
+  "game-setup.rules.waterfall-disabled": {
+    "en": "No tile with a waterfall (a river with flow direction) is in the game.",
+    "value": "Aucune tuile avec cascade (une rivière avec un sens du courant) n'est en jeu.",
     "source": "manual"
   },
   "game-setup.tiles.draw-order-left": {
@@ -599,6 +614,11 @@
     "value": "Royaumes",
     "source": "manual"
   },
+  "game.feature.waterfall": {
+    "en": "River flow",
+    "value": "Sens du courant",
+    "source": "manual"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Spectateurs",
@@ -727,6 +747,11 @@
   "game.resign.player-resigned": {
     "en": "{name} resigned the game.",
     "value": "{name} a abandonné la partie.",
+    "source": "manual"
+  },
+  "game.resign.resign": {
+    "en": "Resign",
+    "value": "Abandonner",
     "source": "manual"
   },
   "game.resign.winner": {

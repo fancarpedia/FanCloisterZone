@@ -1,0 +1,8 @@
+{
+  "button.yes": "Sí",
+  "game.feature.waterfall": "Corriente del río",
+  "game.resign.resign": "Rendirse",
+  "game-setup.open-game.not-ready": "No listo",
+  "game-setup.rules.waterfall-description": "Las cascadas dan dirección a los ríos: el agua fluye de los manantiales a los lagos, y cada bifurcación del río necesita un río que entre y otro que salga. Las losetas solo se pueden colocar donde el agua todavía pueda fluir.",
+  "game-setup.rules.waterfall-disabled": "No hay losetas con cascada (un río con dirección de corriente) en la partida."
+}
