@@ -81,6 +81,15 @@
       <!-- 111×115 image at 3×, tilted around its own centre — so it sits centred on the point -->
       <image href="~/assets/figures/bards_note.png" transform="scale(3) rotate(15 55.5 57.5)" />
     </g>
+    <!-- Olomouc Curd Cheese: a cheese waiting in a city for the next follower to enter it -->
+    <g
+      v-for="pointer in (tokens.CURD_CHEESE || [])"
+      :key="'curd-cheese-' + pointerAsKey(pointer)"
+      :transform="transformPoint(pointer) + ' translate(-120 -150) ' + upright(120, 150)"
+    >
+      <!-- 80×100 artwork (a stack of 5 cheeses) at 3×, centred on the point -->
+      <image href="~/assets/figures/curd_cheese.svg" width="240" height="300" />
+    </g>
     <g
       v-for="pointer in tokens.GAMBLERSLUCKSHIELD_0"
       :key="'gamblers-luck-shield-' + pointerAsKey(pointer)"

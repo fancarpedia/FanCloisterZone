@@ -79,7 +79,7 @@ export default {
           // figures (not features): fairy, black fairy, ringmaster, big top, obelisk, windmill,
           // Děčínský Sněžník
           rows.figures.events.push(ev)
-        } else if (type === 'flowers') {
+        } else if (type === 'flowers' || type === 'curd-cheese') {
           rows.bonuses.events.push(ev)
         } else {
           rows.features.events.push(ev)

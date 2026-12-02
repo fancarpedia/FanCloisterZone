@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16",
+  "@version": "0.14.18",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -75,6 +75,8 @@
     "set": "Setează",
     "show": "Arată",
     "show-all": "Arată tot",
+    "show-less": "Arată mai puțin",
+    "show-more": "Arată mai mult",
     "show-stats": "Arată statistici",
     "start": "Începe",
     "stop-running": "Oprește rularea",
@@ -412,6 +414,7 @@
       "builder": "Constructor",
       "castle": "Cetate",
       "count": "Conte",
+      "curd-cheese": "Brânza de Olomouc",
       "decinsky-sneznik": "Decinsky Sneznik",
       "donkey": "Măgar",
       "donkey-description": "Măgarul ca pion neutru, blochează finalizarea oricărui teritoriu de pe cartonașul pe care se află.",
@@ -544,10 +547,12 @@
         "moved": "{figure} s-a mutat",
         "placed": "{figure} s-a plasat",
         "placed-on-letter": "{figure} s-a plasat pe Scrisoare",
+        "received": "{figure} s-a primit",
         "removed": "{figure} s-a înlăturat",
         "revealed": "{figure}, dezvăluit și evaluat",
         "tile-placed": "Cartonaș plasat"
-      }
+      },
+      "received-by": "Primit de {player}"
     },
     "ransom": {
       "already-paid": "A fost deja răscumpărat un meeple în această tură — unul singur pe tură",

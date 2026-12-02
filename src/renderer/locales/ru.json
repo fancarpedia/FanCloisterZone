@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16-ai",
+  "@version": "0.14.18-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -75,6 +75,8 @@
     "set": "Установить",
     "show": "Показать",
     "show-all": "Показать все",
+    "show-less": "Показать меньше",
+    "show-more": "Показать больше",
     "show-stats": "Показать статистику",
     "start": "Начать",
     "stop-running": "Остановить запущенные",
@@ -412,6 +414,7 @@
       "builder": "Строитель",
       "castle": "Замок",
       "count": "Граф",
+      "curd-cheese": "Оломоуцкий сыр",
       "decinsky-sneznik": "Дечинский Снежник",
       "donkey": "Осёл",
       "donkey-description": "Осёл, как нейтральная фигура, блокирует завершение любой области на тайле, на котором стоит.",
@@ -544,10 +547,12 @@
         "moved": "Перемещение: {figure}",
         "placed": "Размещение: {figure}",
         "placed-on-letter": "Размещение на Письме: {figure}",
+        "received": "Получение: {figure}",
         "removed": "Удаление: {figure}",
         "revealed": "{figure}: раскрыт и подсчитан",
         "tile-placed": "Тайл выложен"
-      }
+      },
+      "received-by": "Получил {player}"
     },
     "ransom": {
       "already-paid": "В этом ходу мипл уже выкуплен — только один за ход",

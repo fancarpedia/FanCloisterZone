@@ -1,1 +1,26 @@
-{}
+{
+  "button.show-less": {
+    "kind": "untranslated",
+    "en": "Show Less",
+    "why": "not in memory",
+    "value": ""
+  },
+  "button.show-more": {
+    "kind": "untranslated",
+    "en": "Show More",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.element.curd-cheese": {
+    "kind": "untranslated",
+    "en": "Olomouc Curd Cheese",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.placement.title.received": {
+    "kind": "untranslated",
+    "en": "{figure} received",
+    "why": "not in memory",
+    "value": ""
+  }
+}

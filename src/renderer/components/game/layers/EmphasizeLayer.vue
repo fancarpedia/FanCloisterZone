@@ -108,6 +108,17 @@
         </g>
       </g>
     </g>
+    <!-- tokens the history draws back where they were placed, over the dimming (a Curd Cheese that
+         drove a follower out never lay on the board) — drawn as TokenLayer draws them -->
+    <g v-if="tokenArt.length" :transform="globalTransform" class="event-tokens">
+      <g
+        v-for="(t, idx) in tokenArt"
+        :key="'token-' + idx"
+        :transform="t.transform"
+      >
+        <image :href="t.src" :width="t.w" :height="t.h" />
+      </g>
+    </g>
     <!-- optional range frame around a tile (3×3), drawn like the wagon's move range -->
     <g v-if="emphasis.frame" :transform="globalTransform">
       <polygon
@@ -126,6 +137,11 @@
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import FeatureClip from '@/components/game/layers/FeatureClip.vue'
 import { BASE_SIZE } from '@/constants/ui'
+
+// tokens the history can draw back (emphasis.tokens), sized as on the board (TokenLayer)
+const TOKEN_ART = {
+  CURD_CHEESE: { src: require('~/assets/figures/curd_cheese.svg'), w: 240, h: 300 }
+}
 
 export default {
   components: {
@@ -157,6 +173,23 @@ export default {
 
     extraPointTransforms () {
       return this.toPointTransforms(this.emphasis.extraPoints)
+    },
+
+    // emphasis.tokens: [{ token, pointer }] — the artwork and where (TokenLayer's size / offset)
+    tokenArt () {
+      const out = []
+      for (const { token, pointer } of this.emphasis.tokens || []) {
+        const art = TOKEN_ART[token]
+        if (!art || !pointer) continue
+        try {
+          const transform = this.transformPoint(pointer) +
+            ` translate(${-art.w / 2} ${-art.h / 2}) ` + this.upright(art.w / 2, art.h / 2)
+          out.push({ ...art, transform })
+        } catch (e) {
+          // a spot the artwork does not know — skip it rather than draw at the board origin
+        }
+      }
+      return out
     },
 
     // emphasis.involved: [{ tile, feature, location }] — the shapes to tint (see the template)
@@ -292,6 +325,10 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+// drawn back only to be seen — the board under it stays clickable
+.event-tokens
+  pointer-events: none
+
 // involved shapes (counted, not scored): amber
 .involved-shapes
   fill: rgba(255, 179, 0, 0.42)

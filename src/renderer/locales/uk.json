@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16-ai",
+  "@version": "0.14.18-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -75,6 +75,8 @@
     "set": "Задати",
     "show": "Показати",
     "show-all": "Показати все",
+    "show-less": "Показати менше",
+    "show-more": "Показати більше",
     "show-stats": "Показати статистику",
     "start": "Почати",
     "stop-running": "Зупинити виконання",
@@ -412,6 +414,7 @@
       "builder": "Будівельник",
       "castle": "Замок",
       "count": "Граф",
+      "curd-cheese": "Оломоуцький сир",
       "decinsky-sneznik": "Дечинський Снєжник",
       "donkey": "Віслюк",
       "donkey-description": "Віслюк — нейтральна фігурка, що блокує завершення будь-якого об’єкта з плитки, на якій він стоїть.",
@@ -544,10 +547,12 @@
         "moved": "Переміщення: {figure}",
         "placed": "Розміщення: {figure}",
         "placed-on-letter": "Розміщення на Листі: {figure}",
+        "received": "Отримання: {figure}",
         "removed": "Вилучення: {figure}",
         "revealed": "{figure}: розкрито й підраховано",
         "tile-placed": "Плитку викладено"
-      }
+      },
+      "received-by": "Отримав {player}"
     },
     "ransom": {
       "already-paid": "У цьому ході підданця вже викуплено — лише одного за хід",

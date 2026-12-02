@@ -78,6 +78,7 @@ const TITLE_MAPPING = {
   // Kingdoms: a capital's final score (3 points per city touching its fields)
   'kingdom': 'game.feature.kingdom',
   'trade-goods': 'game.feature.trade-goods',
+  'curd-cheese': 'game.element.curd-cheese',
   'king': 'game.feature.king',
   'ringmaster': 'game.feature.ringmaster',
   'robber': 'game.feature.robber',

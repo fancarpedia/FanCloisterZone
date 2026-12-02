@@ -33,7 +33,18 @@ export default {
   },
 
   methods: {
-    onMouseEnter () { 
+    onMouseEnter () {
+      // Olomouc Curd Cheese: the action panel tells who got it (the owner of the follower it drove
+      // out); the lit tile below is where that follower stood
+      if (this.ev.token === 'CURD_CHEESE') {
+        this.$store.commit('board/placementPanel', {
+          kind: 'received',
+          token: this.ev.token,
+          player: this.ev.player,
+          byPlayer: true,
+          byKey: 'game.placement.received-by'
+        })
+      }
       if (this.ev.feature) {
         const feature = this.featureOn(this.ev.feature)
         const places = feature.places.map(p => {
@@ -67,6 +78,9 @@ export default {
 
     onMouseLeave () {
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
+      if (this.ev.token === 'CURD_CHEESE') {
+        this.$store.commit('board/placementPanel', null)
+      }
     }
   }
 }

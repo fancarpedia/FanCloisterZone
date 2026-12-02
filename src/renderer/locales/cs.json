@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16-ai",
+  "@version": "0.14.18-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -75,6 +75,8 @@
     "set": "Nastavit",
     "show": "Zobrazit",
     "show-all": "Zobraz všechny",
+    "show-less": "Zobrazit méně",
+    "show-more": "Zobrazit více",
     "show-stats": "Zobrazit statistiky",
     "start": "Spustit hru",
     "stop-running": "Pozastavit",
@@ -412,6 +414,7 @@
       "builder": "Stavitel",
       "castle": "Hrad",
       "count": "Hrabě",
+      "curd-cheese": "Olomoucké tvarůžky",
       "decinsky-sneznik": "Děčínský Sněžník",
       "donkey": "Osel",
       "donkey-description": "Osel je neutrální figurka, která blokuje ukončení libovolného území na kartičce kde je umístněný.",
@@ -544,10 +547,12 @@
         "moved": "Přesun: {figure}",
         "placed": "Umístění: {figure}",
         "placed-on-letter": "Umístění na Dopis: {figure}",
+        "received": "Získání: {figure}",
         "removed": "Odstranění: {figure}",
         "revealed": "{figure} odhalen a vyhodnocen",
         "tile-placed": "Položená kartička"
-      }
+      },
+      "received-by": "Získal hráč {player}"
     },
     "ransom": {
       "already-paid": "V tomto tahu už byl jeden družiník vykoupen — jen jeden za tah",

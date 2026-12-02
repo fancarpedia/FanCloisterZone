@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16-ai",
+  "@version": "0.14.18-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -75,6 +75,8 @@
     "set": "Nastavi",
     "show": "Pokaži",
     "show-all": "Prikaži vse",
+    "show-less": "Prikaži manj",
+    "show-more": "Prikaži več",
     "show-stats": "Prikaži Statistiko",
     "start": "Začni",
     "stop-running": "Ustavi izvajanje",
@@ -412,6 +414,7 @@
       "builder": "Graditelj",
       "castle": "Grad",
       "count": "Grof",
+      "curd-cheese": "Olomuški sir",
       "decinsky-sneznik": "Decinsky Sneznik",
       "donkey": "Osel",
       "donkey-description": "Osel kot nevtralna figura blokira dokončanje katere koli značilnosti ploščice, na kateri stoji.",
@@ -544,10 +547,12 @@
         "moved": "Premik: {figure}",
         "placed": "Postavitev: {figure}",
         "placed-on-letter": "Postavitev na Pismo: {figure}",
+        "received": "Pridobitev: {figure}",
         "removed": "Odstranitev: {figure}",
         "revealed": "{figure} razkrit in točkovan",
         "tile-placed": "Ploščica položena"
-      }
+      },
+      "received-by": "Prejel {player}"
     },
     "ransom": {
       "already-paid": "V tej potezi je bil človeček že odkupljen — le eden na potezo",

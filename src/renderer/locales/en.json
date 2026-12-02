@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16",
+  "@version": "0.14.18",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -75,14 +75,14 @@
     "set": "Set",
     "show": "Show",
     "show-all": "Show All",
+    "show-less": "Show Less",
+    "show-more": "Show More",
     "show-stats": "Show Stats",
     "start": "Start",
     "stop-running": "Stop Running",
     "undo": "Undo",
     "test-runner": "Test Runner",
-    "yes": "Yes",
-    "show-less": "Show Less",
-    "show-more": "Show More"
+    "yes": "Yes"
   },
   "chat": {
     "chat": "Chat",
@@ -414,6 +414,7 @@
       "builder": "Builder",
       "castle": "Castle",
       "count": "Count",
+      "curd-cheese": "Olomouc Curd Cheese",
       "decinsky-sneznik": "Decinsky Sneznik",
       "donkey": "Donkey",
       "donkey-description": "Donkey as an neutral figure, blocks the completion of any feature from the tile it stands on.",
@@ -546,10 +547,12 @@
         "moved": "{figure} moved",
         "placed": "{figure} placed",
         "placed-on-letter": "{figure} placed on the Letter",
+        "received": "{figure} received",
         "removed": "{figure} removed",
         "revealed": "{figure} revealed and scored",
         "tile-placed": "Tile placed"
-      }
+      },
+      "received-by": "Received by {player}"
     },
     "ransom": {
       "already-paid": "A meeple was already bought back this turn — one per turn",

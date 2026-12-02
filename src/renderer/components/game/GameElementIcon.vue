@@ -27,9 +27,9 @@ import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 const TOKENS_SVG = require('~/assets/tokens.svg')
-// static-prefixed context require so webpack bundles assets/figures/*.png (relative path — a
+// static-prefixed context require so webpack bundles assets/figures/*.png|svg (relative path — a
 // require.context directory can't use the '~' webpack alias)
-const figureCtx = require.context('../../assets/figures', false, /\.png$/)
+const figureCtx = require.context('../../assets/figures', false, /\.(png|svg)$/)
 const featureCtx = require.context('../../assets/features', true, /\.(png|jpg)$/)
 
 export default {

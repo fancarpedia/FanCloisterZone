@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16-ai",
+  "@version": "0.14.18-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -75,6 +75,8 @@
     "set": "Ustal",
     "show": "Pokaż",
     "show-all": "Pokaż Wszystkie",
+    "show-less": "Pokaż mniej",
+    "show-more": "Pokaż więcej",
     "show-stats": "Pokaż statystyki",
     "start": "Start",
     "stop-running": "Zatrzymaj",
@@ -412,6 +414,7 @@
       "builder": "Budowniczy",
       "castle": "Zamek",
       "count": "Hrabia",
+      "curd-cheese": "Serki ołomunieckie",
       "decinsky-sneznik": "Dieczyński Śnieżnik",
       "donkey": "Osioł",
       "donkey-description": "Osioł jako neutralna figura, blokuje możliwość ukończenia obszarów na płytce na której się znajduję.",
@@ -544,10 +547,12 @@
         "moved": "Przesunięcie: {figure}",
         "placed": "Umieszczenie: {figure}",
         "placed-on-letter": "Umieszczenie na Liście: {figure}",
+        "received": "Otrzymanie: {figure}",
         "removed": "Usunięcie: {figure}",
         "revealed": "{figure} odkryty i podliczony",
         "tile-placed": "Płytka położona"
-      }
+      },
+      "received-by": "Otrzymał gracz {player}"
     },
     "ransom": {
       "already-paid": "W tej turze wykupiono już podwładnego — tylko jednego na turę",

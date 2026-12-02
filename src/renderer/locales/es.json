@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16-ai",
+  "@version": "0.14.18-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -75,6 +75,8 @@
     "set": "Establecer",
     "show": "Mostrar",
     "show-all": "Mostrar Todo",
+    "show-less": "Mostrar menos",
+    "show-more": "Mostrar más",
     "show-stats": "Mostrar estadísticas",
     "start": "Comenzar",
     "stop-running": "Detener Ejecución",
@@ -412,6 +414,7 @@
       "builder": "Constructor",
       "castle": "Castillo",
       "count": "Conde",
+      "curd-cheese": "Queso de Olomouc",
       "decinsky-sneznik": "Decinsky Sneznik",
       "donkey": "Burro",
       "donkey-description": "El burro, como figura neutral, no permite que se complete ninguna zona de la loseta donde está situado.",
@@ -544,10 +547,12 @@
         "moved": "Movimiento: {figure}",
         "placed": "Colocación: {figure}",
         "placed-on-letter": "Colocación en la Carta: {figure}",
+        "received": "Obtención: {figure}",
         "removed": "Retirada: {figure}",
         "revealed": "{figure} revelada y puntuada",
         "tile-placed": "Loseta colocada"
-      }
+      },
+      "received-by": "Recibido por {player}"
     },
     "ransom": {
       "already-paid": "Ya se rescató un seguidor este turno — solo uno por turno",

@@ -83,6 +83,9 @@ export const LITTLE_BUILDINGS = GameElement.LITTLE_BUILDINGS = new GameElement('
 // Bards of Carcassonne (fan add-on): a tile with a lute (attribute bards-lute on the <tile> itself)
 // lets the player place a note token — opt-out, the add-on switches it on
 export const BARDS_LUTE = GameElement.BARDS_LUTE = new GameElement('bards-lute', "Bards' notes", Boolean, { selector: '[bards-lute]' })
+// $t('game.element.curd-cheese') — Olomouc Curd Cheese (fan expansion): one cheese per player, put
+// into an enlarged city instead of a meeple to drive a follower out. No tiles — off unless picked.
+export const CURD_CHEESE = GameElement.CURD_CHEESE = new GameElement('curd-cheese', 'Olomouc Curd Cheese', Boolean, { default: false })
 
 // Variants
 // Pre-draw: private hand of up to N regular tiles (server-authoritative, online only).
@@ -268,6 +271,7 @@ export const ELEMENT_ICONS = {
   'bridge': { fig: 'bridge-alt.png' },
   'castle': { fig: 'castle.png', w: 66 },
   'bards-lute': { fig: 'bards_note.png', h: 50 },
+  'curd-cheese': { fig: 'curd_cheese.svg', h: 55 },
   'tunnel': { token: 'tunnel' },
   'ferry': { fig: 'ferry.png', h: 30 },
   'little-buildings': { fig: 'lb.png' },

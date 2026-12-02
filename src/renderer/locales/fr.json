@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16-ai",
+  "@version": "0.14.18-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -75,6 +75,8 @@
     "set": "Sélectionner",
     "show": "Afficher",
     "show-all": "Tout afficher",
+    "show-less": "Afficher moins",
+    "show-more": "Afficher plus",
     "show-stats": "Afficher les statistiques",
     "start": "Démarrer",
     "stop-running": "Arrêtez l’exécution",
@@ -412,6 +414,7 @@
       "builder": "Bâtisseur",
       "castle": "Forteresse",
       "count": "Comte",
+      "curd-cheese": "Fromage d'Olomouc",
       "decinsky-sneznik": "Decinsky Sneznik",
       "donkey": "Âne",
       "donkey-description": "L’âne, en tant que pion neutre, empêche la complétion de toute zone présente sur la tuile où il se trouve.",
@@ -544,10 +547,12 @@
         "moved": "Déplacement : {figure}",
         "placed": "Pose : {figure}",
         "placed-on-letter": "Pose sur la Lettre : {figure}",
+        "received": "Obtention : {figure}",
         "removed": "Retrait : {figure}",
         "revealed": "{figure} révélé et décompté",
         "tile-placed": "Tuile posée"
-      }
+      },
+      "received-by": "Reçu par {player}"
     },
     "ransom": {
       "already-paid": "Un meeple a déjà été racheté ce tour — un seul par tour",

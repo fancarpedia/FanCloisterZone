@@ -98,7 +98,8 @@ const TOKEN_KEYS = {
   LB_HOUSE: 'game.scoring.item-house',
   LB_TOWER: 'game.scoring.item-tower',
   WOLF: 'game.scoring.item-wolf',
-  BARDS_NOTE: 'game.element.bards-note'
+  BARDS_NOTE: 'game.element.bards-note',
+  CURD_CHEESE: 'game.element.curd-cheese'
 }
 
 // a meeple's return source (engine ReturnMeepleSource) → its name, and its artwork where the return
@@ -106,6 +107,7 @@ const TOKEN_KEYS = {
 const SOURCE_KEYS = {
   PRINCESS: 'game.feature.princess',
   ROBBERS_SON: 'game.feature.robbers-son',
+  CURD_CHEESE: 'game.element.curd-cheese',
   FESTIVAL: 'game.feature.festival',
   SIEGE_ESCAPE: 'game.feature.escape',
   CORN_CIRCLE: 'game.feature.crop-circle',
@@ -121,6 +123,7 @@ const SOURCE_KEYS = {
 const SOURCE_IMAGES = {
   PRINCESS: require('~/assets/features/C1/princess.png'),
   ROBBERS_SON: require('~/assets/features/C1/robbers-son.png'),
+  CURD_CHEESE: require('~/assets/figures/curd_cheese.svg'),
   FESTIVAL: require('~/assets/features/C1/festival.png'),
   TOWER: require('~/assets/figures/tower.png')
 }

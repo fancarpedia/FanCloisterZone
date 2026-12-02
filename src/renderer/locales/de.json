@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16-ai",
+  "@version": "0.14.18-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -75,6 +75,8 @@
     "set": "Einsetzen",
     "show": "Anzeigen",
     "show-all": "Alles anzeigen",
+    "show-less": "Weniger anzeigen",
+    "show-more": "Mehr anzeigen",
     "show-stats": "Statistiken anzeigen",
     "start": "Start",
     "stop-running": "Anhalten",
@@ -412,6 +414,7 @@
       "builder": "Baumeister",
       "castle": "Burg",
       "count": "Graf",
+      "curd-cheese": "Olmützer Quargel",
       "decinsky-sneznik": "Hoher Schneeberg",
       "donkey": "Esel",
       "donkey-description": "Der Esel als neutrale Figur blockiert die Fertigstellung jedes Gebiets, das sich auf dem Plättchen befindet, auf dem er steht.",
@@ -544,10 +547,12 @@
         "moved": "{figure} versetzt",
         "placed": "{figure} eingesetzt",
         "placed-on-letter": "{figure} auf den Brief gesetzt",
+        "received": "{figure} erhalten",
         "removed": "{figure} entfernt",
         "revealed": "{figure} aufgedeckt und gewertet",
         "tile-placed": "Plättchen gelegt"
-      }
+      },
+      "received-by": "Erhalten von {player}"
     },
     "ransom": {
       "already-paid": "In diesem Zug wurde schon ein Meeple freigekauft — nur einer pro Zug",

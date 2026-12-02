@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16-ai",
+  "@version": "0.14.18-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -75,6 +75,8 @@
     "set": "Nustatyti",
     "show": "Rodyti",
     "show-all": "Parodyti viską",
+    "show-less": "Rodyti mažiau",
+    "show-more": "Rodyti daugiau",
     "show-stats": "Rodyti statistiką",
     "start": "Pradėti",
     "stop-running": "Sustabdyti",
@@ -412,6 +414,7 @@
       "builder": "Statybininkas",
       "castle": "Pilis",
       "count": "Grafas",
+      "curd-cheese": "Olomouco sūris",
       "decinsky-sneznik": "Decinsky Sneznik",
       "donkey": "Asilas",
       "donkey-description": "Asilas kaip neutrali figūrėlė blokuoja bet kokio elemento užbaigimą nuo kortelės, ant kurios jis stovi.",
@@ -544,10 +547,12 @@
         "moved": "Perkėlimas: {figure}",
         "placed": "Padėjimas: {figure}",
         "placed-on-letter": "Padėjimas ant Laiško: {figure}",
+        "received": "Gavimas: {figure}",
         "removed": "Pašalinimas: {figure}",
         "revealed": "{figure} atskleistas ir įvertintas",
         "tile-placed": "Padėta kortelė"
-      }
+      },
+      "received-by": "Gavo {player}"
     },
     "ransom": {
       "already-paid": "Šį ėjimą Miplas jau išpirktas — tik vienas per ėjimą",

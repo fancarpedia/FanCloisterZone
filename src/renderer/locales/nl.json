@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16-ai",
+  "@version": "0.14.18-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -75,6 +75,8 @@
     "set": "Set",
     "show": "Weergeven",
     "show-all": "Alles tonen",
+    "show-less": "Minder tonen",
+    "show-more": "Meer tonen",
     "show-stats": "Stats tonen",
     "start": "Begin",
     "stop-running": "Uitvoeren stoppen",
@@ -412,6 +414,7 @@
       "builder": "Bouwmeester",
       "castle": "Brucht",
       "count": "Graaf",
+      "curd-cheese": "Olomoucse kaas",
       "decinsky-sneznik": "Decinsky Sneznik",
       "donkey": "Ezel",
       "donkey-description": "De ezel is een neutraal speelstuk die het afbouwen van projecten op de tegel waar hij op staat blokkeert.",
@@ -544,10 +547,12 @@
         "moved": "{figure} verplaatst",
         "placed": "{figure} geplaatst",
         "placed-on-letter": "{figure} op de Brief geplaatst",
+        "received": "{figure} ontvangen",
         "removed": "{figure} verwijderd",
         "revealed": "{figure} onthuld en gewaardeerd",
         "tile-placed": "Tegel gelegd"
-      }
+      },
+      "received-by": "Ontvangen door {player}"
     },
     "ransom": {
       "already-paid": "Deze beurt is al een meeple vrijgekocht — slechts één per beurt",

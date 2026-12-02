@@ -33,7 +33,12 @@
       <div class="box-title">
         <!-- default icon comes from the element's own definition (models/elements.js ELEMENT_ICONS);
              a parent may still override by passing slot content -->
-        <slot><GameElementIcon :item="item" :selected="selected" /></slot>
+        <!-- a fixed-height icon row, the icon centred in it: icons differ in height (a 30px ferry,
+             a 55px tower), so without it every name — and the add button under it — sat at its
+             own height across a row of boxes -->
+        <div class="box-icon">
+          <slot><GameElementIcon :item="item" :selected="selected" /></slot>
+        </div>
         <h3>{{ $t(titleKey) }}</h3>
       </div>
 
@@ -174,6 +179,13 @@ export default {
     text-align: center
     min-height: 122px
     padding: 20px 0 4px 0
+
+    // as tall as the tallest icon (GameElementIcon's 55px default)
+    .box-icon
+      height: 55px
+      display: flex
+      align-items: center
+      justify-content: center
 
     h3
       font-size: 1.09em

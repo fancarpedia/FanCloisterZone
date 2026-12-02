@@ -2,6 +2,7 @@
   <div :class="{ active }">
     <img v-if="source === 'PRINCESS'" src="~/assets/features/C1/princess.png" height="54">
     <img v-else-if="source === 'ROBBERS_SON'" src="~/assets/features/C1/robbers-son.png" height="74">
+    <img v-else-if="source === 'CURD_CHEESE'" src="~/assets/figures/curd_cheese.svg" height="62">
     <div
       v-else-if="source === 'ABBOT_RETURN'"
       :class="{'meeple-return': true, 'abbot-return': true, [colorCssClass(player)]: active}"

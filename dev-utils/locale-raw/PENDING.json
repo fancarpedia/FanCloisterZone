@@ -1,0 +1,288 @@
+{
+  "ca": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "cs": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "de": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "es": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "fr": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "lt": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "nl": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "pl": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "ro": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "ru": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "sk": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "sl": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ],
+  "uk": [
+    {
+      "keyPath": "button.show-less",
+      "kind": "untranslated",
+      "en": "Show Less"
+    },
+    {
+      "keyPath": "button.show-more",
+      "kind": "untranslated",
+      "en": "Show More"
+    },
+    {
+      "keyPath": "game.element.curd-cheese",
+      "kind": "untranslated",
+      "en": "Olomouc Curd Cheese"
+    },
+    {
+      "keyPath": "game.placement.title.received",
+      "kind": "untranslated",
+      "en": "{figure} received"
+    }
+  ]
+}

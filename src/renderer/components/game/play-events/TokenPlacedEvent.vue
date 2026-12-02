@@ -21,7 +21,8 @@ import { mapGetters } from 'vuex'
 import TokenImage from '@/components/game/TokenImage'
 import { causeTitle, withCause } from '@/utils/placement-cause'
 
-const FULL_SIZE_TOKENS = new Set(['WOLF', 'SHEEP', 'TUNNEL', 'FERRY', 'LB', 'BARDS'])
+// CURD = CURD_CHEESE (Olomouc Curd Cheese: a stack of 5 cheeses, unreadable at the small size)
+const FULL_SIZE_TOKENS = new Set(['WOLF', 'SHEEP', 'TUNNEL', 'FERRY', 'LB', 'BARDS', 'CURD'])
 
 export default {
   components: {
@@ -113,12 +114,18 @@ export default {
       if (this.ev.token === 'FERRY') return null // a ferry lies on a lake, shown by its tile
       const tile = this.tileOn(to.position)
       if (!tile) return null
-      return {
+      const emphasis = {
         type: 'feature',
         places: [{ tile, feature: to.feature, location: to.location }],
         // a lit circle around the token itself, so it reads even where it overhangs the segment
         extraPoints: [{ position: to.position, feature: to.feature, location: to.location }]
       }
+      // a Curd Cheese put into an occupied city went straight back with the driven-out follower —
+      // it never lay on the board, so the history draws it where it was put
+      if (this.ev.token === 'CURD_CHEESE') {
+        emphasis.tokens = [{ token: this.ev.token, pointer: to }]
+      }
+      return emphasis
     },
 
     onMouseLeave () {

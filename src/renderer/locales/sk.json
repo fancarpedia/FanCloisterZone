@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.3.0",
-  "@version": "0.14.16-ai",
+  "@version": "0.14.18-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -75,6 +75,8 @@
     "set": "Nastaviť",
     "show": "Zobraziť",
     "show-all": "Zobraz všetky",
+    "show-less": "Zobraziť menej",
+    "show-more": "Zobraziť viac",
     "show-stats": "Zobraziť štatistiky",
     "start": "Štart",
     "stop-running": "Pozastaviť",
@@ -412,6 +414,7 @@
       "builder": "Staviteľ",
       "castle": "Hrad",
       "count": "Gróf",
+      "curd-cheese": "Olomoucké tvarôžky",
       "decinsky-sneznik": "Děčínský Sněžník",
       "donkey": "Somár",
       "donkey-description": "Somár je neutrálna figúrka, ktorá blokuje ukončenie ľubovoľného územia zasahujúceho kartičku, na ktorej je umiestnený.",
@@ -544,10 +547,12 @@
         "moved": "Presun: {figure}",
         "placed": "Umiestnenie: {figure}",
         "placed-on-letter": "Umiestnenie na List: {figure}",
+        "received": "Získanie: {figure}",
         "removed": "Odstránenie: {figure}",
         "revealed": "{figure} odhalený a vyhodnotený",
         "tile-placed": "Položená kartička"
-      }
+      },
+      "received-by": "Získal hráč {player}"
     },
     "ransom": {
       "already-paid": "V tomto ťahu už bol jeden spoločník vykúpený — len jeden za ťah",

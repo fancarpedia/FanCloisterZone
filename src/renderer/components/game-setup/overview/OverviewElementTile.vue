@@ -57,7 +57,7 @@ const MEEPLES_SVG = require('~/assets/meeples.svg')
 const TOKENS_SVG = require('~/assets/tokens.svg')
 // context requires so webpack bundles the referenced assets (a require.context directory
 // cannot use the '~' alias, hence the relative paths). `true` = recurse into C1/C2.
-const figureCtx = require.context('../../../assets/figures', false, /\.png$/)
+const figureCtx = require.context('../../../assets/figures', false, /\.(png|svg)$/)
 const featureCtx = require.context('../../../assets/features', true, /\.(png|jpg)$/)
 
 // Overview-only sizing, where this tile draws an icon differently from the setup boxes.

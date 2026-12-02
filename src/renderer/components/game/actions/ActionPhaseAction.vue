@@ -95,6 +95,11 @@
         :options="item.options"
         :active="idx === selected && local"
       />
+      <CurdCheeseItem
+        v-else-if="item.type == 'CurdCheese'"
+        :options="item.options"
+        :active="idx === selected && local"
+      />
       <TunnelItem
         v-else-if="item.type == 'Tunnel'"
         :player="action.player"
@@ -145,6 +150,7 @@ import { isSmallScreen } from '@/utils/small-screen'
 import { Expansion } from '@/models/expansions'
 import ExpansionSymbol from '@/components/ExpansionSymbol'
 import BridgeItem from '@/components/game/actions/items/BridgeItem.vue'
+import CurdCheeseItem from '@/components/game/actions/items/CurdCheeseItem.vue'
 import LittleBuildingItem from '@/components/game/actions/items/LittleBuildingItem.vue'
 import MeeplePlacementItem from '@/components/game/actions/items/MeeplePlacementItem.vue'
 import MoveDonkeyOnTileItem from '@/components/game/actions/items/MoveDonkeyOnTileItem.vue'
@@ -159,6 +165,7 @@ import TunnelItem from '@/components/game/actions/items/TunnelItem.vue'
 export default {
   components: {
     BridgeItem,
+    CurdCheeseItem,
     ExpansionSymbol,
     LittleBuildingItem,
     MeeplePlacementItem,

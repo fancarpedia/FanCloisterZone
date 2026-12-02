@@ -42,6 +42,7 @@ const MAPPING = {
   'castle': { kind: 'img', value: require('~/assets/figures/castle.png') },
   'watchtower': { kind: 'tile', value: 'WT/CFff_3C' },
   'trade-goods': { kind: 'img', value: require('~/assets/figures/trade.png') },
+  'curd-cheese': { kind: 'img', value: require('~/assets/figures/curd_cheese.svg') },
   'shrine': { kind: 'img', value: require('~/assets/features/C1/shrine.jpg') },
   'king': { kind: 'img', value: require('~/assets/figures/king.png') },
   'robber': { kind: 'img', value: require('~/assets/figures/robber.png') },
