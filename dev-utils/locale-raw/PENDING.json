@@ -175,28 +175,6 @@
       "en": "{figure} received"
     }
   ],
-  "ro": [
-    {
-      "keyPath": "button.show-less",
-      "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    }
-  ],
   "ru": [
     {
       "keyPath": "button.show-less",
