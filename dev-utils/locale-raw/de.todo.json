@@ -1,1 +1,68 @@
-{}
+{
+  "game.action.royal-privilege-place": {
+    "kind": "untranslated",
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "kind": "untranslated",
+    "en": "Player must place a Royal Privilege token",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.action.royal-privilege-reveal": {
+    "kind": "untranslated",
+    "en": "This tile turns over a Royal Privilege token.",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.element.royal-privileges": {
+    "kind": "untranslated",
+    "en": "Royal Privileges",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "kind": "untranslated",
+    "en": "two-way band",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "kind": "untranslated",
+    "en": "one-way band",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.scoring.royal-privilege-corner": {
+    "kind": "untranslated",
+    "en": "corner",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.scoring.royal-privilege-cross": {
+    "kind": "untranslated",
+    "en": "cross",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.scoring.royal-privilege-placed": {
+    "kind": "untranslated",
+    "en": "token placed",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "kind": "untranslated",
+    "en": "quadrant",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "kind": "untranslated",
+    "en": "whole board",
+    "why": "not in memory",
+    "value": ""
+  }
+}
