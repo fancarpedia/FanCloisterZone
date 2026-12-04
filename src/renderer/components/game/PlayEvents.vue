@@ -63,6 +63,7 @@
 import { mapGetters, mapState } from 'vuex'
 
 import EventsRow from '@/components/game/play-events/EventsRow'
+import { isCastleConversionMove } from '@/utils/castle-conversion'
 import FinalScoringEvents from '@/components/game/FinalScoringEvents'
 
 // vertical space reserved at the top of the strip for the history toggle button
@@ -157,6 +158,11 @@ export default {
           if (ev.type === 'neutral-moved' && ev.figure.startsWith('bigtop.') && !ev.cause) {
             // a big top move is always bound to its circus tile, so a bare one adds nothing; one
             // carrying its cause (the circus tile placed) stays, so the history tells why it moved
+            return
+          }
+          if (isCastleConversionMove(ev, item.events)) {
+            // the follower of a small city turned into a castle: the castle-created event shows
+            // it; it did not move (the engine reports it as a deploy "from" the city)
             return
           }
           if (ev.type === 'ransom-paid') {
