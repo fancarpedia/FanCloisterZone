@@ -101,3 +101,13 @@ export function markerLayout (markers, top = MARKER_TOP) {
   }
   return out
 }
+
+/**
+ * Does a game setup need the scoring board? True when any switched-on element carries the
+ * GameElement option `scoringBoard` (Inns, Mini Meeple, …). `getElement` is GameElement.get,
+ * passed in so this module stays free of the models.
+ */
+export function elementsNeedScoringBoard (elements, getElement) {
+  return Object.entries(elements || {}).some(([id, value]) =>
+    value !== false && value !== 0 && value != null && !!getElement(id)?.scoringBoard)
+}

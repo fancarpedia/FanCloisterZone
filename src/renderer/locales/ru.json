@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.0-ai",
+  "@version": "0.15.1-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -1183,11 +1183,12 @@
       "player-list-local-on-top": "Всегда держать локального игрока сверху",
       "player-list-no-rotate": "Не вращать",
       "scoring-board": "Поле подсчёта очков",
-      "show-scoring-board": "Show scoring board at the bottom of the game",
+      "scoring-board-always": "Всегда показывать поле подсчёта очков (иначе только в играх с элементами, которые его используют)",
       "title": "Интерфейс игры",
       "triangle-in-top-bar": "треугольник в верхней панели",
       "turn-confirmation": "Подтверждение хода",
-      "turn-confirmation-description": "Подтверждение позволяет игроку отменить выполненные действия перед передачей хода следующему игроку. Это происходит перед подсчетом очков или например, во время хода оппонента, когда вы перемещаете телегу и т. д. Включить явное подтверждение..."
+      "turn-confirmation-description": "Подтверждение позволяет игроку отменить выполненные действия перед передачей хода следующему игроку. Это происходит перед подсчетом очков или например, во время хода оппонента, когда вы перемещаете телегу и т. д. Включить явное подтверждение...",
+      "show-scoring-board": "Show scoring board at the bottom of the game"
     },
     "java": {
       "change-in-settings": "Измените это в {settings}.",

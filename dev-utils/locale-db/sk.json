@@ -1654,6 +1654,11 @@
     "value": "Počítadlo bodov",
     "source": "manual"
   },
+  "settings.game-interface.scoring-board-always": {
+    "en": "Always show the scoring board (otherwise only in games with elements that use it",
+    "value": "Vždy zobraziť počítadlo bodov (inak len v hrách s prvkami, ktoré ho používajú)",
+    "source": "manual"
+  },
   "settings.game-interface.show-scoring-board": {
     "en": ">Show scoring board at the bottom of the game",
     "value": "Zobraziť počítadlo bodov v spodnej časti hry",

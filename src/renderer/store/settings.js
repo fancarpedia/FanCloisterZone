@@ -48,7 +48,9 @@ export const state = () => ({
   activePlayerIndicatorBgColor: true,
   activePlayerIndicatorTriangle: true,
   playerListRotate: 'none', // none | active-on-top | local-on-top
-  scoringBoard: true, // bottom scoring board (meeples on points mod 50)
+  // bottom scoring board (meeples on points mod 50): false = only in games with an element that
+  // asks for it (GameElement option `scoringBoard`), true = in every game
+  scoringBoardAlways: false,
   theme: 'light',
   locale: null,
   enginePath: null, // explicit engine path

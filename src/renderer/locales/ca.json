@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.0-ai",
+  "@version": "0.15.1-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -1183,11 +1183,12 @@
       "player-list-local-on-top": "Mantén el jugador local sempre a dalt de tot",
       "player-list-no-rotate": "No giris",
       "scoring-board": "Tauler de puntuació",
-      "show-scoring-board": "Show scoring board at the bottom of the game",
+      "scoring-board-always": "Mostra sempre el tauler de puntuació (altrament només en partides amb elements que el fan servir)",
       "title": "Interfície del joc",
       "triangle-in-top-bar": "triangle a la barra superior",
       "turn-confirmation": "Confirmació del torn",
-      "turn-confirmation-description": "La confirmació permet que el jugador pugui desfer les seves accions abans que passi el torn al següent jugador. Passa abans de puntuar o durant el torn dels oponents si moveu el carretó, etc. Activa la confirmació explícita…"
+      "turn-confirmation-description": "La confirmació permet que el jugador pugui desfer les seves accions abans que passi el torn al següent jugador. Passa abans de puntuar o durant el torn dels oponents si moveu el carretó, etc. Activa la confirmació explícita…",
+      "show-scoring-board": "Show scoring board at the bottom of the game"
     },
     "java": {
       "change-in-settings": "Canvieu-ho a {settings}.",

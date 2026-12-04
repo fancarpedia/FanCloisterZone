@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.0-ai",
+  "@version": "0.15.1-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -1183,11 +1183,12 @@
       "player-list-local-on-top": "Der lokale Spieler ist immer oben",
       "player-list-no-rotate": "Spielerwechsel nicht anzeigen",
       "scoring-board": "Wertungstafel",
-      "show-scoring-board": "Show scoring board at the bottom of the game",
+      "scoring-board-always": "Wertungstafel immer anzeigen (sonst nur in Spielen mit Elementen, die sie verwenden)",
       "title": "Spiel-Interaktion",
       "triangle-in-top-bar": "Dreieck in der oberen Leiste",
       "turn-confirmation": "Zugabschluss-Bestätigung",
-      "turn-confirmation-description": "Die Bestätigung ermöglicht es dem Spieler, ausgeführte Aktionen rückgängig zu machen, bevor der nächste Spieler an die Reihe kommt. Das passiert vor dem Werten oder z.B. wenn während des Zugs eines anderen Spielers der Wagen bewegt wird, etc. Erlaube ausdrückliche Bestätigung:"
+      "turn-confirmation-description": "Die Bestätigung ermöglicht es dem Spieler, ausgeführte Aktionen rückgängig zu machen, bevor der nächste Spieler an die Reihe kommt. Das passiert vor dem Werten oder z.B. wenn während des Zugs eines anderen Spielers der Wagen bewegt wird, etc. Erlaube ausdrückliche Bestätigung:",
+      "show-scoring-board": "Show scoring board at the bottom of the game"
     },
     "java": {
       "change-in-settings": "Ändere es in {settings}.",

@@ -1899,6 +1899,11 @@
     "value": "Taškų lenta",
     "source": "manual"
   },
+  "settings.game-interface.scoring-board-always": {
+    "en": "Always show the scoring board (otherwise only in games with elements that use it",
+    "value": "Visada rodyti taškų lentą (kitaip tik žaidimuose su ją naudojančiais elementais)",
+    "source": "manual"
+  },
   "settings.game-interface.show-scoring-board": {
     "en": ">Show scoring board at the bottom of the game",
     "value": "Rodyti taškų lentą žaidimo apačioje",

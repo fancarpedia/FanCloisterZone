@@ -71,9 +71,9 @@
     <h4>{{ $t('settings.game-interface.scoring-board') }}</h4>
     <div class="checkboxes-wrapper">
       <v-checkbox
-        v-model="scoringBoard"
+        v-model="scoringBoardAlways"
         dense hide-details
-        :label="$t('settings.game-interface.show-scoring-board')"
+        :label="$t('settings.game-interface.scoring-board-always')"
       />
     </div>
 
@@ -143,9 +143,9 @@ export default {
       set (val) { this.$store.dispatch('settings/update', { activePlayerIndicatorTriangle: val }) }
     },
 
-    scoringBoard: {
-      get () { return this.$store.state.settings.scoringBoard !== false },
-      set (val) { this.$store.dispatch('settings/update', { scoringBoard: val }) }
+    scoringBoardAlways: {
+      get () { return !!this.$store.state.settings.scoringBoardAlways },
+      set (val) { this.$store.dispatch('settings/update', { scoringBoardAlways: val }) }
     },
 
     playerListRotate: {

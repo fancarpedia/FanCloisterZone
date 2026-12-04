@@ -1,8 +1,1 @@
-{
-  "settings.game-interface.show-scoring-board": {
-    "kind": "untranslated",
-    "en": "Show scoring board at the bottom of the game",
-    "why": "memory was made from different English",
-    "value": ""
-  }
-}
+{}

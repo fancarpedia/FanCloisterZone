@@ -1709,6 +1709,11 @@
     "value": "Scorebord",
     "source": "manual"
   },
+  "settings.game-interface.scoring-board-always": {
+    "en": "Always show the scoring board (otherwise only in games with elements that use it",
+    "value": "Scorebord altijd tonen (anders alleen in spellen met elementen die het gebruiken)",
+    "source": "manual"
+  },
   "settings.game-interface.show-scoring-board": {
     "en": ">Show scoring board at the bottom of the game",
     "value": "Scorebord onderaan het spel tonen",

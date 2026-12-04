@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.0-ai",
+  "@version": "0.15.1-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -1183,11 +1183,12 @@
       "player-list-local-on-top": "Rodyti vietinį žaidėją visada viršuje",
       "player-list-no-rotate": "Nerotuoti",
       "scoring-board": "Taškų lenta",
-      "show-scoring-board": "Show scoring board at the bottom of the game",
+      "scoring-board-always": "Visada rodyti taškų lentą (kitaip tik žaidimuose su ją naudojančiais elementais)",
       "title": "Žaidimo sąsaja",
       "triangle-in-top-bar": "trikampis viršutinėje juostoje",
       "turn-confirmation": "Atlikto ėjimo patvirinimas",
-      "turn-confirmation-description": "Patvirtinimas leidžia žaidėjui anuliuoti atliktus veiksmus prieš perduodant ėjimą kitam žaidėjui. Tai atsitinka prieš taškų skaičiavimą arba pvz. oponento ėjimo metu, kai perkeliate vežimą ir pan. Įgalinti aiškų patvirtinimą…"
+      "turn-confirmation-description": "Patvirtinimas leidžia žaidėjui anuliuoti atliktus veiksmus prieš perduodant ėjimą kitam žaidėjui. Tai atsitinka prieš taškų skaičiavimą arba pvz. oponento ėjimo metu, kai perkeliate vežimą ir pan. Įgalinti aiškų patvirtinimą…",
+      "show-scoring-board": "Show scoring board at the bottom of the game"
     },
     "java": {
       "change-in-settings": "Pakeisti tai {settings}.",

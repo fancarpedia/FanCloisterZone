@@ -46,6 +46,9 @@ export const BIG_FOLLOWER = GameElement.BIG_FOLLOWER = new GameElement('big-foll
 // `default: 0` keeps it OFF unless the host picks it (a truthy default would force it into
 // every game — see getDefaultElements in plugins/tiles.js). The count it jumps to when
 // activated is the box's :default-value in FiguresTab.
+// `scoringBoard: true` (any element): a game using the element shows the bottom scoring board even
+// when the player has not set it to always visible (Settings > Game Interface). See
+// utils/scoring-board.js elementsNeedScoringBoard.
 export const MINI_FOLLOWER = GameElement.MINI_FOLLOWER = new GameElement('mini-follower', 'Mini Meeple', Number, { default: 0, keepBuildingMeeple: true })
 export const BUILDER = GameElement.BUILDER = new GameElement('builder', 'Builder', Number, { default: 0 })
 export const PIG = GameElement.PIG = new GameElement('pig', 'Pig', Number, { default: 0 })

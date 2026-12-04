@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 
 import {
   boardPlace, placeX, meeplesByPlace, stackLayout, markerLayout,
-  collapsedLayout, PITCH, MEEPLE_TOP, MEEPLE_BOTTOM, MEEPLE_SIZE, MARKER_SIZE,
+  collapsedLayout, elementsNeedScoringBoard, PITCH, MEEPLE_TOP, MEEPLE_BOTTOM, MEEPLE_SIZE, MARKER_SIZE,
   COLLAPSED_BAND, COLLAPSED_MEEPLE_SIZE, COLLAPSED_SPREAD
 } from './scoring-board'
 
@@ -80,5 +80,21 @@ describe('collapsedLayout', () => {
   it('does not overlap two meeples', () => {
     const l = collapsedLayout(3, 2)
     expect(l[1].x - l[0].x).toBeGreaterThanOrEqual(Math.min(COLLAPSED_MEEPLE_SIZE, COLLAPSED_SPREAD - COLLAPSED_MEEPLE_SIZE))
+  })
+})
+
+describe('elementsNeedScoringBoard', () => {
+  const lookup = { 'inn': { scoringBoard: true }, 'mini-follower': { scoringBoard: true }, 'farmers': {} }
+  const get = id => lookup[id]
+
+  it('needs the board when a flagged element is switched on', () => {
+    expect(elementsNeedScoringBoard({ farmers: true, inn: true }, get)).toBe(true)
+    expect(elementsNeedScoringBoard({ 'mini-follower': 2 }, get)).toBe(true)
+  })
+
+  it('does not need it for switched-off flagged elements or unflagged ones', () => {
+    expect(elementsNeedScoringBoard({ 'inn': false, 'mini-follower': 0, 'farmers': true }, get)).toBe(false)
+    expect(elementsNeedScoringBoard({ unknown: true }, get)).toBe(false)
+    expect(elementsNeedScoringBoard(null, get)).toBe(false)
   })
 })

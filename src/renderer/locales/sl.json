@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.0-ai",
+  "@version": "0.15.1-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -1183,11 +1183,12 @@
       "player-list-local-on-top": "Ohrani lokalnega igralca vedno na vrhu",
       "player-list-no-rotate": "Brez rotacije",
       "scoring-board": "Tabla za točkovanje",
-      "show-scoring-board": "Show scoring board at the bottom of the game",
+      "scoring-board-always": "Vedno prikaži tablo za točkovanje (sicer samo v igrah z elementi, ki jo uporabljajo)",
       "title": "Igralni Vmesnik",
       "triangle-in-top-bar": "trikotnik v zgornji vrstici",
       "turn-confirmation": "Potrditev Poteze",
-      "turn-confirmation-description": "Potrditev dovoljuje igralcu razveljaviti izvedena dejanja, preden se aktivnost prenese na naslednjega igralca. Zgodi se pred točkovanjem ali npr. med nasprotnikovo potezo, ko premaknete voz, itd. Omogoči eksplicitno potrditev…"
+      "turn-confirmation-description": "Potrditev dovoljuje igralcu razveljaviti izvedena dejanja, preden se aktivnost prenese na naslednjega igralca. Zgodi se pred točkovanjem ali npr. med nasprotnikovo potezo, ko premaknete voz, itd. Omogoči eksplicitno potrditev…",
+      "show-scoring-board": "Show scoring board at the bottom of the game"
     },
     "java": {
       "change-in-settings": "Spremeni v {settings}.",

@@ -1704,6 +1704,11 @@
     "value": "Wertungstafel",
     "source": "manual"
   },
+  "settings.game-interface.scoring-board-always": {
+    "en": "Always show the scoring board (otherwise only in games with elements that use it",
+    "value": "Wertungstafel immer anzeigen (sonst nur in Spielen mit Elementen, die sie verwenden)",
+    "source": "manual"
+  },
   "settings.game-interface.show-scoring-board": {
     "en": ">Show scoring board at the bottom of the game",
     "value": "Wertungstafel am unteren Rand des Spiels anzeigen",

@@ -4984,6 +4984,11 @@
     "value": "Поле підрахунку очок",
     "source": "manual"
   },
+  "settings.game-interface.scoring-board-always": {
+    "en": "Always show the scoring board (otherwise only in games with elements that use it",
+    "value": "Завжди показувати поле підрахунку очок (інакше лише в іграх з елементами, які його використовують)",
+    "source": "manual"
+  },
   "settings.game-interface.show-scoring-board": {
     "en": ">Show scoring board at the bottom of the game",
     "value": "Показувати поле підрахунку очок внизу гри",

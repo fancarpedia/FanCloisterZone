@@ -1129,6 +1129,11 @@
     "value": "Piste de score",
     "source": "manual"
   },
+  "settings.game-interface.scoring-board-always": {
+    "en": "Always show the scoring board (otherwise only in games with elements that use it",
+    "value": "Toujours afficher la piste de score (sinon uniquement dans les parties avec des éléments qui l'utilisent)",
+    "source": "manual"
+  },
   "settings.game-interface.show-scoring-board": {
     "en": ">Show scoring board at the bottom of the game",
     "value": "Afficher la piste de score en bas de la partie",

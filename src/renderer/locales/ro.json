@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.0",
+  "@version": "0.15.1-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -1183,11 +1183,12 @@
       "player-list-local-on-top": "Menține jucătorul local mereu în partea de sus",
       "player-list-no-rotate": "Fără rotație",
       "scoring-board": "Tablă de punctaj",
-      "show-scoring-board": ">Arată tabla de punctaj în partea de jos a jocului",
+      "scoring-board-always": "Arată întotdeauna tabla de punctaj (altfel doar în jocurile cu elemente care o folosesc)",
       "title": "Interfața jocului",
       "triangle-in-top-bar": "triunghi în bara de sus",
       "turn-confirmation": "Confirmarea turei",
-      "turn-confirmation-description": "Confirmarea îi permite jucătorului să anuleze acțiunile efectuate înainte ca activitatea să treacă la jucătorul următor. Se întâmplă înainte de evaluare sau, de exemplu, în timpul turei unui adversar atunci când îți muți căruța ș.a.m.d. Activează confirmarea explicită…"
+      "turn-confirmation-description": "Confirmarea îi permite jucătorului să anuleze acțiunile efectuate înainte ca activitatea să treacă la jucătorul următor. Se întâmplă înainte de evaluare sau, de exemplu, în timpul turei unui adversar atunci când îți muți căruța ș.a.m.d. Activează confirmarea explicită…",
+      "show-scoring-board": ">Arată tabla de punctaj în partea de jos a jocului"
     },
     "java": {
       "change-in-settings": "Schimbă asta în {settings}.",

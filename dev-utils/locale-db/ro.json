@@ -773,5 +773,10 @@
     "en": "Invalid add-on: the version must be a whole number, found {version}",
     "value": "Add-on invalid: versiunea trebuie să fie un număr întreg, s-a găsit {version}",
     "source": "manual"
+  },
+  "settings.game-interface.scoring-board-always": {
+    "en": "Always show the scoring board (otherwise only in games with elements that use it",
+    "value": "Arată întotdeauna tabla de punctaj (altfel doar în jocurile cu elemente care o folosesc)",
+    "source": "manual"
   }
 }
