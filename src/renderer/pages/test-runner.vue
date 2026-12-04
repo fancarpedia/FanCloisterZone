@@ -56,7 +56,28 @@
             hide-details
             outlined
           />
-          <span v-if="nameFilter" class="name-filter-count">{{ filteredTests.length }} / {{ tests.length }}</span>
+          <!-- game elements switched on in the test's setup: a test must use every one chosen -->
+          <v-autocomplete
+            v-model="selectedElements"
+            :items="elementItems"
+            :search-input.sync="elementSearch"
+            :filter="elementMatches"
+            :label="$nuxt.$t('dev.filter-tests-by-elements')"
+            class="element-filter"
+            prepend-inner-icon="fa-puzzle-piece"
+            multiple
+            chips
+            small-chips
+            deletable-chips
+            clearable
+            dense
+            hide-details
+            outlined
+            @change="elementSearch = ''"
+          />
+          <!-- filtered: matching / all; no filter: just how many tests there are -->
+          <span v-if="anyFilter" class="name-filter-count">{{ filteredTests.length }} / {{ tests.length }}</span>
+          <span v-else class="name-filter-count">{{ tests.length }}</span>
         </div>
       </div>
 
@@ -78,14 +99,29 @@
             >
               <td>
                 {{ test.name }}
+                <!-- a fixture in a "disagrees" folder holds the rule's expected values, which the
+                     engine does not produce yet: it is expected to fail (Run all skips it) -->
+                <div v-if="test.knownDisagreement" class="disagreement-note">
+                  ⚠️ {{ $nuxt.$t('dev.known-disagreement') }}
+                </div>
                 <div v-if="test.error" class="error-message">
                   {{ test.error }}
                 </div>
               </td>
               <td>
-                <span v-if="test.result && test.result.ok">✅ {{ $nuxt.$t('dev.ok') }}</span>
+                <span v-if="test.result && test.result.ok && test.knownDisagreement">✅ {{ $nuxt.$t('dev.disagreement-resolved') }}</span>
+                <span v-else-if="test.result && test.result.ok">✅ {{ $nuxt.$t('dev.ok') }}</span>
+                <span v-else-if="test.result && test.knownDisagreement">⚠️ {{ $nuxt.$t('dev.expected-fail') }}</span>
                 <span v-else-if="test.result && test.result.error">❌ {{ test.result.error }}</span>
                 <span v-else-if="test.result && !test.result.ok">❌ {{ $nuxt.$t('dev.fail') }}</span>
+                <!-- which assertions failed (the runner checks the first engine state it gets) -->
+                <div
+                  v-for="(a, aIdx) in failedAssertions(test)"
+                  :key="aIdx"
+                  class="error-message"
+                >
+                  {{ a.assertion }}<template v-if="a.error"> — {{ a.error }}</template>
+                </div>
               </td>
               <td>
                 <v-btn
@@ -100,7 +136,7 @@
                   small
                   color="secondary"
                   @click="open(test)"
-                  :disabled="test.disabled"
+                  :disabled="!test.openable"
                 >
                   {{ $nuxt.$t('button.open') }}
                 </v-btn>
@@ -121,6 +157,7 @@ import Vue from 'vue'
 import omit from 'lodash/omit'
 import { Expansion } from '@/models/expansions'
 import ExpansionSymbol from '@/components/ExpansionSymbol'
+import { elementLocaleId } from '@/models/elements'
 
 export default {
   components: {
@@ -137,6 +174,10 @@ export default {
       tests: [],
       selectedExpansions: [],
       nameFilter: '',
+      selectedElements: [],
+      // the text typed into the element select — cleared once an element is picked (a multiple
+      // v-autocomplete otherwise keeps "king" in the box after choosing kingdom-palace)
+      elementSearch: '',
       expansions: Expansion.all(),
       timerSeconds: 0,
       timerInterval: null,
@@ -154,10 +195,31 @@ export default {
             !this.selectedExpansions.every(exp => test.requiredSets && test.requiredSets.includes(exp))) {
           return false
         }
+        if (this.selectedElements.length &&
+            !this.selectedElements.every(el => test.elements && test.elements.includes(el))) {
+          return false
+        }
         if (!words.length) return true
         const name = norm(test.name)
         return words.every(w => name.includes(w))
       })
+    },
+
+    anyFilter () {
+      return !!(this.nameFilter || this.selectedExpansions.length || this.selectedElements.length)
+    },
+
+    // every element used by some test, "Name (number of tests)", sorted by the translated name
+    elementItems () {
+      const counts = {}
+      for (const test of this.tests) {
+        for (const el of test.elements || []) counts[el] = (counts[el] || 0) + 1
+      }
+      const locale = this.$nuxt.$i18n && this.$nuxt.$i18n.locale
+      return Object.keys(counts)
+        .map(el => ({ value: el, name: this.elementName(el) }))
+        .sort((a, b) => a.name.localeCompare(b.name, locale, { sensitivity: 'base' }) || a.value.localeCompare(b.value))
+        .map(({ value, name }) => ({ value, text: `${name} (${counts[value]})` }))
     },
 
     timerDisplay () {
@@ -204,8 +266,12 @@ export default {
 
       const processFile = async (filePath, relativeName) => {
         let disabled = false
+        // a save file without a test block can't be run, but it is still a game to open; missing
+        // expansions or an unreadable file can't be opened either
+        let openable = true
         let error = []
         let requiredSets = []
+        let elements = []
 
         try {
           const fileContent = await fs.promises.readFile(filePath, 'utf-8')
@@ -215,25 +281,35 @@ export default {
             disabled = true
             error.push(`Save file has no test defined`)
           }
+          // the elements switched on (a count > 0, true, or a mode string; false / 0 = off)
+          elements = Object.entries(json?.setup?.elements || {})
+            .filter(([, value]) => value !== false && value !== 0 && value !== null && value !== undefined)
+            .map(([id]) => id)
           requiredSets = Object.keys(setsRaw).map(set =>
             set.split(/:|,v|\//)[0].toLowerCase().replace(/_/g, '-')
           )
           const missing = requiredSets.filter(set => !installedSets.includes(set))
           if (missing.length > 0) {
             disabled = true
+            openable = false
             error.push(`Missing expansions: ${missing.join(', ')}`)
           }
         } catch (err) {
           disabled = true
+          openable = false
           error.push(`Invalid test file: ${err.message}`)
         }
 
         tests.push({
+          // a fixture under a "disagrees" folder: kept to show the engine is wrong there
+          knownDisagreement: /(^|[\\/])disagrees[\\/]/.test(relativeName),
           name: relativeName.replace('.jcz', ''),
           file: filePath,
           disabled,
+          openable,
           error: error.join(', '),
-          requiredSets
+          requiredSets,
+          elements
         })
       }
 
@@ -288,6 +364,22 @@ export default {
       }
     },
 
+    // an element's translated name, as the setup shows it (AiSupportBadge): game.element.<id>,
+    // then game.feature.<id>, else the id itself
+    elementName (id) {
+      const i18n = this.$nuxt
+      for (const key of ['game.element.' + elementLocaleId(id), 'game.feature.' + id]) {
+        if (i18n.$te(key)) return i18n.$t(key)
+      }
+      return id
+    },
+
+    // typed text matches the translated name or the id (e.g. "king" → Kingdom Palace)
+    elementMatches (item, queryText) {
+      const q = (queryText || '').toLowerCase()
+      return item.text.toLowerCase().includes(q) || item.value.toLowerCase().includes(q)
+    },
+
     open({ file }) {
       // Open the test as a playable local game in its OWN window (force past the runningTests gate,
       // which is set while the Test Runner is mounted). Batch runs keep running in the background here.
@@ -318,7 +410,7 @@ export default {
       for (let idx = 0; idx < this.filteredTests.length; idx++) {
         const test = this.filteredTests[idx]
         if (this.stopRunning) break
-        if (test.disabled || test.result) continue
+        if (test.disabled || test.result || test.knownDisagreement) continue
         const globalIdx = this.tests.indexOf(test)
         const result = await this.runTest(test.file)
         Vue.set(this.tests, globalIdx, { ...test, result })
@@ -366,6 +458,11 @@ export default {
         }
         return test
       })
+    },
+
+    failedAssertions(test) {
+      if (!test.result || test.result.ok || !test.result.assertions) return []
+      return test.result.assertions.filter(a => a.result === false)
     },
 
     toggleFinished() {
@@ -466,11 +563,22 @@ export default {
     +theme using ($theme)
       fill: var(--v-primary-base)
 
+.disagreement-note
+  font-size: 12px
+  opacity: 0.8
+
 .name-filter
   display: flex
   align-items: center
-  max-width: 480px
+  max-width: 960px
   margin: 8px auto 0
+
+  // name and elements share the row
+  .v-input
+    flex: 1 1 0
+
+  .element-filter
+    margin-left: 12px
 
   .name-filter-count
     margin-left: 12px
