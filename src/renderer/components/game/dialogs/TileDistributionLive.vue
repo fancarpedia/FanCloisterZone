@@ -1,10 +1,10 @@
 <template>
   <div class="tile-distribution-live">
     <div
-      v-for="{id, count, remainingCount, rotation } in tiles"
+      v-for="{id, count, remainingCount, rotation, delta, standard } in tiles"
       :key="id"
       class="tile"
-      :class="{noleft: remainingCount === 0 && remaining}"
+      :class="{noleft: (remainingCount === 0 && remaining) || count === 0, removed: count === 0}"
     >
       <StandaloneTileImage
         :tile-id="id"
@@ -16,6 +16,13 @@
         <span v-if="remaining">{{ remainingCount }}</span>
         <span v-if="remaining && !availableOnly" class="total">/</span>
         <span v-if="!availableOnly">{{ count }}</span>
+        <!-- what the game's tile overrides changed against the standard pack: +X / −Y -->
+        <span
+          v-if="delta"
+          class="delta"
+          :class="delta > 0 ? 'plus' : 'minus'"
+          :title="$t('game.tile-pack-dialog.standard-count', { count: standard })"
+        >{{ formatDelta(delta) }}</span>
       </div>
     </div>
 
@@ -34,6 +41,7 @@ import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 import CountMiniboard from '@/components/game-setup/details/CountMiniboard'
 
 import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupUtils'
+import { tileCountChanges, formatDelta } from '@/utils/tile-count-changes'
 
 export default {
   components: {
@@ -68,12 +76,13 @@ export default {
         delete sets.count
       }
 
-      // final counts: set defaults with the game's per-tile overrides applied
-      const counts = this.$tiles.applyTileOverrides(
+      // final counts: set defaults with the game's per-tile overrides applied — every tile of the
+      // standard pack is kept, a removed one (override 0) too, with its change (+X / −Y)
+      const changes = tileCountChanges(
         this.$tiles.getTilesCounts(sets, this.rules, this.edition, this.start),
         this.$store.state.game.setup?.tileOverrides
       )
-      let tiles = Object.keys(counts).map(id => ({ id, ...this.$tiles.tiles[id] }))
+      let tiles = Object.keys(changes).map(id => ({ id, ...this.$tiles.tiles[id] }))
       tiles.sort(this.$tiles.sortByEdge)
 
       const actionItem = this.action?.items[0]
@@ -91,11 +100,13 @@ export default {
 
       tiles = tiles.map(t => {
         const themeTile = this.$theme.getTile(t.id)
-        const count = counts[t.id]
+        const { count, standard, delta } = changes[t.id]
         return {
           id: t.id,
           remainingCount: count - (usedTiles[t.id] || 0) - (drawnId === t.id ? 1 : 0),
           count,
+          standard,
+          delta,
           rotation: themeTile ? themeTile.rotation : 0
         }
       })
@@ -106,6 +117,10 @@ export default {
 
       return tiles
     }
+  },
+
+  methods: {
+    formatDelta
   }
 }
 </script>
@@ -133,6 +148,23 @@ export default {
     .total
       font-size: 16px
 
+    .delta
+      margin-left: 4px
+      font-size: 14px
+      font-weight: 500
+
+      &.plus
+        color: #2e7d32
+
+      &.minus
+        color: #c62828
+
+  // only the picture greys out: the count's +X / −Y keeps its colour
   .tile.noleft
-    filter: grayscale(100%)
+    svg, .miniboard
+      filter: grayscale(100%)
+
+  // a tile removed from the game altogether (override 0): still listed, faded
+  .tile.removed svg
+    opacity: 0.45
 </style>
