@@ -116,9 +116,12 @@ export default {
       if (!tile) return null
       const emphasis = {
         type: 'feature',
-        places: [{ tile, feature: to.feature, location: to.location }],
-        // a lit circle around the token itself, so it reads even where it overhangs the segment
-        extraPoints: [{ position: to.position, feature: to.feature, location: to.location }]
+        places: [{ tile, feature: to.feature, location: to.location }]
+      }
+      // a lit circle around the token itself, so it reads even where it overhangs the segment — not
+      // for a Bards note: the layer opens the note's own shape on every lit segment
+      if (this.ev.token !== 'BARDS_NOTE') {
+        emphasis.extraPoints = [{ position: to.position, feature: to.feature, location: to.location }]
       }
       // a Curd Cheese put into an occupied city went straight back with the driven-out follower —
       // it never lay on the board, so the history draws it where it was put
