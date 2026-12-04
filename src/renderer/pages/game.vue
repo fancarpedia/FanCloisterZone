@@ -89,6 +89,8 @@
       />
       <PreDrawHand />
       <PlayEvents />
+      <!-- bottom scoring board: each player's meeple on place points mod 50 (Settings toggle) -->
+      <ScoringBoard v-if="showScoringBoard && !showGameStats" />
       <!-- a drawn tile that fits nowhere was discarded: tell the players -->
       <DiscardedTileNotice />
       <!-- a player who left proposed to drop the time limit: accept / decline, or its outcome -->
@@ -156,6 +158,7 @@ import TilePackSize from '@/components/game/TilePackSize.vue'
 import GameSetupDialog from '@/components/game/dialogs/GameSetupDialog.vue'
 import Meeple from '@/components/game/Meeple'
 import PreDrawHand from '@/components/game/PreDrawHand.vue'
+import ScoringBoard from '@/components/game/ScoringBoard.vue'
 
 // How densely the player panels in the aside can be packed: 0 is roomy, MAX_SHRINK is tightest.
 // Each level needs a matching `aside.shrink-N` rule in this file's styles.
@@ -178,6 +181,7 @@ export default {
     PlayerPanel,
     PlayEvents,
     PreDrawHand,
+    ScoringBoard,
     TestResult,
     TilePackDialog,
     TilePackSize
@@ -226,6 +230,7 @@ export default {
       activePlayerIndicatorBgColor: state => state.settings.activePlayerIndicatorBgColor,
       showGameStats: state => state.game.showGameStats,
       showPlayerSupply: state => state.showPlayerSupply,
+      showScoringBoard: state => state.settings.scoringBoard !== false,
       setup: state => state.game.setup
     }),
 
@@ -673,6 +678,20 @@ aside
   .tile-pack-size.supply-collapsed
     width: auto
     min-width: 120px
+// Bottom scoring board: from the left edge to the player panels; its height follows the width
+// (the image is 1920x200). Under the panels (z-index 2) and the history, over the board.
+.scoring-board
+  position: absolute
+  left: 0
+  right: var(--aside-width-plus-gap)
+  bottom: 0
+  z-index: 1
+
+// too small to read on a phone
+@media (max-width: $small-screen-max-width)
+  .scoring-board
+    display: none
+
 .game-modal
   position: absolute
   top: 0

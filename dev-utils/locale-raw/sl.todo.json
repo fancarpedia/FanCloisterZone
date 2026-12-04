@@ -11,6 +11,30 @@
     "why": "not in memory",
     "value": ""
   },
+  "dev.disagreement-resolved": {
+    "kind": "untranslated",
+    "en": "OK — the engine agrees now: move the test out of disagrees/",
+    "why": "not in memory",
+    "value": ""
+  },
+  "dev.expected-fail": {
+    "kind": "untranslated",
+    "en": "Expected fail (engine disagrees)",
+    "why": "not in memory",
+    "value": ""
+  },
+  "dev.filter-tests-by-elements": {
+    "kind": "untranslated",
+    "en": "Filter tests by game elements",
+    "why": "not in memory",
+    "value": ""
+  },
+  "dev.known-disagreement": {
+    "kind": "untranslated",
+    "en": "Known engine disagreement: the engine does not follow the rule here yet",
+    "why": "not in memory",
+    "value": ""
+  },
   "game.element.curd-cheese": {
     "kind": "untranslated",
     "en": "Olomouc Curd Cheese",
@@ -20,6 +44,12 @@
   "game.placement.title.received": {
     "kind": "untranslated",
     "en": "{figure} received",
+    "why": "not in memory",
+    "value": ""
+  },
+  "game.tile-pack-dialog.standard-count": {
+    "kind": "untranslated",
+    "en": "Standard count: {count}",
     "why": "not in memory",
     "value": ""
   }

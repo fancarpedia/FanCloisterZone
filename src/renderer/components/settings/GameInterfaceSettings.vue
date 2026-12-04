@@ -68,6 +68,15 @@
       />
     </div>
 
+    <h4>{{ $t('settings.game-interface.scoring-board') }}</h4>
+    <div class="checkboxes-wrapper">
+      <v-checkbox
+        v-model="scoringBoard"
+        dense hide-details
+        :label="$t('settings.game-interface.show-scoring-board')"
+      />
+    </div>
+
     <h4>{{ $t('settings.game-interface.player-list') }}</h4>
     <em>{{ $t('settings.game-interface.player-list-description') }}</em>
     <v-radio-group
@@ -132,6 +141,11 @@ export default {
     activePlayerIndicatorTriangle: {
       get () { return this.$store.state.settings.activePlayerIndicatorTriangle },
       set (val) { this.$store.dispatch('settings/update', { activePlayerIndicatorTriangle: val }) }
+    },
+
+    scoringBoard: {
+      get () { return this.$store.state.settings.scoringBoard !== false },
+      set (val) { this.$store.dispatch('settings/update', { scoringBoard: val }) }
     },
 
     playerListRotate: {

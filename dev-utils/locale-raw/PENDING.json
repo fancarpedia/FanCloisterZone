@@ -11,6 +11,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -19,6 +39,11 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ],
   "cs": [
@@ -33,6 +58,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -41,6 +86,11 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ],
   "de": [
@@ -55,6 +105,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -63,6 +133,11 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ],
   "es": [
@@ -77,6 +152,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -85,6 +180,11 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ],
   "fr": [
@@ -99,6 +199,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -107,6 +227,11 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ],
   "lt": [
@@ -121,6 +246,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -129,6 +274,11 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ],
   "nl": [
@@ -143,6 +293,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -151,6 +321,11 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ],
   "pl": [
@@ -165,6 +340,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -173,6 +368,38 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
+    }
+  ],
+  "ro": [
+    {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ],
   "ru": [
@@ -187,6 +414,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -195,6 +442,11 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ],
   "sk": [
@@ -209,6 +461,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -217,6 +489,11 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ],
   "sl": [
@@ -231,6 +508,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -239,6 +536,11 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ],
   "uk": [
@@ -253,6 +555,26 @@
       "en": "Show More"
     },
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees/"
+    },
+    {
+      "keyPath": "dev.expected-fail",
+      "kind": "untranslated",
+      "en": "Expected fail (engine disagrees)"
+    },
+    {
+      "keyPath": "dev.filter-tests-by-elements",
+      "kind": "untranslated",
+      "en": "Filter tests by game elements"
+    },
+    {
+      "keyPath": "dev.known-disagreement",
+      "kind": "untranslated",
+      "en": "Known engine disagreement: the engine does not follow the rule here yet"
+    },
+    {
       "keyPath": "game.element.curd-cheese",
       "kind": "untranslated",
       "en": "Olomouc Curd Cheese"
@@ -261,6 +583,11 @@
       "keyPath": "game.placement.title.received",
       "kind": "untranslated",
       "en": "{figure} received"
+    },
+    {
+      "keyPath": "game.tile-pack-dialog.standard-count",
+      "kind": "untranslated",
+      "en": "Standard count: {count}"
     }
   ]
 }
