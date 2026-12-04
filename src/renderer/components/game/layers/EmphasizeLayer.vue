@@ -3,6 +3,12 @@
     id="emphasize-layer"
   >
     <defs>
+      <!-- an image's shape in black (its alpha kept), grown by a lit margin around its edge (the
+           radius is in the image's own units — ×3 on the board for a note) -->
+      <filter id="emphasis-silhouette" x="-30%" y="-30%" width="160%" height="160%">
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+        <feMorphology operator="dilate" radius="10" />
+      </filter>
       <mask id="emphasis-layer-mask">
         <rect x="0" y="0" width="100%" height="100vh" fill="white" />
         <g
@@ -63,6 +69,19 @@
             cx="-40" cy="-40" :r="TUNNEL_RADIUS"
             :transform="t"
           />
+          <!-- a lit road / city / field's Bards notes: the note artwork overhangs the segment, so its
+               own shape (silhouette of the image, as TokenLayer draws it) is opened too -->
+          <g
+            v-for="(t, idx) in noteTransforms"
+            :key="'note-' + idx"
+            :transform="t"
+          >
+            <image
+              :href="NOTE_SRC" width="111" height="115"
+              transform="scale(3) rotate(15 55.5 57.5)"
+              filter="url(#emphasis-silhouette)"
+            />
+          </g>
           <!-- every meeple / figure the history draws back (EventMeeplesLayer, NeutralFigureGhostLayer)
                gets a circle in the dimming, so it is never shown greyed out under it -->
           <circle
@@ -138,6 +157,9 @@ import LayerMixin from '@/components/game/layers/LayerMixin'
 import FeatureClip from '@/components/game/layers/FeatureClip.vue'
 import { BASE_SIZE } from '@/constants/ui'
 
+// a Bards note (111×115 artwork), opened in its own shape on a lit feature (noteTransforms)
+const NOTE_SRC = require('~/assets/figures/bards_note.png')
+
 // tokens the history can draw back (emphasis.tokens), sized as on the board (TokenLayer)
 const TOKEN_ART = {
   CURD_CHEESE: { src: require('~/assets/figures/curd_cheese.svg'), w: 240, h: 300 }
@@ -160,10 +182,34 @@ export default {
     const lo = -BASE_SIZE - 20
     const hi = 2 * BASE_SIZE + 20
     // a tunnel token is drawn 340 wide (TokenLayer) — a little more, so it shows whole
-    return { BASE_SIZE, FRAME_3X3: [lo, lo, hi, lo, hi, hi, lo, hi].join(' '), TUNNEL_RADIUS: 190 }
+    return { BASE_SIZE, FRAME_3X3: [lo, lo, hi, lo, hi, hi, lo, hi].join(' '), TUNNEL_RADIUS: 190, NOTE_SRC }
   },
 
   computed: {
+    // the Bards notes lying on the lit segments (a note's pointer is exactly one feature place —
+    // the engine counts them that way), placed as TokenLayer draws them
+    noteTransforms () {
+      if (this.emphasis.type !== 'feature') return []
+      const notes = ((this.$store.state.game.tokens || {}).BARDS_NOTE || [])
+        .filter(n => n && n.position && n.feature && n.location)
+      if (!notes.length) return []
+      const out = []
+      for (const place of this.emphasis.places || []) {
+        if (!place || !place.tile || !place.location) continue
+        const [x, y] = place.tile.position
+        for (const n of notes) {
+          if (n.position[0] !== x || n.position[1] !== y) continue
+          if (n.feature !== place.feature || n.location !== place.location) continue
+          try {
+            out.push(this.transformPoint(n) + ' translate(-166.5 -172.5) ' + this.upright(166.5, 172.5))
+          } catch (e) {
+            console.warn('No note spot for', n)
+          }
+        }
+      }
+      return out
+    },
+
     // 'points': the feature point of each { position, feature, location }; spots the artwork does
     // not know are skipped rather than drawn at the board origin
     pointTransforms () {
