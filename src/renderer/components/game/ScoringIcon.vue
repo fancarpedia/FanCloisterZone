@@ -2,6 +2,7 @@
   <span v-if="icon" class="scoring-icon">
     <StandaloneTileImage v-if="icon.kind === 'tile'" :tile-id="icon.value" :size="iconSize" :style="boxStyle" />
     <img v-else-if="icon.kind === 'tile-back'" class="tile-back" :src="icon.value" :width="iconSize" :height="iconSize">
+    <RoyalPrivilegeFace v-else-if="icon.kind === 'royal-privilege'" :type="icon.value" :width="iconSize" :height="iconSize" />
     <img v-else-if="icon.kind === 'img'" :src="icon.value" :height="iconSize">
     <TokenImage v-else-if="icon.kind === 'token'" :token="icon.value" :height="iconSize" />
     <NeutralFigure v-else-if="icon.kind === 'figure'" :figure="icon.value" :width="iconSize" :height="iconSize" />
@@ -23,9 +24,11 @@
 // (e.g. "city.no-majority"); only the part before the first "." is used.
 import Meeple from '@/components/game/Meeple'
 import NeutralFigure from '@/components/game/NeutralFigure'
+import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 import TokenImage from '@/components/game/TokenImage'
 import { anyKingdomPalaceTileId } from '@/utils/kingdom-palace'
+import { ROYAL_PRIVILEGE_TYPES } from '@/utils/royal-privileges'
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 
@@ -43,6 +46,8 @@ const MAPPING = {
   'watchtower': { kind: 'tile', value: 'WT/CFff_3C' },
   'trade-goods': { kind: 'img', value: require('~/assets/figures/trade.png') },
   'curd-cheese': { kind: 'img', value: require('~/assets/figures/curd_cheese.svg') },
+  // Royal Privileges: a token laid (its back) — a revealed one shows its face (kind 'royal-privilege')
+  'royal-privilege': { kind: 'img', value: require('~/assets/figures/royal_privilege.svg') },
   'shrine': { kind: 'img', value: require('~/assets/features/C1/shrine.jpg') },
   'king': { kind: 'img', value: require('~/assets/figures/king.png') },
   'robber': { kind: 'img', value: require('~/assets/figures/robber.png') },
@@ -73,6 +78,7 @@ export default {
   components: {
     Meeple,
     NeutralFigure,
+    RoyalPrivilegeFace,
     StandaloneTileImage,
     TokenImage
   },
@@ -90,7 +96,10 @@ export default {
 
   computed: {
     icon () {
-      return MAPPING[this.name] || MAPPING[this.name.split('.')[0]] || null
+      // a revealed Royal Privilege: the face of its kind (north up)
+      const [head, kind] = this.name.split('.')
+      if (head === 'royal-privilege' && ROYAL_PRIVILEGE_TYPES.includes(kind)) return { kind: 'royal-privilege', value: kind }
+      return MAPPING[this.name] || MAPPING[head] || null
     },
 
     // Normalize the visual size across icon kinds so they read consistently: full-tile

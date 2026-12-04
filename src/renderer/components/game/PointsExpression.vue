@@ -79,6 +79,8 @@ const TITLE_MAPPING = {
   'kingdom': 'game.feature.kingdom',
   'trade-goods': 'game.feature.trade-goods',
   'curd-cheese': 'game.element.curd-cheese',
+  // Royal Privileges: 'royal-privilege.placed' / 'royal-privilege.<kind>' (subtitle below)
+  'royal-privilege': 'game.element.royal-privileges',
   'king': 'game.feature.king',
   'ringmaster': 'game.feature.ringmaster',
   'robber': 'game.feature.robber',
@@ -110,7 +112,14 @@ const SUBTITLE_MAPPING = {
   'barn-placed': 'game.scoring.barn-placed',
   'barn-connected': 'game.scoring.barn-connected',
   'payment': 'game.scoring.payment',
-  'income': 'game.scoring.income'
+  'income': 'game.scoring.income',
+  'royal-privilege.placed': 'game.scoring.royal-privilege-placed',
+  'royal-privilege.corner': 'game.scoring.royal-privilege-corner',
+  'royal-privilege.cross': 'game.scoring.royal-privilege-cross',
+  'royal-privilege.band-one-way': 'game.scoring.royal-privilege-band-one-way',
+  'royal-privilege.quadrant': 'game.scoring.royal-privilege-quadrant',
+  'royal-privilege.band-both-ways': 'game.scoring.royal-privilege-band-both-ways',
+  'royal-privilege.whole-board': 'game.scoring.royal-privilege-whole-board'
 }
 
 export default {

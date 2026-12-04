@@ -90,6 +90,31 @@
       <!-- 80×100 artwork (a stack of 5 cheeses) at 3×, centred on the point -->
       <image href="~/assets/figures/curd_cheese.svg" width="240" height="300" />
     </g>
+    <!-- Royal Privileges: face-down tokens on empty spots (centred in the cell, kept upright) -->
+    <g
+      v-for="position in (tokens.ROYAL_PRIVILEGE || [])"
+      :key="'royal-privilege-' + positionAsKey(position)"
+      :transform="transformPosition(position) + ' ' + upright(500, 500)"
+    >
+      <image href="~/assets/figures/royal_privilege.svg" x="250" y="250" width="500" height="500" />
+    </g>
+    <!-- ...and the last token turned over, its face on the tile that revealed it. Not kept
+         upright: the area it shows is in board directions, so it turns with the board. -->
+    <g
+      v-if="lastRevealedPrivilege"
+      :key="'royal-privilege-revealed-' + positionAsKey(lastRevealedPrivilege.position)"
+      :transform="transformPosition(lastRevealedPrivilege.position)"
+      class="royal-privilege-revealed"
+    >
+      <RoyalPrivilegeFace
+        :type="lastRevealedPrivilege.type"
+        :rotation="lastRevealedPrivilege.rotation"
+        x="40"
+        y="40"
+        width="320"
+        height="320"
+      />
+    </g>
     <g
       v-for="pointer in tokens.GAMBLERSLUCKSHIELD_0"
       :key="'gamblers-luck-shield-' + pointerAsKey(pointer)"
@@ -131,11 +156,13 @@
 <script>
 import { mapGetters, mapState } from 'vuex'
 import LayerMixin from '@/components/game/layers/LayerMixin'
+import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
 
 export default {
   components: {
+    RoyalPrivilegeFace
   },
 
   mixins: [LayerMixin],
@@ -152,6 +179,11 @@ export default {
     ...mapState({
       tokens: state => state.game.tokens
     }),
+
+    lastRevealedPrivilege () {
+      const list = this.tokens.ROYAL_PRIVILEGE_REVEALED
+      return list && list.length ? list[list.length - 1] : null
+    },
 
     tunnels () {
       return Object.keys(this.tokens).filter(k => k.startsWith('TUNNEL_')).map(k => {

@@ -99,7 +99,8 @@ const TOKEN_KEYS = {
   LB_TOWER: 'game.scoring.item-tower',
   WOLF: 'game.scoring.item-wolf',
   BARDS_NOTE: 'game.element.bards-note',
-  CURD_CHEESE: 'game.element.curd-cheese'
+  CURD_CHEESE: 'game.element.curd-cheese',
+  ROYAL_PRIVILEGE: 'game.element.royal-privileges'
 }
 
 // a meeple's return source (engine ReturnMeepleSource) → its name, and its artwork where the return

@@ -3,16 +3,16 @@ import { describe, it, expect } from 'vitest'
 import { elementsNeedScoringBoard } from './scoring-board'
 import { GameElement } from '@/models/elements'
 
-// the real element definitions: Inns and Mini Meeple are the first elements asking for the board
+// the real element definitions: Royal Privileges keeps its token piles on the scoring board
 describe('GameElement scoringBoard option', () => {
-  it('is set on Inns and Mini Meeple', () => {
-    expect(GameElement.get('inn').scoringBoard).toBe(true)
-    expect(GameElement.get('mini-follower').scoringBoard).toBe(true)
+  it('is set on Royal Privileges', () => {
+    expect(GameElement.get('royal-privileges').scoringBoard).toBe(true)
+    expect(GameElement.get('inn').scoringBoard).toBeFalsy()
   })
 
-  it('turns the board on only in games using them', () => {
+  it('turns the board on only in games using it', () => {
     expect(elementsNeedScoringBoard({ 'small-follower': 7, 'farmers': true }, GameElement.get)).toBe(false)
-    expect(elementsNeedScoringBoard({ 'small-follower': 7, 'inn': true }, GameElement.get)).toBe(true)
-    expect(elementsNeedScoringBoard({ 'small-follower': 7, 'mini-follower': 3 }, GameElement.get)).toBe(true)
+    expect(elementsNeedScoringBoard({ 'small-follower': 7, 'royal-privileges': false }, GameElement.get)).toBe(false)
+    expect(elementsNeedScoringBoard({ 'small-follower': 7, 'royal-privileges': true }, GameElement.get)).toBe(true)
   })
 })

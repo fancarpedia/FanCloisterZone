@@ -90,7 +90,7 @@
       <PreDrawHand />
       <PlayEvents />
       <!-- bottom scoring board: each player's meeple on place points mod 50 (Settings toggle) -->
-      <ScoringBoard v-if="showScoringBoard && !showGameStats" />
+      <ScoringBoard v-if="showScoringBoard && !showGameStats" :markers="scoringBoardMarkers" />
       <!-- a drawn tile that fits nowhere was discarded: tell the players -->
       <DiscardedTileNotice />
       <!-- a player who left proposed to drop the time limit: accept / decline, or its outcome -->
@@ -161,6 +161,9 @@ import PreDrawHand from '@/components/game/PreDrawHand.vue'
 import ScoringBoard from '@/components/game/ScoringBoard.vue'
 import { GameElement } from '@/models/elements'
 import { elementsNeedScoringBoard } from '@/utils/scoring-board'
+import { pileMarkers } from '@/utils/royal-privileges'
+
+const ROYAL_PRIVILEGE_SRC = require('~/assets/figures/royal_privilege.svg')
 
 // How densely the player panels in the aside can be packed: 0 is roomy, MAX_SHRINK is tightest.
 // Each level needs a matching `aside.shrink-N` rule in this file's styles.
@@ -235,8 +238,14 @@ export default {
       // always (setting), or in a game using an element that asks for it (Inns, Mini Meeple, …)
       showScoringBoard: state => !!state.settings.scoringBoardAlways ||
         elementsNeedScoringBoard(state.game.setup?.elements, GameElement.get),
-      setup: state => state.game.setup
+      setup: state => state.game.setup,
+      // Royal Privileges: the face-down token piles on the scoring board (place -> count)
+      royalPrivilegePiles: state => state.game.tokens?.ROYAL_PRIVILEGE_PILES
     }),
+
+    scoringBoardMarkers () {
+      return pileMarkers(this.royalPrivilegePiles, ROYAL_PRIVILEGE_SRC, this.$t('game.element.royal-privileges'))
+    },
 
     ...mapGetters({
       localPlayers: 'game/localPlayers'

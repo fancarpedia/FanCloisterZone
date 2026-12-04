@@ -89,6 +89,10 @@ export const BARDS_LUTE = GameElement.BARDS_LUTE = new GameElement('bards-lute',
 // $t('game.element.curd-cheese') — Olomouc Curd Cheese (fan expansion): one cheese per player, put
 // into an enlarged city instead of a meeple to drive a follower out. No tiles — off unless picked.
 export const CURD_CHEESE = GameElement.CURD_CHEESE = new GameElement('curd-cheese', 'Olomouc Curd Cheese', Boolean, { default: false })
+// $t('game.element.royal-privileges') — Royal Privileges (CZ fan mini-expansion): privilege tokens
+// in piles on the scoring board, taken by a score marker crossing them, laid face down next to the
+// tiles and revealed by a tile placed on them. No tiles — off unless picked; needs the scoring board.
+export const ROYAL_PRIVILEGES = GameElement.ROYAL_PRIVILEGES = new GameElement('royal-privileges', 'Royal Privileges', Boolean, { default: false, scoringBoard: true })
 
 // Variants
 // Pre-draw: private hand of up to N regular tiles (server-authoritative, online only).
@@ -275,6 +279,7 @@ export const ELEMENT_ICONS = {
   'castle': { fig: 'castle.png', w: 66 },
   'bards-lute': { fig: 'bards_note.png', h: 50 },
   'curd-cheese': { fig: 'curd_cheese.svg', h: 55 },
+  'royal-privileges': { fig: 'royal_privilege.svg', h: 50 },
   'tunnel': { token: 'tunnel' },
   'ferry': { fig: 'ferry.png', h: 30 },
   'little-buildings': { fig: 'lb.png' },

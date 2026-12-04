@@ -21,8 +21,9 @@ import { mapGetters } from 'vuex'
 import TokenImage from '@/components/game/TokenImage'
 import { causeTitle, withCause } from '@/utils/placement-cause'
 
-// CURD = CURD_CHEESE (Olomouc Curd Cheese: a stack of 5 cheeses, unreadable at the small size)
-const FULL_SIZE_TOKENS = new Set(['WOLF', 'SHEEP', 'TUNNEL', 'FERRY', 'LB', 'BARDS', 'CURD'])
+// CURD = CURD_CHEESE (Olomouc Curd Cheese: a stack of 5 cheeses, unreadable at the small size),
+// ROYAL = ROYAL_PRIVILEGE (a face-down Royal Privilege token)
+const FULL_SIZE_TOKENS = new Set(['WOLF', 'SHEEP', 'TUNNEL', 'FERRY', 'LB', 'BARDS', 'CURD', 'ROYAL'])
 
 export default {
   components: {

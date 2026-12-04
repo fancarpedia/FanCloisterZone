@@ -48,6 +48,7 @@
         <GameElementBox :item="GameElement.LITTLE_BUILDINGS" />
         <GameElementBox :item="GameElement.BARDS_LUTE" />
         <GameElementBox :item="GameElement.CURD_CHEESE" />
+        <GameElementBox :item="GameElement.ROYAL_PRIVILEGES" />
       </div>
     </ConfigSection>
 
