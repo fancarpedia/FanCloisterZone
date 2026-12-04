@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest'
 
 import {
   boardPlace, placeX, meeplesByPlace, stackLayout, markerLayout,
-  PITCH, MEEPLE_TOP, MEEPLE_BOTTOM, MEEPLE_SIZE, MARKER_SIZE
+  collapsedLayout, PITCH, MEEPLE_TOP, MEEPLE_BOTTOM, MEEPLE_SIZE, MARKER_SIZE,
+  COLLAPSED_BAND, COLLAPSED_MEEPLE_SIZE, COLLAPSED_SPREAD
 } from './scoring-board'
 
 describe('boardPlace', () => {
@@ -58,5 +59,26 @@ describe('markerLayout', () => {
     expect(five[0].size).toBeLessThan(MARKER_SIZE)
     expect(five[1].x).toBeGreaterThan(five[0].x)
     expect(l.find(m => m.marker.id === 'c').place).toBe(10)
+  })
+})
+
+describe('collapsedLayout', () => {
+  it('stands a single meeple centred above its number', () => {
+    const [m] = collapsedLayout(7, 1)
+    expect(m.x + m.size / 2).toBeCloseTo(placeX(7))
+    expect(m.y + m.size).toBeLessThanOrEqual(0)
+    expect(m.y).toBeGreaterThanOrEqual(-COLLAPSED_BAND)
+  })
+
+  it('keeps nine meeples full size, overlapping within the spread', () => {
+    const l = collapsedLayout(0, 9)
+    expect(l.every(m => m.size === COLLAPSED_MEEPLE_SIZE)).toBe(true)
+    expect(l[8].x + l[8].size - l[0].x).toBeCloseTo(COLLAPSED_SPREAD)
+    expect(l[1].x).toBeGreaterThan(l[0].x)
+  })
+
+  it('does not overlap two meeples', () => {
+    const l = collapsedLayout(3, 2)
+    expect(l[1].x - l[0].x).toBeGreaterThanOrEqual(Math.min(COLLAPSED_MEEPLE_SIZE, COLLAPSED_SPREAD - COLLAPSED_MEEPLE_SIZE))
   })
 })

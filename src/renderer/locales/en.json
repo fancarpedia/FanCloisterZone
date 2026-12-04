@@ -1,8 +1,8 @@
 {
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
-  "@fcz-version": "7.3.0",
-  "@version": "0.14.19",
+  "@fcz-version": "7.4.0",
+  "@version": "0.15.0",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",

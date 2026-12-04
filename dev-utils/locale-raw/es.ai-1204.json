@@ -1,0 +1,13 @@
+{
+  "button.show-less": "Mostrar menos",
+  "button.show-more": "Mostrar más",
+  "game.element.curd-cheese": "Queso de Olomouc",
+  "game.placement.title.received": "Obtención: {figure}",
+  "game.tile-pack-dialog.standard-count": "Cantidad estándar: {count}",
+  "settings.game-interface.scoring-board": "Tablero de puntuación",
+  "settings.game-interface.show-scoring-board": "Mostrar el tablero de puntuación en la parte inferior de la partida",
+  "dev.disagreement-resolved": "OK — el motor ya está de acuerdo: saca la prueba de disagrees/",
+  "dev.expected-fail": "Fallo esperado (el motor no está de acuerdo)",
+  "dev.filter-tests-by-elements": "Filtrar pruebas por elementos del juego",
+  "dev.known-disagreement": "Desacuerdo conocido del motor: el motor todavía no sigue la regla aquí"
+}

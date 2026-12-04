@@ -1,0 +1,13 @@
+{
+  "button.show-less": "Rodyti mažiau",
+  "button.show-more": "Rodyti daugiau",
+  "game.element.curd-cheese": "Olomouco sūris",
+  "game.placement.title.received": "Gavimas: {figure}",
+  "game.tile-pack-dialog.standard-count": "Standartinis kiekis: {count}",
+  "settings.game-interface.scoring-board": "Taškų lenta",
+  "settings.game-interface.show-scoring-board": "Rodyti taškų lentą žaidimo apačioje",
+  "dev.disagreement-resolved": "Gerai — variklis dabar sutinka: perkelkite testą iš disagrees/",
+  "dev.expected-fail": "Laukiama nesėkmė (variklis nesutinka)",
+  "dev.filter-tests-by-elements": "Filtruoti testus pagal žaidimo elementus",
+  "dev.known-disagreement": "Žinomas variklio nesutapimas: variklis čia dar nesilaiko taisyklės"
+}

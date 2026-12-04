@@ -1,0 +1,13 @@
+{
+  "button.show-less": "Minder tonen",
+  "button.show-more": "Meer tonen",
+  "game.element.curd-cheese": "Olomoucse kaas",
+  "game.placement.title.received": "{figure} ontvangen",
+  "game.tile-pack-dialog.standard-count": "Standaardaantal: {count}",
+  "settings.game-interface.scoring-board": "Scorebord",
+  "settings.game-interface.show-scoring-board": "Scorebord onderaan het spel tonen",
+  "dev.disagreement-resolved": "OK — de engine is het nu eens: verplaats de test uit disagrees/",
+  "dev.expected-fail": "Verwachte mislukking (engine is het oneens)",
+  "dev.filter-tests-by-elements": "Tests filteren op spelelementen",
+  "dev.known-disagreement": "Bekende afwijking van de engine: de engine volgt de regel hier nog niet"
+}

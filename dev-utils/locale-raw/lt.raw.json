@@ -1171,6 +1171,8 @@
       "player-list-description": "Jūs galite įjungti žaidėjų sąrašo rotaciją (dėšinėje juostoje)",
       "player-list-local-on-top": "Rodyti vietinį žaidėją visada viršuje",
       "player-list-no-rotate": "Nerotuoti",
+      "scoring-board": "<span lang="en" dir="ltr" class="mw-content-ltr">Scoring Board</span>",
+      "show-scoring-board": "<span lang="en" dir="ltr" class="mw-content-ltr">Show scoring board at the bottom of the game</span>",
       "title": "Žaidimo sąsaja",
       "triangle-in-top-bar": "trikampis viršutinėje juostoje",
       "turn-confirmation": "Atlikto ėjimo patvirinimas",

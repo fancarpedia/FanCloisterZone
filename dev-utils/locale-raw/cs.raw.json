@@ -1171,6 +1171,8 @@
       "player-list-description": "Můžete povolit rotaci seznamu hráčů (pravý postranní panel).",
       "player-list-local-on-top": "Místní hráč vždy nahoře",
       "player-list-no-rotate": "Bez rotace",
+      "scoring-board": "<span lang="en" dir="ltr" class="mw-content-ltr">Scoring Board</span>",
+      "show-scoring-board": "<span lang="en" dir="ltr" class="mw-content-ltr">Show scoring board at the bottom of the game</span>",
       "title": "Rozhraní hry",
       "triangle-in-top-bar": "Barevný trojúhelník v horní liště",
       "turn-confirmation": "Potvrzení úkonů",

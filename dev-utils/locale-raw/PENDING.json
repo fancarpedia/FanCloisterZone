@@ -1,593 +1,94 @@
 {
   "ca": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ],
   "cs": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ],
   "de": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ],
   "es": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ],
   "fr": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ],
   "lt": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ],
   "nl": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ],
   "pl": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ],
   "ro": [
     {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "keyPath": "settings.game-interface.show-scoring-board",
+      "kind": "outdated",
+      "en": "Show scoring board at the bottom of the game",
+      "stale": ">Arată tabla de punctaj în partea de jos a jocului"
     }
   ],
   "ru": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ],
   "sk": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ],
   "sl": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ],
   "uk": [
     {
-      "keyPath": "button.show-less",
+      "keyPath": "settings.game-interface.show-scoring-board",
       "kind": "untranslated",
-      "en": "Show Less"
-    },
-    {
-      "keyPath": "button.show-more",
-      "kind": "untranslated",
-      "en": "Show More"
-    },
-    {
-      "keyPath": "dev.disagreement-resolved",
-      "kind": "untranslated",
-      "en": "OK — the engine agrees now: move the test out of disagrees/"
-    },
-    {
-      "keyPath": "dev.expected-fail",
-      "kind": "untranslated",
-      "en": "Expected fail (engine disagrees)"
-    },
-    {
-      "keyPath": "dev.filter-tests-by-elements",
-      "kind": "untranslated",
-      "en": "Filter tests by game elements"
-    },
-    {
-      "keyPath": "dev.known-disagreement",
-      "kind": "untranslated",
-      "en": "Known engine disagreement: the engine does not follow the rule here yet"
-    },
-    {
-      "keyPath": "game.element.curd-cheese",
-      "kind": "untranslated",
-      "en": "Olomouc Curd Cheese"
-    },
-    {
-      "keyPath": "game.placement.title.received",
-      "kind": "untranslated",
-      "en": "{figure} received"
-    },
-    {
-      "keyPath": "game.tile-pack-dialog.standard-count",
-      "kind": "untranslated",
-      "en": "Standard count: {count}"
+      "en": "Show scoring board at the bottom of the game"
     }
   ]
 }

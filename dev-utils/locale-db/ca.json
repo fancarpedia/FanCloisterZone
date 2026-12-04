@@ -4,6 +4,16 @@
     "value": "No",
     "source": "manual"
   },
+  "button.show-less": {
+    "en": "Show Less",
+    "value": "Mostra'n menys",
+    "source": "manual"
+  },
+  "button.show-more": {
+    "en": "Show More",
+    "value": "Mostra'n més",
+    "source": "manual"
+  },
   "button.yes": {
     "en": "Yes",
     "value": "Sí",
@@ -129,9 +139,29 @@
     "value": "Continua la partida",
     "source": "manual"
   },
+  "dev.disagreement-resolved": {
+    "en": "OK — the engine agrees now: move the test out of disagrees/",
+    "value": "OK — ara el motor hi està d'acord: treu la prova de disagrees/",
+    "source": "manual"
+  },
+  "dev.expected-fail": {
+    "en": "Expected fail (engine disagrees)",
+    "value": "Error esperat (el motor no hi està d'acord)",
+    "source": "manual"
+  },
+  "dev.filter-tests-by-elements": {
+    "en": "Filter tests by game elements",
+    "value": "Filtra les proves per elements del joc",
+    "source": "manual"
+  },
   "dev.filter-tests-by-name": {
     "en": "Filter tests by name",
     "value": "Filtra les proves pel nom",
+    "source": "manual"
+  },
+  "dev.known-disagreement": {
+    "en": "Known engine disagreement: the engine does not follow the rule here yet",
+    "value": "Desacord conegut del motor: el motor encara no segueix aquesta regla aquí",
     "source": "manual"
   },
   "dev.step-back-in-save": {
@@ -814,6 +844,11 @@
     "value": "Palau",
     "source": "manual"
   },
+  "game.element.curd-cheese": {
+    "en": "Olomouc Curd Cheese",
+    "value": "Formatge d'Olomouc",
+    "source": "manual"
+  },
   "game.element.kingdom-palace": {
     "en": "Kingdom Palace",
     "value": "Palau del Regne",
@@ -969,6 +1004,11 @@
     "value": "Col·locació a la Carta: {figure}",
     "source": "manual"
   },
+  "game.placement.title.received": {
+    "en": "{figure} received",
+    "value": "Obtenció: {figure}",
+    "source": "manual"
+  },
   "game.placement.title.removed": {
     "en": "{figure} removed",
     "value": "Retirada: {figure}",
@@ -1107,6 +1147,11 @@
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",
     "value": "Mode torneig: les peces de la partida no es mostren.",
+    "source": "manual"
+  },
+  "game.tile-pack-dialog.standard-count": {
+    "en": "Standard count: {count}",
+    "value": "Quantitat estàndard: {count}",
     "source": "manual"
   },
   "game.tiles-progress": {
@@ -1502,6 +1547,16 @@
   "settings.add-ons.invalid-add-on-version-not-an-integer": {
     "en": "Invalid add-on: the version must be a whole number, found {version}",
     "value": "Complement no vàlid: la versió ha de ser un nombre enter, s'ha trobat {version}",
+    "source": "manual"
+  },
+  "settings.game-interface.scoring-board": {
+    "en": "Scoring Board",
+    "value": "Tauler de puntuació",
+    "source": "manual"
+  },
+  "settings.game-interface.show-scoring-board": {
+    "en": ">Show scoring board at the bottom of the game",
+    "value": "Mostra el tauler de puntuació a la part inferior de la partida",
     "source": "manual"
   },
   "settings.system.folder-does-not-exists": {

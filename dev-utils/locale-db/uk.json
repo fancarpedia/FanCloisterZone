@@ -304,6 +304,16 @@
     "value": "Показати все",
     "source": "manual"
   },
+  "button.show-less": {
+    "en": "Show Less",
+    "value": "Показати менше",
+    "source": "manual"
+  },
+  "button.show-more": {
+    "en": "Show More",
+    "value": "Показати більше",
+    "source": "manual"
+  },
   "button.show-stats": {
     "en": "Show Stats",
     "value": "Показати статистику",
@@ -589,6 +599,11 @@
     "value": "Розробка",
     "source": "manual"
   },
+  "dev.disagreement-resolved": {
+    "en": "OK — the engine agrees now: move the test out of disagrees/",
+    "value": "OK — тепер рушій погоджується: перенесіть тест із disagrees/",
+    "source": "manual"
+  },
   "dev.dump-hosted-game-server-state": {
     "en": "Dump Hosted Game Server State",
     "value": "Вивантажити стан сервера гри",
@@ -599,9 +614,19 @@
     "value": "Видання",
     "source": "manual"
   },
+  "dev.expected-fail": {
+    "en": "Expected fail (engine disagrees)",
+    "value": "Очікувана невдача (рушій не погоджується)",
+    "source": "manual"
+  },
   "dev.fail": {
     "en": "Fail",
     "value": "Невдача",
+    "source": "manual"
+  },
+  "dev.filter-tests-by-elements": {
+    "en": "Filter tests by game elements",
+    "value": "Фільтрувати тести за ігровими елементами",
     "source": "manual"
   },
   "dev.filter-tests-by-name": {
@@ -612,6 +637,11 @@
   "dev.game-created-in-development-mode": {
     "en": "Game in Development mode",
     "value": "Гра в режимі розробки",
+    "source": "manual"
+  },
+  "dev.known-disagreement": {
+    "en": "Known engine disagreement: the engine does not follow the rule here yet",
+    "value": "Відома розбіжність рушія: рушій тут ще не дотримується правила",
     "source": "manual"
   },
   "dev.meeples": {
@@ -3129,6 +3159,11 @@
     "value": "Посланець",
     "source": "manual"
   },
+  "game.element.curd-cheese": {
+    "en": "Olomouc Curd Cheese",
+    "value": "Оломоуцький сир",
+    "source": "manual"
+  },
   "game.element.decinsky-sneznik": {
     "en": "Decinsky Sneznik",
     "value": "Дечинський Снєжник",
@@ -3729,6 +3764,11 @@
     "value": "Розміщення на Листі: {figure}",
     "source": "manual"
   },
+  "game.placement.title.received": {
+    "en": "{figure} received",
+    "value": "Отримання: {figure}",
+    "source": "manual"
+  },
   "game.placement.title.removed": {
     "en": "{figure} removed",
     "value": "Вилучення: {figure}",
@@ -3937,6 +3977,11 @@
   "game.tile-pack-dialog.remaining-tiles": {
     "en": "Remaining tiles",
     "value": "Плитки, що залишилися",
+    "source": "manual"
+  },
+  "game.tile-pack-dialog.standard-count": {
+    "en": "Standard count: {count}",
+    "value": "Стандартна кількість: {count}",
     "source": "manual"
   },
   "game.tile-pack-dialog.tiles": {
@@ -4932,6 +4977,16 @@
   "settings.game-interface.player-list-no-rotate": {
     "en": "No rotate",
     "value": "Без обертання",
+    "source": "manual"
+  },
+  "settings.game-interface.scoring-board": {
+    "en": "Scoring Board",
+    "value": "Поле підрахунку очок",
+    "source": "manual"
+  },
+  "settings.game-interface.show-scoring-board": {
+    "en": ">Show scoring board at the bottom of the game",
+    "value": "Показувати поле підрахунку очок внизу гри",
     "source": "manual"
   },
   "settings.game-interface.title": {

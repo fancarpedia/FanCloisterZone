@@ -1,8 +1,8 @@
 {
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
-  "@fcz-version": "7.3.0",
-  "@version": "0.14.19",
+  "@fcz-version": "7.4.0",
+  "@version": "0.15.0",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -1171,6 +1171,8 @@
       "player-list-description": "You may enable player list (right sidebar) rotation.",
       "player-list-local-on-top": "Keep local player always on top",
       "player-list-no-rotate": "No rotate",
+      "scoring-board": "Scoring Board",
+      "show-scoring-board": "Show scoring board at the bottom of the game",
       "title": "Game Interface",
       "triangle-in-top-bar": "triangle in top bar",
       "turn-confirmation": "Turn Confirmation",

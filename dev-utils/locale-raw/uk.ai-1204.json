@@ -1,0 +1,13 @@
+{
+  "button.show-less": "Показати менше",
+  "button.show-more": "Показати більше",
+  "game.element.curd-cheese": "Оломоуцький сир",
+  "game.placement.title.received": "Отримання: {figure}",
+  "game.tile-pack-dialog.standard-count": "Стандартна кількість: {count}",
+  "settings.game-interface.scoring-board": "Поле підрахунку очок",
+  "settings.game-interface.show-scoring-board": "Показувати поле підрахунку очок внизу гри",
+  "dev.disagreement-resolved": "OK — тепер рушій погоджується: перенесіть тест із disagrees/",
+  "dev.expected-fail": "Очікувана невдача (рушій не погоджується)",
+  "dev.filter-tests-by-elements": "Фільтрувати тести за ігровими елементами",
+  "dev.known-disagreement": "Відома розбіжність рушія: рушій тут ще не дотримується правила"
+}

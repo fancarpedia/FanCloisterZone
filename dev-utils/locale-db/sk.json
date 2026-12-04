@@ -19,6 +19,16 @@
     "value": "Zobraziť",
     "source": "manual"
   },
+  "button.show-less": {
+    "en": "Show Less",
+    "value": "Zobraziť menej",
+    "source": "manual"
+  },
+  "button.show-more": {
+    "en": "Show More",
+    "value": "Zobraziť viac",
+    "source": "manual"
+  },
   "button.yes": {
     "en": "Yes",
     "value": "Áno",
@@ -159,9 +169,29 @@
     "value": "Pokračovať v hre",
     "source": "manual"
   },
+  "dev.disagreement-resolved": {
+    "en": "OK — the engine agrees now: move the test out of disagrees/",
+    "value": "OK — engine teraz súhlasí: presuňte test z priečinka disagrees/",
+    "source": "manual"
+  },
+  "dev.expected-fail": {
+    "en": "Expected fail (engine disagrees)",
+    "value": "Očakávané zlyhanie (engine nesúhlasí)",
+    "source": "manual"
+  },
+  "dev.filter-tests-by-elements": {
+    "en": "Filter tests by game elements",
+    "value": "Filtrovať testy podľa herných prvkov",
+    "source": "manual"
+  },
   "dev.filter-tests-by-name": {
     "en": "Filter tests by name",
     "value": "Filtrovať testy podľa názvu",
+    "source": "manual"
+  },
+  "dev.known-disagreement": {
+    "en": "Known engine disagreement: the engine does not follow the rule here yet",
+    "value": "Známy nesúlad enginu: engine sa tu zatiaľ neriadi pravidlom",
     "source": "manual"
   },
   "dev.step-back-in-save": {
@@ -904,6 +934,11 @@
     "value": "Palác",
     "source": "manual"
   },
+  "game.element.curd-cheese": {
+    "en": "Olomouc Curd Cheese",
+    "value": "Olomoucké tvarôžky",
+    "source": "manual"
+  },
   "game.element.kingdom-palace": {
     "en": "Kingdom Palace",
     "value": "Palác kráľovstva",
@@ -1054,6 +1089,11 @@
     "value": "Umiestnenie na List: {figure}",
     "source": "manual"
   },
+  "game.placement.title.received": {
+    "en": "{figure} received",
+    "value": "Získanie: {figure}",
+    "source": "manual"
+  },
   "game.placement.title.removed": {
     "en": "{figure} removed",
     "value": "Odstránenie: {figure}",
@@ -1187,6 +1227,11 @@
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",
     "value": "Turnajový režim: kartičky hry sa nezobrazujú.",
+    "source": "manual"
+  },
+  "game.tile-pack-dialog.standard-count": {
+    "en": "Standard count: {count}",
+    "value": "Štandardný počet: {count}",
     "source": "manual"
   },
   "game.tiles-progress": {
@@ -1602,6 +1647,16 @@
   "settings.add-ons.invalid-add-on-version-not-an-integer": {
     "en": "Invalid add-on: the version must be a whole number, found {version}",
     "value": "Chybný doplnok: verzia musí byť celé číslo, nájdené {version}",
+    "source": "manual"
+  },
+  "settings.game-interface.scoring-board": {
+    "en": "Scoring Board",
+    "value": "Počítadlo bodov",
+    "source": "manual"
+  },
+  "settings.game-interface.show-scoring-board": {
+    "en": ">Show scoring board at the bottom of the game",
+    "value": "Zobraziť počítadlo bodov v spodnej časti hry",
     "source": "manual"
   },
   "settings.system.taskbar.grouped": {

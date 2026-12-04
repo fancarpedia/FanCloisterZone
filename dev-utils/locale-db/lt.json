@@ -24,6 +24,16 @@
     "value": "Rodyti",
     "source": "manual"
   },
+  "button.show-less": {
+    "en": "Show Less",
+    "value": "Rodyti mažiau",
+    "source": "manual"
+  },
+  "button.show-more": {
+    "en": "Show More",
+    "value": "Rodyti daugiau",
+    "source": "manual"
+  },
   "button.yes": {
     "en": "Yes",
     "value": "Taip",
@@ -204,6 +214,21 @@
     "value": "Kūrimas",
     "source": "manual"
   },
+  "dev.disagreement-resolved": {
+    "en": "OK — the engine agrees now: move the test out of disagrees/",
+    "value": "Gerai — variklis dabar sutinka: perkelkite testą iš disagrees/",
+    "source": "manual"
+  },
+  "dev.expected-fail": {
+    "en": "Expected fail (engine disagrees)",
+    "value": "Laukiama nesėkmė (variklis nesutinka)",
+    "source": "manual"
+  },
+  "dev.filter-tests-by-elements": {
+    "en": "Filter tests by game elements",
+    "value": "Filtruoti testus pagal žaidimo elementus",
+    "source": "manual"
+  },
   "dev.filter-tests-by-name": {
     "en": "Filter tests by name",
     "value": "Filtruoti testus pagal pavadinimą",
@@ -212,6 +237,11 @@
   "dev.game-created-in-development-mode": {
     "en": "Game in Development mode",
     "value": "Žaidimas kūrimo režimu",
+    "source": "manual"
+  },
+  "dev.known-disagreement": {
+    "en": "Known engine disagreement: the engine does not follow the rule here yet",
+    "value": "Žinomas variklio nesutapimas: variklis čia dar nesilaiko taisyklės",
     "source": "manual"
   },
   "dev.step-back-in-save": {
@@ -1099,6 +1129,11 @@
     "value": "Kurjeris",
     "source": "manual"
   },
+  "game.element.curd-cheese": {
+    "en": "Olomouc Curd Cheese",
+    "value": "Olomouco sūris",
+    "source": "manual"
+  },
   "game.element.kingdom-palace": {
     "en": "Kingdom Palace",
     "value": "Karalystės rūmai",
@@ -1259,6 +1294,11 @@
     "value": "Padėjimas ant Laiško: {figure}",
     "source": "manual"
   },
+  "game.placement.title.received": {
+    "en": "{figure} received",
+    "value": "Gavimas: {figure}",
+    "source": "manual"
+  },
   "game.placement.title.removed": {
     "en": "{figure} removed",
     "value": "Pašalinimas: {figure}",
@@ -1412,6 +1452,11 @@
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",
     "value": "Turnyro režimas: žaidimo kortelės nerodomos.",
+    "source": "manual"
+  },
+  "game.tile-pack-dialog.standard-count": {
+    "en": "Standard count: {count}",
+    "value": "Standartinis kiekis: {count}",
     "source": "manual"
   },
   "game.tiles-progress": {
@@ -1847,6 +1892,16 @@
   "settings.add-ons.invalid-add-on-version-not-an-integer": {
     "en": "Invalid add-on: the version must be a whole number, found {version}",
     "value": "Neteisingas papildymas (add-on): versija turi būti sveikasis skaičius, rasta {version}",
+    "source": "manual"
+  },
+  "settings.game-interface.scoring-board": {
+    "en": "Scoring Board",
+    "value": "Taškų lenta",
+    "source": "manual"
+  },
+  "settings.game-interface.show-scoring-board": {
+    "en": ">Show scoring board at the bottom of the game",
+    "value": "Rodyti taškų lentą žaidimo apačioje",
     "source": "manual"
   },
   "settings.system.folder-does-not-exists": {

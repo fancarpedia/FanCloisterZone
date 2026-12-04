@@ -1,5 +1,5 @@
 <template>
-  <div class="view game-view">
+  <div :class="['view', 'game-view', { 'with-scoring-board': phase && showScoringBoard && !showGameStats }]">
     <template v-if="phase">
       <div v-if="forcedDraw" class="forced-draw">
         {{ $t('dev.game-created-in-development-mode') }}<br />
@@ -678,19 +678,35 @@ aside
   .tile-pack-size.supply-collapsed
     width: auto
     min-width: 120px
-// Bottom scoring board: from the left edge to the player panels; its height follows the width
-// (the image is 1920x200). Under the panels (z-index 2) and the history, over the board.
+// Bottom scoring board: the full window width; its height follows the width (the image is
+// 1920x200; collapsed only the number row shows). Under the player panels (z-index 2), over the
+// board.
 .scoring-board
   position: absolute
   left: 0
-  right: var(--aside-width-plus-gap)
+  right: 0
   bottom: 0
   z-index: 1
+
+  // expanded on mouse over: on top of the player panels (aside, z-index 2) and the chat (3)
+  &.expanded
+    z-index: 4
+
+// Its COLLAPSED height (meeple band 28 + number row 71 of the 1920px-wide image), for the
+// bottom-anchored overlays (chat bullets and boxes, pre-draw hand): they add it as margin-bottom
+// so they sit on top of the board. The var inherits to every descendant, including the
+// position: fixed global chat. Expanded on mouse over, the board grows upward over them for a
+// moment; they do not jump around.
+.game-view.with-scoring-board
+  --scoring-board-height: calc(100vw * 99 / 1920)
 
 // too small to read on a phone
 @media (max-width: $small-screen-max-width)
   .scoring-board
     display: none
+
+  .game-view.with-scoring-board
+    --scoring-board-height: 0px
 
 .game-modal
   position: absolute

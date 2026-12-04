@@ -19,6 +19,16 @@
     "value": "Anzeigen",
     "source": "manual"
   },
+  "button.show-less": {
+    "en": "Show Less",
+    "value": "Weniger anzeigen",
+    "source": "manual"
+  },
+  "button.show-more": {
+    "en": "Show More",
+    "value": "Mehr anzeigen",
+    "source": "manual"
+  },
   "button.yes": {
     "en": "Yes",
     "value": "Ja",
@@ -174,9 +184,29 @@
     "value": "Spiel fortsetzen",
     "source": "manual"
   },
+  "dev.disagreement-resolved": {
+    "en": "OK — the engine agrees now: move the test out of disagrees/",
+    "value": "OK — die Engine stimmt jetzt zu: Test aus disagrees/ verschieben",
+    "source": "manual"
+  },
+  "dev.expected-fail": {
+    "en": "Expected fail (engine disagrees)",
+    "value": "Erwarteter Fehlschlag (Engine weicht ab)",
+    "source": "manual"
+  },
+  "dev.filter-tests-by-elements": {
+    "en": "Filter tests by game elements",
+    "value": "Tests nach Spielelementen filtern",
+    "source": "manual"
+  },
   "dev.filter-tests-by-name": {
     "en": "Filter tests by name",
     "value": "Tests nach Namen filtern",
+    "source": "manual"
+  },
+  "dev.known-disagreement": {
+    "en": "Known engine disagreement: the engine does not follow the rule here yet",
+    "value": "Bekannte Abweichung der Engine: Die Engine folgt hier der Regel noch nicht",
     "source": "manual"
   },
   "dev.step-back-in-save": {
@@ -924,6 +954,11 @@
     "value": "Stadtpalast",
     "source": "manual"
   },
+  "game.element.curd-cheese": {
+    "en": "Olomouc Curd Cheese",
+    "value": "Olmützer Quargel",
+    "source": "manual"
+  },
   "game.element.kingdom-palace": {
     "en": "Kingdom Palace",
     "value": "Königreichspalast",
@@ -1072,6 +1107,11 @@
   "game.placement.title.placed-on-letter": {
     "en": "{figure} placed on the Letter",
     "value": "{figure} auf den Brief gesetzt",
+    "source": "manual"
+  },
+  "game.placement.title.received": {
+    "en": "{figure} received",
+    "value": "{figure} erhalten",
     "source": "manual"
   },
   "game.placement.title.removed": {
@@ -1227,6 +1267,11 @@
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",
     "value": "Turniermodus: Die Plättchen des Spiels werden nicht angezeigt.",
+    "source": "manual"
+  },
+  "game.tile-pack-dialog.standard-count": {
+    "en": "Standard count: {count}",
+    "value": "Standardanzahl: {count}",
     "source": "manual"
   },
   "game.tiles-progress": {
@@ -1652,6 +1697,16 @@
   "settings.add-ons.invalid-add-on-version-not-an-integer": {
     "en": "Invalid add-on: the version must be a whole number, found {version}",
     "value": "Ungültiges Add-On: Die Version muss eine ganze Zahl sein, gefunden: {version}",
+    "source": "manual"
+  },
+  "settings.game-interface.scoring-board": {
+    "en": "Scoring Board",
+    "value": "Wertungstafel",
+    "source": "manual"
+  },
+  "settings.game-interface.show-scoring-board": {
+    "en": ">Show scoring board at the bottom of the game",
+    "value": "Wertungstafel am unteren Rand des Spiels anzeigen",
     "source": "manual"
   },
   "settings.system.taskbar.grouped": {

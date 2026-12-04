@@ -1,0 +1,13 @@
+{
+  "button.show-less": "Pokaż mniej",
+  "button.show-more": "Pokaż więcej",
+  "game.element.curd-cheese": "Serki ołomunieckie",
+  "game.placement.title.received": "Otrzymanie: {figure}",
+  "game.tile-pack-dialog.standard-count": "Standardowa liczba: {count}",
+  "settings.game-interface.scoring-board": "Tor punktacji",
+  "settings.game-interface.show-scoring-board": "Pokaż tor punktacji na dole gry",
+  "dev.disagreement-resolved": "OK — silnik się teraz zgadza: przenieś test z disagrees/",
+  "dev.expected-fail": "Oczekiwany błąd (silnik się nie zgadza)",
+  "dev.filter-tests-by-elements": "Filtruj testy według elementów gry",
+  "dev.known-disagreement": "Znana niezgodność silnika: silnik nie stosuje tu jeszcze zasady"
+}
