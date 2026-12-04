@@ -117,7 +117,10 @@ class PhaseAssert {
 
   verify(assertion) {
     const m = this.REGEXP.exec(assertion)
-    if (m) return { result: this.state.phase === m[1] }
+    if (m) {
+      if (this.state.phase === m[1]) return { result: true }
+      return { result: false, error: `PhaseAssert: phase is ${this.state.phase}` }
+    }
   }
 }
 
@@ -860,6 +863,53 @@ class RejectedAssert {
   }
 }
 
+// -------------------- Meeple Supply Assert --------------------
+// "<player> has <N> <MeepleType> in supply" — how many meeples of a type the player holds (not on
+// the board), e.g. "Alice has 1 MiniFollower in supply" after a Mini Meeple was awarded.
+class MeepleSupplyAssert {
+  constructor(state) {
+    this.REGEXP = /^(\w+) has (\d+) (\w+) in supply$/
+    this.state = state
+  }
+
+  verify(assertion) {
+    const m = this.REGEXP.exec(assertion)
+    if (m) {
+      const player = (this.state.players || [])[findPlayerIndex(this.state, m[1])]
+      if (!player) return { result: false, error: `MeepleSupplyAssert: no player ${m[1]}` }
+      const entry = (player.meeples || {})[m[3]]
+      const actual = Array.isArray(entry) ? entry[0] : (entry || 0)
+      if (actual === parseInt(m[2], 10)) return { result: true }
+      return { result: false, error: `MeepleSupplyAssert: ${m[1]} has ${actual} ${m[3]} in supply` }
+    }
+  }
+}
+
+// -------------------- Tile Pack Assert --------------------
+// "Tile pack has <N> tiles" — the tiles still to be drawn (engine tilePack.size, incl. any hidden
+// under hills); the engine fixture runner (jcz.test.ts) checks the same line.
+// "Game pack has <N> tiles" — the whole pack of the game as the client counts it (sets + the
+// per-tile overrides, start tile included): what the tile counts / progress are measured against.
+class TilePackAssert {
+  constructor(state) {
+    this.REGEXP = /^(Tile|Game) pack has (\d+) tiles?$/
+    this.state = state
+  }
+
+  verify(assertion) {
+    const m = this.REGEXP.exec(assertion)
+    if (m) {
+      const expected = parseInt(m[2], 10)
+      const actual = m[1] === 'Tile' ? this.state.tilePack?.size : this.state.packSize
+      if (isNil(actual)) {
+        return { result: false, error: `TilePackAssert: no ${m[1] === 'Tile' ? 'tile pack' : 'pack size'} in current state` }
+      }
+      if (actual === expected) return { result: true }
+      return { result: false, error: `TilePackAssert: ${m[1].toLowerCase()} pack has ${actual} tiles` }
+    }
+  }
+}
+
 export function verifyScenario(state, { description, assertions }) {
   const result = { description, assertions: [] }
 
@@ -883,6 +933,8 @@ export function verifyScenario(state, { description, assertions }) {
     new TowerPiecePlacementOptionsAssert(state),
     new CaptureFollowerOptionsAssert(state),
     new SelectPrisonerToExchangeOptionsAssert(state),
+    new TilePackAssert(state),
+    new MeepleSupplyAssert(state),
     new RejectedAssert(state)
   ]
 
