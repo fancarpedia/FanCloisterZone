@@ -186,6 +186,11 @@ export const computeClock = (playersCount, messages, timer = null) => {
 
 const applySetup = (state, value, vm) => {
   const { $tiles } = vm
+  // a setup in the engine's own format (an engine-tests .jcz) carries the per-tile counts as
+  // `tiles`; the client reads `tileOverrides` (pack size, tile counts, pack dialog) — same shape
+  if (value && value.tiles && !value.tileOverrides) {
+    value = { ...value, tileOverrides: value.tiles }
+  }
   state.setup = value
   if (value) {
     // overrides are keyed by per-edition tile ids — compute the size with the game's edition
