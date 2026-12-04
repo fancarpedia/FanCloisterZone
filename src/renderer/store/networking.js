@@ -438,8 +438,12 @@ export const actions = {
         commit('connectionType', null)
         commit('connectionStatus', null)
       }
-      // Pre-draw is server-authoritative (online-only); never run it on the embedded local server.
-      if (game.setup && game.setup.elements && game.setup.elements['pre-draw']) {
+      // Pre-draw is server-authoritative (online-only); never run it on the embedded local server —
+      // except to REPLAY a recorded pre-draw game (a test scenario, a save): its PLACE_PREDRAWN
+      // moves name each revealed tile, so no hand has to be dealt, and without the element the
+      // engine would refuse them (the turns go through the public TilePhase draw instead).
+      const replaysPreDraw = (game.replay || []).some(m => m && m.type === 'PLACE_PREDRAWN')
+      if (!replaysPreDraw && game.setup && game.setup.elements && game.setup.elements['pre-draw']) {
         game = { ...game, setup: { ...game.setup, elements: { ...game.setup.elements } } }
         delete game.setup.elements['pre-draw']
       }
