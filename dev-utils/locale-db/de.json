@@ -1705,7 +1705,7 @@
     "source": "manual"
   },
   "settings.game-interface.scoring-board-always": {
-    "en": "Always show the scoring board (otherwise only in games with elements that use it",
+    "en": "Always show the scoring board (otherwise only in games with elements that use it)",
     "value": "Wertungstafel immer anzeigen (sonst nur in Spielen mit Elementen, die sie verwenden)",
     "source": "manual"
   },

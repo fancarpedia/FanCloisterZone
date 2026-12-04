@@ -1655,7 +1655,7 @@
     "source": "manual"
   },
   "settings.game-interface.scoring-board-always": {
-    "en": "Always show the scoring board (otherwise only in games with elements that use it",
+    "en": "Always show the scoring board (otherwise only in games with elements that use it)",
     "value": "Vždy zobrazit počítadlo bodů (jinak jen ve hrách s prvky, které ho používají)",
     "source": "manual"
   },

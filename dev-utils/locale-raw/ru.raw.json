@@ -1172,7 +1172,7 @@
       "player-list-local-on-top": "Всегда держать локального игрока сверху",
       "player-list-no-rotate": "Не вращать",
       "scoring-board": "<span lang="en" dir="ltr" class="mw-content-ltr">Scoring Board</span>",
-      "scoring-board-always": "<span lang="en" dir="ltr" class="mw-content-ltr">Always show the scoring board (otherwise only in games with elements that use it</span>",
+      "scoring-board-always": "<span lang="en" dir="ltr" class="mw-content-ltr">Always show the scoring board (otherwise only in games with elements that use it)</span>",
       "title": "Интерфейс игры",
       "triangle-in-top-bar": "треугольник в верхней панели",
       "turn-confirmation": "Подтверждение хода",

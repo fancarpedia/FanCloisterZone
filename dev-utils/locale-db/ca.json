@@ -1555,7 +1555,7 @@
     "source": "manual"
   },
   "settings.game-interface.scoring-board-always": {
-    "en": "Always show the scoring board (otherwise only in games with elements that use it",
+    "en": "Always show the scoring board (otherwise only in games with elements that use it)",
     "value": "Mostra sempre el tauler de puntuació (altrament només en partides amb elements que el fan servir)",
     "source": "manual"
   },
