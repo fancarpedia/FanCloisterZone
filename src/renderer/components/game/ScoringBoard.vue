@@ -1,12 +1,30 @@
 <template>
   <!-- Bottom scoring board: every player's meeple stands on place `points mod 50`. One svg in
-       image pixels, so the board, the meeples and the markers scale together with the window. -->
-  <div class="scoring-board">
+       image pixels, so the board, the meeples and the markers scale together with the window.
+       Collapsed it shows only the number row with the meeples in a band above it; the mouse
+       over it expands the whole board (meeples stacked in the stones below the numbers). -->
+  <div
+    :class="['scoring-board', { expanded }]"
+    @mouseenter="expanded = true"
+    @mouseleave="expanded = false"
+  >
     <svg
-      :viewBox="`0 0 ${BOARD_WIDTH} ${BOARD_HEIGHT}`"
-      preserveAspectRatio="xMidYMid meet"
+      :viewBox="viewBox"
+      preserveAspectRatio="xMidYMax meet"
     >
-      <image :href="BOARD_SRC" x="0" y="0" :width="BOARD_WIDTH" :height="BOARD_HEIGHT" />
+      <defs>
+        <clipPath :id="clipId">
+          <rect x="0" y="0" :width="BOARD_WIDTH" :height="expanded ? BOARD_HEIGHT : NUMBERS_BOTTOM" />
+        </clipPath>
+      </defs>
+      <image
+        :href="BOARD_SRC"
+        x="0"
+        y="0"
+        :width="BOARD_WIDTH"
+        :height="BOARD_HEIGHT"
+        :clip-path="`url(#${clipId})`"
+      />
 
       <!-- markers ("new stuff" on a scoring place): any number per place, none by default -->
       <g class="markers">
@@ -56,10 +74,13 @@ import { mapGetters, mapState } from 'vuex'
 
 import Meeple from '@/components/game/Meeple'
 import {
-  BOARD_WIDTH, BOARD_HEIGHT, meeplesByPlace, stackLayout, markerLayout
+  BOARD_WIDTH, BOARD_HEIGHT, NUMBERS_BOTTOM, COLLAPSED_BAND, COLLAPSED_MARKER_TOP, MARKER_TOP,
+  meeplesByPlace, stackLayout, collapsedLayout, markerLayout
 } from '@/utils/scoring-board'
 
 const BOARD_SRC = require('~/assets/scoring-board.webp')
+
+let uid = 0
 
 export default {
   components: { Meeple },
@@ -70,7 +91,15 @@ export default {
   },
 
   data () {
-    return { BOARD_SRC, BOARD_WIDTH, BOARD_HEIGHT }
+    uid += 1
+    return {
+      BOARD_SRC,
+      BOARD_WIDTH,
+      BOARD_HEIGHT,
+      NUMBERS_BOTTOM,
+      expanded: false,
+      clipId: `scoring-board-clip-${uid}`
+    }
   },
 
   computed: {
@@ -82,10 +111,18 @@ export default {
       colorCssClass: 'game/colorCssClass'
     }),
 
+    // collapsed: the meeple band above the numbers + the number row; expanded: the whole image
+    viewBox () {
+      return this.expanded
+        ? `0 0 ${BOARD_WIDTH} ${BOARD_HEIGHT}`
+        : `0 ${-COLLAPSED_BAND} ${BOARD_WIDTH} ${COLLAPSED_BAND + NUMBERS_BOTTOM}`
+    },
+
     meepleItems () {
+      const layoutFn = this.expanded ? stackLayout : collapsedLayout
       const items = []
       for (const [place, list] of Object.entries(meeplesByPlace(this.players))) {
-        const layout = stackLayout(Number(place), list.length)
+        const layout = layoutFn(Number(place), list.length)
         list.forEach((m, i) => {
           items.push({ ...m, ...layout[i], name: this.players[m.player].name })
         })
@@ -94,7 +131,7 @@ export default {
     },
 
     markerItems () {
-      return markerLayout(this.markers)
+      return markerLayout(this.markers, this.expanded ? MARKER_TOP : COLLAPSED_MARKER_TOP)
     }
   }
 }
@@ -102,8 +139,6 @@ export default {
 
 <style lang="sass" scoped>
 .scoring-board
-  pointer-events: none
-
   svg
     display: block
     width: 100%
@@ -113,5 +148,4 @@ export default {
 
   .hit
     fill: transparent
-    pointer-events: all
 </style>

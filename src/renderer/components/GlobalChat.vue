@@ -266,6 +266,8 @@ $gc-blue: #2196f3
   .gc-launcher
     position: fixed
     bottom: 20px
+    // lifted above the bottom scoring board (game.vue publishes its height; 0 elsewhere)
+    margin-bottom: var(--scoring-board-height, 0px)
     right: var(--gc-right, 20px)
     z-index: 6
     width: 56px
@@ -310,6 +312,7 @@ $gc-blue: #2196f3
   .gc-panel
     position: fixed
     bottom: 88px
+    margin-bottom: var(--scoring-board-height, 0px)
     right: var(--gc-right, 20px)
     z-index: 6
     width: 360px

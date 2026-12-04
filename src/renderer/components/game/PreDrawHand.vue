@@ -377,6 +377,8 @@ export default {
 <style lang="sass" scoped>
 .predraw-hand
   position: absolute
+  // lifted above the bottom scoring board (game.vue publishes its height; 0 elsewhere)
+  margin-bottom: var(--scoring-board-height, 0px)
   z-index: 5
   padding: 8px 10px
   border-radius: 8px

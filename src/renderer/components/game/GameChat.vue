@@ -518,6 +518,8 @@ export default {
 .chat-launcher
   position: absolute
   bottom: 20px
+  // lifted above the bottom scoring board (game.vue publishes its height; 0 elsewhere)
+  margin-bottom: var(--scoring-board-height, 0px)
   right: calc(var(--aside-width-plus-gap) + 16px)
   z-index: 3
   width: 56px
@@ -569,6 +571,8 @@ export default {
   height: 280px
   position: absolute
   z-index: 3
+  // lifted above the bottom scoring board (game.vue publishes its height; 0 elsewhere)
+  margin-bottom: var(--scoring-board-height, 0px)
   display: flex
   flex-direction: column
   border-radius: 8px
