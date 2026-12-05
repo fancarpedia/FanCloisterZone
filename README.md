@@ -38,12 +38,10 @@ that can play the expansion.
 
 Available only in development mode, not yet in released versions.
 
-| Expansion | Type | Supported from |
-| --- | --- | --- |
-| Action Tiles | Add-on | ... ]
-| [Cliffs and Waterfalls](https://wikicarpedia.com/car/Cliffs_and_Waterfalls_(Fan_Expansion)) | Add-on | 7.3.0 ]
-| [Gambler's Luck](https://wikicarpedia.com/car/Gambler's_Luck_(Fan_Expansion)) | Add-on | 7.3.0 ]
-| [Village Life](https://wikicarpedia.com/car/Village_Life_(Fan_Expansion)) | Add-on | 7.0.0 ]
+* Action Tiles
+* [Cliffs and Waterfalls](https://wikicarpedia.com/car/Cliffs_and_Waterfalls_(Fan_Expansion))
+* [Gambler's Luck](https://wikicarpedia.com/car/Gambler's_Luck_(Fan_Expansion))
+* [Village Life](https://wikicarpedia.com/car/Village_Life_(Fan_Expansion))
 
 ### Upcoming
 
