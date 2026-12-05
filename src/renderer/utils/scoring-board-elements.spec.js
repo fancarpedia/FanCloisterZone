@@ -8,6 +8,7 @@ describe('GameElement scoringBoard option', () => {
   it('is set on Royal Privileges', () => {
     expect(GameElement.get('royal-privileges').scoringBoard).toBe(true)
     expect(GameElement.get('inn').scoringBoard).toBeFalsy()
+    expect(GameElement.get('mini-follower').scoringBoard).toBeFalsy()
   })
 
   it('turns the board on only in games using it', () => {
