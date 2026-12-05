@@ -95,11 +95,11 @@ yarn download-game-engine
 ## Run client against remote engine
 
 Another option is running against dev version of engine.
-Run engine listening to socket. It will be usualy started using Java IDE.
+Run engine listening to socket.
 Add program args to run configuration
 
 ```sh
-java -Dorg.slf4j.simpleLogger.log.AIRanking=debug -ea -jar build\Engine.jar -port 9001
+npm install && npm run build && node dist\cli\jcz-engine.js -p 9001
 ```
 
 Add engine's socket address to jcz-config.json (you can find location in Main menu / Help / About)
@@ -116,7 +116,7 @@ JCZ_CONFIG=/home/user/.config/Electron/jcz-config-2.json JCZ_NETWORK_DELAY=1-50 
 
 ## Special downgrades
 
-Envoronment requires node 16, yarn 1, java 17
+Envoronment requires node 16, yarn 1~~, java 17~~
 
 ### On Mac
 
