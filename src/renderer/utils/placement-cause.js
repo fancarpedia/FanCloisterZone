@@ -55,6 +55,17 @@ export const causeMeeple = cause => {
   }
 }
 
+// figure ids ("dragon.1", "bigtop.1") whose kind is not the name of their element key
+const ELEMENT_KEY = { bigtop: 'big-top' }
+
+// the localized name of a figure by its id — the standard element name (game.element.<kind>,
+// "Dragon"); the bare kind when there is none
+export const figureName = (figure, vm) => {
+  const kind = (figure || '').split('.')[0]
+  const key = 'game.element.' + (ELEMENT_KEY[kind] || kind)
+  return vm.$te(key) ? vm.$t(key) : kind
+}
+
 // a localized tooltip line, e.g. "Caused by: the placed tile"; '' without a cause
 export const causeTitle = (cause, vm) => {
   if (!cause) return ''
@@ -67,13 +78,8 @@ export const causeTitle = (cause, vm) => {
     // a figure whose move has its own story (the Big Top leaving for the newly placed circus tile)
     what = vm.$t('game.cause.figure-moved-' + cause.figure.split('.')[0])
   } else if (cause.type === 'figure-moved') {
-    // "the Dragon moving here": the figure named by game.cause.figure-name.<kind> (figure ids are
-    // "<kind>.<n>"); a figure without a name of its own yet is "the figure". A new expansion's
-    // moving figure only needs its figure-name key.
-    const kind = (cause.figure || '').split('.')[0]
-    const nameKey = 'game.cause.figure-name.' + kind
-    const figure = kind && vm.$te(nameKey) ? vm.$t(nameKey) : vm.$t('game.cause.figure-name.default')
-    what = vm.$t('game.cause.figure-moved', { figure })
+    // "Dragon moving here": the figure by its standard element name (figureName)
+    what = vm.$t('game.cause.figure-moved', { figure: figureName(cause.figure, vm) })
   } else {
     const key = 'game.cause.' + cause.type
     what = vm.$te(key) ? vm.$t(key) : cause.type

@@ -1,5 +1,5 @@
 <template>
-  <div class="eaten-meeple" :class="player === null ? '' : colorCssClass(player)" :title="$t('game.placement.eaten-by-dragon')">
+  <div class="eaten-meeple" :class="player === null ? '' : colorCssClass(player)" :title="$t('game.placement.eaten-by', { figure: figureName(figure, this) })">
     <Meeple :type="type" />
     <svg class="cross" viewBox="0 0 40 40" aria-hidden="true">
       <line x1="6" y1="6" x2="34" y2="34" />
@@ -14,6 +14,7 @@
 import { mapGetters } from 'vuex'
 
 import Meeple from '@/components/game/Meeple'
+import { figureName } from '@/utils/placement-cause'
 
 export default {
   components: {
@@ -22,12 +23,18 @@ export default {
 
   props: {
     type: { type: String, required: true },
-    player: { type: Number, default: null }
+    player: { type: Number, default: null },
+    // the figure that ate it (figure id or kind), named by its standard element name
+    figure: { type: String, default: 'dragon' }
   },
 
   computed: mapGetters({
     colorCssClass: 'game/colorCssClass'
-  })
+  }),
+
+  methods: {
+    figureName
+  }
 }
 </script>
 

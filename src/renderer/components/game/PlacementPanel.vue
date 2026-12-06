@@ -90,7 +90,7 @@ import Meeple from '@/components/game/Meeple'
 import NeutralFigure from '@/components/game/NeutralFigure'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 import TokenImage from '@/components/game/TokenImage'
-import { causeTitle } from '@/utils/placement-cause'
+import { causeTitle, figureName } from '@/utils/placement-cause'
 
 // figure ids are "<kind>.<n>"; the sprite / locale names differ for the big top
 // tower pieces drawn as in the action panel (TowerPieceItem.vue)
@@ -102,7 +102,6 @@ const TOWER_PIECE_IMAGES = {
 
 const figureKind = id => (id || '').split('.')[0]
 const SYMBOL = { bigtop: 'big-top' }
-const ELEMENT_KEY = { bigtop: 'big-top' }
 
 // tokens whose engine name does not lead to their game name on its own
 const TOKEN_KEYS = {
@@ -181,11 +180,7 @@ export default {
 
     subjectName () {
       const { figure, meeple, token } = this.expr
-      if (figure) {
-        const kind = figureKind(figure)
-        const key = 'game.element.' + (ELEMENT_KEY[kind] || kind)
-        return this.$te(key) ? this.$t(key) : kind
-      }
+      if (figure) return figureName(figure, this)
       // tokens with a name of their own (tower pieces, little buildings, tunnels, …)
       if (token && TOKEN_KEYS[token] && this.$te(TOKEN_KEYS[token])) return this.$t(TOKEN_KEYS[token])
       if (token && /^BIGTOP_/.test(token) && this.$te('game.element.animal-token')) return this.$t('game.element.animal-token')
