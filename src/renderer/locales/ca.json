@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.4-ai",
+  "@version": "0.15.6-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -383,7 +383,7 @@
     },
     "cause": {
       "caused-by": "Causa: {cause}",
-      "figure-moved": "la figura que s'ha mogut aquí",
+      "figure-moved": "{figure} moving here",
       "figure-moved-bigtop": "la Carpa traslladada a la peça acabada de col·locar",
       "meeple-deployed": "el seguidor col·locat",
       "rule": {
@@ -460,6 +460,8 @@
       "witch": "Bruixa"
     },
     "event": {
+      "double-turn-builder": "2nd turn: extended a feature with the builder",
+      "double-turn-river-volcano": "2nd turn: dragon enters the game on the volcano lake",
       "meeple-awarded": "Ha obtingut un seguidor",
       "meeple-awarded-hole": "Ha omplert un buit"
     },
@@ -544,17 +546,24 @@
     "placement": {
       "converted-by": "Convertit per {player}",
       "deployed-by": "Col·locat per {player}",
+      "deployed-through-portal-by": "Deployed through the Magic portal by {player}",
       "discarded-reason": "No encaixa enlloc del tauler, així que s'ha robat una altra peça",
+      "dragon-ate": "Figures eaten on the way",
+      "dragon-ate-nothing": "Nothing eaten on the way",
+      "eaten-by": "Eaten by {figure}",
       "exchanged-reason": "Cada jugador ha recuperat el seu propi seguidor",
       "moved-by": "Mogut per {player}",
       "placed-by": "Posat per {player}",
       "removed-with": "{source}, per {player}",
       "source-barn-field-join": "El seu camp s'ha unit a un amb graner",
       "source-barn-placement": "Graner col·locat al seu camp",
+      "through-portal": "Through the Magic portal",
       "title": {
         "captured": "Captura: {figure}",
         "castle-created": "Ciutat petita convertida en castell",
         "discarded": "Descartada",
+        "double-turn": "Second turn by the builder",
+        "double-turn-river-volcano": "Second turn by the volcano lake",
         "exchanged": "Intercanvi de presoners",
         "moved": "Moviment: {figure}",
         "placed": "Col·locació: {figure}",

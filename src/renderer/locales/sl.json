@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.4-ai",
+  "@version": "0.15.6-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -383,7 +383,7 @@
     },
     "cause": {
       "caused-by": "Vzrok: {cause}",
-      "figure-moved": "figura, premaknjena sem",
+      "figure-moved": "{figure} moving here",
       "figure-moved-bigtop": "Veliki Šotor, premaknjen na pravkar položeno ploščico",
       "meeple-deployed": "postavljeni človeček",
       "rule": {
@@ -460,6 +460,8 @@
       "witch": "Čarovnica"
     },
     "event": {
+      "double-turn-builder": "2nd turn: extended a feature with the builder",
+      "double-turn-river-volcano": "2nd turn: dragon enters the game on the volcano lake",
       "meeple-awarded": "Prejel je človečka",
       "meeple-awarded-hole": "Zapolnil je vrzel"
     },
@@ -544,17 +546,24 @@
     "placement": {
       "converted-by": "Spremenil {player}",
       "deployed-by": "Postavil {player}",
+      "deployed-through-portal-by": "Deployed through the Magic portal by {player}",
       "discarded-reason": "Nikamor na plošči je ni mogoče postaviti, zato je bila izvlečena druga ploščica",
+      "dragon-ate": "Figures eaten on the way",
+      "dragon-ate-nothing": "Nothing eaten on the way",
+      "eaten-by": "Eaten by {figure}",
       "exchanged-reason": "Vsak igralec je dobil nazaj svojega človečka",
       "moved-by": "Premaknil {player}",
       "placed-by": "Položil {player}",
       "removed-with": "{source}, igralec {player}",
       "source-barn-field-join": "Njegovo polje združeno s poljem s skednjem",
       "source-barn-placement": "Skedenj postavljen na njegovo polje",
+      "through-portal": "Through the Magic portal",
       "title": {
         "captured": "Ujetje: {figure}",
         "castle-created": "Majhno mesto spremenjeno v grad",
         "discarded": "Zavržena",
+        "double-turn": "Second turn by the builder",
+        "double-turn-river-volcano": "Second turn by the volcano lake",
         "exchanged": "Izmenjava ujetnikov",
         "moved": "Premik: {figure}",
         "placed": "Postavitev: {figure}",

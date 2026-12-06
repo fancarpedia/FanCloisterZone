@@ -378,7 +378,7 @@
     },
     "cause": {
       "caused-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Caused by: {cause}</span>",
-      "figure-moved": "<span lang="en" dir="ltr" class="mw-content-ltr">the figure moving here</span>",
+      "figure-moved": "<span lang="en" dir="ltr" class="mw-content-ltr">{figure} moving here</span>",
       "figure-moved-bigtop": "<span lang="en" dir="ltr" class="mw-content-ltr">the Big Top moved to the newly placed tile</span>",
       "meeple-deployed": "<span lang="en" dir="ltr" class="mw-content-ltr">the deployed meeple</span>",
       "rule": {
@@ -445,7 +445,7 @@
       "robber": "Грабитель-барон",
       "royal-privileges": "<span lang="en" dir="ltr" class="mw-content-ltr">Royal Privileges</span>",
       "shepherd": "Пастух",
-      "small-follower": "Маленький мипл",
+      "small-follower": "<span class="mw-translate-fuzzy">Маленький мипл</span>",
       "tower": "Башня",
       "traders": "Товары",
       "tunnel": "Туннель",
@@ -455,6 +455,8 @@
       "witch": "Ведьма"
     },
     "event": {
+      "double-turn-builder": "<span lang="en" dir="ltr" class="mw-content-ltr">2nd turn: extended a feature with the builder</span>",
+      "double-turn-river-volcano": "<span lang="en" dir="ltr" class="mw-content-ltr">2nd turn: dragon enters the game on the volcano lake</span>",
       "meeple-awarded": "<span lang="en" dir="ltr" class="mw-content-ltr">Earned a meeple</span>",
       "meeple-awarded-hole": "<span lang="en" dir="ltr" class="mw-content-ltr">Filled a hole</span>"
     },
@@ -539,17 +541,24 @@
     "placement": {
       "converted-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Converted by {player}</span>",
       "deployed-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Deployed by {player}</span>",
+      "deployed-through-portal-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Deployed through the Magic portal by {player}</span>",
       "discarded-reason": "<span lang="en" dir="ltr" class="mw-content-ltr">It fits nowhere on the board, so another tile was drawn</span>",
+      "dragon-ate": "<span lang="en" dir="ltr" class="mw-content-ltr">Figures eaten on the way</span>",
+      "dragon-ate-nothing": "<span lang="en" dir="ltr" class="mw-content-ltr">Nothing eaten on the way</span>",
+      "eaten-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Eaten by {figure}</span>",
       "exchanged-reason": "<span lang="en" dir="ltr" class="mw-content-ltr">Each player got their own meeple back</span>",
       "moved-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Moved by {player}</span>",
       "placed-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Placed by {player}</span>",
       "removed-with": "<span lang="en" dir="ltr" class="mw-content-ltr">{source}, by {player}</span>",
       "source-barn-field-join": "<span lang="en" dir="ltr" class="mw-content-ltr">Its field joined to one with a barn</span>",
       "source-barn-placement": "<span lang="en" dir="ltr" class="mw-content-ltr">Barn placed on its field</span>",
+      "through-portal": "<span lang="en" dir="ltr" class="mw-content-ltr">Through the Magic portal</span>",
       "title": {
         "captured": "<span lang="en" dir="ltr" class="mw-content-ltr">{figure} captured</span>",
         "castle-created": "<span lang="en" dir="ltr" class="mw-content-ltr">Small city converted to a castle</span>",
         "discarded": "<span lang="en" dir="ltr" class="mw-content-ltr">Discarded</span>",
+        "double-turn": "<span lang="en" dir="ltr" class="mw-content-ltr">Second turn by the builder</span>",
+        "double-turn-river-volcano": "<span lang="en" dir="ltr" class="mw-content-ltr">Second turn by the volcano lake</span>",
         "exchanged": "<span lang="en" dir="ltr" class="mw-content-ltr">Prisoners exchanged</span>",
         "moved": "<span lang="en" dir="ltr" class="mw-content-ltr">{figure} moved</span>",
         "placed": "<span lang="en" dir="ltr" class="mw-content-ltr">{figure} placed</span>",

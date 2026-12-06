@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.4-ai",
+  "@version": "0.15.6-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -383,7 +383,7 @@
     },
     "cause": {
       "caused-by": "Причина: {cause}",
-      "figure-moved": "фигурка, перемещённая сюда",
+      "figure-moved": "{figure} moving here",
       "figure-moved-bigtop": "Цирковой купол, перенесённый на только что выложенный тайл",
       "meeple-deployed": "размещённый мипл",
       "rule": {
@@ -460,6 +460,8 @@
       "witch": "Ведьма"
     },
     "event": {
+      "double-turn-builder": "2nd turn: extended a feature with the builder",
+      "double-turn-river-volcano": "2nd turn: dragon enters the game on the volcano lake",
       "meeple-awarded": "Получил мипла",
       "meeple-awarded-hole": "Заполнил пустое место"
     },
@@ -544,17 +546,24 @@
     "placement": {
       "converted-by": "Преобразовал {player}",
       "deployed-by": "Разместил {player}",
+      "deployed-through-portal-by": "Deployed through the Magic portal by {player}",
       "discarded-reason": "Его некуда выложить на поле, поэтому вытянут другой тайл",
+      "dragon-ate": "Figures eaten on the way",
+      "dragon-ate-nothing": "Nothing eaten on the way",
+      "eaten-by": "Eaten by {figure}",
       "exchanged-reason": "Каждый игрок вернул своего мипла",
       "moved-by": "Переместил {player}",
       "placed-by": "Выложил {player}",
       "removed-with": "{source}, игрок {player}",
       "source-barn-field-join": "Его поле соединилось с полем с амбаром",
       "source-barn-placement": "Амбар выставлен на его поле",
+      "through-portal": "Through the Magic portal",
       "title": {
         "captured": "Захват: {figure}",
         "castle-created": "Маленький город превращён в замок",
         "discarded": "Сброшен",
+        "double-turn": "Second turn by the builder",
+        "double-turn-river-volcano": "Second turn by the volcano lake",
         "exchanged": "Обмен пленными",
         "moved": "Перемещение: {figure}",
         "placed": "Размещение: {figure}",

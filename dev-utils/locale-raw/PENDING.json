@@ -19,6 +19,62 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
+    },
+    {
+      "keyPath": "game.cause.figure-moved",
+      "kind": "untranslated",
+      "en": "{figure} moving here"
+    },
+    {
+      "keyPath": "game.element.small-follower",
+      "kind": "outdated",
+      "en": "Standard Meeple",
+      "stale": "Seguidor petit"
+    },
+    {
+      "keyPath": "game.event.double-turn-builder",
+      "kind": "untranslated",
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ],
   "cs": [
@@ -41,6 +97,62 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
+    },
+    {
+      "keyPath": "game.cause.figure-moved",
+      "kind": "untranslated",
+      "en": "{figure} moving here"
+    },
+    {
+      "keyPath": "game.element.small-follower",
+      "kind": "outdated",
+      "en": "Standard Meeple",
+      "stale": "Normální družiník"
+    },
+    {
+      "keyPath": "game.event.double-turn-builder",
+      "kind": "untranslated",
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ],
   "de": [
@@ -63,6 +175,62 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
+    },
+    {
+      "keyPath": "game.cause.figure-moved",
+      "kind": "untranslated",
+      "en": "{figure} moving here"
+    },
+    {
+      "keyPath": "game.element.small-follower",
+      "kind": "outdated",
+      "en": "Standard Meeple",
+      "stale": "Kleiner Meeple"
+    },
+    {
+      "keyPath": "game.event.double-turn-builder",
+      "kind": "untranslated",
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ],
   "es": [
@@ -85,6 +253,62 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
+    },
+    {
+      "keyPath": "game.cause.figure-moved",
+      "kind": "untranslated",
+      "en": "{figure} moving here"
+    },
+    {
+      "keyPath": "game.element.small-follower",
+      "kind": "outdated",
+      "en": "Standard Meeple",
+      "stale": "Seguidor pequeño"
+    },
+    {
+      "keyPath": "game.event.double-turn-builder",
+      "kind": "untranslated",
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ],
   "fr": [
@@ -107,6 +331,62 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
+    },
+    {
+      "keyPath": "game.cause.figure-moved",
+      "kind": "untranslated",
+      "en": "{figure} moving here"
+    },
+    {
+      "keyPath": "game.element.small-follower",
+      "kind": "outdated",
+      "en": "Standard Meeple",
+      "stale": "Meeple"
+    },
+    {
+      "keyPath": "game.event.double-turn-builder",
+      "kind": "untranslated",
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ],
   "lt": [
@@ -129,6 +409,62 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
+    },
+    {
+      "keyPath": "game.cause.figure-moved",
+      "kind": "untranslated",
+      "en": "{figure} moving here"
+    },
+    {
+      "keyPath": "game.element.small-follower",
+      "kind": "outdated",
+      "en": "Standard Meeple",
+      "stale": "Mažasis Miplas"
+    },
+    {
+      "keyPath": "game.event.double-turn-builder",
+      "kind": "untranslated",
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ],
   "nl": [
@@ -151,6 +487,62 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
+    },
+    {
+      "keyPath": "game.cause.figure-moved",
+      "kind": "untranslated",
+      "en": "{figure} moving here"
+    },
+    {
+      "keyPath": "game.element.small-follower",
+      "kind": "outdated",
+      "en": "Standard Meeple",
+      "stale": "Kleine meeple"
+    },
+    {
+      "keyPath": "game.event.double-turn-builder",
+      "kind": "untranslated",
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ],
   "pl": [
@@ -173,28 +565,62 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
-    }
-  ],
-  "ro": [
-    {
-      "keyPath": "dev.no-placed-tiles",
-      "kind": "untranslated",
-      "en": "No tile has been placed yet"
     },
     {
-      "keyPath": "dev.step-back-to-tile-placement",
+      "keyPath": "game.cause.figure-moved",
       "kind": "untranslated",
-      "en": "Step back to tile placement"
+      "en": "{figure} moving here"
     },
     {
-      "keyPath": "dev.step-back-to-tile-placement-hint",
-      "kind": "untranslated",
-      "en": "Pick a placed tile: the game reopens with it as the last move"
+      "keyPath": "game.element.small-follower",
+      "kind": "outdated",
+      "en": "Standard Meeple",
+      "stale": "Zwykły podwładny"
     },
     {
-      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "keyPath": "game.event.double-turn-builder",
       "kind": "untranslated",
-      "en": "Step Back to Tile Placement in Save"
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ],
   "ru": [
@@ -217,6 +643,62 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
+    },
+    {
+      "keyPath": "game.cause.figure-moved",
+      "kind": "untranslated",
+      "en": "{figure} moving here"
+    },
+    {
+      "keyPath": "game.element.small-follower",
+      "kind": "outdated",
+      "en": "Standard Meeple",
+      "stale": "Маленький мипл"
+    },
+    {
+      "keyPath": "game.event.double-turn-builder",
+      "kind": "untranslated",
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ],
   "sk": [
@@ -239,6 +721,62 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
+    },
+    {
+      "keyPath": "game.cause.figure-moved",
+      "kind": "untranslated",
+      "en": "{figure} moving here"
+    },
+    {
+      "keyPath": "game.element.small-follower",
+      "kind": "outdated",
+      "en": "Standard Meeple",
+      "stale": "Normálny spoločník"
+    },
+    {
+      "keyPath": "game.event.double-turn-builder",
+      "kind": "untranslated",
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ],
   "sl": [
@@ -261,6 +799,62 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
+    },
+    {
+      "keyPath": "game.cause.figure-moved",
+      "kind": "untranslated",
+      "en": "{figure} moving here"
+    },
+    {
+      "keyPath": "game.element.small-follower",
+      "kind": "outdated",
+      "en": "Standard Meeple",
+      "stale": "Mali Človeček"
+    },
+    {
+      "keyPath": "game.event.double-turn-builder",
+      "kind": "untranslated",
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ],
   "uk": [
@@ -283,6 +877,61 @@
       "keyPath": "dev.step-back-to-tile-placement-in-save",
       "kind": "untranslated",
       "en": "Step Back to Tile Placement in Save"
+    },
+    {
+      "keyPath": "game.cause.figure-moved",
+      "kind": "untranslated",
+      "en": "{figure} moving here"
+    },
+    {
+      "keyPath": "game.element.small-follower",
+      "kind": "untranslated",
+      "en": "Standard Meeple"
+    },
+    {
+      "keyPath": "game.event.double-turn-builder",
+      "kind": "untranslated",
+      "en": "2nd turn: extended a feature with the builder"
+    },
+    {
+      "keyPath": "game.event.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "2nd turn: dragon enters the game on the volcano lake"
+    },
+    {
+      "keyPath": "game.placement.deployed-through-portal-by",
+      "kind": "untranslated",
+      "en": "Deployed through the Magic portal by {player}"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate",
+      "kind": "untranslated",
+      "en": "Figures eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.dragon-ate-nothing",
+      "kind": "untranslated",
+      "en": "Nothing eaten on the way"
+    },
+    {
+      "keyPath": "game.placement.eaten-by",
+      "kind": "untranslated",
+      "en": "Eaten by {figure}"
+    },
+    {
+      "keyPath": "game.placement.through-portal",
+      "kind": "untranslated",
+      "en": "Through the Magic portal"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn",
+      "kind": "untranslated",
+      "en": "Second turn by the builder"
+    },
+    {
+      "keyPath": "game.placement.title.double-turn-river-volcano",
+      "kind": "untranslated",
+      "en": "Second turn by the volcano lake"
     }
   ]
 }

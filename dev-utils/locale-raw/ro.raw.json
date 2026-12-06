@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "<span class="mw-translate-fuzzy">0.15.2</span>",
+  "@version": "0.15.6",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -153,7 +153,7 @@
     "known-disagreement": "Dezacord cunoscut de-al motorului: motorul nu urmează regula de aici încă",
     "meeples": "Meepleși",
     "mode": "Mod",
-    "no-placed-tiles": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile has been placed yet</span>",
+    "no-placed-tiles": "Nu a fost plasat încă niciun cartonaș",
     "ok": "În regulă",
     "reload-add-ons": "Reîncarcă add-on-urile",
     "result": "Rezultat",
@@ -161,9 +161,9 @@
     "shapes": "Forme",
     "size": "Mărime",
     "step-back-in-save": "Pas înapoi în salvare",
-    "step-back-to-tile-placement": "<span lang="en" dir="ltr" class="mw-content-ltr">Step back to tile placement</span>",
-    "step-back-to-tile-placement-hint": "<span lang="en" dir="ltr" class="mw-content-ltr">Pick a placed tile: the game reopens with it as the last move</span>",
-    "step-back-to-tile-placement-in-save": "<span lang="en" dir="ltr" class="mw-content-ltr">Step Back to Tile Placement in Save</span>",
+    "step-back-to-tile-placement": "Pas înapoi la plasarea cartonașului",
+    "step-back-to-tile-placement-hint": "Alege un cartonaș plasat: jocul se redeschide cu el ca ultima mutare",
+    "step-back-to-tile-placement-in-save": "Pas înapoi la plasarea cartonașului în salvare",
     "strokes": "Linii",
     "switch-online-server-title": "Comută serverul online",
     "switch-online-server-message": "Numărul partidelor online deschise ale tale este de {count}. Comutarea serverului le va închide.",
@@ -378,7 +378,7 @@
     },
     "cause": {
       "caused-by": "Cauzat de: {cause}",
-      "figure-moved": "pionul ce se mută aici",
+      "figure-moved": "{figure} ce se mută aici",
       "figure-moved-bigtop": "cortul de circ s-a mutat pe cartonașul tocmai plasat",
       "meeple-deployed": "meepleul depus",
       "rule": {
@@ -445,7 +445,7 @@
       "robber": "Cavalerul brigand",
       "royal-privileges": "Privilegii regale",
       "shepherd": "Oier",
-      "small-follower": "Meeple mic",
+      "small-follower": "Meeple standard",
       "tower": "Turn",
       "traders": "Jetoane cu mărfuri",
       "tunnel": "Tunel",
@@ -455,6 +455,8 @@
       "witch": "Vrăjitoare"
     },
     "event": {
+      "double-turn-builder": "A doua tură: s-a extins un teritoriu cu constructorul",
+      "double-turn-river-volcano": "A doua tură: dragonul intră în joc pe lacul cu vulcan",
       "meeple-awarded": "A dobândit un meeple",
       "meeple-awarded-hole": "Umplut o gaură"
     },
@@ -539,17 +541,24 @@
     "placement": {
       "converted-by": "Convertit de {player}",
       "deployed-by": "Depus de {player}",
+      "deployed-through-portal-by": "Depus prin coridorul fermecat de {player}",
       "discarded-reason": "Nu se potrivește nicăieri pe tablă, așa că a fost tras alt cartonaș",
+      "dragon-ate": "Pioni mâncați pe drum",
+      "dragon-ate-nothing": "Nimic mâncat pe drum",
+      "eaten-by": "Mâncat de {figure}",
       "exchanged-reason": "Fiecare jucător și-a luat propriul meeple înapoi",
       "moved-by": "Mutat de {player}",
       "placed-by": "Plasat de {player}",
       "removed-with": "{source}, de {player}",
       "source-barn-field-join": "Câmpul său s-a alipit de unul cu o moșie",
       "source-barn-placement": "Moșie plasată pe câmpul său",
+      "through-portal": "Prin coridorul fermecat",
       "title": {
         "captured": "{figure} capturat(ă)",
         "castle-created": "Oraș mic convertit în cetate",
         "discarded": "Decartat",
+        "double-turn": "A doua tură de către constructor",
+        "double-turn-river-volcano": "A doua tură de către lacul cu vulcan",
         "exchanged": "Prizonierii schimbați între ei",
         "moved": "{figure} s-a mutat",
         "placed": "{figure} s-a plasat",
@@ -563,7 +572,7 @@
     "ransom": {
       "already-paid": "A fost deja răscumpărat un meeple în această tură — unul singur pe tură",
       "can": "Răscumpără pe 3 puncte",
-      "exchange-pending": "<span lang="en" dir="ltr" class="mw-content-ltr">First choose which of your meeples is exchanged for the captured one</span>",
+      "exchange-pending": "Mai întâi alege care dintre meepleșii tăi este dat la schimb cu cel capturat",
       "not-enough-points": "Insuficiente puncte pentru a răscumpăra — sunt necesare 3 puncte",
       "not-their-action": "Capturat — proprietarul său îl poate răscumpăra pe 3 puncte în tura sa"
     },
