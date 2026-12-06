@@ -258,7 +258,7 @@
     "start": "Štartovacia kartička",
     "the-city-gates": "Mestské brány",
     "the-city-gates-description": "Umožňuje hráčom priložiť kartičku s mestskú bránu na hrane kartičky k inej mestskej bráne, ale aj k ceste alebo lúke, a naopak.",
-    "the-courier": "Kuriér",
+    "the-courier": "Posol",
     "the-courier-description": "Kartička s listom privolá neutrálneho kuriéra. Umiestnite spoločníka na jeho kartičku či vedľa a on vám poďakuje: získate body za nedokončené prvky so spoločníkmi okolo.",
     "the-flying-machines-2": "Lietacie stroje 2",
     "the-flying-machines-2-description": "Podobne ako predchodca, no tentoraz na kartičkách s mestami namiesto iba ciest.",
@@ -651,7 +651,7 @@
       "propose-and-leave": "Navrhnúť hru bez limitu a odísť",
       "propose-question": "Navrhnúť dohrať zvyšok hry bez časového limitu?",
       "proposal": "{name} navrhuje dohrať zvyšok hry bez časového limitu.",
-      "waiting": "Čaká sa na: {names}"
+      "waiting": "Čakáme na: {names}"
     }
   },
   "game-setup": {
@@ -733,7 +733,7 @@
       "ready-title": "Dajte hostiteľovi vedieť, že ste pripravení hrať",
       "set-game-title": "Nastavte názov hry",
       "share-the-key": "Zdieľajte kód hry s ostatnými hráčmi, aby sa mohli pripojiť k hre.",
-      "tournament-mode": "Turnajový režim",
+      "tournament-mode": "Turnajový mód",
       "tournament-mode-hint": "Bez zoznamu kartičiek, bez nápovedy útvarov a polí (väčšín), bez možného konečného skóre",
       "untitled-game": "nepomenovaná hra",
       "waiting-for-host-to-start-the-game": "Čaká sa, kým hostiteľ spustí hru.",
@@ -825,8 +825,8 @@
       "next-expansion": "Ďalšie rozšírenie",
       "previous-expansion": "Predchádzajúce rozšírenie",
       "promos": "Promo rozšírenia",
-      "remove-all-tiles": "Odstrániť všetky",
-      "reset-tiles": "Obnoviť",
+      "remove-all-tiles": "Odstrániť všetko",
+      "reset-tiles": "Resetovať",
       "separate-expansions": "Oddeliť rozšírenia",
       "start-tile-excluded": "Počet začiatočných kartičiek je nastavený na 0 – obnovte ho, aby ste mohli vytvoriť hru",
       "supply-tiles": "V zásobe hráčov, nie medzi kartičkami na ťahanie",
