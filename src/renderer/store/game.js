@@ -16,7 +16,8 @@ import Location from '@/models/Location'
 import { randomId } from '@/utils/random'
 import { getAppVersion } from '@/utils/version'
 import { isSameFeature, generateSaveContent } from '@/utils/gameUtils'
-import { verifyScenario, describeActionItem, rejectionText } from '@/utils/testing'
+import { verifyScenario, describeActionItem, rejectionText, describePrisoners } from '@/utils/testing'
+import { ransomStatusOf, capturedOf } from '@/utils/ransom'
 import { getDefaultRules } from '@/models/rules'
 import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupUtils'
 
@@ -571,22 +572,15 @@ export const getters = {
     return state.players[playerIdx].meeples[meepleType][1]
   },
 
-  // Can `player` buy one of their captured followers back right now, and if not, why? Mirrors the
-  // engine's PayRansom: only on that player's own action, once a turn, for 3 points.
-  //   'can'               — a click pays the ransom
-  //   'not-enough-points' — their action, but fewer than 3 points (until scoring brings more)
-  //   'already-paid'      — their action, but a follower was already bought back this turn
-  //   'not-their-action'  — someone else's action, or a seat not played in this window
+  // Can `player` buy one of their captured followers back right now, and if not, why? The rules
+  // part is ransomStatusOf (utils/ransom.js, shared with the Test Runner's RansomAssert); only the
+  // seat check is added here: a seat not played in this window is 'not-their-action' too.
   ransomStatus: (state, getters, rootState) => player => {
-    if (state.action === null || state.action.player !== player || !state.history.length) {
+    const status = ransomStatusOf(state, player)
+    if (status !== 'not-their-action' && state.players[player].sessionId !== rootState.networking.sessionId) {
       return 'not-their-action'
     }
-    if (state.players[player].sessionId !== rootState.networking.sessionId) {
-      return 'not-their-action'
-    }
-    if (state.flags.ransomPaid) return 'already-paid'
-    if (state.players[player].points < 3) return 'not-enough-points'
-    return 'can'
+    return status
   },
 
   canPayRansom: (state, getters) => player => getters.ransomStatus(player) === 'can',
@@ -806,6 +800,10 @@ export const actions = {
 			    content.test.assertions.push(`${playerNameBySlot[p.slot]} has TUNNEL_B token with count ${p.tokens.TUNNEL_B?.count ?? 0}.`)
 			    content.test.assertions.push(`${playerNameBySlot[p.slot]} has TUNNEL_C token with count ${p.tokens.TUNNEL_C?.count ?? 0}.`)
 			  }
+              // Tower: the prisoners this player holds (shown in their aside panel)
+              if (Array.isArray(p.captured)) {
+                content.test.assertions.push(`${playerNameBySlot[p.slot]} holds prisoners: ${describePrisoners(p.captured)}`)
+              }
 			}
           }
 		  let gamePhase = gameState.phase
@@ -833,9 +831,20 @@ export const actions = {
             // action is present that should NOT be (see AvailableActionsAssert). The per-action
             // `... options:` lines below stay — they check WHERE each one may be used.
             content.test.assertions.push(`Available actions: ${gameState.action.items.map(describeActionItem).join('; ') || 'none'}`)
+            // Tower: may the player on action buy a captured follower back (the aside's ransom
+            // click)? Only written when they have a follower in someone's prison.
+            const actionPlayer = gameState.action.player
+            if (actionPlayer != null && content.players[actionPlayer] && capturedOf(gameState, actionPlayer).length) {
+              const status = ransomStatusOf(gameState, actionPlayer)
+              const name = content.players[actionPlayer].name
+              content.test.assertions.push(status === 'can' ? `Ransom: ${name} can pay` : `Ransom: ${name} cannot pay (${status})`)
+            }
             for (const i of gameState.action.items) {
               let options = []
               switch(i.type) {
+                case 'SelectPrisonerToExchange':
+                  content.test.assertions.push(`SelectPrisonerToExchange options: ${(i.options || []).map(o => `{${o.id},${o.type}}`).join('; ')}`)
+                  break;
 				case 'BazaarSelectTile':
 				  content.test.assertions.push(`Bazaar noAuction: ${i.noAuction}`)
 				  break;
