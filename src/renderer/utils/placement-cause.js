@@ -66,6 +66,14 @@ export const causeTitle = (cause, vm) => {
       vm.$te('game.cause.figure-moved-' + cause.figure.split('.')[0])) {
     // a figure whose move has its own story (the Big Top leaving for the newly placed circus tile)
     what = vm.$t('game.cause.figure-moved-' + cause.figure.split('.')[0])
+  } else if (cause.type === 'figure-moved') {
+    // "the Dragon moving here": the figure named by game.cause.figure-name.<kind> (figure ids are
+    // "<kind>.<n>"); a figure without a name of its own yet is "the figure". A new expansion's
+    // moving figure only needs its figure-name key.
+    const kind = (cause.figure || '').split('.')[0]
+    const nameKey = 'game.cause.figure-name.' + kind
+    const figure = kind && vm.$te(nameKey) ? vm.$t(nameKey) : vm.$t('game.cause.figure-name.default')
+    what = vm.$t('game.cause.figure-moved', { figure })
   } else {
     const key = 'game.cause.' + cause.type
     what = vm.$te(key) ? vm.$t(key) : cause.type

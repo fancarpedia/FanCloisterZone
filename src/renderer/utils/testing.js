@@ -805,6 +805,50 @@ class CaptureFollowerOptionsAssert {
   }
 }
 
+// -------------------- Move Fairy Next To Options --------------------
+// Fairy / Black Fairy: WHICH meeples the figure may be moved next to — one meeple pointer each,
+// written like the CaptureFollower options:
+//   "MoveFairyNextTo black-fairy.1 options: {0.small.1,Road,WE,[1,0]}; {0.small.2,Field,NL.NR,[0,1]}"
+// The order does not matter; the list must match exactly (so a builder / pig offered by mistake
+// fails it).
+export const describeMeeplePointers = options => (options || [])
+  .map(o => `{${o.meepleId},${o.featurePointer.feature},${o.featurePointer.location},[${o.featurePointer.position.join(',')}]}`)
+  .join('; ')
+
+class MoveFairyNextToOptionsAssert extends CaptureFollowerOptionsAssert {
+  constructor (state) {
+    super(state)
+    this.REGEXP = /^MoveFairyNextTo (\S+) options: (.*)$/
+  }
+
+  verify (assertion) {
+    const m = this.REGEXP.exec(assertion)
+    if (!m) return
+
+    const figureId = m[1]
+    const optionRegex = /\{([^,]+),([^,]+),([^,]+),\[\s*([^\]]*?)\s*\]\}/g
+    const expected = [...m[2].matchAll(optionRegex)].map(match => ({
+      meepleId: match[1].trim(),
+      featurePointer: {
+        feature: match[2].trim(),
+        location: match[3].trim(),
+        position: match[4].split(',').map(v => Number(v.trim()))
+      }
+    }))
+    if (this.state.action == null) {
+      return { result: false, error: 'MoveFairyNextToOptionsAssert: state.action is null' }
+    }
+    const item = this.state.action.items.find(i => i.type === 'MoveFairyNextTo' && i.figureId === figureId)
+    if (!item) {
+      return { result: false, error: `MoveFairyNextToOptionsAssert: no MoveFairyNextTo action for ${figureId}` }
+    }
+    const actual = item.options || []
+    return this.arraysEqualUnordered(expected, actual)
+      ? { result: true }
+      : { result: false, error: 'options: ' + (describeMeeplePointers(actual) || 'none') }
+  }
+}
+
 // -------------------- Select Prisoner To Exchange Options --------------------
 // Tower: a captured follower can be swapped for one of the capturer's own followers held in the
 // other player's tower; this checks WHICH followers are offered for that exchange.
@@ -991,6 +1035,7 @@ export function verifyScenario(state, { description, assertions }) {
     new TokenSizeAssert(state),
     new TowerPiecePlacementOptionsAssert(state),
     new CaptureFollowerOptionsAssert(state),
+    new MoveFairyNextToOptionsAssert(state),
     new SelectPrisonerToExchangeOptionsAssert(state),
     new PrisonersAssert(state),
     new RansomAssert(state),

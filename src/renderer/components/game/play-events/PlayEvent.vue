@@ -19,6 +19,7 @@ import CastleCreatedEvent from '@/components/game/play-events/CastleCreatedEvent
 import CoopGameLostEvent from '@/components/game/play-events/CoopGameLostEvent'
 import DragonMovedEvent from '@/components/game/play-events/DragonMovedEvent'
 import DiceSixRollEvent from '@/components/game/play-events/DiceSixRollEvent'
+import DoubleTurnEvent from '@/components/game/play-events/DoubleTurnEvent'
 import FlierDiceRollEvent from '@/components/game/play-events/FlierDiceRollEvent'
 import FlierRollEvent from '@/components/game/play-events/FlierRollEvent'
 import MeepleAwardedEvent from '@/components/game/play-events/MeepleAwardedEvent'
@@ -41,6 +42,7 @@ const MAPPING = {
   'coop-lost': CoopGameLostEvent,
   'dragon-moved': DragonMovedEvent,
   'dicesix-roll': DiceSixRollEvent,
+  'double-turn': DoubleTurnEvent,
   'flier-roll': FlierRollEvent,
   'flierdice-roll': FlierDiceRollEvent,
   'meeple-awarded': MeepleAwardedEvent,
@@ -66,6 +68,7 @@ export default {
     MeepleAwardedEvent,
     CoopGameLostEvent,
     DiceSixRollEvent,
+    DoubleTurnEvent,
     DragonMovedEvent,
     FlierDiceRollEvent,
     FlierRollEvent,
@@ -98,7 +101,11 @@ export default {
 
     // a courier move shows the points it scored; courier points show where the courier stood
     extraProps () {
-      return this.component === NeutralMovedEvent || this.component === PointsEvent ? { siblings: this.siblings } : {}
+      // (a builder's double turn shows the tile placed in the second part, from its own turn's events)
+      // (a dragon move / a meeple it ate show the whole flight: its path and everything it ate)
+      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, MeepleReturnedEvent].includes(this.component)
+        ? { siblings: this.siblings }
+        : {}
     }
   }
 }

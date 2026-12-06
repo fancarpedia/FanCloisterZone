@@ -26,6 +26,17 @@
           :height="MEEPLE_SIZE * meeple.size"
           :href="`${MEEPLES_SVG}#${svgMeepleId(meeple)}`"
         />
+        <!-- eaten by the dragon: a red cross over it -->
+        <g v-if="meeple.eaten" class="eaten-mark">
+          <line
+            :x1="-MEEPLE_SIZE * meeple.size * 0.45" :y1="-MEEPLE_SIZE * meeple.size * 0.45"
+            :x2="MEEPLE_SIZE * meeple.size * 0.45" :y2="MEEPLE_SIZE * meeple.size * 0.45"
+          />
+          <line
+            :x1="MEEPLE_SIZE * meeple.size * 0.45" :y1="-MEEPLE_SIZE * meeple.size * 0.45"
+            :x2="-MEEPLE_SIZE * meeple.size * 0.45" :y2="MEEPLE_SIZE * meeple.size * 0.45"
+          />
+        </g>
         <path
           v-if="meeple.winner"
           class="majority-crown"
@@ -43,6 +54,7 @@
 //   - PointsEvent / score bullets — the followers that scored a feature (returned to
 //     supply, so this redraws their original positions)
 //   - MeepleDeployedEvent — the meeple that was just deployed
+//   - a dragon move / a meeple it ate — every meeple eaten on that flight, `eaten`: a red cross
 import { mapState } from 'vuex'
 import groupBy from 'lodash/groupBy'
 import kebabCase from 'lodash/kebabCase'
@@ -159,6 +171,12 @@ export default {
     opacity: 0.9
   100%
     opacity: 0.45
+
+.eaten-mark line
+  stroke: #e0122f
+  stroke-width: 24
+  stroke-linecap: round
+  pointer-events: none
 
 .majority-crown
   fill: #f1c40f

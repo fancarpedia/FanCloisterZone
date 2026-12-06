@@ -59,6 +59,20 @@
         <img v-else-if="towerPieceImage" :src="towerPieceImage" class="tower-piece-image">
         <TokenImage v-else-if="expr.token" :token="expr.token" :height="40" />
       </div>
+      <!-- … the meeples it ate on the way (a dragon move), crossed out -->
+      <template v-if="expr.eaten && expr.eaten.length">
+        <v-icon class="because">fas fa-arrow-right</v-icon>
+        <div class="eaten">
+          <EatenMeeple v-for="(m, i) in expr.eaten" :key="i" :type="m.type" :player="m.player" />
+        </div>
+      </template>
+      <!-- … and what it led to (the tile of the Builder's second turn part) -->
+      <template v-if="thenTile">
+        <v-icon class="because">fas fa-arrow-right</v-icon>
+        <div class="then">
+          <StandaloneTileImage :tile-id="thenTile.id" :rotation="thenTile.rotation" :size="tileSize" />
+        </div>
+      </template>
     </div>
   </section>
 </template>
@@ -71,6 +85,7 @@
 // Like DiceRollPanel / ReturnedMeeplePanel: set through board/placementPanel, cleared on click/leave.
 import { mapGetters } from 'vuex'
 
+import EatenMeeple from '@/components/game/EatenMeeple'
 import Meeple from '@/components/game/Meeple'
 import NeutralFigure from '@/components/game/NeutralFigure'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
@@ -130,6 +145,7 @@ const SOURCE_IMAGES = {
 
 export default {
   components: {
+    EatenMeeple,
     Meeple,
     NeutralFigure,
     StandaloneTileImage,
@@ -138,7 +154,11 @@ export default {
 
   props: {
     // { kind: 'placed'|'moved'|'removed', figure?|meeple?|tile?|token?, player?, to?, cause,
-    //   byPlayer?, titleKey?, byKey?, subtitleKey? } — titleKey / byKey override the generic title
+    //   byPlayer?, titleKey?, byKey?, subtitleKey?, viaTile? } — viaTile: the position of a tile the
+    //   figure went through (the Magic Portal), drawn before it; thenTile: a tile that followed
+    //   from it (the Builder's second-part tile), drawn after it — its board position, or
+    //   { id, rotation } for a tile not placed yet; eaten: [{ type, player }] — the meeples a
+    //   dragon ate on its move, drawn crossed out after it — titleKey / byKey override the generic title
     //   and the "… by <player>" line (a placed tile, a castle); subtitleKey is a fixed second line
     //   (a discarded tile: why)
     expr: { type: Object, required: true }
@@ -236,8 +256,21 @@ export default {
       return { type: c.meeple.type, player: c.meeple.player }
     },
 
+    // the tile drawn after the figure (expr.thenTile): a position → the tile as it lies on the
+    // board; a { id, rotation } → that tile as it is (one not placed yet, e.g. still on turn)
+    thenTile () {
+      const t = this.expr.thenTile
+      if (!t) return null
+      return Array.isArray(t) ? this.tileOn(t) || null : t
+    },
+
     // the cause drawn next to the figure, when it is something on the board
     causeVisual () {
+      // deployed through a tile (the Magic Portal): that tile, while the subtitle still tells who
+      if (this.expr.viaTile) {
+        const tile = this.tileOn(this.expr.viaTile)
+        if (tile) return { tile }
+      }
       // a return source drawn as its tile artwork (Princess, Robber's Son, Festival)
       if (!this.expr.cause && this.expr.source && SOURCE_IMAGES[this.expr.source]) {
         // the tower that captured a follower: the same size as a placed tower piece here
@@ -306,6 +339,10 @@ svg.meeple, svg.neutral
   height: 40px
 
 // prison bars over a captured follower (PlayerPanel.vue look), on the 40px meeple
+.eaten
+  display: flex
+  gap: 4px
+
 .subject
   position: relative
 

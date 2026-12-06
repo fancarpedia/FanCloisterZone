@@ -16,7 +16,7 @@ import Location from '@/models/Location'
 import { randomId } from '@/utils/random'
 import { getAppVersion } from '@/utils/version'
 import { isSameFeature, generateSaveContent } from '@/utils/gameUtils'
-import { verifyScenario, describeActionItem, rejectionText, describePrisoners } from '@/utils/testing'
+import { verifyScenario, describeActionItem, rejectionText, describePrisoners, describeMeeplePointers } from '@/utils/testing'
 import { ransomStatusOf, capturedOf } from '@/utils/ransom'
 import { getDefaultRules } from '@/models/rules'
 import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupUtils'
@@ -885,6 +885,10 @@ export const actions = {
             for (const i of gameState.action.items) {
               let options = []
               switch(i.type) {
+                case 'MoveFairyNextTo':
+                  // Fairy / Black Fairy: which meeples it may go next to (followers only)
+                  content.test.assertions.push(`MoveFairyNextTo ${i.figureId} options: ${describeMeeplePointers(i.options) || 'none'}`)
+                  break;
                 case 'SelectPrisonerToExchange':
                   content.test.assertions.push(`SelectPrisonerToExchange options: ${(i.options || []).map(o => `{${o.id},${o.type}}`).join('; ')}`)
                   break;

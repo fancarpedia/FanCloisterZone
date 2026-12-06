@@ -17,6 +17,8 @@
 <script>
 import { mapGetters } from 'vuex'
 
+import { isMeepleOffSpot } from '@/utils/meeple-spot'
+
 export default {
   props: {
     ev: { type: Object, required: true },
@@ -317,12 +319,7 @@ export default {
 
     // is the fairy's host meeple no longer on the board at its scoring spot?
     isMeepleRemoved (host) {
-      const dm = this.$store.state.game.deployedMeeples || []
-      return !dm.some(m =>
-        m.position && host.position &&
-        m.position[0] === host.position[0] && m.position[1] === host.position[1] &&
-        m.feature === host.feature && m.location === host.location
-      )
+      return isMeepleOffSpot(this.$store.state.game.deployedMeeples, host)
     },
 
     // extract an [x,y] from a pointer that may be a feature pointer, a { position } object,
