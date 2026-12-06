@@ -1,0 +1,13 @@
+{
+  "game.action.royal-privilege-place": "Položte žetón kráľovského privilégia z políčka {place} bodovacej stupnice lícom nadol vedľa kartičiek",
+  "game.action.royal-privilege-player-must-place": "Hráč musí umiestniť žetón kráľovského privilégia",
+  "game.action.royal-privilege-reveal": "Táto kartička otočí žetón kráľovského privilégia.",
+  "game.element.royal-privileges": "Kráľovské privilégiá",
+  "game.scoring.royal-privilege-band-both-ways": "pás oboma smermi",
+  "game.scoring.royal-privilege-band-one-way": "pás jedným smerom",
+  "game.scoring.royal-privilege-corner": "roh",
+  "game.scoring.royal-privilege-cross": "kríž",
+  "game.scoring.royal-privilege-placed": "žetón umiestnený",
+  "game.scoring.royal-privilege-quadrant": "kvadrant",
+  "game.scoring.royal-privilege-whole-board": "celá plocha"
+}

@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1-ai",
+  "@version": "0.15.3-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "Hráč môže umiestniť opátstvo",
       "player-must-place-the-tile": "Hráč musí priložiť kartičku",
       "ransom-paid": "Zaplatené výkupné",
+      "royal-privilege-place": "Položte žetón kráľovského privilégia z políčka {place} bodovacej stupnice lícom nadol vedľa kartičiek",
+      "royal-privilege-player-must-place": "Hráč musí umiestniť žetón kráľovského privilégia",
+      "royal-privilege-reveal": "Táto kartička otočí žetón kráľovského privilégia.",
       "score-first-choose": "Vyberte, ktoré územie sa vyhodnotí ako prvé",
       "score-first-player-must-choose": "Hráč si musí vybrať, ktoré územie sa vyhodnotí ako prvé",
       "shepherd-placement": "Umiestnenie pastiera",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Riaditeľ",
       "robber": "Barón",
+      "royal-privileges": "Kráľovské privilégiá",
       "shepherd": "Pastier",
       "small-follower": "Normálny spoločník",
       "tower": "Veža",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "V tomto ťahu už bol jeden spoločník vykúpený — len jeden za ťah",
       "can": "Vykúpiť za 3 body",
+      "exchange-pending": "Najprv vyberte, ktorý z vašich spoločníkov sa vymení za zajatého",
       "not-enough-points": "Nedostatok bodov na výkupné — sú potrebné 3 body",
       "not-their-action": "Zajatý — jeho majiteľ ho môže vo svojom ťahu vykúpiť za 3 body"
     },
@@ -596,6 +601,13 @@
       "majority": "prevaha",
       "no-majority": "bez prevahy",
       "payment": "platba",
+      "royal-privilege-band-both-ways": "pás oboma smermi",
+      "royal-privilege-band-one-way": "pás jedným smerom",
+      "royal-privilege-corner": "roh",
+      "royal-privilege-cross": "kríž",
+      "royal-privilege-placed": "žetón umiestnený",
+      "royal-privilege-quadrant": "kvadrant",
+      "royal-privilege-whole-board": "celá plocha",
       "turn-start": "začiatok ťahu"
     },
     "tile-pack-dialog": {

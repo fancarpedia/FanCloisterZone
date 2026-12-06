@@ -799,6 +799,21 @@
     "value": "Der Spieler wählt ein Plättchen aus seiner Hand",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Lege den Königsprivileg-Marker vom Wertungsfeld {place} verdeckt neben die Plättchen",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Der Spieler muss einen Königsprivileg-Marker legen",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Dieses Plättchen deckt einen Königsprivileg-Marker auf.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Wähle, welches Gebiet zuerst gewertet wird",
@@ -984,6 +999,11 @@
     "value": "Vorziehen",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Königliche Privilegien",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Meeple erhalten",
@@ -1139,6 +1159,11 @@
     "value": "Für 3 Punkte freikaufen",
     "source": "manual"
   },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Wähle zuerst, welcher deiner Meeple gegen den gefangenen ausgetauscht wird",
+    "source": "manual"
+  },
   "game.ransom.not-enough-points": {
     "en": "Not enough points to buy back — 3 points are needed",
     "value": "Nicht genug Punkte zum Freikaufen — 3 Punkte sind nötig",
@@ -1262,6 +1287,41 @@
   "game.scoring.payment": {
     "en": "payment",
     "value": "Zahlung",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "Streifen in beide Richtungen",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "Streifen in eine Richtung",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "Ecke",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "Kreuz",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "Marker gelegt",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "Quadrant",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "ganze Auslage",
     "source": "manual"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

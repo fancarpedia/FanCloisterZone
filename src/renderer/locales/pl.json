@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1-ai",
+  "@version": "0.15.3-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "Gracz może umieścić Opactwo",
       "player-must-place-the-tile": "Gracz musi umieścić płytkę",
       "ransom-paid": "Okup zapłacony",
+      "royal-privilege-place": "Umieść żeton Królewskiego przywileju z pola {place} toru punktacji rewersem do góry obok płytek",
+      "royal-privilege-player-must-place": "Gracz musi umieścić żeton Królewskiego przywileju",
+      "royal-privilege-reveal": "Ta płytka odwraca żeton Królewskiego przywileju.",
       "score-first-choose": "Wybierz, który obszar zostanie podliczony jako pierwszy",
       "score-first-player-must-choose": "Gracz musi wybrać, który obszar zostanie podliczony jako pierwszy",
       "shepherd-placement": "Umiejscowienie pasterza",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Dyrektor cyrku",
       "robber": "Baron Rabusiów",
+      "royal-privileges": "Królewskie przywileje",
       "shepherd": "Pasterz",
       "small-follower": "Zwykły podwładny",
       "tower": "Wieża",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "W tej turze wykupiono już podwładnego — tylko jednego na turę",
       "can": "Wykup za 3 punkty",
+      "exchange-pending": "Najpierw wybierz, którego ze swoich podwładnych wymienić na pojmanego",
       "not-enough-points": "Za mało punktów na okup — potrzeba 3 punktów",
       "not-their-action": "Zakładnik — jego właściciel może go wykupić za 3 punkty w swojej turze"
     },
@@ -596,6 +601,13 @@
       "majority": "większość",
       "no-majority": "brak większości",
       "payment": "opłata",
+      "royal-privilege-band-both-ways": "pas w obu kierunkach",
+      "royal-privilege-band-one-way": "pas w jednym kierunku",
+      "royal-privilege-corner": "narożnik",
+      "royal-privilege-cross": "krzyż",
+      "royal-privilege-placed": "żeton umieszczony",
+      "royal-privilege-quadrant": "ćwiartka",
+      "royal-privilege-whole-board": "cała plansza",
       "turn-start": "start tury"
     },
     "tile-pack-dialog": {

@@ -539,6 +539,11 @@
     "value": "Răscumpără pentru 3 puncte",
     "source": "manual"
   },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Alegeți mai întâi care dintre meeple-ii voștri este schimbat cu cel capturat",
+    "source": "manual"
+  },
   "game.ransom.not-enough-points": {
     "en": "Not enough points to buy back — 3 points are needed",
     "value": "Puncte insuficiente pentru răscumpărare — sunt necesare 3 puncte",

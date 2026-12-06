@@ -804,6 +804,21 @@
     "value": "Odkupnina plačana",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Postavi žeton kraljevega privilegija s polja {place} točkovne lestvice s hrbtno stranjo navzgor ob ploščice",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Igralec mora postaviti žeton kraljevega privilegija",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Ta ploščica obrne žeton kraljevega privilegija.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Izberi, katera značilnost se točkuje prva",
@@ -989,6 +1004,11 @@
     "value": "Vnaprejšnje jemanje",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Kraljevi privilegiji",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Prejel je človečka",
@@ -1144,6 +1164,11 @@
     "value": "Odkupi za 3 točke",
     "source": "manual"
   },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Najprej izberi, kateri od tvojih človečkov se zamenja za ujetega",
+    "source": "manual"
+  },
   "game.ransom.not-enough-points": {
     "en": "Not enough points to buy back — 3 points are needed",
     "value": "Premalo točk za odkupnino — potrebne so 3 točke",
@@ -1267,6 +1292,41 @@
   "game.scoring.payment": {
     "en": "payment",
     "value": "plačilo",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "pas v obe smeri",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "pas v eno smer",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "kot",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "križ",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "žeton postavljen",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "kvadrant",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "celotna plošča",
     "source": "manual"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

@@ -1,0 +1,14 @@
+{
+  "game.action.royal-privilege-place": "Padėkite Karališkosios privilegijos žetoną iš taškų langelio {place} užverstą šalia kortelių",
+  "game.action.royal-privilege-player-must-place": "Žaidėjas turi padėti Karališkosios privilegijos žetoną",
+  "game.action.royal-privilege-reveal": "Ši kortelė atverčia Karališkosios privilegijos žetoną.",
+  "game.element.royal-privileges": "Karališkosios privilegijos",
+  "game.ransom.exchange-pending": "Pirmiausia pasirinkite, kuris jūsų Miplas bus iškeistas į sugautąjį",
+  "game.scoring.royal-privilege-band-both-ways": "juosta į abi puses",
+  "game.scoring.royal-privilege-band-one-way": "juosta į vieną pusę",
+  "game.scoring.royal-privilege-corner": "kampas",
+  "game.scoring.royal-privilege-cross": "kryžius",
+  "game.scoring.royal-privilege-placed": "žetonas padėtas",
+  "game.scoring.royal-privilege-quadrant": "ketvirtis",
+  "game.scoring.royal-privilege-whole-board": "visa lenta"
+}

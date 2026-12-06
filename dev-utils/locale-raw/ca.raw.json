@@ -347,6 +347,9 @@
       "player-may-place-an-abbey": "El jugador pot col·locar una abadia",
       "player-must-place-the-tile": "El jugador ha de col·locar la peça",
       "ransom-paid": "<span lang="en" dir="ltr" class="mw-content-ltr">Ransom paid</span>",
+      "royal-privilege-place": "<span lang="en" dir="ltr" class="mw-content-ltr">Place the Royal Privilege token from score {place} face down next to the tiles</span>",
+      "royal-privilege-player-must-place": "<span lang="en" dir="ltr" class="mw-content-ltr">Player must place a Royal Privilege token</span>",
+      "royal-privilege-reveal": "<span lang="en" dir="ltr" class="mw-content-ltr">This tile turns over a Royal Privilege token.</span>",
       "score-first-choose": "<span lang="en" dir="ltr" class="mw-content-ltr">Choose which feature to score first</span>",
       "score-first-player-must-choose": "<span lang="en" dir="ltr" class="mw-content-ltr">Player must choose which feature to score first</span>",
       "shepherd-placement": "<span lang="en" dir="ltr" class="mw-content-ltr">Shepherd placement</span>",
@@ -436,6 +439,7 @@
 "pre-draw-move": 1,
       "ringmaster": "Mestre de cerimònies",
       "robber": "Lladre",
+      "royal-privileges": "<span lang="en" dir="ltr" class="mw-content-ltr">Royal Privileges</span>",
       "shepherd": "Pastor",
       "small-follower": "Seguidor petit",
       "tower": "Torre",
@@ -555,6 +559,7 @@
     "ransom": {
       "already-paid": "<span lang="en" dir="ltr" class="mw-content-ltr">A meeple was already bought back this turn — one per turn</span>",
       "can": "<span lang="en" dir="ltr" class="mw-content-ltr">Buy back for 3 points</span>",
+      "exchange-pending": "<span lang="en" dir="ltr" class="mw-content-ltr">First choose which of your meeples is exchanged for the captured one</span>",
       "not-enough-points": "<span lang="en" dir="ltr" class="mw-content-ltr">Not enough points to buy back — 3 points are needed</span>",
       "not-their-action": "<span lang="en" dir="ltr" class="mw-content-ltr">Captured — its owner can buy it back for 3 points on their turn</span>"
     },
@@ -590,6 +595,13 @@
       "majority": "majoria",
       "no-majority": "sense majoria",
       "payment": "pagament",
+      "royal-privilege-band-both-ways": "<span lang="en" dir="ltr" class="mw-content-ltr">two-way band</span>",
+      "royal-privilege-band-one-way": "<span lang="en" dir="ltr" class="mw-content-ltr">one-way band</span>",
+      "royal-privilege-corner": "<span lang="en" dir="ltr" class="mw-content-ltr">corner</span>",
+      "royal-privilege-cross": "<span lang="en" dir="ltr" class="mw-content-ltr">cross</span>",
+      "royal-privilege-placed": "<span lang="en" dir="ltr" class="mw-content-ltr">token placed</span>",
+      "royal-privilege-quadrant": "<span lang="en" dir="ltr" class="mw-content-ltr">quadrant</span>",
+      "royal-privilege-whole-board": "<span lang="en" dir="ltr" class="mw-content-ltr">whole board</span>",
       "turn-start": "inici del torn"
     },
     "tile-pack-dialog": {

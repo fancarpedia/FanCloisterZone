@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1-ai",
+  "@version": "0.15.3-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "Le joueur peut placer un monastère",
       "player-must-place-the-tile": "Le joueur doit placer la tuile",
       "ransom-paid": "Rançon versée",
+      "royal-privilege-place": "Posez le jeton de Privilège royal de la case {place} du score face cachée à côté des tuiles",
+      "royal-privilege-player-must-place": "Le joueur doit poser un jeton de Privilège royal",
+      "royal-privilege-reveal": "Cette tuile retourne un jeton de Privilège royal.",
       "score-first-choose": "Choisissez la zone que vous souhaitez évaluer en premier",
       "score-first-player-must-choose": "Le joueur doit choisir la zone qu’il souhaite évaluer en premier",
       "shepherd-placement": "Pose du berger",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Directeur de cirque",
       "robber": "Chevalier-brigand",
+      "royal-privileges": "Privilèges royaux",
       "shepherd": "Berger",
       "small-follower": "Meeple",
       "tower": "Tour",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "Un meeple a déjà été racheté ce tour — un seul par tour",
       "can": "Racheter pour 3 points",
+      "exchange-pending": "Choisissez d’abord lequel de vos meeples est échangé contre le prisonnier",
       "not-enough-points": "Pas assez de points pour le rachat — il faut 3 points",
       "not-their-action": "Capturé — son propriétaire peut le racheter pour 3 points pendant son tour"
     },
@@ -596,6 +601,13 @@
       "majority": "majorité",
       "no-majority": "pas de majorité",
       "payment": "paiement",
+      "royal-privilege-band-both-ways": "bande dans les deux sens",
+      "royal-privilege-band-one-way": "bande dans un sens",
+      "royal-privilege-corner": "coin",
+      "royal-privilege-cross": "croix",
+      "royal-privilege-placed": "jeton posé",
+      "royal-privilege-quadrant": "quadrant",
+      "royal-privilege-whole-board": "tout le plateau",
       "turn-start": "début du tour"
     },
     "tile-pack-dialog": {

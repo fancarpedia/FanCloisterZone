@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1",
+  "@version": "0.15.3",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "Player may place an abbey",
       "player-must-place-the-tile": "Player must place the tile",
       "ransom-paid": "Ransom paid",
+      "royal-privilege-place": "Place the Royal Privilege token from score {place} face down next to the tiles",
+      "royal-privilege-player-must-place": "Player must place a Royal Privilege token",
+      "royal-privilege-reveal": "This tile turns over a Royal Privilege token.",
       "score-first-choose": "Choose which feature to score first",
       "score-first-player-must-choose": "Player must choose which feature to score first",
       "shepherd-placement": "Shepherd placement",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Ringmaster",
       "robber": "Robber Barron",
+      "royal-privileges": "Royal Privileges",
       "shepherd": "Shepherd",
       "small-follower": "Small Meeple",
       "tower": "Tower",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "A meeple was already bought back this turn — one per turn",
       "can": "Buy back for 3 points",
+      "exchange-pending": "First choose which of your meeples is exchanged for the captured one",
       "not-enough-points": "Not enough points to buy back — 3 points are needed",
       "not-their-action": "Captured — its owner can buy it back for 3 points on their turn"
     },
@@ -596,6 +601,13 @@
       "majority": "majority",
       "no-majority": "no majority",
       "payment": "payment",
+      "royal-privilege-band-both-ways": "two-way band",
+      "royal-privilege-band-one-way": "one-way band",
+      "royal-privilege-corner": "corner",
+      "royal-privilege-cross": "cross",
+      "royal-privilege-placed": "token placed",
+      "royal-privilege-quadrant": "quadrant",
+      "royal-privilege-whole-board": "whole board",
       "turn-start": "turn start"
     },
     "tile-pack-dialog": {

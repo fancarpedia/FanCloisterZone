@@ -1,0 +1,14 @@
+{
+  "game.action.royal-privilege-place": "Col·loca la fitxa de Privilegi Reial de la casella {place} del marcador cap per avall al costat de les peces",
+  "game.action.royal-privilege-player-must-place": "El jugador ha de col·locar una fitxa de Privilegi Reial",
+  "game.action.royal-privilege-reveal": "Aquesta peça gira una fitxa de Privilegi Reial.",
+  "game.element.royal-privileges": "Privilegis Reials",
+  "game.ransom.exchange-pending": "Primer tria quin dels teus seguidors s’intercanvia pel capturat",
+  "game.scoring.royal-privilege-band-both-ways": "franja en ambdues direccions",
+  "game.scoring.royal-privilege-band-one-way": "franja en una direcció",
+  "game.scoring.royal-privilege-corner": "cantonada",
+  "game.scoring.royal-privilege-cross": "creu",
+  "game.scoring.royal-privilege-placed": "fitxa col·locada",
+  "game.scoring.royal-privilege-quadrant": "quadrant",
+  "game.scoring.royal-privilege-whole-board": "tot el tauler"
+}

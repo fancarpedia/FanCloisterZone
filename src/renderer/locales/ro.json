@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1-ai",
+  "@version": "0.15.3-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -96,8 +96,8 @@
     "system": {
       "added": "a adăugat {name}",
       "changed": "a schimbat {name}",
-      "option-on": "a pornit: {option}",
-      "option-off": "a oprit: {option}",
+      "option-on": "a activat: {option}",
+      "option-off": "a dezactivat: {option}",
       "option-value": "a setat {option}: {value}",
       "removed": "a înlăturat {name}",
       "rule": "a adăugat o regulă: {rule}",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "Jucătorul poate plasa o abație",
       "player-must-place-the-tile": "Jucătorul trebuie să plaseze cartonașul",
       "ransom-paid": "Răscumpărare plătită",
+      "royal-privilege-place": "Plasează jetonul privilegiului regal de la {place} de scor cu fața în jos în dreptul cartonașelor",
+      "royal-privilege-player-must-place": "Jucătorul trebuie să plaseze jetonul privilegiului regal",
+      "royal-privilege-reveal": "Acesta cartonaș întoarce pe cealaltă parte un jeton cu privilegiu regal.",
       "score-first-choose": "Alege pe care teritoriu să îl evaluezi primul",
       "score-first-player-must-choose": "Jucătorul trebuie să aleagă pe care teritoriu să îl evalueze primul",
       "shepherd-placement": "Plasarea oierului",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Director de circ",
       "robber": "Cavalerul brigand",
+      "royal-privileges": "Privilegii regale",
       "shepherd": "Oier",
       "small-follower": "Meeple mic",
       "tower": "Turn",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "A fost deja răscumpărat un meeple în această tură — unul singur pe tură",
       "can": "Răscumpără pe 3 puncte",
+      "exchange-pending": "Alegeți mai întâi care dintre meeple-ii voștri este schimbat cu cel capturat",
       "not-enough-points": "Insuficiente puncte pentru a răscumpăra — sunt necesare 3 puncte",
       "not-their-action": "Capturat — proprietarul său îl poate răscumpăra pe 3 puncte în tura sa"
     },
@@ -596,6 +601,13 @@
       "majority": "majoritate",
       "no-majority": "fără majoritate",
       "payment": "plată",
+      "royal-privilege-band-both-ways": "bandă cu două sensuri",
+      "royal-privilege-band-one-way": "bandă cu sens unic",
+      "royal-privilege-corner": "colț",
+      "royal-privilege-cross": "cruce",
+      "royal-privilege-placed": "jeton plasat",
+      "royal-privilege-quadrant": "cvadrant",
+      "royal-privilege-whole-board": "întreaga tablă",
       "turn-start": "începutul turei"
     },
     "tile-pack-dialog": {
@@ -1183,7 +1195,7 @@
       "player-list-local-on-top": "Menține jucătorul local mereu în partea de sus",
       "player-list-no-rotate": "Fără rotație",
       "scoring-board": "Tablă de punctaj",
-      "scoring-board-always": "Arată întotdeauna tabla de punctaj (altfel doar în jocurile cu elemente care o folosesc)",
+      "scoring-board-always": "Arată întotdeauna tabla de punctaj (altfel numai în partidele cu elemente care o folosesc)",
       "title": "Interfața jocului",
       "triangle-in-top-bar": "triunghi în bara de sus",
       "turn-confirmation": "Confirmarea turei",

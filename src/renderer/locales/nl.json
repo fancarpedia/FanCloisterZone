@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1-ai",
+  "@version": "0.15.3-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "Speler mag een adbij leggen",
       "player-must-place-the-tile": "Speler moet de tegel aanleggen",
       "ransom-paid": "Losgeld betaald",
+      "royal-privilege-place": "Leg de Koninklijk-privilegefiche van scorevak {place} gedekt naast de tegels",
+      "royal-privilege-player-must-place": "Speler moet een Koninklijk-privilegefiche leggen",
+      "royal-privilege-reveal": "Deze tegel draait een Koninklijk-privilegefiche om.",
       "score-first-choose": "Kies welk project als eerste wordt gewaardeerd",
       "score-first-player-must-choose": "Speler moet kiezen welk project als eerste wordt gewaardeerd",
       "shepherd-placement": "Herder zetten",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Circusdirecteur",
       "robber": "Roofridder",
+      "royal-privileges": "Koninklijke privileges",
       "shepherd": "Herder",
       "small-follower": "Kleine meeple",
       "tower": "Toren",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "Deze beurt is al een meeple vrijgekocht — slechts één per beurt",
       "can": "Vrijkopen voor 3 punten",
+      "exchange-pending": "Kies eerst welke van je meeples tegen de gevangene wordt geruild",
       "not-enough-points": "Niet genoeg punten om vrij te kopen — er zijn 3 punten nodig",
       "not-their-action": "Gevangen — de eigenaar kan hem in zijn beurt vrijkopen voor 3 punten"
     },
@@ -596,6 +601,13 @@
       "majority": "meerderheid",
       "no-majority": "geen meerderheid",
       "payment": "betaling",
+      "royal-privilege-band-both-ways": "strook in beide richtingen",
+      "royal-privilege-band-one-way": "strook in één richting",
+      "royal-privilege-corner": "hoek",
+      "royal-privilege-cross": "kruis",
+      "royal-privilege-placed": "fiche gelegd",
+      "royal-privilege-quadrant": "kwadrant",
+      "royal-privilege-whole-board": "hele speelveld",
       "turn-start": "start beurt"
     },
     "tile-pack-dialog": {

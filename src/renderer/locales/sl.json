@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1-ai",
+  "@version": "0.15.3-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "Igralec lahko postavi opatijo",
       "player-must-place-the-tile": "Igralec mora postaviti ploščico",
       "ransom-paid": "Odkupnina plačana",
+      "royal-privilege-place": "Postavi žeton kraljevega privilegija s polja {place} točkovne lestvice s hrbtno stranjo navzgor ob ploščice",
+      "royal-privilege-player-must-place": "Igralec mora postaviti žeton kraljevega privilegija",
+      "royal-privilege-reveal": "Ta ploščica obrne žeton kraljevega privilegija.",
       "score-first-choose": "Izberi, katera značilnost se točkuje prva",
       "score-first-player-must-choose": "Igralec mora izbrati, katera značilnost se točkuje prva",
       "shepherd-placement": "Postavitev pastirja",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Cirkuški Direktor",
       "robber": "Razbojniški Baron",
+      "royal-privileges": "Kraljevi privilegiji",
       "shepherd": "Pastir",
       "small-follower": "Mali Človeček",
       "tower": "Stolp",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "V tej potezi je bil človeček že odkupljen — le eden na potezo",
       "can": "Odkupi za 3 točke",
+      "exchange-pending": "Najprej izberi, kateri od tvojih človečkov se zamenja za ujetega",
       "not-enough-points": "Premalo točk za odkupnino — potrebne so 3 točke",
       "not-their-action": "Ujet — lastnik ga lahko odkupi za 3 točke v svoji potezi"
     },
@@ -596,6 +601,13 @@
       "majority": "večina",
       "no-majority": "brez večine",
       "payment": "plačilo",
+      "royal-privilege-band-both-ways": "pas v obe smeri",
+      "royal-privilege-band-one-way": "pas v eno smer",
+      "royal-privilege-corner": "kot",
+      "royal-privilege-cross": "križ",
+      "royal-privilege-placed": "žeton postavljen",
+      "royal-privilege-quadrant": "kvadrant",
+      "royal-privilege-whole-board": "celotna plošča",
       "turn-start": "začetek poteze"
     },
     "tile-pack-dialog": {

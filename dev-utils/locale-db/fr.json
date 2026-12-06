@@ -499,6 +499,21 @@
     "value": "Le joueur choisit une tuile de sa main",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Posez le jeton de Privilège royal de la case {place} du score face cachée à côté des tuiles",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Le joueur doit poser un jeton de Privilège royal",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Cette tuile retourne un jeton de Privilège royal.",
+    "source": "manual"
+  },
   "game.action.tile-discarded-notice-plural": {
     "en": "These tiles can't be placed anywhere, so they were discarded | This tile can't be placed anywhere, so it was discarded | These tiles can't be placed anywhere, so they were discarded",
     "value": "Ces tuiles ne peuvent être posées nulle part, elles ont donc été défaussées | Cette tuile ne peut être posée nulle part, elle a donc été défaussée | Ces tuiles ne peuvent être posées nulle part, elles ont donc été défaussées",
@@ -639,6 +654,11 @@
     "value": "Variante stratégique",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Privilèges royaux",
+    "source": "manual"
+  },
   "game.feature.kingdom": {
     "en": "Kingdom",
     "value": "Royaume",
@@ -769,6 +789,11 @@
     "value": "Racheter pour 3 points",
     "source": "manual"
   },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Choisissez d’abord lequel de vos meeples est échangé contre le prisonnier",
+    "source": "manual"
+  },
   "game.ransom.not-enough-points": {
     "en": "Not enough points to buy back — 3 points are needed",
     "value": "Pas assez de points pour le rachat — il faut 3 points",
@@ -872,6 +897,41 @@
   "game.scoring.item-wolf": {
     "en": "Wolf",
     "value": "Loup",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "bande dans les deux sens",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "bande dans un sens",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "coin",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "croix",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "jeton posé",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "quadrant",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "tout le plateau",
     "source": "manual"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

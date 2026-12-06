@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1-ai",
+  "@version": "0.15.3-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "Игрок может разместить аббатство",
       "player-must-place-the-tile": "Игрок должен выложить тайл",
       "ransom-paid": "Выкуп уплачен",
+      "royal-privilege-place": "Разместите жетон королевской привилегии с деления {place} шкалы очков рубашкой вверх рядом с тайлами",
+      "royal-privilege-player-must-place": "Игрок должен разместить жетон королевской привилегии",
+      "royal-privilege-reveal": "Этот тайл переворачивает жетон королевской привилегии.",
       "score-first-choose": "Выберите, какое строение подсчитать первым",
       "score-first-player-must-choose": "Игрок должен выбрать, какое строение подсчитать первым",
       "shepherd-placement": "Размещение пастуха",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Ведущий цирка",
       "robber": "Грабитель-барон",
+      "royal-privileges": "Королевские привилегии",
       "shepherd": "Пастух",
       "small-follower": "Маленький мипл",
       "tower": "Башня",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "В этом ходу мипл уже выкуплен — только один за ход",
       "can": "Выкупить за 3 очка",
+      "exchange-pending": "Сначала выберите, какой из ваших миплов будет обменян на пленного",
       "not-enough-points": "Недостаточно очков для выкупа — нужно 3 очка",
       "not-their-action": "В плену — владелец может выкупить его за 3 очка в свой ход"
     },
@@ -596,6 +601,13 @@
       "majority": "большинство",
       "no-majority": "нет большинства",
       "payment": "выплата",
+      "royal-privilege-band-both-ways": "полоса в обе стороны",
+      "royal-privilege-band-one-way": "полоса в одну сторону",
+      "royal-privilege-corner": "угол",
+      "royal-privilege-cross": "крест",
+      "royal-privilege-placed": "жетон размещён",
+      "royal-privilege-quadrant": "четверть",
+      "royal-privilege-whole-board": "всё поле",
       "turn-start": "начало хода"
     },
     "tile-pack-dialog": {

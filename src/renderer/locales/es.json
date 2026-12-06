@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1-ai",
+  "@version": "0.15.3-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "Jugador puede colocar una abadía",
       "player-must-place-the-tile": "Jugador debe colocar una loseta",
       "ransom-paid": "Rescate pagado",
+      "royal-privilege-place": "Coloque la ficha de Privilegio Real de la casilla {place} del marcador boca abajo junto a las losetas",
+      "royal-privilege-player-must-place": "Jugador debe colocar una ficha de Privilegio Real",
+      "royal-privilege-reveal": "Esta loseta da la vuelta a una ficha de Privilegio Real.",
       "score-first-choose": "Elige qué zona se puntúa primero",
       "score-first-player-must-choose": "Jugador debe elegir qué zona se puntúa primero",
       "shepherd-placement": "Colocación del pastor",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Director de circo",
       "robber": "El Ladrón",
+      "royal-privileges": "Privilegios Reales",
       "shepherd": "Pastor",
       "small-follower": "Seguidor pequeño",
       "tower": "Torre",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "Ya se rescató un seguidor este turno — solo uno por turno",
       "can": "Rescatar por 3 puntos",
+      "exchange-pending": "Primero elija cuál de sus seguidores se intercambia por el capturado",
       "not-enough-points": "No hay puntos suficientes para el rescate — se necesitan 3 puntos",
       "not-their-action": "Capturado — su propietario puede rescatarlo por 3 puntos en su turno"
     },
@@ -596,6 +601,13 @@
       "majority": "mayoría",
       "no-majority": "sin mayoría",
       "payment": "pago",
+      "royal-privilege-band-both-ways": "franja en ambos sentidos",
+      "royal-privilege-band-one-way": "franja en un sentido",
+      "royal-privilege-corner": "esquina",
+      "royal-privilege-cross": "cruz",
+      "royal-privilege-placed": "ficha colocada",
+      "royal-privilege-quadrant": "cuadrante",
+      "royal-privilege-whole-board": "todo el tablero",
       "turn-start": "comienzo del turno"
     },
     "tile-pack-dialog": {

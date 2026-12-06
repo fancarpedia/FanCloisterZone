@@ -1,0 +1,14 @@
+{
+  "game.action.royal-privilege-place": "Lege den Königsprivileg-Marker vom Wertungsfeld {place} verdeckt neben die Plättchen",
+  "game.action.royal-privilege-player-must-place": "Der Spieler muss einen Königsprivileg-Marker legen",
+  "game.action.royal-privilege-reveal": "Dieses Plättchen deckt einen Königsprivileg-Marker auf.",
+  "game.element.royal-privileges": "Königliche Privilegien",
+  "game.ransom.exchange-pending": "Wähle zuerst, welcher deiner Meeple gegen den gefangenen ausgetauscht wird",
+  "game.scoring.royal-privilege-band-both-ways": "Streifen in beide Richtungen",
+  "game.scoring.royal-privilege-band-one-way": "Streifen in eine Richtung",
+  "game.scoring.royal-privilege-corner": "Ecke",
+  "game.scoring.royal-privilege-cross": "Kreuz",
+  "game.scoring.royal-privilege-placed": "Marker gelegt",
+  "game.scoring.royal-privilege-quadrant": "Quadrant",
+  "game.scoring.royal-privilege-whole-board": "ganze Auslage"
+}

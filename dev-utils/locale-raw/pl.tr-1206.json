@@ -1,0 +1,14 @@
+{
+  "game.action.royal-privilege-place": "Umieść żeton Królewskiego przywileju z pola {place} toru punktacji rewersem do góry obok płytek",
+  "game.action.royal-privilege-player-must-place": "Gracz musi umieścić żeton Królewskiego przywileju",
+  "game.action.royal-privilege-reveal": "Ta płytka odwraca żeton Królewskiego przywileju.",
+  "game.element.royal-privileges": "Królewskie przywileje",
+  "game.ransom.exchange-pending": "Najpierw wybierz, którego ze swoich podwładnych wymienić na pojmanego",
+  "game.scoring.royal-privilege-band-both-ways": "pas w obu kierunkach",
+  "game.scoring.royal-privilege-band-one-way": "pas w jednym kierunku",
+  "game.scoring.royal-privilege-corner": "narożnik",
+  "game.scoring.royal-privilege-cross": "krzyż",
+  "game.scoring.royal-privilege-placed": "żeton umieszczony",
+  "game.scoring.royal-privilege-quadrant": "ćwiartka",
+  "game.scoring.royal-privilege-whole-board": "cała plansza"
+}

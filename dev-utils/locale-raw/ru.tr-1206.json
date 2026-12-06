@@ -1,0 +1,13 @@
+{
+  "game.action.royal-privilege-place": "Разместите жетон королевской привилегии с деления {place} шкалы очков рубашкой вверх рядом с тайлами",
+  "game.action.royal-privilege-player-must-place": "Игрок должен разместить жетон королевской привилегии",
+  "game.action.royal-privilege-reveal": "Этот тайл переворачивает жетон королевской привилегии.",
+  "game.element.royal-privileges": "Королевские привилегии",
+  "game.scoring.royal-privilege-band-both-ways": "полоса в обе стороны",
+  "game.scoring.royal-privilege-band-one-way": "полоса в одну сторону",
+  "game.scoring.royal-privilege-corner": "угол",
+  "game.scoring.royal-privilege-cross": "крест",
+  "game.scoring.royal-privilege-placed": "жетон размещён",
+  "game.scoring.royal-privilege-quadrant": "четверть",
+  "game.scoring.royal-privilege-whole-board": "всё поле"
+}

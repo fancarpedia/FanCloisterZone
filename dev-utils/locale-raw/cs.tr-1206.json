@@ -1,0 +1,14 @@
+{
+  "game.action.royal-privilege-place": "Umístěte žeton královského privilegia z políčka {place} bodovací stupnice lícem dolů vedle kartiček",
+  "game.action.royal-privilege-player-must-place": "Hráč musí umístit žeton královského privilegia",
+  "game.action.royal-privilege-reveal": "Tato kartička otočí žeton královského privilegia.",
+  "game.element.royal-privileges": "Královská privilegia",
+  "game.ransom.exchange-pending": "Nejdřív vyberte, který z vašich družiníků se vymění za zajatého",
+  "game.scoring.royal-privilege-band-both-ways": "pás oběma směry",
+  "game.scoring.royal-privilege-band-one-way": "pás jedním směrem",
+  "game.scoring.royal-privilege-corner": "roh",
+  "game.scoring.royal-privilege-cross": "kříž",
+  "game.scoring.royal-privilege-placed": "žeton umístěn",
+  "game.scoring.royal-privilege-quadrant": "kvadrant",
+  "game.scoring.royal-privilege-whole-board": "celá plocha"
+}

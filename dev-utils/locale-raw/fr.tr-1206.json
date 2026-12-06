@@ -1,0 +1,14 @@
+{
+  "game.action.royal-privilege-place": "Posez le jeton de Privilège royal de la case {place} du score face cachée à côté des tuiles",
+  "game.action.royal-privilege-player-must-place": "Le joueur doit poser un jeton de Privilège royal",
+  "game.action.royal-privilege-reveal": "Cette tuile retourne un jeton de Privilège royal.",
+  "game.element.royal-privileges": "Privilèges royaux",
+  "game.ransom.exchange-pending": "Choisissez d’abord lequel de vos meeples est échangé contre le prisonnier",
+  "game.scoring.royal-privilege-band-both-ways": "bande dans les deux sens",
+  "game.scoring.royal-privilege-band-one-way": "bande dans un sens",
+  "game.scoring.royal-privilege-corner": "coin",
+  "game.scoring.royal-privilege-cross": "croix",
+  "game.scoring.royal-privilege-placed": "jeton posé",
+  "game.scoring.royal-privilege-quadrant": "quadrant",
+  "game.scoring.royal-privilege-whole-board": "tout le plateau"
+}

@@ -779,6 +779,21 @@
     "value": "Hráč vybírá kartičku z ruky",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Umístěte žeton královského privilegia z políčka {place} bodovací stupnice lícem dolů vedle kartiček",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Hráč musí umístit žeton královského privilegia",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Tato kartička otočí žeton královského privilegia.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Vyberte, které území se vyhodnotí jako první",
@@ -964,6 +979,11 @@
     "value": "Předběžné tažení",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Královská privilegia",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Získal družiníka",
@@ -1119,6 +1139,11 @@
     "value": "Vykoupit za 3 body",
     "source": "manual"
   },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Nejdřív vyberte, který z vašich družiníků se vymění za zajatého",
+    "source": "manual"
+  },
   "game.ransom.not-enough-points": {
     "en": "Not enough points to buy back — 3 points are needed",
     "value": "Nedostatek bodů na výkupné — jsou potřeba 3 body",
@@ -1222,6 +1247,41 @@
   "game.scoring.item-wolf": {
     "en": "Wolf",
     "value": "Vlk",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "pás oběma směry",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "pás jedním směrem",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "roh",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "kříž",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "žeton umístěn",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "kvadrant",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "celá plocha",
     "source": "manual"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

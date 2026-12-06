@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1-ai",
+  "@version": "0.15.3-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "Žaidėjas gali padėti Abatiją",
       "player-must-place-the-tile": "Žaidėjas turi padėti kortelę",
       "ransom-paid": "Išpirka sumokėta",
+      "royal-privilege-place": "Padėkite Karališkosios privilegijos žetoną iš taškų langelio {place} užverstą šalia kortelių",
+      "royal-privilege-player-must-place": "Žaidėjas turi padėti Karališkosios privilegijos žetoną",
+      "royal-privilege-reveal": "Ši kortelė atverčia Karališkosios privilegijos žetoną.",
       "score-first-choose": "Pasirink, kuris objektas skaičiuojamas pirmas",
       "score-first-player-must-choose": "Žaidėjas turi pasirinkti, kuris objektas skaičiuojamas pirmas",
       "shepherd-placement": "Aviganio padėjimas",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Ringmeisteris",
       "robber": "Vagių Baronas",
+      "royal-privileges": "Karališkosios privilegijos",
       "shepherd": "Aviganis",
       "small-follower": "Mažasis Miplas",
       "tower": "Bokštas",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "Šį ėjimą Miplas jau išpirktas — tik vienas per ėjimą",
       "can": "Išpirkti už 3 taškus",
+      "exchange-pending": "Pirmiausia pasirinkite, kuris jūsų Miplas bus iškeistas į sugautąjį",
       "not-enough-points": "Nepakanka taškų išpirkai — reikia 3 taškų",
       "not-their-action": "Paimtas į nelaisvę — jo savininkas gali jį išpirkti už 3 taškus savo ėjimo metu"
     },
@@ -596,6 +601,13 @@
       "majority": "dauguma",
       "no-majority": "nėra daugumos",
       "payment": "išmoka",
+      "royal-privilege-band-both-ways": "juosta į abi puses",
+      "royal-privilege-band-one-way": "juosta į vieną pusę",
+      "royal-privilege-corner": "kampas",
+      "royal-privilege-cross": "kryžius",
+      "royal-privilege-placed": "žetonas padėtas",
+      "royal-privilege-quadrant": "ketvirtis",
+      "royal-privilege-whole-board": "visa lenta",
       "turn-start": "prasideda ėjimas"
     },
     "tile-pack-dialog": {

@@ -964,6 +964,21 @@
     "value": "Išpirka sumokėta",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Padėkite Karališkosios privilegijos žetoną iš taškų langelio {place} užverstą šalia kortelių",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Žaidėjas turi padėti Karališkosios privilegijos žetoną",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Ši kortelė atverčia Karališkosios privilegijos žetoną.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Pasirink, kuris objektas skaičiuojamas pirmas",
@@ -1159,6 +1174,11 @@
     "value": "Išankstinis traukimas",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Karališkosios privilegijos",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Gavo Miplą",
@@ -1324,6 +1344,11 @@
     "value": "Išpirkti už 3 taškus",
     "source": "manual"
   },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Pirmiausia pasirinkite, kuris jūsų Miplas bus iškeistas į sugautąjį",
+    "source": "manual"
+  },
   "game.ransom.not-enough-points": {
     "en": "Not enough points to buy back — 3 points are needed",
     "value": "Nepakanka taškų išpirkai — reikia 3 taškų",
@@ -1447,6 +1472,41 @@
   "game.scoring.payment": {
     "en": "payment",
     "value": "išmoka",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "juosta į abi puses",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "juosta į vieną pusę",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "kampas",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "kryžius",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "žetonas padėtas",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "ketvirtis",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "visa lenta",
     "source": "manual"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

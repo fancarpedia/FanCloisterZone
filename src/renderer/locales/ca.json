@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1-ai",
+  "@version": "0.15.3-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "El jugador pot col·locar una abadia",
       "player-must-place-the-tile": "El jugador ha de col·locar la peça",
       "ransom-paid": "Rescat pagat",
+      "royal-privilege-place": "Col·loca la fitxa de Privilegi Reial de la casella {place} del marcador cap per avall al costat de les peces",
+      "royal-privilege-player-must-place": "El jugador ha de col·locar una fitxa de Privilegi Reial",
+      "royal-privilege-reveal": "Aquesta peça gira una fitxa de Privilegi Reial.",
       "score-first-choose": "Trieu quin element es puntua primer",
       "score-first-player-must-choose": "El jugador ha de triar quin element es puntua primer",
       "shepherd-placement": "Col·locació del pastor",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Mestre de cerimònies",
       "robber": "Lladre",
+      "royal-privileges": "Privilegis Reials",
       "shepherd": "Pastor",
       "small-follower": "Seguidor petit",
       "tower": "Torre",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "Ja s'ha rescatat un seguidor aquest torn — només un per torn",
       "can": "Rescata'l per 3 punts",
+      "exchange-pending": "Primer tria quin dels teus seguidors s’intercanvia pel capturat",
       "not-enough-points": "No tens prou punts per rescatar-lo — calen 3 punts",
       "not-their-action": "Capturat — el seu propietari el pot rescatar per 3 punts al seu torn"
     },
@@ -596,6 +601,13 @@
       "majority": "majoria",
       "no-majority": "sense majoria",
       "payment": "pagament",
+      "royal-privilege-band-both-ways": "franja en ambdues direccions",
+      "royal-privilege-band-one-way": "franja en una direcció",
+      "royal-privilege-corner": "cantonada",
+      "royal-privilege-cross": "creu",
+      "royal-privilege-placed": "fitxa col·locada",
+      "royal-privilege-quadrant": "quadrant",
+      "royal-privilege-whole-board": "tot el tauler",
       "turn-start": "inici del torn"
     },
     "tile-pack-dialog": {

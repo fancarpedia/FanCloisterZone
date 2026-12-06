@@ -2859,6 +2859,21 @@
     "value": "Викуп сплачено",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Розмістіть жетон королівського привілею з поділки {place} шкали очок сорочкою догори поруч із плитками",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Гравець мусить розмістити жетон королівського привілею",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Ця плитка перевертає жетон королівського привілею.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Виберіть, який об’єкт підрахувати першим",
@@ -3267,6 +3282,11 @@
   "game.element.robber": {
     "en": "Robber Barron",
     "value": "Барон-розбійник",
+    "source": "manual"
+  },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Королівські привілеї",
     "source": "manual"
   },
   "game.element.shepherd": {
@@ -3794,6 +3814,11 @@
     "value": "Викупити за 3 очки",
     "source": "manual"
   },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Спершу виберіть, якого з ваших підданців обміняти на полоненого",
+    "source": "manual"
+  },
   "game.ransom.not-enough-points": {
     "en": "Not enough points to buy back — 3 points are needed",
     "value": "Недостатньо очок для викупу — потрібно 3 очки",
@@ -3947,6 +3972,41 @@
   "game.scoring.payment": {
     "en": "payment",
     "value": "виплата",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "смуга в обидва боки",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "смуга в один бік",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "кут",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "хрест",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "жетон розміщено",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "чверть",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "усе поле",
     "source": "manual"
   },
   "game.scoring.turn-start": {

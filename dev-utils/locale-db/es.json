@@ -804,6 +804,21 @@
     "value": "Rescate pagado",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Coloque la ficha de Privilegio Real de la casilla {place} del marcador boca abajo junto a las losetas",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Jugador debe colocar una ficha de Privilegio Real",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Esta loseta da la vuelta a una ficha de Privilegio Real.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Elige qué zona se puntúa primero",
@@ -989,6 +1004,11 @@
     "value": "Robo previo",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Privilegios Reales",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Ha ganado un seguidor",
@@ -1144,6 +1164,11 @@
     "value": "Rescatar por 3 puntos",
     "source": "manual"
   },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Primero elija cuál de sus seguidores se intercambia por el capturado",
+    "source": "manual"
+  },
   "game.ransom.not-enough-points": {
     "en": "Not enough points to buy back — 3 points are needed",
     "value": "No hay puntos suficientes para el rescate — se necesitan 3 puntos",
@@ -1267,6 +1292,41 @@
   "game.scoring.payment": {
     "en": "payment",
     "value": "pago",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "franja en ambos sentidos",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "franja en un sentido",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "esquina",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "cruz",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "ficha colocada",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "cuadrante",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "todo el tablero",
     "source": "manual"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

@@ -694,6 +694,21 @@
     "value": "Rescat pagat",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Col·loca la fitxa de Privilegi Reial de la casella {place} del marcador cap per avall al costat de les peces",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "El jugador ha de col·locar una fitxa de Privilegi Reial",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Aquesta peça gira una fitxa de Privilegi Reial.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Trieu quin element es puntua primer",
@@ -874,6 +889,11 @@
     "value": "Agafada prèvia",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Privilegis Reials",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Ha obtingut un seguidor",
@@ -1034,6 +1054,11 @@
     "value": "Rescata'l per 3 punts",
     "source": "manual"
   },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Primer tria quin dels teus seguidors s’intercanvia pel capturat",
+    "source": "manual"
+  },
   "game.ransom.not-enough-points": {
     "en": "Not enough points to buy back — 3 points are needed",
     "value": "No tens prou punts per rescatar-lo — calen 3 punts",
@@ -1142,6 +1167,41 @@
   "game.scoring.item-wolf": {
     "en": "Wolf",
     "value": "Llop",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "franja en ambdues direccions",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "franja en una direcció",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "cantonada",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "creu",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "fitxa col·locada",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "quadrant",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "tot el tauler",
     "source": "manual"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

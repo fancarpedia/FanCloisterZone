@@ -804,6 +804,21 @@
     "value": "Losgeld betaald",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Leg de Koninklijk-privilegefiche van scorevak {place} gedekt naast de tegels",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Speler moet een Koninklijk-privilegefiche leggen",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Deze tegel draait een Koninklijk-privilegefiche om.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Kies welk project als eerste wordt gewaardeerd",
@@ -989,6 +1004,11 @@
     "value": "Voorafgaand pakken",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Koninklijke privileges",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Heeft een meeple gekregen",
@@ -1144,6 +1164,11 @@
     "value": "Vrijkopen voor 3 punten",
     "source": "manual"
   },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Kies eerst welke van je meeples tegen de gevangene wordt geruild",
+    "source": "manual"
+  },
   "game.ransom.not-enough-points": {
     "en": "Not enough points to buy back — 3 points are needed",
     "value": "Niet genoeg punten om vrij te kopen — er zijn 3 punten nodig",
@@ -1267,6 +1292,41 @@
   "game.scoring.payment": {
     "en": "payment",
     "value": "betaling",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "strook in beide richtingen",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "strook in één richting",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "hoek",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "kruis",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "fiche gelegd",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "kwadrant",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "hele speelveld",
     "source": "manual"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

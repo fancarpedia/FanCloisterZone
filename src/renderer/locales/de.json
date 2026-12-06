@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.1-ai",
+  "@version": "0.15.3-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -352,6 +352,9 @@
       "player-may-place-an-abbey": "Der Spieler darf eine Abtei einsetzen",
       "player-must-place-the-tile": "Der Spieler muss das Plättchen legen",
       "ransom-paid": "Lösegeld bezahlt",
+      "royal-privilege-place": "Lege den Königsprivileg-Marker vom Wertungsfeld {place} verdeckt neben die Plättchen",
+      "royal-privilege-player-must-place": "Der Spieler muss einen Königsprivileg-Marker legen",
+      "royal-privilege-reveal": "Dieses Plättchen deckt einen Königsprivileg-Marker auf.",
       "score-first-choose": "Wähle, welches Gebiet zuerst gewertet wird",
       "score-first-player-must-choose": "Der Spieler muss wählen, welches Gebiet zuerst gewertet wird",
       "shepherd-placement": "Platzierung des Schäfers",
@@ -441,6 +444,7 @@
       "pre-draw-move": 1,
       "ringmaster": "Zirkusdirektor",
       "robber": "Raubritter-Karte",
+      "royal-privileges": "Königliche Privilegien",
       "shepherd": "Schäfer",
       "small-follower": "Kleiner Meeple",
       "tower": "Turm",
@@ -561,6 +565,7 @@
     "ransom": {
       "already-paid": "In diesem Zug wurde schon ein Meeple freigekauft — nur einer pro Zug",
       "can": "Für 3 Punkte freikaufen",
+      "exchange-pending": "Wähle zuerst, welcher deiner Meeple gegen den gefangenen ausgetauscht wird",
       "not-enough-points": "Nicht genug Punkte zum Freikaufen — 3 Punkte sind nötig",
       "not-their-action": "Gefangen — sein Besitzer kann ihn in seinem Zug für 3 Punkte freikaufen"
     },
@@ -596,6 +601,13 @@
       "majority": "Mehrheit",
       "no-majority": "keine Mehrheit",
       "payment": "Zahlung",
+      "royal-privilege-band-both-ways": "Streifen in beide Richtungen",
+      "royal-privilege-band-one-way": "Streifen in eine Richtung",
+      "royal-privilege-corner": "Ecke",
+      "royal-privilege-cross": "Kreuz",
+      "royal-privilege-placed": "Marker gelegt",
+      "royal-privilege-quadrant": "Quadrant",
+      "royal-privilege-whole-board": "ganze Auslage",
       "turn-start": "Beginn des Zugs"
     },
     "tile-pack-dialog": {

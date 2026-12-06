@@ -1,0 +1,13 @@
+{
+  "game.action.royal-privilege-place": "Postavi žeton kraljevega privilegija s polja {place} točkovne lestvice s hrbtno stranjo navzgor ob ploščice",
+  "game.action.royal-privilege-player-must-place": "Igralec mora postaviti žeton kraljevega privilegija",
+  "game.action.royal-privilege-reveal": "Ta ploščica obrne žeton kraljevega privilegija.",
+  "game.element.royal-privileges": "Kraljevi privilegiji",
+  "game.scoring.royal-privilege-band-both-ways": "pas v obe smeri",
+  "game.scoring.royal-privilege-band-one-way": "pas v eno smer",
+  "game.scoring.royal-privilege-corner": "kot",
+  "game.scoring.royal-privilege-cross": "križ",
+  "game.scoring.royal-privilege-placed": "žeton postavljen",
+  "game.scoring.royal-privilege-quadrant": "kvadrant",
+  "game.scoring.royal-privilege-whole-board": "celotna plošča"
+}
