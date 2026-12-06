@@ -29,13 +29,6 @@
     "why": "memory was made from different English",
     "value": ""
   },
-  "game.element.small-follower": {
-    "kind": "outdated",
-    "en": "Standard Meeple",
-    "stale": "Normálny spoločník",
-    "why": "not in memory",
-    "value": ""
-  },
   "game.event.double-turn-builder": {
     "kind": "untranslated",
     "en": "2nd turn: extended a feature with the builder",

@@ -728,12 +728,6 @@
       "en": "{figure} moving here"
     },
     {
-      "keyPath": "game.element.small-follower",
-      "kind": "outdated",
-      "en": "Standard Meeple",
-      "stale": "Normálny spoločník"
-    },
-    {
       "keyPath": "game.event.double-turn-builder",
       "kind": "untranslated",
       "en": "2nd turn: extended a feature with the builder"
