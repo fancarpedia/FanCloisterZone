@@ -1,0 +1,288 @@
+{
+  "ca": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "cs": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "de": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "es": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "fr": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "lt": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "nl": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "pl": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "ro": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "ru": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "sk": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "sl": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ],
+  "uk": [
+    {
+      "keyPath": "dev.no-placed-tiles",
+      "kind": "untranslated",
+      "en": "No tile has been placed yet"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement",
+      "kind": "untranslated",
+      "en": "Step back to tile placement"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-hint",
+      "kind": "untranslated",
+      "en": "Pick a placed tile: the game reopens with it as the last move"
+    },
+    {
+      "keyPath": "dev.step-back-to-tile-placement-in-save",
+      "kind": "untranslated",
+      "en": "Step Back to Tile Placement in Save"
+    }
+  ]
+}

@@ -257,6 +257,8 @@ export const state = () => ({
   tileRotation: null,
   initialRandom: null,
   gameMessages: null,
+  // dev "Step Back to Tile Placement in Save": the action panel lists the placed tiles to pick from
+  stepBackPicker: false,
   gameAnnotations: {},
   testScenario: null,
   testScenarioResult: null,
@@ -265,6 +267,10 @@ export const state = () => ({
 })
 
 export const mutations = {
+  stepBackPicker (state, value) {
+    state.stepBackPicker = !!value
+  },
+
   clear (state) {
     state.tileRotation = null
     state.id = null
@@ -301,6 +307,7 @@ export const mutations = {
     state.undo = false
     state.initialRandom = null
     state.gameMessages = null
+    state.stepBackPicker = false
     state.gameAnnotations = {}
     state.testScenario = null
     state.testScenarioResult = null
@@ -493,6 +500,23 @@ export const mutations = {
 }
 
 export const getters = {
+  // Dev "Step Back to Tile Placement in Save": every tile placement recorded in the game history,
+  // newest first, with the index of its message — picking one keeps the history up to and
+  // including that message. Read from the moves themselves (PLACE_TILE, PLACE_PREDRAWN), so no
+  // engine help is needed to tell which message placed which tile.
+  placedTileMessages: state => (state.gameMessages || [])
+    .map((msg, index) => ({ msg, index }))
+    .filter(({ msg }) => msg && (msg.type === 'PLACE_TILE' || msg.type === 'PLACE_PREDRAWN') &&
+      msg.payload && msg.payload.tileId && msg.payload.position)
+    .map(({ msg, index }) => ({
+      index,
+      tileId: msg.payload.tileId,
+      position: msg.payload.position,
+      rotation: parseInt(String(msg.payload.rotation || 'R0').slice(1), 10) || 0,
+      player: msg.player
+    }))
+    .reverse(),
+
   // Turn-based proposal (game option turnBasedProposal: { status: 'open' | 'accepted' | 'declined',
   // clientId, name, accepted: [clientIds], declinedBy }), or null
   turnBasedProposal: state => state.setup?.options?.turnBasedProposal || null,
@@ -737,6 +761,25 @@ export const actions = {
     // In place (a local game, or no separate windows, e.g. the web build). Close the running game
     // first, quietly: starting the new server while the old game's connection is still open makes
     // that connection drop, which reads as a lost game and sends the window home.
+    await dispatch('close', { redirect: false })
+    return dispatch('load', { saved: content, forceLocal: online })
+  },
+
+  // Dev: like stepBack, but back to a chosen message — the history is kept up to and including
+  // message `index` (the tile placement picked in the action panel), so that move is the last one
+  // of the reloaded game. Opened the same way as stepBack.
+  async stepBackTo ({ state, commit, dispatch, rootState }, index) {
+    commit('stepBackPicker', false)
+    if (!state.id || !state.gameMessages || index < 0 || index >= state.gameMessages.length) return
+    const online = rootState.networking.connectionType === 'online'
+    const content = generateSaveContent(state, false)
+    content.replay = content.replay.slice(0, index + 1)
+    const last = content.replay[content.replay.length - 1]
+    content.clock = last && last.clock ? last.clock : 0
+    console.log(`%c dev %c step back to message ${index + 1}: ${state.gameMessages.length} -> ${content.replay.length} messages`, 'color: #888', '')
+    if (online && this._vm.$windows && this._vm.$windows.openGame({ kind: 'load', payload: { saved: content, forceLocal: true } }, { force: true })) {
+      return
+    }
     await dispatch('close', { redirect: false })
     return dispatch('load', { saved: content, forceLocal: online })
   },
