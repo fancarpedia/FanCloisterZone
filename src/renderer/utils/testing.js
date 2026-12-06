@@ -1,5 +1,7 @@
 import isNil from 'lodash/isNil'
 
+import { ransomStatusOf } from '@/utils/ransom'
+
 const findPlayerIndex = (state, name) => {
   return state.players.findIndex(p => p.name === name)
 }
@@ -836,6 +838,63 @@ class SelectPrisonerToExchangeOptionsAssert {
   }
 }
 
+// -------------------- Prisoners Assert --------------------
+// Tower: the followers a player holds in their prison (their aside panel), from the engine's
+// players[i].captured — grouped by type and owner, the id is the first of the group:
+//   "Betty holds prisoners: {0.small.1,SmallFollower}; {0.phantom.1,Phantom}"
+//   "Betty holds prisoners: {0.small.1,SmallFollower,x2}"      (two of that type)
+//   "John holds prisoners: none"
+// The order does not matter; the list must match exactly.
+const prisonerKey = c => `{${c.id},${c.type}${c.count > 1 ? ',x' + c.count : ''}}`
+
+export const describePrisoners = captured => {
+  const keys = (captured || []).map(prisonerKey).sort()
+  return keys.length ? keys.join('; ') : 'none'
+}
+
+class PrisonersAssert {
+  constructor (state) {
+    this.REGEXP = /^(\w+) holds prisoners: (.*)$/
+    this.state = state
+  }
+
+  verify (assertion) {
+    const m = this.REGEXP.exec(assertion)
+    if (!m) return
+    const player = (this.state.players || [])[findPlayerIndex(this.state, m[1])]
+    if (!player) return { result: false, error: `PrisonersAssert: no player ${m[1]}` }
+    const body = m[2].trim()
+    const expected = body.toLowerCase() === 'none' ? [] : (body.match(/\{[^}]*\}/g) || []).map(s => s.replace(/\s+/g, '')).sort()
+    const actual = (player.captured || []).map(prisonerKey).sort()
+    const ok = expected.length === actual.length && expected.every((v, i) => v === actual[i])
+    return ok ? { result: true } : { result: false, error: `PrisonersAssert: ${m[1]} holds ${describePrisoners(player.captured)}` }
+  }
+}
+
+// -------------------- Ransom Assert --------------------
+// Tower: may the player buy a captured follower back right now (the ransom click in the aside)?
+//   "Ransom: Ariel can pay"
+//   "Ransom: Ariel cannot pay (already-paid)"   — or not-enough-points / not-their-action
+// Rules only (ransomStatusOf), without the app's seat check.
+class RansomAssert {
+  constructor (state) {
+    this.REGEXP = /^Ransom: (\w+) (can pay|cannot pay \(([\w-]+)\))$/
+    this.state = state
+  }
+
+  verify (assertion) {
+    const m = this.REGEXP.exec(assertion)
+    if (!m) return
+    const idx = findPlayerIndex(this.state, m[1])
+    if (idx < 0) return { result: false, error: `RansomAssert: no player ${m[1]}` }
+    const expected = m[3] || 'can'
+    const actual = ransomStatusOf(this.state, idx)
+    return actual === expected
+      ? { result: true }
+      : { result: false, error: `RansomAssert: ${m[1]} ${actual === 'can' ? 'can pay' : 'cannot pay (' + actual + ')'}` }
+  }
+}
+
 // -------------------- Main verification function --------------------
 // -------------------- Rejected Assert --------------------
 // "Rejected: <tileId> <message>" — the engine REFUSED a recorded move, and the test expects it
@@ -933,6 +992,8 @@ export function verifyScenario(state, { description, assertions }) {
     new TowerPiecePlacementOptionsAssert(state),
     new CaptureFollowerOptionsAssert(state),
     new SelectPrisonerToExchangeOptionsAssert(state),
+    new PrisonersAssert(state),
+    new RansomAssert(state),
     new TilePackAssert(state),
     new MeepleSupplyAssert(state),
     new RejectedAssert(state)
