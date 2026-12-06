@@ -1,4 +1,10 @@
 {
+  "dev.disagreement-resolved": {
+    "kind": "untranslated",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "why": "memory was made from different English",
+    "value": ""
+  },
   "dev.no-placed-tiles": {
     "kind": "untranslated",
     "en": "No tile has been placed yet",

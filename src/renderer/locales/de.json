@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.6-ai",
+  "@version": "0.15.7-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -143,7 +143,7 @@
     "continue-game": "Spiel fortsetzen",
     "dev": "Dev",
     "dump-hosted-game-server-state": "Dump Hosted Game Server State",
-    "disagreement-resolved": "OK — die Engine stimmt jetzt zu: Test aus disagrees/ verschieben",
+    "disagreement-resolved": "OK — the engine agrees now: move the test out of disagrees",
     "edition": "Edition",
     "expected-fail": "Erwarteter Fehlschlag (Engine weicht ab)",
     "game-created-in-development-mode": "Spiel in Entwicklungs-Modus",

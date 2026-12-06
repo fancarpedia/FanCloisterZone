@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.6-ai",
+  "@version": "0.15.7-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -143,7 +143,7 @@
     "continue-game": "Продовжити гру",
     "dev": "Розробка",
     "dump-hosted-game-server-state": "Вивантажити стан сервера гри",
-    "disagreement-resolved": "OK — тепер рушій погоджується: перенесіть тест із disagrees/",
+    "disagreement-resolved": "OK — the engine agrees now: move the test out of disagrees",
     "edition": "Видання",
     "expected-fail": "Очікувана невдача (рушій не погоджується)",
     "game-created-in-development-mode": "Гра в режимі розробки",

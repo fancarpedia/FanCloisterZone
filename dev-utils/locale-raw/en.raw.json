@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.6",
+  "@version": "0.15.7",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -143,7 +143,7 @@
     "continue-game": "Continue game",
     "dev": "Dev",
     "dump-hosted-game-server-state": "Dump Hosted Game Server State",
-    "disagreement-resolved": "OK — the engine agrees now: move the test out of disagrees/",
+    "disagreement-resolved": "OK — the engine agrees now: move the test out of disagrees",
     "edition": "Edition",
     "expected-fail": "Expected fail (engine disagrees)",
     "game-created-in-development-mode": "Game in Development mode",

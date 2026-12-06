@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.6-ai",
+  "@version": "0.15.7-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -143,7 +143,7 @@
     "continue-game": "Continuar la partida",
     "dev": "Desarrollo",
     "dump-hosted-game-server-state": "Volcar Estado del Servidor de Juegos Alojado",
-    "disagreement-resolved": "OK — el motor ya está de acuerdo: saca la prueba de disagrees/",
+    "disagreement-resolved": "OK — the engine agrees now: move the test out of disagrees",
     "edition": "Edición",
     "expected-fail": "Fallo esperado (el motor no está de acuerdo)",
     "game-created-in-development-mode": "Partida en modo Desarrollo",

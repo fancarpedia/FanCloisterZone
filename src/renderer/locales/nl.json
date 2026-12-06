@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.6-ai",
+  "@version": "0.15.7-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -143,7 +143,7 @@
     "continue-game": "Spel voortzetten",
     "dev": "Ontw",
     "dump-hosted-game-server-state": "Spelserver-toestand dumpen",
-    "disagreement-resolved": "OK — de engine is het nu eens: verplaats de test uit disagrees/",
+    "disagreement-resolved": "OK — the engine agrees now: move the test out of disagrees",
     "edition": "Editie",
     "expected-fail": "Verwachte mislukking (engine is het oneens)",
     "game-created-in-development-mode": "Spel in ontwikkelstand",

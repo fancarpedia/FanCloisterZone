@@ -143,7 +143,7 @@
     "continue-game": "<span lang="en" dir="ltr" class="mw-content-ltr">Continue game</span>",
     "dev": "Dev",
     "dump-hosted-game-server-state": "Дамп состояния игрового сервера",
-    "disagreement-resolved": "<span lang="en" dir="ltr" class="mw-content-ltr">OK — the engine agrees now: move the test out of disagrees/</span>",
+    "disagreement-resolved": "<span lang="en" dir="ltr" class="mw-content-ltr">OK — the engine agrees now: move the test out of disagrees</span>",
     "edition": "Издание",
     "expected-fail": "<span lang="en" dir="ltr" class="mw-content-ltr">Expected fail (engine disagrees)</span>",
     "game-created-in-development-mode": "Игра в режиме разработки",

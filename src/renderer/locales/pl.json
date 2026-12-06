@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.6-ai",
+  "@version": "0.15.7-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -143,7 +143,7 @@
     "continue-game": "Kontynuuj grę",
     "dev": "Dev",
     "dump-hosted-game-server-state": "Zrzuć Stan Serwera Hostowanych Gier",
-    "disagreement-resolved": "OK — silnik się teraz zgadza: przenieś test z disagrees/",
+    "disagreement-resolved": "OK — the engine agrees now: move the test out of disagrees",
     "edition": "Edycja",
     "expected-fail": "Oczekiwany błąd (silnik się nie zgadza)",
     "game-created-in-development-mode": "Gra w trybie deweloperskim",

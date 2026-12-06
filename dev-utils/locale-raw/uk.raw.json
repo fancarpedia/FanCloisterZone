@@ -143,7 +143,7 @@
     "continue-game": "<span lang="en" dir="ltr" class="mw-content-ltr">Continue game</span>",
     "dev": "<span lang="en" dir="ltr" class="mw-content-ltr">Dev</span>",
     "dump-hosted-game-server-state": "<span lang="en" dir="ltr" class="mw-content-ltr">Dump Hosted Game Server State</span>",
-    "disagreement-resolved": "<span lang="en" dir="ltr" class="mw-content-ltr">OK — the engine agrees now: move the test out of disagrees/</span>",
+    "disagreement-resolved": "<span lang="en" dir="ltr" class="mw-content-ltr">OK — the engine agrees now: move the test out of disagrees</span>",
     "edition": "<span lang="en" dir="ltr" class="mw-content-ltr">Edition</span>",
     "expected-fail": "<span lang="en" dir="ltr" class="mw-content-ltr">Expected fail (engine disagrees)</span>",
     "game-created-in-development-mode": "<span lang="en" dir="ltr" class="mw-content-ltr">Game in Development mode</span>",

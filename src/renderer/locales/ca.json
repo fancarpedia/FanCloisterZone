@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.6-ai",
+  "@version": "0.15.7-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -143,7 +143,7 @@
     "continue-game": "Continua la partida",
     "dev": "Desenvolupament",
     "dump-hosted-game-server-state": "Bolca l'estat del servidor de la partida de l'amfitrió",
-    "disagreement-resolved": "OK — ara el motor hi està d'acord: treu la prova de disagrees/",
+    "disagreement-resolved": "OK — the engine agrees now: move the test out of disagrees",
     "edition": "Edició",
     "expected-fail": "Error esperat (el motor no hi està d'acord)",
     "game-created-in-development-mode": "Joc en mode de desenvolupament",

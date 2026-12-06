@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.6-ai",
+  "@version": "0.15.7-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -143,7 +143,7 @@
     "continue-game": "Tęsti žaidimą",
     "dev": "Kūrimas",
     "dump-hosted-game-server-state": "Išmesti pradįto žaidimų serverio būseną",
-    "disagreement-resolved": "Gerai — variklis dabar sutinka: perkelkite testą iš disagrees/",
+    "disagreement-resolved": "OK — the engine agrees now: move the test out of disagrees",
     "edition": "Leidimas",
     "expected-fail": "Laukiama nesėkmė (variklis nesutinka)",
     "game-created-in-development-mode": "Žaidimas kūrimo režimu",

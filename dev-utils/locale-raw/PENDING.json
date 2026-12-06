@@ -1,6 +1,11 @@
 {
   "ca": [
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
+    {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",
       "en": "No tile has been placed yet"
@@ -78,6 +83,11 @@
     }
   ],
   "cs": [
+    {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
     {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",
@@ -157,6 +167,11 @@
   ],
   "de": [
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
+    {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",
       "en": "No tile has been placed yet"
@@ -234,6 +249,11 @@
     }
   ],
   "es": [
+    {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
     {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",
@@ -313,6 +333,11 @@
   ],
   "fr": [
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
+    {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",
       "en": "No tile has been placed yet"
@@ -390,6 +415,11 @@
     }
   ],
   "lt": [
+    {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
     {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",
@@ -469,6 +499,11 @@
   ],
   "nl": [
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
+    {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",
       "en": "No tile has been placed yet"
@@ -546,6 +581,11 @@
     }
   ],
   "pl": [
+    {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
     {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",
@@ -625,6 +665,11 @@
   ],
   "ru": [
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
+    {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",
       "en": "No tile has been placed yet"
@@ -703,6 +748,11 @@
   ],
   "sk": [
     {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
+    {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",
       "en": "No tile has been placed yet"
@@ -774,6 +824,11 @@
     }
   ],
   "sl": [
+    {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
     {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",
@@ -852,6 +907,11 @@
     }
   ],
   "uk": [
+    {
+      "keyPath": "dev.disagreement-resolved",
+      "kind": "untranslated",
+      "en": "OK — the engine agrees now: move the test out of disagrees"
+    },
     {
       "keyPath": "dev.no-placed-tiles",
       "kind": "untranslated",

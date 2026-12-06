@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.6-ai",
+  "@version": "0.15.7-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -143,7 +143,7 @@
     "continue-game": "Nadaljuj igro",
     "dev": "Razvoj",
     "dump-hosted-game-server-state": "Izpiši stanje gostovanega strežnika igre",
-    "disagreement-resolved": "V redu — pogon se zdaj strinja: premaknite test iz disagrees/",
+    "disagreement-resolved": "OK — the engine agrees now: move the test out of disagrees",
     "edition": "Izdaja",
     "expected-fail": "Pričakovan neuspeh (pogon se ne strinja)",
     "game-created-in-development-mode": "Igra v načinu razvoja",
