@@ -622,7 +622,8 @@
       "royal-privilege-placed": "žeton umístěn",
       "royal-privilege-quadrant": "kvadrant",
       "royal-privilege-whole-board": "celá plocha",
-      "turn-start": "otočit startovní kartičku"
+      "turn-start": "otočit startovní kartičku",
+      "shared-mechanics": "By shared mechanics"
     },
     "tile-pack-dialog": {
       "disabled-show-remaining": "Turnajový režim: kartičky hry se nezobrazují.",

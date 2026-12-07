@@ -622,8 +622,8 @@
       "royal-privilege-placed": "token placed",
       "royal-privilege-quadrant": "quadrant",
       "royal-privilege-whole-board": "whole board",
-      "shared-mechanics": "By shared mechanics",
-      "turn-start": "turn start"
+      "turn-start": "turn start",
+      "shared-mechanics": "By shared mechanics"
     },
     "tile-pack-dialog": {
       "disabled-show-remaining": "Tournament mode: the tiles of the game are not shown.",

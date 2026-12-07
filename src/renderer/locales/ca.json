@@ -622,7 +622,8 @@
       "royal-privilege-placed": "fitxa col·locada",
       "royal-privilege-quadrant": "quadrant",
       "royal-privilege-whole-board": "tot el tauler",
-      "turn-start": "inici del torn"
+      "turn-start": "inici del torn",
+      "shared-mechanics": "By shared mechanics"
     },
     "tile-pack-dialog": {
       "disabled-show-remaining": "Mode torneig: les peces de la partida no es mostren.",
