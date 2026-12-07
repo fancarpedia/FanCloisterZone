@@ -422,7 +422,11 @@ export const mutations = {
 }
 
 export const actions = {
-  async startServer ({ state, commit, dispatch }, game) {
+  // Resolves { ok: true } once connected (or, online, once CREATE_GAME is sent), or
+  // { ok: false, error } when the embedded server could not be started / connected to — so a
+  // caller that goes on with the game (game/load → game/start) can stop instead of sending to a
+  // dead connection and waiting forever. Never rejects: gameSetup's createGame does not await it.
+  async startServer ({ state, commit, dispatch, rootState }, game) {
     // `game.local` forces the embedded server (used for test-scenario replay), which must run
     // locally even when this window happens to be connected to the online server.
     if (state.connectionType === 'online' && !game.local) {
@@ -436,6 +440,7 @@ export const actions = {
 		  gameAnnotations: game.gameAnnotations || null
         }
       })
+      return { ok: true }
     } else {
       const { $server, $connection } = this._vm
       // Drop the online socket first (detaching its handlers) so the direct connection below
@@ -454,13 +459,21 @@ export const actions = {
         game = { ...game, setup: { ...game.setup, elements: { ...game.setup.elements } } }
         delete game.setup.elements['pre-draw']
       }
-      const { port } = await $server.start(game)
       try {
+        const { port } = await $server.start(game)
         // Connect to the per-window embedded server on the port it was assigned.
         await dispatch('connect', { host: 'localhost:' + port, connectionType: 'direct' })
+        return { ok: true }
       } catch (err) {
         console.error(err)
-        commit('errorMessage', { title: 'Engine error', content: err.message || err + '' }, { root: true })
+        // a WebSocket CloseEvent has no message — say what happened instead of "[object CloseEvent]"
+        const error = !err ? 'Unable to start the local game server'
+          : typeof err === 'string' ? err : connectExceptionToMessage(err)
+        // the Test Runner records it as the test's result (game/load rejects) — no dialog per test
+        if (!rootState.runningTests) {
+          commit('errorMessage', { title: 'Engine error', content: error }, { root: true })
+        }
+        return { ok: false, error }
       }
     }
   },

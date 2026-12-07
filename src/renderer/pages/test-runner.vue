@@ -147,6 +147,11 @@
         </template>
       </v-simple-table>
     </v-container>
+
+    <!-- reading the tests folder (it can take a while for a big one): a big spinner mid-page -->
+    <div v-if="loadingTests" class="tests-loading">
+      <v-progress-circular indeterminate :size="96" :width="8" color="primary" />
+    </div>
   </div>
 </template>
 
@@ -159,6 +164,13 @@ import { Expansion } from '@/models/expansions'
 import ExpansionSymbol from '@/components/ExpansionSymbol'
 import { elementLocaleId } from '@/models/elements'
 
+// A test that has not reported its result by then failed (an engine that stopped answering, a lost
+// connection): the runner records it and goes on instead of waiting forever. Well above the
+// engine's own 120 s replay limit (store/game.js handleStartMessage).
+const TEST_TIMEOUT_MS = 180000
+// How long the check that a remote engine (settings.enginePath host:port) is listening may take
+const ENGINE_PROBE_TIMEOUT_MS = 3000
+
 export default {
   components: {
     ExpansionSymbol
@@ -170,7 +182,11 @@ export default {
       isRunningAll: false,
       stopRunning: false,
       runningPromise: null,
+      // the test being run now: { finish } — Stop / Close end it at once (see abortCurrentRun)
+      currentRun: null,
       closing: false,
+      // reading the tests folder: the spinner in the middle of the page
+      loadingTests: false,
       tests: [],
       selectedExpansions: [],
       nameFilter: '',
@@ -238,8 +254,9 @@ export default {
     // Re-scan when the engine-tests folder setting changes while the runner stays open
     // (e.g. it started empty/invalid and the user pointed it at a real folder).
     '$store.state.settings.testRunnerFolder': async function () {
-      if (this.isRunningAll) {
+      if (this.isRunningAll || this.currentRun) {
         this.stopRunning = true
+        this.abortCurrentRun()
         try {
           await this.runningPromise
         } catch (e) { /* ignore, we're reloading */ }
@@ -249,12 +266,26 @@ export default {
   },
 
   beforeDestroy() {
+    this.stopRunning = true
+    this.abortCurrentRun()
     this.$store.commit('runningTests', false)
     this.stopTimer()
   },
 
   methods: {
     async loadTests () {
+      // a newer scan (the folder setting changed meanwhile) wins: only it ends the spinner and
+      // replaces the list
+      const scan = (this.loadingScan = (this.loadingScan || 0) + 1)
+      this.loadingTests = true
+      try {
+        await this.scanTests(scan)
+      } finally {
+        if (scan === this.loadingScan) this.loadingTests = false
+      }
+    },
+
+    async scanTests (scan) {
       const testFolder = path.normalize(
         this.$store.state.settings?.testRunnerFolder || 'engine-tests'
       )
@@ -333,11 +364,11 @@ export default {
         const realPath = await fs.promises.realpath('.')
         const testFolderPath = path.join(realPath, testFolder)
         console.log(`Test folder ${testFolderPath} does not exist`, e.message)
-        this.tests = []
+        if (scan === this.loadingScan) this.tests = []
         return
       }
 
-      this.tests = tests
+      if (scan === this.loadingScan) this.tests = tests
     },
 
     startTimer () {
@@ -389,16 +420,22 @@ export default {
     async run(test, idx) {
       if (test.disabled) return
       const globalIdx = this.tests.indexOf(test)
+      // one test at a time: a Run click while another test (or the batch) runs is ignored
+      if (this.currentRun || this.isRunningAll) return
       Vue.set(this.tests, globalIdx, omit(test, ['result']))
       const result = await this.runTest(test.file)
-      Vue.set(this.tests, globalIdx, { ...test, result })
+      // stopped before it finished: no result, the test shows as not run
+      Vue.set(this.tests, globalIdx, result.aborted ? omit(test, ['result']) : { ...test, result })
     },
 
     toggleRunAll() {
       if (!this.isRunningAll) {
+        if (this.currentRun) return
         this.runningPromise = this.runAll()
       } else {
+        // stop now — also the test being run (it may be waiting for an engine that never answers)
         this.stopRunning = true
+        this.abortCurrentRun()
       }
     },
 
@@ -407,24 +444,63 @@ export default {
       this.stopRunning = false
       this.startTimer()
 
-      for (let idx = 0; idx < this.filteredTests.length; idx++) {
-        const test = this.filteredTests[idx]
-        if (this.stopRunning) break
-        if (test.disabled || test.result || test.knownDisagreement) continue
-        const globalIdx = this.tests.indexOf(test)
-        const result = await this.runTest(test.file)
-        Vue.set(this.tests, globalIdx, { ...test, result })
+      try {
+        for (let idx = 0; idx < this.filteredTests.length; idx++) {
+          const test = this.filteredTests[idx]
+          if (this.stopRunning) break
+          if (test.disabled || test.result || test.knownDisagreement) continue
+          const globalIdx = this.tests.indexOf(test)
+          const result = await this.runTest(test.file)
+          if (result.aborted) break
+          Vue.set(this.tests, globalIdx, { ...test, result })
+          if (result.engineUnavailable) {
+            // every other test would fail the same way: stop the batch and say why, once
+            this.$store.commit('errorMessage', { title: this.$t('core-messages.engine-error'), content: result.error })
+            break
+          }
+        }
+      } finally {
+        this.stopTimer()
+        this.isRunningAll = false
       }
+    },
 
-      this.stopTimer()
-      this.isRunningAll = false
+    // End the test being run now (Stop, Close, leaving the page): it resolves as aborted at once
+    abortCurrentRun () {
+      if (this.currentRun) {
+        this.currentRun.finish({ ok: false, aborted: true })
+      }
+    },
+
+    // With a remote engine (settings.enginePath = host:port) check it is listening before loading a
+    // test: null when it is (or the engine is local), otherwise why it is not
+    probeRemoteEngine () {
+      const remote = this.$engine && this.$engine.isRemote && this.$engine.isRemote()
+      if (!remote) return Promise.resolve(null)
+      const where = `${remote.host}:${remote.port}`
+      return new Promise(resolve => {
+        const socket = require('net').Socket()
+        let done = false
+        const finish = error => {
+          if (done) return
+          done = true
+          clearTimeout(timer)
+          socket.destroy()
+          resolve(error)
+        }
+        const timer = setTimeout(() => finish(`Remote engine ${where} does not answer`), ENGINE_PROBE_TIMEOUT_MS)
+        socket.once('connect', () => finish(null))
+        socket.once('error', err => finish(`Remote engine ${where} is not running (${err.code || err.message})`))
+        socket.connect(remote.port, remote.host)
+      })
     },
 
     async close() {
-      // Stop a running batch first, then leave once it has actually stopped.
-      if (this.isRunningAll) {
+      // Stop a running batch (and the test being run) first, then leave once it has actually stopped.
+      if (this.isRunningAll || this.currentRun) {
         this.closing = true
         this.stopRunning = true
+        this.abortCurrentRun()
         try {
           await this.runningPromise
         } catch (e) {
@@ -469,26 +545,47 @@ export default {
       this.hideFinished = !this.hideFinished
     },
     
+    // Run one test file; ALWAYS resolves: with the scenario's result, a failure (load error,
+    // unreachable engine — engineUnavailable, timeout) or { aborted } when stopped meanwhile
     runTest(file) {
       return new Promise(resolve => {
-        const unsubscribe = this.$store.subscribe(async mutation => {
-          if (mutation.type === 'game/testScenarioResult') {
-            unsubscribe()
-            await this.$store.dispatch('game/close')
-            const failed = mutation.payload.assertions.find(a => a.result === false)
-            setTimeout(() => {
-              resolve({
-                ...mutation.payload,
-                ok: !failed
-              })
-            }, 100)
+        let settled = false
+        let unsubscribe = () => {}
+        let watchdog = null
+        const finish = async (result, { closeGame = true } = {}) => {
+          if (settled) return
+          settled = true
+          unsubscribe()
+          clearTimeout(watchdog)
+          if (this.currentRun && this.currentRun.finish === finish) this.currentRun = null
+          if (closeGame) {
+            try {
+              await this.$store.dispatch('game/close')
+            } catch (e) {
+              console.error(e)
+            }
           }
-        })
+          setTimeout(() => resolve(result), 100)
+        }
+        this.currentRun = { finish }
 
-        this.$store.dispatch('game/load', { file }).catch(err => {
-          resolve({
-            ok: false,
-            error: err.message || 'Error loading test file'
+        this.probeRemoteEngine().then(engineError => {
+          if (settled) return // stopped meanwhile
+          if (engineError) {
+            finish({ ok: false, engineUnavailable: true, error: engineError }, { closeGame: false })
+            return
+          }
+          unsubscribe = this.$store.subscribe(mutation => {
+            if (mutation.type === 'game/testScenarioResult' && mutation.payload) {
+              const failed = (mutation.payload.assertions || []).find(a => a.result === false)
+              finish({ ...mutation.payload, ok: !failed })
+            }
+          })
+          watchdog = setTimeout(() => {
+            finish({ ok: false, error: `No result within ${TEST_TIMEOUT_MS / 1000} s (engine or connection stopped answering)` })
+          }, TEST_TIMEOUT_MS)
+          this.$store.dispatch('game/load', { file }).catch(err => {
+            finish({ ok: false, error: (err && err.message) || (err ? String(err) : 'Error loading test file') })
           })
         })
       })
@@ -500,6 +597,16 @@ export default {
 <style lang="sass" scoped>
 .disabled
   opacity: 0.6
+
+.tests-loading
+  position: fixed
+  inset: 0
+  display: flex
+  align-items: center
+  justify-content: center
+  // the page stays usable (Close) while the folder is read
+  pointer-events: none
+  z-index: 20
 
 .test-runner-container
   display: flex
