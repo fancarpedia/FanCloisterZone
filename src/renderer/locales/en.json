@@ -571,6 +571,7 @@
         "received": "{figure} received",
         "removed": "{figure} removed",
         "revealed": "{figure} revealed and scored",
+        "scoring-abbot": "Scoring Abbot",
         "tile-placed": "Tile placed"
       },
       "received-by": "Received by {player}"
