@@ -1,0 +1,17 @@
+{
+  "dev.disagreement-resolved": "OK — engine teraz súhlasí: presuňte test z priečinka disagrees",
+  "dev.no-placed-tiles": "Zatiaľ nebola položená žiadna kartička",
+  "dev.step-back-to-tile-placement": "Krok späť na položenie kartičky",
+  "dev.step-back-to-tile-placement-hint": "Vyberte položenú kartičku: hra sa znovu otvorí s ňou ako posledným ťahom",
+  "dev.step-back-to-tile-placement-in-save": "Krok späť na položenie kartičky v uloženej hre",
+  "game.cause.figure-moved": "{figure} sa presúva sem",
+  "game.event.double-turn-builder": "2. ťah: staviteľom rozšíril územie",
+  "game.event.double-turn-river-volcano": "2. ťah: drak vstupuje do hry na sopečnom jazere",
+  "game.placement.deployed-through-portal-by": "Umiestnil hráč {player} cez Tajnú chodbu",
+  "game.placement.dragon-ate": "Figúrky zjedené po ceste",
+  "game.placement.dragon-ate-nothing": "Po ceste nič nezjedol",
+  "game.placement.eaten-by": "Zjedol: {figure}",
+  "game.placement.through-portal": "Cez Tajnú chodbu",
+  "game.placement.title.double-turn": "Druhý ťah vďaka staviteľovi",
+  "game.placement.title.double-turn-river-volcano": "Druhý ťah vďaka sopečnému jazeru"
+}

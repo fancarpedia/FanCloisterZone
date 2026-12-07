@@ -1,0 +1,18 @@
+{
+  "dev.disagreement-resolved": "Gerai — variklis dabar sutinka: perkelkite testą iš disagrees",
+  "dev.no-placed-tiles": "Dar nepadėta nė viena kortelė",
+  "dev.step-back-to-tile-placement": "Grįžti į kortelės padėjimą",
+  "dev.step-back-to-tile-placement-hint": "Pasirinkite padėtą kortelę: žaidimas bus atvertas su ja kaip paskutiniu ėjimu",
+  "dev.step-back-to-tile-placement-in-save": "Grįžti į kortelės padėjimą išsaugotame žaidime",
+  "game.cause.figure-moved": "{figure} juda čia",
+  "game.element.small-follower": "Standartinis Miplas",
+  "game.event.double-turn-builder": "2-as ėjimas: statybininku išplėtė vietovę",
+  "game.event.double-turn-river-volcano": "2-as ėjimas: drakonas įžengia į žaidimą prie ugnikalnio ežero",
+  "game.placement.deployed-through-portal-by": "Padėjo {player} per magiškąjį portalą",
+  "game.placement.dragon-ate": "Pakeliui suėstos figūrėlės",
+  "game.placement.dragon-ate-nothing": "Pakeliui nieko nesuėdė",
+  "game.placement.eaten-by": "Suėdė: {figure}",
+  "game.placement.through-portal": "Per magiškąjį portalą",
+  "game.placement.title.double-turn": "Antras ėjimas dėl statybininko",
+  "game.placement.title.double-turn-river-volcano": "Antras ėjimas dėl ugnikalnio ežero"
+}

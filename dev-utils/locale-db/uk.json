@@ -600,8 +600,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "OK — тепер рушій погоджується: перенесіть тест із disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "OK — тепер рушій погоджується: перенесіть тест із disagrees",
     "source": "manual"
   },
   "dev.dump-hosted-game-server-state": {
@@ -654,6 +654,11 @@
     "value": "Режим",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Ще не викладено жодного тайла",
+    "source": "manual"
+  },
   "dev.ok": {
     "en": "OK",
     "value": "OK",
@@ -687,6 +692,21 @@
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Крок назад у збереженій грі",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Назад до викладання тайла",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Виберіть викладений тайл: гра відкриється знову з ним як останнім ходом",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Назад до викладання тайла у збереженій грі",
     "source": "manual"
   },
   "dev.strokes": {
@@ -2985,8 +3005,8 @@
     "source": "manual"
   },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "фігурка, переміщена сюди",
+    "en": "{figure} moving here",
+    "value": "{figure} переміщується сюди",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -3295,8 +3315,8 @@
     "source": "manual"
   },
   "game.element.small-follower": {
-    "en": "Small Meeple",
-    "value": "Малий підданець",
+    "en": "Standard Meeple",
+    "value": "Звичайний підданець",
     "source": "manual"
   },
   "game.element.tower": {
@@ -3332,6 +3352,16 @@
   "game.element.witch": {
     "en": "Witch",
     "value": "Чаклунка",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2-й хід: будівельником розширено об'єкт",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2-й хід: дракон вступає в гру на вулканічному озері",
     "source": "manual"
   },
   "game.event.meeple-awarded": {
@@ -3714,9 +3744,29 @@
     "value": "Розмістив {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Розмістив {player} через магічний портал",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Його нікуди викласти на полі, тому витягнуто інший тайл",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Фігури, з'їдені дорогою",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "Дорогою нічого не з'їдено",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "З'їв: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -3749,6 +3799,11 @@
     "value": "Клуню розміщено на його полі",
     "source": "manual"
   },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "Через магічний портал",
+    "source": "manual"
+  },
   "game.placement.title.captured": {
     "en": "{figure} captured",
     "value": "Полонення: {figure}",
@@ -3762,6 +3817,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Скинуто",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Другий хід завдяки будівельнику",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Другий хід завдяки вулканічному озеру",
     "source": "manual"
   },
   "game.placement.title.exchanged": {

@@ -215,8 +215,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "Gerai — variklis dabar sutinka: perkelkite testą iš disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "Gerai — variklis dabar sutinka: perkelkite testą iš disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -244,9 +244,29 @@
     "value": "Žinomas variklio nesutapimas: variklis čia dar nesilaiko taisyklės",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Dar nepadėta nė viena kortelė",
+    "source": "manual"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Žingsnis atgal išsaugotame žaidime",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Grįžti į kortelės padėjimą",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Pasirinkite padėtą kortelę: žaidimas bus atvertas su ja kaip paskutiniu ėjimu",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Grįžti į kortelės padėjimą išsaugotame žaidime",
     "source": "manual"
   },
   "dev.switch-online-server-cancel": {
@@ -1005,8 +1025,8 @@
     "source": "manual"
   },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "čia perkelta figūrėlė",
+    "en": "{figure} moving here",
+    "value": "{figure} juda čia",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -1179,6 +1199,21 @@
     "value": "Karališkosios privilegijos",
     "source": "manual"
   },
+  "game.element.small-follower": {
+    "en": "Standard Meeple",
+    "value": "Standartinis Miplas",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2-as ėjimas: statybininku išplėtė vietovę",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2-as ėjimas: drakonas įžengia į žaidimą prie ugnikalnio ežero",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Gavo Miplą",
@@ -1244,9 +1279,29 @@
     "value": "Padėjo {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Padėjo {player} per magiškąjį portalą",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Jos niekur negalima padėti ant lentos, todėl ištraukta kita plytelė",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Pakeliui suėstos figūrėlės",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "Pakeliui nieko nesuėdė",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Suėdė: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -1279,6 +1334,11 @@
     "value": "Tvartas pastatytas jo lauke",
     "source": "manual"
   },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "Per magiškąjį portalą",
+    "source": "manual"
+  },
   "game.placement.title.captured": {
     "en": "{figure} captured",
     "value": "Paėmimas į nelaisvę: {figure}",
@@ -1292,6 +1352,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Išmesta",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Antras ėjimas dėl statybininko",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Antras ėjimas dėl ugnikalnio ežero",
     "source": "manual"
   },
   "game.placement.title.exchanged": {

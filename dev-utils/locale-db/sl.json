@@ -185,8 +185,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "V redu — pogon se zdaj strinja: premaknite test iz disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "V redu — pogon se zdaj strinja: premakni test iz disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -209,9 +209,29 @@
     "value": "Znano neujemanje pogona: pogon tu še ne upošteva pravila",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Položena ni bila še nobena ploščica",
+    "source": "manual"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Korak nazaj v shranjeni igri",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Korak nazaj na polaganje ploščice",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Izberi položeno ploščico: igra se znova odpre z njo kot zadnjo potezo",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Korak nazaj na polaganje ploščice v shranjeni igri",
     "source": "manual"
   },
   "dev.switch-online-server-cancel": {
@@ -840,8 +860,8 @@
     "source": "manual"
   },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "figura, premaknjena sem",
+    "en": "{figure} moving here",
+    "value": "{figure} se premika sem",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -1009,6 +1029,21 @@
     "value": "Kraljevi privilegiji",
     "source": "manual"
   },
+  "game.element.small-follower": {
+    "en": "Standard Meeple",
+    "value": "Navadni Človeček",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2. poteza: z graditeljem je razširil območje",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2. poteza: zmaj vstopi v igro na vulkanskem jezeru",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Prejel je človečka",
@@ -1064,9 +1099,29 @@
     "value": "Postavil {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Postavil {player} skozi čarobni portal",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Nikamor na plošči je ni mogoče postaviti, zato je bila izvlečena druga ploščica",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Figure, pojedene na poti",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "Na poti ni pojedel ničesar",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Pojedel: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -1099,6 +1154,11 @@
     "value": "Skedenj postavljen na njegovo polje",
     "source": "manual"
   },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "Skozi čarobni portal",
+    "source": "manual"
+  },
   "game.placement.title.captured": {
     "en": "{figure} captured",
     "value": "Ujetje: {figure}",
@@ -1112,6 +1172,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Zavržena",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Druga poteza po zaslugi graditelja",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Druga poteza po zaslugi vulkanskega jezera",
     "source": "manual"
   },
   "game.placement.title.exchanged": {

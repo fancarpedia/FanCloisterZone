@@ -1,0 +1,18 @@
+{
+  "dev.disagreement-resolved": "Ок — теперь движок согласен: перенесите тест из disagrees",
+  "dev.no-placed-tiles": "Ещё не выложено ни одного тайла",
+  "dev.step-back-to-tile-placement": "Назад к выкладыванию тайла",
+  "dev.step-back-to-tile-placement-hint": "Выберите выложенный тайл: игра откроется заново с ним в качестве последнего хода",
+  "dev.step-back-to-tile-placement-in-save": "Назад к выкладыванию тайла в сохранённой игре",
+  "game.cause.figure-moved": "{figure} перемещается сюда",
+  "game.element.small-follower": "Обычный мипл",
+  "game.event.double-turn-builder": "2-й ход: строителем расширен объект",
+  "game.event.double-turn-river-volcano": "2-й ход: дракон вступает в игру на вулканическом озере",
+  "game.placement.deployed-through-portal-by": "Разместил {player} через магический портал",
+  "game.placement.dragon-ate": "Фигуры, съеденные по пути",
+  "game.placement.dragon-ate-nothing": "По пути ничего не съедено",
+  "game.placement.eaten-by": "Съел: {figure}",
+  "game.placement.through-portal": "Через магический портал",
+  "game.placement.title.double-turn": "Второй ход благодаря строителю",
+  "game.placement.title.double-turn-river-volcano": "Второй ход благодаря вулканическому озеру"
+}

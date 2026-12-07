@@ -170,8 +170,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "OK — engine teraz súhlasí: presuňte test z priečinka disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "OK — engine teraz súhlasí: presuňte test z priečinka disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -194,9 +194,29 @@
     "value": "Známy nesúlad enginu: engine sa tu zatiaľ neriadi pravidlom",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Zatiaľ nebola položená žiadna kartička",
+    "source": "manual"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Krok späť v uloženej hre",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Krok späť na položenie kartičky",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Vyberte položenú kartičku: hra sa znovu otvorí s ňou ako posledným ťahom",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Krok späť na položenie kartičky v uloženej hre",
     "source": "manual"
   },
   "dev.switch-online-server-cancel": {
@@ -815,8 +835,8 @@
     "source": "manual"
   },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "presun figúrky sem",
+    "en": "{figure} moving here",
+    "value": "{figure} sa presúva sem",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -984,6 +1004,16 @@
     "value": "Kráľovské privilégiá",
     "source": "manual"
   },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2. ťah: staviteľom rozšíril územie",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2. ťah: drak vstupuje do hry na sopečnom jazere",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Získal figúrku",
@@ -1039,9 +1069,29 @@
     "value": "Umiestnil hráč {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Umiestnil hráč {player} cez Tajnú chodbu",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Nedá sa nikam umiestniť, preto bola ťahaná iná kartička",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Figúrky zjedené po ceste",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "Po ceste nič nezjedol",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Zjedol: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -1074,6 +1124,11 @@
     "value": "Stodola umiestnená na jeho lúku",
     "source": "manual"
   },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "Cez Tajnú chodbu",
+    "source": "manual"
+  },
   "game.placement.title.captured": {
     "en": "{figure} captured",
     "value": "Zajatie: {figure}",
@@ -1087,6 +1142,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Vyradená",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Druhý ťah vďaka staviteľovi",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Druhý ťah vďaka sopečnému jazeru",
     "source": "manual"
   },
   "game.placement.title.exchanged": {

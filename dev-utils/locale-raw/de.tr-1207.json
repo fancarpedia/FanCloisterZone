@@ -1,0 +1,18 @@
+{
+  "dev.disagreement-resolved": "OK — die Engine stimmt jetzt überein: verschiebe den Test aus disagrees",
+  "dev.no-placed-tiles": "Es wurde noch kein Plättchen gelegt",
+  "dev.step-back-to-tile-placement": "Zurück zum Legen eines Plättchens",
+  "dev.step-back-to-tile-placement-hint": "Wähle ein gelegtes Plättchen: Das Spiel wird mit ihm als letztem Zug neu geöffnet",
+  "dev.step-back-to-tile-placement-in-save": "Zurück zum Legen eines Plättchens im Spielstand",
+  "game.cause.figure-moved": "{figure} zieht hierher",
+  "game.element.small-follower": "Standard-Meeple",
+  "game.event.double-turn-builder": "2. Zug: ein Gebiet mit dem Baumeister erweitert",
+  "game.event.double-turn-river-volcano": "2. Zug: Der Drache kommt am Vulkansee ins Spiel",
+  "game.placement.deployed-through-portal-by": "Durch den Zaubergang eingesetzt von {player}",
+  "game.placement.dragon-ate": "Unterwegs gefressene Figuren",
+  "game.placement.dragon-ate-nothing": "Unterwegs nichts gefressen",
+  "game.placement.eaten-by": "Gefressen von: {figure}",
+  "game.placement.through-portal": "Durch den Zaubergang",
+  "game.placement.title.double-turn": "Zweiter Zug durch den Baumeister",
+  "game.placement.title.double-turn-river-volcano": "Zweiter Zug durch den Vulkansee"
+}

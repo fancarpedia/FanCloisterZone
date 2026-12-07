@@ -185,8 +185,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "OK — el motor ya está de acuerdo: saca la prueba de disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "Correcto — ahora el motor está de acuerdo: saca la prueba de disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -209,9 +209,29 @@
     "value": "Desacuerdo conocido del motor: el motor todavía no sigue la regla aquí",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Todavía no se ha colocado ninguna loseta",
+    "source": "manual"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Un paso atrás en la partida guardada",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Volver a la colocación de loseta",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Elige una loseta colocada: la partida se reabre con ella como última jugada",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Volver a la colocación de loseta en la partida guardada",
     "source": "manual"
   },
   "dev.switch-online-server-cancel": {
@@ -840,8 +860,8 @@
     "source": "manual"
   },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "la figura movida aquí",
+    "en": "{figure} moving here",
+    "value": "{figure} se mueve aquí",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -1009,6 +1029,21 @@
     "value": "Privilegios Reales",
     "source": "manual"
   },
+  "game.element.small-follower": {
+    "en": "Standard Meeple",
+    "value": "Seguidor estándar",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2.º turno: ha ampliado una zona con el constructor",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2.º turno: el dragón entra en juego en el lago del volcán",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Ha ganado un seguidor",
@@ -1064,9 +1099,29 @@
     "value": "Colocado por {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Colocado a través del portal mágico por {player}",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "No encaja en ningún sitio del tablero, así que se ha robado otra loseta",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Figuras devoradas por el camino",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "No ha devorado nada por el camino",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Devorado por: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -1099,6 +1154,11 @@
     "value": "Granero colocado en su campo",
     "source": "manual"
   },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "A través del portal mágico",
+    "source": "manual"
+  },
   "game.placement.title.captured": {
     "en": "{figure} captured",
     "value": "Captura: {figure}",
@@ -1112,6 +1172,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Descartada",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Segundo turno gracias al constructor",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Segundo turno gracias al lago del volcán",
     "source": "manual"
   },
   "game.placement.title.exchanged": {

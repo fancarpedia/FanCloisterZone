@@ -185,8 +185,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "OK — die Engine stimmt jetzt zu: Test aus disagrees/ verschieben",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "OK — die Engine stimmt jetzt überein: verschiebe den Test aus disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -209,9 +209,29 @@
     "value": "Bekannte Abweichung der Engine: Die Engine folgt hier der Regel noch nicht",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Es wurde noch kein Plättchen gelegt",
+    "source": "manual"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Einen Schritt zurück im Spielstand",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Zurück zum Legen eines Plättchens",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Wähle ein gelegtes Plättchen: Das Spiel wird mit ihm als letztem Zug neu geöffnet",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Zurück zum Legen eines Plättchens im Spielstand",
     "source": "manual"
   },
   "dev.switch-online-server-cancel": {
@@ -835,8 +855,8 @@
     "source": "manual"
   },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "die hierher gezogene Figur",
+    "en": "{figure} moving here",
+    "value": "{figure} zieht hierher",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -1004,6 +1024,21 @@
     "value": "Königliche Privilegien",
     "source": "manual"
   },
+  "game.element.small-follower": {
+    "en": "Standard Meeple",
+    "value": "Standard-Meeple",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2. Zug: ein Gebiet mit dem Baumeister erweitert",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2. Zug: Der Drache kommt am Vulkansee ins Spiel",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Meeple erhalten",
@@ -1059,9 +1094,29 @@
     "value": "Eingesetzt von {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Durch den Zaubergang eingesetzt von {player}",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Es passt nirgends auf den Spielplan, daher wurde ein neues Plättchen gezogen",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Unterwegs gefressene Figuren",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "Unterwegs nichts gefressen",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Gefressen von: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -1094,6 +1149,11 @@
     "value": "Gutshof auf seine Wiese gesetzt",
     "source": "manual"
   },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "Durch den Zaubergang",
+    "source": "manual"
+  },
   "game.placement.title.captured": {
     "en": "{figure} captured",
     "value": "{figure} gefangen",
@@ -1107,6 +1167,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Abgelegt",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Zweiter Zug durch den Baumeister",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Zweiter Zug durch den Vulkansee",
     "source": "manual"
   },
   "game.placement.title.exchanged": {

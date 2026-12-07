@@ -140,8 +140,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "OK — ara el motor hi està d'acord: treu la prova de disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "D'acord — ara el motor hi està d'acord: treu la prova de disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -164,9 +164,29 @@
     "value": "Desacord conegut del motor: el motor encara no segueix aquesta regla aquí",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Encara no s'ha col·locat cap peça",
+    "source": "manual"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Un pas enrere a la partida desada",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Tornar a la col·locació de peça",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Tria una peça col·locada: la partida es reobre amb ella com a última jugada",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Tornar a la col·locació de peça a la partida desada",
     "source": "manual"
   },
   "expansion.action-tiles": {
@@ -735,8 +755,8 @@
     "source": "manual"
   },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "la figura que s'ha mogut aquí",
+    "en": "{figure} moving here",
+    "value": "{figure} es mou aquí",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -894,6 +914,21 @@
     "value": "Privilegis Reials",
     "source": "manual"
   },
+  "game.element.small-follower": {
+    "en": "Standard Meeple",
+    "value": "Seguidor estàndard",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2n torn: ha ampliat una zona amb el constructor",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2n torn: el drac entra en joc al llac del volcà",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Ha obtingut un seguidor",
@@ -954,9 +989,29 @@
     "value": "Col·locat per {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Col·locat a través del portal màgic per {player}",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "No encaixa enlloc del tauler, així que s'ha robat una altra peça",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Figures devorades pel camí",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "No ha devorat res pel camí",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Devorat per: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -989,6 +1044,11 @@
     "value": "Graner col·locat al seu camp",
     "source": "manual"
   },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "A través del portal màgic",
+    "source": "manual"
+  },
   "game.placement.title.captured": {
     "en": "{figure} captured",
     "value": "Captura: {figure}",
@@ -1002,6 +1062,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Descartada",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Segon torn gràcies al constructor",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Segon torn gràcies al llac del volcà",
     "source": "manual"
   },
   "game.placement.title.exchanged": {

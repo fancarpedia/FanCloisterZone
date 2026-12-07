@@ -1,0 +1,18 @@
+{
+  "dev.disagreement-resolved": "OK — de engine is het nu eens: haal de test uit disagrees",
+  "dev.no-placed-tiles": "Er is nog geen tegel gelegd",
+  "dev.step-back-to-tile-placement": "Terug naar het leggen van een tegel",
+  "dev.step-back-to-tile-placement-hint": "Kies een gelegde tegel: het spel wordt heropend met die tegel als laatste zet",
+  "dev.step-back-to-tile-placement-in-save": "Terug naar het leggen van een tegel in opgeslagen spel",
+  "game.cause.figure-moved": "{figure} verplaatst zich hierheen",
+  "game.element.small-follower": "Standaard meeple",
+  "game.event.double-turn-builder": "2e beurt: een gebied uitgebreid met de bouwmeester",
+  "game.event.double-turn-river-volcano": "2e beurt: de draak komt in het spel op het vulkaanmeer",
+  "game.placement.deployed-through-portal-by": "Via de magische poort geplaatst door {player}",
+  "game.placement.dragon-ate": "Onderweg opgegeten figuren",
+  "game.placement.dragon-ate-nothing": "Onderweg niets opgegeten",
+  "game.placement.eaten-by": "Opgegeten door: {figure}",
+  "game.placement.through-portal": "Via de magische poort",
+  "game.placement.title.double-turn": "Tweede beurt dankzij de bouwmeester",
+  "game.placement.title.double-turn-river-volcano": "Tweede beurt dankzij het vulkaanmeer"
+}

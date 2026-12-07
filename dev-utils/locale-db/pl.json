@@ -185,8 +185,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "OK — silnik się teraz zgadza: przenieś test z disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "OK — silnik się teraz zgadza: przenieś test z disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -209,9 +209,29 @@
     "value": "Znana niezgodność silnika: silnik nie stosuje tu jeszcze zasady",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Nie położono jeszcze żadnego kafelka",
+    "source": "manual"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Krok wstecz w zapisanej grze",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Cofnij do położenia kafelka",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Wybierz położony kafelek: gra otworzy się ponownie z nim jako ostatnim ruchem",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Cofnij do położenia kafelka w zapisanej grze",
     "source": "manual"
   },
   "dev.switch-online-server-cancel": {
@@ -840,8 +860,8 @@
     "source": "manual"
   },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "figurka przesunięta tutaj",
+    "en": "{figure} moving here",
+    "value": "{figure} przesuwa się tutaj",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -1009,6 +1029,21 @@
     "value": "Królewskie przywileje",
     "source": "manual"
   },
+  "game.element.small-follower": {
+    "en": "Standard Meeple",
+    "value": "Zwykły podwładny",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2. tura: rozbudował obszar budowniczym",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2. tura: smok wchodzi do gry na jeziorze wulkanu",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Otrzymał podwładnego",
@@ -1064,9 +1099,29 @@
     "value": "Umieścił gracz {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Umieścił gracz {player} przez Magiczną Ścieżkę",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Nie pasuje nigdzie na planszy, więc dobrano inną płytkę",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Figury zjedzone po drodze",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "Po drodze nic nie zjadł",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Zjadł: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -1099,6 +1154,11 @@
     "value": "Stodoła położona na jego polu",
     "source": "manual"
   },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "Przez Magiczną Ścieżkę",
+    "source": "manual"
+  },
   "game.placement.title.captured": {
     "en": "{figure} captured",
     "value": "Pojmanie: {figure}",
@@ -1112,6 +1172,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Odrzucona",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Druga tura dzięki budowniczemu",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Druga tura dzięki jezioru wulkanu",
     "source": "manual"
   },
   "game.placement.title.exchanged": {

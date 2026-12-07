@@ -1,0 +1,18 @@
+{
+  "dev.disagreement-resolved": "D'acord — ara el motor hi està d'acord: treu la prova de disagrees",
+  "dev.no-placed-tiles": "Encara no s'ha col·locat cap peça",
+  "dev.step-back-to-tile-placement": "Tornar a la col·locació de peça",
+  "dev.step-back-to-tile-placement-hint": "Tria una peça col·locada: la partida es reobre amb ella com a última jugada",
+  "dev.step-back-to-tile-placement-in-save": "Tornar a la col·locació de peça a la partida desada",
+  "game.cause.figure-moved": "{figure} es mou aquí",
+  "game.element.small-follower": "Seguidor estàndard",
+  "game.event.double-turn-builder": "2n torn: ha ampliat una zona amb el constructor",
+  "game.event.double-turn-river-volcano": "2n torn: el drac entra en joc al llac del volcà",
+  "game.placement.deployed-through-portal-by": "Col·locat a través del portal màgic per {player}",
+  "game.placement.dragon-ate": "Figures devorades pel camí",
+  "game.placement.dragon-ate-nothing": "No ha devorat res pel camí",
+  "game.placement.eaten-by": "Devorat per: {figure}",
+  "game.placement.through-portal": "A través del portal màgic",
+  "game.placement.title.double-turn": "Segon torn gràcies al constructor",
+  "game.placement.title.double-turn-river-volcano": "Segon torn gràcies al llac del volcà"
+}
