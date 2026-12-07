@@ -55,9 +55,9 @@
           :rotation="expr.tile.rotation"
           :size="tileSize"
         />
-        <!-- a tower piece as the action panel shows it (TowerPieceItem.vue), not the icon -->
+        <!-- a tower piece as the action panel shows it (TowerPieceItem.vue), not the icon; else the
+             token, in the colour of tokenPlayer (whose token it is: a tunnel token's colour) -->
         <img v-else-if="towerPieceImage" :src="towerPieceImage" class="tower-piece-image">
-        <!-- tokenPlayer: whose token it is (a tunnel token takes its colour from it) -->
         <TokenImage v-else-if="expr.token" :token="expr.token" :player="tokenPlayer" :height="40" />
       </div>
       <!-- … the meeples it ate on the way (a dragon move), crossed out -->

@@ -96,7 +96,9 @@ export default {
           meeple: this.ev.meeple,
           player: this.ev.player,
           actor: this.player,
-          source: this.ev.source
+          source: this.ev.source,
+          // the Abbot taken back with the Abbot action (Gardens): it is scored, not removed
+          ...(this.ev.source === 'ABBOT_RETURN' ? { titleKey: 'game.placement.title.scoring-abbot' } : {})
         })
       } else {
         this.$store.commit('board/returnedMeeplePanel', this.ev)

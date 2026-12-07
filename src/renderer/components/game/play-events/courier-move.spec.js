@@ -57,7 +57,12 @@ describe('courier move hover', () => {
     expect(playEvents).toContain('row = { events: [], height: isScore ? 27 : 41, turnEvents }')
     expect(playEvents).toContain('turnEvents.push(ev)')
     expect(row).toContain(':siblings="row.turnEvents || row.events"')
-    expect(playEvent).toContain('this.component === NeutralMovedEvent || this.component === PointsEvent')
+    // the components handed the turn's events: the courier move and the points among them
+    const list = /\[([^\]]*)\]\.includes\(this\.component\)/.exec(playEvent)
+    expect(list).not.toBeNull()
+    expect(list[1]).toContain('NeutralMovedEvent')
+    expect(list[1]).toContain('PointsEvent')
+    expect(playEvent).toContain('? { siblings: this.siblings }')
   })
 })
 
@@ -83,7 +88,9 @@ describe('courier points show where the courier stood', () => {
   })
 
   it('get the turn events', () => {
-    expect(playEvent).toContain('this.component === NeutralMovedEvent || this.component === PointsEvent ? { siblings: this.siblings } : {}')
+    const list = /\[([^\]]*)\]\.includes\(this\.component\)/.exec(playEvent)
+    expect(list[1]).toContain('PointsEvent')
+    expect(playEvent).toContain('? { siblings: this.siblings }')
   })
 })
 
@@ -232,7 +239,9 @@ describe('a meeple removed with the Princess (or another return source)', () => 
 
   it('draws the removed meeple back on the board at the spot it left', () => {
     expect(returned).toContain("layer: 'EventMeeplesLayer',")
-    expect(returned).toContain("this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })")
+    // hidden again on leave — through the dragon helper, which hides the event meeples too
+    expect(returned).toContain('hideDragonMove(this.$store)')
+    expect(read('../../../utils/dragon-history.js')).toMatch(/export const hideDragonMove = store => \{[\s\S]*?board\/hideLayerDebounced', \{ layer: 'EventMeeplesLayer' \}/)
   })
 })
 
