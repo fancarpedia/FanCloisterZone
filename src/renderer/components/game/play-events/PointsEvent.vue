@@ -221,6 +221,10 @@ export default {
           this.showFeatures(this.featureOn(ptr.featurePointer), this.featureOn(ptr.source))
         } else if (ptr.position && !ptr.location) {
           this.showTile(ptr.position)
+        } else if (points.cities && points.cities.length) {
+          // a field (or barn) score: the field and every completed city / castle it counted — lit
+          // together, as a Kingdoms score lights its cities
+          this.showFeatures(this.featureOn(ptr), ...points.cities.map(fp => this.featureOn(fp)))
         } else {
           const feature = this.featureOn(ptr)
           if (feature) {
