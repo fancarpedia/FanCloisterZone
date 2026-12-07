@@ -23,9 +23,14 @@ export const SAVED_GAME_COMPATIBILITY = '7.3.0-alpha.1'
 // 7.3.0: Watchtowers became an opt-out element (the 7.3 engine plays a 7.2 setup differently) and the
 // online game gained Ready, turn-based proposals, live setup edits, web seats - a 7.2 peer is refused
 // (the server records the creator's protocol with the game and refuses joins that do not fit it).
-export const NETWORK_PROTOCOL_COMPATIBILITY = '7.3.0'
+// 7.4.0: a new game's starting configuration is turned by a random quarter turn (the engine's
+// GAME_SETUP `randomStartRotation`), and the owner hands the turned setup (`startRotated`) to the
+// server right after the start (UPDATE_GAME_SETUP / GAME_UPDATE during play). A 7.3 peer would
+// start from the unturned configuration (its board out of sync) and takes that GAME_UPDATE for a
+// setup change, leaving the game for the seats page - so it is refused.
+export const NETWORK_PROTOCOL_COMPATIBILITY = '7.4.0'
 
 // The lowest protocol this app can play with, announced in HELLO next to protocolVersion. The
 // server passes both on in the online players list, where the client marks incompatible players
 // (utils/protocol-compat.js). Equal to the current protocol while nothing older is supported.
-export const NETWORK_PROTOCOL_MINIMUM = '7.3.0'
+export const NETWORK_PROTOCOL_MINIMUM = '7.4.0'
