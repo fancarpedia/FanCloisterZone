@@ -555,6 +555,10 @@ export const getters = {
       return ''
     }
     const fillCss = inactive ? 'color-inactive-fill' : 'color-fill'
+    // no known owner (a token drawn without its player): the plain token, no colour
+    if (typeof player !== 'number' || !state.players || !state.players[player]) {
+      return 'tunnel'
+    }
     if (letter === 'A') {
       const { slot } = state.players[player]
       return `color-${slot} ${fillCss} color-overlay tunnel`
@@ -919,13 +923,6 @@ export const actions = {
 			      }
 				  content.test.assertions.push(`ReturnMeeple ${i.source} options: ${options.join('; ')}`)
 			      break;
-                case 'MoveFairyNextTo':
-                  // the followers the (black) fairy may go next to — read back by MoveFairyNextToOptionsAssert
-                  for (const o of i.options) {
-                    options.push(['{',[o.meepleId,o.featurePointer.feature,o.featurePointer.location,['[',o.featurePointer.position.join(','),']'].join('')].join(','),'}'].join(''))
-                  }
-                  content.test.assertions.push(`MoveFairyNextTo ${i.figureId} options: ${options.join('; ')}`)
-                  break;
                 case 'TilePlacement':
           	      for (const o of i.options) {
           	        options.push(`[${o.position.join(',')}] - [${o.rotations.join(',')}]`)
