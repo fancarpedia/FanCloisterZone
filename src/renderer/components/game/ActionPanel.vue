@@ -54,6 +54,13 @@
         @click="rotatePlacedTile"
       />
     </div>
+    <!-- another player (or the AI) is on turn: a bullet in their colour before "Player must …",
+         so the text says WHO without looking at the corner triangle -->
+    <span
+      v-if="showActivePlayerIndicator && !(local && !ai) && !resignation"
+      v-show="!pointsExpression && !notifyConnectionClosed"
+      :class="`active-player-bullet ${colorCssClass(action.player)} color-bg`"
+    />
     <!-- use v-show bit v-if for pointsExoression - to not hide related layers when pointExpression is triggered by mouse hover  -->
     <component
       :is="actionComponent"
@@ -113,7 +120,9 @@
       :class="`active-player-marker ${colorCssClass(action.player)} color-fill`"
       width="42" height="42"
     >
-      <polygon points="0,0 42,0 42,42" />
+      <!-- inset by 1.5 so a border (the black player on the dark theme, player-colors.scss) is not
+           cut off at the svg's edges -->
+      <polygon points="1.5,1.5 40.5,1.5 40.5,40.5" />
     </svg>
 
     <audio
@@ -515,6 +524,16 @@ export default {
   position: absolute
   top: 0
   right: 0
+
+// the colour bullet before "Player must …" (another player on turn)
+.active-player-bullet
+  flex: 0 0 auto
+  align-self: center
+  width: 14px
+  height: 14px
+  border-radius: 50%
+  margin: 0 -4px 0 16px
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35)
 
 // Small screens: the bar takes the full width instead of leaving the deck counter a slot beside
 // it (game.vue moves that below the bar). Same breakpoint as the active-player tint (shared.sass).

@@ -145,6 +145,27 @@ $colors: (
   .color-8 svg.meeple, svg.meeple.color-8 {
     filter: drop-shadow(0 0 1px rgba(225, 225, 225, 0.95)) drop-shadow(0 0 1px rgba(225, 225, 225, 0.6));
   }
+
+  // the black player's marks in the action bar, black on the dark bar was invisible:
+  // - the corner triangle: a light border on all three edges (a drop-shadow is clipped at the svg's
+  //   edges, so only the diagonal showed);
+  // - the colour bullet before "Player must …": a light ring.
+  .active-player-marker.color-8 polygon {
+    stroke: rgba(225, 225, 225, 0.55);
+    stroke-width: 1.5;
+    stroke-linejoin: miter;
+  }
+
+  .active-player-bullet.color-8 {
+    box-shadow: 0 0 0 1px rgba(225, 225, 225, 0.55);
+  }
+
+  // the black player's score bullets (the player panel's points pill, the history's score bullets):
+  // a light ring, the dark theme's counterpart of the white player's border on the light theme
+  // (.color-7 div.points below) — a ring, so the pill keeps its size
+  .color-8 div.points, div.color-8.points {
+    box-shadow: 0 0 0 1px rgba(225, 225, 225, 0.55);
+  }
 }
 
 // A browser's automatic dark mode (html.auto-dark) repaints colours itself, so CSS colours alone
