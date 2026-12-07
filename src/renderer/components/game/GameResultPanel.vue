@@ -74,16 +74,18 @@
 <script>
 import { mapGetters, mapState } from 'vuex'
 import Meeple from '@/components/game/Meeple'
-import { reverseSeatOrder } from '@/store/rematch'
+import playAgain from '@/components/game/play-again'
 
 export default {
   components: {
     Meeple
   },
 
+  // playAgain / rematch / rematchAvailable (also offered after a resignation)
+  mixins: [playAgain],
+
   computed: {
     ...mapState({
-      gameKey: state => state.game.key,
       showGameStats: state => state.game.showGameStats,
       onlineConnected: state => state.networking.connectionType === 'online',
       coop: state => state.game.coop,
@@ -98,17 +100,6 @@ export default {
     // Keep Building (coop): one shared team score
     teamPoints () {
       return (this.allPlayers || []).reduce((acc, p) => acc + p.points, 0)
-    },
-
-    // Rematch swaps/reshuffles the seating: always possible for local games; for online games
-    // only when every occupied seat belongs to THIS client (hotseat) — remote players can't be
-    // re-seated automatically.
-    rematchAvailable () {
-      if (!this.gameKey) return true
-      const { slots } = this.$store.state.game
-      const clientId = this.$store.state.settings.clientId
-      const occupied = (slots || []).filter(s => s.clientId)
-      return occupied.length > 0 && occupied.every(s => s.clientId === clientId)
     }
   },
 
@@ -132,45 +123,6 @@ export default {
         this.$store.dispatch('game/close')
         this.$router.push('/')
       }
-    },
-
-    async playAgain () {
-      const { setup, gameAnnotations } = this.$store.state.game
-      // no redirect: the new game starts in THIS window (navigating home would close it)
-      await this.$store.dispatch('game/close', { redirect: false })
-      this.$store.dispatch('gameSetup/load', setup)
-      this.$store.commit('gameSetup/gameAnnotations', gameAnnotations)
-      await this.$store.dispatch('gameSetup/createGame')
-    },
-
-    async rematch () {
-      const { setup: origSetup, gameAnnotations, slots } = this.$store.state.game
-      // A rematch reuses the exact setup with a fixed roster: mark it so the slot page locks
-      // the setup, the roster (no add/remove players), seating (no randomize), and the
-      // public-game / hide-tiles options. Seating is deterministic (reverseSeatOrder), so
-      // randomizeSeating is forced off.
-      const setup = { ...origSetup, options: { ...(origSetup.options || {}), rematch: true, randomizeSeating: false } }
-      // no redirect: the new game starts in THIS window (navigating home would close it)
-      await this.$store.dispatch('game/close', { redirect: false })
-      this.$store.dispatch('gameSetup/load', setup)
-      this.$store.commit('gameSetup/gameAnnotations', gameAnnotations)
-      const revertedSlots = reverseSeatOrder(slots)
-
-      if (this.onlineConnected) {
-        // online hotseat: the server assigns seating by TAKE_SLOT sequence — queue the seats
-        // in the new (swapped) order and take them when the created game arrives
-        const ordered = revertedSlots
-          .filter(s => s.order !== undefined && s.order !== null)
-          .sort((a, b) => a.order - b.order)
-          // an AI seat stays an AI seat (re-taken, then handed to the AI — networking.js)
-          .map(s => ({ number: s.number, name: s.name, ai: !!s.ai }))
-        this.$store.commit('gameSetup/rematchSlots', ordered)
-      }
-
-      await this.$store.dispatch('gameSetup/createGame', {
-        loadedSetup: setup,
-        slots: revertedSlots
-      })
     },
 
     toggleStats () {

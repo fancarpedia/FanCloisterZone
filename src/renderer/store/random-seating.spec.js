@@ -9,7 +9,8 @@ import { describe, it, expect } from 'vitest'
 // states its own choice keeps it: the rematch passes randomizeSeating: false.
 const DIR = path.dirname(fileURLToPath(import.meta.url))
 const src = fs.readFileSync(path.join(DIR, 'gameSetup.js'), 'utf8').split(String.fromCharCode(13)).join('')
-const rematch = fs.readFileSync(path.join(DIR, '../components/game/GameResultPanel.vue'), 'utf8')
+// the Rematch button's code (GameResultPanel and ResignationPanel share it)
+const rematch = fs.readFileSync(path.join(DIR, '../components/game/play-again.js'), 'utf8')
 
 // the loaded-setup branch of createGame, rebuilt and run on sample setups
 const branch = src.slice(src.indexOf('      setup = {\n        ...loadedSetup,'), src.indexOf('      const rules = {}'))

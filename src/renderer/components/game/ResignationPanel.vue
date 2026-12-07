@@ -31,6 +31,15 @@
       </div>
     </template>
     <div class="pass-item">
+      <!-- the game is over: start the next one right here, as at a regular game end -->
+      <v-btn :large="$vuetify.breakpoint.height > 768" color="secondary" class="play-again" :title="$t('button.play-again')" @click="startNext(playAgain)">
+        <v-icon left>fas fa-play</v-icon>
+        {{ $t('button.play-again') }}
+      </v-btn>
+      <v-btn v-if="rematchAvailable" :large="$vuetify.breakpoint.height > 768" color="primary" class="rematch" :title="$t('button.rematch')" @click="startNext(rematch)">
+        <v-icon left>fas fa-arrows-rotate</v-icon>
+        {{ $t('button.rematch') }}
+      </v-btn>
       <v-btn :large="$vuetify.breakpoint.height > 768" color="secondary" @click="close">
         <v-icon left>fa-times</v-icon>
         {{ $t('button.close') }}
@@ -44,9 +53,13 @@ import { mapGetters, mapState } from 'vuex'
 import { ipcRenderer } from 'electron'
 
 import Meeple from '@/components/game/Meeple'
+import playAgain from '@/components/game/play-again'
 
 export default {
   components: { Meeple },
+
+  // playAgain / rematch / rematchAvailable, the same as at a regular game end (GameResultPanel)
+  mixins: [playAgain],
 
   computed: {
     ...mapState({
@@ -83,14 +96,24 @@ export default {
       return !!this.players[seat]?.ai
     },
 
-    // leave the finished game (online: no confirmation — it is over). The result has been seen:
-    // the game leaves this player's lobby list (DISMISS_RESIGNED).
-    close () {
+    // The result has been seen: the game leaves this player's lobby list (DISMISS_RESIGNED).
+    dismiss () {
       const gameId = this.$store.state.game.id
       if (gameId && this.$connection) {
         this.$connection.send({ type: 'DISMISS_RESIGNED', payload: { gameId } })
       }
+    },
+
+    // leave the finished game (online: no confirmation — it is over)
+    close () {
+      this.dismiss()
       ipcRenderer.emit('menu.leave-game')
+    },
+
+    // Play again / Rematch: done with this game (dismissed, as on Close), then the next one
+    async startNext (start) {
+      this.dismiss()
+      await start.call(this)
     }
   }
 }
@@ -127,4 +150,20 @@ export default {
   svg.meeple
     width: 36px
     height: 36px
+
+  .pass-item
+    display: flex
+    gap: 8px
+
+// a narrow window: the buttons as icons only (as GameResultPanel does)
+@media (max-width: 1024px)
+  .resignation-panel .pass-item .v-btn
+    min-width: 0
+
+    ::v-deep .v-btn__content
+      font-size: 0
+
+    .v-icon
+      font-size: 20px
+      margin: 0
 </style>
