@@ -1,3 +1,4 @@
 {
-  "game.placement.title.scoring-abbot": "Подсчёт аббата"
+  "game-setup.timer.ran-out-of-time": "Время вышло",
+  "game-setup.timer.ran-out-order": "Время вышло: № {order}"
 }

@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -842,6 +842,8 @@
       "lost-on-time": "Perdió por tiempo",
       "over-time": "Tiempo excedido",
       "player-time-limit": "Límite de tiempo por jugador",
+      "ran-out-of-time": "Se quedó sin tiempo",
+      "ran-out-order": "Se quedó sin tiempo: n.º {order}",
       "start-short": "Inicio de la partida",
       "turn-short": "Cada turno",
       "unlimited-time": "tiempo ilimitado",

@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -842,6 +842,8 @@
       "lost-on-time": "Pralaimėjo dėl laiko",
       "over-time": "Viršytas laikas",
       "player-time-limit": "Žaidėjo laiko limitas",
+      "ran-out-of-time": "Baigėsi laikas",
+      "ran-out-order": "Baigėsi laikas: nr. {order}",
       "start-short": "Žaidimo pradžia",
       "turn-short": "Kiekvienas ėjimas",
       "unlimited-time": "neribotas laikas",

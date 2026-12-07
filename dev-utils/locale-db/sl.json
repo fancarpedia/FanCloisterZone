@@ -639,6 +639,16 @@
     "value": "Prekoračen čas",
     "source": "manual"
   },
+  "game-setup.timer.ran-out-of-time": {
+    "en": "Ran out of time",
+    "value": "Zmanjkalo časa",
+    "source": "ai-claude"
+  },
+  "game-setup.timer.ran-out-order": {
+    "en": "Ran out of time: no. {order}",
+    "value": "Zmanjkalo časa: št. {order}",
+    "source": "ai-claude"
+  },
   "game-setup.timer.start-short": {
     "en": "Game start",
     "value": "Začetek igre",

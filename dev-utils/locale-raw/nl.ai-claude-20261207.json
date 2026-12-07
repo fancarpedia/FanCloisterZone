@@ -1,3 +1,4 @@
 {
-  "game.placement.title.scoring-abbot": "Abt gewaardeerd"
+  "game-setup.timer.ran-out-of-time": "Tijd verstreken",
+  "game-setup.timer.ran-out-order": "Tijd verstreken: nr. {order}"
 }

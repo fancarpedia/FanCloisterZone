@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -842,6 +842,8 @@
       "lost-on-time": "Ha perdut per temps",
       "over-time": "Temps excedit",
       "player-time-limit": "Temps límit per jugador",
+      "ran-out-of-time": "Sense temps",
+      "ran-out-order": "Sense temps: núm. {order}",
       "start-short": "Inici de la partida",
       "turn-short": "Cada torn",
       "unlimited-time": "sense límit",

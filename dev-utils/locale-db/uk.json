@@ -2114,6 +2114,16 @@
     "value": "Обмеження часу для гравця",
     "source": "manual"
   },
+  "game-setup.timer.ran-out-of-time": {
+    "en": "Ran out of time",
+    "value": "Час вичерпано",
+    "source": "ai-claude"
+  },
+  "game-setup.timer.ran-out-order": {
+    "en": "Ran out of time: no. {order}",
+    "value": "Час вичерпано: № {order}",
+    "source": "ai-claude"
+  },
   "game-setup.timer.start-short": {
     "en": "Game start",
     "value": "Початок гри",

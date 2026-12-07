@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -842,6 +842,8 @@
       "lost-on-time": "Prehra na čas",
       "over-time": "Prekročený čas",
       "player-time-limit": "Časový limit hráča",
+      "ran-out-of-time": "Vypršal čas",
+      "ran-out-order": "Vypršal čas: č. {order}",
       "start-short": "Začiatok hry",
       "turn-short": "Každý ťah",
       "unlimited-time": "neobmedzený čas",

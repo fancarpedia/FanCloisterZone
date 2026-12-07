@@ -83,20 +83,42 @@ export const activeTimer = setup => (setup?.options?.timerOff ? null : setup?.ti
 export const remainingTimeSec = (timer, turns, clockMs) =>
   timer.initial + timer.turn * turns - clockMs / 1000
 
+// Losing on time counts only in tournament mode (game option puristTiles, see store/index.js
+// tournamentMode). In a standard game running out of time decides nothing: the result only tells
+// who ran out first, second, … (timeOuts) and how far over the limit each player went.
+export const lostOnTimeCounts = setup => !!setup?.options?.puristTiles
+
+// The player who lost on time (tournament mode only): the first whose time ran out, or null
+export const lostOnTimePlayer = state =>
+  lostOnTimeCounts(state.setup) && state.timedOut !== null && state.timedOut !== undefined ? state.timedOut : null
+
+// Seconds over the time limit of each player in a finished game ({ index: sec }, only players who
+// went over): at the end of the game, or — for one who ran out on the way and was back within the
+// limit by the end (turn bonuses) — how far over they were when they ran out. In tournament mode
+// the player who lost on time shows the moment they ran out (later bonuses do not undo it).
+export const overTimeSec = (state, index) => {
+  const timer = activeTimer(state.setup)
+  if (!timer || !state.clock) return null
+  const ranOut = (state.timeOuts || []).find(t => t.player === index)
+  if (index === lostOnTimePlayer(state) && state.timedOutSec !== null && state.timedOutSec !== undefined) {
+    return Math.max(1, Math.round(-state.timedOutSec))
+  }
+  const turns = (state.history || []).reduce((n, h) => n + (h.player === index ? 1 : 0), 0)
+  const left = Math.round(remainingTimeSec(timer, turns, state.clock[index] || 0))
+  if (left < 0) return -left
+  return ranOut ? Math.max(1, Math.round(-ranOut.sec)) : null
+}
+
 // The final order of a finished standard game, as the result panel ranks it: one entry per player,
 // best first — seat, name, client id, points, position (ties share it), whether they lost on time
 // (the first to run out, placed last whatever their points) and how many seconds over the time limit
 // they were (null within it; for the player who lost on time, when they ran out)
 export const finalResults = (state, ranks) => {
-  const timer = activeTimer(state.setup)
-  const overTime = index => {
-    if (!timer || !state.clock) return null
-    if (index === state.timedOut && state.timedOutSec !== null && state.timedOutSec !== undefined) {
-      return Math.max(1, Math.round(-state.timedOutSec))
-    }
-    const turns = (state.history || []).reduce((n, h) => n + (h.player === index ? 1 : 0), 0)
-    const left = Math.round(remainingTimeSec(timer, turns, state.clock[index] || 0))
-    return left < 0 ? -left : null
+  const overTime = index => overTimeSec(state, index)
+  // 1 for the first player to run out of time, 2 for the second, …; null for one who never did
+  const ranOutOfTime = index => {
+    const i = (state.timeOuts || []).findIndex(t => t.player === index)
+    return i < 0 ? null : i + 1
   }
   const results = []
   ;(ranks || []).forEach(r => r.players.forEach(p => results.push({
@@ -108,7 +130,8 @@ export const finalResults = (state, ranks) => {
     points: p.points,
     position: r.rank,
     lostOnTime: !!r.timedOut,
-    overTime: overTime(p.index)
+    overTime: overTime(p.index),
+    ranOutOfTime: ranOutOfTime(p.index)
   })))
   return results
 }
@@ -167,13 +190,18 @@ export const computeClock = (playersCount, messages, timer = null) => {
   let prevClock = 0
   let timedOut = null
   let timedOutSec = null
+  // every player whose time ran out, in the order it happened: [{ player, sec }]
+  const timeOuts = []
   messages.forEach(({ clock, player }) => {
     clocks[active] += clock - prevClock
-    if (timer && timedOut === null) {
+    if (timer && !timeOuts.some(t => t.player === active)) {
       const left = remainingTimeSec(timer, turns[active], clocks[active])
       if (left <= -TIMEOUT_GRACE_SEC) {
-        timedOut = active
-        timedOutSec = left
+        timeOuts.push({ player: active, sec: left })
+        if (timedOut === null) {
+          timedOut = active
+          timedOutSec = left
+        }
       }
     }
     if (player !== active && player !== undefined && player !== null) {
@@ -182,7 +210,7 @@ export const computeClock = (playersCount, messages, timer = null) => {
     active = player
     prevClock = clock
   })
-  return { clocks, timedOut, timedOutSec }
+  return { clocks, timedOut, timedOutSec, timeOuts }
 }
 
 const applySetup = (state, value, vm) => {
@@ -229,6 +257,10 @@ export const state = () => ({
   timedOut: null,
   // that player's time left (seconds, negative) when it happened — what the final stats show for them
   timedOutSec: null,
+  // every player whose time ran out, in the order it happened: [{ player, sec }] (sec: time left
+  // then, negative). The first is timedOut. Only tournament mode makes that player lose on time
+  // (lostOnTimeCounts); a standard game just reports the order.
+  timeOuts: [],
   // an online game ended by a resignation (server GAME_RESIGNED): { clientId, name, seats, results,
   // mine } — `seats` the resigning client's human seats (not its AI players), `mine` this client
   resignation: null,
@@ -289,6 +321,7 @@ export const mutations = {
     state.clock = null
     state.timedOut = null
     state.timedOutSec = null
+    state.timeOuts = []
     state.resignation = null
     state.lastMessageClock = null
     state.lastMessageClockLocal = null
@@ -418,22 +451,26 @@ export const mutations = {
   },
 
   timedOut (state, value) {
-    // { player, sec } (or null)
+    // { player, sec, timeOuts } (or null)
     state.timedOut = value ? value.player : null
     state.timedOutSec = value ? value.sec : null
+    state.timeOuts = value && value.timeOuts ? value.timeOuts : (value ? [{ player: value.player, sec: value.sec }] : [])
   },
 
   updateClock (state, { player, clock, shiftLocal = 0 }) {
     if (player !== null && player !== undefined) {
       Vue.set(state.clock, player, state.clock[player] + clock - state.lastMessageClock)
-      // the first player to run out of time is remembered (see timedOut)
+      // every player who runs out of time is remembered, in order; the first one is timedOut
       const timer = activeTimer(state.setup)
-      if (timer && state.timedOut === null) {
+      if (timer && !(state.timeOuts || []).some(t => t.player === player)) {
         const turns = (state.history || []).reduce((n, h) => n + (h.player === player ? 1 : 0), 0)
         const left = remainingTimeSec(timer, turns, state.clock[player])
         if (left <= -TIMEOUT_GRACE_SEC) {
-          state.timedOut = player
-          state.timedOutSec = left
+          state.timeOuts = [...(state.timeOuts || []), { player, sec: left }]
+          if (state.timedOut === null) {
+            state.timedOut = player
+            state.timedOutSec = left
+          }
         }
       }
     }
@@ -525,7 +562,8 @@ export const getters = {
   // propose turn-based play (not while a proposal is open, nor once somebody lost on time)
   canProposeTurnBased: (state, getters, rootState) => {
     if (!state.id || !state.key || state.gameMessages === null) return false
-    if (state.resignation || state.phase === 'GameOverPhase' || state.timedOut !== null) return false
+    // (tournament mode: not once somebody lost on time; a standard game is not decided by the clock)
+    if (state.resignation || state.phase === 'GameOverPhase' || lostOnTimePlayer(state) !== null) return false
     if (!activeTimer(state.setup)) return false
     if (getters.turnBasedProposal?.status === 'open') return false
     const me = rootState.settings?.clientId
@@ -685,11 +723,13 @@ export const getters = {
     return !!state.tileRotation && getters.isUndoAllowed
   },
 
-  // ranks by points; the player who ran out of time first is not ranked by points but placed
-  // last ({ timedOut: true }), whatever their points or their clock at the end
+  // ranks by points; in tournament mode the player who ran out of time first is not ranked by
+  // points but placed last ({ timedOut: true }), whatever their points or their clock at the end.
+  // A standard game ranks everybody by points (who ran out of time is only reported: timeOuts).
   ranks (state) {
     const all = state.players.map((p, index) => ({ ...p, index }))
-    const lostOnTime = state.timedOut === null || state.timedOut === undefined ? null : all[state.timedOut]
+    const lost = lostOnTimePlayer(state)
+    const lostOnTime = lost === null ? null : all[lost]
     const playersWithIndex = lostOnTime ? all.filter(p => p.index !== lostOnTime.index) : all
     const groups = groupBy(playersWithIndex, 'points')
     const points = Object.keys(groups).map(p => parseInt(p))
@@ -1132,23 +1172,36 @@ export const actions = {
       }
 
       commit('game/clear', null, { root: true })
-      await dispatch('networking/startServer', {
-        gameId: sg.gameId,
-        originAppVersion: sg.appVersion,
-        setup: {
-          options: {},
-          ...sg.setup
-        },
-        initialRandom: sg.initialRandom,
-        gameAnnotations: sg.gameAnnotations || {},
-        slots,
-        replay: sg.replay,
-        clock: sg.clock,
-        chat: sg.chat ?? null,
-        // Test scenarios (and anything loaded while running tests) must replay on the embedded
-        // server even if this window is connected online — otherwise it goes to the fan server.
-        local: !!sg.test || rootState.runningTests || forceLocal
-      }, { root: true })
+      // (inside an async Promise executor a throw would be lost and this load would never settle —
+      // the Test Runner then waited forever: every failure here must reject)
+      let started
+      try {
+        started = await dispatch('networking/startServer', {
+          gameId: sg.gameId,
+          originAppVersion: sg.appVersion,
+          setup: {
+            options: {},
+            ...sg.setup
+          },
+          initialRandom: sg.initialRandom,
+          gameAnnotations: sg.gameAnnotations || {},
+          slots,
+          replay: sg.replay,
+          clock: sg.clock,
+          chat: sg.chat ?? null,
+          // Test scenarios (and anything loaded while running tests) must replay on the embedded
+          // server even if this window is connected online — otherwise it goes to the fan server.
+          local: !!sg.test || rootState.runningTests || forceLocal
+        }, { root: true })
+      } catch (e) {
+        started = { ok: false, error: (e && e.message) || String(e) }
+      }
+      if (started && started.ok === false) {
+        // no connection to the game server: nothing to start (the error was already shown,
+        // or — Test Runner — becomes this test's result)
+        reject(new Error(started.error || 'Unable to start the local game server'))
+        return
+      }
 
       if (sg.test) {
         commit('id', sg.gameId) // HACK, prevent clear when GAME message is received
@@ -1411,9 +1464,9 @@ export const actions = {
     }
 
     if (state.gameMessages?.length) {
-      const { clocks, timedOut, timedOutSec } = computeClock(players.length, state.gameMessages, activeTimer(state.setup))
+      const { clocks, timedOut, timedOutSec, timeOuts } = computeClock(players.length, state.gameMessages, activeTimer(state.setup))
       commit('resetClock', clocks)
-      commit('timedOut', timedOut === null ? null : { player: timedOut, sec: timedOutSec })
+      commit('timedOut', timedOut === null ? null : { player: timedOut, sec: timedOutSec, timeOuts })
       await engine.writeMessage(setupMessage)
       for (const msg of state.gameMessages) {
         await engine.writeMessage(msg)

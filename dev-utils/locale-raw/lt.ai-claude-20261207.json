@@ -1,3 +1,4 @@
 {
-  "game.placement.title.scoring-abbot": "Abato įvertinimas"
+  "game-setup.timer.ran-out-of-time": "Baigėsi laikas",
+  "game-setup.timer.ran-out-order": "Baigėsi laikas: nr. {order}"
 }

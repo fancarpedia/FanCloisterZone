@@ -454,6 +454,16 @@
     "value": "Temps dépassé",
     "source": "manual"
   },
+  "game-setup.timer.ran-out-of-time": {
+    "en": "Ran out of time",
+    "value": "Temps écoulé",
+    "source": "ai-claude"
+  },
+  "game-setup.timer.ran-out-order": {
+    "en": "Ran out of time: no. {order}",
+    "value": "Temps écoulé : n° {order}",
+    "source": "ai-claude"
+  },
   "game-setup.timer.start-short": {
     "en": "Game start",
     "value": "Début de partie",

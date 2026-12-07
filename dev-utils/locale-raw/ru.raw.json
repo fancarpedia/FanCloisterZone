@@ -833,6 +833,8 @@
       "lost-on-time": "<span lang="en" dir="ltr" class="mw-content-ltr">Lost on time</span>",
       "over-time": "<span lang="en" dir="ltr" class="mw-content-ltr">Over time</span>",
       "player-time-limit": "Ограничение времени игрока",
+      "ran-out-of-time": "<span lang="en" dir="ltr" class="mw-content-ltr">Ran out of time</span>",
+      "ran-out-order": "<span lang="en" dir="ltr" class="mw-content-ltr">Ran out of time: no. {order}</span>",
       "start-short": "<span lang="en" dir="ltr" class="mw-content-ltr">Game start</span>",
       "turn-short": "<span lang="en" dir="ltr" class="mw-content-ltr">Each turn</span>",
       "unlimited-time": "неограниченное время",

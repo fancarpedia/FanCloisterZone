@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -842,6 +842,8 @@
       "lost-on-time": "Поразка за часом",
       "over-time": "Перевищення часу",
       "player-time-limit": "Обмеження часу для гравця",
+      "ran-out-of-time": "Час вичерпано",
+      "ran-out-order": "Час вичерпано: № {order}",
       "start-short": "Початок гри",
       "turn-short": "Кожен хід",
       "unlimited-time": "необмежений час",

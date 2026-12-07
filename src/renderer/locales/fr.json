@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -842,6 +842,8 @@
       "lost-on-time": "Perdu au temps",
       "over-time": "Temps dépassé",
       "player-time-limit": "Limite de temps du joueur",
+      "ran-out-of-time": "Temps écoulé",
+      "ran-out-order": "Temps écoulé : n° {order}",
       "start-short": "Début de partie",
       "turn-short": "Chaque tour",
       "unlimited-time": "temps illimité",

@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "<span class="mw-translate-fuzzy">0.15.7</span>",
+  "@version": "0.15.9",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -566,7 +566,7 @@
         "received": "{figure} s-a primit",
         "removed": "{figure} s-a înlăturat",
         "revealed": "{figure}, dezvăluit și evaluat",
-        "scoring-abbot": "<span lang="en" dir="ltr" class="mw-content-ltr">Scoring Abbot</span>",
+        "scoring-abbot": "Se evaluează abatele",
         "tile-placed": "Cartonaș plasat"
       }
     },
@@ -833,6 +833,8 @@
       "lost-on-time": "A pierdut la timp",
       "over-time": "A trecut peste timp",
       "player-time-limit": "Limita de timp a jucătorilor",
+      "ran-out-of-time": "A rămas fără timp",
+      "ran-out-order": "A rămas fără timp: nr. {order}",
       "start-short": "Începutul jocului",
       "turn-short": "Fiecare tură",
       "unlimited-time": "timp nelimitat",

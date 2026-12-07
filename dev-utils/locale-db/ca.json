@@ -564,6 +564,16 @@
     "value": "Temps excedit",
     "source": "manual"
   },
+  "game-setup.timer.ran-out-of-time": {
+    "en": "Ran out of time",
+    "value": "Sense temps",
+    "source": "ai-claude"
+  },
+  "game-setup.timer.ran-out-order": {
+    "en": "Ran out of time: no. {order}",
+    "value": "Sense temps: núm. {order}",
+    "source": "ai-claude"
+  },
   "game-setup.timer.start-short": {
     "en": "Game start",
     "value": "Inici de la partida",

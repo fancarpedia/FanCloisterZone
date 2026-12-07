@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -842,6 +842,8 @@
       "lost-on-time": "Prohra na čas",
       "over-time": "Překročený čas",
       "player-time-limit": "Časový limit hráče",
+      "ran-out-of-time": "Vypršel čas",
+      "ran-out-order": "Vypršel čas: č. {order}",
       "start-short": "Začátek hry",
       "turn-short": "Každý tah",
       "unlimited-time": "Neomezený čas",

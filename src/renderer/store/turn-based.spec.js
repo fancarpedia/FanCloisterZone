@@ -52,7 +52,12 @@ describe('canProposeTurnBased', () => {
     expect(can(state({ gameMessages: null }))).toBe(false)
     expect(can(state({ phase: 'GameOverPhase' }))).toBe(false)
     expect(can(state({ resignation: {} }))).toBe(false)
-    expect(can(state({ timedOut: 1 }))).toBe(false)
+    // somebody lost on time — tournament mode only
+    expect(can(state({ timedOut: 1, setup: { timer, options: { puristTiles: true } } }))).toBe(false)
+  })
+
+  it('still possible in a standard game where somebody ran out of time (it decides nothing there)', () => {
+    expect(can(state({ timedOut: 1 }))).toBe(true)
   })
 
   it('not for a watcher, nor in a local game', () => {

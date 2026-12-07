@@ -1,3 +1,4 @@
 {
-  "game.placement.title.scoring-abbot": "Підрахунок абата"
+  "game-setup.timer.ran-out-of-time": "Час вичерпано",
+  "game-setup.timer.ran-out-order": "Час вичерпано: № {order}"
 }

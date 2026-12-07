@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -842,6 +842,8 @@
       "lost-on-time": "Verloren op tijd",
       "over-time": "Tijdoverschrijding",
       "player-time-limit": "Tijdslimiet voor spelers",
+      "ran-out-of-time": "Tijd verstreken",
+      "ran-out-order": "Tijd verstreken: nr. {order}",
       "start-short": "Begin van het spel",
       "turn-short": "Elke beurt",
       "unlimited-time": "onbeperkte tijd",

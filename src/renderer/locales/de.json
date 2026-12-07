@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -842,6 +842,8 @@
       "lost-on-time": "Auf Zeit verloren",
       "over-time": "Zeitüberschreitung",
       "player-time-limit": "Zeitlimit für Spieler",
+      "ran-out-of-time": "Zeit abgelaufen",
+      "ran-out-order": "Zeit abgelaufen: Nr. {order}",
       "start-short": "Spielbeginn",
       "turn-short": "Jeder Zug",
       "unlimited-time": "unbegrenzte Zeit",

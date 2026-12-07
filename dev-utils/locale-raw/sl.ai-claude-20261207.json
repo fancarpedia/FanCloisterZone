@@ -1,3 +1,4 @@
 {
-  "game.placement.title.scoring-abbot": "Točkovanje opata"
+  "game-setup.timer.ran-out-of-time": "Zmanjkalo časa",
+  "game-setup.timer.ran-out-order": "Zmanjkalo časa: št. {order}"
 }

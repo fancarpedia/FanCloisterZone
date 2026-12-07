@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -842,6 +842,8 @@
       "lost-on-time": "Przegrana na czas",
       "over-time": "Przekroczony czas",
       "player-time-limit": "Limit czasu gracza",
+      "ran-out-of-time": "Skończył się czas",
+      "ran-out-order": "Skończył się czas: nr {order}",
       "start-short": "Początek gry",
       "turn-short": "Każda tura",
       "unlimited-time": "nielimitowany czas",

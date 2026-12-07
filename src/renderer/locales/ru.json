@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -842,6 +842,8 @@
       "lost-on-time": "Поражение по времени",
       "over-time": "Превышение времени",
       "player-time-limit": "Ограничение времени игрока",
+      "ran-out-of-time": "Время вышло",
+      "ran-out-order": "Время вышло: № {order}",
       "start-short": "Начало игры",
       "turn-short": "Каждый ход",
       "unlimited-time": "неограниченное время",

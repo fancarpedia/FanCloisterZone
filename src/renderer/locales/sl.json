@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8-ai",
+  "@version": "0.15.9-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -842,6 +842,8 @@
       "lost-on-time": "Izgubil na čas",
       "over-time": "Prekoračen čas",
       "player-time-limit": "Časovna omejitev igralca",
+      "ran-out-of-time": "Zmanjkalo časa",
+      "ran-out-order": "Zmanjkalo časa: št. {order}",
       "start-short": "Začetek igre",
       "turn-short": "Vsaka poteza",
       "unlimited-time": "neomejen čas",

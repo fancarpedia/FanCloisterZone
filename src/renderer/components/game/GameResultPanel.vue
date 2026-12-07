@@ -44,6 +44,19 @@
             <div class="lost-on-time">{{ $t('game-setup.timer.lost-on-time') }}</div>
           </template>
         </div>
+        <!-- a standard game: running out of time decides nothing — only who ran out of time, in
+             order, and how far over the limit each went (tournament mode places the first one last
+             instead, above) -->
+        <div v-if="timeOutsInfo.length" class="rank time-outs" :title="$t('game-setup.timer.ran-out-of-time')">
+          <div class="num">⏱</div>
+          <div v-for="t in timeOutsInfo" :key="'to' + t.index" class="time-out">
+            <span class="time-out-order">{{ t.order }}.</span>
+            <span :class="colorCssClass(t.index)">
+              <Meeple type="SmallFollower" :ai="t.ai" />
+            </span>
+            <span v-if="t.text" class="time-out-over">+{{ t.text }}</span>
+          </div>
+        </div>
       </template>
     </div>
 
@@ -75,6 +88,7 @@
 import { mapGetters, mapState } from 'vuex'
 import Meeple from '@/components/game/Meeple'
 import playAgain from '@/components/game/play-again'
+import { lostOnTimeCounts, overTimeSec } from '@/store/game'
 
 export default {
   components: {
@@ -96,6 +110,21 @@ export default {
       colorCssClass: 'game/colorCssClass',
       ranks: 'game/ranks'
     }),
+
+    // A standard game with a time limit: who ran out of time, in order ({ index, order, ai, text },
+    // text = how far over the limit, as in the final stats). Empty in tournament mode, where the
+    // first of them lost on time and is shown as such.
+    timeOutsInfo () {
+      const game = this.$store.state.game
+      if (lostOnTimeCounts(game.setup)) return []
+      return (game.timeOuts || [])
+        .filter(t => game.players && game.players[t.player])
+        .map((t, i) => {
+          const sec = overTimeSec(game, t.player)
+          const text = sec === null ? null : Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')
+          return { index: t.player, order: i + 1, ai: !!game.players[t.player].ai, text }
+        })
+    },
 
     // Keep Building (coop): one shared team score
     teamPoints () {
@@ -161,6 +190,32 @@ svg.meeple
 .rank
   display: flex
   margin: 0 35px
+
+  &.time-outs
+    align-items: center
+
+    .num
+      font-size: 32px
+      top: 0
+
+    .time-out
+      display: flex
+      align-items: center
+      margin-right: 14px
+
+    .time-out-order, .time-out-over
+      font-size: 18px
+      font-weight: 500
+
+      +theme using ($theme)
+        color: map-get($theme, 'gray-text-color')
+
+    .time-out-over
+      margin-left: 4px
+
+    svg.meeple
+      width: 36px
+      height: 36px
 
   .coop-result, .lost-on-time
     align-self: center

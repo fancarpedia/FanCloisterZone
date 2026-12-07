@@ -1,3 +1,4 @@
 {
-  "game.placement.title.scoring-abbot": "Abt gewertet"
+  "game-setup.timer.ran-out-of-time": "Zeit abgelaufen",
+  "game-setup.timer.ran-out-order": "Zeit abgelaufen: Nr. {order}"
 }

@@ -1,3 +1,4 @@
 {
-  "game.placement.title.scoring-abbot": "Hodnocení opata"
+  "game-setup.timer.ran-out-of-time": "Vypršel čas",
+  "game-setup.timer.ran-out-order": "Vypršel čas: č. {order}"
 }

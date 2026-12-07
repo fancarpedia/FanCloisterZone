@@ -833,6 +833,8 @@
       "lost-on-time": "Prehra na čas",
       "over-time": "Prekročený čas",
       "player-time-limit": "Časový limit hráča",
+      "ran-out-of-time": "<span lang="en" dir="ltr" class="mw-content-ltr">Ran out of time</span>",
+      "ran-out-order": "<span lang="en" dir="ltr" class="mw-content-ltr">Ran out of time: no. {order}</span>",
       "start-short": "Začiatok hry",
       "turn-short": "Každý ťah",
       "unlimited-time": "neobmedzený čas",

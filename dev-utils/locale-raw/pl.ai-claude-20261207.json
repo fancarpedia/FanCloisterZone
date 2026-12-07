@@ -1,3 +1,4 @@
 {
-  "game.placement.title.scoring-abbot": "Punktowanie Opata"
+  "game-setup.timer.ran-out-of-time": "Skończył się czas",
+  "game-setup.timer.ran-out-order": "Skończył się czas: nr {order}"
 }

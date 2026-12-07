@@ -56,13 +56,17 @@
               <div class="header-title">{{ $t('game-setup.timer.over-time') }}</div>
             </div>
           </div>
+          <!-- the order the players ran out of time in (1., 2., …) before the time over the limit -->
           <div
             v-for="(t, idx) in overTime"
             :key="'time-'+idx"
             class="time-left value over"
-            :title="t && t.lost ? $t('game-setup.timer.lost-on-time') : null"
+            :title="t ? (t.lost ? $t('game-setup.timer.lost-on-time') : (t.order ? $t('game-setup.timer.ran-out-order', { order: t.order }) : null)) : null"
           >
-            {{ t ? t.text : '' }}
+            <template v-if="t">
+              <span v-if="t.order" class="time-out-order">{{ t.order }}.</span>
+              {{ t.text }}
+            </template>
           </div>
         </template>
       </div>
@@ -118,7 +122,7 @@ import { mapGetters, mapState } from 'vuex'
 import flatten from 'lodash/flatten'
 import debounce from 'lodash/debounce'
 
-import { activeTimer, remainingTimeSec } from '@/store/game'
+import { lostOnTimePlayer, overTimeSec } from '@/store/game'
 
 import ExpressionItem from '@/components/game/ExpressionItem'
 import Meeple from '@/components/game/Meeple'
@@ -200,26 +204,30 @@ export default {
       return flatten(this.ranks.map(r => r.players.map(p => ({ ...p, rank: r.rank, timedOut: !!r.timedOut }))))
     },
 
-    // how far over the time limit each player went, in the order of the columns: { text, lost } for
-    // a player over it, null for one within it — and null for the whole row when nobody went over
-    // (or there is no time limit). The player who lost on time shows how far over they were when
-    // they ran out, not their clock at the end (later turn bonuses may have brought it back up).
+    // how far over the time limit each player went, in the order of the columns: { text, lost,
+    // order } for a player who went over it, null for one who never did — and null for the whole row
+    // when nobody went over (or there is no time limit). `order`: 1 for the first player to run out
+    // of time, 2 for the second, … `lost`: that player lost on time (tournament mode only), and
+    // shows how far over they were when they ran out (see overTimeSec).
     overTimeByPlayer () {
-      const { setup, clock, timedOut, timedOutSec } = this.$store.state.game
-      const timer = activeTimer(setup)
-      if (!timer || !clock) return null
-      return this.players.map(p => {
-        const turns = (this.history || []).reduce((n, h) => n + (h.player === p.index ? 1 : 0), 0)
-        const lost = p.index === timedOut && timedOutSec !== null && timedOutSec !== undefined
-        const sec = Math.round(lost ? timedOutSec : remainingTimeSec(timer, turns, clock[p.index] || 0))
-        const abs = Math.abs(sec)
-        const h = Math.floor(abs / 3600)
-        const m = Math.floor(abs / 60) % 60
-        const s = abs % 60
+      const game = this.$store.state.game
+      if (!game.clock) return null
+      const lostPlayer = lostOnTimePlayer(game)
+      const rows = this.players.map(p => {
+        const sec = overTimeSec(game, p.index)
+        if (sec === null) return null
+        const h = Math.floor(sec / 3600)
+        const m = Math.floor(sec / 60) % 60
+        const s = sec % 60
         const pad = n => (n < 10 ? '0' : '') + n
-        if (!(sec < 0 || lost)) return null
-        return { text: (h ? h + ':' + pad(m) : m) + ':' + pad(s), lost }
+        const i = (game.timeOuts || []).findIndex(t => t.player === p.index)
+        return {
+          text: (h ? h + ':' + pad(m) : m) + ':' + pad(s),
+          lost: p.index === lostPlayer,
+          order: i < 0 ? null : i + 1
+        }
       })
+      return rows
     },
 
     overTime () {
@@ -491,6 +499,14 @@ export default {
 
     .value.time-left.over
       color: #D32F2F
+
+      // who ran out of time first, second, …: a small grey number before the time
+      .time-out-order
+        font-size: 0.7em
+        margin-right: 4px
+
+        +theme using ($theme)
+          color: map-get($theme, 'gray-text-color')
 
       // a lighter red on the dark theme (the light theme's red was hard to read there)
       #app.theme--dark &

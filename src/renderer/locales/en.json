@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.8",
+  "@version": "0.15.9",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -842,6 +842,8 @@
       "lost-on-time": "Lost on time",
       "over-time": "Over time",
       "player-time-limit": "Player time limit",
+      "ran-out-of-time": "Ran out of time",
+      "ran-out-order": "Ran out of time: no. {order}",
       "start-short": "Game start",
       "turn-short": "Each turn",
       "unlimited-time": "unlimited time",
