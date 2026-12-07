@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7-ai",
+  "@version": "0.15.8-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -571,6 +571,7 @@
         "received": "Získání: {figure}",
         "removed": "Odstranění: {figure}",
         "revealed": "{figure} odhalen a vyhodnocen",
+        "scoring-abbot": "Hodnocení opata",
         "tile-placed": "Položená kartička"
       },
       "received-by": "Získal hráč {player}"

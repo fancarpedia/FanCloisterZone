@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7-ai",
+  "@version": "0.15.8-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -571,6 +571,7 @@
         "received": "Obtenció: {figure}",
         "removed": "Retirada: {figure}",
         "revealed": "{figure} revelada i puntuada",
+        "scoring-abbot": "Puntuació de l'abat",
         "tile-placed": "Peça col·locada"
       },
       "received-by": "Rebut per {player}"

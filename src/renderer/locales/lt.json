@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7-ai",
+  "@version": "0.15.8-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -571,6 +571,7 @@
         "received": "Gavimas: {figure}",
         "removed": "Pašalinimas: {figure}",
         "revealed": "{figure} atskleistas ir įvertintas",
+        "scoring-abbot": "Abato įvertinimas",
         "tile-placed": "Padėta kortelė"
       },
       "received-by": "Gavo {player}"

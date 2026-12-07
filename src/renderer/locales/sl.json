@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7-ai",
+  "@version": "0.15.8-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -571,6 +571,7 @@
         "received": "Pridobitev: {figure}",
         "removed": "Odstranitev: {figure}",
         "revealed": "{figure} razkrit in točkovan",
+        "scoring-abbot": "Točkovanje opata",
         "tile-placed": "Ploščica položena"
       },
       "received-by": "Prejel {player}"

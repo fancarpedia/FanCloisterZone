@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7-ai",
+  "@version": "0.15.8-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -571,6 +571,7 @@
         "received": "Отримання: {figure}",
         "removed": "Вилучення: {figure}",
         "revealed": "{figure}: розкрито й підраховано",
+        "scoring-abbot": "Підрахунок абата",
         "tile-placed": "Плитку викладено"
       },
       "received-by": "Отримав {player}"

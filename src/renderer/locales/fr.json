@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7-ai",
+  "@version": "0.15.8-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -571,6 +571,7 @@
         "received": "Obtention : {figure}",
         "removed": "Retrait : {figure}",
         "revealed": "{figure} révélé et décompté",
+        "scoring-abbot": "Décompte de l’abbé",
         "tile-placed": "Tuile posée"
       },
       "received-by": "Reçu par {player}"

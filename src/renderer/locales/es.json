@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7-ai",
+  "@version": "0.15.8-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -571,6 +571,7 @@
         "received": "Obtención: {figure}",
         "removed": "Retirada: {figure}",
         "revealed": "{figure} revelada y puntuada",
+        "scoring-abbot": "Puntuación del abad",
         "tile-placed": "Loseta colocada"
       },
       "received-by": "Recibido por {player}"

@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7-ai",
+  "@version": "0.15.8-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -571,6 +571,7 @@
         "received": "{figure} ontvangen",
         "removed": "{figure} verwijderd",
         "revealed": "{figure} onthuld en gewaardeerd",
+        "scoring-abbot": "Abt gewaardeerd",
         "tile-placed": "Tegel gelegd"
       },
       "received-by": "Ontvangen door {player}"

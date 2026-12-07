@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7",
+  "@version": "0.15.8-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -571,6 +571,7 @@
         "received": "{figure} s-a primit",
         "removed": "{figure} s-a înlăturat",
         "revealed": "{figure}, dezvăluit și evaluat",
+        "scoring-abbot": "Abate evaluat",
         "tile-placed": "Cartonaș plasat"
       },
       "received-by": "Primit de {player}"
