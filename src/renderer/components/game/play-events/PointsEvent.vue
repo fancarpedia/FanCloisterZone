@@ -224,7 +224,9 @@ export default {
         } else {
           const feature = this.featureOn(ptr)
           if (feature) {
-            this.showFeature(feature)
+            // what else the points counted (a road's marketplace bonus: the other roads at its
+            // marketplaces) — tinted amber as counted, not scored (docs/HIGHLIGHTING.md)
+            this.emphasizeFeatures([feature], [], this.involvedPlaces(points))
           } else {
             console.error('No feature found for ', ptr)
           }
@@ -285,7 +287,14 @@ export default {
     // EmphasizeLayer takes a flat list of places, so several features are highlighted together by
     // concatenating theirs - one dispatch, no layer change. Missing features are skipped rather
     // than throwing: a pointer can outlive the feature it names.
-    emphasizeFeatures (features, extraPoints = []) {
+    // points.involved ({ position, feature, location }) → shapes for EmphasizeLayer's `involved`
+    involvedPlaces (points) {
+      return (points.involved || [])
+        .map(p => ({ tile: this.tileOn(p.position), feature: p.feature, location: p.location }))
+        .filter(p => p.tile)
+    },
+
+    emphasizeFeatures (features, extraPoints = [], involved = []) {
       const places = features.filter(Boolean).flatMap(feature =>
         feature.places.map(p => ({
           tile: this.tileOn(p),
@@ -302,7 +311,8 @@ export default {
           emphasis: {
             type: 'feature',
             places,
-            extraPoints
+            extraPoints,
+            involved
           }
         }
       })
