@@ -919,6 +919,13 @@ export const actions = {
 			      }
 				  content.test.assertions.push(`ReturnMeeple ${i.source} options: ${options.join('; ')}`)
 			      break;
+                case 'MoveFairyNextTo':
+                  // the followers the (black) fairy may go next to — read back by MoveFairyNextToOptionsAssert
+                  for (const o of i.options) {
+                    options.push(['{',[o.meepleId,o.featurePointer.feature,o.featurePointer.location,['[',o.featurePointer.position.join(','),']'].join('')].join(','),'}'].join(''))
+                  }
+                  content.test.assertions.push(`MoveFairyNextTo ${i.figureId} options: ${options.join('; ')}`)
+                  break;
                 case 'TilePlacement':
           	      for (const o of i.options) {
           	        options.push(`[${o.position.join(',')}] - [${o.rotations.join(',')}]`)
@@ -1410,16 +1417,16 @@ export const actions = {
       const lastMessage = state.gameMessages[state.gameMessages.length - 1]
       // TODO shift local
       commit('updateClock', { player: null, clock: lastMessage.clock, shiftLocal: lastMessage.clock - message.clock })
-      const { response, hash } = await engine.disableBulkMode()
-	  // Check if response is an error
-	  if (response.type === 'ERROR') {
-	      commit('errorMessage', { 
-	          title: 'Bulk Mode Error', 
-	          content: response.payload.message 
-	      }, { root: true })
-	      // Response should also include the game state as second output
-	      return
-	  }
+      // bounded like the fresh start below: an engine that never answers must not leave the app
+      // sitting on its take-slot page (a long replay still finishes well within it)
+      const { response, hash } = await Promise.race([
+        engine.disableBulkMode(),
+        new Promise((resolve, reject) => setTimeout(() => reject(new Error('Engine did not respond (is it running?)')), 120000))
+      ])
+      // the engine could not set the game up (or refused the replay): no game to show
+      if (response.type === 'ERROR') {
+        throw new Error(response.payload && response.payload.message ? response.payload.message : 'Engine error')
+      }
       await dispatch('applyEngineResponse', { response, hash, message: lastMessage, allowAutoCommit: false })
     } else {
       commit('updateClock', { player: null, clock: 0 })
@@ -1435,6 +1442,10 @@ export const actions = {
         engine.writeMessage(setupMessage),
         new Promise((resolve, reject) => setTimeout(() => reject(new Error('Engine did not respond (is it running?)')), 30000))
       ])
+      // the engine could not set the game up (e.g. a draw order naming a tile not in the pack)
+      if (response.type === 'ERROR') {
+        throw new Error(response.payload && response.payload.message ? response.payload.message : 'Engine error')
+      }
       await dispatch('applyEngineResponse', { response, hash, message: null, allowAutoCommit: false })
     }
     if (state.gameMessages === null) {
@@ -1445,9 +1456,30 @@ export const actions = {
       // listening). Surface it, unlock the UI and tear the engine down instead of hanging
       // forever or crashing the window.
       console.error('Engine setup failed', err)
-      showEngineError(err && (err.message || err) ? (err.message || err) : 'Unable to start the game engine')
+      const content = err && (err.message || err) ? (err.message || err) : 'Unable to start the game engine'
       commit('lockUi', false)
       this._vm.$engine.kill()
+      // The game has started on the server but cannot be played here: say why, and leave it —
+      // otherwise the player stays on the take-slot page, where Start only answers "Game is
+      // already started" and nothing seems to happen. A desktop game window closes once the
+      // message is closed (closeWindow); the main window goes back to the lobby.
+      engineErrorShown = true
+      if (rootState.runningTests) {
+        // Test Runner: the engine refusing the setup (e.g. a tile the installed add-on version
+        // lacks) is this test's FAILURE, not a dialog — report it as the test's result so the
+        // runner records it and goes on with the next test (it waits for testScenarioResult)
+        commit('testScenarioResult', {
+          description: state.testScenario ? state.testScenario.description : null,
+          assertions: [{ assertion: 'Game setup', result: false, error: content + '' }]
+        })
+        return
+      }
+      commit('errorMessage', { title: $nuxt.$t('core-messages.engine-error'), content: content + '', closeWindow: true }, { root: true })
+      const gameWindow = !!(this.$windows && this.$windows.isGameWindow && this.$windows.isGameWindow())
+      if (!rootState.runningTests && !gameWindow) {
+        await dispatch('close')
+        if (this.$router.currentRoute.path !== '/online') this.$router.push('/online')
+      }
       return
     }
 

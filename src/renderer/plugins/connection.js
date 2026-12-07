@@ -78,6 +78,8 @@ class ConnectionPlugin extends EventsBase {
   }
 
   onOpen () {
+    // the socket was dropped (terminate/close) before it finished opening: nothing to greet
+    if (!this.ws) return
     console.log('%c client %c connected to ' + this.ws.url, CONSOLE_CLIENT_COLOR, '')
     const appVersion = getAppVersion()
     // engine may not be probed yet on a very early connect — don't crash the socket over it
@@ -205,7 +207,7 @@ class ConnectionPlugin extends EventsBase {
   terminate () {
     // close has 30 sec timeout, remove listeners and call onClose immediatelly
     if (this.ws) {
-      this.ws.onpen = undefined
+      this.ws.onopen = undefined
       this.ws.onmessage = undefined
       this.ws.onclose = undefined
       this.ws.close(4001)
