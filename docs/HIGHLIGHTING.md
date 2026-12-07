@@ -6,6 +6,20 @@ colour or thickness for something these already cover.
 
 Coordinates are tile units (`BASE_SIZE` = 900 per tile, `constants/ui.js`).
 
+## 0. Always join shapes
+
+A feature spread over several tiles is **one** shape to the player. So whenever it is possible,
+draw anything that marks a feature (an outline, a tint's border, a dashed line) as **one joined
+shape around the whole feature**, never as one piece per tile with seams where the tiles meet.
+
+- Fills that only open the dimming (rule 1) already join by themselves. The pieces touch, so the
+  lit area has no seams.
+- Every stroke must be joined explicitly. Stroke each tile's piece at **double** width, then mask
+  away everything inside the union of the pieces (a white rect, with every piece filled black; see
+  `#past-outline-mask` in `EmphasizeLayer`). The seams lie inside the union and vanish. Only the
+  outer half of the line is left, which is the usual width.
+- Draw a tile-by-tile stroke only where a joined one cannot be made. Say so in a comment.
+
 ## 1. The subject: lit, no border
 
 The thing an event is about (a scored feature, a placed tile, a deployed meeple) is shown by
@@ -22,10 +36,29 @@ The thing an event is about (a scored feature, a placed tile, a deployed meeple)
 
 ## 2. Counted but not scored: amber tint
 
-Shapes that took part without scoring themselves (a watchtower's monasteries, coat-of-arms
-segments) are tinted on top of the lit area: `.involved-shapes` in `EmphasizeLayer`, with fill
-`rgba(255, 179, 0, 0.42)` and a thin solid stroke `rgba(255, 143, 0, 0.9)`, width 12. A meeple
-uses the same tint as `.involved-ring` in `EventMeeplesLayer` (stroke 10).
+Shapes that took part without scoring themselves are tinted amber: `.involved-shapes` in
+`EmphasizeLayer`, with fill `rgba(255, 179, 0, 0.42)` (`.involved-fill`, one per piece; the pieces
+touch, so there are no seams) and a thin solid border `rgba(255, 143, 0, 0.9)` (`.involved-outline`).
+The border is joined around each whole feature (rule 0): a 24-wide stroke masked by
+`#involved-outline-mask`, which leaves 12 outside the shape. They are also opened in the dimming, so a shape outside the
+scored area is not greyed out under its tint. A meeple uses the same tint as `.involved-ring` in
+`EventMeeplesLayer` (stroke 10).
+
+The engine sends these shapes with the points, as `involved` on the score entry (`withInvolved` in
+`ScoreEvent.ts`). The client passes them to `emphasis.involved`.
+
+Used by:
+- a watchtower's monasteries, roads, cities and coat-of-arms segments, plus the followers of a
+  meeple watchtower (`involvedMeeples`);
+- a road's **marketplace bonus**: the marketplace square (artwork shape `Marketplace/I`) and the
+  other roads joining it, whose tiles the bonus counted (`Road.getMarketplaceInvolved`, attached in
+  `ScoreFeature`). The scored road is lit. The square and the bonus roads are tinted as one joined
+  shape (rule 0).
+
+A shape the artwork does not define is skipped on its own (`involvedPlaces`); the rest is still
+tinted.
+
+A new "this also counted" case uses `involved` too. It never gets a colour of its own.
 
 ## 3. Where something WAS (the past): thin grey dashed line
 
@@ -43,11 +76,7 @@ Used by:
 - `EmphasizeLayer .past-outline`: a tunnel token's road as it was when the token was placed. The
   current road is lit (rule 1), and the road of that turn is traced with this line.
 
-**A feature spread over several tiles gets one outline around the whole shape**, never one per
-tile. Stroke each tile's piece at **double** width, then mask away everything inside the union of
-the pieces (`#past-outline-mask`: a white rect, with every piece filled black). The seams between
-tiles lie inside the union and vanish. Only the outer half of the line is left, which is the usual
-width.
+A feature spread over several tiles gets one outline around the whole shape (rule 0).
 
 ## Stacking order: outlines go below
 
@@ -59,6 +88,32 @@ placement and colour) after `.past-outline`. Where redrawing is impractical (mee
 groups and stacks), cut the line away under the piece instead: `roadMeepleTransforms` puts a black
 circle (`r = BASE_SIZE * 0.17`) into the outline's mask at each meeple's feature point. A line must
 never cross a piece the player needs to see.
+
+## 3b. The majority crown: always on top, lit with a padding
+
+A score whose feature had a majority race crowns the winner meeples. The crown is drawn above the
+meeple's head (`.majority-crown`: `#f1c40f`, edge `#b8860b`). A dark outline sits under it
+(`.majority-crown-halo`: `rgba(40, 25, 0, 0.9)`, width 2.4 crown units, mitred). It keeps the yellow
+crown readable on every background, including the amber tint (rule 2), which the crown alone
+blends into.
+
+A mark that can land on a coloured highlight needs a contrasting outline like this one. Never rely
+on its fill colour alone.
+
+- **Top level.** The crowns get their own pass, drawn last on the board (`EventMeeplesLayer
+  crowns-only`, after `NeutralFigureGhostLayer` in `Board.vue`). No meeple of the stack, ghost,
+  outline or token may cover a crown. It ignores the mouse (`pointer-events: none`).
+- **Lit with a padding.** The crown sticks out above the meeple's circle, so `EmphasizeLayer`
+  opens its own shape in the dimming, grown by a padding: the crown path filled black with a black
+  stroke of `CROWN_PADDING * 2` (4 crown units, about 34 on the board). The joins are **mitred**
+  (`stroke-linejoin: miter`, `stroke-miterlimit: 10`), so the padding keeps the crown's points
+  sharp and follows its shape, not a rounded blob. It never
+  sits on the dark lightbox.
+- The crown's place comes from one helper, `utils/event-meeples.js` (`eventMeepleGroups`,
+  `crownTransform`). The drawing and the opening use it, so they cannot drift apart.
+
+Anything else drawn above a figure (a badge, a mark) follows the same rule: top level, and lit
+in its own shape plus a padding.
 
 ## 4. Drawn back for the moment: pulsing
 
@@ -85,12 +140,50 @@ is dashed (`42 30`); a required one is solid.
 A move range around a tile (the wagon's, `emphasis.frame`): a 3×3 polygon, red, width 40,
 opacity 0.4.
 
+## 8. Player colours on the theme's background: an outline when they would vanish
+
+A mark in a player's colour must stay readable on the background it sits on. On the **dark
+theme**, the **black** player (slot 8, `#302f2b`) vanishes on the dark panels. On the **light
+theme**, the **white** player (slot 7) vanishes on the light ones. Such a mark gets a thin, soft
+outline in the opposite tone. Its colour stays the player's own.
+
+Black on the dark theme (`#app.theme--dark`, `player-colors.scss`). One tone, `rgba(225, 225, 225, …)`:
+
+| Mark | How |
+| --- | --- |
+| UI meeples (`svg.meeple`) | `filter: drop-shadow(0 0 1px …0.95) drop-shadow(0 0 1px …0.6)` |
+| Corner triangle (`.active-player-marker`) | `polygon` stroke `…0.55`, width 1.5, mitred. The polygon is inset 1.5 in its svg, so the border is not clipped. |
+| Colour bullet before "Player must …" (`.active-player-bullet`) | `box-shadow: 0 0 0 1px …0.55` |
+| Score pill and history score bullets (`div.points`) | `box-shadow: 0 0 0 1px …0.55` |
+
+White on the light theme: `.color-7 div.points` has `border: 1px solid rgba(0, 0, 0, 0.15)`.
+
+Rules:
+- **Subtle.** The outline is 1 px (1.5 px for the triangle) at about 55 % opacity. It is there so
+  the mark can be found, not to stand out. Never thicker or stronger than this.
+- **A ring, not a border, on boxes.** Use `box-shadow: 0 0 0 1px`. It does not change the
+  element's size, so nothing shifts.
+- **Never a drop-shadow on a shape that touches its svg's edge.** The shadow is clipped there. A
+  corner triangle showed only its diagonal. Stroke the shape instead, and inset it by half the
+  stroke width.
+- **Only the colour that needs it, only on the theme where it vanishes.** Other colours and the
+  other theme stay unchanged.
+- **The board is not affected.** It is drawn on light tiles, where the black meeple's own artwork
+  outline is enough.
+
+A new mark in a player's colour (badge, bullet, marker) adds its selector to the same
+`#app.theme--dark` block in `player-colors.scss`, with the same values.
+
 ## Checklist for a new highlight
 
+0. Does a line or border go around a feature? Join it into one shape (rule 0).
 1. What is the event about? Open it in the dimming (rule 1). That is usually all.
 2. Something else took part? Amber tint (2).
 3. Show an earlier state as well? Thin grey dashed line (3) on the earlier one; the present one
    stays lit with no border. Draw one outline around the whole shape, not one per tile.
 4. Does anything lie on an outlined shape? Redraw it over the outline (stacking order).
 5. A figure that is gone? Draw it back pulsing (4).
+   A mark above a figure (crown, badge)? Draw it on top, and light it with a padding (3b).
 6. Never reuse the choice style (5) outside the action itself.
+7. A mark in a player's colour? Check black on the dark theme and white on the light theme. Give
+   the one that vanishes the subtle outline (8).
