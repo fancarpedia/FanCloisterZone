@@ -25,7 +25,9 @@ const TOKENS = {
   TUNNEL_A: { tag: 'svg', src: TOKENS_SVG + '#tunnel', width: 1 },
   TUNNEL_B: { tag: 'svg', src: TOKENS_SVG + '#tunnel', width: 1 },
   TUNNEL_C: { tag: 'svg', src: TOKENS_SVG + '#tunnel', width: 1 },
-  CASTLE: { tag: 'svg', src: TOKENS_SVG + '#castle', width: 1 },
+  // the castle artwork has no fill of its own (black): on the dark theme it takes the supply's
+  // light text colour (themes.scss cards-text, as the meeples beside it) — black is invisible there
+  CASTLE: { tag: 'svg', src: TOKENS_SVG + '#castle', darkThemeFill: 'rgba(255, 255, 255, 0.6)', width: 1 },
   WINE: { tag: 'img', src: require('~/assets/figures/wine.png') },
   CLOTH: { tag: 'img', src: require('~/assets/figures/cloth.png') },
   GRAIN: { tag: 'img', src: require('~/assets/figures/grain.png') },
