@@ -375,7 +375,9 @@ class GameServer {
   }
 
   async handleUpdateGameSetup (ws, { payload: { gameId, setup } }) {
-    if (this.status === 'started') {
+    // once started, the setup changes only by the starting configuration the engine turned for the
+    // new game (game/keepRotatedStart in the renderer): marked startRotated
+    if (this.status === 'started' && !(setup && setup.startRotated)) {
       this.send(ws, { type: 'ERR', code: 'illegal-game-state', message: 'Game is already started' })
       return
     }

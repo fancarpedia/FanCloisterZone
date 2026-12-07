@@ -274,6 +274,13 @@ class ConnectionHandler {
     } else if (type === 'GAME_UPDATE') {
       // the owner changed the setup to something this app cannot show (Abbey & Mayor on the web):
       // give the seats up, leave and say why
+      // the owner handed over the turned starting configuration of the game just started
+      // (game/keepRotatedStart; only a started game's setup carries startRotated) — keep it, stay
+      // where we are (the game, or on the way to it)
+      if (payload.gameId === rootState.game.id && payload.setup && payload.setup.startRotated) {
+        commit('game/updateSetup', payload.setup, { root: true })
+        return
+      }
       if (this.refuseUnsupportedGame(payload.gameId, payload.setup, rootState.game.slots)) return
       commit('game/updateSetup', payload.setup, { root: true })
       // Live setup edits arrive continuously: don't yank the editing owner off /game-setup,

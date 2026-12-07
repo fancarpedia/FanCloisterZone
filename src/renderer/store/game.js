@@ -1395,7 +1395,14 @@ export const actions = {
         // tile of their colour
         playerSlots: players.map(p => p.slot),
         initialRandom: state.initialRandom,
-        gameAnnotations: annotations
+        gameAnnotations: annotations,
+        // a new game: the engine turns the starting configuration by a random quarter turn
+        // (never a Count of Carcassonne one) and answers with the turned start (startRotation).
+        // A game with moves, or whose setup already holds the turned start, plays the start
+        // exactly as the setup has it (old saves included).
+        // Test scenarios keep their start as written (their assertions name positions).
+        randomStartRotation: !state.gameMessages?.length && !state.setup.startRotated &&
+          !state.testScenario && !rootState.runningTests
       }
     }
 
@@ -1442,6 +1449,9 @@ export const actions = {
       // the engine could not set the game up (e.g. a draw order naming a tile not in the pack)
       if (response.type === 'ERROR') {
         throw new Error(response.payload && response.payload.message ? response.payload.message : 'Engine error')
+      }
+      if (response.startRotation) {
+        await dispatch('keepRotatedStart', response.startRotation)
       }
       await dispatch('applyEngineResponse', { response, hash, message: null, allowAutoCommit: false })
     }
@@ -1547,6 +1557,25 @@ export const actions = {
     const aiPlayer = state.players[response.action?.player]?.ai && rootState.networking.sessionId === state.players[response.action?.player]?.sessionId
     if (aiPlayer) {
       await dispatch('aiEngineRequest', { })
+    }
+  },
+
+  // The engine turned the starting configuration of a new game (randomStartRotation): the game's
+  // setup keeps the turned start, marked startRotated, so a save, a reload and a player joining
+  // later all play it as it is. Every player's engine turns it the same way (from initialRandom);
+  // the owner also hands the turned setup to the server for the players who join later.
+  async keepRotatedStart ({ state, commit, rootState }, { start }) {
+    const setup = { ...state.setup, start, startRotated: true }
+    commit('updateSetup', setup)
+    if (state.owner && state.owner === rootState.settings.clientId && state.id && this._vm.$connection) {
+      try {
+        this._vm.$connection.send({
+          type: 'UPDATE_GAME_SETUP',
+          payload: { gameId: state.id, setup: { ...setup } }
+        })
+      } catch (e) {
+        console.error('Cannot hand the turned start to the server', e)
+      }
     }
   },
 
