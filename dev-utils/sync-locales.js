@@ -21,6 +21,12 @@
 //   node dev-utils/sync-locales.js --lang sk,cs    only these
 //   node dev-utils/sync-locales.js --dry-run       download + report, write no locale file
 //   node dev-utils/sync-locales.js --offline       skip the wiki, use saved locale-pages/
+//   node dev-utils/sync-locales.js --ai            also machine-translate what is left over
+//                                                  with Claude Code (claude -p, ai-translate.js),
+//                                                  then install again
+//     --claude <cmd> / --model <name>              passed on to ai-translate.js
+//
+// `yarn run sync-locales --ai` works too (yarn hands the flags on).
 
 const { execFileSync } = require('child_process')
 const https = require('https')
@@ -35,12 +41,15 @@ const APP_LOCALES_DIR = path.resolve(HERE, '../src/renderer/locales')
 const PENDING_FILE = path.join(RAW_DIR, 'PENDING.json')
 
 function parseArgs (argv) {
-  const args = { langs: null, dryRun: false, offline: false }
+  const args = { langs: null, dryRun: false, offline: false, ai: false, claude: null, model: null }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === '--lang' || a === '--langs') args.langs = (argv[++i] || '').split(',').map(s => s.trim()).filter(Boolean)
     else if (a === '--dry-run') args.dryRun = true
     else if (a === '--offline') args.offline = true
+    else if (a === '--ai') args.ai = true
+    else if (a === '--claude') args.claude = argv[++i]
+    else if (a === '--model') args.model = argv[++i]
     else if (a === '--help' || a === '-h') args.help = true
     else {
       console.error('Unknown argument: ' + a)
@@ -53,7 +62,9 @@ function parseArgs (argv) {
 function usage () {
   console.log('Download the wiki locales, fill marked strings from the AI memory, report the rest.')
   console.log('')
-  console.log('  node dev-utils/sync-locales.js [--lang sk,cs] [--dry-run] [--offline]')
+  console.log('  node dev-utils/sync-locales.js [--lang sk,cs] [--dry-run] [--offline] [--ai [--claude <cmd>] [--model <name>]]')
+  console.log('')
+  console.log('  --ai  machine-translate the strings still left with Claude Code (claude -p), then install again')
 }
 
 function knownLanguages () {
@@ -221,10 +232,11 @@ async function main () {
   console.log('[2/3] filling marked strings from the AI memory' + (args.dryRun ? ' (report only)' : ' and installing'))
   const rows = []
   const pending = {}
-  for (const lang of langs) {
+  // one language: the work list (what is still untranslated), then fill from the memory + install
+  const fillLanguage = lang => {
+    delete pending[lang]
     if (!fs.existsSync(path.join(RAW_DIR, lang + '.raw.json'))) {
-      rows.push({ lang, error: 'no page downloaded or saved' })
-      continue
+      return { lang, error: 'no page downloaded or saved' }
     }
     // A language the wiki has but we do not: --install refuses to write a file that is not there,
     // so seed it. buildFromEnShape then fills it from en.json's key set + the page's values.
@@ -250,11 +262,8 @@ async function main () {
     }
 
     const res = run('translate-locales.js', ['--lang', lang, ...(args.dryRun ? [] : ['--install'])])
-    if (!res.ok) {
-      rows.push({ lang, error: errorText(res.out) })
-      continue
-    }
-    rows.push({
+    if (!res.ok) return { lang, error: errorText(res.out) }
+    return {
       lang,
       fromMemory: num(res.out, /from memory\s*:\s*(\d+)/),
       needs: num(res.out, /needs translating:\s*(\d+)/),
@@ -263,7 +272,38 @@ async function main () {
       changed: num(res.out, /total values changed\s*:\s*(\d+)/),
       page: pages[lang] || null,
       version: wikiVersion(lang)
-    })
+    }
+  }
+  for (const lang of langs) rows.push(fillLanguage(lang))
+
+  // --- 2b. machine-translate what is left (--ai), into the memory, then install again ----------
+  if (args.ai && !args.dryRun && Object.keys(pending).length) {
+    const aiLangs = Object.keys(pending)
+    console.log('')
+    console.log('[AI] translating ' + aiLangs.reduce((n, l) => n + pending[l].length, 0) +
+      ' string(s) with Claude Code: ' + aiLangs.join(', '))
+    const aiArgs = ['--lang', aiLangs.join(',')]
+    if (args.claude) aiArgs.push('--claude', args.claude)
+    if (args.model) aiArgs.push('--model', args.model)
+    // live output: each request takes a while, so show the progress as it happens
+    try {
+      execFileSync(process.execPath, [path.join(HERE, 'ai-translate.js'), ...aiArgs], { stdio: 'inherit' })
+    } catch (e) {
+      console.log('AI translation failed - the strings stay untranslated (see above).')
+    }
+    console.log('')
+    console.log('[AI] installing again with the new translations')
+    for (const lang of aiLangs) {
+      const i = rows.findIndex(r => r.lang === lang)
+      const before = rows[i]
+      const after = fillLanguage(lang)
+      // `changed` adds up both installs; the rest describes the final state
+      if (!after.error && before && !before.error) after.changed += before.changed
+      rows[i] = after
+    }
+  } else if (args.ai && args.dryRun) {
+    console.log('')
+    console.log('[AI] skipped in a dry run')
   }
 
   // --- still untranslated (details first, so the statistics below are the last thing printed) --
@@ -287,6 +327,7 @@ async function main () {
     }
     console.log('')
     console.log('These keep the English (or the stale translation) with the <span> markup stripped,')
+    if (!args.ai) console.log('(run with --ai to have Claude Code translate them)')
     console.log('so the locale files stay valid. Translate them, then feed them back with:')
     console.log('  node dev-utils/translate-locales.js --lang <code> --merge <file> ')
     console.log('  node dev-utils/translate-locales.js --lang <code> --install')

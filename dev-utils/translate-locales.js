@@ -254,6 +254,7 @@ function parseArgs (argv) {
     else if (a === '--version-suffix') args.versionSuffix = argv[++i]
     else if (a === '--todo') args.todo = true
     else if (a === '--merge') args.merge = argv[++i]
+    else if (a === '--source') args.source = argv[++i]
     else if (a === '--help' || a === '-h') args.help = true
   }
   return args
@@ -273,6 +274,8 @@ function usage () {
   console.log('      or is a --todo work list with its "value" fields filled in. The')
   console.log('      English source is taken from the analysis, never from the file, so')
   console.log('      an entry can never be stored against the wrong English.')
+  console.log('      --source <name> records where the texts came from (default "manual",')
+  console.log('      ai-translate.js uses "ai-claude").')
   console.log('')
   console.log('Raw blocks  : ' + RAW_DIR)
   console.log('Memory      : ' + DB_DIR + '/<code>.json')
@@ -329,7 +332,7 @@ function main () {
       if (existing && existing.en === en && existing.value === text) continue
       if (existing) updated++
       else added++
-      db[keyPath] = { en, value: text, source: 'manual' }
+      db[keyPath] = { en, value: text, source: args.source || 'manual' }
     }
     saveDb(lang, db)
     console.log('')
