@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7",
+  "@version": "<span class="mw-translate-fuzzy">0.15.7</span>",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -566,6 +566,7 @@
         "received": "{figure} s-a primit",
         "removed": "{figure} s-a înlăturat",
         "revealed": "{figure}, dezvăluit și evaluat",
+        "scoring-abbot": "<span lang="en" dir="ltr" class="mw-content-ltr">Scoring Abbot</span>",
         "tile-placed": "Cartonaș plasat"
       }
     },

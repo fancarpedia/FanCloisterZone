@@ -3864,6 +3864,11 @@
     "value": "{figure}: розкрито й підраховано",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Підрахунок абата",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Плитку викладено",

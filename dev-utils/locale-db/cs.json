@@ -1194,6 +1194,11 @@
     "value": "{figure} odhalen a vyhodnocen",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Hodnocení opata",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Položená kartička",

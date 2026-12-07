@@ -524,6 +524,11 @@
     "value": "Îndepărtare: {figure}",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Abate evaluat",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Cartonaș plasat",

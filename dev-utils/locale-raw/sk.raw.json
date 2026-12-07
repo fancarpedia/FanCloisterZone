@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7",
+  "@version": "<span class="mw-translate-fuzzy">0.15.7</span>",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -566,6 +566,7 @@
         "received": "Získanie: {figure}",
         "removed": "Odstránenie: {figure}",
         "revealed": "{figure} odhalený a vyhodnotený",
+        "scoring-abbot": "<span lang="en" dir="ltr" class="mw-content-ltr">Scoring Abbot</span>",
         "tile-placed": "Položená kartička"
       }
     },

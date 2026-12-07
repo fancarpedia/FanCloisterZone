@@ -1219,6 +1219,11 @@
     "value": "{figure}: раскрыт и подсчитан",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Подсчёт аббата",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Тайл выложен",

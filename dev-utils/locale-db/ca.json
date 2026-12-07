@@ -1109,6 +1109,11 @@
     "value": "{figure} revelada i puntuada",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Puntuació de l'abat",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Peça col·locada",

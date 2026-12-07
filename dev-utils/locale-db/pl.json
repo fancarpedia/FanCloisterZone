@@ -1219,6 +1219,11 @@
     "value": "{figure} odkryty i podliczony",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Punktowanie Opata",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Płytka położona",

@@ -1219,6 +1219,11 @@
     "value": "{figure} onthuld en gewaardeerd",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Abt gewaardeerd",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Tegel gelegd",

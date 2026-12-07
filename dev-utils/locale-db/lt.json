@@ -1399,6 +1399,11 @@
     "value": "{figure} atskleistas ir įvertintas",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Abato įvertinimas",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Padėta kortelė",

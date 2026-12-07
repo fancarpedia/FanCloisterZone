@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.7",
+  "@version": "0.15.8",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -566,6 +566,7 @@
         "received": "{figure} received",
         "removed": "{figure} removed",
         "revealed": "{figure} revealed and scored",
+        "scoring-abbot": "Scoring Abbot",
         "tile-placed": "Tile placed"
       }
     },

@@ -844,6 +844,11 @@
     "value": "{figure} révélé et décompté",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Décompte de l’abbé",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Tuile posée",

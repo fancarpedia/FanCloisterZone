@@ -566,6 +566,7 @@
         "received": "<span lang="en" dir="ltr" class="mw-content-ltr">{figure} received</span>",
         "removed": "<span lang="en" dir="ltr" class="mw-content-ltr">{figure} removed</span>",
         "revealed": "<span lang="en" dir="ltr" class="mw-content-ltr">{figure} revealed and scored</span>",
+        "scoring-abbot": "<span lang="en" dir="ltr" class="mw-content-ltr">Scoring Abbot</span>",
         "tile-placed": "<span lang="en" dir="ltr" class="mw-content-ltr">Tile placed</span>"
       }
     },
