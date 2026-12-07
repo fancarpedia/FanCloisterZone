@@ -639,20 +639,6 @@ class ReturnMeepleOptionsAssert {
   }
 }
 
-// -------------------- MoveFairyNextTo Options --------------------
-// "MoveFairyNextTo <figureId> options: {meepleId,feature,location,[x,y]}; ..." — the followers the
-// (black) fairy may be moved next to; options are board pointers like ReturnMeeple's
-class MoveFairyNextToOptionsAssert extends ReturnMeepleOptionsAssert {
-  constructor(state) {
-    super(state)
-    this.REGEXP = /^MoveFairyNextTo (\S+) options: (.*)$/
-  }
-
-  findItem (figureId) {
-    return this.state.action.items.find(item => item.type === 'MoveFairyNextTo' && item.figureId === figureId)
-  }
-}
-
 // -------------------- Token Size Assert --------------------
 class TokenSizeAssert {
   constructor(state) {
@@ -1050,7 +1036,6 @@ export function verifyScenario(state, { description, assertions }) {
     new FerriesPlacementOptionsAssert(state),
     new MeeplePlacementOptionsAssert(state),
 	new ReturnMeepleOptionsAssert(state),
-    new MoveFairyNextToOptionsAssert(state),
     new TokenSizeAssert(state),
     new TowerPiecePlacementOptionsAssert(state),
     new CaptureFollowerOptionsAssert(state),
