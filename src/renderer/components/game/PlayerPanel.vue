@@ -558,6 +558,10 @@ aside.shrink-0
       width: 34px
       height: 34px
 
+    // a picture token keeps its own proportions: the height of the row, its natural width
+    .item-token img.token-image
+      width: auto
+
     span.count
       left: -8px
       top: -10px
@@ -596,6 +600,10 @@ aside.shrink-1
     .item-follower svg, .item-prisoner svg, .item-token .token-image, .bazaar-tile svg
       width: 26px
       height: 26px
+
+    // a picture token keeps its own proportions: the height of the row, its natural width
+    .item-token img.token-image
+      width: auto
 
     .item-token .stacked
       margin-left: -18px
@@ -643,6 +651,10 @@ aside.shrink-2, aside.shrink-3
     .item-follower svg, .item-prisoner svg, .item-token .token-image, .bazaar-tile svg
       width: 20px
       height: 20px
+
+    // a picture token keeps its own proportions: the height of the row, its natural width
+    .item-token img.token-image
+      width: auto
 
     .item-token .stacked
       margin-left: -14px
