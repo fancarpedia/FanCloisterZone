@@ -77,6 +77,17 @@
           >
             <FeatureClip :clip="r.clip" />
           </g>
+          <!-- what else was counted (involved: a watchtower's features, a road's marketplace bonus
+               roads): opened too — tinted amber on top (involved-shapes below) -->
+          <g
+            v-for="(feature, idx) in involvedPlaces"
+            :key="'involved-open-' + idx"
+            :transform="transformPosition(feature.tile.position)"
+          >
+            <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
+              <FeatureClip :clip="feature.clip" />
+            </g>
+          </g>
           <!-- a tunnel token's whole current road (its history event): opened in the dimming -->
           <g
             v-for="(r, idx) in tunnelRoadShapes.all"
@@ -106,6 +117,19 @@
             :x="0" :y="0" :r="BASE_SIZE * 0.3"
             :transform="t"
           />
+          <!-- the majority crown above each winner meeple (EventMeeplesLayer, drawn on top): opened in
+               its own shape plus a padding (the black stroke), so it never sits on the dimming -->
+          <path
+            v-for="(t, idx) in crownTransforms"
+            :key="'crown-' + idx"
+            :d="CROWN_PATH"
+            :transform="t"
+            fill="black"
+            stroke="black"
+            :stroke-width="CROWN_PADDING * 2"
+            stroke-linejoin="miter"
+            stroke-miterlimit="10"
+          />
           <!-- extra single spots opened on top of any emphasis type (e.g. the courier beside the
                feature it scored) -->
           <circle
@@ -132,14 +156,46 @@
     />
     <!-- what was counted for a score without scoring itself (a watchtower's monasteries, roads,
          cities, coat-of-arms segments): tinted in another colour over the lit area -->
+    <!-- the tint: one fill per piece (the pieces touch, so the tint has no seams) and ONE joined
+         border around each whole feature — stroked twice as wide, with the inside of the union
+         masked away (docs/HIGHLIGHTING.md, rule 0) -->
     <g v-if="involvedPlaces.length" :transform="globalTransform" class="involved-shapes">
-      <g
-        v-for="(feature, idx) in involvedPlaces"
-        :key="'involved-' + idx"
-        :transform="transformPosition(feature.tile.position)"
-      >
-        <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
-          <FeatureClip :clip="feature.clip" />
+      <defs>
+        <mask id="involved-outline-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
+              x="-1000000" y="-1000000" width="2000000" height="2000000">
+          <rect x="-1000000" y="-1000000" width="2000000" height="2000000" fill="white" />
+          <g
+            v-for="(feature, idx) in involvedPlaces"
+            :key="'involved-mask-' + idx"
+            :transform="transformPosition(feature.tile.position)"
+            fill="black"
+          >
+            <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
+              <FeatureClip :clip="feature.clip" />
+            </g>
+          </g>
+        </mask>
+      </defs>
+      <g class="involved-fill">
+        <g
+          v-for="(feature, idx) in involvedPlaces"
+          :key="'involved-' + idx"
+          :transform="transformPosition(feature.tile.position)"
+        >
+          <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
+            <FeatureClip :clip="feature.clip" />
+          </g>
+        </g>
+      </g>
+      <g class="involved-outline" mask="url(#involved-outline-mask)">
+        <g
+          v-for="(feature, idx) in involvedPlaces"
+          :key="'involved-outline-' + idx"
+          :transform="transformPosition(feature.tile.position)"
+        >
+          <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
+            <FeatureClip :clip="feature.clip" />
+          </g>
         </g>
       </g>
     </g>
@@ -228,6 +284,7 @@
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import FeatureClip from '@/components/game/layers/FeatureClip.vue'
 import { BASE_SIZE } from '@/constants/ui'
+import { CROWN_PATH, crownTransform, eventMeepleGroups } from '@/utils/event-meeples'
 
 // a Bards note (111×115 artwork), opened in its own shape on a lit feature (noteTransforms)
 const NOTE_SRC = require('~/assets/figures/bards_note.png')
@@ -257,7 +314,17 @@ export default {
     const hi = 2 * BASE_SIZE + 20
     // a tunnel token is drawn 340 wide (TokenLayer) — the circle (r 240, 480 across) leaves a clear
     // lit margin around it
-    return { BASE_SIZE, FRAME_3X3: [lo, lo, hi, lo, hi, hi, lo, hi].join(' '), TUNNEL_RADIUS: 240, NOTE_SRC, TOKENS_SVG }
+    return {
+      BASE_SIZE,
+      FRAME_3X3: [lo, lo, hi, lo, hi, hi, lo, hi].join(' '),
+      TUNNEL_RADIUS: 240,
+      NOTE_SRC,
+      TOKENS_SVG,
+      CROWN_PATH,
+      // the lit margin around a majority crown, in the crown's own units (×8.4 on the board ≈ 34);
+      // mitred joins keep the crown's points sharp
+      CROWN_PADDING: 4
+    }
   },
 
   computed: {
@@ -419,16 +486,41 @@ export default {
     },
 
     // emphasis.involved: [{ tile, feature, location }] — the shapes to tint (see the template)
+    // a shape the artwork does not define (e.g. a marketplace in an artwork without one) is skipped
+    // on its own — the rest is still tinted
     involvedPlaces () {
-      try {
-        return (this.emphasis.involved || [])
-          .filter(p => p && p.tile)
-          .map(({ tile, location, feature }) => ({ tile, ...this.$theme.getFeature(tile, feature, location, this.bridges) }))
-          .filter(f => f.clip)
-      } catch (e) {
-        console.error(e)
-        return []
+      const out = []
+      for (const p of this.emphasis.involved || []) {
+        if (!p || !p.tile) continue
+        try {
+          const f = this.$theme.getFeature(p.tile, p.feature, p.location, this.bridges)
+          if (f && f.clip) out.push({ tile: p.tile, ...f })
+        } catch (e) {
+          console.warn('No shape for involved', p.feature, p.location, e.message)
+        }
       }
+      return out
+    },
+
+    // the majority crowns EventMeeplesLayer draws above the winners' meeples — placed exactly as it
+    // places them (utils/event-meeples.js)
+    crownTransforms () {
+      const layer = (this.$store.state.board.layers || {}).EventMeeplesLayer
+      if (!layer || !layer.winners || !layer.winners.length) return []
+      const rotate = `rotate(${-(this.$store.state.board.rotate || 0)} 0 0)`
+      const out = []
+      for (const group of eventMeepleGroups(layer.meeples, layer.winners)) {
+        let at
+        try {
+          at = group.corner ? this.transformPosition(group.position) : this.transformPoint(group)
+        } catch (e) {
+          continue // a spot the artwork does not know
+        }
+        for (const m of group.meeples) {
+          if (m.winner) out.push(`${at} ${rotate} translate(${m.x} ${m.y}) ${crownTransform()}`)
+        }
+      }
+      return out
     },
 
     // where the meeples / figures currently drawn by the history layers stand: a feature point, a
@@ -585,10 +677,18 @@ export default {
 
 // involved shapes (counted, not scored): amber
 .involved-shapes
-  fill: rgba(255, 179, 0, 0.42)
-  stroke: rgba(255, 143, 0, 0.9)
-  stroke-width: 12
   pointer-events: none
+
+  .involved-fill
+    fill: rgba(255, 179, 0, 0.42)
+    stroke: none
+
+  // the border: 24 wide, the inner half masked away → 12 outside the shape, joined across tiles
+  .involved-outline
+    fill: none
+    stroke: rgba(255, 143, 0, 0.9)
+    stroke-width: 24
+    stroke-linejoin: round
 
 .emphasize-lightbox
   +theme using ($theme)

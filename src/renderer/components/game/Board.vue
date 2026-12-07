@@ -61,6 +61,13 @@
         v-if="layers.NeutralFigureGhostLayer"
         v-bind="layers.NeutralFigureGhostLayer"
       />
+      <!-- the majority crowns of the event's winner meeples: always on top (docs/HIGHLIGHTING.md) -->
+      <EventMeeplesLayer
+        v-if="layers.EventMeeplesLayer"
+        key="event-meeple-crowns"
+        v-bind="layers.EventMeeplesLayer"
+        crowns-only
+      />
       <FeatureSelectLayer
         v-if="layers.FeatureSelectLayer"
         v-bind="layers.FeatureSelectLayer"
