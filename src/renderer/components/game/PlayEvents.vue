@@ -69,6 +69,10 @@ import FinalScoringEvents from '@/components/game/FinalScoringEvents'
 // vertical space reserved at the top of the strip for the history toggle button
 const TOGGLE_HEIGHT = 34
 
+// a history scrolled down stays put for new events until the mouse has been away from it this long;
+// the first event after that takes it back to the top (never a timer on its own)
+const SCROLL_RESET_DELAY = 30000
+
 // How many events share one line of a turn. A row is laid out as a flex line of fixed height and
 // every following row's `top` is derived from it, so this cap — not CSS — is what decides whether
 // events sit side by side. Dropping it to 1 gives each event its own line and the tops still add
@@ -212,12 +216,33 @@ export default {
       }
       this.eventsHeight = top - this.baseY// eslint-disable-line
       return items
+    },
+
+    // the whole strip's height (the final-scoring block included) — new events are added at its TOP
+    // (newest first), so its growth is exactly how far older events are pushed down
+    contentHeight () {
+      return this.reversed.length >= 0 ? this.eventsHeight + this.finalOffset : 0
     }
   },
 
   watch: {
-    history () {
-      this.offset = 0
+    // when the mouse left the history (null while it is over it) — new events read it (viewHeld)
+    '$store.state.board.historyHover' (hover) {
+      this._awaySince = hover ? null : Date.now()
+    },
+
+    // New events: follow them (back to the top) only when nobody is reading. While the mouse is over
+    // the history, or it is scrolled down and the mouse left it less than SCROLL_RESET_DELAY ago,
+    // the view stays put — the offset grows by what was added above, so the same events stay under
+    // the mouse. Nothing ever moves on a timer: only an arriving event decides.
+    contentHeight (height, previous) {
+      const added = height - (previous || 0)
+      if (previous == null || !added) return
+      if (this.isViewHeld()) {
+        this.scrollBy(added)
+      } else {
+        this.offset = 0
+      }
     }
   },
 
@@ -261,6 +286,15 @@ export default {
         return `inset(${this.baseY - 9 - top}px 0 0 0)`
       }
       return 'none'
+    },
+
+    // the reader holds the view: the mouse is over the history, or it is scrolled down and the mouse
+    // left it (or the finger last scrolled it) less than SCROLL_RESET_DELAY ago. A method, not a
+    // computed: the time must be read when the event arrives, not cached.
+    isViewHeld () {
+      if (this.$store.state.board.historyHover) return true
+      if (this.offset <= 0) return false
+      return !this._awaySince || Date.now() - this._awaySince < SCROLL_RESET_DELAY
     },
 
     setHistoryHover (value) {
@@ -307,6 +341,8 @@ export default {
 
     onTouchEnd () {
       this._touchY = null
+      // a touch screen has no hover: the finger lifting off the history is "away" from now
+      if (!this.$store.state.board.historyHover) this._awaySince = Date.now()
     }
   }
 }
