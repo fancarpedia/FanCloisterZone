@@ -915,6 +915,13 @@ export const actions = {
 			      }
 				  content.test.assertions.push(`ReturnMeeple ${i.source} options: ${options.join('; ')}`)
 			      break;
+                case 'MoveFairyNextTo':
+                  // the followers the (black) fairy may go next to — read back by MoveFairyNextToOptionsAssert
+                  for (const o of i.options) {
+                    options.push(['{',[o.meepleId,o.featurePointer.feature,o.featurePointer.location,['[',o.featurePointer.position.join(','),']'].join('')].join(','),'}'].join(''))
+                  }
+                  content.test.assertions.push(`MoveFairyNextTo ${i.figureId} options: ${options.join('; ')}`)
+                  break;
                 case 'TilePlacement':
           	      for (const o of i.options) {
           	        options.push(`[${o.position.join(',')}] - [${o.rotations.join(',')}]`)
@@ -1453,6 +1460,16 @@ export const actions = {
       // already started" and nothing seems to happen. A desktop game window closes once the
       // message is closed (closeWindow); the main window goes back to the lobby.
       engineErrorShown = true
+      if (rootState.runningTests) {
+        // Test Runner: the engine refusing the setup (e.g. a tile the installed add-on version
+        // lacks) is this test's FAILURE, not a dialog — report it as the test's result so the
+        // runner records it and goes on with the next test (it waits for testScenarioResult)
+        commit('testScenarioResult', {
+          description: state.testScenario ? state.testScenario.description : null,
+          assertions: [{ assertion: 'Game setup', result: false, error: content + '' }]
+        })
+        return
+      }
       commit('errorMessage', { title: $nuxt.$t('core-messages.engine-error'), content: content + '', closeWindow: true }, { root: true })
       const gameWindow = !!(this.$windows && this.$windows.isGameWindow && this.$windows.isGameWindow())
       if (!rootState.runningTests && !gameWindow) {

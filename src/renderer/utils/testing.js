@@ -625,13 +625,31 @@ class ReturnMeepleOptionsAssert {
       })
     }
     if (this.state.action == null) {
-      return { result: false, error: `ReturnMeepleOptionsAssert: state.action is null — no action in current state (looking for source "${source}")` }
+      return { result: false, error: `${this.constructor.name}: state.action is null — no action in current state (looking for "${source}")` }
     }
 
-    const actual = this.state.action.items.find(item => item.type === 'ReturnMeeple' && item.source === source)
+    const actual = this.findItem(source)
     if (!actual) return { result: false }
 
     return { result: this.arraysEqualUnordered(expectedOptions, actual.options) }
+  }
+
+  findItem (source) {
+    return this.state.action.items.find(item => item.type === 'ReturnMeeple' && item.source === source)
+  }
+}
+
+// -------------------- MoveFairyNextTo Options --------------------
+// "MoveFairyNextTo <figureId> options: {meepleId,feature,location,[x,y]}; ..." — the followers the
+// (black) fairy may be moved next to; options are board pointers like ReturnMeeple's
+class MoveFairyNextToOptionsAssert extends ReturnMeepleOptionsAssert {
+  constructor(state) {
+    super(state)
+    this.REGEXP = /^MoveFairyNextTo (\S+) options: (.*)$/
+  }
+
+  findItem (figureId) {
+    return this.state.action.items.find(item => item.type === 'MoveFairyNextTo' && item.figureId === figureId)
   }
 }
 
@@ -988,6 +1006,7 @@ export function verifyScenario(state, { description, assertions }) {
     new FerriesPlacementOptionsAssert(state),
     new MeeplePlacementOptionsAssert(state),
 	new ReturnMeepleOptionsAssert(state),
+    new MoveFairyNextToOptionsAssert(state),
     new TokenSizeAssert(state),
     new TowerPiecePlacementOptionsAssert(state),
     new CaptureFollowerOptionsAssert(state),
