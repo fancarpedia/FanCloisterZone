@@ -291,6 +291,7 @@ export default {
       if (!oldVal) {
         this.checkOverflow()
       }
+      this.syncLocalGameFlag()
     },
 
     activePlayerIdx (val) {
@@ -314,9 +315,7 @@ export default {
     this.checkOverflow()
     this.setPlayer(this.activePlayerIdx)
     this.gameId = this.$store.state.game.id
-    if (this.$store.state.networking.connectionType == 'direct' ) {
-      ipcRenderer.send('set-local-game', true)
-    }
+    this.syncLocalGameFlag()
 
     // Disallow BROWSER page zoom while in the game view — the board has its own zoom (wheel / pinch),
     // and page zoom on mobile just breaks the fixed full-screen layout. Blocks ctrl/⌘+wheel, the
@@ -357,6 +356,15 @@ export default {
   },
 
   methods: {
+    // Tell the main process whether closing this window ends an unfinished local game (it then asks
+    // "Resign and Close"). A game over (GameOverPhase) is finished: nothing to resign, the window
+    // just closes.
+    syncLocalGameFlag () {
+      const unfinished = this.$store.state.networking.connectionType === 'direct' &&
+        this.$store.state.game.phase !== 'GameOverPhase'
+      ipcRenderer.send('set-local-game', unfinished)
+    },
+
     // A named method rather than an inline $store.commit in the template: if the mutation name is
     // ever wrong, this fails loudly in one place instead of silently doing nothing on every click.
     togglePlayerSupply () {

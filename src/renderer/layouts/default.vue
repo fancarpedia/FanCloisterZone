@@ -994,8 +994,11 @@ export default {
         if (this.$windows.isGameWindow()) { this.$store.dispatch('networking/close', { redirect: false }); this.$windows.closeSelf(); return }
         this.$router.push('/online')
       } else {
-        const confirmed = await ipcRenderer.invoke('confirm-leave-game')
-        if (!confirmed) return
+        // a finished game (GameOverPhase) has nothing to resign: leave without asking
+        if (this.$store.state.game.phase !== 'GameOverPhase') {
+          const confirmed = await ipcRenderer.invoke('confirm-leave-game')
+          if (!confirmed) return
+        }
 
         if (this.$windows.isGameWindow()) { this.$store.dispatch('game/close', { redirect: false }); this.$windows.closeSelf(); return }
         this.$store.dispatch('game/close')
