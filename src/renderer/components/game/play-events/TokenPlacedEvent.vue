@@ -20,6 +20,7 @@ import { mapGetters } from 'vuex'
 
 import TokenImage from '@/components/game/TokenImage'
 import { causeTitle, withCause } from '@/utils/placement-cause'
+import { tunnelRoadThenAndNow } from '@/utils/tunnel-road'
 
 // CURD = CURD_CHEESE (Olomouc Curd Cheese: a stack of 5 cheeses, unreadable at the small size)
 const FULL_SIZE_TOKENS = new Set(['WOLF', 'SHEEP', 'TUNNEL', 'FERRY', 'LB', 'BARDS', 'CURD'])
@@ -67,13 +68,21 @@ export default {
       // a Big Top animal token is not placed by anyone: it is revealed and scored when the Big Top
       // moves on (or at the final scoring)
       const kind = this.ev.token.startsWith('BIGTOP_') ? 'revealed' : 'placed'
-      const panel = { kind, token: this.ev.token, to: this.ev.to }
+      // tokenPlayer: whose token it is — a tunnel token is drawn in that player's colour
+      const panel = { kind, token: this.ev.token, to: this.ev.to, tokenPlayer: this.player }
       if (this.ev.cause) {
         panel.cause = this.ev.cause
       } else {
         Object.assign(panel, { player: this.player, byPlayer: true, byKey: 'game.placement.placed-by' })
       }
       this.$store.commit('board/placementPanel', panel)
+      // a tunnel token: its whole road as it was when the token was placed (solid outline in the
+      // token's colour) and as it is now (the rest, dashed) — and a circle around the token itself
+      const tunnel = this.tunnelEmphasis()
+      if (tunnel) {
+        this.$store.dispatch('board/showLayer', { layer: 'EmphasizeLayer', props: { emphasis: tunnel } })
+        return
+      }
       // a token placed ON a feature (a Bards' note, …): only its feature segment on the tile it was
       // placed on is lit, with a circle around the token — not the whole tile the cause would open,
       // nor the feature's other tiles. Like gold, nothing is redrawn: the place is shown.
@@ -129,6 +138,42 @@ export default {
         emphasis.tokens = [{ token: this.ev.token, pointer: to }]
       }
       return emphasis
+    },
+
+    // { type: 'tunnel', tunnelEnds, tunnelRoad: { then, now, token, player } } for a tunnel token, or
+    // null for any other token. When the road cannot be worked out, only this tunnel's road ends
+    // are outlined (tunnelRoads).
+    tunnelEmphasis () {
+      const to = this.ev.to
+      if (!this.ev.token.startsWith('TUNNEL') || !to || Array.isArray(to) || !to.position || !to.location) return null
+      const { history, features, tokens } = this.$store.state.game
+      const road = tunnelRoadThenAndNow({ history, features, tokens, token: this.ev.token, to })
+      const emphasis = {
+        type: 'tunnel',
+        tunnelEnds: [{ position: to.position, location: to.location }]
+      }
+      if (road) {
+        emphasis.tunnelRoad = { ...road, token: this.ev.token, player: this.player }
+      } else {
+        emphasis.tunnelRoads = this.tunnelRoads()
+      }
+      return emphasis
+    },
+
+    // the road ends of this tunnel, outlined in the token's colour: the end placed by this event and
+    // the other end of the same token (same letter, same player) when it lies on the board
+    tunnelRoads () {
+      const to = this.ev.to
+      const token = this.ev.token
+      const player = this.player
+      const ends = [{ position: to.position, location: to.location }]
+      const placed = ((this.$store.state.game.tokens || {})[`${token}.${player}`]) || []
+      for (const p of placed) {
+        if (!p || !p.position || !p.location) continue
+        if (ends.some(e => e.position[0] === p.position[0] && e.position[1] === p.position[1] && e.location === p.location)) continue
+        ends.push({ position: p.position, location: p.location })
+      }
+      return ends.map(e => ({ ...e, token, player }))
     },
 
     onMouseLeave () {

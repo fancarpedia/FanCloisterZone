@@ -57,7 +57,8 @@
         />
         <!-- a tower piece as the action panel shows it (TowerPieceItem.vue), not the icon -->
         <img v-else-if="towerPieceImage" :src="towerPieceImage" class="tower-piece-image">
-        <TokenImage v-else-if="expr.token" :token="expr.token" :height="40" />
+        <!-- tokenPlayer: whose token it is (a tunnel token takes its colour from it) -->
+        <TokenImage v-else-if="expr.token" :token="expr.token" :player="tokenPlayer" :height="40" />
       </div>
       <!-- … the meeples it ate on the way (a dragon move), crossed out -->
       <template v-if="expr.eaten && expr.eaten.length">
@@ -168,6 +169,12 @@ export default {
       colorCssClass: 'game/colorCssClass',
       tileOn: 'game/tileOn'
     }),
+
+    // whose token it is: expr.tokenPlayer, else the player named by the panel (null when none)
+    tokenPlayer () {
+      const p = this.expr.tokenPlayer !== undefined ? this.expr.tokenPlayer : this.expr.player
+      return typeof p === 'number' ? p : null
+    },
 
     // the action panel's tower piece artwork for a placed tower piece, else null
     towerPieceImage () {

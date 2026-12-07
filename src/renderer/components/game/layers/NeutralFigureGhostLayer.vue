@@ -110,7 +110,9 @@ export default {
     filter: grayscale(1)
 
   .origin-ring
-    stroke: rgba(80, 80, 80, 0.85)
+    // the "where it was" line (docs/HIGHLIGHTING.md) — lighter on the dark theme
+    +theme using ($theme)
+      stroke: map-get($theme, 'past-outline-stroke')
     // turn around its own centre (the circle sits at 0,0 of the ghost's group)
     transform-box: fill-box
     transform-origin: center
