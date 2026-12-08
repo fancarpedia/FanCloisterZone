@@ -32,7 +32,10 @@ The thing an event is about (a scored feature, a placed tile, a deployed meeple)
 - **No outline, no colour.** A lit feature never gets a border, however big (a whole road, a
   whole city).
 - Extras that belong to the subject open the same way: `extraPoints`, `extraTiles`, the tunnel
-  tokens and Bards notes on a lit road (in their own silhouette).
+  tokens and Bards notes on a lit road (in their own silhouette), and the little buildings a score
+  counted (`emphasis.littleBuildings`: those on the lit tiles, each in its own silhouette with the
+  same lit margin as a note, about 30 on the board). A building stands in the middle of its tile,
+  often outside the scored feature's shape.
 
 ## 2. Counted but not scored: amber tint
 

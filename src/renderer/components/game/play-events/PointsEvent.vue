@@ -29,6 +29,8 @@ export default {
   data () {
     return {
       persistBreakdown: false,
+      // the hovered score counted little buildings: they are opened in the highlight too
+      littleBuildings: false,
       // how the last press came: a touch tap is how a phone "hovers", not a request to pin
       pointerType: null
     }
@@ -71,6 +73,7 @@ export default {
       this.persistBreakdown = false
       points = this.withRansom(points)
       const { ptr, meeples, majority } = points
+      this.littleBuildings = (points.items || []).some(it => (it.name || '').startsWith('little-buildings'))
 
       // Fairy / Black Fairy score events: show the exact spot (radius), and pulse the host meeple
       // and/or the fairy figure ONLY if they have since been removed from that spot — so the player
@@ -258,7 +261,8 @@ export default {
         props: {
           emphasis: {
             type: 'tile',
-            position
+            position,
+            littleBuildings: this.littleBuildings
           }
         }
       })
@@ -274,7 +278,8 @@ export default {
             type: 'tiles',
             positions,
             extraPoints,
-            involved
+            involved,
+            littleBuildings: this.littleBuildings
           }
         }
       })
@@ -316,7 +321,8 @@ export default {
             type: 'feature',
             places,
             extraPoints,
-            involved
+            involved,
+            littleBuildings: this.littleBuildings
           }
         }
       })

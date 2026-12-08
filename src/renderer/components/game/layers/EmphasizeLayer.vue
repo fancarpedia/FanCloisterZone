@@ -9,6 +9,12 @@
         <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
         <feMorphology operator="dilate" radius="10" />
       </filter>
+      <!-- the same for a little building, drawn at ×1.2: radius 25 → 30 on the board, the margin a
+           note gets (10 × 3) -->
+      <filter id="emphasis-silhouette-lb" x="-30%" y="-30%" width="160%" height="160%">
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+        <feMorphology operator="dilate" radius="25" />
+      </filter>
       <mask id="emphasis-layer-mask">
         <rect x="0" y="0" width="100%" height="100vh" fill="white" />
         <g
@@ -107,6 +113,21 @@
               :href="NOTE_SRC" width="111" height="115"
               transform="scale(3) rotate(15 55.5 57.5)"
               filter="url(#emphasis-silhouette)"
+            />
+          </g>
+          <!-- the little buildings a score counted (emphasis.littleBuildings), on its lit tiles: a
+               building stands in the middle of its tile, often outside the scored feature's shape,
+               so it is opened in its own silhouette with a lit margin, as a Bards note is -->
+          <g
+            v-for="(b, idx) in buildingTransforms"
+            :key="'lb-' + idx"
+            :transform="b.transform"
+          >
+            <!-- explicit size: an <image> without one has no box in the mask, so nothing is opened -->
+            <image
+              :href="b.src" :width="b.w" :height="b.h"
+              transform="scale(1.2)"
+              filter="url(#emphasis-silhouette-lb)"
             />
           </g>
           <!-- every meeple / figure the history draws back (EventMeeplesLayer, NeutralFigureGhostLayer)
@@ -288,6 +309,13 @@ import { CROWN_PATH, crownTransform, eventMeepleGroups } from '@/utils/event-mee
 
 // a Bards note (111×115 artwork), opened in its own shape on a lit feature (noteTransforms)
 const NOTE_SRC = require('~/assets/figures/bards_note.png')
+// the little buildings (as TokenLayer draws them: ×1.2, turned upright around cx, cy); w × h is
+// the artwork's own size in pixels
+const LITTLE_BUILDINGS = {
+  LB_SHED: { src: require('~/assets/figures/lb_shed.png'), w: 300, h: 300, cx: 180, cy: 180 },
+  LB_HOUSE: { src: require('~/assets/figures/lb_house.png'), w: 300, h: 300, cx: 180, cy: 180 },
+  LB_TOWER: { src: require('~/assets/figures/lb_tower.png'), w: 220, h: 450, cx: 132, cy: 270 }
+}
 // the tunnel token artwork (as TokenLayer draws it), redrawn over a tunnel road's outline
 const TOKENS_SVG = require('~/assets/tokens.svg')
 
@@ -347,6 +375,33 @@ export default {
           } catch (e) {
             console.warn('No note spot for', n)
           }
+        }
+      }
+      return out
+    },
+
+    // the little buildings standing on the lit tiles, when the score counted them
+    // (emphasis.littleBuildings) — placed as TokenLayer draws them
+    buildingTransforms () {
+      if (!this.emphasis.littleBuildings) return []
+      const e = this.emphasis
+      let positions = []
+      if (e.type === 'tile') positions = [e.position]
+      else if (e.type === 'tiles') positions = e.positions || []
+      else if (e.type === 'feature') positions = (e.places || []).map(p => p && p.tile && p.tile.position)
+      const lit = new Set(positions.filter(Boolean).map(p => p[0] + ',' + p[1]))
+      if (!lit.size) return []
+      const tokens = this.$store.state.game.tokens || {}
+      const out = []
+      for (const [token, art] of Object.entries(LITTLE_BUILDINGS)) {
+        for (const pos of tokens[token] || []) {
+          if (!pos || !lit.has(pos[0] + ',' + pos[1])) continue
+          out.push({
+            src: art.src,
+            w: art.w,
+            h: art.h,
+            transform: 'translate(500 400) ' + this.transformPosition(pos) + ' ' + this.upright(art.cx, art.cy)
+          })
         }
       }
       return out
