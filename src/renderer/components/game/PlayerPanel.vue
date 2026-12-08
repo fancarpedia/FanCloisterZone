@@ -462,9 +462,6 @@ aside.shrink-3 .player-clock.row-clock
       position: relative
       z-index: 2
 
-  .item-token
-    margin: 0 2px
-
   // pre-draw hand size: a card-stack icon with the count badge
   .item-hand
     margin: 0 2px
@@ -475,6 +472,11 @@ aside.shrink-3 .player-clock.row-clock
       font-size: 26px
       position: relative
       z-index: 2
+
+  // (these token rules had slipped under .item-hand above, so a pair of tunnel tokens was drawn
+  // side by side instead of stacked)
+  .item-token
+    margin: 0 2px
 
     .token-image
       position: relative
@@ -556,6 +558,10 @@ aside.shrink-0
       width: 34px
       height: 34px
 
+    // a picture token keeps its own proportions: the height of the row, its natural width
+    .item-token img.token-image
+      width: auto
+
     span.count
       left: -8px
       top: -10px
@@ -594,6 +600,13 @@ aside.shrink-1
     .item-follower svg, .item-prisoner svg, .item-token .token-image, .bazaar-tile svg
       width: 26px
       height: 26px
+
+    // a picture token keeps its own proportions: the height of the row, its natural width
+    .item-token img.token-image
+      width: auto
+
+    .item-token .stacked
+      margin-left: -18px
 
     span.count
       transform: scale(0.765)
@@ -638,6 +651,13 @@ aside.shrink-2, aside.shrink-3
     .item-follower svg, .item-prisoner svg, .item-token .token-image, .bazaar-tile svg
       width: 20px
       height: 20px
+
+    // a picture token keeps its own proportions: the height of the row, its natural width
+    .item-token img.token-image
+      width: auto
+
+    .item-token .stacked
+      margin-left: -14px
 
     span.count
       transform: scale(0.588)

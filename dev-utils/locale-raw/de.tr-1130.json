@@ -1,8 +1,0 @@
-{
-  "button.yes": "Ja",
-  "game.feature.waterfall": "Fließrichtung",
-  "game.resign.resign": "Aufgeben",
-  "game-setup.open-game.not-ready": "Nicht bereit",
-  "game-setup.rules.waterfall-description": "Wasserfälle geben Flüssen eine Richtung: Das Wasser fließt von den Quellen zu den Seen, und jede Flussgabelung braucht einen zufließenden und einen abfließenden Fluss. Plättchen dürfen nur dort angelegt werden, wo das Wasser noch fließen kann.",
-  "game-setup.rules.waterfall-disabled": "Kein Plättchen mit Wasserfall (einem Fluss mit Fließrichtung) ist im Spiel."
-}

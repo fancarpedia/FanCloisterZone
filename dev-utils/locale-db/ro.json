@@ -134,6 +134,11 @@
     "value": "Filtrează testele după nume",
     "source": "manual"
   },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Reîncarcă testele",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Un pas înapoi în partida salvată",
@@ -153,6 +158,21 @@
     "en": "Bards of Carcassonne",
     "value": "Barzii din Carcassonne",
     "source": "manual"
+  },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Plasarea unui cartonaș cu lăută îți permite să pui o notă pe un drum, un oraș sau un câmp. Un teritoriu finalizat aduce un bonus pentru nota sa; unul nefinalizat cu notă nu aduce niciun punct.",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Colibe pescărești",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Face râul mai valoros. Un meeple poate fi plasat și pe coliba de afumat pește drept poissonnier (cuvânt francez pentru o persoană a cărei slujbă este să prepare pește) și să încaseze puncte adiționale.",
+    "source": "ai-claude"
   },
   "expansion.kingdoms": {
     "en": "Kingdoms",
@@ -268,6 +288,21 @@
     "en": "Waiting for {names} to be ready",
     "value": "Încă nu sunt gata: {names}",
     "source": "manual"
+  },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Teritorii",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mecanisme",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modificatori",
+    "source": "ai-claude"
   },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
@@ -454,6 +489,31 @@
     "value": "Regate",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Cumpărat de {player}, care i-a plătit lui {bidder} 0 puncte | Cumpărat de {player}, care i-a plătit lui {bidder} 1 punct | Cumpărat de {player}, care i-a plătit lui {bidder} {points} puncte | Cumpărat de {player}, care i-a plătit lui {bidder} {points} de puncte",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Cumpărat de {player} pentru 0 puncte | Cumpărat de {player} pentru 1 punct | Cumpărat de {player} pentru {points} puncte | Cumpărat de {player} pentru {points} de puncte",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Ales de {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "Ultimul cartonaș, lăsat gratuit lui {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Vândut de {player} lui {bidder} pentru 0 puncte | Vândut de {player} lui {bidder} pentru 1 punct | Vândut de {player} lui {bidder} pentru {points} puncte | Vândut de {player} lui {bidder} pentru {points} de puncte",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Transformat de {player}",
@@ -474,20 +534,65 @@
     "value": "Fiecare jucător și-a recuperat propriul meeple",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Plasat pe un cartonaș lângă mina de aur",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Din 0 cartonașe | Din 1 cartonaș | Din {count} cartonașe | Din {count} de cartonașe",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Pentru cel mai mare oraș finalizat: 0 cartonașe | Pentru cel mai mare oraș finalizat: 1 cartonaș | Pentru cel mai mare oraș finalizat: {count} cartonașe | Pentru cel mai mare oraș finalizat: {count} de cartonașe",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Mutat de {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Mutat din orașul Carcassonne – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Pus de {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Primit de {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, de {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Pentru cel mai lung drum finalizat: 0 cartonașe | Pentru cel mai lung drum finalizat: 1 cartonaș | Pentru cel mai lung drum finalizat: {count} cartonașe | Pentru cel mai lung drum finalizat: {count} de cartonașe",
+    "source": "ai-claude"
+  },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Luat de la {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Licitație la bazar",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Cartonaș de bazar ales",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -524,6 +629,11 @@
     "value": "Îndepărtare: {figure}",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Abate evaluat",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Cartonaș plasat",
@@ -537,6 +647,11 @@
   "game.ransom.can": {
     "en": "Buy back for 3 points",
     "value": "Răscumpără pentru 3 puncte",
+    "source": "manual"
+  },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Alegeți mai întâi care dintre meeple-ii voștri este schimbat cu cel capturat",
     "source": "manual"
   },
   "game.ransom.not-enough-points": {
@@ -573,6 +688,11 @@
     "en": "You win!",
     "value": "Ai câștigat!",
     "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "După mecanisme comune",
+    "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",
@@ -778,5 +898,10 @@
     "en": "Always show the scoring board (otherwise only in games with elements that use it)",
     "value": "Arată întotdeauna tabla de punctaj (altfel doar în jocurile cu elemente care o folosesc)",
     "source": "manual"
+  },
+  "settings.game-interface.show-scoring-board": {
+    "en": "Show scoring board at the bottom of the game",
+    "value": "Arată tabla de punctaj în partea de jos a partidei",
+    "source": "ai-claude"
   }
 }

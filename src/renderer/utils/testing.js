@@ -1,5 +1,7 @@
 import isNil from 'lodash/isNil'
 
+import { ransomStatusOf } from '@/utils/ransom'
+
 const findPlayerIndex = (state, name) => {
   return state.players.findIndex(p => p.name === name)
 }
@@ -623,13 +625,17 @@ class ReturnMeepleOptionsAssert {
       })
     }
     if (this.state.action == null) {
-      return { result: false, error: `ReturnMeepleOptionsAssert: state.action is null — no action in current state (looking for source "${source}")` }
+      return { result: false, error: `${this.constructor.name}: state.action is null — no action in current state (looking for "${source}")` }
     }
 
-    const actual = this.state.action.items.find(item => item.type === 'ReturnMeeple' && item.source === source)
+    const actual = this.findItem(source)
     if (!actual) return { result: false }
 
     return { result: this.arraysEqualUnordered(expectedOptions, actual.options) }
+  }
+
+  findItem (source) {
+    return this.state.action.items.find(item => item.type === 'ReturnMeeple' && item.source === source)
   }
 }
 
@@ -803,6 +809,50 @@ class CaptureFollowerOptionsAssert {
   }
 }
 
+// -------------------- Move Fairy Next To Options --------------------
+// Fairy / Black Fairy: WHICH meeples the figure may be moved next to — one meeple pointer each,
+// written like the CaptureFollower options:
+//   "MoveFairyNextTo black-fairy.1 options: {0.small.1,Road,WE,[1,0]}; {0.small.2,Field,NL.NR,[0,1]}"
+// The order does not matter; the list must match exactly (so a builder / pig offered by mistake
+// fails it).
+export const describeMeeplePointers = options => (options || [])
+  .map(o => `{${o.meepleId},${o.featurePointer.feature},${o.featurePointer.location},[${o.featurePointer.position.join(',')}]}`)
+  .join('; ')
+
+class MoveFairyNextToOptionsAssert extends CaptureFollowerOptionsAssert {
+  constructor (state) {
+    super(state)
+    this.REGEXP = /^MoveFairyNextTo (\S+) options: (.*)$/
+  }
+
+  verify (assertion) {
+    const m = this.REGEXP.exec(assertion)
+    if (!m) return
+
+    const figureId = m[1]
+    const optionRegex = /\{([^,]+),([^,]+),([^,]+),\[\s*([^\]]*?)\s*\]\}/g
+    const expected = [...m[2].matchAll(optionRegex)].map(match => ({
+      meepleId: match[1].trim(),
+      featurePointer: {
+        feature: match[2].trim(),
+        location: match[3].trim(),
+        position: match[4].split(',').map(v => Number(v.trim()))
+      }
+    }))
+    if (this.state.action == null) {
+      return { result: false, error: 'MoveFairyNextToOptionsAssert: state.action is null' }
+    }
+    const item = this.state.action.items.find(i => i.type === 'MoveFairyNextTo' && i.figureId === figureId)
+    if (!item) {
+      return { result: false, error: `MoveFairyNextToOptionsAssert: no MoveFairyNextTo action for ${figureId}` }
+    }
+    const actual = item.options || []
+    return this.arraysEqualUnordered(expected, actual)
+      ? { result: true }
+      : { result: false, error: 'options: ' + (describeMeeplePointers(actual) || 'none') }
+  }
+}
+
 // -------------------- Select Prisoner To Exchange Options --------------------
 // Tower: a captured follower can be swapped for one of the capturer's own followers held in the
 // other player's tower; this checks WHICH followers are offered for that exchange.
@@ -833,6 +883,63 @@ class SelectPrisonerToExchangeOptionsAssert {
     return result
       ? { result: true }
       : { result: false, error: 'options: ' + actual.map(v => '{' + v.replace('/', ',') + '}').join(', ') }
+  }
+}
+
+// -------------------- Prisoners Assert --------------------
+// Tower: the followers a player holds in their prison (their aside panel), from the engine's
+// players[i].captured — grouped by type and owner, the id is the first of the group:
+//   "Betty holds prisoners: {0.small.1,SmallFollower}; {0.phantom.1,Phantom}"
+//   "Betty holds prisoners: {0.small.1,SmallFollower,x2}"      (two of that type)
+//   "John holds prisoners: none"
+// The order does not matter; the list must match exactly.
+const prisonerKey = c => `{${c.id},${c.type}${c.count > 1 ? ',x' + c.count : ''}}`
+
+export const describePrisoners = captured => {
+  const keys = (captured || []).map(prisonerKey).sort()
+  return keys.length ? keys.join('; ') : 'none'
+}
+
+class PrisonersAssert {
+  constructor (state) {
+    this.REGEXP = /^(\w+) holds prisoners: (.*)$/
+    this.state = state
+  }
+
+  verify (assertion) {
+    const m = this.REGEXP.exec(assertion)
+    if (!m) return
+    const player = (this.state.players || [])[findPlayerIndex(this.state, m[1])]
+    if (!player) return { result: false, error: `PrisonersAssert: no player ${m[1]}` }
+    const body = m[2].trim()
+    const expected = body.toLowerCase() === 'none' ? [] : (body.match(/\{[^}]*\}/g) || []).map(s => s.replace(/\s+/g, '')).sort()
+    const actual = (player.captured || []).map(prisonerKey).sort()
+    const ok = expected.length === actual.length && expected.every((v, i) => v === actual[i])
+    return ok ? { result: true } : { result: false, error: `PrisonersAssert: ${m[1]} holds ${describePrisoners(player.captured)}` }
+  }
+}
+
+// -------------------- Ransom Assert --------------------
+// Tower: may the player buy a captured follower back right now (the ransom click in the aside)?
+//   "Ransom: Ariel can pay"
+//   "Ransom: Ariel cannot pay (already-paid)"   — or not-enough-points / not-their-action
+// Rules only (ransomStatusOf), without the app's seat check.
+class RansomAssert {
+  constructor (state) {
+    this.REGEXP = /^Ransom: (\w+) (can pay|cannot pay \(([\w-]+)\))$/
+    this.state = state
+  }
+
+  verify (assertion) {
+    const m = this.REGEXP.exec(assertion)
+    if (!m) return
+    const idx = findPlayerIndex(this.state, m[1])
+    if (idx < 0) return { result: false, error: `RansomAssert: no player ${m[1]}` }
+    const expected = m[3] || 'can'
+    const actual = ransomStatusOf(this.state, idx)
+    return actual === expected
+      ? { result: true }
+      : { result: false, error: `RansomAssert: ${m[1]} ${actual === 'can' ? 'can pay' : 'cannot pay (' + actual + ')'}` }
   }
 }
 
@@ -932,7 +1039,10 @@ export function verifyScenario(state, { description, assertions }) {
     new TokenSizeAssert(state),
     new TowerPiecePlacementOptionsAssert(state),
     new CaptureFollowerOptionsAssert(state),
+    new MoveFairyNextToOptionsAssert(state),
     new SelectPrisonerToExchangeOptionsAssert(state),
+    new PrisonersAssert(state),
+    new RansomAssert(state),
     new TilePackAssert(state),
     new MeepleSupplyAssert(state),
     new RejectedAssert(state)

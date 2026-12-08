@@ -174,6 +174,11 @@
     "value": "Ні",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "OK",
+    "source": "ai-claude"
+  },
   "button.open": {
     "en": "Open",
     "value": "Відкрити",
@@ -600,8 +605,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "OK — тепер рушій погоджується: перенесіть тест із disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "OK — тепер рушій погоджується: перенесіть тест із disagrees",
     "source": "manual"
   },
   "dev.dump-hosted-game-server-state": {
@@ -654,6 +659,11 @@
     "value": "Режим",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Ще не викладено жодного тайла",
+    "source": "manual"
+  },
   "dev.ok": {
     "en": "OK",
     "value": "OK",
@@ -663,6 +673,11 @@
     "en": "Reload Add-ons",
     "value": "Перезавантажити додатки",
     "source": "manual"
+  },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Перезавантажити тести",
+    "source": "ai-claude"
   },
   "dev.result": {
     "en": "Result",
@@ -687,6 +702,21 @@
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Крок назад у збереженій грі",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Назад до викладання тайла",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Виберіть викладений тайл: гра відкриється знову з ним як останнім ходом",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Назад до викладання тайла у збереженій грі",
     "source": "manual"
   },
   "dev.strokes": {
@@ -828,6 +858,11 @@
     "en": "Bards of Carcassonne",
     "value": "Барди Каркассона",
     "source": "manual"
+  },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Виклавши плитку з лютнею, ви можете розмістити ноту на дорозі, у місті чи на полі. Завершений об’єкт приносить бонус за свою ноту, а незавершений об’єкт із нотою не приносить очок.",
+    "source": "ai-claude"
   },
   "expansion.basic": {
     "en": "Base game",
@@ -1714,6 +1749,11 @@
     "value": "Гравцям дозволено розміщувати підданців на полях.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Елементи",
+    "source": "ai-claude"
+  },
   "game-setup.rules.festival-description": {
     "en": "With a festival tile you can return one of your own figures instead of placing one.",
     "value": "Плитка з фестивалем дає змогу повернути одну зі своїх фігурок замість того, щоб розмістити фігурку.",
@@ -1809,6 +1849,11 @@
     "value": "У грі немає плиток із ринком.",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Механіки",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Викладання тайла з кратером спричиняє падіння метеорита: кидок кубика визначає, як далеко сягне вибух, і всі підданці та нейтральні фігурки на уражених тайлах зметаються з поля.",
@@ -1818,6 +1863,11 @@
     "en": "No tile with Crater is in the game.",
     "value": "У грі немає плиток із кратером.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Модифікатори",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -2093,6 +2143,16 @@
     "en": "Player time limit",
     "value": "Обмеження часу для гравця",
     "source": "manual"
+  },
+  "game-setup.timer.ran-out-of-time": {
+    "en": "Ran out of time",
+    "value": "Час вичерпано",
+    "source": "ai-claude"
+  },
+  "game-setup.timer.ran-out-order": {
+    "en": "Ran out of time: no. {order}",
+    "value": "Час вичерпано: № {order}",
+    "source": "ai-claude"
   },
   "game-setup.timer.start-short": {
     "en": "Game start",
@@ -2859,6 +2919,21 @@
     "value": "Викуп сплачено",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Розмістіть жетон королівського привілею з поділки {place} шкали очок сорочкою догори поруч із плитками",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Гравець мусить розмістити жетон королівського привілею",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Ця плитка перевертає жетон королівського привілею.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Виберіть, який об’єкт підрахувати першим",
@@ -2969,9 +3044,19 @@
     "value": "Причина: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "суперник набирає очки без вас",
+    "source": "ai-claude"
+  },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "об’єкт із возом пораховано",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "фігурка, переміщена сюди",
+    "en": "{figure} moving here",
+    "value": "{figure} переміщується сюди",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -3269,14 +3354,19 @@
     "value": "Барон-розбійник",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Королівські привілеї",
+    "source": "manual"
+  },
   "game.element.shepherd": {
     "en": "Shepherd",
     "value": "Пастух",
     "source": "manual"
   },
   "game.element.small-follower": {
-    "en": "Small Meeple",
-    "value": "Малий підданець",
+    "en": "Standard Meeple",
+    "value": "Звичайний підданець",
     "source": "manual"
   },
   "game.element.tower": {
@@ -3312,6 +3402,16 @@
   "game.element.witch": {
     "en": "Witch",
     "value": "Чаклунка",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2-й хід: будівельником розширено об'єкт",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2-й хід: дракон вступає в гру на вулканічному озері",
     "source": "manual"
   },
   "game.event.meeple-awarded": {
@@ -3684,6 +3784,36 @@
     "value": "Спостерігають",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Купив {player}, заплативши {bidder} 0 очок | Купив {player}, заплативши {bidder} {points} очко | Купив {player}, заплативши {bidder} {points} очка | Купив {player}, заплативши {bidder} {points} очок",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Купив {player} за 0 очок | Купив {player} за {points} очко | Купив {player} за {points} очка | Купив {player} за {points} очок",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Вибрав {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "Остання плитка, залишена {player} безплатно",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Продав {player} гравцю {bidder} за 0 очок | Продав {player} гравцю {bidder} за {points} очко | Продав {player} гравцю {bidder} за {points} очка | Продав {player} гравцю {bidder} за {points} очок",
+    "source": "ai-claude"
+  },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Підданця розміщено в Місті Каркасона – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Перетворив {player}",
@@ -3694,9 +3824,49 @@
     "value": "Розмістив {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Розмістив {player} через магічний портал",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Його нікуди викласти на полі, тому витягнуто інший тайл",
+    "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Ковальський квартал",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Замковий квартал",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Соборний квартал",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Торговий квартал",
+    "source": "ai-claude"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Фігури, з'їдені дорогою",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "Дорогою нічого не з'їдено",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "З'їв: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -3704,20 +3874,55 @@
     "value": "Кожен гравець повернув свого підданця",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Розміщено на плитці поруч із золотою копальнею",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "З 0 плиток | З {count} плитки | З {count} плиток | З {count} плиток",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "З 0 плиток | З {count} плитки | З {count} плиток | З {count} плиток",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "За найбільше завершене місто: 0 плиток | За найбільше завершене місто: {count} плитка | За найбільше завершене місто: {count} плитки | За найбільше завершене місто: {count} плиток",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Перемістив {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Переміщено з Міста Каркасона – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Виклав {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Отримав {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, гравець {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "За найдовшу завершену дорогу: 0 плиток | За найдовшу завершену дорогу: {count} плитка | За найдовшу завершену дорогу: {count} плитки | За найдовшу завершену дорогу: {count} плиток",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -3728,6 +3933,26 @@
     "en": "Barn placed on its field",
     "value": "Клуню розміщено на його полі",
     "source": "manual"
+  },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Забрано в {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "Через магічний портал",
+    "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Аукціон на базарі",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Вибрано плитку з базару",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -3742,6 +3967,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Скинуто",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Другий хід завдяки будівельнику",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Другий хід завдяки вулканічному озеру",
     "source": "manual"
   },
   "game.placement.title.exchanged": {
@@ -3779,6 +4014,11 @@
     "value": "{figure}: розкрито й підраховано",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Підрахунок абата",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Плитку викладено",
@@ -3792,6 +4032,11 @@
   "game.ransom.can": {
     "en": "Buy back for 3 points",
     "value": "Викупити за 3 очки",
+    "source": "manual"
+  },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Спершу виберіть, якого з ваших підданців обміняти на полоненого",
     "source": "manual"
   },
   "game.ransom.not-enough-points": {
@@ -3948,6 +4193,46 @@
     "en": "payment",
     "value": "виплата",
     "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "смуга в обидва боки",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "смуга в один бік",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "кут",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "хрест",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "жетон розміщено",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "чверть",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "усе поле",
+    "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "За спільними механіками",
+    "source": "ai-claude"
   },
   "game.scoring.turn-start": {
     "en": "turn start",
@@ -4414,10 +4699,25 @@
     "value": "Встановити нову версію",
     "source": "manual"
   },
+  "index.update.installer-error": {
+    "en": "Installer error",
+    "value": "Помилка інсталятора",
+    "source": "ai-claude"
+  },
   "index.update.new-version-available": {
     "en": "New FanCloisterZone version is available.",
     "value": "Доступна нова версія FanCloisterZone.",
     "source": "manual"
+  },
+  "index.update.no-download-url": {
+    "en": "No download address is known for this version.",
+    "value": "Для цієї версії невідома адреса завантаження.",
+    "source": "ai-claude"
+  },
+  "index.update.no-downloaded-file": {
+    "en": "The downloaded installer was not found.",
+    "value": "Завантажений інсталятор не знайдено.",
+    "source": "ai-claude"
   },
   "index.update.release-notes": {
     "en": "Release Notes",
@@ -4739,6 +5039,11 @@
     "value": "Додаток {id} уже встановлено. Якщо ви хочете перевстановити його, спершу вилучіть його.",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Не встановлено жодного додатка | Встановлено {count} додаток | Встановлено {count} додатки | Встановлено {count} додатків",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "Додаток потребує FanCloisterZone {version} або новішої версії",
@@ -4808,6 +5113,11 @@
     "en": "Installed add-ons",
     "value": "Встановлені додатки",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "Встановлення {file}…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",
@@ -4990,9 +5300,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
-    "value": "Показувати поле підрахунку очок внизу гри",
-    "source": "manual"
+    "en": "Show scoring board at the bottom of the game",
+    "value": "Показувати поле підрахунку очок унизу гри",
+    "source": "ai-claude"
   },
   "settings.game-interface.title": {
     "en": "Game Interface",

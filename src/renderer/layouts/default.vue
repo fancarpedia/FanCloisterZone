@@ -481,6 +481,9 @@ export default {
     ipcRenderer.on('menu.dev-step-back', () => {
       this.$store.dispatch('game/stepBack')
     })
+    ipcRenderer.on('menu.dev-step-back-tile', () => {
+      this.$store.commit('game/stepBackPicker', !this.$store.state.game.stepBackPicker)
+    })
     ipcRenderer.on('menu.test-runner', () => {
       this.$router.push('/test-runner')
     })
@@ -847,6 +850,7 @@ export default {
         'save-for-test-runner': gameRunning,
         'save-for-test-runner-end-game': gameRunning,
         // any running game (an online one is reloaded as a local copy)
+        'dev-step-back-tile': gameRunning,
         'dev-step-back': gameRunning
       })
     },
@@ -990,8 +994,11 @@ export default {
         if (this.$windows.isGameWindow()) { this.$store.dispatch('networking/close', { redirect: false }); this.$windows.closeSelf(); return }
         this.$router.push('/online')
       } else {
-        const confirmed = await ipcRenderer.invoke('confirm-leave-game')
-        if (!confirmed) return
+        // a finished game (GameOverPhase) has nothing to resign: leave without asking
+        if (this.$store.state.game.phase !== 'GameOverPhase') {
+          const confirmed = await ipcRenderer.invoke('confirm-leave-game')
+          if (!confirmed) return
+        }
 
         if (this.$windows.isGameWindow()) { this.$store.dispatch('game/close', { redirect: false }); this.$windows.closeSelf(); return }
         this.$store.dispatch('game/close')

@@ -18,9 +18,41 @@
       @drop="onDrop"
       @click="selectFile"
     >
-      <strong>{{ $t('settings.add-ons.install-add-on') }}</strong>
-      <div>{{ $t('settings.add-ons.drag-add-on-here-or-click-here') }}</div>
+      <!-- a file being installed: which one, until it is done -->
+      <template v-if="installingFile">
+        <v-progress-circular indeterminate size="22" width="3" />
+        <div>{{ $t('settings.add-ons.installing-file', { file: installingFile }) }}</div>
+      </template>
+      <template v-else>
+        <strong>{{ $t('settings.add-ons.install-add-on') }}</strong>
+        <div>{{ $t('settings.add-ons.drag-add-on-here-or-click-here') }}</div>
+      </template>
     </v-sheet>
+
+    <!-- installed from a file: what was installed (icon, name, version, the whole description) -->
+    <v-dialog v-model="showInstalled" max-width="560">
+      <v-card>
+        <v-card-title>
+          <v-icon color="success" left>fas fa-check-circle</v-icon>
+          {{ $tc('settings.add-ons.add-on-installed-plural', installedAddons.length, { count: installedAddons.length }) }}
+        </v-card-title>
+        <v-card-text>
+          <!-- keyed by the reload too: the expansions are attached when the tiles reload -->
+          <AddonBox
+            v-for="addon in installedAddons"
+            :key="addon.id + '-' + reloadCount"
+            :addon="addon"
+            :disabled="true"
+            :showArtwork="false"
+            :fullDescription="true"
+          />
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer />
+          <v-btn color="primary" text @click="showInstalled = false">{{ $t('button.ok') }}</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 
     <v-alert
       v-model="showAlert"
@@ -87,6 +119,7 @@
 </template>
 
 <script>
+import path from 'path'
 import { shell, ipcRenderer } from 'electron'
 import AddonBox from '@/components/settings/AddonBox'
 import AddonsReloadObserverMixin from '@/components/AddonsReloadObserverMixin'
@@ -107,11 +140,26 @@ export default {
       showAlert: false,
       errors: [],
       dragover: false,
-      availableAddonsList: []
+      availableAddonsList: [],
+      // a local install: the file being installed now, and the add-ons installed (for the popup)
+      installingFile: null,
+      installedNow: [],
+      showInstalled: false,
+      // bumped on every add-on / tiles reload ($addons is not reactive)
+      reloadCount: 0
     }
   },
 
   computed: {
+    // the add-ons just installed, as the add-on list holds them NOW: the list is read again after an
+    // install, and only the re-read add-on carries its expansions (attached by the tiles reload)
+    installedAddons () {
+      // eslint-disable-next-line no-unused-expressions
+      this.reloadCount
+      return this.installedNow.map(installed =>
+        this.$addons.addons.find(a => a.id === installed.id) || installed)
+    },
+
     availableAddons() {
       return this.availableAddonsList.length>0
     },
@@ -142,6 +190,10 @@ export default {
     },
 
     async onDrop ($ev) {
+      if (this.installingFile) {
+        this.dragover = false
+        return
+      }
       const dt = $ev.dataTransfer
       const files = Array.from(dt.items)
         .map(it => it.getAsFile())
@@ -156,8 +208,9 @@ export default {
     },
 
     async selectFile () {
+      if (this.installingFile) return
       const { filePaths } = await ipcRenderer.invoke('dialog.showOpenDialog', {
-        title: 'Install add-on',
+        title: this.$t('settings.add-ons.install-add-on'),
         filters: JCA_FILTERS,
         properties: ['openFile']
       })
@@ -181,16 +234,23 @@ export default {
     async install (files) {
       this.showAlert = false
       this.errors = []
-      if (files.length) {
-        for (const f of files) {
-          try {
-            await this.$addons.install(f)
-            this.loadAvailableAddons()
-          } catch (e) {
-            this.showAlert = true
-            this.errors.push(e + '')
-          }
+      const installed = []
+      for (const f of files || []) {
+        this.installingFile = path.basename(f)
+        try {
+          const addon = await this.$addons.install(f)
+          if (addon) installed.push(addon)
+          this.loadAvailableAddons()
+        } catch (e) {
+          this.showAlert = true
+          this.errors.push(e + '')
         }
+      }
+      this.installingFile = null
+      // what was installed, in a popup (the errors stay in the warning above)
+      if (installed.length) {
+        this.installedNow = installed
+        this.showInstalled = true
       }
     },
 
@@ -204,6 +264,7 @@ export default {
     },
 
     afterAddonsReloaded () {
+      this.reloadCount++
       this.$forceUpdate()
     },
 

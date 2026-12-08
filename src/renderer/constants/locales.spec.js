@@ -85,10 +85,10 @@ describe('ENGINE_MESSAGES', () => {
 // it for exact equality, so bumping it refuses every older peer. Pinned so it cannot drift back
 // by accident along with an unrelated edit to this file.
 describe('NETWORK_PROTOCOL_COMPATIBILITY', () => {
-  it('is 7.3.0 - the engine (Watchtowers opt-out) a 7.2 peer would drift out of sync with', async () => {
+  it('is 7.4.0 - the turned starting configuration a 7.3 peer would drift out of sync with', async () => {
     const { NETWORK_PROTOCOL_COMPATIBILITY, NETWORK_PROTOCOL_MINIMUM } = await import('@/constants/versions')
-    expect(NETWORK_PROTOCOL_COMPATIBILITY).toBe('7.3.0')
-    expect(NETWORK_PROTOCOL_MINIMUM).toBe('7.3.0')
+    expect(NETWORK_PROTOCOL_COMPATIBILITY).toBe('7.4.0')
+    expect(NETWORK_PROTOCOL_MINIMUM).toBe('7.4.0')
   })
 
   it('is the single value the handshake sends and checks', async () => {

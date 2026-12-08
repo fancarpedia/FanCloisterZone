@@ -85,6 +85,7 @@
           :name="slot.name"
           :order="slot.order"
           :read-only="readOnly || isRematch"
+          :take-only="readOnly && !isRematch && !online"
           :ai="slot.ai || false"
           :ready-state="readyStateOf(slot)"
           :ready-toggle="canSetReady && slot.sessionId === sessionId && !slot.ai"
@@ -241,7 +242,8 @@ export default {
       options: state => state.game.setup?.options,
       slots: state => state.game.slots,
       isOwner: state => state.game.owner === state.settings.clientId,
-      sessionId: state => state.networking.sessionId
+      sessionId: state => state.networking.sessionId,
+      online: state => state.networking.connectionType === 'online'
     }),
 
     ...mapGetters({

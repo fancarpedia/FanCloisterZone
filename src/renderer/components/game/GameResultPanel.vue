@@ -44,6 +44,19 @@
             <div class="lost-on-time">{{ $t('game-setup.timer.lost-on-time') }}</div>
           </template>
         </div>
+        <!-- a standard game: running out of time decides nothing — only who ran out of time, in
+             order, and how far over the limit each went (tournament mode places the first one last
+             instead, above) -->
+        <div v-if="timeOutsInfo.length" class="rank time-outs" :title="$t('game-setup.timer.ran-out-of-time')">
+          <div class="num">⏱</div>
+          <div v-for="t in timeOutsInfo" :key="'to' + t.index" class="time-out">
+            <span class="time-out-order">{{ t.order }}.</span>
+            <span :class="colorCssClass(t.index)">
+              <Meeple type="SmallFollower" :ai="t.ai" />
+            </span>
+            <span v-if="t.text" class="time-out-over">+{{ t.text }}</span>
+          </div>
+        </div>
       </template>
     </div>
 
@@ -53,7 +66,7 @@
         {{ showGameStats ? $t('button.hide-stats') : $t('button.show-stats') }}
       </v-btn>
 
-      <v-btn large color="secondary" @click="playAgain" class="play-again">
+      <v-btn v-if="!isObserver" large color="secondary" @click="playAgain" class="play-again">
         <v-icon left>fas fa-play</v-icon>
         {{ $t('button.play-again') }}
       </v-btn>
@@ -74,16 +87,19 @@
 <script>
 import { mapGetters, mapState } from 'vuex'
 import Meeple from '@/components/game/Meeple'
-import { reverseSeatOrder } from '@/store/rematch'
+import playAgain from '@/components/game/play-again'
+import { lostOnTimeCounts, overTimeSec } from '@/store/game'
 
 export default {
   components: {
     Meeple
   },
 
+  // playAgain / rematch / rematchAvailable (also offered after a resignation)
+  mixins: [playAgain],
+
   computed: {
     ...mapState({
-      gameKey: state => state.game.key,
       showGameStats: state => state.game.showGameStats,
       onlineConnected: state => state.networking.connectionType === 'online',
       coop: state => state.game.coop,
@@ -95,20 +111,24 @@ export default {
       ranks: 'game/ranks'
     }),
 
+    // A standard game with a time limit: who ran out of time, in order ({ index, order, ai, text },
+    // text = how far over the limit, as in the final stats). Empty in tournament mode, where the
+    // first of them lost on time and is shown as such.
+    timeOutsInfo () {
+      const game = this.$store.state.game
+      if (lostOnTimeCounts(game.setup)) return []
+      return (game.timeOuts || [])
+        .filter(t => game.players && game.players[t.player])
+        .map((t, i) => {
+          const sec = overTimeSec(game, t.player)
+          const text = sec === null ? null : Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')
+          return { index: t.player, order: i + 1, ai: !!game.players[t.player].ai, text }
+        })
+    },
+
     // Keep Building (coop): one shared team score
     teamPoints () {
       return (this.allPlayers || []).reduce((acc, p) => acc + p.points, 0)
-    },
-
-    // Rematch swaps/reshuffles the seating: always possible for local games; for online games
-    // only when every occupied seat belongs to THIS client (hotseat) — remote players can't be
-    // re-seated automatically.
-    rematchAvailable () {
-      if (!this.gameKey) return true
-      const { slots } = this.$store.state.game
-      const clientId = this.$store.state.settings.clientId
-      const occupied = (slots || []).filter(s => s.clientId)
-      return occupied.length > 0 && occupied.every(s => s.clientId === clientId)
     }
   },
 
@@ -132,45 +152,6 @@ export default {
         this.$store.dispatch('game/close')
         this.$router.push('/')
       }
-    },
-
-    async playAgain () {
-      const { setup, gameAnnotations } = this.$store.state.game
-      // no redirect: the new game starts in THIS window (navigating home would close it)
-      await this.$store.dispatch('game/close', { redirect: false })
-      this.$store.dispatch('gameSetup/load', setup)
-      this.$store.commit('gameSetup/gameAnnotations', gameAnnotations)
-      await this.$store.dispatch('gameSetup/createGame')
-    },
-
-    async rematch () {
-      const { setup: origSetup, gameAnnotations, slots } = this.$store.state.game
-      // A rematch reuses the exact setup with a fixed roster: mark it so the slot page locks
-      // the setup, the roster (no add/remove players), seating (no randomize), and the
-      // public-game / hide-tiles options. Seating is deterministic (reverseSeatOrder), so
-      // randomizeSeating is forced off.
-      const setup = { ...origSetup, options: { ...(origSetup.options || {}), rematch: true, randomizeSeating: false } }
-      // no redirect: the new game starts in THIS window (navigating home would close it)
-      await this.$store.dispatch('game/close', { redirect: false })
-      this.$store.dispatch('gameSetup/load', setup)
-      this.$store.commit('gameSetup/gameAnnotations', gameAnnotations)
-      const revertedSlots = reverseSeatOrder(slots)
-
-      if (this.onlineConnected) {
-        // online hotseat: the server assigns seating by TAKE_SLOT sequence — queue the seats
-        // in the new (swapped) order and take them when the created game arrives
-        const ordered = revertedSlots
-          .filter(s => s.order !== undefined && s.order !== null)
-          .sort((a, b) => a.order - b.order)
-          // an AI seat stays an AI seat (re-taken, then handed to the AI — networking.js)
-          .map(s => ({ number: s.number, name: s.name, ai: !!s.ai }))
-        this.$store.commit('gameSetup/rematchSlots', ordered)
-      }
-
-      await this.$store.dispatch('gameSetup/createGame', {
-        loadedSetup: setup,
-        slots: revertedSlots
-      })
     },
 
     toggleStats () {
@@ -209,6 +190,32 @@ svg.meeple
 .rank
   display: flex
   margin: 0 35px
+
+  &.time-outs
+    align-items: center
+
+    .num
+      font-size: 32px
+      top: 0
+
+    .time-out
+      display: flex
+      align-items: center
+      margin-right: 14px
+
+    .time-out-order, .time-out-over
+      font-size: 18px
+      font-weight: 500
+
+      +theme using ($theme)
+        color: map-get($theme, 'gray-text-color')
+
+    .time-out-over
+      margin-left: 4px
+
+    svg.meeple
+      width: 36px
+      height: 36px
 
   .coop-result, .lost-on-time
     align-self: center

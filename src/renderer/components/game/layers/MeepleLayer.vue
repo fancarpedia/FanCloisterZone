@@ -175,8 +175,10 @@
 
     <!-- and netutral figures -->
     <g v-if="dragon">
+      <!-- the flight so far — not drawn while the dragon-path arrows (DragonPathLayer: the current
+           flight, or a dragon move from the event history) are on the board -->
       <polyline
-        v-if="dragon.visited && dragon.visited.length"
+        v-if="dragon.visited && dragon.visited.length && !dragonArrowsShown"
         :points="dragonVisitedPoints"
         fill="none"
         stroke="#7a172d"
@@ -290,6 +292,7 @@ export default {
     ...mapState({
       castles: state => state.game.features.filter(f => f.type === 'Castle'),
       dragon: state => state.game.neutralFigures.dragon,
+      dragonArrowsShown: state => !!(state.board.layers.DragonPathLayer || state.board.layers.DragonFlightLayer),
       fairy: state => state.game.neutralFigures.fairy,
       blackFairy: state => state.game.neutralFigures['black-fairy'],
       count: state => state.game.neutralFigures.count,

@@ -176,6 +176,48 @@ function buildFromEnShape (wiki, existing) {
   return out
 }
 
+/** @version, @fcz-version, @jcz-version: version numbers, never translated, never lowered. */
+function isVersionKey (keyPath) {
+  return /^@([a-z]+-)?version$/.test(keyPath)
+}
+
+/** "0.15.7-ai" -> [0, 15, 7]; null for anything that is not a dotted number. */
+function versionParts (value, suffix) {
+  if (typeof value !== 'string') return null
+  let v = value.trim()
+  if (suffix && v.endsWith(suffix)) v = v.slice(0, -suffix.length)
+  if (v.endsWith(AI_VERSION_SUFFIX)) v = v.slice(0, -AI_VERSION_SUFFIX.length)
+  if (!/^\d+(\.\d+)*$/.test(v)) return null
+  return v.split('.').map(Number)
+}
+
+function compareParts (a, b) {
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const d = (a[i] || 0) - (b[i] || 0)
+    if (d) return d
+  }
+  return 0
+}
+
+/**
+ * The highest of the candidate versions, without the "-ai" marker (the caller adds it again when
+ * the file carries machine text). The first candidate is the page's own value: kept when nothing
+ * parses, and on a tie.
+ */
+function highestVersion (candidates, suffix) {
+  let best = null
+  let bestParts = null
+  for (const value of candidates) {
+    const parts = versionParts(value, suffix)
+    if (!parts) continue
+    if (bestParts === null || compareParts(parts, bestParts) > 0) {
+      best = parts.join('.')
+      bestParts = parts
+    }
+  }
+  return best !== null ? best : candidates[0]
+}
+
 function loadDb (lang) {
   const file = path.join(DB_DIR, lang + '.json')
   if (!fs.existsSync(file)) return {}
@@ -254,6 +296,7 @@ function parseArgs (argv) {
     else if (a === '--version-suffix') args.versionSuffix = argv[++i]
     else if (a === '--todo') args.todo = true
     else if (a === '--merge') args.merge = argv[++i]
+    else if (a === '--source') args.source = argv[++i]
     else if (a === '--help' || a === '-h') args.help = true
   }
   return args
@@ -273,6 +316,8 @@ function usage () {
   console.log('      or is a --todo work list with its "value" fields filled in. The')
   console.log('      English source is taken from the analysis, never from the file, so')
   console.log('      an entry can never be stored against the wrong English.')
+  console.log('      --source <name> records where the texts came from (default "manual",')
+  console.log('      ai-translate.js uses "ai-claude").')
   console.log('')
   console.log('Raw blocks  : ' + RAW_DIR)
   console.log('Memory      : ' + DB_DIR + '/<code>.json')
@@ -329,7 +374,7 @@ function main () {
       if (existing && existing.en === en && existing.value === text) continue
       if (existing) updated++
       else added++
-      db[keyPath] = { en, value: text, source: 'manual' }
+      db[keyPath] = { en, value: text, source: args.source || 'manual' }
     }
     saveDb(lang, db)
     console.log('')
@@ -392,6 +437,17 @@ function main () {
 
   if (args.install) {
     const suffix = args.versionSuffix !== undefined ? args.versionSuffix : AI_VERSION_SUFFIX
+    // A version never goes backward. The page's numbers are only as new as the English wiki page
+    // was when it was downloaded: a page that lagged behind (0.15.3 while en.json already said
+    // 0.15.7) wrote the older number into every file. Keep the highest of the page's, this file's
+    // own and en.json's.
+    const target0 = path.join(APP_LOCALES_DIR, lang + '.json')
+    const current = fs.existsSync(target0) ? JSON.parse(fs.readFileSync(target0, 'utf8')) : {}
+    const enApp = existingApp('en')
+    for (const key of Object.keys(out)) {
+      if (!isVersionKey(key)) continue
+      out[key] = highestVersion([out[key], current[key], enApp[key]], suffix)
+    }
     // Only mark the file when it really carries machine translations.
     if (resolved.length && suffix && typeof out['@version'] === 'string' &&
         !out['@version'].endsWith(suffix)) {

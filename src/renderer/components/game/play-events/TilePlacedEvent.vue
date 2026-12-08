@@ -1,7 +1,7 @@
 <template>
   <StandaloneTileImage
     :tile-id="ev.tile"
-    :rotation="ev.rotation"
+    :rotation="shownRotation"
     :title="ev.historyKey"
     @mouseenter.native="onMouseEnter"
     @mouseleave.native="onMouseLeave"
@@ -10,6 +10,7 @@
 
 <script>
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
+import { withBoardRotation } from '@/utils/board-rotation'
 
 export default {
   components: {
@@ -25,12 +26,20 @@ export default {
     player: { type: Number, default: null }
   },
 
+  computed: {
+    // the tile turned as it lies on screen: its own rotation plus the board's (a rotated board turns
+    // every placed tile with it; the history shows it the same way)
+    shownRotation () {
+      return withBoardRotation(this.ev.rotation, this.$store.state.board.rotate)
+    }
+  },
+
   methods: {
     onMouseEnter () {
       // the action panel: the tile, placed by the player of their own will
       this.$store.commit('board/placementPanel', {
         kind: 'placed',
-        tile: { id: this.ev.tile, rotation: this.ev.rotation },
+        tile: { id: this.ev.tile, rotation: this.shownRotation },
         player: this.player,
         byPlayer: true,
         titleKey: 'game.placement.title.tile-placed',

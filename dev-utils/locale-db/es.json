@@ -9,6 +9,11 @@
     "value": "No",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "OK",
+    "source": "ai-claude"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Jugar en línea en el servidor dev local",
@@ -185,8 +190,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "OK — el motor ya está de acuerdo: saca la prueba de disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "Correcto — ahora el motor está de acuerdo: saca la prueba de disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -209,9 +214,34 @@
     "value": "Desacuerdo conocido del motor: el motor todavía no sigue la regla aquí",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Todavía no se ha colocado ninguna loseta",
+    "source": "manual"
+  },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Recargar pruebas",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Un paso atrás en la partida guardada",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Volver a la colocación de loseta",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Elige una loseta colocada: la partida se reabre con ella como última jugada",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Volver a la colocación de loseta en la partida guardada",
     "source": "manual"
   },
   "dev.switch-online-server-cancel": {
@@ -278,6 +308,21 @@
     "en": "Bards of Carcassonne",
     "value": "Bardos de Carcassonne",
     "source": "manual"
+  },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Colocar una loseta con laúd te permite poner una nota en un camino, ciudad o campo. Un elemento completado puntúa una bonificación por su nota; uno sin completar con nota no puntúa nada.",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Fish Huts",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Da más valor al río. También se puede colocar un seguidor en la cabaña de ahumado de pescado como poissonnier (en francés, la persona que prepara el pescado) y obtener puntos adicionales.",
+    "source": "ai-claude"
   },
   "expansion.kingdoms": {
     "en": "Kingdoms",
@@ -489,6 +534,11 @@
     "value": "La ciudad puntúa 2 puntos por loseta y por escudo. Una ciudad incompleta puntúa solo 1 punto por loseta y por escudo al final de la partida.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Elementos",
+    "source": "ai-claude"
+  },
   "game-setup.rules.info-tiles-count": {
     "en": "Tiles in the game: {count} of {total}",
     "value": "Losetas en la partida: {count} de {total}",
@@ -499,10 +549,20 @@
     "value": "Losetas con este elemento",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mecánicas",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Colocar una loseta con un cráter provoca el impacto de un meteorito: una tirada de dado decide hasta dónde llega la explosión, y todos los seguidores y figuras neutrales de las losetas alcanzadas salen del tablero.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modificadores",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -618,6 +678,16 @@
     "en": "Over time",
     "value": "Tiempo excedido",
     "source": "manual"
+  },
+  "game-setup.timer.ran-out-of-time": {
+    "en": "Ran out of time",
+    "value": "Se quedó sin tiempo",
+    "source": "ai-claude"
+  },
+  "game-setup.timer.ran-out-order": {
+    "en": "Ran out of time: no. {order}",
+    "value": "Se quedó sin tiempo: n.º {order}",
+    "source": "ai-claude"
   },
   "game-setup.timer.start-short": {
     "en": "Game start",
@@ -804,6 +874,21 @@
     "value": "Rescate pagado",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Coloque la ficha de Privilegio Real de la casilla {place} del marcador boca abajo junto a las losetas",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Jugador debe colocar una ficha de Privilegio Real",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Esta loseta da la vuelta a una ficha de Privilegio Real.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Elige qué zona se puntúa primero",
@@ -824,9 +909,19 @@
     "value": "Causa: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "un oponente puntuando sin ti",
+    "source": "ai-claude"
+  },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "elemento con el carromato puntuado",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "la figura movida aquí",
+    "en": "{figure} moving here",
+    "value": "{figure} se mueve aquí",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -989,6 +1084,26 @@
     "value": "Robo previo",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Privilegios Reales",
+    "source": "manual"
+  },
+  "game.element.small-follower": {
+    "en": "Standard Meeple",
+    "value": "Seguidor estándar",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2.º turno: ha ampliado una zona con el constructor",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2.º turno: el dragón entra en juego en el lago del volcán",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Ha ganado un seguidor",
@@ -1034,6 +1149,36 @@
     "value": "Observando",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Comprada por {player}, que pagó a {bidder} 0 puntos | Comprada por {player}, que pagó a {bidder} 1 punto | Comprada por {player}, que pagó a {bidder} {points} puntos",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Comprada por {player} por 0 puntos | Comprada por {player} por 1 punto | Comprada por {player} por {points} puntos",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Elegida por {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "La última loseta, para {player} gratis",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Vendida por {player} a {bidder} por 0 puntos | Vendida por {player} a {bidder} por 1 punto | Vendida por {player} a {bidder} por {points} puntos",
+    "source": "ai-claude"
+  },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Seguidor colocado en la Ciudad de Carcassonne – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Convertido por {player}",
@@ -1044,9 +1189,49 @@
     "value": "Colocado por {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Colocado a través del portal mágico por {player}",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "No encaja en ningún sitio del tablero, así que se ha robado otra loseta",
+    "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Distrito del herrero",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Distrito del castillo",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Distrito de la catedral",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Distrito del mercado",
+    "source": "ai-claude"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Figuras devoradas por el camino",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "No ha devorado nada por el camino",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Devorado por: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -1054,20 +1239,55 @@
     "value": "Cada jugador ha recuperado su propio seguidor",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Colocado en una loseta junto a la mina de oro",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "De 0 losetas | De 1 loseta | De {count} losetas",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "De 0 losetas | De 1 loseta | De {count} losetas",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Por la mayor ciudad completada: 0 losetas | Por la mayor ciudad completada: 1 loseta | Por la mayor ciudad completada: {count} losetas",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Movido por {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Movido desde la Ciudad de Carcassonne – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Puesto por {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Obtenido por {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, por {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Por el camino completado más largo: 0 losetas | Por el camino completado más largo: 1 loseta | Por el camino completado más largo: {count} losetas",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1078,6 +1298,26 @@
     "en": "Barn placed on its field",
     "value": "Granero colocado en su campo",
     "source": "manual"
+  },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Arrebatado a {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "A través del portal mágico",
+    "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Subasta del bazar",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Loseta del bazar elegida",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1092,6 +1332,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Descartada",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Segundo turno gracias al constructor",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Segundo turno gracias al lago del volcán",
     "source": "manual"
   },
   "game.placement.title.exchanged": {
@@ -1129,6 +1379,11 @@
     "value": "{figure} revelada y puntuada",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Puntuación del abad",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Loseta colocada",
@@ -1142,6 +1397,11 @@
   "game.ransom.can": {
     "en": "Buy back for 3 points",
     "value": "Rescatar por 3 puntos",
+    "source": "manual"
+  },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Primero elija cuál de sus seguidores se intercambia por el capturado",
     "source": "manual"
   },
   "game.ransom.not-enough-points": {
@@ -1268,6 +1528,46 @@
     "en": "payment",
     "value": "pago",
     "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "franja en ambos sentidos",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "franja en un sentido",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "esquina",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "cruz",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "ficha colocada",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "cuadrante",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "todo el tablero",
+    "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "Por mecánicas compartidas",
+    "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",
@@ -1534,6 +1834,21 @@
     "value": "Te damos la bienvenida, {name}",
     "source": "manual"
   },
+  "index.update.installer-error": {
+    "en": "Installer error",
+    "value": "Error del instalador",
+    "source": "ai-claude"
+  },
+  "index.update.no-download-url": {
+    "en": "No download address is known for this version.",
+    "value": "No se conoce ninguna dirección de descarga para esta versión.",
+    "source": "ai-claude"
+  },
+  "index.update.no-downloaded-file": {
+    "en": "The downloaded installer was not found.",
+    "value": "No se encontró el instalador descargado.",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Crear partida",
@@ -1674,6 +1989,11 @@
     "value": "Tu mano",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Ningún add-on instalado | Add-on instalado | {count} add-ons instalados",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "El add-on requiere FanCloisterZone {version} o superior",
@@ -1688,6 +2008,11 @@
     "en": "Downloading classic artwork",
     "value": "Descargando los gráficos clásicos",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "Instalando {file}…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",
@@ -1715,9 +2040,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
+    "en": "Show scoring board at the bottom of the game",
     "value": "Mostrar el tablero de puntuación en la parte inferior de la partida",
-    "source": "manual"
+    "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",

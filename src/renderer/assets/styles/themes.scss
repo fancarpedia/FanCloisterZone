@@ -29,6 +29,8 @@ $theme-light: (
   'action-panel-active-bg': #ddd,
   'action-panel-hover-bg': #f6f6f6,
   'emphasize-lightbox-fill': rgba(255, 255, 255, 0.7),
+  // "where it was" dashed line (docs/HIGHLIGHTING.md)
+  'past-outline-stroke': rgba(80, 80, 80, 0.85),
   'player-panel-name-bg': #f0f0f0,
   'player-panel-name-color': #555,
   'player-panel-active-name-bg': #ffffff49,
@@ -96,6 +98,8 @@ $theme-dark: (
   'action-panel-active-bg': #7a7878,
   'action-panel-hover-bg': #cfcccc,
   'emphasize-lightbox-fill': rgba(0, 0, 0, 0.7),
+  // "where it was" dashed line, lighter on the dark theme (docs/HIGHLIGHTING.md)
+  'past-outline-stroke': rgba(190, 190, 190, 0.85),
   'player-panel-name-bg': #2e2d2d,
   'player-panel-name-color': #aaa,
   'player-panel-active-name-bg': #2e2d2d55,

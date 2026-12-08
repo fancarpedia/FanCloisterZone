@@ -1,16 +1,50 @@
 <template>
-  <g id="event-meeples-layer">
+  <!-- crowns-only: the majority crowns alone, in their own pass drawn last on the board (Board.vue),
+       so no meeple, ghost or outline ever covers them (docs/HIGHLIGHTING.md) -->
+  <g v-if="crownsOnly" id="event-meeple-crowns-layer">
     <g
       v-for="group in groups"
       :key="group.key"
-      :transform="(group.corner ? transformPosition(group.position) : transformPoint(group)) + ' ' + rotateMeeple()"
+      :transform="groupTransform(group)"
+    >
+      <template v-for="(meeple, idx) in group.meeples">
+        <g
+          v-if="meeple.winner"
+          :key="idx"
+          :transform="`translate(${meeple.x} ${meeple.y})`"
+        >
+          <!-- a dark outline behind the crown: the yellow crown stays readable on any background,
+               the amber "counted" tint included -->
+          <path class="majority-crown-halo" :d="CROWN_PATH" :transform="crownTransform" />
+          <path class="majority-crown" :d="CROWN_PATH" :transform="crownTransform" />
+        </g>
+      </template>
+    </g>
+  </g>
+  <g v-else id="event-meeples-layer">
+    <g
+      v-for="group in groups"
+      :key="group.key"
+      :transform="groupTransform(group)"
     >
       <g
         v-for="(meeple, idx) in group.meeples"
         :key="idx"
         :transform="`translate(${meeple.x} ${meeple.y})`"
-        :class="colorCssClass(meeple.player)"
+        :class="[colorCssClass(meeple.player), { origin: meeple.origin }]"
       >
+        <!-- where a moved meeple came FROM: a faded grey ghost in a slowly turning dashed ring, as a
+             moved neutral figure's origin (NeutralFigureGhostLayer), so it is not mistaken for where
+             it went -->
+        <circle
+          v-if="meeple.origin"
+          class="origin-ring"
+          cx="0" cy="0"
+          :r="MEEPLE_SIZE * meeple.size * 0.62"
+          fill="none"
+          :stroke-width="BASE_SIZE * 0.025"
+          :stroke-dasharray="BASE_SIZE * 0.05 + ' ' + BASE_SIZE * 0.04"
+        />
         <!-- counted for a score without scoring itself (watchtower / Big Top / courier): an amber ring -->
         <circle
           v-if="meeple.involved"
@@ -26,12 +60,18 @@
           :height="MEEPLE_SIZE * meeple.size"
           :href="`${MEEPLES_SVG}#${svgMeepleId(meeple)}`"
         />
-        <path
-          v-if="meeple.winner"
-          class="majority-crown"
-          :d="CROWN_PATH"
-          :transform="crownTransform"
-        />
+        <!-- eaten by the dragon: a red cross over it -->
+        <g v-if="meeple.eaten" class="eaten-mark">
+          <line
+            :x1="-MEEPLE_SIZE * meeple.size * 0.45" :y1="-MEEPLE_SIZE * meeple.size * 0.45"
+            :x2="MEEPLE_SIZE * meeple.size * 0.45" :y2="MEEPLE_SIZE * meeple.size * 0.45"
+          />
+          <line
+            :x1="MEEPLE_SIZE * meeple.size * 0.45" :y1="-MEEPLE_SIZE * meeple.size * 0.45"
+            :x2="-MEEPLE_SIZE * meeple.size * 0.45" :y2="MEEPLE_SIZE * meeple.size * 0.45"
+          />
+        </g>
+        <!-- the winner's crown: drawn by the crowns-only pass, on top of everything -->
       </g>
     </g>
   </g>
@@ -42,21 +82,17 @@
 // concerns at their board positions (type + owner colour). Used by:
 //   - PointsEvent / score bullets — the followers that scored a feature (returned to
 //     supply, so this redraws their original positions)
-//   - MeepleDeployedEvent — the meeple that was just deployed
+//   - MeepleDeployedEvent — the meeple that was just deployed (a moved one also where it came from,
+//     `origin`: a faded grey ghost in a dashed ring)
+//   - a dragon move / a meeple it ate — every meeple eaten on that flight, `eaten`: a red cross
 import { mapState } from 'vuex'
-import groupBy from 'lodash/groupBy'
 import kebabCase from 'lodash/kebabCase'
 
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import { BASE_SIZE } from '@/constants/ui'
+import { CROWN_PATH, MEEPLE_SIZE, crownTransform, eventMeepleGroups } from '@/utils/event-meeples'
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
-
-// figures that stand on a tile corner, not inside a feature (see MeepleLayer.cornerMeeples)
-const CORNER_MEEPLES = ['Barn', 'Obelisk']
-
-// 3-peak crown in a 0..24 wide / 0..18 tall box, drawn above the meeple's head.
-const CROWN_PATH = 'M1 17 L1 5 L6.5 9.5 L12 1 L17.5 9.5 L23 5 L23 17 Z'
 
 export default {
   mixins: [LayerMixin],
@@ -65,7 +101,9 @@ export default {
     // each: { type, player, position, feature, location }
     meeples: { type: Array, required: true },
     // player indices that hold the majority (winners) — their meeples get a crown
-    winners: { type: Array, default: () => [] }
+    winners: { type: Array, default: () => [] },
+    // draw only the winners' crowns (the top-level pass, Board.vue)
+    crownsOnly: { type: Boolean, default: false }
   },
 
   data () {
@@ -73,7 +111,7 @@ export default {
       MEEPLES_SVG,
       CROWN_PATH,
       BASE_SIZE,
-      MEEPLE_SIZE: BASE_SIZE * 0.32
+      MEEPLE_SIZE
     }
   },
 
@@ -82,55 +120,24 @@ export default {
       rotate: state => state.board.rotate
     }),
 
-    // place the crown centred above the meeple's head (crown box is 24 wide / 18 tall)
+    // place the crown centred above the meeple's head (utils/event-meeples.js)
     crownTransform () {
-      const cw = this.MEEPLE_SIZE * 0.7
-      const s = cw / 24
-      const x = -12 * s
-      const y = -this.MEEPLE_SIZE / 2 - 18 * s - this.MEEPLE_SIZE * 0.08
-      return `translate(${x} ${y}) scale(${s})`
+      return crownTransform()
     },
 
     groups () {
-      const getGroupKey = ptr => `${ptr.position[0]},${ptr.position[1]},${ptr.feature}/${ptr.location}`
-      const groupped = groupBy(this.meeples, getGroupKey)
-      return Object.entries(groupped).map(([key, meeples]) => {
-        const sample = meeples[0]
-        const deployedOnFarm = sample.feature === 'Field'
-        // a barn or obelisk stands upright on the corner where four tiles meet — drawn there, as
-        // on the board (MeepleLayer's corner meeples), not lying on the field like a farmer
-        const corner = CORNER_MEEPLES.includes(sample.type)
-        let x = 0
-        let y = 0
-        return {
-          key,
-          corner,
-          position: sample.position,
-          feature: sample.feature,
-          location: sample.location,
-          meeples: meeples.map(m => {
-            const mapped = {
-              ...m,
-              x,
-              y,
-              winner: this.winners.includes(m.player),
-              // the board's corner-meeple sizes: an obelisk is drawn 1.5×
-              size: m.type === 'Obelisk' ? 1.5 : 1,
-              rotate90: !corner && (m.location === 'AS_ABBOT' ||
-                (deployedOnFarm && !['Shepherd', 'Pig', 'DecinskySneznik', 'Windmill'].includes(m.type)))
-            }
-            x += m.type === 'SmallFollower' ? BASE_SIZE * 0.1 : BASE_SIZE * 0.14
-            y += BASE_SIZE * 0.02
-            return mapped
-          })
-        }
-      })
+      return eventMeepleGroups(this.meeples, this.winners)
     }
   },
 
   methods: {
     svgMeepleId (meeple) {
       return kebabCase(meeple.type)
+    },
+
+    // where a group of meeples stands: a tile corner (barn, obelisk) or the feature point
+    groupTransform (group) {
+      return (group.corner ? this.transformPosition(group.position) : this.transformPoint(group)) + ' ' + this.rotateMeeple()
     },
 
     rotateMeeple () {
@@ -152,6 +159,35 @@ export default {
   // subtle pulse so the temporary event meeple reads as a highlight
   animation: event-meeple-pulse 1s ease-in-out infinite
 
+// the spot a moved meeple came from: grey, pulsing faintly, inside a slowly turning dashed ring
+.origin
+  .event-meeple
+    animation: origin-meeple-pulse 1.6s ease-in-out infinite
+    filter: grayscale(1)
+
+  .origin-ring
+    // the "where it was" line (docs/HIGHLIGHTING.md) — lighter on the dark theme
+    +theme using ($theme)
+      stroke: map-get($theme, 'past-outline-stroke')
+    transform-box: fill-box
+    transform-origin: center
+    animation: origin-ring-spin 6s linear infinite
+    pointer-events: none
+
+@keyframes origin-meeple-pulse
+  0%
+    opacity: 0.2
+  50%
+    opacity: 0.6
+  100%
+    opacity: 0.2
+
+@keyframes origin-ring-spin
+  from
+    transform: rotate(0deg)
+  to
+    transform: rotate(360deg)
+
 @keyframes event-meeple-pulse
   0%
     opacity: 0.45
@@ -160,8 +196,25 @@ export default {
   100%
     opacity: 0.45
 
+.eaten-mark line
+  stroke: #e0122f
+  stroke-width: 24
+  stroke-linecap: round
+  pointer-events: none
+
+// the crown's dark outline (drawn first, under the crown): 1.2 crown units outside its edge
+.majority-crown-halo
+  fill: none
+  stroke: rgba(40, 25, 0, 0.9)
+  stroke-width: 2.4
+  stroke-linejoin: miter
+  stroke-miterlimit: 10
+  pointer-events: none
+
 .majority-crown
   fill: #f1c40f
   stroke: #b8860b
   stroke-width: 0.6
+  // drawn on top of everything — it must not catch the mouse meant for the board under it
+  pointer-events: none
 </style>

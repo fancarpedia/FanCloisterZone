@@ -400,6 +400,8 @@ class Addons extends EventsBase {
       this.emitter.emit('change')
       resolve()
     })
+    // the installed add-on as the Settings list shows it (its icon, name, description, expansions)
+    return installedAddon && !installedAddon.error ? installedAddon : addon
   }
 
   async uninstall (addon) {

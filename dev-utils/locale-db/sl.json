@@ -9,6 +9,11 @@
     "value": "Ne",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "OK",
+    "source": "ai-claude"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Igraj na spletu na lokalnem dev strežniku",
@@ -185,8 +190,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "V redu — pogon se zdaj strinja: premaknite test iz disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "V redu — pogon se zdaj strinja: premakni test iz disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -209,9 +214,34 @@
     "value": "Znano neujemanje pogona: pogon tu še ne upošteva pravila",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Položena ni bila še nobena ploščica",
+    "source": "manual"
+  },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Ponovno naloži teste",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Korak nazaj v shranjeni igri",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Korak nazaj na polaganje ploščice",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Izberi položeno ploščico: igra se znova odpre z njo kot zadnjo potezo",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Korak nazaj na polaganje ploščice v shranjeni igri",
     "source": "manual"
   },
   "dev.switch-online-server-cancel": {
@@ -278,6 +308,21 @@
     "en": "Bards of Carcassonne",
     "value": "Bardi iz Carcassonna",
     "source": "manual"
+  },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Postavitev ploščice z lutnjo ti omogoča, da postaviš noto na cesto, mesto ali polje. Dokončano območje prinese bonus za svojo noto; nedokončano z noto ne prinese točk.",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Ribje koče",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Naredite reko dragocenejšo. Človečka lahko postavite tudi v kočo za kajenje rib kot poissonnierja (francoski izraz za osebo, katere delo je priprava rib) in dosežete dodatne točke.",
+    "source": "ai-claude"
   },
   "expansion.kingdoms": {
     "en": "Kingdoms",
@@ -489,6 +534,11 @@
     "value": "Mesto prinese 2 točki za vsako ploščico in vsak grb. Nedokončano mesto ob koncu igre prinese le 1 točko za ploščico in za grb.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Elementi",
+    "source": "ai-claude"
+  },
   "game-setup.rules.info-tiles-count": {
     "en": "Tiles in the game: {count} of {total}",
     "value": "Ploščic v igri: {count} od {total}",
@@ -499,10 +549,20 @@
     "value": "Ploščice s tem elementom",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mehanike",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Polaganje ploščice s kraterjem povzroči udar meteorita: met kocke odloči, kako daleč seže eksplozija, in vsi človečki ter nevtralne figure na zadetih ploščicah so odstranjeni s plošče.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modifikatorji",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -618,6 +678,16 @@
     "en": "Over time",
     "value": "Prekoračen čas",
     "source": "manual"
+  },
+  "game-setup.timer.ran-out-of-time": {
+    "en": "Ran out of time",
+    "value": "Zmanjkalo časa",
+    "source": "ai-claude"
+  },
+  "game-setup.timer.ran-out-order": {
+    "en": "Ran out of time: no. {order}",
+    "value": "Zmanjkalo časa: št. {order}",
+    "source": "ai-claude"
   },
   "game-setup.timer.start-short": {
     "en": "Game start",
@@ -804,6 +874,21 @@
     "value": "Odkupnina plačana",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Postavi žeton kraljevega privilegija s polja {place} točkovne lestvice s hrbtno stranjo navzgor ob ploščice",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Igralec mora postaviti žeton kraljevega privilegija",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Ta ploščica obrne žeton kraljevega privilegija.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Izberi, katera značilnost se točkuje prva",
@@ -824,9 +909,19 @@
     "value": "Vzrok: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "točkovanje nasprotnika brez tebe",
+    "source": "ai-claude"
+  },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "točkovana značilnost z vozom",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "figura, premaknjena sem",
+    "en": "{figure} moving here",
+    "value": "{figure} se premika sem",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -989,6 +1084,26 @@
     "value": "Vnaprejšnje jemanje",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Kraljevi privilegiji",
+    "source": "manual"
+  },
+  "game.element.small-follower": {
+    "en": "Standard Meeple",
+    "value": "Navadni Človeček",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2. poteza: z graditeljem je razširil območje",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2. poteza: zmaj vstopi v igro na vulkanskem jezeru",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Prejel je človečka",
@@ -1034,6 +1149,36 @@
     "value": "Opazujejo",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Kupec: {player}, plačilo za {bidder}: 0 točk | Kupec: {player}, plačilo za {bidder}: {points} točka | Kupec: {player}, plačilo za {bidder}: {points} točki | Kupec: {player}, plačilo za {bidder}: {points} točke | Kupec: {player}, plačilo za {bidder}: {points} točk",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Kupec: {player}, za 0 točk | Kupec: {player}, za {points} točko | Kupec: {player}, za {points} točki | Kupec: {player}, za {points} točke | Kupec: {player}, za {points} točk",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Izbira: {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "Zadnja ploščica, brezplačno za {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Prodajalec: {player}, kupec: {bidder}, za 0 točk | Prodajalec: {player}, kupec: {bidder}, za {points} točko | Prodajalec: {player}, kupec: {bidder}, za {points} točki | Prodajalec: {player}, kupec: {bidder}, za {points} točke | Prodajalec: {player}, kupec: {bidder}, za {points} točk",
+    "source": "ai-claude"
+  },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Človeček postavljen v mesto Carcassonne – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Spremenil {player}",
@@ -1044,9 +1189,49 @@
     "value": "Postavil {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Postavil {player} skozi čarobni portal",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Nikamor na plošči je ni mogoče postaviti, zato je bila izvlečena druga ploščica",
+    "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Kovaško okrožje",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Grajsko okrožje",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Katedralno okrožje",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Tržno okrožje",
+    "source": "ai-claude"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Figure, pojedene na poti",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "Na poti ni pojedel ničesar",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Pojedel: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -1054,20 +1239,55 @@
     "value": "Vsak igralec je dobil nazaj svojega človečka",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Položen na ploščico ob zlatem rudniku",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Iz 0 ploščic | Iz {count} ploščice | Iz {count} ploščic | Iz {count} ploščic | Iz {count} ploščic",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Iz 0 ploščic | Iz 1 ploščice | Iz {count} ploščic | Iz {count} ploščic | Iz {count} ploščic",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Za največje dokončano mesto: 0 ploščic | Za največje dokončano mesto: 1 ploščica | Za največje dokončano mesto: {count} ploščici | Za največje dokončano mesto: {count} ploščice | Za največje dokončano mesto: {count} ploščic",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Premaknil {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Premaknjen iz mesta Carcassonne – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Položil {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Prejel {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, igralec {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Za najdaljšo dokončano cesto: 0 ploščic | Za najdaljšo dokončano cesto: 1 ploščica | Za najdaljšo dokončano cesto: {count} ploščici | Za najdaljšo dokončano cesto: {count} ploščice | Za najdaljšo dokončano cesto: {count} ploščic",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1078,6 +1298,26 @@
     "en": "Barn placed on its field",
     "value": "Skedenj postavljen na njegovo polje",
     "source": "manual"
+  },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Vzeto igralcu {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "Skozi čarobni portal",
+    "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Dražba na bazarju",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Izbrana ploščica z bazarja",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1092,6 +1332,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Zavržena",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Druga poteza po zaslugi graditelja",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Druga poteza po zaslugi vulkanskega jezera",
     "source": "manual"
   },
   "game.placement.title.exchanged": {
@@ -1129,6 +1379,11 @@
     "value": "{figure} razkrit in točkovan",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Točkovanje opata",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Ploščica položena",
@@ -1142,6 +1397,11 @@
   "game.ransom.can": {
     "en": "Buy back for 3 points",
     "value": "Odkupi za 3 točke",
+    "source": "manual"
+  },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Najprej izberi, kateri od tvojih človečkov se zamenja za ujetega",
     "source": "manual"
   },
   "game.ransom.not-enough-points": {
@@ -1268,6 +1528,46 @@
     "en": "payment",
     "value": "plačilo",
     "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "pas v obe smeri",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "pas v eno smer",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "kot",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "križ",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "žeton postavljen",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "kvadrant",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "celotna plošča",
+    "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "Po skupnih mehanikah",
+    "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",
@@ -1534,6 +1834,21 @@
     "value": "Dobrodošli, {name}",
     "source": "manual"
   },
+  "index.update.installer-error": {
+    "en": "Installer error",
+    "value": "Napaka namestitvenega programa",
+    "source": "ai-claude"
+  },
+  "index.update.no-download-url": {
+    "en": "No download address is known for this version.",
+    "value": "Za to različico ni znan naslov za prenos.",
+    "source": "ai-claude"
+  },
+  "index.update.no-downloaded-file": {
+    "en": "The downloaded installer was not found.",
+    "value": "Prenesenega namestitvenega programa ni mogoče najti.",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Ustvari Igro",
@@ -1674,6 +1989,11 @@
     "value": "Tvoja roka",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Ni nameščenih dodatkov | Nameščen {count} dodatek | Nameščena {count} dodatka | Nameščeni {count} dodatki | Nameščenih {count} dodatkov",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "Dodatek zahteva FanCloisterZone {version} ali novejši",
@@ -1688,6 +2008,11 @@
     "en": "Downloading classic artwork",
     "value": "Prenašanje klasične grafike",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "Nameščanje {file}…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",
@@ -1715,9 +2040,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
-    "value": "Prikaži tablo za točkovanje na dnu igre",
-    "source": "manual"
+    "en": "Show scoring board at the bottom of the game",
+    "value": "Prikaži točkovno lestvico na dnu igre",
+    "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",

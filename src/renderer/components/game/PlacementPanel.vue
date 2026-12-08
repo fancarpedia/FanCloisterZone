@@ -3,6 +3,8 @@
     <div class="expr-title">
       <div>{{ title }}</div>
       <div v-if="subtitle" class="sub">{{ subtitle }}</div>
+      <!-- an extra line under the subtitle (e.g. deployed into the City of Carcassonne) -->
+      <div v-if="expr.noteText || expr.noteKey" class="sub">{{ expr.noteText || $t(expr.noteKey) }}</div>
     </div>
     <div class="expr-row">
       <!-- the cause first … -->
@@ -55,10 +57,25 @@
           :rotation="expr.tile.rotation"
           :size="tileSize"
         />
-        <!-- a tower piece as the action panel shows it (TowerPieceItem.vue), not the icon -->
+        <!-- a tower piece as the action panel shows it (TowerPieceItem.vue), not the icon; else the
+             token, in the colour of tokenPlayer (whose token it is: a tunnel token's colour) -->
         <img v-else-if="towerPieceImage" :src="towerPieceImage" class="tower-piece-image">
-        <TokenImage v-else-if="expr.token" :token="expr.token" :height="40" />
+        <TokenImage v-else-if="expr.token" :token="expr.token" :player="tokenPlayer" :height="40" />
       </div>
+      <!-- … the meeples it ate on the way (a dragon move), crossed out -->
+      <template v-if="expr.eaten && expr.eaten.length">
+        <v-icon class="because">fas fa-arrow-right</v-icon>
+        <div class="eaten">
+          <EatenMeeple v-for="(m, i) in expr.eaten" :key="i" :type="m.type" :player="m.player" />
+        </div>
+      </template>
+      <!-- … and what it led to (the tile of the Builder's second turn part) -->
+      <template v-if="thenTile">
+        <v-icon class="because">fas fa-arrow-right</v-icon>
+        <div class="then">
+          <StandaloneTileImage :tile-id="thenTile.id" :rotation="thenTile.rotation" :size="tileSize" />
+        </div>
+      </template>
     </div>
   </section>
 </template>
@@ -71,11 +88,12 @@
 // Like DiceRollPanel / ReturnedMeeplePanel: set through board/placementPanel, cleared on click/leave.
 import { mapGetters } from 'vuex'
 
+import EatenMeeple from '@/components/game/EatenMeeple'
 import Meeple from '@/components/game/Meeple'
 import NeutralFigure from '@/components/game/NeutralFigure'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 import TokenImage from '@/components/game/TokenImage'
-import { causeTitle } from '@/utils/placement-cause'
+import { causeTitle, figureName } from '@/utils/placement-cause'
 
 // figure ids are "<kind>.<n>"; the sprite / locale names differ for the big top
 // tower pieces drawn as in the action panel (TowerPieceItem.vue)
@@ -87,7 +105,6 @@ const TOWER_PIECE_IMAGES = {
 
 const figureKind = id => (id || '').split('.')[0]
 const SYMBOL = { bigtop: 'big-top' }
-const ELEMENT_KEY = { bigtop: 'big-top' }
 
 // tokens whose engine name does not lead to their game name on its own
 const TOKEN_KEYS = {
@@ -131,6 +148,7 @@ const SOURCE_IMAGES = {
 
 export default {
   components: {
+    EatenMeeple,
     Meeple,
     NeutralFigure,
     StandaloneTileImage,
@@ -139,9 +157,17 @@ export default {
 
   props: {
     // { kind: 'placed'|'moved'|'removed', figure?|meeple?|tile?|token?, player?, to?, cause,
-    //   byPlayer?, titleKey?, byKey?, subtitleKey? } — titleKey / byKey override the generic title
+    //   byPlayer?, titleKey?, byKey?, subtitleKey?, viaTile? } — viaTile: the position of a tile the
+    //   figure went through (the Magic Portal), drawn before it; thenTile: a tile that followed
+    //   from it (the Builder's second-part tile), drawn after it — its board position, or
+    //   { id, rotation } for a tile not placed yet; eaten: [{ type, player }] — the meeples a
+    //   dragon ate on its move, drawn crossed out after it — titleKey / byKey override the generic title
     //   and the "… by <player>" line (a placed tile, a castle); subtitleKey is a fixed second line
-    //   (a discarded tile: why)
+    //   (a discarded tile: why); subtitleText is a second line already worded by the event
+    //   (a bazaar auction result); noteKey / noteText is an extra line under it (a City of
+    //   Carcassonne deployment, with its district); triggerMeeple: { type, player } — the meeple
+    //   whose deployment led to it (the Count moving after a City of Carcassonne deployment), drawn
+    //   before the figure
     expr: { type: Object, required: true }
   },
 
@@ -150,6 +176,12 @@ export default {
       colorCssClass: 'game/colorCssClass',
       tileOn: 'game/tileOn'
     }),
+
+    // whose token it is: expr.tokenPlayer, else the player named by the panel (null when none)
+    tokenPlayer () {
+      const p = this.expr.tokenPlayer !== undefined ? this.expr.tokenPlayer : this.expr.player
+      return typeof p === 'number' ? p : null
+    },
 
     // the action panel's tower piece artwork for a placed tower piece, else null
     towerPieceImage () {
@@ -162,11 +194,7 @@ export default {
 
     subjectName () {
       const { figure, meeple, token } = this.expr
-      if (figure) {
-        const kind = figureKind(figure)
-        const key = 'game.element.' + (ELEMENT_KEY[kind] || kind)
-        return this.$te(key) ? this.$t(key) : kind
-      }
+      if (figure) return figureName(figure, this)
       // tokens with a name of their own (tower pieces, little buildings, tunnels, …)
       if (token && TOKEN_KEYS[token] && this.$te(TOKEN_KEYS[token])) return this.$t(TOKEN_KEYS[token])
       if (token && /^BIGTOP_/.test(token) && this.$te('game.element.animal-token')) return this.$t('game.element.animal-token')
@@ -194,6 +222,8 @@ export default {
     },
 
     subtitle () {
+      // a line the event has already worded (a bazaar auction: who paid whom, how much)
+      if (this.expr.subtitleText) return this.expr.subtitleText
       // a fixed explanation line (e.g. why a tile was discarded)
       if (this.expr.subtitleKey) return this.$t(this.expr.subtitleKey)
       if (this.expr.cause) return causeTitle(this.expr.cause, this)
@@ -233,16 +263,34 @@ export default {
     // to draw the figure standing beside it
     besideMeeple () {
       const c = this.expr.cause
+      if (this.expr.triggerMeeple) return null // drawn as the cause instead (causeVisual)
       if (!this.expr.figure || !c || c.type !== 'meeple-deployed' || !c.meeple) return null
       return { type: c.meeple.type, player: c.meeple.player }
     },
 
+    // the tile drawn after the figure (expr.thenTile): a position → the tile as it lies on the
+    // board; a { id, rotation } → that tile as it is (one not placed yet, e.g. still on turn)
+    thenTile () {
+      const t = this.expr.thenTile
+      if (!t) return null
+      return Array.isArray(t) ? this.tileOn(t) || null : t
+    },
+
     // the cause drawn next to the figure, when it is something on the board
     causeVisual () {
+      // deployed through a tile (the Magic Portal): that tile, while the subtitle still tells who
+      if (this.expr.viaTile) {
+        const tile = this.tileOn(this.expr.viaTile)
+        if (tile) return { tile }
+      }
       // a return source drawn as its tile artwork (Princess, Robber's Son, Festival)
       if (!this.expr.cause && this.expr.source && SOURCE_IMAGES[this.expr.source]) {
         // the tower that captured a follower: the same size as a placed tower piece here
         return { image: SOURCE_IMAGES[this.expr.source], towerPiece: this.expr.source === 'TOWER' }
+      }
+      // the meeple whose deployment moved the figure (the Count after a City of Carcassonne deployment)
+      if (this.expr.triggerMeeple) {
+        return { meeple: this.expr.triggerMeeple.type, player: this.expr.triggerMeeple.player }
       }
       const c = this.expr.cause
       if (!c) return null
@@ -307,6 +355,10 @@ svg.meeple, svg.neutral
   height: 40px
 
 // prison bars over a captured follower (PlayerPanel.vue look), on the 40px meeple
+.eaten
+  display: flex
+  gap: 4px
+
 .subject
   position: relative
 

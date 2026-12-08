@@ -1,4 +1,3 @@
-
 import { ipcMain } from 'electron'
 import { WebSocketServer } from 'ws'
 
@@ -319,8 +318,15 @@ class GameServer {
     // auto assign slots with matching clientId
     const assignedSlots = []
     this.game.slots.forEach(slot => {
-      if (slot.clientId === ws.clientId && !slot.sessionId) {
+      if (slot.sessionId) return
+      if (slot.clientId === ws.clientId) {
         slot.sessionId = ws.sessionId
+        assignedSlots.push(slot)
+      } else if (slot.ai && this.status !== 'new' && ws.clientId === this.game.owner) {
+        // a loaded save's AI seat saved by another client (an online game, another computer): the
+        // one who opened the save runs it — it stays an AI seat, nobody has to take it by hand
+        slot.sessionId = ws.sessionId
+        slot.clientId = ws.clientId
         assignedSlots.push(slot)
       }
     })
@@ -368,7 +374,9 @@ class GameServer {
   }
 
   async handleUpdateGameSetup (ws, { payload: { gameId, setup } }) {
-    if (this.status === 'started') {
+    // once started, the setup changes only by the starting configuration the engine turned for the
+    // new game (game/keepRotatedStart in the renderer): marked startRotated
+    if (this.status === 'started' && !(setup && setup.startRotated)) {
       this.send(ws, { type: 'ERR', code: 'illegal-game-state', message: 'Game is already started' })
       return
     }
@@ -414,7 +422,8 @@ class GameServer {
     }
     slot.sessionId = ws.sessionId
     slot.clientId = ws.clientId
-    slot.ai = false
+    // a new game: the seat is a human one (set above); a loaded save keeps the seat as it was saved
+    // — an AI seat taken over from another client stays the AI's
     this.broadcast({
       type: 'SLOT',
       payload: { ...slot, gameId: this.game.gameId }

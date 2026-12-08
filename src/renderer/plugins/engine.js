@@ -26,6 +26,12 @@ class BaseEngine {
       this.failed = error
     }
     this._rejectPending(this.failed)
+    // writes still waiting for their callback (a socket that never connected may never call it)
+    if (this.pendingWrites) {
+      const rejects = [...this.pendingWrites]
+      this.pendingWrites.clear()
+      rejects.forEach(reject => reject(this.failed))
+    }
     if (notify && this.errHandler) {
       this.errHandler(this.failed.message)
     }
@@ -209,6 +215,9 @@ class SocketEngine extends BaseEngine {
     this.onMessage = null
     this.bulkMode = false
     this.failed = null
+    // rejects of the writes not yet confirmed — _fail rejects them all, so a write to a socket that
+    // never connects fails instead of hanging the game start forever
+    this.pendingWrites = new Set()
 
     let stdoutData = []
 
@@ -274,7 +283,9 @@ class SocketEngine extends BaseEngine {
         reject(this.failed)
         return
       }
+      this.pendingWrites.add(reject)
       this.socket.write(cmd + '\n', 'utf-8', err => {
+        this.pendingWrites.delete(reject)
         if (err) reject(err)
         else resolve()
       })
@@ -331,6 +342,30 @@ export default ({ app }, inject) => {
         return { port: parseInt(m[2]), host: m[1] }
       }
       return null
+    },
+
+    // With a remote engine (settings.enginePath = host:port): is it listening? null when it is (or
+    // the engine is local), otherwise why not. Checked before a game starts, so a game is never
+    // started on the server with no engine to play it.
+    probe (timeoutMs = 3000) {
+      const remote = this.isRemote()
+      if (!remote) return Promise.resolve(null)
+      const where = `${remote.host}:${remote.port}`
+      return new Promise(resolve => {
+        const socket = require('net').Socket()
+        let done = false
+        const finish = error => {
+          if (done) return
+          done = true
+          clearTimeout(timer)
+          socket.destroy()
+          resolve(error)
+        }
+        const timer = setTimeout(() => finish(`Remote engine ${where} does not answer`), timeoutMs)
+        socket.once('connect', () => finish(null))
+        socket.once('error', err => finish(`Remote engine ${where} is not running (${err.code || err.message})`))
+        socket.connect(remote.port, remote.host)
+      })
     },
 
     spawn ({ loggingEnabled }) {

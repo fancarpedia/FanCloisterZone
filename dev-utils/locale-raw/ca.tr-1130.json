@@ -1,8 +1,0 @@
-{
-  "button.yes": "Sí",
-  "game.feature.waterfall": "Corrent del riu",
-  "game.resign.resign": "Abandonar",
-  "game-setup.open-game.not-ready": "No preparat",
-  "game-setup.rules.waterfall-description": "Les cascades donen direcció als rius: l'aigua flueix de les fonts als llacs, i cada bifurcació del riu necessita un riu que hi entri i un que en surti. Les peces només es poden col·locar on l'aigua encara pot fluir.",
-  "game-setup.rules.waterfall-disabled": "A la partida no hi ha peces amb cascada (un riu amb direcció de corrent)."
-}

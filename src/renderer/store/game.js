@@ -16,7 +16,8 @@ import Location from '@/models/Location'
 import { randomId } from '@/utils/random'
 import { getAppVersion } from '@/utils/version'
 import { isSameFeature, generateSaveContent } from '@/utils/gameUtils'
-import { verifyScenario, describeActionItem, rejectionText } from '@/utils/testing'
+import { verifyScenario, describeActionItem, rejectionText, describePrisoners, describeMeeplePointers } from '@/utils/testing'
+import { ransomStatusOf, capturedOf } from '@/utils/ransom'
 import { getDefaultRules } from '@/models/rules'
 import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupUtils'
 
@@ -82,20 +83,42 @@ export const activeTimer = setup => (setup?.options?.timerOff ? null : setup?.ti
 export const remainingTimeSec = (timer, turns, clockMs) =>
   timer.initial + timer.turn * turns - clockMs / 1000
 
+// Losing on time counts only in tournament mode (game option puristTiles, see store/index.js
+// tournamentMode). In a standard game running out of time decides nothing: the result only tells
+// who ran out first, second, … (timeOuts) and how far over the limit each player went.
+export const lostOnTimeCounts = setup => !!setup?.options?.puristTiles
+
+// The player who lost on time (tournament mode only): the first whose time ran out, or null
+export const lostOnTimePlayer = state =>
+  lostOnTimeCounts(state.setup) && state.timedOut !== null && state.timedOut !== undefined ? state.timedOut : null
+
+// Seconds over the time limit of each player in a finished game ({ index: sec }, only players who
+// went over): at the end of the game, or — for one who ran out on the way and was back within the
+// limit by the end (turn bonuses) — how far over they were when they ran out. In tournament mode
+// the player who lost on time shows the moment they ran out (later bonuses do not undo it).
+export const overTimeSec = (state, index) => {
+  const timer = activeTimer(state.setup)
+  if (!timer || !state.clock) return null
+  const ranOut = (state.timeOuts || []).find(t => t.player === index)
+  if (index === lostOnTimePlayer(state) && state.timedOutSec !== null && state.timedOutSec !== undefined) {
+    return Math.max(1, Math.round(-state.timedOutSec))
+  }
+  const turns = (state.history || []).reduce((n, h) => n + (h.player === index ? 1 : 0), 0)
+  const left = Math.round(remainingTimeSec(timer, turns, state.clock[index] || 0))
+  if (left < 0) return -left
+  return ranOut ? Math.max(1, Math.round(-ranOut.sec)) : null
+}
+
 // The final order of a finished standard game, as the result panel ranks it: one entry per player,
 // best first — seat, name, client id, points, position (ties share it), whether they lost on time
 // (the first to run out, placed last whatever their points) and how many seconds over the time limit
 // they were (null within it; for the player who lost on time, when they ran out)
 export const finalResults = (state, ranks) => {
-  const timer = activeTimer(state.setup)
-  const overTime = index => {
-    if (!timer || !state.clock) return null
-    if (index === state.timedOut && state.timedOutSec !== null && state.timedOutSec !== undefined) {
-      return Math.max(1, Math.round(-state.timedOutSec))
-    }
-    const turns = (state.history || []).reduce((n, h) => n + (h.player === index ? 1 : 0), 0)
-    const left = Math.round(remainingTimeSec(timer, turns, state.clock[index] || 0))
-    return left < 0 ? -left : null
+  const overTime = index => overTimeSec(state, index)
+  // 1 for the first player to run out of time, 2 for the second, …; null for one who never did
+  const ranOutOfTime = index => {
+    const i = (state.timeOuts || []).findIndex(t => t.player === index)
+    return i < 0 ? null : i + 1
   }
   const results = []
   ;(ranks || []).forEach(r => r.players.forEach(p => results.push({
@@ -107,7 +130,8 @@ export const finalResults = (state, ranks) => {
     points: p.points,
     position: r.rank,
     lostOnTime: !!r.timedOut,
-    overTime: overTime(p.index)
+    overTime: overTime(p.index),
+    ranOutOfTime: ranOutOfTime(p.index)
   })))
   return results
 }
@@ -166,13 +190,18 @@ export const computeClock = (playersCount, messages, timer = null) => {
   let prevClock = 0
   let timedOut = null
   let timedOutSec = null
+  // every player whose time ran out, in the order it happened: [{ player, sec }]
+  const timeOuts = []
   messages.forEach(({ clock, player }) => {
     clocks[active] += clock - prevClock
-    if (timer && timedOut === null) {
+    if (timer && !timeOuts.some(t => t.player === active)) {
       const left = remainingTimeSec(timer, turns[active], clocks[active])
       if (left <= -TIMEOUT_GRACE_SEC) {
-        timedOut = active
-        timedOutSec = left
+        timeOuts.push({ player: active, sec: left })
+        if (timedOut === null) {
+          timedOut = active
+          timedOutSec = left
+        }
       }
     }
     if (player !== active && player !== undefined && player !== null) {
@@ -181,7 +210,7 @@ export const computeClock = (playersCount, messages, timer = null) => {
     active = player
     prevClock = clock
   })
-  return { clocks, timedOut, timedOutSec }
+  return { clocks, timedOut, timedOutSec, timeOuts }
 }
 
 const applySetup = (state, value, vm) => {
@@ -228,6 +257,10 @@ export const state = () => ({
   timedOut: null,
   // that player's time left (seconds, negative) when it happened — what the final stats show for them
   timedOutSec: null,
+  // every player whose time ran out, in the order it happened: [{ player, sec }] (sec: time left
+  // then, negative). The first is timedOut. Only tournament mode makes that player lose on time
+  // (lostOnTimeCounts); a standard game just reports the order.
+  timeOuts: [],
   // an online game ended by a resignation (server GAME_RESIGNED): { clientId, name, seats, results,
   // mine } — `seats` the resigning client's human seats (not its AI players), `mine` this client
   resignation: null,
@@ -256,6 +289,8 @@ export const state = () => ({
   tileRotation: null,
   initialRandom: null,
   gameMessages: null,
+  // dev "Step Back to Tile Placement in Save": the action panel lists the placed tiles to pick from
+  stepBackPicker: false,
   gameAnnotations: {},
   testScenario: null,
   testScenarioResult: null,
@@ -264,6 +299,10 @@ export const state = () => ({
 })
 
 export const mutations = {
+  stepBackPicker (state, value) {
+    state.stepBackPicker = !!value
+  },
+
   clear (state) {
     state.tileRotation = null
     state.id = null
@@ -282,6 +321,7 @@ export const mutations = {
     state.clock = null
     state.timedOut = null
     state.timedOutSec = null
+    state.timeOuts = []
     state.resignation = null
     state.lastMessageClock = null
     state.lastMessageClockLocal = null
@@ -300,6 +340,7 @@ export const mutations = {
     state.undo = false
     state.initialRandom = null
     state.gameMessages = null
+    state.stepBackPicker = false
     state.gameAnnotations = {}
     state.testScenario = null
     state.testScenarioResult = null
@@ -410,22 +451,26 @@ export const mutations = {
   },
 
   timedOut (state, value) {
-    // { player, sec } (or null)
+    // { player, sec, timeOuts } (or null)
     state.timedOut = value ? value.player : null
     state.timedOutSec = value ? value.sec : null
+    state.timeOuts = value && value.timeOuts ? value.timeOuts : (value ? [{ player: value.player, sec: value.sec }] : [])
   },
 
   updateClock (state, { player, clock, shiftLocal = 0 }) {
     if (player !== null && player !== undefined) {
       Vue.set(state.clock, player, state.clock[player] + clock - state.lastMessageClock)
-      // the first player to run out of time is remembered (see timedOut)
+      // every player who runs out of time is remembered, in order; the first one is timedOut
       const timer = activeTimer(state.setup)
-      if (timer && state.timedOut === null) {
+      if (timer && !(state.timeOuts || []).some(t => t.player === player)) {
         const turns = (state.history || []).reduce((n, h) => n + (h.player === player ? 1 : 0), 0)
         const left = remainingTimeSec(timer, turns, state.clock[player])
         if (left <= -TIMEOUT_GRACE_SEC) {
-          state.timedOut = player
-          state.timedOutSec = left
+          state.timeOuts = [...(state.timeOuts || []), { player, sec: left }]
+          if (state.timedOut === null) {
+            state.timedOut = player
+            state.timedOutSec = left
+          }
         }
       }
     }
@@ -492,6 +537,23 @@ export const mutations = {
 }
 
 export const getters = {
+  // Dev "Step Back to Tile Placement in Save": every tile placement recorded in the game history,
+  // newest first, with the index of its message — picking one keeps the history up to and
+  // including that message. Read from the moves themselves (PLACE_TILE, PLACE_PREDRAWN), so no
+  // engine help is needed to tell which message placed which tile.
+  placedTileMessages: state => (state.gameMessages || [])
+    .map((msg, index) => ({ msg, index }))
+    .filter(({ msg }) => msg && (msg.type === 'PLACE_TILE' || msg.type === 'PLACE_PREDRAWN') &&
+      msg.payload && msg.payload.tileId && msg.payload.position)
+    .map(({ msg, index }) => ({
+      index,
+      tileId: msg.payload.tileId,
+      position: msg.payload.position,
+      rotation: parseInt(String(msg.payload.rotation || 'R0').slice(1), 10) || 0,
+      player: msg.player
+    }))
+    .reverse(),
+
   // Turn-based proposal (game option turnBasedProposal: { status: 'open' | 'accepted' | 'declined',
   // clientId, name, accepted: [clientIds], declinedBy }), or null
   turnBasedProposal: state => state.setup?.options?.turnBasedProposal || null,
@@ -500,7 +562,8 @@ export const getters = {
   // propose turn-based play (not while a proposal is open, nor once somebody lost on time)
   canProposeTurnBased: (state, getters, rootState) => {
     if (!state.id || !state.key || state.gameMessages === null) return false
-    if (state.resignation || state.phase === 'GameOverPhase' || state.timedOut !== null) return false
+    // (tournament mode: not once somebody lost on time; a standard game is not decided by the clock)
+    if (state.resignation || state.phase === 'GameOverPhase' || lostOnTimePlayer(state) !== null) return false
     if (!activeTimer(state.setup)) return false
     if (getters.turnBasedProposal?.status === 'open') return false
     const me = rootState.settings?.clientId
@@ -530,6 +593,10 @@ export const getters = {
       return ''
     }
     const fillCss = inactive ? 'color-inactive-fill' : 'color-fill'
+    // no known owner (a token drawn without its player): the plain token, no colour
+    if (typeof player !== 'number' || !state.players || !state.players[player]) {
+      return 'tunnel'
+    }
     if (letter === 'A') {
       const { slot } = state.players[player]
       return `color-${slot} ${fillCss} color-overlay tunnel`
@@ -571,22 +638,15 @@ export const getters = {
     return state.players[playerIdx].meeples[meepleType][1]
   },
 
-  // Can `player` buy one of their captured followers back right now, and if not, why? Mirrors the
-  // engine's PayRansom: only on that player's own action, once a turn, for 3 points.
-  //   'can'               — a click pays the ransom
-  //   'not-enough-points' — their action, but fewer than 3 points (until scoring brings more)
-  //   'already-paid'      — their action, but a follower was already bought back this turn
-  //   'not-their-action'  — someone else's action, or a seat not played in this window
+  // Can `player` buy one of their captured followers back right now, and if not, why? The rules
+  // part is ransomStatusOf (utils/ransom.js, shared with the Test Runner's RansomAssert); only the
+  // seat check is added here: a seat not played in this window is 'not-their-action' too.
   ransomStatus: (state, getters, rootState) => player => {
-    if (state.action === null || state.action.player !== player || !state.history.length) {
+    const status = ransomStatusOf(state, player)
+    if (status !== 'not-their-action' && state.players[player].sessionId !== rootState.networking.sessionId) {
       return 'not-their-action'
     }
-    if (state.players[player].sessionId !== rootState.networking.sessionId) {
-      return 'not-their-action'
-    }
-    if (state.flags.ransomPaid) return 'already-paid'
-    if (state.players[player].points < 3) return 'not-enough-points'
-    return 'can'
+    return status
   },
 
   canPayRansom: (state, getters) => player => getters.ransomStatus(player) === 'can',
@@ -663,11 +723,13 @@ export const getters = {
     return !!state.tileRotation && getters.isUndoAllowed
   },
 
-  // ranks by points; the player who ran out of time first is not ranked by points but placed
-  // last ({ timedOut: true }), whatever their points or their clock at the end
+  // ranks by points; in tournament mode the player who ran out of time first is not ranked by
+  // points but placed last ({ timedOut: true }), whatever their points or their clock at the end.
+  // A standard game ranks everybody by points (who ran out of time is only reported: timeOuts).
   ranks (state) {
     const all = state.players.map((p, index) => ({ ...p, index }))
-    const lostOnTime = state.timedOut === null || state.timedOut === undefined ? null : all[state.timedOut]
+    const lost = lostOnTimePlayer(state)
+    const lostOnTime = lost === null ? null : all[lost]
     const playersWithIndex = lostOnTime ? all.filter(p => p.index !== lostOnTime.index) : all
     const groups = groupBy(playersWithIndex, 'points')
     const points = Object.keys(groups).map(p => parseInt(p))
@@ -747,6 +809,25 @@ export const actions = {
     return dispatch('load', { saved: content, forceLocal: online })
   },
 
+  // Dev: like stepBack, but back to a chosen message — the history is kept up to and including
+  // message `index` (the tile placement picked in the action panel), so that move is the last one
+  // of the reloaded game. Opened the same way as stepBack.
+  async stepBackTo ({ state, commit, dispatch, rootState }, index) {
+    commit('stepBackPicker', false)
+    if (!state.id || !state.gameMessages || index < 0 || index >= state.gameMessages.length) return
+    const online = rootState.networking.connectionType === 'online'
+    const content = generateSaveContent(state, false)
+    content.replay = content.replay.slice(0, index + 1)
+    const last = content.replay[content.replay.length - 1]
+    content.clock = last && last.clock ? last.clock : 0
+    console.log(`%c dev %c step back to message ${index + 1}: ${state.gameMessages.length} -> ${content.replay.length} messages`, 'color: #888', '')
+    if (online && this._vm.$windows && this._vm.$windows.openGame({ kind: 'load', payload: { saved: content, forceLocal: true } }, { force: true })) {
+      return
+    }
+    await dispatch('close', { redirect: false })
+    return dispatch('load', { saved: content, forceLocal: online })
+  },
+
   async savescenario ({ state, commit, dispatch }, { endGame = false } = {}) {
     return new Promise(async (resolve, reject) => { /* eslint no-async-promise-executor: 0 */
       let { filePath } = await ipcRenderer.invoke('dialog.showSaveDialog', {
@@ -806,6 +887,10 @@ export const actions = {
 			    content.test.assertions.push(`${playerNameBySlot[p.slot]} has TUNNEL_B token with count ${p.tokens.TUNNEL_B?.count ?? 0}.`)
 			    content.test.assertions.push(`${playerNameBySlot[p.slot]} has TUNNEL_C token with count ${p.tokens.TUNNEL_C?.count ?? 0}.`)
 			  }
+              // Tower: the prisoners this player holds (shown in their aside panel)
+              if (Array.isArray(p.captured)) {
+                content.test.assertions.push(`${playerNameBySlot[p.slot]} holds prisoners: ${describePrisoners(p.captured)}`)
+              }
 			}
           }
 		  let gamePhase = gameState.phase
@@ -833,9 +918,24 @@ export const actions = {
             // action is present that should NOT be (see AvailableActionsAssert). The per-action
             // `... options:` lines below stay — they check WHERE each one may be used.
             content.test.assertions.push(`Available actions: ${gameState.action.items.map(describeActionItem).join('; ') || 'none'}`)
+            // Tower: may the player on action buy a captured follower back (the aside's ransom
+            // click)? Only written when they have a follower in someone's prison.
+            const actionPlayer = gameState.action.player
+            if (actionPlayer != null && content.players[actionPlayer] && capturedOf(gameState, actionPlayer).length) {
+              const status = ransomStatusOf(gameState, actionPlayer)
+              const name = content.players[actionPlayer].name
+              content.test.assertions.push(status === 'can' ? `Ransom: ${name} can pay` : `Ransom: ${name} cannot pay (${status})`)
+            }
             for (const i of gameState.action.items) {
               let options = []
               switch(i.type) {
+                case 'MoveFairyNextTo':
+                  // Fairy / Black Fairy: which meeples it may go next to (followers only)
+                  content.test.assertions.push(`MoveFairyNextTo ${i.figureId} options: ${describeMeeplePointers(i.options) || 'none'}`)
+                  break;
+                case 'SelectPrisonerToExchange':
+                  content.test.assertions.push(`SelectPrisonerToExchange options: ${(i.options || []).map(o => `{${o.id},${o.type}}`).join('; ')}`)
+                  break;
 				case 'BazaarSelectTile':
 				  content.test.assertions.push(`Bazaar noAuction: ${i.noAuction}`)
 				  break;
@@ -1072,23 +1172,36 @@ export const actions = {
       }
 
       commit('game/clear', null, { root: true })
-      await dispatch('networking/startServer', {
-        gameId: sg.gameId,
-        originAppVersion: sg.appVersion,
-        setup: {
-          options: {},
-          ...sg.setup
-        },
-        initialRandom: sg.initialRandom,
-        gameAnnotations: sg.gameAnnotations || {},
-        slots,
-        replay: sg.replay,
-        clock: sg.clock,
-        chat: sg.chat ?? null,
-        // Test scenarios (and anything loaded while running tests) must replay on the embedded
-        // server even if this window is connected online — otherwise it goes to the fan server.
-        local: !!sg.test || rootState.runningTests || forceLocal
-      }, { root: true })
+      // (inside an async Promise executor a throw would be lost and this load would never settle —
+      // the Test Runner then waited forever: every failure here must reject)
+      let started
+      try {
+        started = await dispatch('networking/startServer', {
+          gameId: sg.gameId,
+          originAppVersion: sg.appVersion,
+          setup: {
+            options: {},
+            ...sg.setup
+          },
+          initialRandom: sg.initialRandom,
+          gameAnnotations: sg.gameAnnotations || {},
+          slots,
+          replay: sg.replay,
+          clock: sg.clock,
+          chat: sg.chat ?? null,
+          // Test scenarios (and anything loaded while running tests) must replay on the embedded
+          // server even if this window is connected online — otherwise it goes to the fan server.
+          local: !!sg.test || rootState.runningTests || forceLocal
+        }, { root: true })
+      } catch (e) {
+        started = { ok: false, error: (e && e.message) || String(e) }
+      }
+      if (started && started.ok === false) {
+        // no connection to the game server: nothing to start (the error was already shown,
+        // or — Test Runner — becomes this test's result)
+        reject(new Error(started.error || 'Unable to start the local game server'))
+        return
+      }
 
       if (sg.test) {
         commit('id', sg.gameId) // HACK, prevent clear when GAME message is received
@@ -1176,8 +1289,16 @@ export const actions = {
     }
   },
 
-  async start ({ state }) {
-    const { $connection, $tiles } = this._vm
+  async start ({ state, commit }) {
+    const { $connection, $tiles, $engine } = this._vm
+    // A remote engine (dev: Use Remote Engine) that is not running: say so and do NOT start the game
+    // on the server — once started there it can never be started again, and this window would be left
+    // with no engine. Start works again as soon as the engine is up.
+    const engineError = $engine && $engine.probe ? await $engine.probe() : null
+    if (engineError) {
+      commit('errorMessage', { title: $nuxt.$t('core-messages.engine-error'), content: engineError }, { root: true })
+      return
+    }
     const payload = { gameId: state.id }
     // Pre-draw: the secret deck is dealt by the (engine-less) server, so the owner sends the deck
     // tile list at start. The COMPOSITION is public (it's exactly what TilePackDialog shows — every
@@ -1335,7 +1456,14 @@ export const actions = {
         // tile of their colour
         playerSlots: players.map(p => p.slot),
         initialRandom: state.initialRandom,
-        gameAnnotations: annotations
+        gameAnnotations: annotations,
+        // a new game: the engine turns the starting configuration by a random quarter turn
+        // (never a Count of Carcassonne one) and answers with the turned start (startRotation).
+        // A game with moves, or whose setup already holds the turned start, plays the start
+        // exactly as the setup has it (old saves included).
+        // Test scenarios keep their start as written (their assertions name positions).
+        randomStartRotation: !state.gameMessages?.length && !state.setup.startRotated &&
+          !state.testScenario && !rootState.runningTests
       }
     }
 
@@ -1344,9 +1472,9 @@ export const actions = {
     }
 
     if (state.gameMessages?.length) {
-      const { clocks, timedOut, timedOutSec } = computeClock(players.length, state.gameMessages, activeTimer(state.setup))
+      const { clocks, timedOut, timedOutSec, timeOuts } = computeClock(players.length, state.gameMessages, activeTimer(state.setup))
       commit('resetClock', clocks)
-      commit('timedOut', timedOut === null ? null : { player: timedOut, sec: timedOutSec })
+      commit('timedOut', timedOut === null ? null : { player: timedOut, sec: timedOutSec, timeOuts })
       await engine.writeMessage(setupMessage)
       for (const msg of state.gameMessages) {
         await engine.writeMessage(msg)
@@ -1354,16 +1482,16 @@ export const actions = {
       const lastMessage = state.gameMessages[state.gameMessages.length - 1]
       // TODO shift local
       commit('updateClock', { player: null, clock: lastMessage.clock, shiftLocal: lastMessage.clock - message.clock })
-      const { response, hash } = await engine.disableBulkMode()
-	  // Check if response is an error
-	  if (response.type === 'ERROR') {
-	      commit('errorMessage', { 
-	          title: 'Bulk Mode Error', 
-	          content: response.payload.message 
-	      }, { root: true })
-	      // Response should also include the game state as second output
-	      return
-	  }
+      // bounded like the fresh start below: an engine that never answers must not leave the app
+      // sitting on its take-slot page (a long replay still finishes well within it)
+      const { response, hash } = await Promise.race([
+        engine.disableBulkMode(),
+        new Promise((resolve, reject) => setTimeout(() => reject(new Error('Engine did not respond (is it running?)')), 120000))
+      ])
+      // the engine could not set the game up (or refused the replay): no game to show
+      if (response.type === 'ERROR') {
+        throw new Error(response.payload && response.payload.message ? response.payload.message : 'Engine error')
+      }
       await dispatch('applyEngineResponse', { response, hash, message: lastMessage, allowAutoCommit: false })
     } else {
       commit('updateClock', { player: null, clock: 0 })
@@ -1379,6 +1507,13 @@ export const actions = {
         engine.writeMessage(setupMessage),
         new Promise((resolve, reject) => setTimeout(() => reject(new Error('Engine did not respond (is it running?)')), 30000))
       ])
+      // the engine could not set the game up (e.g. a draw order naming a tile not in the pack)
+      if (response.type === 'ERROR') {
+        throw new Error(response.payload && response.payload.message ? response.payload.message : 'Engine error')
+      }
+      if (response.startRotation) {
+        await dispatch('keepRotatedStart', response.startRotation)
+      }
       await dispatch('applyEngineResponse', { response, hash, message: null, allowAutoCommit: false })
     }
     if (state.gameMessages === null) {
@@ -1389,9 +1524,30 @@ export const actions = {
       // listening). Surface it, unlock the UI and tear the engine down instead of hanging
       // forever or crashing the window.
       console.error('Engine setup failed', err)
-      showEngineError(err && (err.message || err) ? (err.message || err) : 'Unable to start the game engine')
+      const content = err && (err.message || err) ? (err.message || err) : 'Unable to start the game engine'
       commit('lockUi', false)
       this._vm.$engine.kill()
+      // The game has started on the server but cannot be played here: say why, and leave it —
+      // otherwise the player stays on the take-slot page, where Start only answers "Game is
+      // already started" and nothing seems to happen. A desktop game window closes once the
+      // message is closed (closeWindow); the main window goes back to the lobby.
+      engineErrorShown = true
+      if (rootState.runningTests) {
+        // Test Runner: the engine refusing the setup (e.g. a tile the installed add-on version
+        // lacks) is this test's FAILURE, not a dialog — report it as the test's result so the
+        // runner records it and goes on with the next test (it waits for testScenarioResult)
+        commit('testScenarioResult', {
+          description: state.testScenario ? state.testScenario.description : null,
+          assertions: [{ assertion: 'Game setup', result: false, error: content + '' }]
+        })
+        return
+      }
+      commit('errorMessage', { title: $nuxt.$t('core-messages.engine-error'), content: content + '', closeWindow: true }, { root: true })
+      const gameWindow = !!(this.$windows && this.$windows.isGameWindow && this.$windows.isGameWindow())
+      if (!rootState.runningTests && !gameWindow) {
+        await dispatch('close')
+        if (this.$router.currentRoute.path !== '/online') this.$router.push('/online')
+      }
       return
     }
 
@@ -1462,6 +1618,25 @@ export const actions = {
     const aiPlayer = state.players[response.action?.player]?.ai && rootState.networking.sessionId === state.players[response.action?.player]?.sessionId
     if (aiPlayer) {
       await dispatch('aiEngineRequest', { })
+    }
+  },
+
+  // The engine turned the starting configuration of a new game (randomStartRotation): the game's
+  // setup keeps the turned start, marked startRotated, so a save, a reload and a player joining
+  // later all play it as it is. Every player's engine turns it the same way (from initialRandom);
+  // the owner also hands the turned setup to the server for the players who join later.
+  async keepRotatedStart ({ state, commit, rootState }, { start }) {
+    const setup = { ...state.setup, start, startRotated: true }
+    commit('updateSetup', setup)
+    if (state.owner && state.owner === rootState.settings.clientId && state.id && this._vm.$connection) {
+      try {
+        this._vm.$connection.send({
+          type: 'UPDATE_GAME_SETUP',
+          payload: { gameId: state.id, setup: { ...setup } }
+        })
+      } catch (e) {
+        console.error('Cannot hand the turned start to the server', e)
+      }
     }
   },
 

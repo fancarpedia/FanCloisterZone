@@ -49,6 +49,7 @@
 
 <script>
 import { mapGetters, mapState } from 'vuex'
+import { lostOnTimePlayer } from '@/store/game'
 
 export default {
   data () {
@@ -65,7 +66,8 @@ export default {
       slots: state => state.game.slots || [],
       gameId: state => state.game.id,
       me: state => state.settings.clientId,
-      timedOut: state => state.game.timedOut !== null && state.game.timedOut !== undefined
+      // somebody lost on time (tournament mode only: a standard game is not decided by the clock)
+      timedOut: state => lostOnTimePlayer(state.game) !== null
     }),
     ...mapGetters({
       proposal: 'game/turnBasedProposal'

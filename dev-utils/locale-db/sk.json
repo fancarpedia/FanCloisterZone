@@ -9,6 +9,11 @@
     "value": "Nie",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "OK",
+    "source": "ai-claude"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Hrať online na lokálnom dev serveri",
@@ -170,8 +175,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "OK — engine teraz súhlasí: presuňte test z priečinka disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "OK — engine teraz súhlasí: presuňte test z priečinka disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -194,9 +199,34 @@
     "value": "Známy nesúlad enginu: engine sa tu zatiaľ neriadi pravidlom",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Zatiaľ nebola položená žiadna kartička",
+    "source": "manual"
+  },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Znovu načítať testy",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Krok späť v uloženej hre",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Krok späť na položenie kartičky",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Vyberte položenú kartičku: hra sa znovu otvorí s ňou ako posledným ťahom",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Krok späť na položenie kartičky v uloženej hre",
     "source": "manual"
   },
   "dev.switch-online-server-cancel": {
@@ -263,6 +293,21 @@
     "en": "Bards of Carcassonne",
     "value": "Bardi z Carcassonne",
     "source": "manual"
+  },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Priložením kartičky s lutnou môžete umiestniť notu na cestu, mesto alebo lúku. Dokončené územie s notou získa bonus; nedokončené územie s notou nezíska nič.",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Fish Huts",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Zvýšte hodnotu Rieky. Figúrku môžete umiestniť aj do udiarne rýb ako poissonniera (po francúzsky človek, ktorý pripravuje ryby) a získať ďalšie body.",
+    "source": "ai-claude"
   },
   "expansion.kingdoms": {
     "en": "Kingdoms",
@@ -469,6 +514,11 @@
     "value": "Mesto získa 2 body za každú kartičku a za každý erb. Nedokončené mesto získa na konci hry len 1 bod za kartičku a za erb.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Prvky",
+    "source": "ai-claude"
+  },
   "game-setup.rules.info-tiles-count": {
     "en": "Tiles in the game: {count} of {total}",
     "value": "Kartičiek v hre: {count} z {total}",
@@ -479,10 +529,20 @@
     "value": "Kartičky s týmto prvkom",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mechaniky",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Položenie kartičky s kráterom spôsobí dopad meteoritu: hod kockou rozhodne, kam až výbuch siahne, a všetci spoločníci aj neutrálne figúrky na zasiahnutých kartičkách sú zmetení z plánu.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modifikátory",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -598,6 +658,16 @@
     "en": "Over time",
     "value": "Prekročený čas",
     "source": "manual"
+  },
+  "game-setup.timer.ran-out-of-time": {
+    "en": "Ran out of time",
+    "value": "Vypršal čas",
+    "source": "ai-claude"
+  },
+  "game-setup.timer.ran-out-order": {
+    "en": "Ran out of time: no. {order}",
+    "value": "Vypršal čas: č. {order}",
+    "source": "ai-claude"
   },
   "game-setup.timer.start-short": {
     "en": "Game start",
@@ -779,6 +849,21 @@
     "value": "Hráč vyberá kartičku z ruky",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Položte žetón kráľovského privilégia z políčka {place} bodovacej stupnice lícom nadol vedľa kartičiek",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Hráč musí umiestniť žetón kráľovského privilégia",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Táto kartička otočí žetón kráľovského privilégia.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Vyberte, ktoré územie sa vyhodnotí ako prvé",
@@ -799,9 +884,19 @@
     "value": "Príčina: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "vyhodnotenie súpera bez vás",
+    "source": "ai-claude"
+  },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "vyhodnotenie územia s povozom",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "presun figúrky sem",
+    "en": "{figure} moving here",
+    "value": "{figure} sa presúva sem",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -964,6 +1059,21 @@
     "value": "Predbežné ťahanie",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Kráľovské privilégiá",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2. ťah: staviteľom rozšíril územie",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2. ťah: drak vstupuje do hry na sopečnom jazere",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Získal figúrku",
@@ -1009,6 +1119,36 @@
     "value": "Sledujú",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Kúpil {player}, ktorý zaplatil {bidder} 0 bodov | Kúpil {player}, ktorý zaplatil {bidder} 1 bod | Kúpil {player}, ktorý zaplatil {bidder} {points} body | Kúpil {player}, ktorý zaplatil {bidder} {points} bodov",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Kúpil {player} za 0 bodov | Kúpil {player} za 1 bod | Kúpil {player} za {points} body | Kúpil {player} za {points} bodov",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Vybral {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "Posledná kartička, zadarmo pre {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Predal {player} hráčovi {bidder} za 0 bodov | Predal {player} hráčovi {bidder} za 1 bod | Predal {player} hráčovi {bidder} za {points} body | Predal {player} hráčovi {bidder} za {points} bodov",
+    "source": "ai-claude"
+  },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Spoločník umiestnený do mesta Carcassonne – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Premenil hráč {player}",
@@ -1019,9 +1159,49 @@
     "value": "Umiestnil hráč {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Umiestnil hráč {player} cez Tajnú chodbu",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Nedá sa nikam umiestniť, preto bola ťahaná iná kartička",
+    "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Kováčska časť",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Hradná časť",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Katedrálna časť",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Trhová časť",
+    "source": "ai-claude"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Figúrky zjedené po ceste",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "Po ceste nič nezjedol",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Zjedol: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -1029,20 +1209,55 @@
     "value": "Každý hráč dostal späť svojho spoločníka",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Umiestnené na kartičke vedľa zlatej bane",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Z 0 kartičiek | Z 1 kartičky | Z {count} kartičiek | Z {count} kartičiek",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Z 0 kartičiek | Z 1 kartičky | Z {count} kartičiek | Z {count} kartičiek",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Za najväčšie dokončené mesto: 0 kartičiek | Za najväčšie dokončené mesto: 1 kartička | Za najväčšie dokončené mesto: {count} kartičky | Za najväčšie dokončené mesto: {count} kartičiek",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Presunul hráč {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Presunutý z mesta Carcassonne – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Položil hráč {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Získal hráč {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, hráč {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Za najdlhšiu dokončenú cestu: 0 kartičiek | Za najdlhšiu dokončenú cestu: 1 kartička | Za najdlhšiu dokončenú cestu: {count} kartičky | Za najdlhšiu dokončenú cestu: {count} kartičiek",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1053,6 +1268,26 @@
     "en": "Barn placed on its field",
     "value": "Stodola umiestnená na jeho lúku",
     "source": "manual"
+  },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Odobraté hráčovi {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "Cez Tajnú chodbu",
+    "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Dražba na bazáre",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Vybraná kartička z bazáru",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1067,6 +1302,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Vyradená",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Druhý ťah vďaka staviteľovi",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Druhý ťah vďaka sopečnému jazeru",
     "source": "manual"
   },
   "game.placement.title.exchanged": {
@@ -1104,6 +1349,11 @@
     "value": "{figure} odhalený a vyhodnotený",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Vyhodnotenie opáta",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Položená kartička",
@@ -1117,6 +1367,11 @@
   "game.ransom.can": {
     "en": "Buy back for 3 points",
     "value": "Vykúpiť za 3 body",
+    "source": "manual"
+  },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Najprv vyberte, ktorý z vašich spoločníkov sa vymení za zajatého",
     "source": "manual"
   },
   "game.ransom.not-enough-points": {
@@ -1223,6 +1478,46 @@
     "en": "Wolf",
     "value": "Vlk",
     "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "pás oboma smermi",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "pás jedným smerom",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "roh",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "kríž",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "žetón umiestnený",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "kvadrant",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "celá plocha",
+    "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "Podľa spoločných mechaník",
+    "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",
@@ -1489,6 +1784,21 @@
     "value": "Vitajte, {name}",
     "source": "manual"
   },
+  "index.update.installer-error": {
+    "en": "Installer error",
+    "value": "Chyba inštalátora",
+    "source": "ai-claude"
+  },
+  "index.update.no-download-url": {
+    "en": "No download address is known for this version.",
+    "value": "Pre túto verziu nie je známa adresa na stiahnutie.",
+    "source": "ai-claude"
+  },
+  "index.update.no-downloaded-file": {
+    "en": "The downloaded installer was not found.",
+    "value": "Stiahnutý inštalátor sa nenašiel.",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Vytvoriť hru",
@@ -1619,6 +1929,11 @@
     "value": "Vaša ruka",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Nie je nainštalovaný žiadny doplnok | Nainštalovaný doplnok | Nainštalované {count} doplnky | Nainštalovaných {count} doplnkov",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "Doplnok vyžaduje FanCloisterZone {version} alebo novší",
@@ -1633,6 +1948,11 @@
     "en": "Downloading classic artwork",
     "value": "Sťahuje sa klasická grafika",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "Inštaluje sa {file}…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",
@@ -1660,9 +1980,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
+    "en": "Show scoring board at the bottom of the game",
     "value": "Zobraziť počítadlo bodov v spodnej časti hry",
-    "source": "manual"
+    "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",

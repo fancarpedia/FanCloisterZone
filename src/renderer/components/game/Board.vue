@@ -19,6 +19,21 @@
         v-if="layers.TilePlacementLayer"
         v-bind="layers.TilePlacementLayer"
       />
+      <!-- a dragon's path, UNDER the figures (the dragon itself, meeples): drawn on the tiles, its
+           arrows never cover the dragon. The history hover opens the path's tiles in its dimming
+           (EmphasizeLayer), so the path still shows there. -->
+      <DragonPathLayer
+        v-if="layers.DragonPathLayer"
+        key="dragon-path-history"
+        v-bind="layers.DragonPathLayer"
+      />
+      <!-- the dragon's flight while it is moving (its own slot: history hovers do not hide it). Set
+           aside while a dragon move from the history is shown, so the two paths never mix -->
+      <DragonPathLayer
+        v-if="layers.DragonFlightLayer && !layers.DragonPathLayer"
+        key="dragon-path-flight"
+        v-bind="layers.DragonFlightLayer"
+      />
       <CastleLayer v-if="elements.castle" />
       <TowerLayer v-if="elements.tower" />
       <TokenLayer />
@@ -45,6 +60,13 @@
       <NeutralFigureGhostLayer
         v-if="layers.NeutralFigureGhostLayer"
         v-bind="layers.NeutralFigureGhostLayer"
+      />
+      <!-- the majority crowns of the event's winner meeples: always on top (docs/HIGHLIGHTING.md) -->
+      <EventMeeplesLayer
+        v-if="layers.EventMeeplesLayer"
+        key="event-meeple-crowns"
+        v-bind="layers.EventMeeplesLayer"
+        crowns-only
       />
       <FeatureSelectLayer
         v-if="layers.FeatureSelectLayer"
@@ -74,8 +96,10 @@
         v-if="layers.BridgeSelectLayer"
         v-bind="layers.BridgeSelectLayer"
       />
+      <!-- the dragon's next-step arrows — hidden while a dragon move from the history is shown -->
       <DragonMoveLayer
-        v-if="layers.DragonMoveLayer"
+        v-if="layers.DragonMoveLayer && !layers.DragonPathLayer"
+        key="dragon-move-options"
         v-bind="layers.DragonMoveLayer"
       />
     </g>
@@ -101,6 +125,7 @@ import FlierLayer from '@/components/game/layers/FlierLayer'
 import TokenLayer from '@/components/game/layers/TokenLayer'
 import TowerLayer from '@/components/game/layers/TowerLayer'
 import FeatureSelectLayer from '@/components/game/layers/FeatureSelectLayer'
+import DragonPathLayer from '@/components/game/layers/DragonPathLayer'
 import EventMeeplesLayer from '@/components/game/layers/EventMeeplesLayer'
 import NeutralFigureGhostLayer from '@/components/game/layers/NeutralFigureGhostLayer'
 import MeepleLayer from '@/components/game/layers/MeepleLayer'
@@ -140,6 +165,7 @@ export default {
     FeatureSelectLayer,
     FerryChangeLayer,
     FlierLayer,
+    DragonPathLayer,
     EventMeeplesLayer,
     NeutralFigureGhostLayer,
     MeepleLayer,

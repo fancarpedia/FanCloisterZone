@@ -25,7 +25,10 @@ const TOKENS = {
   TUNNEL_A: { tag: 'svg', src: TOKENS_SVG + '#tunnel', width: 1 },
   TUNNEL_B: { tag: 'svg', src: TOKENS_SVG + '#tunnel', width: 1 },
   TUNNEL_C: { tag: 'svg', src: TOKENS_SVG + '#tunnel', width: 1 },
-  CASTLE: { tag: 'svg', src: TOKENS_SVG + '#castle', width: 1 },
+  // the real castle artwork — as drawn on the board (CastleLayer) and in the castle action — so the
+  // token reads the same everywhere and on both themes (the old flat #castle symbol was black,
+  // invisible on the dark theme)
+  CASTLE: { tag: 'img', src: require('~/assets/figures/castle.png') },
   WINE: { tag: 'img', src: require('~/assets/figures/wine.png') },
   CLOTH: { tag: 'img', src: require('~/assets/figures/cloth.png') },
   GRAIN: { tag: 'img', src: require('~/assets/figures/grain.png') },
@@ -141,3 +144,10 @@ export default {
   }
 }
 </script>
+
+<style lang="sass" scoped>
+// a picture token is never squashed: where a panel gives it a fixed box it is scaled to fit (the
+// player supply instead keeps the row height and lets the width follow — PlayerPanel)
+img.token-image
+  object-fit: contain
+</style>

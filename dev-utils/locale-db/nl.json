@@ -9,6 +9,11 @@
     "value": "Nee",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "OK",
+    "source": "ai-claude"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Online spelen op lokale dev-server",
@@ -185,8 +190,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "OK — de engine is het nu eens: verplaats de test uit disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "OK — de engine is het nu eens: haal de test uit disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -209,9 +214,34 @@
     "value": "Bekende afwijking van de engine: de engine volgt de regel hier nog niet",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Er is nog geen tegel gelegd",
+    "source": "manual"
+  },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Tests herladen",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Stap terug in opgeslagen spel",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Terug naar het leggen van een tegel",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Kies een gelegde tegel: het spel wordt heropend met die tegel als laatste zet",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Terug naar het leggen van een tegel in opgeslagen spel",
     "source": "manual"
   },
   "dev.switch-online-server-cancel": {
@@ -278,6 +308,21 @@
     "en": "Bards of Carcassonne",
     "value": "Barden van Carcassonne",
     "source": "manual"
+  },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Met een luittegel zet je een noot op een weg, stad of weide. Een voltooid gebied scoort een bonus voor zijn noot; een onvoltooid gebied met een noot scoort niets.",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Vissershutten",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Maak de rivier waardevoller. Een meeple mag ook op de visrookhut gezet worden als poissonnier (Frans voor iemand wiens taak het is om vis te bereiden) en krijgt extra punten.",
+    "source": "ai-claude"
   },
   "expansion.kingdoms": {
     "en": "Kingdoms",
@@ -489,6 +534,11 @@
     "value": "Een stad levert 2 punten per tegel en per wapen op. Een onvoltooide stad levert aan het einde van het spel maar 1 punt per tegel en per wapen op.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Elementen",
+    "source": "ai-claude"
+  },
   "game-setup.rules.info-tiles-count": {
     "en": "Tiles in the game: {count} of {total}",
     "value": "Tegels in het spel: {count} van {total}",
@@ -499,10 +549,20 @@
     "value": "Tegels met dit element",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mechanismes",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Het leggen van een tegel met een krater veroorzaakt een meteorietinslag: een worp met de dobbelsteen bepaalt hoe ver de explosie reikt, en alle meeples en neutrale figuren op de getroffen tegels worden van het bord geveegd.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Aanpassingen",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -618,6 +678,16 @@
     "en": "Over time",
     "value": "Tijdoverschrijding",
     "source": "manual"
+  },
+  "game-setup.timer.ran-out-of-time": {
+    "en": "Ran out of time",
+    "value": "Tijd verstreken",
+    "source": "ai-claude"
+  },
+  "game-setup.timer.ran-out-order": {
+    "en": "Ran out of time: no. {order}",
+    "value": "Tijd verstreken: nr. {order}",
+    "source": "ai-claude"
   },
   "game-setup.timer.start-short": {
     "en": "Game start",
@@ -804,6 +874,21 @@
     "value": "Losgeld betaald",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Leg de Koninklijk-privilegefiche van scorevak {place} gedekt naast de tegels",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Speler moet een Koninklijk-privilegefiche leggen",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Deze tegel draait een Koninklijk-privilegefiche om.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Kies welk project als eerste wordt gewaardeerd",
@@ -824,9 +909,19 @@
     "value": "Oorzaak: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "een tegenstander die zonder jou punten scoort",
+    "source": "ai-claude"
+  },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "project met de transportwagen geteld",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "de hierheen verplaatste figuur",
+    "en": "{figure} moving here",
+    "value": "{figure} verplaatst zich hierheen",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -989,6 +1084,26 @@
     "value": "Voorafgaand pakken",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Koninklijke privileges",
+    "source": "manual"
+  },
+  "game.element.small-follower": {
+    "en": "Standard Meeple",
+    "value": "Standaard meeple",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2e beurt: een gebied uitgebreid met de bouwmeester",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2e beurt: de draak komt in het spel op het vulkaanmeer",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Heeft een meeple gekregen",
@@ -1034,6 +1149,36 @@
     "value": "Kijkt mee",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Gekocht door {player}, die {bidder} 0 punten betaalde | Gekocht door {player}, die {bidder} 1 punt betaalde | Gekocht door {player}, die {bidder} {points} punten betaalde",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Gekocht door {player} voor 0 punten | Gekocht door {player} voor 1 punt | Gekocht door {player} voor {points} punten",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Gekozen door {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "De laatste tegel, gratis voor {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Verkocht door {player} aan {bidder} voor 0 punten | Verkocht door {player} aan {bidder} voor 1 punt | Verkocht door {player} aan {bidder} voor {points} punten",
+    "source": "ai-claude"
+  },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Meeple geplaatst in de stad Carcassonne – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Omgezet door {player}",
@@ -1044,9 +1189,49 @@
     "value": "Geplaatst door {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Via de magische poort geplaatst door {player}",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Hij past nergens op het speelveld, dus is er een andere tegel getrokken",
+    "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Smidskwartier",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Burchtkwartier",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Kathedraalkwartier",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Marktkwartier",
+    "source": "ai-claude"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Onderweg opgegeten figuren",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "Onderweg niets opgegeten",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Opgegeten door: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -1054,20 +1239,55 @@
     "value": "Elke speler heeft zijn eigen meeple terug",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Gelegd op een tegel naast de goudmijn",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Van 0 tegels | Van 1 tegel | Van {count} tegels",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Van 0 tegels | Van 1 tegel | Van {count} tegels",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Voor de grootste voltooide stad: 0 tegels | Voor de grootste voltooide stad: 1 tegel | Voor de grootste voltooide stad: {count} tegels",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Verplaatst door {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Verplaatst uit de stad Carcassonne – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Gelegd door {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Ontvangen door {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, door {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Voor de langste voltooide weg: 0 tegels | Voor de langste voltooide weg: 1 tegel | Voor de langste voltooide weg: {count} tegels",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1078,6 +1298,26 @@
     "en": "Barn placed on its field",
     "value": "Herenboerderij op zijn weide gezet",
     "source": "manual"
+  },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Afgepakt van {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "Via de magische poort",
+    "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Bazaarveiling",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Bazaartegel gekozen",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1092,6 +1332,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Afgelegd",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Tweede beurt dankzij de bouwmeester",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Tweede beurt dankzij het vulkaanmeer",
     "source": "manual"
   },
   "game.placement.title.exchanged": {
@@ -1129,6 +1379,11 @@
     "value": "{figure} onthuld en gewaardeerd",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Abt gewaardeerd",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Tegel gelegd",
@@ -1142,6 +1397,11 @@
   "game.ransom.can": {
     "en": "Buy back for 3 points",
     "value": "Vrijkopen voor 3 punten",
+    "source": "manual"
+  },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Kies eerst welke van je meeples tegen de gevangene wordt geruild",
     "source": "manual"
   },
   "game.ransom.not-enough-points": {
@@ -1268,6 +1528,46 @@
     "en": "payment",
     "value": "betaling",
     "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "strook in beide richtingen",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "strook in één richting",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "hoek",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "kruis",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "fiche gelegd",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "kwadrant",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "hele speelveld",
+    "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "Per gedeeld mechanisme",
+    "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",
@@ -1534,6 +1834,21 @@
     "value": "Welkom, {name}",
     "source": "manual"
   },
+  "index.update.installer-error": {
+    "en": "Installer error",
+    "value": "Fout bij installatieprogramma",
+    "source": "ai-claude"
+  },
+  "index.update.no-download-url": {
+    "en": "No download address is known for this version.",
+    "value": "Er is geen downloadadres bekend voor deze versie.",
+    "source": "ai-claude"
+  },
+  "index.update.no-downloaded-file": {
+    "en": "The downloaded installer was not found.",
+    "value": "Het gedownloade installatieprogramma is niet gevonden.",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Spel maken",
@@ -1674,6 +1989,11 @@
     "value": "Jouw hand",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Geen add-on geïnstalleerd | Add-on geïnstalleerd | {count} add-ons geïnstalleerd",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "Add-on vereist FanCloisterZone {version} of hoger",
@@ -1688,6 +2008,11 @@
     "en": "Downloading classic artwork",
     "value": "Klassieke afbeeldingen downloaden",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "{file} installeren…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",
@@ -1715,9 +2040,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
+    "en": "Show scoring board at the bottom of the game",
     "value": "Scorebord onderaan het spel tonen",
-    "source": "manual"
+    "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",

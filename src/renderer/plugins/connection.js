@@ -78,6 +78,8 @@ class ConnectionPlugin extends EventsBase {
   }
 
   onOpen () {
+    // the socket was dropped (terminate/close) before it finished opening: nothing to greet
+    if (!this.ws) return
     console.log('%c client %c connected to ' + this.ws.url, CONSOLE_CLIENT_COLOR, '')
     const appVersion = getAppVersion()
     // engine may not be probed yet on a very early connect — don't crash the socket over it
@@ -124,6 +126,9 @@ class ConnectionPlugin extends EventsBase {
     }
 
     const handle = () => {
+      // the socket was dropped meanwhile (disconnect / close nulls the callbacks; a delayed or
+      // already queued message can still arrive): nobody is listening any more, ignore it
+      if (!this.callbacks) return
       const msg = JSON.parse(ev.data)
       if (isDev) {
         console.log('%c client %c received message', CONSOLE_CLIENT_COLOR, '')
@@ -133,7 +138,7 @@ class ConnectionPlugin extends EventsBase {
       // In-game answers the store acts on (store/networking.js), not connection rejections: e.g. the
       // pre-draw server refusing an abbey / Kingdom Palace placement because it was passed this turn.
       if (msg.type === 'ERR' && IN_GAME_ERR_CODES.has(msg.payload?.code)) {
-        this.callbacks.onMessage(msg)
+        this.callbacks?.onMessage(msg)
         return
       }
       if (msg.type === 'ERR') {
@@ -147,7 +152,8 @@ class ConnectionPlugin extends EventsBase {
       }
 
       this.heartbeat()
-      this.callbacks.onMessage(msg)
+      // a handler above may have closed the connection (callbacks nulled)
+      this.callbacks?.onMessage(msg)
       this.emit('message', msg)
     }
 
@@ -205,7 +211,7 @@ class ConnectionPlugin extends EventsBase {
   terminate () {
     // close has 30 sec timeout, remove listeners and call onClose immediatelly
     if (this.ws) {
-      this.ws.onpen = undefined
+      this.ws.onopen = undefined
       this.ws.onmessage = undefined
       this.ws.onclose = undefined
       this.ws.close(4001)

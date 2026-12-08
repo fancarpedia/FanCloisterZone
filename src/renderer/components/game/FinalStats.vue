@@ -56,13 +56,17 @@
               <div class="header-title">{{ $t('game-setup.timer.over-time') }}</div>
             </div>
           </div>
+          <!-- the order the players ran out of time in (1., 2., …) before the time over the limit -->
           <div
             v-for="(t, idx) in overTime"
             :key="'time-'+idx"
             class="time-left value over"
-            :title="t && t.lost ? $t('game-setup.timer.lost-on-time') : null"
+            :title="t ? (t.lost ? $t('game-setup.timer.lost-on-time') : (t.order ? $t('game-setup.timer.ran-out-order', { order: t.order }) : null)) : null"
           >
-            {{ t ? t.text : '' }}
+            <template v-if="t">
+              <span v-if="t.order" class="time-out-order">{{ t.order }}.</span>
+              {{ t.text }}
+            </template>
           </div>
         </template>
       </div>
@@ -108,6 +112,51 @@
           </div>
         </template>
       </div>
+
+      <!-- bonuses that score inside several features (Mage, Witch, Little Buildings, …): each one
+           totalled on its own, with a row per feature it scored in -->
+      <template v-if="sharedGroups.length">
+        <div class="section-title">{{ $t('game.scoring.shared-mechanics') }}</div>
+        <div
+          v-for="group in sharedGroups"
+          :key="'shared-' + group.name"
+          class="grid category shared has-items"
+          :style="cols"
+        >
+          <div class="header" :title="$t(group.title)">
+            <GameElementIcon v-if="group.element" :id="group.element" :size="40" selected />
+            <ExpressionItem v-else :item="{ name: group.name }" icon-only />
+            <div class="header-label">
+              <div class="header-title">{{ $t(group.title) }}</div>
+            </div>
+          </div>
+          <div
+            v-for="(val, idx) in group.points"
+            :key="'shared-' + group.name + '-' + idx"
+            class="value"
+          >
+            {{ val }}
+          </div>
+
+          <template v-for="row in group.rows">
+            <div :key="'shared-' + group.name + '-' + row.category + '-h'" class="header item-header">
+              <div class="item-icon">
+                <ScoringIcon :name="row.category" :size="40" />
+              </div>
+              <div class="header-label">
+                <div class="header-subtitle">{{ categoryLabel(row.category) }}</div>
+              </div>
+            </div>
+            <div
+              v-for="(val, idx) in row.points"
+              :key="'shared-' + group.name + '-' + row.category + '-' + idx"
+              class="value item-value"
+            >
+              {{ val }}
+            </div>
+          </template>
+        </div>
+      </template>
     </div>
   </div>
 </template>
@@ -118,7 +167,7 @@ import { mapGetters, mapState } from 'vuex'
 import flatten from 'lodash/flatten'
 import debounce from 'lodash/debounce'
 
-import { activeTimer, remainingTimeSec } from '@/store/game'
+import { lostOnTimePlayer, overTimeSec } from '@/store/game'
 
 import ExpressionItem from '@/components/game/ExpressionItem'
 import Meeple from '@/components/game/Meeple'
@@ -167,6 +216,20 @@ const CATEGORIES = [
   { name: 'fishhut', title: 'game.feature.fishhut' }
 ]
 
+// Bonuses that are not features of their own but score INSIDE several features — an item of the
+// road's, the city's, the field's … expression. The categories above count them in the feature they
+// scored with; this section totals each one on its own, with a row per feature (in CATEGORIES order).
+// `match`: the expression item names that belong to it; `element`: the game element whose icon
+// heads the group (none: the item's own scoring icon).
+export const SHARED_MECHANICS = [
+  { name: 'mage', title: 'game.element.mage', element: 'mage', match: n => n === 'mage' },
+  { name: 'witch', title: 'game.element.witch', element: 'witch', match: n => n === 'witch' },
+  // little-buildings (1/1/1 scoring) or little-buildings.LB_SHED / LB_HOUSE / LB_TOWER (3/2/1)
+  { name: 'little-buildings', title: 'game.element.little-buildings', element: 'little-buildings', match: n => n === 'little-buildings' || n.startsWith('little-buildings.') },
+  { name: 'bardsnotes', title: 'game.element.bards-notes', element: null, match: n => n === 'bardsnotes' },
+  { name: 'vineyards', title: 'game.feature.vineyard', element: null, match: n => n === 'vineyards' }
+]
+
 export default {
   components: {
     ExpressionItem,
@@ -200,26 +263,30 @@ export default {
       return flatten(this.ranks.map(r => r.players.map(p => ({ ...p, rank: r.rank, timedOut: !!r.timedOut }))))
     },
 
-    // how far over the time limit each player went, in the order of the columns: { text, lost } for
-    // a player over it, null for one within it — and null for the whole row when nobody went over
-    // (or there is no time limit). The player who lost on time shows how far over they were when
-    // they ran out, not their clock at the end (later turn bonuses may have brought it back up).
+    // how far over the time limit each player went, in the order of the columns: { text, lost,
+    // order } for a player who went over it, null for one who never did — and null for the whole row
+    // when nobody went over (or there is no time limit). `order`: 1 for the first player to run out
+    // of time, 2 for the second, … `lost`: that player lost on time (tournament mode only), and
+    // shows how far over they were when they ran out (see overTimeSec).
     overTimeByPlayer () {
-      const { setup, clock, timedOut, timedOutSec } = this.$store.state.game
-      const timer = activeTimer(setup)
-      if (!timer || !clock) return null
-      return this.players.map(p => {
-        const turns = (this.history || []).reduce((n, h) => n + (h.player === p.index ? 1 : 0), 0)
-        const lost = p.index === timedOut && timedOutSec !== null && timedOutSec !== undefined
-        const sec = Math.round(lost ? timedOutSec : remainingTimeSec(timer, turns, clock[p.index] || 0))
-        const abs = Math.abs(sec)
-        const h = Math.floor(abs / 3600)
-        const m = Math.floor(abs / 60) % 60
-        const s = abs % 60
+      const game = this.$store.state.game
+      if (!game.clock) return null
+      const lostPlayer = lostOnTimePlayer(game)
+      const rows = this.players.map(p => {
+        const sec = overTimeSec(game, p.index)
+        if (sec === null) return null
+        const h = Math.floor(sec / 3600)
+        const m = Math.floor(sec / 60) % 60
+        const s = sec % 60
         const pad = n => (n < 10 ? '0' : '') + n
-        if (!(sec < 0 || lost)) return null
-        return { text: (h ? h + ':' + pad(m) : m) + ':' + pad(s), lost }
+        const i = (game.timeOuts || []).findIndex(t => t.player === p.index)
+        return {
+          text: (h ? h + ':' + pad(m) : m) + ':' + pad(s),
+          lost: p.index === lostPlayer,
+          order: i < 0 ? null : i + 1
+        }
       })
+      return rows
     },
 
     overTime () {
@@ -273,7 +340,16 @@ export default {
           'fishhut': (new Array(this.players.length)).fill(0)
         },
         // per-category item breakdown: { category: { itemName: [pointsPerPlayer] } }
-        items: {}
+        items: {},
+        // shared mechanics (SHARED_MECHANICS): { group: { category: [pointsPerPlayer] } }
+        shared: {}
+      }
+      const addShared = (group, cat, idx, points) => {
+        if (!stats.shared[group]) stats.shared[group] = {}
+        if (!stats.shared[group][cat]) {
+          stats.shared[group][cat] = (new Array(this.players.length)).fill(0)
+        }
+        stats.shared[group][cat][idx] += points
       }
       const addItem = (cat, itName, idx, points) => {
         if (!stats.items[cat]) stats.items[cat] = {}
@@ -307,6 +383,12 @@ export default {
             ev.points.forEach(({ name, player, points, items, ptr }) => {
               const cat = name.split('.')[0]
               const idx = this.players.findIndex(p => p.index === player)
+              // the shared mechanics inside this score, credited to the feature it scored
+              ;(items || []).forEach(it => {
+                if (!it.points) return
+                const group = SHARED_MECHANICS.find(g => g.match(it.name || ''))
+                if (group) addShared(group.name, cat, idx, it.points)
+              })
               if (stats.points[cat]) {
                 stats.points[cat][idx] += points
                 if (cat === 'fairy' || cat === 'black-fairy') {
@@ -359,6 +441,27 @@ export default {
             items: (c.explode || items.length > 1) ? items : []
           }
         })
+    },
+
+    // the shared mechanics that scored for anybody: the total per player and a row per feature
+    // they scored in (CATEGORIES order, anything else after it)
+    sharedGroups () {
+      const shared = this.stats.shared
+      const order = cat => {
+        const i = CATEGORIES.findIndex(c => c.name === cat)
+        return i < 0 ? CATEGORIES.length : i
+      }
+      return SHARED_MECHANICS
+        .filter(g => shared[g.name])
+        .map(g => {
+          const rows = Object.entries(shared[g.name])
+            .filter(([, pts]) => pts.some(p => p))
+            .sort(([a], [b]) => order(a) - order(b) || a.localeCompare(b))
+            .map(([category, points]) => ({ category, points }))
+          const points = this.players.map((p, idx) => rows.reduce((sum, r) => sum + r.points[idx], 0))
+          return { name: g.name, title: g.title, element: g.element, points, rows }
+        })
+        .filter(g => g.rows.length)
     }
   },
 
@@ -397,6 +500,15 @@ export default {
       if (name.startsWith('ransompaid.')) return 'tower'
       if (name.startsWith('feature.')) return name.split('.')[1]
       return null
+    },
+
+    // the feature a shared-mechanics row scored in, by its score category (road, city, …)
+    categoryLabel (cat) {
+      const c = CATEGORIES.find(x => x.name === cat)
+      if (c) return this.$t(c.title)
+      if (this.$te('game.feature.' + cat)) return this.$t('game.feature.' + cat)
+      if (this.$te('game.element.' + cat)) return this.$t('game.element.' + cat)
+      return cat
     },
 
     // localized subtitle for a breakdown row
@@ -492,9 +604,29 @@ export default {
     .value.time-left.over
       color: #D32F2F
 
+      // who ran out of time first, second, …: a small grey number before the time
+      .time-out-order
+        font-size: 0.7em
+        margin-right: 4px
+
+        +theme using ($theme)
+          color: map-get($theme, 'gray-text-color')
+
       // a lighter red on the dark theme (the light theme's red was hard to read there)
       #app.theme--dark &
         color: #FF6E6E
+
+  // "By shared mechanics": a heading between the feature categories and the groups below it
+  .section-title
+    margin-top: 12px
+    padding-top: 8px
+    font-size: 13px
+    font-weight: 600
+    text-align: center
+
+    +theme using ($theme)
+      color: map-get($theme, 'gray-text-color')
+      border-top: 1px solid map-get($theme, 'line-color')
 
   // a category that has a sub-feature breakdown is boxed together as one group
   // (neutral tint works in both light and dark themes)

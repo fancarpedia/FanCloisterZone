@@ -4,6 +4,11 @@
     "value": "No",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "D'acord",
+    "source": "ai-claude"
+  },
   "button.show-less": {
     "en": "Show Less",
     "value": "Mostra'n menys",
@@ -140,8 +145,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "OK — ara el motor hi està d'acord: treu la prova de disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "D'acord — ara el motor hi està d'acord: treu la prova de disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -164,9 +169,34 @@
     "value": "Desacord conegut del motor: el motor encara no segueix aquesta regla aquí",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Encara no s'ha col·locat cap peça",
+    "source": "manual"
+  },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Recarrega les proves",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Un pas enrere a la partida desada",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Tornar a la col·locació de peça",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Tria una peça col·locada: la partida es reobre amb ella com a última jugada",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Tornar a la col·locació de peça a la partida desada",
     "source": "manual"
   },
   "expansion.action-tiles": {
@@ -183,6 +213,21 @@
     "en": "Bards of Carcassonne",
     "value": "Bards de Carcassona",
     "source": "manual"
+  },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Col·locar una peça de llaüt us permet posar una nota en un camí, una ciutat o un camp. Un element completat puntua una bonificació per la seva nota; un d'incomplet amb nota no puntua res.",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Cabanes de peixaters",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Fan que el riu valgui més. També es pot posar un seguidor a la cabana de fumar peix com a poissonnier (en francès, la persona que prepara el peix) i aconseguir punts addicionals.",
+    "source": "ai-claude"
   },
   "expansion.kingdoms": {
     "en": "Kingdoms",
@@ -414,6 +459,11 @@
     "value": "La ciutat puntua 2 punts per peça i per escut. Una ciutat incompleta puntua només 1 punt per peça i per escut al final de la partida.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Elements",
+    "source": "ai-claude"
+  },
   "game-setup.rules.fishhut-description": {
     "en": "Fish Hut feature.",
     "value": "Element de la barraca de pesca.",
@@ -434,10 +484,20 @@
     "value": "Peces amb aquest element",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mecàniques",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Col·locar una peça amb un cràter provoca l'impacte d'un meteorit: una tirada de dau decideix fins on arriba l'explosió, i tots els seguidors i figures neutrals de les peces afectades surten del tauler.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modificadors",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -543,6 +603,16 @@
     "en": "Over time",
     "value": "Temps excedit",
     "source": "manual"
+  },
+  "game-setup.timer.ran-out-of-time": {
+    "en": "Ran out of time",
+    "value": "Sense temps",
+    "source": "ai-claude"
+  },
+  "game-setup.timer.ran-out-order": {
+    "en": "Ran out of time: no. {order}",
+    "value": "Sense temps: núm. {order}",
+    "source": "ai-claude"
   },
   "game-setup.timer.start-short": {
     "en": "Game start",
@@ -694,6 +764,21 @@
     "value": "Rescat pagat",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Col·loca la fitxa de Privilegi Reial de la casella {place} del marcador cap per avall al costat de les peces",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "El jugador ha de col·locar una fitxa de Privilegi Reial",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Aquesta peça gira una fitxa de Privilegi Reial.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Trieu quin element es puntua primer",
@@ -719,9 +804,19 @@
     "value": "Causa: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "un rival puntuant sense vosaltres",
+    "source": "ai-claude"
+  },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "àrea amb el carretó puntuada",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "la figura que s'ha mogut aquí",
+    "en": "{figure} moving here",
+    "value": "{figure} es mou aquí",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -874,6 +969,26 @@
     "value": "Agafada prèvia",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Privilegis Reials",
+    "source": "manual"
+  },
+  "game.element.small-follower": {
+    "en": "Standard Meeple",
+    "value": "Seguidor estàndard",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2n torn: ha ampliat una zona amb el constructor",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2n torn: el drac entra en joc al llac del volcà",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Ha obtingut un seguidor",
@@ -924,6 +1039,36 @@
     "value": "Observant",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Comprada per {player}, que ha pagat 0 punts a {bidder} | Comprada per {player}, que ha pagat 1 punt a {bidder} | Comprada per {player}, que ha pagat {points} punts a {bidder}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Comprada per {player} per 0 punts | Comprada per {player} per 1 punt | Comprada per {player} per {points} punts",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Triada per {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "L'última peça, per a {player} de franc",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Venuda per {player} a {bidder} per 0 punts | Venuda per {player} a {bidder} per 1 punt | Venuda per {player} a {bidder} per {points} punts",
+    "source": "ai-claude"
+  },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Seguidor col·locat a la Ciutat de Carcassona – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Convertit per {player}",
@@ -934,9 +1079,49 @@
     "value": "Col·locat per {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Col·locat a través del portal màgic per {player}",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "No encaixa enlloc del tauler, així que s'ha robat una altra peça",
+    "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Districte del ferrer",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Districte del castell",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Districte de la catedral",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Districte del mercat",
+    "source": "ai-claude"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Figures devorades pel camí",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "No ha devorat res pel camí",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Devorat per: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -944,20 +1129,55 @@
     "value": "Cada jugador ha recuperat el seu propi seguidor",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Col·locat en una peça al costat de la mina d'or",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "De 0 peces | D'1 peça | De {count} peces",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "De 0 peces | D'1 peça | De {count} peces",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Per la ciutat completada més gran: 0 peces | Per la ciutat completada més gran: 1 peça | Per la ciutat completada més gran: {count} peces",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Mogut per {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Mogut des de la Ciutat de Carcassona – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Posat per {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Obtingut per {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, per {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Pel camí completat més llarg: 0 peces | Pel camí completat més llarg: 1 peça | Pel camí completat més llarg: {count} peces",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -968,6 +1188,26 @@
     "en": "Barn placed on its field",
     "value": "Graner col·locat al seu camp",
     "source": "manual"
+  },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Pres a {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "A través del portal màgic",
+    "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Subhasta del basar",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Peça del basar triada",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -982,6 +1222,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Descartada",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Segon torn gràcies al constructor",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Segon torn gràcies al llac del volcà",
     "source": "manual"
   },
   "game.placement.title.exchanged": {
@@ -1019,6 +1269,11 @@
     "value": "{figure} revelada i puntuada",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Puntuació de l'abat",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Peça col·locada",
@@ -1032,6 +1287,11 @@
   "game.ransom.can": {
     "en": "Buy back for 3 points",
     "value": "Rescata'l per 3 punts",
+    "source": "manual"
+  },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Primer tria quin dels teus seguidors s’intercanvia pel capturat",
     "source": "manual"
   },
   "game.ransom.not-enough-points": {
@@ -1143,6 +1403,46 @@
     "en": "Wolf",
     "value": "Llop",
     "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "franja en ambdues direccions",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "franja en una direcció",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "cantonada",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "creu",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "fitxa col·locada",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "quadrant",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "tot el tauler",
+    "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "Per mecàniques compartides",
+    "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",
@@ -1384,6 +1684,21 @@
     "value": "Et donem la benvinguda, {name}",
     "source": "manual"
   },
+  "index.update.installer-error": {
+    "en": "Installer error",
+    "value": "Error de l'instal·lador",
+    "source": "ai-claude"
+  },
+  "index.update.no-download-url": {
+    "en": "No download address is known for this version.",
+    "value": "No es coneix cap adreça de descàrrega per a aquesta versió.",
+    "source": "ai-claude"
+  },
+  "index.update.no-downloaded-file": {
+    "en": "The downloaded installer was not found.",
+    "value": "No s'ha trobat l'instal·lador descarregat.",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Crea una partida",
@@ -1519,6 +1834,11 @@
     "value": "La vostra mà",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Cap complement instal·lat | Complement instal·lat | {count} complements instal·lats",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "El complement requereix FanCloisterZone {version} o superior",
@@ -1533,6 +1853,11 @@
     "en": "Downloading classic artwork",
     "value": "S'estan descarregant els gràfics clàssics",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "S'està instal·lant {file}…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",
@@ -1560,9 +1885,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
+    "en": "Show scoring board at the bottom of the game",
     "value": "Mostra el tauler de puntuació a la part inferior de la partida",
-    "source": "manual"
+    "source": "ai-claude"
   },
   "settings.system.folder-does-not-exists": {
     "en": "Folder does not exists",

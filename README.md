@@ -38,10 +38,13 @@ that can play the expansion.
 
 Available only in development mode, not yet in released versions.
 
-* Action Tiles
-* [Cliffs and Waterfalls](https://wikicarpedia.com/car/Cliffs_and_Waterfalls_(Fan_Expansion))
-* [Gambler's Luck](https://wikicarpedia.com/car/Gambler's_Luck_(Fan_Expansion))
-* [Village Life](https://wikicarpedia.com/car/Village_Life_(Fan_Expansion))
+| Expansion | Type | Supported from |
+| --- | --- | --- |
+| Action Tiles | Add-on | ... |
+| [Cliffs and Waterfalls](https://wikicarpedia.com/car/Cliffs_and_Waterfalls_(Fan_Expansion)) | Add-on | 7.3.0 |
+| [Gambler's Luck](https://wikicarpedia.com/car/Gambler's_Luck_(Fan_Expansion)) | Add-on | 7.3.0 |
+| [Royal Privileges](https://wikicarpedia.com/car/Royal_Privileges_(Fan_Expansion)) | Build-in | 7.4.0 |
+| [Village Life](https://wikicarpedia.com/car/Village_Life_(Fan_Expansion)) | Add-on | 7.0.0 |
 
 ### Upcoming
 
@@ -92,11 +95,11 @@ yarn download-game-engine
 ## Run client against remote engine
 
 Another option is running against dev version of engine.
-Run engine listening to socket. It will be usualy started using Java IDE.
+Run engine listening to socket.
 Add program args to run configuration
 
 ```sh
-java -Dorg.slf4j.simpleLogger.log.AIRanking=debug -ea -jar build\Engine.jar -port 9001
+npm install && npm run build && node dist\cli\jcz-engine.js -p 9001
 ```
 
 Add engine's socket address to jcz-config.json (you can find location in Main menu / Help / About)
@@ -113,7 +116,7 @@ JCZ_CONFIG=/home/user/.config/Electron/jcz-config-2.json JCZ_NETWORK_DELAY=1-50 
 
 ## Special downgrades
 
-Envoronment requires node 16, yarn 1, java 17
+Envoronment requires node 16, yarn 1~~, java 17~~
 
 ### On Mac
 

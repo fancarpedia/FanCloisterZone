@@ -14,6 +14,11 @@
     "value": "Ne",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "Gerai",
+    "source": "ai-claude"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Žaisti internete vietiniame kūrėjo serveryje",
@@ -215,8 +220,8 @@
     "source": "manual"
   },
   "dev.disagreement-resolved": {
-    "en": "OK — the engine agrees now: move the test out of disagrees/",
-    "value": "Gerai — variklis dabar sutinka: perkelkite testą iš disagrees/",
+    "en": "OK — the engine agrees now: move the test out of disagrees",
+    "value": "Gerai — variklis dabar sutinka: perkelkite testą iš disagrees",
     "source": "manual"
   },
   "dev.expected-fail": {
@@ -244,9 +249,34 @@
     "value": "Žinomas variklio nesutapimas: variklis čia dar nesilaiko taisyklės",
     "source": "manual"
   },
+  "dev.no-placed-tiles": {
+    "en": "No tile has been placed yet",
+    "value": "Dar nepadėta nė viena kortelė",
+    "source": "manual"
+  },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Perkrauti testus",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Žingsnis atgal išsaugotame žaidime",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement": {
+    "en": "Step back to tile placement",
+    "value": "Grįžti į kortelės padėjimą",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-hint": {
+    "en": "Pick a placed tile: the game reopens with it as the last move",
+    "value": "Pasirinkite padėtą kortelę: žaidimas bus atvertas su ja kaip paskutiniu ėjimu",
+    "source": "manual"
+  },
+  "dev.step-back-to-tile-placement-in-save": {
+    "en": "Step Back to Tile Placement in Save",
+    "value": "Grįžti į kortelės padėjimą išsaugotame žaidime",
     "source": "manual"
   },
   "dev.switch-online-server-cancel": {
@@ -318,6 +348,11 @@
     "en": "Bards of Carcassonne",
     "value": "Karkasono bardai",
     "source": "manual"
+  },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Padėjus kortelę su liutnia, galite padėti natą ant kelio, miesto ar lauko. Užbaigtas objektas gauna premiją už savo natą; neužbaigtas objektas su nata negauna taškų.",
+    "source": "ai-claude"
   },
   "expansion.fish-huts": {
     "en": "Fish Huts",
@@ -639,6 +674,11 @@
     "value": "Miestas duoda 2 taškus už kiekvieną kortelę ir už kiekvieną skydo žymeklį. Neužbaigtas miestas žaidimo pabaigoje duoda tik 1 tašką už kortelę ir už skydo žymeklį.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Elementai",
+    "source": "ai-claude"
+  },
   "game-setup.rules.fishhut-description": {
     "en": "Fish Hut feature.",
     "value": "Žvejų trobelės objektas.",
@@ -659,10 +699,20 @@
     "value": "Kortelės su šiuo elementu",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mechanika",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Padėjus kortelę su krateriu, nukrenta meteoritas: kauliuko metimas nulemia, kaip toli siekia sprogimas, ir visi miplai bei neutralios figūrėlės ant paveiktų kortelių pašalinami nuo lentos.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modifikatoriai",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -778,6 +828,16 @@
     "en": "Over time",
     "value": "Viršytas laikas",
     "source": "manual"
+  },
+  "game-setup.timer.ran-out-of-time": {
+    "en": "Ran out of time",
+    "value": "Baigėsi laikas",
+    "source": "ai-claude"
+  },
+  "game-setup.timer.ran-out-order": {
+    "en": "Ran out of time: no. {order}",
+    "value": "Baigėsi laikas: nr. {order}",
+    "source": "ai-claude"
   },
   "game-setup.timer.start-short": {
     "en": "Game start",
@@ -964,6 +1024,21 @@
     "value": "Išpirka sumokėta",
     "source": "manual"
   },
+  "game.action.royal-privilege-place": {
+    "en": "Place the Royal Privilege token from score {place} face down next to the tiles",
+    "value": "Padėkite Karališkosios privilegijos žetoną iš taškų langelio {place} užverstą šalia kortelių",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-player-must-place": {
+    "en": "Player must place a Royal Privilege token",
+    "value": "Žaidėjas turi padėti Karališkosios privilegijos žetoną",
+    "source": "manual"
+  },
+  "game.action.royal-privilege-reveal": {
+    "en": "This tile turns over a Royal Privilege token.",
+    "value": "Ši kortelė atverčia Karališkosios privilegijos žetoną.",
+    "source": "manual"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Pasirink, kuris objektas skaičiuojamas pirmas",
@@ -989,9 +1064,19 @@
     "value": "Priežastis: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "varžovas gavo taškus be jūsų",
+    "source": "ai-claude"
+  },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "įvertintas objektas su vežimu",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
-    "en": "the figure moving here",
-    "value": "čia perkelta figūrėlė",
+    "en": "{figure} moving here",
+    "value": "{figure} juda čia",
     "source": "manual"
   },
   "game.cause.figure-moved-bigtop": {
@@ -1159,6 +1244,26 @@
     "value": "Išankstinis traukimas",
     "source": "manual"
   },
+  "game.element.royal-privileges": {
+    "en": "Royal Privileges",
+    "value": "Karališkosios privilegijos",
+    "source": "manual"
+  },
+  "game.element.small-follower": {
+    "en": "Standard Meeple",
+    "value": "Standartinis Miplas",
+    "source": "manual"
+  },
+  "game.event.double-turn-builder": {
+    "en": "2nd turn: extended a feature with the builder",
+    "value": "2-as ėjimas: statybininku išplėtė vietovę",
+    "source": "manual"
+  },
+  "game.event.double-turn-river-volcano": {
+    "en": "2nd turn: dragon enters the game on the volcano lake",
+    "value": "2-as ėjimas: drakonas įžengia į žaidimą prie ugnikalnio ežero",
+    "source": "manual"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Gavo Miplą",
@@ -1214,6 +1319,36 @@
     "value": "Stebi",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Nupirko {player} ir sumokėjo žaidėjui {bidder} 0 taškų | Nupirko {player} ir sumokėjo žaidėjui {bidder} {points} tašką | Nupirko {player} ir sumokėjo žaidėjui {bidder} {points} taškus | Nupirko {player} ir sumokėjo žaidėjui {bidder} {points} taškų",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Nupirko {player} už 0 taškų | Nupirko {player} už {points} tašką | Nupirko {player} už {points} taškus | Nupirko {player} už {points} taškų",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Pasirinko {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "Paskutinė kortelė, nemokamai palikta žaidėjui {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Pardavė {player} žaidėjui {bidder} už 0 taškų | Pardavė {player} žaidėjui {bidder} už {points} tašką | Pardavė {player} žaidėjui {bidder} už {points} taškus | Pardavė {player} žaidėjui {bidder} už {points} taškų",
+    "source": "ai-claude"
+  },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Miplas padėtas į Karkasonės miestą – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Pavertė {player}",
@@ -1224,9 +1359,49 @@
     "value": "Padėjo {player}",
     "source": "manual"
   },
+  "game.placement.deployed-through-portal-by": {
+    "en": "Deployed through the Magic portal by {player}",
+    "value": "Padėjo {player} per magiškąjį portalą",
+    "source": "manual"
+  },
   "game.placement.discarded-reason": {
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Jos niekur negalima padėti ant lentos, todėl ištraukta kita plytelė",
+    "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Kalvių rajonas",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Pilies rajonas",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Katedros rajonas",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Turgaus rajonas",
+    "source": "ai-claude"
+  },
+  "game.placement.dragon-ate": {
+    "en": "Figures eaten on the way",
+    "value": "Pakeliui suėstos figūrėlės",
+    "source": "manual"
+  },
+  "game.placement.dragon-ate-nothing": {
+    "en": "Nothing eaten on the way",
+    "value": "Pakeliui nieko nesuėdė",
+    "source": "manual"
+  },
+  "game.placement.eaten-by": {
+    "en": "Eaten by {figure}",
+    "value": "Suėdė: {figure}",
     "source": "manual"
   },
   "game.placement.exchanged-reason": {
@@ -1234,20 +1409,55 @@
     "value": "Kiekvienas žaidėjas atgavo savo miplą",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Padėta ant plytelės šalia aukso kasyklos",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Iš 0 plytelių | Iš {count} plytelės | Iš {count} plytelių | Iš {count} plytelių",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Iš 0 plytelių | Iš {count} plytelės | Iš {count} plytelių | Iš {count} plytelių",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Už didžiausią užbaigtą miestą: 0 plytelių | Už didžiausią užbaigtą miestą: {count} plytelė | Už didžiausią užbaigtą miestą: {count} plytelės | Už didžiausią užbaigtą miestą: {count} plytelių",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Perkėlė {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Perkelta iš Karkasonės miesto – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Padėjo {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Gavo {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, žaidėjas {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Už ilgiausią užbaigtą kelią: 0 plytelių | Už ilgiausią užbaigtą kelią: {count} plytelė | Už ilgiausią užbaigtą kelią: {count} plytelės | Už ilgiausią užbaigtą kelią: {count} plytelių",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1258,6 +1468,26 @@
     "en": "Barn placed on its field",
     "value": "Tvartas pastatytas jo lauke",
     "source": "manual"
+  },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Paimta iš žaidėjo {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.through-portal": {
+    "en": "Through the Magic portal",
+    "value": "Per magiškąjį portalą",
+    "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Turgaus aukcionas",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Pasirinkta turgaus kortelė",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1272,6 +1502,16 @@
   "game.placement.title.discarded": {
     "en": "Discarded",
     "value": "Išmesta",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn": {
+    "en": "Second turn by the builder",
+    "value": "Antras ėjimas dėl statybininko",
+    "source": "manual"
+  },
+  "game.placement.title.double-turn-river-volcano": {
+    "en": "Second turn by the volcano lake",
+    "value": "Antras ėjimas dėl ugnikalnio ežero",
     "source": "manual"
   },
   "game.placement.title.exchanged": {
@@ -1309,6 +1549,11 @@
     "value": "{figure} atskleistas ir įvertintas",
     "source": "manual"
   },
+  "game.placement.title.scoring-abbot": {
+    "en": "Scoring Abbot",
+    "value": "Abato įvertinimas",
+    "source": "ai-claude"
+  },
   "game.placement.title.tile-placed": {
     "en": "Tile placed",
     "value": "Padėta kortelė",
@@ -1322,6 +1567,11 @@
   "game.ransom.can": {
     "en": "Buy back for 3 points",
     "value": "Išpirkti už 3 taškus",
+    "source": "manual"
+  },
+  "game.ransom.exchange-pending": {
+    "en": "First choose which of your meeples is exchanged for the captured one",
+    "value": "Pirmiausia pasirinkite, kuris jūsų Miplas bus iškeistas į sugautąjį",
     "source": "manual"
   },
   "game.ransom.not-enough-points": {
@@ -1448,6 +1698,46 @@
     "en": "payment",
     "value": "išmoka",
     "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-both-ways": {
+    "en": "two-way band",
+    "value": "juosta į abi puses",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-band-one-way": {
+    "en": "one-way band",
+    "value": "juosta į vieną pusę",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-corner": {
+    "en": "corner",
+    "value": "kampas",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-cross": {
+    "en": "cross",
+    "value": "kryžius",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-placed": {
+    "en": "token placed",
+    "value": "žetonas padėtas",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-quadrant": {
+    "en": "quadrant",
+    "value": "ketvirtis",
+    "source": "manual"
+  },
+  "game.scoring.royal-privilege-whole-board": {
+    "en": "whole board",
+    "value": "visa lenta",
+    "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "Pagal bendrą mechaniką",
+    "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",
@@ -1714,6 +2004,21 @@
     "value": "Sveiki, {name}",
     "source": "manual"
   },
+  "index.update.installer-error": {
+    "en": "Installer error",
+    "value": "Diegimo programos klaida",
+    "source": "ai-claude"
+  },
+  "index.update.no-download-url": {
+    "en": "No download address is known for this version.",
+    "value": "Šiai versijai nežinomas atsisiuntimo adresas.",
+    "source": "ai-claude"
+  },
+  "index.update.no-downloaded-file": {
+    "en": "The downloaded installer was not found.",
+    "value": "Atsisiųsta diegimo programa nerasta.",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Sukurti žaidimą",
@@ -1864,6 +2169,11 @@
     "value": "Reikia atnaujinti į v%VERSION%.",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Nėra įdiegtų priedų | {count} priedas įdiegtas | {count} priedai įdiegti | {count} priedų įdiegta",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "Papildymui reikia FanCloisterZone {version} ar naujesnės versijos",
@@ -1878,6 +2188,11 @@
     "en": "Downloading classic artwork",
     "value": "Atsisiunčiama klasikinė grafika",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "Įdiegiamas {file}…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",
@@ -1905,9 +2220,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
+    "en": "Show scoring board at the bottom of the game",
     "value": "Rodyti taškų lentą žaidimo apačioje",
-    "source": "manual"
+    "source": "ai-claude"
   },
   "settings.system.folder-does-not-exists": {
     "en": "Folder does not exists",

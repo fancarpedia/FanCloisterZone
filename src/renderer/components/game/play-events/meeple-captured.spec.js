@@ -11,8 +11,9 @@ const src = read('MeepleReturnedEvent.vue')
 const start = src.indexOf('    onMouseEnter () {')
 const body = src.slice(src.indexOf('{', start) + 1, src.indexOf('\n    },', start))
 // eslint-disable-next-line no-new-func
-const run = new Function('withCause', body)
-const onMouseEnter = function () { return run.call(this, e => e) }
+// its imports, passed in (the dragon's helpers: never eaten by the dragon here)
+const run = new Function('withCause', 'isEatenByDragon', 'dragonMoveOf', 'showDragonMove', body)
+const onMouseEnter = function () { return run.call(this, e => e, () => false, () => null, () => {}) }
 
 describe('a follower captured by a tower, in the history', () => {
   it('is drawn behind prison bars, not crossed out', () => {

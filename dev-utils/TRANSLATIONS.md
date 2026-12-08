@@ -13,6 +13,20 @@ WikiCarpedia page  ->  dev-utils/locale-pages/<code>.txt   (SOURCE, saved by han
 copies lag the wiki (see the version table below), so a value identical to English there just as often
 means *translated on the wiki after the last download* as *never translated*.
 
+## What is kept in the repo
+
+Everything needed to reproduce the locale files on another computer:
+
+- `locale-db/<code>.json` - the translation memory: **every** translation that is not (yet) on the wiki
+  page (AI-filled and hand-merged), with the English it was made from. This is the only file that
+  cannot be re-created - keep it committed.
+- the scripts in this folder and this document.
+
+Everything in `locale-raw/` is a work file and is gitignored - the downloaded wiki locale blocks
+(`*.raw.json`, downloaded live again by every `sync-locales` run), `*.todo.json`, `*.filled.json`,
+`*.ai-claude-<date>.json`, `PENDING.json` and one-off merge files; merge a hand-made `{key: text}` file with
+`--merge`, then delete it - its content lives in the memory. `locale-pages/` is scratch too.
+
 ## The one rule
 
 **Never change an existing translation. Only untranslated or outdated ones.**
@@ -49,6 +63,26 @@ node dev-utils/translate-locales.js --lang <c> --merge <f>  # add {key: text} to
 node dev-utils/translate-locales.js --lang <c> --apply      # -> locale-raw/<c>.filled.json
 node dev-utils/translate-locales.js --lang <c> --install    # -> src/renderer/locales/<c>.json, @version +"-ai"
 ```
+
+### AI translation with Claude Code
+
+```bash
+yarn run sync-locales --ai                                  # sync, then translate what is left, install again
+node dev-utils/ai-translate.js --lang <c>[,<c>]             # only the AI step, on locale-raw/<c>.todo.json
+node dev-utils/ai-translate.js --lang <c> --dry-run         # ask + check, keep the memory unchanged
+```
+
+`ai-translate.js` sends the work list's empty items to Claude Code headless (`claude -p`, read-only tools,
+the user's own login - no API key), 60 per request (`--batch`), in one Claude session per language: the
+first request carries the instructions, every further batch of that language resumes the session
+(`--resume`) with only the new strings, and the next language starts a new session. Claude reads this file, the glossaries and
+`locales/<c>.json` for the terminology. Each answer is checked - the `{placeholders}` must be exactly the
+English ones, a plural string must have nplurals + 1 forms - and a failing one stays untranslated and is
+reported. Accepted answers are saved to `locale-raw/<c>.ai-claude-<date>.json` and merged into the memory
+with `source: "ai-claude"`; only wiki-marked strings are ever sent, so no human translation is touched.
+
+Needs the Claude Code CLI (`npm install -g @anthropic-ai/claude-code`, then run `claude` once to sign in).
+Another command or path: `--claude <cmd>` or the `CLAUDE_CLI` variable; a model: `--model <name>`.
 
 The memory stores `{ en, value, source }` per full key path. `en` is the English the translation was made
 FROM: an unchanged English reuses the entry verbatim, a changed one invalidates it. `--merge` takes the

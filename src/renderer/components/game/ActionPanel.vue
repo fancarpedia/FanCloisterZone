@@ -8,6 +8,8 @@
         {{ $t('game.action.host-terminated-the-game') }}
       </v-alert>
     </div>
+    <!-- dev "Step Back to Tile Placement in Save": pick the placed tile to step back to -->
+    <StepBackTilePanel v-else-if="stepBackPicker" />
     <!-- an online game ended by a resignation: who resigned and who won, no more actions -->
     <ResignationPanel v-else-if="resignation" />
     <PointsExpression
@@ -42,7 +44,7 @@
          TILE_ROTATION_DISALLOWED (see canRotatePlacedTile). -->
     <div
       v-if="action && local && !ai && canRotatePlacedTile && !resignation"
-      v-show="!pointsExpression && !notifyConnectionClosed && !returnedMeeplePanel && !awardedMeeplePanel && !returnedTokenPanel && !diceRollPanel && !placementPanel"
+      v-show="!stepBackPicker && !pointsExpression && !notifyConnectionClosed && !returnedMeeplePanel && !awardedMeeplePanel && !returnedTokenPanel && !diceRollPanel && !placementPanel"
       class="pass-item rotate-placed rotate-first"
     >
       <ActionButton
@@ -52,11 +54,18 @@
         @click="rotatePlacedTile"
       />
     </div>
+    <!-- another player (or the AI) is on turn: a bullet in their colour before "Player must …",
+         so the text says WHO without looking at the corner triangle -->
+    <span
+      v-if="showActivePlayerIndicator && !(local && !ai) && !resignation"
+      v-show="!pointsExpression && !notifyConnectionClosed"
+      :class="`active-player-bullet ${colorCssClass(action.player)} color-bg`"
+    />
     <!-- use v-show bit v-if for pointsExoression - to not hide related layers when pointExpression is triggered by mouse hover  -->
     <component
       :is="actionComponent"
       v-if="action && !resignation"
-      v-show="!pointsExpression && !notifyConnectionClosed && !returnedMeeplePanel && !awardedMeeplePanel && !returnedTokenPanel && !diceRollPanel && !placementPanel"
+      v-show="!stepBackPicker && !pointsExpression && !notifyConnectionClosed && !returnedMeeplePanel && !awardedMeeplePanel && !returnedTokenPanel && !diceRollPanel && !placementPanel"
       :action="action"
       :phase="phase"
       :local="local && !ai"
@@ -102,7 +111,7 @@
 
     <GameResultPanel
       v-else-if="phase === 'GameOverPhase'"
-      v-show="!pointsExpression && !returnedMeeplePanel && !awardedMeeplePanel && !returnedTokenPanel && !diceRollPanel && !placementPanel"
+      v-show="!stepBackPicker && !pointsExpression && !returnedMeeplePanel && !awardedMeeplePanel && !returnedTokenPanel && !diceRollPanel && !placementPanel"
       class="game-over"
     />
 
@@ -111,7 +120,9 @@
       :class="`active-player-marker ${colorCssClass(action.player)} color-fill`"
       width="42" height="42"
     >
-      <polygon points="0,0 42,0 42,42" />
+      <!-- inset by 1.5 so a border (the black player on the dark theme, player-colors.scss) is not
+           cut off at the svg's edges -->
+      <polygon points="1.5,1.5 40.5,1.5 40.5,40.5" />
     </svg>
 
     <audio
@@ -148,6 +159,7 @@ import RemoveMageOrWitchAction from '@/components/game/actions/RemoveMageOrWitch
 import AwardedMeeplePanel from '@/components/game/AwardedMeeplePanel.vue'
 import ReturnedMeeplePanel from '@/components/game/ReturnedMeeplePanel.vue'
 import ReturnedTokenPanel from '@/components/game/ReturnedTokenPanel.vue'
+import StepBackTilePanel from '@/components/game/StepBackTilePanel.vue'
 import SelectPrisonerToExchangeAction from '@/components/game/actions/SelectPrisonerToExchangeAction.vue'
 // resolved by name ("ScoringPhase" + "Action") while scoring waits for SCORE_FIRST
 import ScoringPhaseAction from '@/components/game/actions/ScoringPhaseAction.vue'
@@ -194,6 +206,7 @@ export default {
     PointsExpression,
     RemoveMageOrWitchAction,
     AwardedMeeplePanel,
+    StepBackTilePanel,
     ReturnedMeeplePanel,
     ReturnedTokenPanel,
     SelectPrisonerToExchangeAction,
@@ -240,6 +253,7 @@ export default {
       returnedMeeplePanel: state => state.board.returnedMeeplePanel,
       returnedTokenPanel: state => state.board.returnedTokenPanel,
       placementPanel: state => state.board.placementPanel,
+      stepBackPicker: state => state.game.stepBackPicker,
       beep: state => state.settings.beep,
       activePlayerIndicatorTriangle: state => state.settings.activePlayerIndicatorTriangle
     }),
@@ -252,7 +266,7 @@ export default {
     // small-screen panel tint can never disagree about when to show it. The overlay panels take
     // the whole bar over, and marking a player while one of them is up would be misleading.
     showActivePlayerIndicator () {
-      return !!this.action && this.activePlayerIndicatorTriangle &&
+      return !!this.action && this.activePlayerIndicatorTriangle && !this.stepBackPicker &&
         !this.returnedMeeplePanel && !this.awardedMeeplePanel &&
         !this.returnedTokenPanel && !this.diceRollPanel && !this.placementPanel
     },
@@ -276,7 +290,7 @@ export default {
 
     // a history event's panel shown in place of the action, while it is hovered
     standInShown () {
-      return !!(this.pointsExpression || this.returnedMeeplePanel || this.awardedMeeplePanel ||
+      return !!(this.stepBackPicker || this.pointsExpression || this.returnedMeeplePanel || this.awardedMeeplePanel ||
         this.returnedTokenPanel || this.diceRollPanel || this.placementPanel)
     },
 
@@ -512,6 +526,16 @@ export default {
   position: absolute
   top: 0
   right: 0
+
+// the colour bullet before "Player must …" (another player on turn)
+.active-player-bullet
+  flex: 0 0 auto
+  align-self: center
+  width: 14px
+  height: 14px
+  border-radius: 50%
+  margin: 0 -4px 0 16px
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35)
 
 // Small screens: the bar takes the full width instead of leaving the deck counter a slot beside
 // it (game.vue moves that below the bar). Same breakpoint as the active-player tint (shared.sass).

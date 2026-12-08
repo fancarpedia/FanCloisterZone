@@ -726,6 +726,9 @@ export const actions = {
         }
       })
       setup.rules = rules
+      // a new game turns its starting configuration again (the engine, randomStartRotation): drop
+      // the mark a played game's setup carries (a rematch, a setup taken from a save)
+      delete setup.startRotated
       // a saved / bookmarked / rematch setup may predate the supply list — recompute it from its
       // elements (the server's pre-draw relies on it to hold back a slot for an unplaced palace)
       const addons = { ...(setup.addons || {}) }

@@ -1,8 +1,0 @@
-{
-  "button.yes": "Áno",
-  "game.feature.waterfall": "Tok rieky",
-  "game.resign.resign": "Vzdať sa",
-  "game-setup.open-game.not-ready": "Nepripravený",
-  "game-setup.rules.waterfall-description": "Vodopády dávajú riekam smer: voda tečie od prameňov k jazerám a každé rozvetvenie rieky potrebuje rieku, ktorá do neho priteká, a rieku, ktorá z neho odteká. Kartičky možno položiť len tam, kadiaľ voda ešte môže tiecť.",
-  "game-setup.rules.waterfall-disabled": "V hre nie je žiadna kartička s vodopádom (riekou so smerom toku)."
-}

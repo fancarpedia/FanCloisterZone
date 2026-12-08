@@ -9,6 +9,12 @@
         <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
         <feMorphology operator="dilate" radius="10" />
       </filter>
+      <!-- the same for a little building, drawn at ×1.2: radius 25 → 30 on the board, the margin a
+           note gets (10 × 3) -->
+      <filter id="emphasis-silhouette-lb" x="-30%" y="-30%" width="160%" height="160%">
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+        <feMorphology operator="dilate" radius="25" />
+      </filter>
       <mask id="emphasis-layer-mask">
         <rect x="0" y="0" width="100%" height="100vh" fill="white" />
         <g
@@ -69,6 +75,33 @@
             cx="-40" cy="-40" :r="TUNNEL_RADIUS"
             :transform="t"
           />
+          <!-- a tunnel token's road ends (its history event): opened in the dimming -->
+          <g
+            v-for="(r, idx) in tunnelRoadPlaces"
+            :key="'tunnel-road-' + idx"
+            :transform="r.transform"
+          >
+            <FeatureClip :clip="r.clip" />
+          </g>
+          <!-- what else was counted (involved: a watchtower's features, a road's marketplace bonus
+               roads): opened too — tinted amber on top (involved-shapes below) -->
+          <g
+            v-for="(feature, idx) in involvedPlaces"
+            :key="'involved-open-' + idx"
+            :transform="transformPosition(feature.tile.position)"
+          >
+            <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
+              <FeatureClip :clip="feature.clip" />
+            </g>
+          </g>
+          <!-- a tunnel token's whole current road (its history event): opened in the dimming -->
+          <g
+            v-for="(r, idx) in tunnelRoadShapes.all"
+            :key="'tunnel-road-now-' + idx"
+            :transform="r.transform"
+          >
+            <FeatureClip :clip="r.clip" />
+          </g>
           <!-- a lit road / city / field's Bards notes: the note artwork overhangs the segment, so its
                own shape (silhouette of the image, as TokenLayer draws it) is opened too -->
           <g
@@ -82,6 +115,21 @@
               filter="url(#emphasis-silhouette)"
             />
           </g>
+          <!-- the little buildings a score counted (emphasis.littleBuildings), on its lit tiles: a
+               building stands in the middle of its tile, often outside the scored feature's shape,
+               so it is opened in its own silhouette with a lit margin, as a Bards note is -->
+          <g
+            v-for="(b, idx) in buildingTransforms"
+            :key="'lb-' + idx"
+            :transform="b.transform"
+          >
+            <!-- explicit size: an <image> without one has no box in the mask, so nothing is opened -->
+            <image
+              :href="b.src" :width="b.w" :height="b.h"
+              transform="scale(1.2)"
+              filter="url(#emphasis-silhouette-lb)"
+            />
+          </g>
           <!-- every meeple / figure the history draws back (EventMeeplesLayer, NeutralFigureGhostLayer)
                gets a circle in the dimming, so it is never shown greyed out under it -->
           <circle
@@ -89,6 +137,19 @@
             :key="'figure-' + idx"
             :x="0" :y="0" :r="BASE_SIZE * 0.3"
             :transform="t"
+          />
+          <!-- the majority crown above each winner meeple (EventMeeplesLayer, drawn on top): opened in
+               its own shape plus a padding (the black stroke), so it never sits on the dimming -->
+          <path
+            v-for="(t, idx) in crownTransforms"
+            :key="'crown-' + idx"
+            :d="CROWN_PATH"
+            :transform="t"
+            fill="black"
+            stroke="black"
+            :stroke-width="CROWN_PADDING * 2"
+            stroke-linejoin="miter"
+            stroke-miterlimit="10"
           />
           <!-- extra single spots opened on top of any emphasis type (e.g. the courier beside the
                feature it scored) -->
@@ -98,6 +159,17 @@
             :x="0" :y="0" :r="BASE_SIZE * 0.3"
             :transform="p"
           />
+          <!-- extra features opened on top in their own shape (e.g. the scored features that let a
+               follower into the City of Carcassonne): lit like the subject, no border -->
+          <g
+            v-for="(feature, idx) in extraFeaturePlaces"
+            :key="'extra-feature-' + idx"
+            :transform="transformPosition(feature.tile.position)"
+          >
+            <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
+              <FeatureClip :clip="feature.clip" />
+            </g>
+          </g>
           <!-- extra whole tiles opened on top (e.g. the tile whose placement caused the event) -->
           <rect
             v-for="(pos, idx) in emphasis.extraTiles || []"
@@ -116,15 +188,103 @@
     />
     <!-- what was counted for a score without scoring itself (a watchtower's monasteries, roads,
          cities, coat-of-arms segments): tinted in another colour over the lit area -->
+    <!-- the tint: one fill per piece (the pieces touch, so the tint has no seams) and ONE joined
+         border around each whole feature — stroked twice as wide, with the inside of the union
+         masked away (docs/HIGHLIGHTING.md, rule 0) -->
     <g v-if="involvedPlaces.length" :transform="globalTransform" class="involved-shapes">
-      <g
-        v-for="(feature, idx) in involvedPlaces"
-        :key="'involved-' + idx"
-        :transform="transformPosition(feature.tile.position)"
-      >
-        <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
-          <FeatureClip :clip="feature.clip" />
+      <defs>
+        <mask id="involved-outline-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
+              x="-1000000" y="-1000000" width="2000000" height="2000000">
+          <rect x="-1000000" y="-1000000" width="2000000" height="2000000" fill="white" />
+          <g
+            v-for="(feature, idx) in involvedPlaces"
+            :key="'involved-mask-' + idx"
+            :transform="transformPosition(feature.tile.position)"
+            fill="black"
+          >
+            <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
+              <FeatureClip :clip="feature.clip" />
+            </g>
+          </g>
+        </mask>
+      </defs>
+      <g class="involved-fill">
+        <g
+          v-for="(feature, idx) in involvedPlaces"
+          :key="'involved-' + idx"
+          :transform="transformPosition(feature.tile.position)"
+        >
+          <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
+            <FeatureClip :clip="feature.clip" />
+          </g>
         </g>
+      </g>
+      <g class="involved-outline" mask="url(#involved-outline-mask)">
+        <g
+          v-for="(feature, idx) in involvedPlaces"
+          :key="'involved-outline-' + idx"
+          :transform="transformPosition(feature.tile.position)"
+        >
+          <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
+            <FeatureClip :clip="feature.clip" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <!-- a tunnel token's road as it was when the token was placed: the "where it was" mark — a thin
+         grey dashed line (as the neutral figure's origin ring, NeutralFigureGhostLayer). The current
+         road itself is only lit (the mask above), with no border, like every lit feature.
+         See docs/HIGHLIGHTING.md. -->
+    <!-- One outline around the whole road, not one per tile: each tile's shape is stroked twice as
+         wide and everything inside the road is masked away — the seams between tiles lie inside, so
+         they vanish, and only the outer half of the line (the usual width) is left. -->
+    <g v-if="tunnelRoadShapes.then.length" :transform="globalTransform">
+      <defs>
+        <mask id="past-outline-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
+              x="-1000000" y="-1000000" width="2000000" height="2000000">
+          <rect x="-1000000" y="-1000000" width="2000000" height="2000000" fill="white" />
+          <g
+            v-for="(r, idx) in tunnelRoadShapes.then"
+            :key="'tunnel-road-then-mask-' + idx"
+            :transform="r.transform"
+            fill="black"
+          >
+            <FeatureClip :clip="r.clip" />
+          </g>
+          <!-- the line passes under the meeples standing on the road: cut away where they stand -->
+          <circle
+            v-for="(t, idx) in roadMeepleTransforms"
+            :key="'tunnel-road-meeple-' + idx"
+            cx="0" cy="0" :r="BASE_SIZE * 0.17"
+            fill="black"
+            :transform="t"
+          />
+        </mask>
+      </defs>
+      <g class="past-outline" mask="url(#past-outline-mask)">
+        <g
+          v-for="(r, idx) in tunnelRoadShapes.then"
+          :key="'tunnel-road-then-' + idx"
+          :transform="r.transform"
+        >
+          <FeatureClip
+            :clip="r.clip"
+            fill="none"
+            :stroke-width="BASE_SIZE * 0.05"
+            :stroke-dasharray="BASE_SIZE * 0.05 + ' ' + BASE_SIZE * 0.04"
+          />
+        </g>
+      </g>
+    </g>
+    <!-- the tunnel tokens on that road, drawn again over the outline (as TokenLayer draws them) -->
+    <g v-if="tunnelTokensOnRoad.length" :transform="globalTransform" class="event-tokens">
+      <g
+        v-for="(t, idx) in tunnelTokensOnRoad"
+        :key="'tunnel-token-' + idx"
+        :class="t.cssClass"
+        :transform="t.transform"
+      >
+        <use x="-210" y="-210" :width="340" :height="340" :href="TOKENS_SVG + '#tunnel'" />
       </g>
     </g>
     <!-- tokens the history draws back where they were placed, over the dimming (a Curd Cheese that
@@ -149,24 +309,63 @@
         stroke-opacity="0.4"
       />
     </g>
+    <!-- gold pieces the history draws back where they lay (taken by a scoring since, or the piece a
+         gold mine placed), over the dimming — drawn as TokenLayer draws gold: the piece and how
+         many (the count is left out when unknown) -->
+    <g v-if="(emphasis.golds || []).length" :transform="globalTransform" class="event-golds">
+      <g
+        v-for="(g, idx) in emphasis.golds"
+        :key="'gold-' + idx"
+        :transform="transformPosition(g.position) + ' ' + upright(750, 92.5)"
+      >
+        <rect x="500" width="500" height="185" fill="black" fill-opacity="0.4" />
+        <image x="510" :href="GOLD_IMAGE" height="185" />
+        <text
+          v-if="g.count"
+          x="875" y="145"
+          fill="white"
+          :style="{ 'font-size': '154px', 'font-weight': 500 }"
+        >
+          {{ g.count }}
+        </text>
+      </g>
+    </g>
+    <!-- the names of the lit City of Carcassonne districts -->
+    <g v-if="districtSpots.length" :transform="globalTransform">
+      <CocDistrictLabels :pointers="districtSpots" />
+    </g>
   </g>
 </template>
 
 <script>
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import FeatureClip from '@/components/game/layers/FeatureClip.vue'
+import CocDistrictLabels from '@/components/game/layers/CocDistrictLabels.vue'
 import { BASE_SIZE } from '@/constants/ui'
+import { CROWN_PATH, crownTransform, eventMeepleGroups } from '@/utils/event-meeples'
 
 // a Bards note (111×115 artwork), opened in its own shape on a lit feature (noteTransforms)
 const NOTE_SRC = require('~/assets/figures/bards_note.png')
+// the little buildings (as TokenLayer draws them: ×1.2, turned upright around cx, cy); w × h is
+// the artwork's own size in pixels
+const LITTLE_BUILDINGS = {
+  LB_SHED: { src: require('~/assets/figures/lb_shed.png'), w: 300, h: 300, cx: 180, cy: 180 },
+  LB_HOUSE: { src: require('~/assets/figures/lb_house.png'), w: 300, h: 300, cx: 180, cy: 180 },
+  LB_TOWER: { src: require('~/assets/figures/lb_tower.png'), w: 220, h: 450, cx: 132, cy: 270 }
+}
+// the tunnel token artwork (as TokenLayer draws it), redrawn over a tunnel road's outline
+const TOKENS_SVG = require('~/assets/tokens.svg')
 
 // tokens the history can draw back (emphasis.tokens), sized as on the board (TokenLayer)
+const GOLD_IMAGE = require('~/assets/figures/gold.png')
+
 const TOKEN_ART = {
   CURD_CHEESE: { src: require('~/assets/figures/curd_cheese.svg'), w: 240, h: 300 }
 }
 
 export default {
   components: {
+    CocDistrictLabels,
     FeatureClip
   },
 
@@ -181,8 +380,20 @@ export default {
     // the tile at the origin plus one tile all around it, with a small margin
     const lo = -BASE_SIZE - 20
     const hi = 2 * BASE_SIZE + 20
-    // a tunnel token is drawn 340 wide (TokenLayer) — a little more, so it shows whole
-    return { BASE_SIZE, FRAME_3X3: [lo, lo, hi, lo, hi, hi, lo, hi].join(' '), TUNNEL_RADIUS: 190, NOTE_SRC }
+    // a tunnel token is drawn 340 wide (TokenLayer) — the circle (r 240, 480 across) leaves a clear
+    // lit margin around it
+    return {
+      BASE_SIZE,
+      GOLD_IMAGE,
+      FRAME_3X3: [lo, lo, hi, lo, hi, hi, lo, hi].join(' '),
+      TUNNEL_RADIUS: 240,
+      NOTE_SRC,
+      TOKENS_SVG,
+      CROWN_PATH,
+      // the lit margin around a majority crown, in the crown's own units (×8.4 on the board ≈ 34);
+      // mitred joins keep the crown's points sharp
+      CROWN_PADDING: 4
+    }
   },
 
   computed: {
@@ -205,6 +416,33 @@ export default {
           } catch (e) {
             console.warn('No note spot for', n)
           }
+        }
+      }
+      return out
+    },
+
+    // the little buildings standing on the lit tiles, when the score counted them
+    // (emphasis.littleBuildings) — placed as TokenLayer draws them
+    buildingTransforms () {
+      if (!this.emphasis.littleBuildings) return []
+      const e = this.emphasis
+      let positions = []
+      if (e.type === 'tile') positions = [e.position]
+      else if (e.type === 'tiles') positions = e.positions || []
+      else if (e.type === 'feature') positions = (e.places || []).map(p => p && p.tile && p.tile.position)
+      const lit = new Set(positions.filter(Boolean).map(p => p[0] + ',' + p[1]))
+      if (!lit.size) return []
+      const tokens = this.$store.state.game.tokens || {}
+      const out = []
+      for (const [token, art] of Object.entries(LITTLE_BUILDINGS)) {
+        for (const pos of tokens[token] || []) {
+          if (!pos || !lit.has(pos[0] + ',' + pos[1])) continue
+          out.push({
+            src: art.src,
+            w: art.w,
+            h: art.h,
+            transform: 'translate(500 400) ' + this.transformPosition(pos) + ' ' + this.upright(art.cx, art.cy)
+          })
         }
       }
       return out
@@ -238,17 +476,176 @@ export default {
       return out
     },
 
-    // emphasis.involved: [{ tile, feature, location }] — the shapes to tint (see the template)
-    involvedPlaces () {
-      try {
-        return (this.emphasis.involved || [])
-          .filter(p => p && p.tile)
-          .map(({ tile, location, feature }) => ({ tile, ...this.$theme.getFeature(tile, feature, location, this.bridges) }))
-          .filter(f => f.clip)
-      } catch (e) {
-        console.error(e)
-        return []
+    // emphasis.tunnelRoad: { then, now, token, player } (utils/tunnel-road.js) → the road's shapes:
+    // all (the current road, lit), then (the road when the token was placed: dashed past outline),
+    // later (joined since)
+    tunnelRoadShapes () {
+      const road = this.emphasis.tunnelRoad
+      const out = { all: [], then: [], later: [] }
+      if (!road || !Array.isArray(road.now)) return out
+      const key = p => `${p.position[0]},${p.position[1]},${p.location}`
+      const thenKeys = new Set((road.then || []).map(key))
+      for (const p of road.now) {
+        try {
+          const tile = this.tileOn(p.position)
+          if (!tile) continue
+          const f = this.$theme.getFeature(tile, 'Road', p.location, this.bridges)
+          if (!f || !f.clip) continue
+          const shape = {
+            clip: f.clip,
+            transform: this.transformPosition(tile.position) + ' ' + this.transformRotation(f.rotation) + ' ' + (f.transform || '')
+          }
+          out.all.push(shape)
+          out[thenKeys.has(key(p)) ? 'then' : 'later'].push(shape)
+        } catch (e) {
+          console.warn('No road shape for', p)
+        }
       }
+      return out
+    },
+
+    // where the meeples on the current road of emphasis.tunnelRoad stand (their feature point) —
+    // the road's dashed outline is cut away there, so it reads as passing under them
+    roadMeepleTransforms () {
+      const road = this.emphasis.tunnelRoad
+      if (!road || !Array.isArray(road.now) || !road.now.length) return []
+      const out = []
+      for (const m of this.$store.state.game.deployedMeeples || []) {
+        if (!m || !m.position || m.feature !== 'Road' || !m.location) continue
+        const onRoad = road.now.some(p => p.position[0] === m.position[0] && p.position[1] === m.position[1] &&
+          p.location === m.location)
+        if (!onRoad) continue
+        try {
+          out.push(this.transformPoint(m))
+        } catch (e) {
+          // a spot the artwork does not know
+        }
+      }
+      return out
+    },
+
+    // the tunnel tokens lying on the current road of emphasis.tunnelRoad, in their colours and
+    // where TokenLayer draws them — redrawn over the road's dashed outline
+    tunnelTokensOnRoad () {
+      const out = []
+      for (const { end, token, player } of this.tunnelEndsOnRoad) {
+        try {
+          out.push({
+            transform: `${this.transformTunnelEnd(end)} ${this.upright(-40, -40)}`,
+            cssClass: this.$store.getters['game/tunnelTokenColorCssClass'](token, player)
+          })
+        } catch (e) {
+          console.warn('No tunnel spot for', end)
+        }
+      }
+      return out
+    },
+
+    // every placed tunnel token on the current road of emphasis.tunnelRoad: [{ end, token, player }]
+    tunnelEndsOnRoad () {
+      const road = this.emphasis.tunnelRoad
+      if (!road || !Array.isArray(road.now) || !road.now.length) return []
+      const tokens = this.$store.state.game.tokens || {}
+      const out = []
+      for (const k of Object.keys(tokens).filter(k => k.startsWith('TUNNEL_'))) {
+        const [token, player] = k.split('.')
+        for (const end of tokens[k] || []) {
+          if (!end || !end.position || !end.location) continue
+          const onRoad = road.now.some(p => p.position[0] === end.position[0] && p.position[1] === end.position[1] &&
+            [...end.location].every(c => (p.location || '').includes(c)))
+          if (onRoad) out.push({ end, token, player: parseInt(player) })
+        }
+      }
+      return out
+    },
+
+    // emphasis.tunnelRoads: [{ position, location }] — the tunnel's road shape on each end's tile,
+    // lit (the fallback when the whole road cannot be worked out)
+    tunnelRoadPlaces () {
+      const out = []
+      for (const r of this.emphasis.tunnelRoads || []) {
+        if (!r || !r.position || !r.location) continue
+        try {
+          const tile = this.tileOn(r.position)
+          if (!tile) continue
+          const f = this.$theme.getFeature(tile, 'Tunnel', r.location, [])
+          if (!f || !f.clip) continue
+          out.push({
+            clip: f.clip,
+            transform: this.transformPosition(tile.position) + ' ' + this.transformRotation(f.rotation) + ' ' + (f.transform || '')
+          })
+        } catch (e) {
+          console.warn('No tunnel road for', r)
+        }
+      }
+      return out
+    },
+
+    // emphasis.involved: [{ tile, feature, location }] — the shapes to tint (see the template)
+    // a shape the artwork does not define (e.g. a marketplace in an artwork without one) is skipped
+    // on its own — the rest is still tinted
+    // every lit spot that may be a City of Carcassonne district (CocDistrictLabels keeps only those)
+    districtSpots () {
+      const e = this.emphasis || {}
+      const placeSpot = p => p && p.tile && { position: p.tile.position, feature: p.feature, location: p.location }
+      return [
+        e.type === 'meeple' ? e : null,
+        ...(e.extraPoints || []),
+        ...(e.points || []),
+        ...(e.type === 'feature' ? (e.places || []).map(placeSpot) : []),
+        ...(e.extraFeatures || []).map(placeSpot),
+        ...(e.involved || []).map(placeSpot)
+      ].filter(Boolean)
+    },
+
+    // emphasis.extraFeatures ({ tile, feature, location }) → shapes opened in the dimming
+    extraFeaturePlaces () {
+      const out = []
+      for (const p of this.emphasis.extraFeatures || []) {
+        if (!p || !p.tile) continue
+        try {
+          const f = this.$theme.getFeature(p.tile, p.feature, p.location, this.bridges)
+          if (f && f.clip) out.push({ tile: p.tile, ...f })
+        } catch (e) {
+          console.warn('No shape for extra feature', p.feature, p.location, e.message)
+        }
+      }
+      return out
+    },
+
+    involvedPlaces () {
+      const out = []
+      for (const p of this.emphasis.involved || []) {
+        if (!p || !p.tile) continue
+        try {
+          const f = this.$theme.getFeature(p.tile, p.feature, p.location, this.bridges)
+          if (f && f.clip) out.push({ tile: p.tile, ...f })
+        } catch (e) {
+          console.warn('No shape for involved', p.feature, p.location, e.message)
+        }
+      }
+      return out
+    },
+
+    // the majority crowns EventMeeplesLayer draws above the winners' meeples — placed exactly as it
+    // places them (utils/event-meeples.js)
+    crownTransforms () {
+      const layer = (this.$store.state.board.layers || {}).EventMeeplesLayer
+      if (!layer || !layer.winners || !layer.winners.length) return []
+      const rotate = `rotate(${-(this.$store.state.board.rotate || 0)} 0 0)`
+      const out = []
+      for (const group of eventMeepleGroups(layer.meeples, layer.winners)) {
+        let at
+        try {
+          at = group.corner ? this.transformPosition(group.position) : this.transformPoint(group)
+        } catch (e) {
+          continue // a spot the artwork does not know
+        }
+        for (const m of group.meeples) {
+          if (m.winner) out.push(`${at} ${rotate} translate(${m.x} ${m.y}) ${crownTransform()}`)
+        }
+      }
+      return out
     },
 
     // where the meeples / figures currently drawn by the history layers stand: a feature point, a
@@ -293,17 +690,37 @@ export default {
 
     // the placed tunnel tokens on the lit road segments: same tile, and the token's side is part of
     // the segment (a token at "E" belongs to the road segment "E" / "WE" of that tile)
+    // plus the tunnel ends the emphasis names itself (a tunnel token's history event), circled on
+    // the token as TokenLayer draws it, not on the feature point
     tunnelTransforms () {
-      if (this.emphasis.type !== 'feature') return []
+      const out = []
+      for (const t of this.emphasis.tunnelEnds || []) {
+        if (!t || !t.position || !t.location) continue
+        try {
+          const tr = this.transformTunnelEnd(t)
+          if (tr) out.push(tr)
+        } catch (e) {
+          console.warn('No tunnel spot for', t)
+        }
+      }
+      // a tunnel token's history event: every tunnel token on its road is circled
+      for (const { end } of this.tunnelEndsOnRoad) {
+        try {
+          const tr = this.transformTunnelEnd(end)
+          if (tr && !out.includes(tr)) out.push(tr)
+        } catch (e) {
+          console.warn('No tunnel spot for', end)
+        }
+      }
+      if (this.emphasis.type !== 'feature') return out
       const tokens = this.$store.state.game.tokens || {}
       const tunnelEnds = Object.keys(tokens)
         .filter(k => k.startsWith('TUNNEL_'))
         .flatMap(k => tokens[k] || [])
         .filter(t => t && t.position && t.location)
-      if (!tunnelEnds.length) return []
-      const out = []
+      if (!tunnelEnds.length) return out
       for (const place of this.emphasis.places || []) {
-        if (place.feature !== 'Road' || !place.tile || !place.location) continue
+        if (place.feature !== 'Road'|| !place.tile || !place.location) continue
         const [x, y] = place.tile.position
         for (const t of tunnelEnds) {
           if (t.position[0] !== x || t.position[1] !== y) continue
@@ -375,12 +792,28 @@ export default {
 .event-tokens
   pointer-events: none
 
+// "where it was" (a feature as it was earlier): thin grey dashed line — same as the neutral figure's
+// origin ring (NeutralFigureGhostLayer .origin-ring); see docs/HIGHLIGHTING.md
+.past-outline
+  +theme using ($theme)
+    stroke: map-get($theme, 'past-outline-stroke')
+  stroke-linejoin: round
+  pointer-events: none
+
 // involved shapes (counted, not scored): amber
 .involved-shapes
-  fill: rgba(255, 179, 0, 0.42)
-  stroke: rgba(255, 143, 0, 0.9)
-  stroke-width: 12
   pointer-events: none
+
+  .involved-fill
+    fill: rgba(255, 179, 0, 0.42)
+    stroke: none
+
+  // the border: 24 wide, the inner half masked away → 12 outside the shape, joined across tiles
+  .involved-outline
+    fill: none
+    stroke: rgba(255, 143, 0, 0.9)
+    stroke-width: 24
+    stroke-linejoin: round
 
 .emphasize-lightbox
   +theme using ($theme)

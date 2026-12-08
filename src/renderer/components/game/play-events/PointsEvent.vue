@@ -17,6 +17,9 @@
 <script>
 import { mapGetters } from 'vuex'
 
+import { isMeepleOffSpot } from '@/utils/meeple-spot'
+import { playerGoldSources } from '@/utils/gold-history'
+
 export default {
   props: {
     ev: { type: Object, required: true },
@@ -27,6 +30,8 @@ export default {
   data () {
     return {
       persistBreakdown: false,
+      // the hovered score counted little buildings: they are opened in the highlight too
+      littleBuildings: false,
       // how the last press came: a touch tap is how a phone "hovers", not a request to pin
       pointerType: null
     }
@@ -69,11 +74,25 @@ export default {
       this.persistBreakdown = false
       points = this.withRansom(points)
       const { ptr, meeples, majority } = points
+      this.littleBuildings = (points.items || []).some(it => (it.name || '').startsWith('little-buildings'))
 
       // Fairy / Black Fairy score events: show the exact spot (radius), and pulse the host meeple
       // and/or the fairy figure ONLY if they have since been removed from that spot — so the player
       // can see who/what earned the bonus even after the meeple or fairy is gone.
       const name = points.name || ''
+      // final scoring of gold: every tile this player's gold was taken from during the game, with
+      // the pieces drawn back where they lay (how many from each)
+      if (name === 'gold' && !ptr) {
+        const golds = playerGoldSources(this.$store.state.game.history, points.player)
+        if (golds.length) {
+          this.$store.dispatch('board/showLayer', {
+            layer: 'EmphasizeLayer',
+            props: { emphasis: { type: 'tiles', positions: golds.map(g => g.position), golds } }
+          })
+        }
+        this.$store.commit('board/pointsExpression', points)
+        return
+      }
       const isBlack = name.startsWith('black-fairy')
       if (isBlack || name.startsWith('fairy')) {
         const figure = isBlack ? 'black-fairy' : 'fairy'
@@ -219,10 +238,16 @@ export default {
           this.showFeatures(this.featureOn(ptr.featurePointer), this.featureOn(ptr.source))
         } else if (ptr.position && !ptr.location) {
           this.showTile(ptr.position)
+        } else if (points.cities && points.cities.length) {
+          // a field (or barn) score: the field and every completed city / castle it counted — lit
+          // together, as a Kingdoms score lights its cities
+          this.showFeatures(this.featureOn(ptr), ...points.cities.map(fp => this.featureOn(fp)))
         } else {
           const feature = this.featureOn(ptr)
           if (feature) {
-            this.showFeature(feature)
+            // what else the points counted (a road's marketplace bonus: the other roads at its
+            // marketplaces) — tinted amber as counted, not scored (docs/HIGHLIGHTING.md)
+            this.emphasizeFeatures([feature], [], this.involvedPlaces(points))
           } else {
             console.error('No feature found for ', ptr)
           }
@@ -250,7 +275,8 @@ export default {
         props: {
           emphasis: {
             type: 'tile',
-            position
+            position,
+            littleBuildings: this.littleBuildings
           }
         }
       })
@@ -266,7 +292,8 @@ export default {
             type: 'tiles',
             positions,
             extraPoints,
-            involved
+            involved,
+            littleBuildings: this.littleBuildings
           }
         }
       })
@@ -283,7 +310,14 @@ export default {
     // EmphasizeLayer takes a flat list of places, so several features are highlighted together by
     // concatenating theirs - one dispatch, no layer change. Missing features are skipped rather
     // than throwing: a pointer can outlive the feature it names.
-    emphasizeFeatures (features, extraPoints = []) {
+    // points.involved ({ position, feature, location }) → shapes for EmphasizeLayer's `involved`
+    involvedPlaces (points) {
+      return (points.involved || [])
+        .map(p => ({ tile: this.tileOn(p.position), feature: p.feature, location: p.location }))
+        .filter(p => p.tile)
+    },
+
+    emphasizeFeatures (features, extraPoints = [], involved = []) {
       const places = features.filter(Boolean).flatMap(feature =>
         feature.places.map(p => ({
           tile: this.tileOn(p),
@@ -300,7 +334,9 @@ export default {
           emphasis: {
             type: 'feature',
             places,
-            extraPoints
+            extraPoints,
+            involved,
+            littleBuildings: this.littleBuildings
           }
         }
       })
@@ -317,12 +353,7 @@ export default {
 
     // is the fairy's host meeple no longer on the board at its scoring spot?
     isMeepleRemoved (host) {
-      const dm = this.$store.state.game.deployedMeeples || []
-      return !dm.some(m =>
-        m.position && host.position &&
-        m.position[0] === host.position[0] && m.position[1] === host.position[1] &&
-        m.feature === host.feature && m.location === host.location
-      )
+      return isMeepleOffSpot(this.$store.state.game.deployedMeeples, host)
     },
 
     // extract an [x,y] from a pointer that may be a feature pointer, a { position } object,

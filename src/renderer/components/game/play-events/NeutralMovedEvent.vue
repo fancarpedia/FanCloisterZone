@@ -36,6 +36,29 @@ export default {
       return this.ev.figure.split('.')[0]
     },
 
+    // the Count moves because a meeple was deployed into the City of Carcassonne: that meeple
+    // ({ type, player, position, feature, location }) — named by the cause (follow-meeple), else the
+    // last City of Carcassonne deployment before this move in its turn (by player, clockwise)
+    countTrigger () {
+      if (this.figure !== 'count') return null
+      const fromCause = causeMeeple(this.ev.cause)
+      if (fromCause) return fromCause
+      const list = this.siblings || []
+      for (let i = list.indexOf(this.ev) - 1; i >= 0; i--) {
+        const e = list[i]
+        if (e.type === 'meeple-deployed' && e.to && /^QUARTER_/.test(e.to.location || '')) {
+          return {
+            type: e.meeple,
+            player: e.player,
+            position: e.to.position,
+            feature: e.to.feature,
+            location: e.to.location
+          }
+        }
+      }
+      return null
+    },
+
     // what triggered this move when no player chose it (engine PlacementCause), as a tooltip
     causeTitle () {
       return causeTitle(this.ev.cause, this) || null
@@ -50,7 +73,13 @@ export default {
         kind: !to ? 'removed' : (!from ? 'placed' : 'moved'),
         figure: this.ev.figure,
         to: to && (to.featurePointer || to),
-        cause: this.ev.cause || null
+        cause: this.ev.cause || null,
+        // moved by a player's own choice (where the Count goes): "Moved by <player>" — as actor,
+        // so the neutral figure keeps its own colour
+        actor: this.ev.player,
+        byPlayer: !this.ev.cause && this.ev.player !== undefined && this.ev.player !== null,
+        // the meeple whose City of Carcassonne deployment moved the Count, drawn before it
+        ...(this.countTrigger ? { triggerMeeple: { type: this.countTrigger.type, player: this.countTrigger.player } } : {})
       })
       if (!to) {
         // removed from the board: show where it stood
@@ -82,7 +111,8 @@ export default {
             emphasis: withCause({
               type: 'meeple',
               ...fp,
-              extraPoints: fromSpot
+              // the Count's: the meeple whose deployment moved it, lit too
+              extraPoints: [...fromSpot, ...(this.countTrigger ? [this.countTrigger] : [])]
             }, this.ev.cause)
           }
         })
@@ -100,6 +130,15 @@ export default {
 
       // where it came from (faded, dashed) and, if it has moved on since, where it went (pulsing)
       this.showMoveGhosts()
+
+      // the Count: the meeple that moved it, drawn back as a ghost when it has left the board since
+      const trigger = this.countTrigger
+      if (trigger && this.isMeepleRemoved(trigger)) {
+        this.$store.dispatch('board/showLayer', {
+          layer: 'EventMeeplesLayer',
+          props: { meeples: [trigger], winners: [] }
+        })
+      }
 
       // For the fairy / black fairy, also pulse the meeple it was placed next to — from the board if
       // still there, else from the engine-captured host meeple (same as the score hover).

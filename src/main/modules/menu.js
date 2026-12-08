@@ -39,7 +39,8 @@ const DEFAULT_ENABLED = {
   'theme-inspector': false,
   'save-for-test-runner': false,
   'save-for-test-runner-end-game': false,
-  'dev-step-back': false
+  'dev-step-back': false,
+  'dev-step-back-tile': false
 }
 
 // checked state defaults — kept in sync with the renderer store per window
@@ -203,6 +204,8 @@ async function createMenu(win, messages) {
 		{ id: 'save-for-test-runner-end-game', label: $t('dev.save-test-scenario-end-game') || 'Save Test Scenario End Game', click() { targetWin().webContents.send('menu.save-for-test-runner-end-game') } },
         // drop the last message from the game history and reload the game from that shorter history
         { id: 'dev-step-back', label: $t('dev.step-back-in-save') || 'Step Back in Save', click() { targetWin().webContents.send('menu.dev-step-back') } },
+        // pick a placed tile in the action panel; the game is reloaded with that placement as its last move
+        { id: 'dev-step-back-tile', label: $t('dev.step-back-to-tile-placement-in-save') || 'Step Back to Tile Placement in Save', click() { targetWin().webContents.send('menu.dev-step-back-tile') } },
         { type: 'separator' },
         { label: $t('dev.reload-add-ons') || 'Reload Add-ons', click() { targetWin().webContents.send('menu.reload-addons') } },
         { id: 'theme-inspector', label: $t('dev.theme-inspector') || 'Theme Inspector', click() { targetWin().webContents.send('menu.theme-inspector') } }

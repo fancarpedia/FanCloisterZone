@@ -123,7 +123,7 @@
       <!-- the wrapper only carries the tooltip (a disabled button shows none); laid out as a plain
            flex box around the button, so both buttons sit and look exactly alike -->
       <!-- a public game without the owner's leave for AI players: no AI button at all -->
-      <span v-if="!aiForbidden" class="ai-btn-tooltip" :title="canMakeAi ? null : $t('game-setup.ai.not-available-hint')">
+      <span v-if="!aiForbidden && !takeable" class="ai-btn-tooltip" :title="canMakeAi ? null : $t('game-setup.ai.not-available-hint')">
         <v-btn
           class="kick-btn ai-btn"
           x-small
@@ -180,6 +180,9 @@ export default {
     readyToggle: { type: Boolean, default: false },
     order: { type: Number, default: null },
     readOnly: { type: Boolean },
+    // a loaded local game: the seats are read-only, except that a free seat can still be taken (a
+    // seat saved with another client — an online game, another computer) — no release, AI or rename
+    takeOnly: { type: Boolean, default: false },
     limitReached: { type: Boolean, default: false },
     localLimit: { type: Number, default: null },
     // max-players cap reached → open seats are locked (can't take a new one)
@@ -200,7 +203,8 @@ export default {
     ...mapState({
       sessionId: state => state.networking.sessionId,
       randomized: state => state.game.setup.options.randomizeSeating,
-      gameKey: state => state.game.key
+      gameKey: state => state.game.key,
+      online: state => state.networking.connectionType === 'online'
     }),
 
     // Release: on my own taken seat, human or AI
@@ -221,8 +225,13 @@ export default {
     // counts human seats only, so it does not hide the choice — just its Assign button (an AI player
     // can still be added past the limit)
     showAiButton () {
-      if (this.readOnly) return false
+      if (this.readOnly && !this.takeable) return false
       return this.slotState === 'open' && !this.capReached && !this.colorUnavailable
+    },
+
+    // read-only, but this free seat can be taken (takeOnly): only the Assign button is offered
+    takeable () {
+      return this.readOnly && this.takeOnly && this.slotState === 'open'
     },
 
     // ...and it works only when the AI plays everything in this game's setup - and, in a public
@@ -248,10 +257,13 @@ export default {
       if (this.owner) {
         return 'remote' + (this.ai ? 'ai' : '')
       }
-      if (this.gameKey) {
-	    return this.client ? 'waiting' : 'open'
-	  }
-	  return 'open'
+      // an opened (saved) game keeps each seat for the client that played it — online only: there
+      // the other player comes back to it. A local game is played from this app alone, so a seat
+      // saved with another client (a game from another computer / an online game) can be taken.
+      if (this.gameKey && this.online) {
+        return this.client ? 'waiting' : 'open'
+      }
+      return 'open'
     }
   },
 
@@ -262,8 +274,16 @@ export default {
     toggle () {
       // read-only (e.g. a rematch, or viewing another's game) → slots are locked; a player
       // must not be able to release/take their own seat by clicking it
-      if (this.readOnly) return
       const { number } = this
+      if (this.takeable) {
+        // a saved AI seat stays the AI's (the local server keeps a loaded seat's AI flag) and does
+        // not count towards the local players limit
+        if (this.ai || (!this.limitReached && !this.capReached && !this.colorUnavailable)) {
+          this.$store.dispatch('gameSetup/takeSlot', { number })
+        }
+        return
+      }
+      if (this.readOnly) return
       if (this.slotState === 'local' || this.slotState === 'localai') {
         this.$store.dispatch('gameSetup/releaseSlot', { number })
       } else if (this.slotState === 'open') {
@@ -315,6 +335,8 @@ export default {
 .player-slot
   position: relative
   padding: 30px 0 52px 0
+  // the big order number overhangs the slot's top right corner: show only its part inside the box
+  overflow: hidden
 
   display: flex
   flex-direction: column

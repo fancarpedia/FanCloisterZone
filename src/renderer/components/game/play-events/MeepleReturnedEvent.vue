@@ -22,6 +22,10 @@ import { mapGetters } from 'vuex'
 
 import Meeple from '@/components/game/Meeple'
 import { causeTitle, withCause } from '@/utils/placement-cause'
+import { dragonMoveOf, hideDragonMove, isEatenByDragon, showDragonMove } from '@/utils/dragon-history'
+
+// meeple return sources that are a figure printed on the placed tile
+const TILE_SOURCES = ['PRINCESS', 'ROBBERS_SON', 'FESTIVAL']
 
 export default {
   components: {
@@ -32,7 +36,9 @@ export default {
     ev: { type: Object, required: true },
     // the player whose turn it was — who used the Princess / Robber's Son / Festival …
     // (ev.player is the owner of the returned meeple)
-    player: { type: Number, default: null }
+    player: { type: Number, default: null },
+    // all events of the same turn — for a meeple the dragon ate: that flight and what else it ate
+    siblings: { type: Array, default: () => [] }
   },
 
   computed: {
@@ -44,6 +50,17 @@ export default {
     // shown also for a follower captured by a tower (PlayEvent maps 'meeple-captured' here)
     captured () {
       return this.ev.type === 'meeple-captured'
+    },
+
+    // the tile whose figure removed the meeple (Princess, Robber's Son, Festival): the tile placed
+    // this turn — the last one placed before this event in the turn's history, or null
+    sourceTile () {
+      if (!TILE_SOURCES.includes(this.ev.source)) return null
+      const idx = this.siblings.indexOf(this.ev)
+      const before = idx >= 0 ? this.siblings.slice(0, idx) : this.siblings
+      const placed = before.filter(e => e.type === 'tile-placed')
+      const last = placed[placed.length - 1]
+      return last ? last.position : null
     },
 
     // what triggered this when no player chose it (engine PlacementCause), as a tooltip
@@ -79,10 +96,19 @@ export default {
           meeple: this.ev.meeple,
           player: this.ev.player,
           actor: this.player,
-          source: this.ev.source
+          source: this.ev.source,
+          // the Abbot taken back with the Abbot action (Gardens): it is scored, not removed
+          ...(this.ev.source === 'ABBOT_RETURN' ? { titleKey: 'game.placement.title.scoring-abbot' } : {})
         })
       } else {
         this.$store.commit('board/returnedMeeplePanel', this.ev)
+      }
+      // eaten by the dragon: the whole flight — its path, the tiles it flew over and every meeple it
+      // ate on the way (this one included), drawn back with a red cross
+      const dragonMove = isEatenByDragon(this.ev) ? dragonMoveOf(this.ev, this.siblings) : null
+      if (dragonMove) {
+        showDragonMove(this.$store, dragonMove, this.siblings, withCause({ type: 'meeple', ...this.ev.from }, this.ev.cause))
+        return
       }
       this.$store.dispatch('board/showLayer', {
         layer: 'EmphasizeLayer',
@@ -92,7 +118,10 @@ export default {
             ...this.ev.from,
             // captured: light up the tower that did it too (its piece was just placed — with
             // several towers around, the one whose reach took this follower)
-            ...(this.captured && this.ev.tower && this.ev.tower.position ? { extraTiles: [this.ev.tower.position] } : {})
+            ...(this.captured && this.ev.tower && this.ev.tower.position ? { extraTiles: [this.ev.tower.position] } : {}),
+            // removed with a tile's figure (Princess, Robber's Son, Festival): light up that tile too
+            // — the meeple may stand far from it (anywhere in the Princess's city)
+            ...(this.sourceTile ? { extraTiles: [this.sourceTile] } : {})
           }, this.ev.cause)
         }
       })
@@ -116,8 +145,7 @@ export default {
     },
 
     onMouseLeave () {
-      this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
-      this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
+      hideDragonMove(this.$store)
       this.$store.commit('board/returnedMeeplePanel', null)
       this.$store.commit('board/placementPanel', null)
     }

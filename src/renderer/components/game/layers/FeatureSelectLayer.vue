@@ -30,6 +30,8 @@
         <FeatureClip :clip="feature.clip" />
       </g>
     </g>
+    <!-- offered City of Carcassonne districts: their names -->
+    <CocDistrictLabels :pointers="options" />
   </g>
 </template>
 
@@ -38,10 +40,12 @@ import { mapGetters } from 'vuex'
 
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import FeatureClip from '@/components/game/layers/FeatureClip.vue'
+import CocDistrictLabels from '@/components/game/layers/CocDistrictLabels.vue'
 import { wholeFeaturePlaces } from '@/utils/whole-feature'
 
 export default {
   components: {
+    CocDistrictLabels,
     FeatureClip
   },
 
