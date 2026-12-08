@@ -518,24 +518,8 @@ export default {
     // With a remote engine (settings.enginePath = host:port) check it is listening before loading a
     // test: null when it is (or the engine is local), otherwise why it is not
     probeRemoteEngine () {
-      const remote = this.$engine && this.$engine.isRemote && this.$engine.isRemote()
-      if (!remote) return Promise.resolve(null)
-      const where = `${remote.host}:${remote.port}`
-      return new Promise(resolve => {
-        const socket = require('net').Socket()
-        let done = false
-        const finish = error => {
-          if (done) return
-          done = true
-          clearTimeout(timer)
-          socket.destroy()
-          resolve(error)
-        }
-        const timer = setTimeout(() => finish(`Remote engine ${where} does not answer`), ENGINE_PROBE_TIMEOUT_MS)
-        socket.once('connect', () => finish(null))
-        socket.once('error', err => finish(`Remote engine ${where} is not running (${err.code || err.message})`))
-        socket.connect(remote.port, remote.host)
-      })
+      if (!this.$engine || !this.$engine.probe) return Promise.resolve(null)
+      return this.$engine.probe(ENGINE_PROBE_TIMEOUT_MS)
     },
 
     async close() {

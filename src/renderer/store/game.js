@@ -1289,8 +1289,16 @@ export const actions = {
     }
   },
 
-  async start ({ state }) {
-    const { $connection, $tiles } = this._vm
+  async start ({ state, commit }) {
+    const { $connection, $tiles, $engine } = this._vm
+    // A remote engine (dev: Use Remote Engine) that is not running: say so and do NOT start the game
+    // on the server — once started there it can never be started again, and this window would be left
+    // with no engine. Start works again as soon as the engine is up.
+    const engineError = $engine && $engine.probe ? await $engine.probe() : null
+    if (engineError) {
+      commit('errorMessage', { title: $nuxt.$t('core-messages.engine-error'), content: engineError }, { root: true })
+      return
+    }
     const payload = { gameId: state.id }
     // Pre-draw: the secret deck is dealt by the (engine-less) server, so the owner sends the deck
     // tile list at start. The COMPOSITION is public (it's exactly what TilePackDialog shows — every
