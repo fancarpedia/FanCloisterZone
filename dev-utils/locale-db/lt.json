@@ -664,6 +664,11 @@
     "value": "Miestas duoda 2 taškus už kiekvieną kortelę ir už kiekvieną skydo žymeklį. Neužbaigtas miestas žaidimo pabaigoje duoda tik 1 tašką už kortelę ir už skydo žymeklį.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Elementai",
+    "source": "ai-claude"
+  },
   "game-setup.rules.fishhut-description": {
     "en": "Fish Hut feature.",
     "value": "Žvejų trobelės objektas.",
@@ -684,10 +689,20 @@
     "value": "Kortelės su šiuo elementu",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mechanika",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Padėjus kortelę su krateriu, nukrenta meteoritas: kauliuko metimas nulemia, kaip toli siekia sprogimas, ir visi miplai bei neutralios figūrėlės ant paveiktų kortelių pašalinami nuo lentos.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modifikatoriai",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -1394,20 +1409,45 @@
     "value": "Iš 0 plytelių | Iš {count} plytelės | Iš {count} plytelių | Iš {count} plytelių",
     "source": "ai-claude"
   },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Iš 0 plytelių | Iš {count} plytelės | Iš {count} plytelių | Iš {count} plytelių",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Už didžiausią užbaigtą miestą: 0 plytelių | Už didžiausią užbaigtą miestą: {count} plytelė | Už didžiausią užbaigtą miestą: {count} plytelės | Už didžiausią užbaigtą miestą: {count} plytelių",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Perkėlė {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Perkelta iš Karkasonės miesto – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Padėjo {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Gavo {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, žaidėjas {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Už ilgiausią užbaigtą kelią: 0 plytelių | Už ilgiausią užbaigtą kelią: {count} plytelė | Už ilgiausią užbaigtą kelią: {count} plytelės | Už ilgiausią užbaigtą kelią: {count} plytelių",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1419,10 +1459,25 @@
     "value": "Tvartas pastatytas jo lauke",
     "source": "manual"
   },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Paimta iš žaidėjo {player}",
+    "source": "ai-claude"
+  },
   "game.placement.through-portal": {
     "en": "Through the Magic portal",
     "value": "Per magiškąjį portalą",
     "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Turgaus aukcionas",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Pasirinkta turgaus kortelė",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -2130,9 +2185,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
+    "en": "Show scoring board at the bottom of the game",
     "value": "Rodyti taškų lentą žaidimo apačioje",
-    "source": "manual"
+    "source": "ai-claude"
   },
   "settings.system.folder-does-not-exists": {
     "en": "Folder does not exists",

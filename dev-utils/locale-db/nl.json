@@ -304,6 +304,16 @@
     "value": "Barden van Carcassonne",
     "source": "manual"
   },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Vissershutten",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Maak de rivier waardevoller. Een meeple mag ook op de visrookhut gezet worden als poissonnier (Frans voor iemand wiens taak het is om vis te bereiden) en krijgt extra punten.",
+    "source": "ai-claude"
+  },
   "expansion.kingdoms": {
     "en": "Kingdoms",
     "value": "Koninkrijken",
@@ -514,6 +524,11 @@
     "value": "Een stad levert 2 punten per tegel en per wapen op. Een onvoltooide stad levert aan het einde van het spel maar 1 punt per tegel en per wapen op.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Elementen",
+    "source": "ai-claude"
+  },
   "game-setup.rules.info-tiles-count": {
     "en": "Tiles in the game: {count} of {total}",
     "value": "Tegels in het spel: {count} van {total}",
@@ -524,10 +539,20 @@
     "value": "Tegels met dit element",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mechanismes",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Het leggen van een tegel met een krater veroorzaakt een meteorietinslag: een worp met de dobbelsteen bepaalt hoe ver de explosie reikt, en alle meeples en neutrale figuren op de getroffen tegels worden van het bord geveegd.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Aanpassingen",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -1214,20 +1239,45 @@
     "value": "Van 0 tegels | Van 1 tegel | Van {count} tegels",
     "source": "ai-claude"
   },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Van 0 tegels | Van 1 tegel | Van {count} tegels",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Voor de grootste voltooide stad: 0 tegels | Voor de grootste voltooide stad: 1 tegel | Voor de grootste voltooide stad: {count} tegels",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Verplaatst door {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Verplaatst uit de stad Carcassonne – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Gelegd door {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Ontvangen door {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, door {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Voor de langste voltooide weg: 0 tegels | Voor de langste voltooide weg: 1 tegel | Voor de langste voltooide weg: {count} tegels",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1239,10 +1289,25 @@
     "value": "Herenboerderij op zijn weide gezet",
     "source": "manual"
   },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Afgepakt van {player}",
+    "source": "ai-claude"
+  },
   "game.placement.through-portal": {
     "en": "Through the Magic portal",
     "value": "Via de magische poort",
     "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Bazaarveiling",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Bazaartegel gekozen",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1940,9 +2005,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
+    "en": "Show scoring board at the bottom of the game",
     "value": "Scorebord onderaan het spel tonen",
-    "source": "manual"
+    "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",

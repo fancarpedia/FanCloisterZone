@@ -304,6 +304,16 @@
     "value": "Барды Каркассона",
     "source": "manual"
   },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Хижины рыбака",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Делают реку более ценной. Мипл также может быть выставлен в коптильню рыбы как пуассонье (по-французски — человек, который готовит рыбу) и зарабатывать дополнительные очки.",
+    "source": "ai-claude"
+  },
   "expansion.kingdoms": {
     "en": "Kingdoms",
     "value": "Королевства",
@@ -514,6 +524,11 @@
     "value": "Город приносит 2 очка за каждый тайл и каждый герб. Незавершённый город в конце игры приносит лишь 1 очко за тайл и за герб.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Элементы",
+    "source": "ai-claude"
+  },
   "game-setup.rules.info-tiles-count": {
     "en": "Tiles in the game: {count} of {total}",
     "value": "Тайлов в игре: {count} из {total}",
@@ -524,10 +539,20 @@
     "value": "Тайлы с этим элементом",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Механики",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Выкладка тайла с кратером вызывает падение метеорита: бросок кубика решает, как далеко достанет взрыв, и все миплы и нейтральные фигурки на задетых тайлах сметаются с поля.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Модификаторы",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -1214,20 +1239,45 @@
     "value": "С 0 тайлов | С {count} тайла | С {count} тайлов | С {count} тайлов",
     "source": "ai-claude"
   },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "С 0 тайлов | С {count} тайла | С {count} тайлов | С {count} тайлов",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "За самый большой завершённый город: 0 тайлов | За самый большой завершённый город: {count} тайл | За самый большой завершённый город: {count} тайла | За самый большой завершённый город: {count} тайлов",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Переместил {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Перемещён из Города Каркассон – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Выложил {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Получил {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, игрок {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "За самую длинную завершённую дорогу: 0 тайлов | За самую длинную завершённую дорогу: {count} тайл | За самую длинную завершённую дорогу: {count} тайла | За самую длинную завершённую дорогу: {count} тайлов",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1239,10 +1289,25 @@
     "value": "Амбар выставлен на его поле",
     "source": "manual"
   },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Взят у {player}",
+    "source": "ai-claude"
+  },
   "game.placement.through-portal": {
     "en": "Through the Magic portal",
     "value": "Через магический портал",
     "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Аукцион на базаре",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Выбран тайл базара",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1940,9 +2005,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
-    "value": "Показывать поле подсчёта очков внизу игры",
-    "source": "manual"
+    "en": "Show scoring board at the bottom of the game",
+    "value": "Показывать табло очков внизу экрана игры",
+    "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",

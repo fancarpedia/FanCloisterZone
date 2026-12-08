@@ -14,6 +14,7 @@
 import { mapGetters } from 'vuex'
 
 import TokenImage from '@/components/game/TokenImage'
+import { previousHolder } from '@/utils/award-holder'
 
 export default {
   components: {
@@ -56,7 +57,7 @@ export default {
           player: this.ev.player,
           byPlayer: true,
           byKey: 'game.placement.received-by',
-          noteText: this.$tc('game.placement.gold-from-tiles', tiles, { count: tiles })
+          noteText: this.$tc('game.placement.gold-from-tiles-plural', tiles, { count: tiles })
         })
         this.$store.dispatch('board/showLayer', {
           layer: 'EmphasizeLayer',
@@ -69,6 +70,30 @@ export default {
           }
         })
         return
+      }
+      // King / Robber Baron: who got it, for which feature (the biggest city / longest road completed
+      // so far, its size) and from whom it was taken
+      if (this.ev.token === 'KING' || this.ev.token === 'ROBBER') {
+        const feature = this.ev.feature ? this.featureOn(this.ev.feature) : null
+        const tiles = feature ? new Set(feature.places.map(p => `${p[0]},${p[1]}`)).size : 0
+        const lines = []
+        if (tiles) {
+          const key = this.ev.token === 'KING' ? 'game.placement.king-for-city-plural' : 'game.placement.robber-for-road-plural'
+          lines.push(this.$tc(key, tiles, { count: tiles }))
+        }
+        const previous = previousHolder(this.$store.state.game.history, this.ev)
+        if (previous !== null && previous !== this.ev.player) {
+          const p = (this.$store.state.game.players || [])[previous]
+          if (p) lines.push(this.$t('game.placement.taken-from', { player: p.name }))
+        }
+        this.$store.commit('board/placementPanel', {
+          kind: 'received',
+          token: this.ev.token,
+          player: this.ev.player,
+          byPlayer: true,
+          byKey: 'game.placement.received-by',
+          ...(lines.length ? { noteText: lines.join(' · ') } : {})
+        })
       }
       if (this.ev.feature) {
         const feature = this.featureOn(this.ev.feature)
@@ -103,7 +128,7 @@ export default {
 
     onMouseLeave () {
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
-      if (this.ev.token === 'CURD_CHEESE' || this.ev.token === 'GOLD') {
+      if (['CURD_CHEESE', 'GOLD', 'KING', 'ROBBER'].includes(this.ev.token)) {
         this.$store.commit('board/placementPanel', null)
       }
     }

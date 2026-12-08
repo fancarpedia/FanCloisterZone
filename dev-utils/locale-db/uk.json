@@ -1739,6 +1739,11 @@
     "value": "Гравцям дозволено розміщувати підданців на полях.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Елементи",
+    "source": "ai-claude"
+  },
   "game-setup.rules.festival-description": {
     "en": "With a festival tile you can return one of your own figures instead of placing one.",
     "value": "Плитка з фестивалем дає змогу повернути одну зі своїх фігурок замість того, щоб розмістити фігурку.",
@@ -1834,6 +1839,11 @@
     "value": "У грі немає плиток із ринком.",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Механіки",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Викладання тайла з кратером спричиняє падіння метеорита: кидок кубика визначає, як далеко сягне вибух, і всі підданці та нейтральні фігурки на уражених тайлах зметаються з поля.",
@@ -1843,6 +1853,11 @@
     "en": "No tile with Crater is in the game.",
     "value": "У грі немає плиток із кратером.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Модифікатори",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -3859,20 +3874,45 @@
     "value": "З 0 плиток | З {count} плитки | З {count} плиток | З {count} плиток",
     "source": "ai-claude"
   },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "З 0 плиток | З {count} плитки | З {count} плиток | З {count} плиток",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "За найбільше завершене місто: 0 плиток | За найбільше завершене місто: {count} плитка | За найбільше завершене місто: {count} плитки | За найбільше завершене місто: {count} плиток",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Перемістив {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Переміщено з Міста Каркасона – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Виклав {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Отримав {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, гравець {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "За найдовшу завершену дорогу: 0 плиток | За найдовшу завершену дорогу: {count} плитка | За найдовшу завершену дорогу: {count} плитки | За найдовшу завершену дорогу: {count} плиток",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -3884,10 +3924,25 @@
     "value": "Клуню розміщено на його полі",
     "source": "manual"
   },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Забрано в {player}",
+    "source": "ai-claude"
+  },
   "game.placement.through-portal": {
     "en": "Through the Magic portal",
     "value": "Через магічний портал",
     "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Аукціон на базарі",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Вибрано плитку з базару",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -5210,9 +5265,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
-    "value": "Показувати поле підрахунку очок внизу гри",
-    "source": "manual"
+    "en": "Show scoring board at the bottom of the game",
+    "value": "Показувати поле підрахунку очок унизу гри",
+    "source": "ai-claude"
   },
   "settings.game-interface.title": {
     "en": "Game Interface",

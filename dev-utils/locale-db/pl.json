@@ -304,6 +304,16 @@
     "value": "Bardowie z Carcassonne",
     "source": "manual"
   },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Haty Rybackie",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Spraw, by rzeka przyniosła więcej korzyści. Podwładnego można również umieścić w wędzarni ryb jako „poissonnier” (z francuskiego: osoba zajmująca się przygotowywaniem ryb) i zdobyć dodatkowe punkty.",
+    "source": "ai-claude"
+  },
   "expansion.kingdoms": {
     "en": "Kingdoms",
     "value": "Królestwa",
@@ -514,6 +524,11 @@
     "value": "Miasto daje 2 punkty za każdy kafelek i każdy proporzec. Nieukończone miasto daje na koniec gry tylko 1 punkt za kafelek i za proporzec.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Elementy",
+    "source": "ai-claude"
+  },
   "game-setup.rules.info-tiles-count": {
     "en": "Tiles in the game: {count} of {total}",
     "value": "Kafelki w grze: {count} z {total}",
@@ -524,10 +539,20 @@
     "value": "Kafelki z tym elementem",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mechaniki",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Położenie kafelka z kraterem wywołuje uderzenie meteorytu: rzut kością decyduje, jak daleko sięga wybuch, a wszyscy podwładni i neutralne figurki na trafionych kafelkach zostają zmieceni z planszy.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modyfikatory",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -1214,20 +1239,45 @@
     "value": "Z 0 płytek | Z {count} płytki | Z {count} płytek | Z {count} płytek",
     "source": "ai-claude"
   },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Z 0 płytek | Z 1 płytki | Z {count} płytek | Z {count} płytek",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Za największe ukończone miasto: 0 płytek | Za największe ukończone miasto: 1 płytka | Za największe ukończone miasto: {count} płytki | Za największe ukończone miasto: {count} płytek",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Przesunął gracz {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Przesunięto z Miasta Carcassonne – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Położył gracz {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Otrzymał gracz {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, gracz {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Za najdłuższą ukończoną drogę: 0 płytek | Za najdłuższą ukończoną drogę: 1 płytka | Za najdłuższą ukończoną drogę: {count} płytki | Za najdłuższą ukończoną drogę: {count} płytek",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1239,10 +1289,25 @@
     "value": "Stodoła położona na jego polu",
     "source": "manual"
   },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Odebrano graczowi {player}",
+    "source": "ai-claude"
+  },
   "game.placement.through-portal": {
     "en": "Through the Magic portal",
     "value": "Przez Magiczną Ścieżkę",
     "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Licytacja na bazarze",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Wybrano płytkę z bazaru",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1940,9 +2005,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
-    "value": "Pokaż tor punktacji na dole gry",
-    "source": "manual"
+    "en": "Show scoring board at the bottom of the game",
+    "value": "Pokaż tablicę punktacji na dole ekranu gry",
+    "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",
