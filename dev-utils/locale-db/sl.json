@@ -304,6 +304,16 @@
     "value": "Bardi iz Carcassonna",
     "source": "manual"
   },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Ribje koče",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Naredite reko dragocenejšo. Človečka lahko postavite tudi v kočo za kajenje rib kot poissonnierja (francoski izraz za osebo, katere delo je priprava rib) in dosežete dodatne točke.",
+    "source": "ai-claude"
+  },
   "expansion.kingdoms": {
     "en": "Kingdoms",
     "value": "Kraljestva",
@@ -514,6 +524,11 @@
     "value": "Mesto prinese 2 točki za vsako ploščico in vsak grb. Nedokončano mesto ob koncu igre prinese le 1 točko za ploščico in za grb.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Elementi",
+    "source": "ai-claude"
+  },
   "game-setup.rules.info-tiles-count": {
     "en": "Tiles in the game: {count} of {total}",
     "value": "Ploščic v igri: {count} od {total}",
@@ -524,10 +539,20 @@
     "value": "Ploščice s tem elementom",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mehanike",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Polaganje ploščice s kraterjem povzroči udar meteorita: met kocke odloči, kako daleč seže eksplozija, in vsi človečki ter nevtralne figure na zadetih ploščicah so odstranjeni s plošče.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modifikatorji",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -1214,20 +1239,45 @@
     "value": "Iz 0 ploščic | Iz {count} ploščice | Iz {count} ploščic | Iz {count} ploščic | Iz {count} ploščic",
     "source": "ai-claude"
   },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Iz 0 ploščic | Iz 1 ploščice | Iz {count} ploščic | Iz {count} ploščic | Iz {count} ploščic",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Za največje dokončano mesto: 0 ploščic | Za največje dokončano mesto: 1 ploščica | Za največje dokončano mesto: {count} ploščici | Za največje dokončano mesto: {count} ploščice | Za največje dokončano mesto: {count} ploščic",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Premaknil {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Premaknjen iz mesta Carcassonne – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Položil {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Prejel {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, igralec {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Za najdaljšo dokončano cesto: 0 ploščic | Za najdaljšo dokončano cesto: 1 ploščica | Za najdaljšo dokončano cesto: {count} ploščici | Za najdaljšo dokončano cesto: {count} ploščice | Za najdaljšo dokončano cesto: {count} ploščic",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1239,10 +1289,25 @@
     "value": "Skedenj postavljen na njegovo polje",
     "source": "manual"
   },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Vzeto igralcu {player}",
+    "source": "ai-claude"
+  },
   "game.placement.through-portal": {
     "en": "Through the Magic portal",
     "value": "Skozi čarobni portal",
     "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Dražba na bazarju",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Izbrana ploščica z bazarja",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1940,9 +2005,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
-    "value": "Prikaži tablo za točkovanje na dnu igre",
-    "source": "manual"
+    "en": "Show scoring board at the bottom of the game",
+    "value": "Prikaži točkovno lestvico na dnu igre",
+    "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",

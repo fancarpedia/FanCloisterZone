@@ -159,6 +159,16 @@
     "value": "Barzii din Carcassonne",
     "source": "manual"
   },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Colibe pescărești",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Face râul mai valoros. Un meeple poate fi plasat și pe coliba de afumat pește drept poissonnier (cuvânt francez pentru o persoană a cărei slujbă este să prepare pește) și să încaseze puncte adiționale.",
+    "source": "ai-claude"
+  },
   "expansion.kingdoms": {
     "en": "Kingdoms",
     "value": "Regate",
@@ -273,6 +283,21 @@
     "en": "Waiting for {names} to be ready",
     "value": "Încă nu sunt gata: {names}",
     "source": "manual"
+  },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Teritorii",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mecanisme",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modificatori",
+    "source": "ai-claude"
   },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
@@ -514,20 +539,55 @@
     "value": "Din 0 cartonașe | Din 1 cartonaș | Din {count} cartonașe | Din {count} de cartonașe",
     "source": "ai-claude"
   },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Pentru cel mai mare oraș finalizat: 0 cartonașe | Pentru cel mai mare oraș finalizat: 1 cartonaș | Pentru cel mai mare oraș finalizat: {count} cartonașe | Pentru cel mai mare oraș finalizat: {count} de cartonașe",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Mutat de {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Mutat din orașul Carcassonne – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Pus de {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Primit de {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, de {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Pentru cel mai lung drum finalizat: 0 cartonașe | Pentru cel mai lung drum finalizat: 1 cartonaș | Pentru cel mai lung drum finalizat: {count} cartonașe | Pentru cel mai lung drum finalizat: {count} de cartonașe",
+    "source": "ai-claude"
+  },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Luat de la {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Licitație la bazar",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Cartonaș de bazar ales",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -833,5 +893,10 @@
     "en": "Always show the scoring board (otherwise only in games with elements that use it)",
     "value": "Arată întotdeauna tabla de punctaj (altfel doar în jocurile cu elemente care o folosesc)",
     "source": "manual"
+  },
+  "settings.game-interface.show-scoring-board": {
+    "en": "Show scoring board at the bottom of the game",
+    "value": "Arată tabla de punctaj în partea de jos a partidei",
+    "source": "ai-claude"
   }
 }

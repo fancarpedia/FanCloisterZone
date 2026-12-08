@@ -209,6 +209,16 @@
     "value": "Les Bardes de Carcassonne",
     "source": "manual"
   },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Cabanes de pêche",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Faites en sorte que la rivière rapporte des points. Un meeple peut également être posé dans la cabane de fumage de poisson pour jouer le rôle de poissonnier et rapporter des points supplémentaires.",
+    "source": "ai-claude"
+  },
   "expansion.kingdoms": {
     "en": "Kingdoms",
     "value": "Royaumes",
@@ -374,6 +384,11 @@
     "value": "Une ville rapporte 2 points par tuile et par blason. Une ville inachevée ne rapporte que 1 point par tuile et par blason en fin de partie.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Éléments",
+    "source": "ai-claude"
+  },
   "game-setup.rules.info-tiles-count": {
     "en": "Tiles in the game: {count} of {total}",
     "value": "Tuiles dans la partie : {count} sur {total}",
@@ -384,10 +399,20 @@
     "value": "Tuiles avec cet élément",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mécaniques",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Poser une tuile avec un cratère provoque l'impact d'une météorite : un lancer de dé décide jusqu'où porte l'explosion, et tous les meeples et figurines neutres des tuiles touchées sont chassés du plateau.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modificateurs",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -839,20 +864,45 @@
     "value": "De 0 tuile | De 1 tuile | De {count} tuiles",
     "source": "ai-claude"
   },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "De 0 tuile | De 1 tuile | De {count} tuiles",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Pour la plus grande ville terminée : 0 tuile | Pour la plus grande ville terminée : 1 tuile | Pour la plus grande ville terminée : {count} tuiles",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Déplacé par {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Déplacé depuis la Ville de Carcassonne – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Placé par {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Reçu par {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, par {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Pour la plus longue route terminée : 0 tuile | Pour la plus longue route terminée : 1 tuile | Pour la plus longue route terminée : {count} tuiles",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -864,10 +914,25 @@
     "value": "Grange posée sur son pré",
     "source": "manual"
   },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Pris à {player}",
+    "source": "ai-claude"
+  },
   "game.placement.through-portal": {
     "en": "Through the Magic portal",
     "value": "À travers le portail magique",
     "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Enchères du bazar",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Tuile du bazar choisie",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1360,8 +1425,8 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
-    "value": "Afficher la piste de score en bas de la partie",
-    "source": "manual"
+    "en": "Show scoring board at the bottom of the game",
+    "value": "Afficher la piste de score en bas de l’écran de jeu",
+    "source": "ai-claude"
   }
 }

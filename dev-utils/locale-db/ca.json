@@ -209,6 +209,16 @@
     "value": "Bards de Carcassona",
     "source": "manual"
   },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Cabanes de peixaters",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Fan que el riu valgui més. També es pot posar un seguidor a la cabana de fumar peix com a poissonnier (en francès, la persona que prepara el peix) i aconseguir punts addicionals.",
+    "source": "ai-claude"
+  },
   "expansion.kingdoms": {
     "en": "Kingdoms",
     "value": "Regnes",
@@ -439,6 +449,11 @@
     "value": "La ciutat puntua 2 punts per peça i per escut. Una ciutat incompleta puntua només 1 punt per peça i per escut al final de la partida.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Elements",
+    "source": "ai-claude"
+  },
   "game-setup.rules.fishhut-description": {
     "en": "Fish Hut feature.",
     "value": "Element de la barraca de pesca.",
@@ -459,10 +474,20 @@
     "value": "Peces amb aquest element",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mecàniques",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Col·locar una peça amb un cràter provoca l'impacte d'un meteorit: una tirada de dau decideix fins on arriba l'explosió, i tots els seguidors i figures neutrals de les peces afectades surten del tauler.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modificadors",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -1104,20 +1129,45 @@
     "value": "De 0 peces | D'1 peça | De {count} peces",
     "source": "ai-claude"
   },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "De 0 peces | D'1 peça | De {count} peces",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Per la ciutat completada més gran: 0 peces | Per la ciutat completada més gran: 1 peça | Per la ciutat completada més gran: {count} peces",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Mogut per {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Mogut des de la Ciutat de Carcassona – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Posat per {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Obtingut per {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, per {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Pel camí completat més llarg: 0 peces | Pel camí completat més llarg: 1 peça | Pel camí completat més llarg: {count} peces",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1129,10 +1179,25 @@
     "value": "Graner col·locat al seu camp",
     "source": "manual"
   },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Pres a {player}",
+    "source": "ai-claude"
+  },
   "game.placement.through-portal": {
     "en": "Through the Magic portal",
     "value": "A través del portal màgic",
     "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Subhasta del basar",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Peça del basar triada",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1785,9 +1850,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
+    "en": "Show scoring board at the bottom of the game",
     "value": "Mostra el tauler de puntuació a la part inferior de la partida",
-    "source": "manual"
+    "source": "ai-claude"
   },
   "settings.system.folder-does-not-exists": {
     "en": "Folder does not exists",

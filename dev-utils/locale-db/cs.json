@@ -289,6 +289,16 @@
     "value": "Bardi z Carcassonne",
     "source": "manual"
   },
+  "expansion.fishhuts": {
+    "en": "Fish Huts",
+    "value": "Fish Huts",
+    "source": "ai-claude"
+  },
+  "expansion.fishhuts-description": {
+    "en": "Make the River more valuable. A meeple can also be placed to the fish-smoking hut as a poissonnier (French for a person whose job is to prepare fish) and score additional points.",
+    "value": "Zvyšte hodnotu Řeky. Družiníka lze také umístit do udírny ryb jako poissonniera (francouzsky člověk, který připravuje ryby) a získat další body.",
+    "source": "ai-claude"
+  },
   "expansion.kingdoms": {
     "en": "Kingdoms",
     "value": "Království",
@@ -494,6 +504,11 @@
     "value": "Město získá 2 body za každou kartičku a za každý erb. Nedokončené město získá na konci hry jen 1 bod za kartičku a za erb.",
     "source": "manual"
   },
+  "game-setup.rules.features": {
+    "en": "Features",
+    "value": "Prvky",
+    "source": "ai-claude"
+  },
   "game-setup.rules.info-tiles-count": {
     "en": "Tiles in the game: {count} of {total}",
     "value": "Kartiček ve hře: {count} z {total}",
@@ -504,10 +519,20 @@
     "value": "Kartičky s tímto prvkem",
     "source": "manual"
   },
+  "game-setup.rules.mechanics": {
+    "en": "Mechanics",
+    "value": "Mechaniky",
+    "source": "ai-claude"
+  },
   "game-setup.rules.meteorite-description": {
     "en": "Placing a tile with a crater causes a meteorite impact: a die roll decides how far the blast reaches, and every meeple and neutral figure standing on the hit tiles is knocked off the board.",
     "value": "Položení kartičky s kráterem způsobí dopad meteoritu: hod kostkou rozhodne, kam až výbuch dosáhne, a všichni družiníci i neutrální figurky na zasažených kartičkách jsou smeteni z plánu.",
     "source": "manual"
+  },
+  "game-setup.rules.modifiers": {
+    "en": "Modifiers",
+    "value": "Modifikátory",
+    "source": "ai-claude"
   },
   "game-setup.rules.monastery-description": {
     "en": "Monastery is completed when it is surrounded by eight tiles.",
@@ -1189,20 +1214,45 @@
     "value": "Z 0 kartiček | Z 1 kartičky | Z {count} kartiček | Z {count} kartiček",
     "source": "ai-claude"
   },
+  "game.placement.gold-from-tiles-plural": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Z 0 kartiček | Z 1 kartičky | Z {count} kartiček | Z {count} kartiček",
+    "source": "ai-claude"
+  },
+  "game.placement.king-for-city-plural": {
+    "en": "For the biggest completed city: 0 tiles | For the biggest completed city: 1 tile | For the biggest completed city: {count} tiles",
+    "value": "Za největší dokončené město: 0 kartiček | Za největší dokončené město: 1 kartička | Za největší dokončené město: {count} kartičky | Za největší dokončené město: {count} kartiček",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Přesunul hráč {player}",
     "source": "manual"
+  },
+  "game.placement.moved-from-city-of-carcassonne": {
+    "en": "Moved from City of Carcassonne – {district}",
+    "value": "Přesunut z Města Carcassonne – {district}",
+    "source": "ai-claude"
   },
   "game.placement.placed-by": {
     "en": "Placed by {player}",
     "value": "Položil hráč {player}",
     "source": "manual"
   },
+  "game.placement.received-by": {
+    "en": "Received by {player}",
+    "value": "Získal {player}",
+    "source": "ai-claude"
+  },
   "game.placement.removed-with": {
     "en": "{source}, by {player}",
     "value": "{source}, hráč {player}",
     "source": "manual"
+  },
+  "game.placement.robber-for-road-plural": {
+    "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+    "value": "Za nejdelší dokončenou cestu: 0 kartiček | Za nejdelší dokončenou cestu: 1 kartička | Za nejdelší dokončenou cestu: {count} kartičky | Za nejdelší dokončenou cestu: {count} kartiček",
+    "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
@@ -1214,10 +1264,25 @@
     "value": "Statek umístěn na jeho louku",
     "source": "manual"
   },
+  "game.placement.taken-from": {
+    "en": "Taken from {player}",
+    "value": "Odebráno hráči {player}",
+    "source": "ai-claude"
+  },
   "game.placement.through-portal": {
     "en": "Through the Magic portal",
     "value": "Přes Tajnou chodbu",
     "source": "manual"
+  },
+  "game.placement.title.bazaar-auction": {
+    "en": "Bazaar auction",
+    "value": "Dražba na bazaru",
+    "source": "ai-claude"
+  },
+  "game.placement.title.bazaar-chosen": {
+    "en": "Bazaar tile chosen",
+    "value": "Vybrána kartička z bazaru",
+    "source": "ai-claude"
   },
   "game.placement.title.captured": {
     "en": "{figure} captured",
@@ -1885,9 +1950,9 @@
     "source": "manual"
   },
   "settings.game-interface.show-scoring-board": {
-    "en": ">Show scoring board at the bottom of the game",
-    "value": "Zobrazit počítadlo bodů ve spodní části hry",
-    "source": "manual"
+    "en": "Show scoring board at the bottom of the game",
+    "value": "Zobrazit bodovací stupnici ve spodní části hry",
+    "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",
