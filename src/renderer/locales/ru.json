@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Причина: {cause}",
       "feature-scored": "подсчёт очков соперника без вашего участия",
+      "feature-scored-wagon": "подсчёт очков объекта с фургоном",
       "figure-moved": "{figure} перемещается сюда",
       "figure-moved-bigtop": "Цирковой купол, перенесённый на только что выложенный тайл",
       "meeple-deployed": "размещённый мипл",

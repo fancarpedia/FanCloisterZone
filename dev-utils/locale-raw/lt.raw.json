@@ -380,6 +380,7 @@
     "cause": {
       "caused-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Caused by: {cause}</span>",
       "feature-scored": "<span lang="en" dir="ltr" class="mw-content-ltr">an opponent scoring without you</span>",
+      "feature-scored-wagon": "<span lang="en" dir="ltr" class="mw-content-ltr">feature with the wagon scored</span>",
       "figure-moved": "<span lang="en" dir="ltr" class="mw-content-ltr">{figure} moving here</span>",
       "figure-moved-bigtop": "<span lang="en" dir="ltr" class="mw-content-ltr">the Big Top moved to the newly placed tile</span>",
       "meeple-deployed": "<span lang="en" dir="ltr" class="mw-content-ltr">the deployed meeple</span>",

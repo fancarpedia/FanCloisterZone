@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Oorzaak: {cause}",
       "feature-scored": "een tegenstander die zonder jou punten scoort",
+      "feature-scored-wagon": "project met de transportwagen geteld",
       "figure-moved": "{figure} verplaatst zich hierheen",
       "figure-moved-bigtop": "de Circustent die naar de zojuist gelegde tegel is verplaatst",
       "meeple-deployed": "de geplaatste meeple",

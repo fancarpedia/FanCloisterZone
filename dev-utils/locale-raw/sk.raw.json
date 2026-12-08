@@ -380,6 +380,7 @@
     "cause": {
       "caused-by": "Príčina: {cause}",
       "feature-scored": "<span lang="en" dir="ltr" class="mw-content-ltr">an opponent scoring without you</span>",
+      "feature-scored-wagon": "<span lang="en" dir="ltr" class="mw-content-ltr">feature with the wagon scored</span>",
       "figure-moved": "{figure} sa presúva sem",
       "figure-moved-bigtop": "presun cirkusu na novo položenú kartičku",
       "meeple-deployed": "umiestnený spoločník",

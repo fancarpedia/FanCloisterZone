@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Priežastis: {cause}",
       "feature-scored": "varžovas gavo taškus be jūsų",
+      "feature-scored-wagon": "įvertintas objektas su vežimu",
       "figure-moved": "{figure} juda čia",
       "figure-moved-bigtop": "Šapito, perkeltas ant ką tik padėtos kortelės",
       "meeple-deployed": "padėtas Miplas",

@@ -167,3 +167,15 @@ describe('causeScoredMeeples', () => {
     expect(causeScoredMeeples(null, siblings, deployed)).toEqual([])
   })
 })
+
+describe('feature-scored cause for a wagon', () => {
+  it('names the wagon rule', () => {
+    const cause = { type: 'feature-scored', rule: 'wagon', pointers: [] }
+    expect(causeTitle(cause, vm)).toBe("Caused by: the wagon's feature scored")
+  })
+
+  it('falls back to the generic text for the City of Carcassonne', () => {
+    const cause = { type: 'feature-scored', rule: 'city-of-carcassonne', pointers: [] }
+    expect(causeTitle(cause, vm)).toBe('Caused by: an opponent scoring without you')
+  })
+})

@@ -879,6 +879,11 @@
     "value": "un oponente puntuando sin ti",
     "source": "ai-claude"
   },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "elemento con el carromato puntuado",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} se mueve aquí",

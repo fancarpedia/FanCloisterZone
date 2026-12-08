@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Причина: {cause}",
       "feature-scored": "суперник набирає очки без вас",
+      "feature-scored-wagon": "об’єкт із возом пораховано",
       "figure-moved": "{figure} переміщується сюди",
       "figure-moved-bigtop": "Шапіто, перенесене на щойно викладений тайл",
       "meeple-deployed": "розміщений підданець",

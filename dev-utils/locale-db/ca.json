@@ -774,6 +774,11 @@
     "value": "un rival puntuant sense vosaltres",
     "source": "ai-claude"
   },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "àrea amb el carretó puntuada",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} es mou aquí",

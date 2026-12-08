@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Przyczyna: {cause}",
       "feature-scored": "punktowanie przeciwnika bez ciebie",
+      "feature-scored-wagon": "podliczony obszar z wozem",
       "figure-moved": "{figure} przesuwa się tutaj",
       "figure-moved-bigtop": "Cyrk objazdowy przeniesiony na nowo położony kafelek",
       "meeple-deployed": "umieszczony podwładny",

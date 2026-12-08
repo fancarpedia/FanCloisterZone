@@ -879,6 +879,11 @@
     "value": "подсчёт очков соперника без вашего участия",
     "source": "ai-claude"
   },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "подсчёт очков объекта с фургоном",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} перемещается сюда",

@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Cauzat de: {cause}",
       "feature-scored": "un adversar care punctează fără tine",
+      "feature-scored-wagon": "teritoriul cu căruța evaluată",
       "figure-moved": "{figure} ce se mută aici",
       "figure-moved-bigtop": "cortul de circ s-a mutat pe cartonașul tocmai plasat",
       "meeple-deployed": "meepleul depus",
@@ -566,8 +567,8 @@
       "dragon-ate-nothing": "Nimic mâncat pe drum",
       "eaten-by": "Mâncat de {figure}",
       "exchanged-reason": "Fiecare jucător și-a luat propriul meeple înapoi",
-      "gold-adjacent": "Plasat pe un cartonaș lângă mina de aur",
-      "gold-from-tiles": "Din 0 cartonașe | Din 1 cartonaș | Din {count} cartonașe | Din {count} de cartonașe",
+      "gold-adjacent": "Plasat pe un cartonaș din dreptul mineu de aur",
+      "gold-from-tiles": "De pe 0 cartonașe | De pe 1 cartonaș | De pe {count} cartonașe",
       "moved-by": "Mutat de {player}",
       "placed-by": "Plasat de {player}",
       "removed-with": "{source}, de {player}",

@@ -854,6 +854,11 @@
     "value": "vyhodnocení soupeře bez vás",
     "source": "ai-claude"
   },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "vyhodnocení území s vozem",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} se přesouvá sem",

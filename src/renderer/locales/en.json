@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14",
+  "@version": "0.15.15",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Caused by: {cause}",
       "feature-scored": "an opponent scoring without you",
+      "feature-scored-wagon": "feature with the wagon scored",
       "figure-moved": "{figure} moving here",
       "figure-moved-bigtop": "the Big Top moved to the newly placed tile",
       "meeple-deployed": "the deployed meeple",

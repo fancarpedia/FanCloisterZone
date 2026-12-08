@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Príčina: {cause}",
       "feature-scored": "vyhodnotenie súpera bez vás",
+      "feature-scored-wagon": "vyhodnotenie územia s povozom",
       "figure-moved": "{figure} sa presúva sem",
       "figure-moved-bigtop": "presun cirkusu na novo položenú kartičku",
       "meeple-deployed": "umiestnený spoločník",

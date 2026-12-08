@@ -874,6 +874,11 @@
     "value": "eine gegnerische Wertung ohne dich",
     "source": "ai-claude"
   },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "die Wertung eines Gebiets mit dem Wagen",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} zieht hierher",

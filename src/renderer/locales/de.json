@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Ursache: {cause}",
       "feature-scored": "eine gegnerische Wertung ohne dich",
+      "feature-scored-wagon": "die Wertung eines Gebiets mit dem Wagen",
       "figure-moved": "{figure} zieht hierher",
       "figure-moved-bigtop": "das auf das neu gelegte Plättchen umgezogene Zirkuszelt",
       "meeple-deployed": "der eingesetzte Meeple",

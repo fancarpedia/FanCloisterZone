@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Causa: {cause}",
       "feature-scored": "un oponente puntuando sin ti",
+      "feature-scored-wagon": "elemento con el carromato puntuado",
       "figure-moved": "{figure} se mueve aquí",
       "figure-moved-bigtop": "la Carpa trasladada a la loseta recién colocada",
       "meeple-deployed": "el seguidor colocado",

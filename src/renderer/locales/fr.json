@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Cause : {cause}",
       "feature-scored": "un adversaire qui marque des points sans vous",
+      "feature-scored-wagon": "zone du chariot évaluée",
       "figure-moved": "{figure} se déplace ici",
       "figure-moved-bigtop": "le Chapiteau déplacé sur la tuile qui vient d'être posée",
       "meeple-deployed": "le meeple posé",

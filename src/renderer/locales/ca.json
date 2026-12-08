@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Causa: {cause}",
       "feature-scored": "un rival puntuant sense vosaltres",
+      "feature-scored-wagon": "àrea amb el carretó puntuada",
       "figure-moved": "{figure} es mou aquí",
       "figure-moved-bigtop": "la Carpa traslladada a la peça acabada de col·locar",
       "meeple-deployed": "el seguidor col·locat",

@@ -879,6 +879,11 @@
     "value": "punktowanie przeciwnika bez ciebie",
     "source": "ai-claude"
   },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "podliczony obszar z wozem",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} przesuwa się tutaj",

@@ -101,7 +101,9 @@ export default {
             // (a City of Carcassonne deployment: also every meeple that stood on the scored features
             // that allowed it, drawn back where they stood)
             meeples: [
-              ...causeScoredMeeples(this.ev.cause, this.siblings, this.ev),
+              // (the moved meeple itself among them — a wagon on its scored feature — is drawn once,
+              // as the origin ghost below)
+              ...causeScoredMeeples(this.ev.cause, this.siblings, this.ev).filter(m => !this.isOrigin(m)),
               ...(this.ev.alongside || []),
               // moved: the meeple where it came from, as a faded ghost in a dashed ring (as the Count)
               ...(this.fromSpot() ? [{ ...this.fromSpot(), type: meeple, player, origin: true }] : []),
@@ -116,6 +118,14 @@ export default {
           }
         })
       }
+    },
+
+    // is this scored meeple the moved one where it came from?
+    isOrigin (m) {
+      const from = this.fromSpot()
+      return !!from && m.type === this.ev.meeple && m.player === this.ev.player &&
+        m.position && m.position[0] === from.position[0] && m.position[1] === from.position[1] &&
+        m.location === from.location
     },
 
     // a moved meeple's previous spot ({ position, feature, location }), or null

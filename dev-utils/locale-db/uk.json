@@ -3024,6 +3024,11 @@
     "value": "суперник набирає очки без вас",
     "source": "ai-claude"
   },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "об’єкт із возом пораховано",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} переміщується сюди",

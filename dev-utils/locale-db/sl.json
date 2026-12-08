@@ -879,6 +879,11 @@
     "value": "točkovanje nasprotnika brez tebe",
     "source": "ai-claude"
   },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "točkovana značilnost z vozom",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} se premika sem",

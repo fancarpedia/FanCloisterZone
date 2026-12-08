@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.14-ai",
+  "@version": "0.15.15-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -385,6 +385,7 @@
     "cause": {
       "caused-by": "Vzrok: {cause}",
       "feature-scored": "točkovanje nasprotnika brez tebe",
+      "feature-scored-wagon": "točkovana značilnost z vozom",
       "figure-moved": "{figure} se premika sem",
       "figure-moved-bigtop": "Veliki Šotor, premaknjen na pravkar položeno ploščico",
       "meeple-deployed": "postavljeni človeček",

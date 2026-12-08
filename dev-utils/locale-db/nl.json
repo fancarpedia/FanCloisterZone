@@ -879,6 +879,11 @@
     "value": "een tegenstander die zonder jou punten scoort",
     "source": "ai-claude"
   },
+  "game.cause.feature-scored-wagon": {
+    "en": "feature with the wagon scored",
+    "value": "project met de transportwagen geteld",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} verplaatst zich hierheen",

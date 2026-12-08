@@ -4,8 +4,9 @@
 //   tile-placed     { position }                → open that whole tile in the dimming
 //   meeple-deployed { pointer, meeple }         → open the meeple's spot (and pulse it if gone)
 //   figure-moved    { figure, pointer }         → open where the figure went
-//   feature-scored  { pointers }                → open the scored features in their own shape
-//                                                 (causeFeatures; e.g. the City of Carcassonne)
+//   feature-scored  { pointers, rule }          → open the scored features in their own shape
+//                                                 (causeFeaturePlaces; rule: city-of-carcassonne,
+//                                                 wagon)
 //   rule            { name }                    → nothing on the board, a tooltip only
 
 // a pointer of any shape → { position, feature, location } or a bare [x, y] position
@@ -137,6 +138,10 @@ export const causeTitle = (cause, vm) => {
   } else if (cause.type === 'figure-moved') {
     // "Dragon moving here": the figure by its standard element name (figureName)
     what = vm.$t('game.cause.figure-moved', { figure: figureName(cause.figure, vm) })
+  } else if (cause.type === 'feature-scored' && cause.rule &&
+      vm.$te('game.cause.feature-scored-' + cause.rule)) {
+    // which rule the scoring set off: the wagon moving on, …
+    what = vm.$t('game.cause.feature-scored-' + cause.rule)
   } else {
     const key = 'game.cause.' + cause.type
     what = vm.$te(key) ? vm.$t(key) : cause.type
