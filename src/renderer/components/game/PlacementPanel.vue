@@ -160,7 +160,8 @@ export default {
     //   { id, rotation } for a tile not placed yet; eaten: [{ type, player }] — the meeples a
     //   dragon ate on its move, drawn crossed out after it — titleKey / byKey override the generic title
     //   and the "… by <player>" line (a placed tile, a castle); subtitleKey is a fixed second line
-    //   (a discarded tile: why)
+    //   (a discarded tile: why); subtitleText is a second line already worded by the event
+    //   (a bazaar auction result)
     expr: { type: Object, required: true }
   },
 
@@ -215,6 +216,8 @@ export default {
     },
 
     subtitle () {
+      // a line the event has already worded (a bazaar auction: who paid whom, how much)
+      if (this.expr.subtitleText) return this.expr.subtitleText
       // a fixed explanation line (e.g. why a tile was discarded)
       if (this.expr.subtitleKey) return this.$t(this.expr.subtitleKey)
       if (this.expr.cause) return causeTitle(this.expr.cause, this)

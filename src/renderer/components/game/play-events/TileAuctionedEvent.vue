@@ -1,5 +1,11 @@
 <template>
-  <div :class="'tile-auctioned' + (noAuction ? ' no-auction' : '')">
+  <!-- hovered: the action panel tells the auction result (PlacementPanel) — who got the tile, and
+       who paid whom how much; without bidding (the bazaar-no-auction rule) who chose it -->
+  <div
+    :class="'tile-auctioned' + (noAuction ? ' no-auction' : '')"
+    @mouseenter="onMouseEnter"
+    @mouseleave="onMouseLeave"
+  >
     <div class="points-wrapper">
       <div :class="'points ' + colorCssClass(ev.auctioneer)">{{ noAuction ? '' : -ev.points }}</div>
       <div v-if="ev.bidder !== undefined" :class="'points ' + colorCssClass(ev.bidder)">{{ noAuction ? '' : ev.points }}</div>
@@ -12,6 +18,7 @@
 import { mapGetters, mapState } from 'vuex'
 
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
+import { auctionResult } from '@/utils/bazaar-auction'
 
 export default {
   components: {
@@ -19,7 +26,9 @@ export default {
   },
 
   props: {
-    ev: { type: Object, required: true }
+    ev: { type: Object, required: true },
+    // all events of the turn: the last bazaar tile is handed out without an auction
+    siblings: { type: Array, default: () => [] }
   },
 
   computed: {
@@ -29,7 +38,36 @@ export default {
 
     ...mapState({
       noAuction: state => state.game.setup.rules['bazaar-no-auction']
-    })
+    }),
+
+    result () {
+      return auctionResult(this.ev, this.siblings, !!this.noAuction)
+    }
+  },
+
+  methods: {
+    playerName (idx) {
+      const p = (this.$store.state.game.players || [])[idx]
+      return p ? p.name : ''
+    },
+
+    onMouseEnter () {
+      const r = this.result
+      const params = { player: this.playerName(r.player), bidder: this.playerName(r.bidder), points: r.points }
+      this.$store.commit('board/placementPanel', {
+        kind: 'auctioned',
+        tile: { id: this.ev.tile, rotation: 0 },
+        player: r.owner,
+        titleKey: this.noAuction ? 'game.placement.title.bazaar-chosen' : 'game.placement.title.bazaar-auction',
+        subtitleText: r.plural
+          ? this.$tc('game.placement.' + r.key, r.points, params)
+          : this.$t('game.placement.' + r.key, params)
+      })
+    },
+
+    onMouseLeave () {
+      this.$store.commit('board/placementPanel', null)
+    }
   }
 }
 </script>

@@ -103,7 +103,8 @@ export default {
     extraProps () {
       // (a builder's double turn shows the tile placed in the second part, from its own turn's events)
       // (a dragon move / a meeple it ate show the whole flight: its path and everything it ate)
-      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, MeepleReturnedEvent].includes(this.component)
+      // (a bazaar tile tells whether it was the last one, handed out without an auction)
+      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, MeepleReturnedEvent, TileAuctionedEvent].includes(this.component)
         ? { siblings: this.siblings }
         : {}
     }
