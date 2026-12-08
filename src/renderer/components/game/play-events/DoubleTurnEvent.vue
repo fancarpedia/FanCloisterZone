@@ -23,6 +23,7 @@ import { mapGetters } from 'vuex'
 
 import Meeple from '@/components/game/Meeple'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
+import { withBoardRotation } from '@/utils/board-rotation'
 import { isMeepleOffSpot } from '@/utils/meeple-spot'
 
 // Opens an extra turn and says why it was granted (engine history `double-turn`):
@@ -82,9 +83,13 @@ export default {
       return this.ev.cause === 'river-volcano'
     },
 
-    // the volcano lake as it lies on the board ({ id, rotation }), or null
+    // the volcano lake as it lies on the board ({ id, rotation }), or null — turned with the board
+    // as it shows on screen
     lakeTile () {
-      return this.ev.tile ? this.tileOn(this.ev.tile) : null
+      const tile = this.ev.tile ? this.tileOn(this.ev.tile) : null
+      if (!tile) return null
+      const rotation = withBoardRotation(tile.rotation, this.$store.state.board.rotate)
+      return { ...tile, rotation }
     }
   },
 
