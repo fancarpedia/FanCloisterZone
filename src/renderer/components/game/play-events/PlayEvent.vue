@@ -17,6 +17,7 @@
 <script>
 import CastleCreatedEvent from '@/components/game/play-events/CastleCreatedEvent'
 import CoopGameLostEvent from '@/components/game/play-events/CoopGameLostEvent'
+import DragonBlockedEvent from '@/components/game/play-events/DragonBlockedEvent'
 import DragonMovedEvent from '@/components/game/play-events/DragonMovedEvent'
 import DiceSixRollEvent from '@/components/game/play-events/DiceSixRollEvent'
 import DoubleTurnEvent from '@/components/game/play-events/DoubleTurnEvent'
@@ -40,6 +41,7 @@ import TokenRemovedEvent from '@/components/game/play-events/TokenRemovedEvent'
 const MAPPING = {
   'castle-created': CastleCreatedEvent,
   'coop-lost': CoopGameLostEvent,
+  'dragon-blocked': DragonBlockedEvent,
   'dragon-moved': DragonMovedEvent,
   'dicesix-roll': DiceSixRollEvent,
   'double-turn': DoubleTurnEvent,
@@ -69,6 +71,7 @@ export default {
     CoopGameLostEvent,
     DiceSixRollEvent,
     DoubleTurnEvent,
+    DragonBlockedEvent,
     DragonMovedEvent,
     FlierDiceRollEvent,
     FlierRollEvent,
@@ -105,7 +108,7 @@ export default {
       // (a dragon move / a meeple it ate show the whole flight: its path and everything it ate)
       // (a bazaar tile tells whether it was the last one, handed out without an auction)
       // (a City of Carcassonne deployment draws the meeples of the scores that allowed it)
-      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, MeepleReturnedEvent, TileAuctionedEvent, MeepleDeployedEvent].includes(this.component)
+      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, DragonBlockedEvent, MeepleReturnedEvent, TileAuctionedEvent, MeepleDeployedEvent].includes(this.component)
         ? { siblings: this.siblings }
         : {}
     }

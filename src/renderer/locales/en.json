@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.19",
+  "@version": "0.15.20",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -466,7 +466,8 @@
       "double-turn-builder": "2nd turn: extended a feature with the builder",
       "double-turn-river-volcano": "2nd turn: dragon enters the game on the volcano lake",
       "meeple-awarded": "Earned a meeple",
-      "meeple-awarded-hole": "Filled a hole"
+      "meeple-awarded-hole": "Filled a hole",
+      "dragon-blocked-plural": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way"
     },
     "feature": {
       "acrobats": "Acrobats",
@@ -596,7 +597,8 @@
         "removed": "{figure} removed",
         "revealed": "{figure} revealed and scored",
         "scoring-abbot": "Scoring Abbot",
-        "tile-placed": "Tile placed"
+        "tile-placed": "Tile placed",
+        "dragon-blocked": "Fairy blocked the dragon"
       }
     },
     "ransom": {

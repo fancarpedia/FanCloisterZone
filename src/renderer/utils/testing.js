@@ -1017,6 +1017,33 @@ class TilePackAssert {
   }
 }
 
+// -------------------- Dragon Blocked Assert --------------------
+// "Fairy blocked the dragon after <N> steps" — the history has a `dragon-blocked` event (the
+// dragon's move ended early because the Fairy stood where it could still go) with N steps; the
+// LAST one counts. "Fairy did not block the dragon" — the history has none. The engine fixture
+// runner (jcz.test.ts) checks the same lines.
+class DragonBlockedAssert {
+  constructor(state) {
+    this.REGEXP = /^Fairy (?:blocked the dragon after (\d+) steps?|did not block the dragon)\.?$/i
+    this.state = state
+  }
+
+  verify(assertion) {
+    const m = this.REGEXP.exec(assertion)
+    if (m) {
+      const events = (this.state.history || []).flatMap(t => t.events || []).filter(e => e.type === 'dragon-blocked')
+      const last = events.length ? events[events.length - 1] : null
+      if (m[1] === undefined) {
+        if (!last) return { result: true }
+        return { result: false, error: `DragonBlockedAssert: the Fairy blocked the dragon after ${last.steps} steps` }
+      }
+      if (!last) return { result: false, error: 'DragonBlockedAssert: the Fairy did not block the dragon' }
+      if (last.steps === parseInt(m[1], 10)) return { result: true }
+      return { result: false, error: `DragonBlockedAssert: the Fairy blocked the dragon after ${last.steps} steps` }
+    }
+  }
+}
+
 export function verifyScenario(state, { description, assertions }) {
   const result = { description, assertions: [] }
 
@@ -1045,6 +1072,7 @@ export function verifyScenario(state, { description, assertions }) {
     new RansomAssert(state),
     new TilePackAssert(state),
     new MeepleSupplyAssert(state),
+    new DragonBlockedAssert(state),
     new RejectedAssert(state)
   ]
 

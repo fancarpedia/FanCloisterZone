@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.19-ai",
+  "@version": "0.15.20",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -203,7 +203,7 @@
     "action-tiles": "Cartonașe de acțiune",
     "action-tiles-description": "Opt cartonașe echipate cu elemente din extensii oficiale: aparate de zbor, coridoare fermecate, dragoni, magician și vrăjitoare, turnuri, dealuri, vii, un bazar și hanuri.",
     "bards-of-carcassonne": "Barzii din Carcassonne",
-    "bards-of-carcassonne-description": "Plasarea unui cartonaș cu lăută îți permite să pui o notă pe un drum, un oraș sau un câmp. Un teritoriu finalizat aduce un bonus pentru nota sa; unul nefinalizat cu notă nu aduce niciun punct.",
+    "bards-of-carcassonne-description": "Plasarea unui cartonaș cu lăută te lasă să pui o notă pe un drum, oraș sau câmp. Un teritoriu finalizat aduce un bonus pentru nota sa; unul nefinalizat cu o notă nu aduce nimic.",
     "basic": "Jocul de bază",
     "besiegers": "Asediatorii",
     "black-tower": "Turnul negru",
