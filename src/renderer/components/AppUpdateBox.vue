@@ -17,7 +17,7 @@
         :titleText="$t('index.update.new-version-available')"
         :downloadButtonText="$t('index.update.download')"
         :installButtonText="$t('index.update.install-new-version')"
-        :installerErrorText="$t('index.update.download-error')"
+        :installerErrorText="$t('index.update.installer-error')"
         :startingText="$t('index.update.starting')"
       />
 

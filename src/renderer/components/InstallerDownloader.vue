@@ -1,6 +1,6 @@
 <template>
   <div class="downloader">
-    <h2>{{ titleText }}</h2>
+    <h2>{{ title }}</h2>
 
     <!-- Download Button -->
     <v-btn
@@ -8,11 +8,11 @@
       color="primary"
       @click="startDownload"
     >
-      {{ downloadButtonText }}
+      {{ downloadLabel }}
     </v-btn>
 
     <div class="update-action" v-if="isLinux">
-      <v-btn v-if="!updating" color="secondary" @click="updateApp">{{ $t('index.update-to', { version: updateInfo.version }) }}</v-btn>
+      <v-btn v-if="!updating" color="secondary" @click="updateApp">{{ $t('index.update.update-to', { version: updateInfo ? updateInfo.version : '' }) }}</v-btn>
       <v-progress-linear v-else-if="updateProgress === null" indeterminate />
       <v-progress-linear v-else :value="updateProgress" />
     </div>
@@ -34,13 +34,15 @@
       <v-icon v-if="installing" class="spinning-icon" left>
         fas fa-spinner
       </v-icon>
-      {{ installing ? startingText : installButtonText }}
+      {{ installing ? startingLabel : installLabel }}
     </v-btn>
 
   </div>
 </template>
 
 <script>
+import { mapState } from 'vuex'
+
 const { ipcRenderer } = require('electron')
 
 const isLinux = process.platform === 'linux'
@@ -52,32 +54,38 @@ export default {
       type: String,
       required: true
     },
-    titleText: {
-      type: String,
-      default: 'Installer Downloader'
+    // the texts; each falls back to its own translated default (index.update.*)
+    titleText: { type: String, default: null },
+    downloadButtonText: { type: String, default: null },
+    installButtonText: { type: String, default: null },
+    installerErrorText: { type: String, default: null },
+    startingText: { type: String, default: null }
+  },
+  computed: {
+    ...mapState({
+      // Linux: the update offered and how far its download has got (null = not known yet)
+      updateInfo: state => state.updateInfo,
+      updateProgress: state => state.updateProgress
+    }),
+    title () {
+      return this.titleText || this.$t('index.update.new-version-available')
     },
-    downloadButtonText: {
-      type: String,
-      default: 'Download Installer'
+    downloadLabel () {
+      return this.downloadButtonText || this.$t('index.update.download')
     },
-    installButtonText: {
-      type: String,
-      default: 'Run Installation'
+    installLabel () {
+      return this.installButtonText || this.$t('index.update.install-new-version')
     },
-    installerErrorText: {
-      type: String,
-      default: 'Installer error'
+    installerErrorLabel () {
+      return this.installerErrorText || this.$t('index.update.installer-error')
     },
-    startingText: {
-      type: String,
-      default: 'Starting...'
+    startingLabel () {
+      return this.startingText || this.$t('index.update.starting')
     }
-    
   },
   data () {
     return {
       isLinux,
-      updateProgress: state => state.updateProgress, // Linux
       updating: false, // Linux
       progress: 0,
       downloading: false,
@@ -97,7 +105,7 @@ export default {
     startDownload () {
       if (!this.fileURL) {
         console.error('[InstallerDownloader] fileURL prop is required')
-        alert('Error: fileURL prop is required')
+        alert(this.$t('index.update.no-download-url'))
         return
       }
       
@@ -119,7 +127,7 @@ export default {
         ipcRenderer.send('installer.run', this.downloadedFilePath)
       } else {
         console.error('[InstallerDownloader] No file path available')
-        alert('Error: No downloaded file found')
+        alert(this.$t('index.update.no-downloaded-file'))
       }
     }
   },
@@ -156,14 +164,14 @@ export default {
       if (data && data.id === this.uid) {
         console.error('[InstallerDownloader] Download error:', data.errorMessage)
         this.downloading = false
-        alert('Download error: ' + data.errorMessage)
+        alert(this.$t('index.update.download-error') + ': ' + data.errorMessage)
       }
     })
 
     ipcRenderer.on('installer.error', (event, errorMessage) => {
       console.error('[InstallerDownloader] Installer error:', errorMessage)
       this.installing = false
-      alert(this.installerErrorText + ': ' + errorMessage)
+      alert(this.installerErrorLabel + ': ' + errorMessage)
     })
 
     ipcRenderer.on('installer.started', (event) => {
@@ -177,6 +185,7 @@ export default {
     ipcRenderer.removeAllListeners('download-complete')
     ipcRenderer.removeAllListeners('download-error')
     ipcRenderer.removeAllListeners('installer.error')
+    ipcRenderer.removeAllListeners('installer.started')
   }
 }
 </script>
