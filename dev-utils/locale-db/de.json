@@ -869,6 +869,11 @@
     "value": "Ursache: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "eine gegnerische Wertung ohne dich",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} zieht hierher",
@@ -1124,6 +1129,11 @@
     "value": "Von {player} an {bidder} verkauft für 0 Punkte | Von {player} an {bidder} verkauft für 1 Punkt | Von {player} an {bidder} verkauft für {points} Punkte",
     "source": "ai-claude"
   },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Meeple in die Stadt Carcassonne gestellt – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Umgewandelt von {player}",
@@ -1143,6 +1153,26 @@
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Es passt nirgends auf den Spielplan, daher wurde ein neues Plättchen gezogen",
     "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Schmiede",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Burg",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Kathedrale",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Markt",
+    "source": "ai-claude"
   },
   "game.placement.dragon-ate": {
     "en": "Figures eaten on the way",

@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12-ai",
+  "@version": "0.15.13-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Priežastis: {cause}",
+      "feature-scored": "varžovas gavo taškus be jūsų",
       "figure-moved": "{figure} juda čia",
       "figure-moved-bigtop": "Šapito, perkeltas ant ką tik padėtos kortelės",
       "meeple-deployed": "padėtas Miplas",
@@ -550,10 +551,17 @@
       "bazaar-chosen-by": "Pasirinko {player}",
       "bazaar-last-tile": "Paskutinė kortelė, nemokamai palikta žaidėjui {player}",
       "bazaar-sold-plural": "Pardavė {player} žaidėjui {bidder} už 0 taškų | Pardavė {player} žaidėjui {bidder} už {points} tašką | Pardavė {player} žaidėjui {bidder} už {points} taškus | Pardavė {player} žaidėjui {bidder} už {points} taškų",
+      "city-of-carcassonne": "Miplas padėtas į Karkasonės miestą – {district}",
       "converted-by": "Pavertė {player}",
       "deployed-by": "Padėjo {player}",
       "deployed-through-portal-by": "Padėjo {player} per magiškąjį portalą",
       "discarded-reason": "Jos niekur negalima padėti ant lentos, todėl ištraukta kita plytelė",
+      "district": {
+        "blacksmith": "Kalvių rajonas",
+        "castle": "Pilies rajonas",
+        "cathedral": "Katedros rajonas",
+        "market": "Turgaus rajonas"
+      },
       "dragon-ate": "Pakeliui suėstos figūrėlės",
       "dragon-ate-nothing": "Pakeliui nieko nesuėdė",
       "eaten-by": "Suėdė: {figure}",

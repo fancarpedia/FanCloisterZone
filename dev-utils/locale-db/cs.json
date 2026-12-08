@@ -849,6 +849,11 @@
     "value": "Příčina: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "vyhodnocení soupeře bez vás",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} se přesouvá sem",
@@ -1104,6 +1109,11 @@
     "value": "Prodal {player} hráči {bidder} za 0 bodů | Prodal {player} hráči {bidder} za 1 bod | Prodal {player} hráči {bidder} za {points} body | Prodal {player} hráči {bidder} za {points} bodů",
     "source": "ai-claude"
   },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Družiník umístěn do Města Carcassonne – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Přeměnil hráč {player}",
@@ -1123,6 +1133,26 @@
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Nelze ji nikam umístit, proto byla tažena jiná kartička",
     "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Kovářská čtvrť",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Hradní čtvrť",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Katedrální čtvrť",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Tržiště",
+    "source": "ai-claude"
   },
   "game.placement.dragon-ate": {
     "en": "Figures eaten on the way",

@@ -874,6 +874,11 @@
     "value": "Причина: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "подсчёт очков соперника без вашего участия",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} перемещается сюда",
@@ -1129,6 +1134,11 @@
     "value": "{player} продал игроку {bidder} за 0 очков | {player} продал игроку {bidder} за {points} очко | {player} продал игроку {bidder} за {points} очка | {player} продал игроку {bidder} за {points} очков",
     "source": "ai-claude"
   },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Мипл размещён в Городе Каркассон – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Преобразовал {player}",
@@ -1148,6 +1158,26 @@
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Его некуда выложить на поле, поэтому вытянут другой тайл",
     "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Район кузнецов",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Замковый район",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Соборный район",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Рыночный район",
+    "source": "ai-claude"
   },
   "game.placement.dragon-ate": {
     "en": "Figures eaten on the way",

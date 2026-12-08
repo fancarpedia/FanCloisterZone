@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12-ai",
+  "@version": "0.15.13-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Причина: {cause}",
+      "feature-scored": "подсчёт очков соперника без вашего участия",
       "figure-moved": "{figure} перемещается сюда",
       "figure-moved-bigtop": "Цирковой купол, перенесённый на только что выложенный тайл",
       "meeple-deployed": "размещённый мипл",
@@ -550,10 +551,17 @@
       "bazaar-chosen-by": "Выбрал {player}",
       "bazaar-last-tile": "Последний тайл, бесплатно достался {player}",
       "bazaar-sold-plural": "{player} продал игроку {bidder} за 0 очков | {player} продал игроку {bidder} за {points} очко | {player} продал игроку {bidder} за {points} очка | {player} продал игроку {bidder} за {points} очков",
+      "city-of-carcassonne": "Мипл размещён в Городе Каркассон – {district}",
       "converted-by": "Преобразовал {player}",
       "deployed-by": "Разместил {player}",
       "deployed-through-portal-by": "Разместил {player} через магический портал",
       "discarded-reason": "Его некуда выложить на поле, поэтому вытянут другой тайл",
+      "district": {
+        "blacksmith": "Район кузнецов",
+        "castle": "Замковый район",
+        "cathedral": "Соборный район",
+        "market": "Рыночный район"
+      },
       "dragon-ate": "Фигуры, съеденные по пути",
       "dragon-ate-nothing": "По пути ничего не съедено",
       "eaten-by": "Съел: {figure}",

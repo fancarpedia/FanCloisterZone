@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12",
+  "@version": "0.15.13",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Caused by: {cause}",
+      "feature-scored": "an opponent scoring without you",
       "figure-moved": "{figure} moving here",
       "figure-moved-bigtop": "the Big Top moved to the newly placed tile",
       "meeple-deployed": "the deployed meeple",
@@ -550,10 +551,17 @@
       "bazaar-chosen-by": "Chosen by {player}",
       "bazaar-last-tile": "The last tile, left to {player} for free",
       "bazaar-sold-plural": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+      "city-of-carcassonne": "Placed meeple to City of Carcassonne – {district}",
       "converted-by": "Converted by {player}",
       "deployed-by": "Deployed by {player}",
       "deployed-through-portal-by": "Deployed through the Magic portal by {player}",
       "discarded-reason": "It fits nowhere on the board, so another tile was drawn",
+      "district": {
+        "blacksmith": "Blacksmith district",
+        "castle": "Castle district",
+        "cathedral": "Cathedral district",
+        "market": "Market district"
+      },
       "dragon-ate": "Figures eaten on the way",
       "dragon-ate-nothing": "Nothing eaten on the way",
       "eaten-by": "Eaten by {figure}",
@@ -582,6 +590,7 @@
         "bazaar-auction": "Bazaar auction",
         "bazaar-chosen": "Bazaar tile chosen"
       },
+      "moved-from-city-of-carcassonne": "Moved from City of Carcassonne – {district}",
       "received-by": "Received by {player}"
     },
     "ransom": {

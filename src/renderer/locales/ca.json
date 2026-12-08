@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12-ai",
+  "@version": "0.15.13-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Causa: {cause}",
+      "feature-scored": "un rival puntuant sense vosaltres",
       "figure-moved": "{figure} es mou aquí",
       "figure-moved-bigtop": "la Carpa traslladada a la peça acabada de col·locar",
       "meeple-deployed": "el seguidor col·locat",
@@ -550,10 +551,17 @@
       "bazaar-chosen-by": "Triada per {player}",
       "bazaar-last-tile": "L'última peça, per a {player} de franc",
       "bazaar-sold-plural": "Venuda per {player} a {bidder} per 0 punts | Venuda per {player} a {bidder} per 1 punt | Venuda per {player} a {bidder} per {points} punts",
+      "city-of-carcassonne": "Seguidor col·locat a la Ciutat de Carcassona – {district}",
       "converted-by": "Convertit per {player}",
       "deployed-by": "Col·locat per {player}",
       "deployed-through-portal-by": "Col·locat a través del portal màgic per {player}",
       "discarded-reason": "No encaixa enlloc del tauler, així que s'ha robat una altra peça",
+      "district": {
+        "blacksmith": "Districte del ferrer",
+        "castle": "Districte del castell",
+        "cathedral": "Districte de la catedral",
+        "market": "Districte del mercat"
+      },
       "dragon-ate": "Figures devorades pel camí",
       "dragon-ate-nothing": "No ha devorat res pel camí",
       "eaten-by": "Devorat per: {figure}",

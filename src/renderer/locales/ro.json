@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12-ai",
+  "@version": "0.15.13",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Cauzat de: {cause}",
+      "feature-scored": "un adversar care punctează fără tine",
       "figure-moved": "{figure} ce se mută aici",
       "figure-moved-bigtop": "cortul de circ s-a mutat pe cartonașul tocmai plasat",
       "meeple-deployed": "meepleul depus",
@@ -545,15 +546,22 @@
       "watching": "Urmărește"
     },
     "placement": {
-      "bazaar-bought-from-plural": "Cumpărat de {player}, care i-a plătit lui {bidder} 0 puncte | Cumpărat de {player}, care i-a plătit lui {bidder} 1 punct | Cumpărat de {player}, care i-a plătit lui {bidder} {points} puncte | Cumpărat de {player}, care i-a plătit lui {bidder} {points} de puncte",
-      "bazaar-bought-plural": "Cumpărat de {player} pentru 0 puncte | Cumpărat de {player} pentru 1 punct | Cumpărat de {player} pentru {points} puncte | Cumpărat de {player} pentru {points} de puncte",
+      "bazaar-bought-from-plural": "Cumpărat de {player}, care i-a plătit lui {bidder} 0 puncte | Cumpărat de {player}, care i-a plătit lui {bidder} 1 punct | Cumpărat de {player}, care i-a plătit lui {bidder} {points} puncte",
+      "bazaar-bought-plural": "Cumpărat de {player} pentru 0 puncte | Cumpărat de {player} pentru 1 punct | Cumpărat de {player} pentru {points} puncte",
       "bazaar-chosen-by": "Ales de {player}",
-      "bazaar-last-tile": "Ultimul cartonaș, lăsat gratuit lui {player}",
-      "bazaar-sold-plural": "Vândut de {player} lui {bidder} pentru 0 puncte | Vândut de {player} lui {bidder} pentru 1 punct | Vândut de {player} lui {bidder} pentru {points} puncte | Vândut de {player} lui {bidder} pentru {points} de puncte",
+      "bazaar-last-tile": "Ultimul cartonaș, rămas lui {player} pe gratis",
+      "bazaar-sold-plural": "Vândut de {player} lui {bidder} pentru 0 puncte | Vândut de {player} lui {bidder} pentru 1 punct | Vândut de {player} lui {bidder} pentru {points} puncte",
+      "city-of-carcassonne": "A plasat un meeple în orașul Carcassonne – {district}",
       "converted-by": "Convertit de {player}",
       "deployed-by": "Depus de {player}",
       "deployed-through-portal-by": "Depus prin coridorul fermecat de {player}",
       "discarded-reason": "Nu se potrivește nicăieri pe tablă, așa că a fost tras alt cartonaș",
+      "district": {
+        "blacksmith": "Cartierul fierăriei",
+        "castle": "Cartierul castelului",
+        "cathedral": "Cartierul catedralei",
+        "market": "Cartierul pieței"
+      },
       "dragon-ate": "Pioni mâncați pe drum",
       "dragon-ate-nothing": "Nimic mâncat pe drum",
       "eaten-by": "Mâncat de {figure}",

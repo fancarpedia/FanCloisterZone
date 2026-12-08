@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12-ai",
+  "@version": "0.15.13-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Vzrok: {cause}",
+      "feature-scored": "točkovanje nasprotnika brez tebe",
       "figure-moved": "{figure} se premika sem",
       "figure-moved-bigtop": "Veliki Šotor, premaknjen na pravkar položeno ploščico",
       "meeple-deployed": "postavljeni človeček",
@@ -550,10 +551,17 @@
       "bazaar-chosen-by": "Izbira: {player}",
       "bazaar-last-tile": "Zadnja ploščica, brezplačno za {player}",
       "bazaar-sold-plural": "Prodajalec: {player}, kupec: {bidder}, za 0 točk | Prodajalec: {player}, kupec: {bidder}, za {points} točko | Prodajalec: {player}, kupec: {bidder}, za {points} točki | Prodajalec: {player}, kupec: {bidder}, za {points} točke | Prodajalec: {player}, kupec: {bidder}, za {points} točk",
+      "city-of-carcassonne": "Človeček postavljen v mesto Carcassonne – {district}",
       "converted-by": "Spremenil {player}",
       "deployed-by": "Postavil {player}",
       "deployed-through-portal-by": "Postavil {player} skozi čarobni portal",
       "discarded-reason": "Nikamor na plošči je ni mogoče postaviti, zato je bila izvlečena druga ploščica",
+      "district": {
+        "blacksmith": "Kovaško okrožje",
+        "castle": "Grajsko okrožje",
+        "cathedral": "Katedralno okrožje",
+        "market": "Tržno okrožje"
+      },
       "dragon-ate": "Figure, pojedene na poti",
       "dragon-ate-nothing": "Na poti ni pojedel ničesar",
       "eaten-by": "Pojedel: {figure}",

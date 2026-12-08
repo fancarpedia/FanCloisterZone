@@ -769,6 +769,11 @@
     "value": "Causa: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "un rival puntuant sense vosaltres",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} es mou aquí",
@@ -1019,6 +1024,11 @@
     "value": "Venuda per {player} a {bidder} per 0 punts | Venuda per {player} a {bidder} per 1 punt | Venuda per {player} a {bidder} per {points} punts",
     "source": "ai-claude"
   },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Seguidor col·locat a la Ciutat de Carcassona – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Convertit per {player}",
@@ -1038,6 +1048,26 @@
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "No encaixa enlloc del tauler, així que s'ha robat una altra peça",
     "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Districte del ferrer",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Districte del castell",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Districte de la catedral",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Districte del mercat",
+    "source": "ai-claude"
   },
   "game.placement.dragon-ate": {
     "en": "Figures eaten on the way",

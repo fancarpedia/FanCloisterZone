@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12-ai",
+  "@version": "0.15.13-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Príčina: {cause}",
+      "feature-scored": "vyhodnotenie súpera bez vás",
       "figure-moved": "{figure} sa presúva sem",
       "figure-moved-bigtop": "presun cirkusu na novo položenú kartičku",
       "meeple-deployed": "umiestnený spoločník",
@@ -550,10 +551,17 @@
       "bazaar-chosen-by": "Vybral {player}",
       "bazaar-last-tile": "Posledná kartička, zadarmo pre {player}",
       "bazaar-sold-plural": "Predal {player} hráčovi {bidder} za 0 bodov | Predal {player} hráčovi {bidder} za 1 bod | Predal {player} hráčovi {bidder} za {points} body | Predal {player} hráčovi {bidder} za {points} bodov",
+      "city-of-carcassonne": "Spoločník umiestnený do mesta Carcassonne – {district}",
       "converted-by": "Premenil hráč {player}",
       "deployed-by": "Umiestnil hráč {player}",
       "deployed-through-portal-by": "Umiestnil hráč {player} cez Tajnú chodbu",
       "discarded-reason": "Nedá sa nikam umiestniť, preto bola ťahaná iná kartička",
+      "district": {
+        "blacksmith": "Kováčska časť",
+        "castle": "Hradná časť",
+        "cathedral": "Katedrálna časť",
+        "market": "Trhová časť"
+      },
       "dragon-ate": "Figúrky zjedené po ceste",
       "dragon-ate-nothing": "Po ceste nič nezjedol",
       "eaten-by": "Zjedol: {figure}",

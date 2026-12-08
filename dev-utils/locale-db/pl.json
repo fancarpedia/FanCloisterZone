@@ -874,6 +874,11 @@
     "value": "Przyczyna: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "punktowanie przeciwnika bez ciebie",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} przesuwa się tutaj",
@@ -1129,6 +1134,11 @@
     "value": "Sprzedane przez {player} dla {bidder} za 0 punktów | Sprzedane przez {player} dla {bidder} za 1 punkt | Sprzedane przez {player} dla {bidder} za {points} punkty | Sprzedane przez {player} dla {bidder} za {points} punktów",
     "source": "ai-claude"
   },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Umieszczono podwładnego w Mieście Carcassonne – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Przekształcił gracz {player}",
@@ -1148,6 +1158,26 @@
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Nie pasuje nigdzie na planszy, więc dobrano inną płytkę",
     "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Dzielnica kowali",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Dzielnica zamkowa",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Dzielnica katedralna",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Dzielnica targowa",
+    "source": "ai-claude"
   },
   "game.placement.dragon-ate": {
     "en": "Figures eaten on the way",

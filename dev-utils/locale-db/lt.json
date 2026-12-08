@@ -1039,6 +1039,11 @@
     "value": "Priežastis: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "varžovas gavo taškus be jūsų",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} juda čia",
@@ -1309,6 +1314,11 @@
     "value": "Pardavė {player} žaidėjui {bidder} už 0 taškų | Pardavė {player} žaidėjui {bidder} už {points} tašką | Pardavė {player} žaidėjui {bidder} už {points} taškus | Pardavė {player} žaidėjui {bidder} už {points} taškų",
     "source": "ai-claude"
   },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Miplas padėtas į Karkasonės miestą – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Pavertė {player}",
@@ -1328,6 +1338,26 @@
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Jos niekur negalima padėti ant lentos, todėl ištraukta kita plytelė",
     "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Kalvių rajonas",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Pilies rajonas",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Katedros rajonas",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Turgaus rajonas",
+    "source": "ai-claude"
   },
   "game.placement.dragon-ate": {
     "en": "Figures eaten on the way",

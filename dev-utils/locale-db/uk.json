@@ -3019,6 +3019,11 @@
     "value": "Причина: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "суперник набирає очки без вас",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} переміщується сюди",
@@ -3774,6 +3779,11 @@
     "value": "Продав {player} гравцю {bidder} за 0 очок | Продав {player} гравцю {bidder} за {points} очко | Продав {player} гравцю {bidder} за {points} очка | Продав {player} гравцю {bidder} за {points} очок",
     "source": "ai-claude"
   },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Підданця розміщено в Місті Каркасона – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Перетворив {player}",
@@ -3793,6 +3803,26 @@
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Його нікуди викласти на полі, тому витягнуто інший тайл",
     "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Ковальський квартал",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Замковий квартал",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Соборний квартал",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Торговий квартал",
+    "source": "ai-claude"
   },
   "game.placement.dragon-ate": {
     "en": "Figures eaten on the way",

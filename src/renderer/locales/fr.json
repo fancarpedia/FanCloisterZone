@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12-ai",
+  "@version": "0.15.13-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Cause : {cause}",
+      "feature-scored": "un adversaire qui marque des points sans vous",
       "figure-moved": "{figure} se déplace ici",
       "figure-moved-bigtop": "le Chapiteau déplacé sur la tuile qui vient d'être posée",
       "meeple-deployed": "le meeple posé",
@@ -550,10 +551,17 @@
       "bazaar-chosen-by": "Choisie par {player}",
       "bazaar-last-tile": "La dernière tuile, laissée gratuitement à {player}",
       "bazaar-sold-plural": "Vendue par {player} à {bidder} pour 0 point | Vendue par {player} à {bidder} pour {points} point | Vendue par {player} à {bidder} pour {points} points",
+      "city-of-carcassonne": "Meeple posé dans la Ville de Carcassonne – {district}",
       "converted-by": "Transformé par {player}",
       "deployed-by": "Posé par {player}",
       "deployed-through-portal-by": "Posé par {player} à travers le portail magique",
       "discarded-reason": "Elle ne peut être posée nulle part sur le plateau, une autre tuile a donc été piochée",
+      "district": {
+        "blacksmith": "Quartier de la Forge",
+        "castle": "Quartier du Château",
+        "cathedral": "Quartier de la Cathédrale",
+        "market": "Quartier du Marché"
+      },
       "dragon-ate": "Figurines dévorées en chemin",
       "dragon-ate-nothing": "Rien n'a été dévoré en chemin",
       "eaten-by": "Dévoré par : {figure}",

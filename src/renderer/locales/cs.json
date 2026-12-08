@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12-ai",
+  "@version": "0.15.13-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Příčina: {cause}",
+      "feature-scored": "vyhodnocení soupeře bez vás",
       "figure-moved": "{figure} se přesouvá sem",
       "figure-moved-bigtop": "přesun šapitó na nově položenou kartičku",
       "meeple-deployed": "umístěný družiník",
@@ -550,10 +551,17 @@
       "bazaar-chosen-by": "Vybral {player}",
       "bazaar-last-tile": "Poslední kartička, zdarma pro {player}",
       "bazaar-sold-plural": "Prodal {player} hráči {bidder} za 0 bodů | Prodal {player} hráči {bidder} za 1 bod | Prodal {player} hráči {bidder} za {points} body | Prodal {player} hráči {bidder} za {points} bodů",
+      "city-of-carcassonne": "Družiník umístěn do Města Carcassonne – {district}",
       "converted-by": "Přeměnil hráč {player}",
       "deployed-by": "Umístil hráč {player}",
       "deployed-through-portal-by": "Umístil hráč {player} přes Tajnou chodbu",
       "discarded-reason": "Nelze ji nikam umístit, proto byla tažena jiná kartička",
+      "district": {
+        "blacksmith": "Kovářská čtvrť",
+        "castle": "Hradní čtvrť",
+        "cathedral": "Katedrální čtvrť",
+        "market": "Tržiště"
+      },
       "dragon-ate": "Figurky sežrané po cestě",
       "dragon-ate-nothing": "Po cestě nic nesežral",
       "eaten-by": "Sežral: {figure}",

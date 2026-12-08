@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12-ai",
+  "@version": "0.15.13-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Causa: {cause}",
+      "feature-scored": "un oponente puntuando sin ti",
       "figure-moved": "{figure} se mueve aquí",
       "figure-moved-bigtop": "la Carpa trasladada a la loseta recién colocada",
       "meeple-deployed": "el seguidor colocado",
@@ -550,10 +551,17 @@
       "bazaar-chosen-by": "Elegida por {player}",
       "bazaar-last-tile": "La última loseta, para {player} gratis",
       "bazaar-sold-plural": "Vendida por {player} a {bidder} por 0 puntos | Vendida por {player} a {bidder} por 1 punto | Vendida por {player} a {bidder} por {points} puntos",
+      "city-of-carcassonne": "Seguidor colocado en la Ciudad de Carcassonne – {district}",
       "converted-by": "Convertido por {player}",
       "deployed-by": "Colocado por {player}",
       "deployed-through-portal-by": "Colocado a través del portal mágico por {player}",
       "discarded-reason": "No encaja en ningún sitio del tablero, así que se ha robado otra loseta",
+      "district": {
+        "blacksmith": "Distrito del herrero",
+        "castle": "Distrito del castillo",
+        "cathedral": "Distrito de la catedral",
+        "market": "Distrito del mercado"
+      },
       "dragon-ate": "Figuras devoradas por el camino",
       "dragon-ate-nothing": "No ha devorado nada por el camino",
       "eaten-by": "Devorado por: {figure}",

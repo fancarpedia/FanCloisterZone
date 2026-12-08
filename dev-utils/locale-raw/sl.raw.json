@@ -379,6 +379,7 @@
     },
     "cause": {
       "caused-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Caused by: {cause}</span>",
+      "feature-scored": "<span lang="en" dir="ltr" class="mw-content-ltr">an opponent scoring without you</span>",
       "figure-moved": "<span lang="en" dir="ltr" class="mw-content-ltr">{figure} moving here</span>",
       "figure-moved-bigtop": "<span lang="en" dir="ltr" class="mw-content-ltr">the Big Top moved to the newly placed tile</span>",
       "meeple-deployed": "<span lang="en" dir="ltr" class="mw-content-ltr">the deployed meeple</span>",
@@ -545,10 +546,17 @@
       "bazaar-chosen-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Chosen by {player}</span>",
       "bazaar-last-tile": "<span lang="en" dir="ltr" class="mw-content-ltr">The last tile, left to {player} for free</span>",
       "bazaar-sold-plural": "<span lang="en" dir="ltr" class="mw-content-ltr">Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points</span>",
+      "city-of-carcassonne": "<span lang="en" dir="ltr" class="mw-content-ltr">Placed meeple to City of Carcassonne – {district}</span>",
       "converted-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Converted by {player}</span>",
       "deployed-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Deployed by {player}</span>",
       "deployed-through-portal-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Deployed through the Magic portal by {player}</span>",
       "discarded-reason": "<span lang="en" dir="ltr" class="mw-content-ltr">It fits nowhere on the board, so another tile was drawn</span>",
+      "district": {
+        "blacksmith": "<span lang="en" dir="ltr" class="mw-content-ltr">Blacksmith district</span>",
+        "castle": "<span lang="en" dir="ltr" class="mw-content-ltr">Castle district</span>",
+        "cathedral": "<span lang="en" dir="ltr" class="mw-content-ltr">Cathedral district</span>",
+        "market": "<span lang="en" dir="ltr" class="mw-content-ltr">Market district</span>"
+      },
       "dragon-ate": "<span lang="en" dir="ltr" class="mw-content-ltr">Figures eaten on the way</span>",
       "dragon-ate-nothing": "<span lang="en" dir="ltr" class="mw-content-ltr">Nothing eaten on the way</span>",
       "eaten-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Eaten by {figure}</span>",

@@ -874,6 +874,11 @@
     "value": "Oorzaak: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "een tegenstander die zonder jou punten scoort",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} verplaatst zich hierheen",
@@ -1129,6 +1134,11 @@
     "value": "Verkocht door {player} aan {bidder} voor 0 punten | Verkocht door {player} aan {bidder} voor 1 punt | Verkocht door {player} aan {bidder} voor {points} punten",
     "source": "ai-claude"
   },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Meeple geplaatst in de stad Carcassonne – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Omgezet door {player}",
@@ -1148,6 +1158,26 @@
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Hij past nergens op het speelveld, dus is er een andere tegel getrokken",
     "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Smidskwartier",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Burchtkwartier",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Kathedraalkwartier",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Marktkwartier",
+    "source": "ai-claude"
   },
   "game.placement.dragon-ate": {
     "en": "Figures eaten on the way",

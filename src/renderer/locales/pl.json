@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12-ai",
+  "@version": "0.15.13-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Przyczyna: {cause}",
+      "feature-scored": "punktowanie przeciwnika bez ciebie",
       "figure-moved": "{figure} przesuwa się tutaj",
       "figure-moved-bigtop": "Cyrk objazdowy przeniesiony na nowo położony kafelek",
       "meeple-deployed": "umieszczony podwładny",
@@ -550,10 +551,17 @@
       "bazaar-chosen-by": "Wybrane przez {player}",
       "bazaar-last-tile": "Ostatnia płytka, za darmo dla {player}",
       "bazaar-sold-plural": "Sprzedane przez {player} dla {bidder} za 0 punktów | Sprzedane przez {player} dla {bidder} za 1 punkt | Sprzedane przez {player} dla {bidder} za {points} punkty | Sprzedane przez {player} dla {bidder} za {points} punktów",
+      "city-of-carcassonne": "Umieszczono podwładnego w Mieście Carcassonne – {district}",
       "converted-by": "Przekształcił gracz {player}",
       "deployed-by": "Umieścił gracz {player}",
       "deployed-through-portal-by": "Umieścił gracz {player} przez Magiczną Ścieżkę",
       "discarded-reason": "Nie pasuje nigdzie na planszy, więc dobrano inną płytkę",
+      "district": {
+        "blacksmith": "Dzielnica kowali",
+        "castle": "Dzielnica zamkowa",
+        "cathedral": "Dzielnica katedralna",
+        "market": "Dzielnica targowa"
+      },
       "dragon-ate": "Figury zjedzone po drodze",
       "dragon-ate-nothing": "Po drodze nic nie zjadł",
       "eaten-by": "Zjadł: {figure}",

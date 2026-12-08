@@ -849,6 +849,11 @@
     "value": "Príčina: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "vyhodnotenie súpera bez vás",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} sa presúva sem",
@@ -1099,6 +1104,11 @@
     "value": "Predal {player} hráčovi {bidder} za 0 bodov | Predal {player} hráčovi {bidder} za 1 bod | Predal {player} hráčovi {bidder} za {points} body | Predal {player} hráčovi {bidder} za {points} bodov",
     "source": "ai-claude"
   },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Spoločník umiestnený do mesta Carcassonne – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Premenil hráč {player}",
@@ -1118,6 +1128,26 @@
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Nedá sa nikam umiestniť, preto bola ťahaná iná kartička",
     "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Kováčska časť",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Hradná časť",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Katedrálna časť",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Trhová časť",
+    "source": "ai-claude"
   },
   "game.placement.dragon-ate": {
     "en": "Figures eaten on the way",

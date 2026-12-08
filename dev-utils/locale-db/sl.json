@@ -874,6 +874,11 @@
     "value": "Vzrok: {cause}",
     "source": "manual"
   },
+  "game.cause.feature-scored": {
+    "en": "an opponent scoring without you",
+    "value": "točkovanje nasprotnika brez tebe",
+    "source": "ai-claude"
+  },
   "game.cause.figure-moved": {
     "en": "{figure} moving here",
     "value": "{figure} se premika sem",
@@ -1129,6 +1134,11 @@
     "value": "Prodajalec: {player}, kupec: {bidder}, za 0 točk | Prodajalec: {player}, kupec: {bidder}, za {points} točko | Prodajalec: {player}, kupec: {bidder}, za {points} točki | Prodajalec: {player}, kupec: {bidder}, za {points} točke | Prodajalec: {player}, kupec: {bidder}, za {points} točk",
     "source": "ai-claude"
   },
+  "game.placement.city-of-carcassonne": {
+    "en": "Placed meeple to City of Carcassonne – {district}",
+    "value": "Človeček postavljen v mesto Carcassonne – {district}",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Spremenil {player}",
@@ -1148,6 +1158,26 @@
     "en": "It fits nowhere on the board, so another tile was drawn",
     "value": "Nikamor na plošči je ni mogoče postaviti, zato je bila izvlečena druga ploščica",
     "source": "manual"
+  },
+  "game.placement.district.blacksmith": {
+    "en": "Blacksmith district",
+    "value": "Kovaško okrožje",
+    "source": "ai-claude"
+  },
+  "game.placement.district.castle": {
+    "en": "Castle district",
+    "value": "Grajsko okrožje",
+    "source": "ai-claude"
+  },
+  "game.placement.district.cathedral": {
+    "en": "Cathedral district",
+    "value": "Katedralno okrožje",
+    "source": "ai-claude"
+  },
+  "game.placement.district.market": {
+    "en": "Market district",
+    "value": "Tržno okrožje",
+    "source": "ai-claude"
   },
   "game.placement.dragon-ate": {
     "en": "Figures eaten on the way",

@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.12-ai",
+  "@version": "0.15.13-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -384,6 +384,7 @@
     },
     "cause": {
       "caused-by": "Причина: {cause}",
+      "feature-scored": "суперник набирає очки без вас",
       "figure-moved": "{figure} переміщується сюди",
       "figure-moved-bigtop": "Шапіто, перенесене на щойно викладений тайл",
       "meeple-deployed": "розміщений підданець",
@@ -550,10 +551,17 @@
       "bazaar-chosen-by": "Вибрав {player}",
       "bazaar-last-tile": "Остання плитка, залишена {player} безплатно",
       "bazaar-sold-plural": "Продав {player} гравцю {bidder} за 0 очок | Продав {player} гравцю {bidder} за {points} очко | Продав {player} гравцю {bidder} за {points} очка | Продав {player} гравцю {bidder} за {points} очок",
+      "city-of-carcassonne": "Підданця розміщено в Місті Каркасона – {district}",
       "converted-by": "Перетворив {player}",
       "deployed-by": "Розмістив {player}",
       "deployed-through-portal-by": "Розмістив {player} через магічний портал",
       "discarded-reason": "Його нікуди викласти на полі, тому витягнуто інший тайл",
+      "district": {
+        "blacksmith": "Ковальський квартал",
+        "castle": "Замковий квартал",
+        "cathedral": "Соборний квартал",
+        "market": "Торговий квартал"
+      },
       "dragon-ate": "Фігури, з'їдені дорогою",
       "dragon-ate-nothing": "Дорогою нічого не з'їдено",
       "eaten-by": "З'їв: {figure}",

@@ -379,6 +379,7 @@
     },
     "cause": {
       "caused-by": "Príčina: {cause}",
+      "feature-scored": "<span lang="en" dir="ltr" class="mw-content-ltr">an opponent scoring without you</span>",
       "figure-moved": "{figure} sa presúva sem",
       "figure-moved-bigtop": "presun cirkusu na novo položenú kartičku",
       "meeple-deployed": "umiestnený spoločník",
@@ -545,10 +546,17 @@
       "bazaar-chosen-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Chosen by {player}</span>",
       "bazaar-last-tile": "<span lang="en" dir="ltr" class="mw-content-ltr">The last tile, left to {player} for free</span>",
       "bazaar-sold-plural": "<span lang="en" dir="ltr" class="mw-content-ltr">Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points</span>",
+      "city-of-carcassonne": "<span lang="en" dir="ltr" class="mw-content-ltr">Placed meeple to City of Carcassonne – {district}</span>",
       "converted-by": "Premenil hráč {player}",
       "deployed-by": "Umiestnil hráč {player}",
       "deployed-through-portal-by": "Umiestnil hráč {player} cez Tajnú chodbu",
       "discarded-reason": "Nedá sa nikam umiestniť, preto bola ťahaná iná kartička",
+      "district": {
+        "blacksmith": "<span lang="en" dir="ltr" class="mw-content-ltr">Blacksmith district</span>",
+        "castle": "<span lang="en" dir="ltr" class="mw-content-ltr">Castle district</span>",
+        "cathedral": "<span lang="en" dir="ltr" class="mw-content-ltr">Cathedral district</span>",
+        "market": "<span lang="en" dir="ltr" class="mw-content-ltr">Market district</span>"
+      },
       "dragon-ate": "Figúrky zjedené po ceste",
       "dragon-ate-nothing": "Po ceste nič nezjedol",
       "eaten-by": "Zjedol: {figure}",
