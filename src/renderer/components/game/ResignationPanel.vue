@@ -32,7 +32,7 @@
     </template>
     <div class="pass-item">
       <!-- the game is over: start the next one right here, as at a regular game end -->
-      <v-btn :large="$vuetify.breakpoint.height > 768" color="secondary" class="play-again" :title="$t('button.play-again')" @click="startNext(playAgain)">
+      <v-btn v-if="!isObserver" :large="$vuetify.breakpoint.height > 768" color="secondary" class="play-again" :title="$t('button.play-again')" @click="startNext(playAgain)">
         <v-icon left>fas fa-play</v-icon>
         {{ $t('button.play-again') }}
       </v-btn>

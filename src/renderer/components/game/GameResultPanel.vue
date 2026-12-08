@@ -66,7 +66,7 @@
         {{ showGameStats ? $t('button.hide-stats') : $t('button.show-stats') }}
       </v-btn>
 
-      <v-btn large color="secondary" @click="playAgain" class="play-again">
+      <v-btn v-if="!isObserver" large color="secondary" @click="playAgain" class="play-again">
         <v-icon left>fas fa-play</v-icon>
         {{ $t('button.play-again') }}
       </v-btn>
