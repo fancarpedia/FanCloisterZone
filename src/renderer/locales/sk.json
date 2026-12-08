@@ -1097,7 +1097,10 @@
       "download": "Stiahnuť",
       "download-error": "Chyba sťahovania",
       "install-new-version": "Inštalovať novú verziu",
+      "installer-error": "Chyba inštalátora",
       "new-version-available": "K dispozícii je nová verzia FanCloisterZone.",
+      "no-download-url": "Pre túto verziu nie je známa adresa na stiahnutie.",
+      "no-downloaded-file": "Stiahnutý inštalátor sa nenašiel.",
       "release-notes": "Poznámky k vydaniu",
       "starting": "Štartovanie",
       "update-to": "Aktualizovať na {version}"

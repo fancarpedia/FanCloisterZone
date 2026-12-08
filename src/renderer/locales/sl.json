@@ -1097,7 +1097,10 @@
       "download": "Prenesi",
       "download-error": "Napaka pri prenosu",
       "install-new-version": "Namesti novo različico",
+      "installer-error": "Napaka namestitvenega programa",
       "new-version-available": "Na voljo je nova verzija FanCloisterZone.",
+      "no-download-url": "Za to različico ni znan naslov za prenos.",
+      "no-downloaded-file": "Prenesenega namestitvenega programa ni mogoče najti.",
       "release-notes": "Opombe izdaje",
       "starting": "Zaganjanje",
       "update-to": "Posodobi na {version}"

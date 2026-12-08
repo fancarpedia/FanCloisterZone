@@ -1824,6 +1824,21 @@
     "value": "Welkom, {name}",
     "source": "manual"
   },
+  "index.update.installer-error": {
+    "en": "Installer error",
+    "value": "Fout bij installatieprogramma",
+    "source": "ai-claude"
+  },
+  "index.update.no-download-url": {
+    "en": "No download address is known for this version.",
+    "value": "Er is geen downloadadres bekend voor deze versie.",
+    "source": "ai-claude"
+  },
+  "index.update.no-downloaded-file": {
+    "en": "The downloaded installer was not found.",
+    "value": "Het gedownloade installatieprogramma is niet gevonden.",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Spel maken",

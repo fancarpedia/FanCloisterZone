@@ -1824,6 +1824,21 @@
     "value": "Witaj, {name}",
     "source": "manual"
   },
+  "index.update.installer-error": {
+    "en": "Installer error",
+    "value": "Błąd instalatora",
+    "source": "ai-claude"
+  },
+  "index.update.no-download-url": {
+    "en": "No download address is known for this version.",
+    "value": "Brak znanego adresu pobierania dla tej wersji.",
+    "source": "ai-claude"
+  },
+  "index.update.no-downloaded-file": {
+    "en": "The downloaded installer was not found.",
+    "value": "Nie znaleziono pobranego instalatora.",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Utwórz grę",

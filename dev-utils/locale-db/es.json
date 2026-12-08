@@ -1824,6 +1824,21 @@
     "value": "Te damos la bienvenida, {name}",
     "source": "manual"
   },
+  "index.update.installer-error": {
+    "en": "Installer error",
+    "value": "Error del instalador",
+    "source": "ai-claude"
+  },
+  "index.update.no-download-url": {
+    "en": "No download address is known for this version.",
+    "value": "No se conoce ninguna dirección de descarga para esta versión.",
+    "source": "ai-claude"
+  },
+  "index.update.no-downloaded-file": {
+    "en": "The downloaded installer was not found.",
+    "value": "No se encontró el instalador descargado.",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Crear partida",

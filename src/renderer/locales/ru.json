@@ -1097,7 +1097,10 @@
       "download": "Загрузить",
       "download-error": "Ошибка загрузки",
       "install-new-version": "Загрузить новую версию",
+      "installer-error": "Ошибка установщика",
       "new-version-available": "Доступна новая версия FanCloisterZone.",
+      "no-download-url": "Адрес загрузки для этой версии неизвестен.",
+      "no-downloaded-file": "Загруженный установщик не найден.",
       "release-notes": "Изменения в версии",
       "starting": "Начинаем",
       "update-to": "Обновить до версии {version}"

@@ -1097,7 +1097,10 @@
       "download": "Download",
       "download-error": "Download Fehler",
       "install-new-version": "Installiere die neue Version",
+      "installer-error": "Installationsfehler",
       "new-version-available": "Es ist eine neue Version von FanCloisterZone verfügbar.",
+      "no-download-url": "Für diese Version ist keine Download-Adresse bekannt.",
+      "no-downloaded-file": "Das heruntergeladene Installationsprogramm wurde nicht gefunden.",
       "release-notes": "Versionshinweise",
       "starting": "Start",
       "update-to": "Aktualisiere auf {version}"

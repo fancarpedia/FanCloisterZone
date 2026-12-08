@@ -4689,10 +4689,25 @@
     "value": "Встановити нову версію",
     "source": "manual"
   },
+  "index.update.installer-error": {
+    "en": "Installer error",
+    "value": "Помилка інсталятора",
+    "source": "ai-claude"
+  },
   "index.update.new-version-available": {
     "en": "New FanCloisterZone version is available.",
     "value": "Доступна нова версія FanCloisterZone.",
     "source": "manual"
+  },
+  "index.update.no-download-url": {
+    "en": "No download address is known for this version.",
+    "value": "Для цієї версії невідома адреса завантаження.",
+    "source": "ai-claude"
+  },
+  "index.update.no-downloaded-file": {
+    "en": "The downloaded installer was not found.",
+    "value": "Завантажений інсталятор не знайдено.",
+    "source": "ai-claude"
   },
   "index.update.release-notes": {
     "en": "Release Notes",

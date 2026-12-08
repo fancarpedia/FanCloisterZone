@@ -1097,7 +1097,10 @@
       "download": "Atsisiųsti",
       "download-error": "Atsisiuntimo klaida",
       "install-new-version": "Įdiegti naują versiją",
+      "installer-error": "Diegimo programos klaida",
       "new-version-available": "Nauja FanCloisterZone versija yra prieinama",
+      "no-download-url": "Šiai versijai nežinomas atsisiuntimo adresas.",
+      "no-downloaded-file": "Atsisiųsta diegimo programa nerasta.",
       "release-notes": "Pastabos",
       "starting": "Prasideda",
       "update-to": "Atnaujinti į {version}"
