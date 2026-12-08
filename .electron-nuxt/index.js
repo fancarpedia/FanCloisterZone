@@ -36,6 +36,9 @@ const builder = new ElectronBuilder({
   processArgv: argumentsArray
 })
 
+// node_modules packages that need Babel in the main-process bundle (see module.rules below)
+const MODERN_ESM_PACKAGES = /[\\/]node_modules[\\/](markdown-it|entities|linkify-it|mdurl|uc\.micro|punycode\.js)[\\/]/
+
 const webpackConfig = Webpack.getBaseConfig({
   entry: isDev
     ? path.join(MAIN_PROCESS_DIR, 'boot/index.dev.js')
@@ -50,6 +53,42 @@ const webpackConfig = Webpack.getBaseConfig({
   externals: {
     bufferutil: 'commonjs bufferutil',
     'utf-8-validate': 'commonjs utf-8-validate'
+  },
+  // markdown-it 15 (release notes, src/main/modules/releaseNotes.js) and its dependencies ship
+  // modern ES modules (optional chaining, `??`, ESM-only `entities`) that webpack 4's parser
+  // cannot read: run just those packages through Babel, down to the bundled Electron's Node.
+  module: {
+    rules: [
+      {
+        test: /\.m?js$/,
+        include: MODERN_ESM_PACKAGES,
+        type: 'javascript/auto',
+        use: {
+          loader: 'babel-loader',
+          options: {
+            babelrc: false,
+            configFile: false,
+            presets: [['@babel/preset-env', {
+              targets: { electron: '21' },
+              modules: false,
+              // Electron 21 runs this syntax natively, so preset-env would leave it in — but
+              // webpack 4's parser (ES2019) cannot read it: always transform it.
+              include: [
+                'proposal-numeric-separator',
+                'proposal-optional-chaining',
+                'proposal-nullish-coalescing-operator',
+                'proposal-logical-assignment-operators',
+                'proposal-optional-catch-binding',
+                'proposal-class-properties',
+                'proposal-private-methods',
+                'proposal-private-property-in-object',
+                'proposal-class-static-block'
+              ]
+            }]]
+          }
+        }
+      }
+    ]
   },
   plugins: [
     new webpack.DefinePlugin({
