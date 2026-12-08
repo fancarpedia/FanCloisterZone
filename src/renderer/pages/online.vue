@@ -1,7 +1,5 @@
 <template>
   <div class="online-page">
-    <EngineAlerts />
-    <AppUpdateBox />
     <!-- Only the web build needs this: the desktop app reaches Settings through the native
          menu, so an in-view burger there is redundant chrome (same rule as pages/game.vue). -->
     <v-menu v-if="isWeb" offset-y left>
@@ -17,8 +15,15 @@
         </v-list-item>
       </v-list>
     </v-menu>
-    <!-- two parts: the buttons in the middle, the welcome aside on the right. The buttons part is
-         a div, not <main>: the page body below already is the page's one <main>. -->
+    <!-- two columns: the main one (alerts, the "new version" box, the buttons, the lobby) and the
+         aside (welcome, game windows, players, chat) — whatever shows above the lobby never
+         pushes the aside down -->
+    <div class="online-columns">
+    <div class="online-main-column">
+    <EngineAlerts />
+    <AppUpdateBox />
+    <!-- the buttons, centred over the lobby (the welcome is at the top of the aside column). The
+         buttons part is a div, not <main>: the lobby below already is the page's one <main>. -->
     <header :class="{ 'with-menu': isWeb }">
       <div class="header-main">
         <section class="button-group">
@@ -60,14 +65,7 @@
           </div>
         </section>
       </div>
-      <aside class="header-aside">
-        <!-- the name the server knows this client by -->
-        <i18n v-if="connected && myName" path="index.online.welcome" tag="span" class="welcome">
-          <template #name><strong class="name">{{ myName }}</strong></template>
-        </i18n>
-      </aside>
     </header>
-    <div class="online-body">
     <main>
       <section class="splash">
         <img :src="splashImage()" />
@@ -283,7 +281,15 @@
         </template>
       </div>
     </main>
+    </div>
 
+    <div class="online-aside-column">
+      <aside class="header-aside" :class="{ 'with-menu': isWeb }">
+        <!-- the name the server knows this client by -->
+        <i18n v-if="connected && myName" path="index.online.welcome" tag="span" class="welcome">
+          <template #name><strong class="name">{{ myName }}</strong></template>
+        </i18n>
+      </aside>
     <aside class="global-chat-aside">
       <!-- game windows are a multi-window (desktop) feature; the single-window web build has none -->
       <template v-if="!isWeb">
@@ -314,6 +320,7 @@
       <h2>{{ $t('chat.global-chat') }}</h2>
       <GlobalChat inline />
     </aside>
+    </div>
     </div>
 
     <v-dialog
@@ -943,10 +950,58 @@ export default {
     color: white
     font-size: 22px
 
+// the page's two columns: the main one, and the aside at its full height whatever the main one
+// shows above the lobby (alerts, the "new version" box); stacked on narrow windows
+.online-columns
+  flex: 1 1 auto
+  min-height: 0
+  display: flex
+
+.online-main-column
+  flex: 1 1 auto
+  min-width: 0
+  display: flex
+  flex-direction: column
+
+  main
+    flex: 1 1 auto
+    min-height: 0
+    overflow-y: auto
+
+.online-aside-column
+  flex: 0 0 340px
+  display: flex
+  flex-direction: column
+  min-height: 0
+
+  +theme using ($theme)
+    background-color: map-get($theme, 'cards-bg')
+
+// the welcome, at the top of the aside column — as tall as the button row beside it
+.header-aside
+  flex: 0 0 auto
+  min-height: 84px
+  display: flex
+  align-items: center
+  justify-content: center
+  box-sizing: border-box
+  padding: 8px 16px 12px
+  font-size: 14px
+  font-weight: 300
+  text-align: center
+
+  +theme using ($theme)
+    color: map-get($theme, 'gray-text-color')
+
+  .name
+    font-weight: 500
+
+  // the web build's burger sits top-right, over the aside column
+  &.with-menu
+    padding-right: 64px
+
 header
   padding: 8px 0 12px
-  // the same two columns as .online-body below: the buttons centred like the lobby <main>, the
-  // welcome in a column as wide as the chat aside (and stacked under it on narrow windows)
   display: flex
   align-items: center
 
@@ -955,28 +1010,6 @@ header
     min-width: 0
     display: flex
     justify-content: center
-
-  .header-aside
-    flex: 0 0 340px
-    box-sizing: border-box
-    padding: 0 16px
-    font-size: 14px
-    font-weight: 300
-    text-align: center
-
-    .name
-      font-weight: 500
-
-  // the web build's burger sits top-right, over the aside column
-  &.with-menu .header-aside
-    padding-right: 64px
-
-  @media (max-width: 919px)
-    flex-direction: column
-
-    .header-aside
-      flex: 0 0 auto
-      width: 100%
 
   +theme using ($theme)
     background-color: map-get($theme, 'cards-bg')
@@ -1225,20 +1258,9 @@ h2
   margin: 30px 0
   text-align: center
 
-.online-body
+.global-chat-aside
   flex: 1 1 auto
   min-height: 0
-  display: flex
-  overflow: hidden
-
-  main
-    flex: 1 1 auto
-    min-width: 0
-    overflow-y: auto
-
-.global-chat-aside
-  flex: 0 0 340px
-  height: 100%
   display: flex
   flex-direction: column
   padding: 16px 16px 20px
@@ -1320,11 +1342,20 @@ h2
     display: flex
 
 @media (max-width: 919px)
-  .online-body
+  .online-columns
     flex-direction: column
+
+  .online-main-column
+    min-height: 0
+
+  .online-aside-column
+    flex: 0 0 auto
+    width: 100%
+
+  .header-aside
+    min-height: 0
 
   .global-chat-aside
     flex: 0 0 340px
-    width: 100%
     height: 340px
 </style>

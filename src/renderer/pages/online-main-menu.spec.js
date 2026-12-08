@@ -43,7 +43,10 @@ describe('the online page', () => {
   })
 
   it('welcomes the player by their server name, in the header aside', () => {
-    expect(online).toContain('<aside class="header-aside">')
+    // at the top of the aside column (not in the header row: the "new version" box above the
+    // buttons must not push the aside down)
+    expect(online).toContain('<aside class="header-aside"')
+    expect(online.indexOf('<aside class="header-aside"')).toBeGreaterThan(online.indexOf('<div class="online-aside-column">'))
     expect(online).toContain('path="index.online.welcome"')
   })
 
