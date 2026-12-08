@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.17-ai",
+  "@version": "0.15.18-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -49,6 +49,7 @@
     "must-remove": "Debe remover",
     "next": "Siguiente",
     "no": "No",
+    "ok": "OK",
     "open": "Abrir",
     "pass": "Pasar",
     "play-again": "Jugar otra vez",
@@ -1181,6 +1182,7 @@
   "settings": {
     "add-ons": {
       "add-on-already-installed": "El add-on {id} ya está instalado. Para volver a instalarlo, se debe eliminar primero.",
+      "add-on-installed-plural": "Ningún add-on instalado | Add-on instalado | {count} add-ons instalados",
       "add-on-requires-newer-app": "El add-on requiere FanCloisterZone {version} o superior",
       "add-on-url": "dirección url del add-on",
       "add-ons-definition-not-available": "Definición de add-ons no disponible",
@@ -1195,6 +1197,7 @@
       "install-add-on": "Instalar add-on",
       "installation-is-not-allowed-during-game": "Instalación no esta permitida durante una partida.",
       "installed-add-ons": "Add-ons instalados",
+      "installing-file": "Instalando {file}…",
       "invalid-add-on-missing-minimum-version": "Add-on inválido: falta minimumJczVersion",
       "invalid-add-on-multiple-folders-in-root": "Add-on inválido: el paquete debe contener una sola carpeta en la raíz",
       "invalid-add-on-version-not-a-number": "Add-on inválido: la versión debe ser un número, no texto",

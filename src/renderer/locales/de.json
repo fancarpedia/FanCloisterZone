@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.17-ai",
+  "@version": "0.15.18-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -49,6 +49,7 @@
     "must-remove": "Muss entfernen",
     "next": "Weiter",
     "no": "Nein",
+    "ok": "OK",
     "open": "Öffnen",
     "pass": "Passen",
     "play-again": "Nochmal spielen",
@@ -1181,6 +1182,7 @@
   "settings": {
     "add-ons": {
       "add-on-already-installed": "Das Add-On {id} ist bereits installiert. Wenn du es nochmal installieren möchtest, entferne es bitte zuerst.",
+      "add-on-installed-plural": "Kein Add-On installiert | Add-On installiert | {count} Add-Ons installiert",
       "add-on-requires-newer-app": "Das Add-On benötigt FanCloisterZone {version} oder höher",
       "add-on-url": "Add-On-URL",
       "add-ons-definition-not-available": "Die Add-On Definition ist nicht verfügbar",
@@ -1195,6 +1197,7 @@
       "install-add-on": "Add-On installieren",
       "installation-is-not-allowed-during-game": "Das Installieren oder Entfernen von Add-Ons ist nicht erlaubt, wenn das Spiel läuft oder das Spiel-Setup geöffnet ist.",
       "installed-add-ons": "Installierte Add-Ons",
+      "installing-file": "{file} wird installiert…",
       "invalid-add-on-missing-minimum-version": "Ungültiges Add-On: minimumJczVersion fehlt",
       "invalid-add-on-multiple-folders-in-root": "Ungültiges Add-On: Das Paket darf nur einen einzigen Ordner im Stammverzeichnis enthalten.",
       "invalid-add-on-version-not-a-number": "Ungültiges Add-On: Die Version muss eine Zahl sein, kein Text",

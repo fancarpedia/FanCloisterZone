@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.17-ai",
+  "@version": "0.15.18-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -49,6 +49,7 @@
     "must-remove": "Необходимо убрать",
     "next": "Далее",
     "no": "Нет",
+    "ok": "OK",
     "open": "Открыть",
     "pass": "Пропустить",
     "play-again": "Играть снова",
@@ -1181,6 +1182,7 @@
   "settings": {
     "add-ons": {
       "add-on-already-installed": "Дополнение {id} уже установлено. Если вы хотите переустановить его, сначала удалите текущую версию.",
+      "add-on-installed-plural": "Нет установленных дополнений | Установлено {count} дополнение | Установлено {count} дополнения | Установлено {count} дополнений",
       "add-on-requires-newer-app": "Дополнению требуется FanCloisterZone {version} или новее",
       "add-on-url": "URL дополнения",
       "add-ons-definition-not-available": "Определение дополнений недоступно",
@@ -1195,6 +1197,7 @@
       "install-add-on": "Установить дополнение",
       "installation-is-not-allowed-during-game": "Установка дополнений не разрешена во время игры.",
       "installed-add-ons": "Установленные дополнения",
+      "installing-file": "Установка {file}…",
       "invalid-add-on-missing-minimum-version": "Недопустимое дополнение: отсутствует minimumJczVersion",
       "invalid-add-on-multiple-folders-in-root": "Недопустимое дополнение: пакет должен содержать только одну папку в корневом каталоге.",
       "invalid-add-on-version-not-a-number": "Недопустимое дополнение: версия должна быть числом, а не текстом",

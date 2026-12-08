@@ -9,6 +9,11 @@
     "value": "Nein",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "OK",
+    "source": "ai-claude"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Online auf lokalem Dev-Server spielen",
@@ -1974,6 +1979,11 @@
     "value": "Deine Hand",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Kein Add-On installiert | Add-On installiert | {count} Add-Ons installiert",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "Das Add-On benötigt FanCloisterZone {version} oder höher",
@@ -1988,6 +1998,11 @@
     "en": "Downloading classic artwork",
     "value": "Klassische Grafik wird heruntergeladen",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "{file} wird installiert…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",

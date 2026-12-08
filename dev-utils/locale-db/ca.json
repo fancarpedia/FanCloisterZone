@@ -4,6 +4,11 @@
     "value": "No",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "D'acord",
+    "source": "ai-claude"
+  },
   "button.show-less": {
     "en": "Show Less",
     "value": "Mostra'n menys",
@@ -1824,6 +1829,11 @@
     "value": "La vostra mà",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Cap complement instal·lat | Complement instal·lat | {count} complements instal·lats",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "El complement requereix FanCloisterZone {version} o superior",
@@ -1838,6 +1848,11 @@
     "en": "Downloading classic artwork",
     "value": "S'estan descarregant els gràfics clàssics",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "S'està instal·lant {file}…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",

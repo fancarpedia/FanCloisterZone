@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.17-ai",
+  "@version": "0.15.18-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -49,6 +49,7 @@
     "must-remove": "Musi usunąć",
     "next": "Dalej",
     "no": "Nie",
+    "ok": "OK",
     "open": "Otwórz",
     "pass": "Pasuj",
     "play-again": "Graj ponownie",
@@ -1181,6 +1182,7 @@
   "settings": {
     "add-ons": {
       "add-on-already-installed": "Dodatek {id} jest już zainstalowany. Jeśli chcesz go ponownie zainstalować, najpierw go usuń.",
+      "add-on-installed-plural": "Brak zainstalowanych dodatków | Zainstalowano dodatek | Zainstalowano {count} dodatki | Zainstalowano {count} dodatków",
       "add-on-requires-newer-app": "Dodatek wymaga FanCloisterZone {version} lub nowszego",
       "add-on-url": "adres url dodatku",
       "add-ons-definition-not-available": "Definicja dodatków niedostępna",
@@ -1195,6 +1197,7 @@
       "install-add-on": "Zainstaluj dodatek",
       "installation-is-not-allowed-during-game": "Instalowanie lub usuwanie dodatków jest zabronione podczas trwania rozgrywki.",
       "installed-add-ons": "Zainstalowane dodatki",
+      "installing-file": "Instalowanie {file}…",
       "invalid-add-on-missing-minimum-version": "Niewłaściwy dodatek: brak minimumJczVersion",
       "invalid-add-on-multiple-folders-in-root": "Niewłaściwy dodatek: pakiet musi zawierać tylko jeden folder w katalogu głównym",
       "invalid-add-on-version-not-a-number": "Niewłaściwy dodatek: wersja musi być liczbą, a nie tekstem",

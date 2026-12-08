@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.17-ai",
+  "@version": "0.15.18-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -49,6 +49,7 @@
     "must-remove": "Moraš odstraniti",
     "next": "Naprej",
     "no": "Ne",
+    "ok": "OK",
     "open": "Odpri",
     "pass": "Preskoči",
     "play-again": "Igraj ponovno",
@@ -1181,6 +1182,7 @@
   "settings": {
     "add-ons": {
       "add-on-already-installed": "Dodatek {id} je že nameščen. Če ga želiš ponovno namestiti, ga najprej odstrani.",
+      "add-on-installed-plural": "Ni nameščenih dodatkov | Nameščen {count} dodatek | Nameščena {count} dodatka | Nameščeni {count} dodatki | Nameščenih {count} dodatkov",
       "add-on-requires-newer-app": "Dodatek zahteva FanCloisterZone {version} ali novejši",
       "add-on-url": "url dodatka",
       "add-ons-definition-not-available": "Definicija dodatkov ni na voljo",
@@ -1195,6 +1197,7 @@
       "install-add-on": "Namesti dodatek",
       "installation-is-not-allowed-during-game": "Namestitev ni dovoljena med igro.",
       "installed-add-ons": "Nameščeni dodatki",
+      "installing-file": "Nameščanje {file}…",
       "invalid-add-on-missing-minimum-version": "Neveljaven dodatek: manjka minimumJczVersion",
       "invalid-add-on-multiple-folders-in-root": "Neveljaven dodatek: paket mora vsebovati samo eno mapo v korenu",
       "invalid-add-on-version-not-a-number": "Neveljaven dodatek: različica mora biti število, ne besedilo",

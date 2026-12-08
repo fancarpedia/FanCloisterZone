@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.17-ai",
+  "@version": "0.15.18-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -49,6 +49,7 @@
     "must-remove": "Moet verwijderen",
     "next": "Volgende",
     "no": "Nee",
+    "ok": "OK",
     "open": "Openen",
     "pass": "Passen",
     "play-again": "Opnieuw spelen",
@@ -1181,6 +1182,7 @@
   "settings": {
     "add-ons": {
       "add-on-already-installed": "Add-on {id} is al geïnstalleerd. Als je die opnieuw wilt installeren, dan dien je deze eerst te verwijderen.",
+      "add-on-installed-plural": "Geen add-on geïnstalleerd | Add-on geïnstalleerd | {count} add-ons geïnstalleerd",
       "add-on-requires-newer-app": "Add-on vereist FanCloisterZone {version} of hoger",
       "add-on-url": "add-on url",
       "add-ons-definition-not-available": "Add-on definitie niet beschikbaar",
@@ -1195,6 +1197,7 @@
       "install-add-on": "Add-on installeren",
       "installation-is-not-allowed-during-game": "Installatie is niet toegestaan tijdens het spel.",
       "installed-add-ons": "Geïnstalleerde add-ons",
+      "installing-file": "{file} installeren…",
       "invalid-add-on-missing-minimum-version": "Ongeldige add-on: minimumJczVersion ontbreekt",
       "invalid-add-on-multiple-folders-in-root": "Ongeldige add-on: het pakket mag slechts één map in de hoofdmap bevatten",
       "invalid-add-on-version-not-a-number": "Ongeldige add-on: de versie moet een getal zijn, geen tekst",

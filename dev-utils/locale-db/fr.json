@@ -4,6 +4,11 @@
     "value": "Non",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "OK",
+    "source": "ai-claude"
+  },
   "button.show-less": {
     "en": "Show Less",
     "value": "Afficher moins",
@@ -1399,6 +1404,11 @@
     "value": "Tuiles en main",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Aucun module complémentaire installé | Module complémentaire installé | {count} modules complémentaires installés",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "Le module complémentaire nécessite FanCloisterZone {version} ou supérieur",
@@ -1413,6 +1423,11 @@
     "en": "Downloading classic artwork",
     "value": "Téléchargement des graphismes classiques",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "Installation de {file}…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",

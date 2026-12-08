@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.17",
+  "@version": "0.15.18",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -49,6 +49,7 @@
     "must-remove": "Must Remove",
     "next": "Next",
     "no": "No",
+    "ok": "OK",
     "open": "Open",
     "pass": "Pass",
     "play-again": "Play Again",
@@ -1181,6 +1182,7 @@
   "settings": {
     "add-ons": {
       "add-on-already-installed": "Add-on {id} is already installed. If you want to reinstall it, please remove it first.",
+      "add-on-installed-plural": "No add-on installed | Add-on installed | {count} add-ons installed",
       "add-on-requires-newer-app": "Add-on requires FanCloisterZone {version} or higher",
       "add-on-url": "add-on url",
       "add-ons-definition-not-available": "Add-ons definition not available",
@@ -1195,6 +1197,7 @@
       "install-add-on": "Install add-on",
       "installation-is-not-allowed-during-game": "Installation is not allowed during game.",
       "installed-add-ons": "Installed add-ons",
+      "installing-file": "Installing {file}…",
       "invalid-add-on-missing-minimum-version": "Invalid add-on: minimumJczVersion is missing",
       "invalid-add-on-multiple-folders-in-root": "Invalid add-on: package must contain only a single folder in the root",
       "invalid-add-on-version-not-a-number": "Invalid add-on: the version must be a number, not text",

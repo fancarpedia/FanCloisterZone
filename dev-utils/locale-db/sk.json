@@ -9,6 +9,11 @@
     "value": "Nie",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "OK",
+    "source": "ai-claude"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Hrať online na lokálnom dev serveri",
@@ -1919,6 +1924,11 @@
     "value": "Vaša ruka",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Nie je nainštalovaný žiadny doplnok | Nainštalovaný doplnok | Nainštalované {count} doplnky | Nainštalovaných {count} doplnkov",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "Doplnok vyžaduje FanCloisterZone {version} alebo novší",
@@ -1933,6 +1943,11 @@
     "en": "Downloading classic artwork",
     "value": "Sťahuje sa klasická grafika",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "Inštaluje sa {file}…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",

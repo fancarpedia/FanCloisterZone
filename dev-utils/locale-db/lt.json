@@ -14,6 +14,11 @@
     "value": "Ne",
     "source": "manual"
   },
+  "button.ok": {
+    "en": "OK",
+    "value": "Gerai",
+    "source": "ai-claude"
+  },
   "button.play-online-local": {
     "en": "Play Online on Dev Local Server",
     "value": "Žaisti internete vietiniame kūrėjo serveryje",
@@ -2159,6 +2164,11 @@
     "value": "Reikia atnaujinti į v%VERSION%.",
     "source": "manual"
   },
+  "settings.add-ons.add-on-installed-plural": {
+    "en": "No add-on installed | Add-on installed | {count} add-ons installed",
+    "value": "Nėra įdiegtų priedų | {count} priedas įdiegtas | {count} priedai įdiegti | {count} priedų įdiegta",
+    "source": "ai-claude"
+  },
   "settings.add-ons.add-on-requires-newer-app": {
     "en": "Add-on requires FanCloisterZone {version} or higher",
     "value": "Papildymui reikia FanCloisterZone {version} ar naujesnės versijos",
@@ -2173,6 +2183,11 @@
     "en": "Downloading classic artwork",
     "value": "Atsisiunčiama klasikinė grafika",
     "source": "manual"
+  },
+  "settings.add-ons.installing-file": {
+    "en": "Installing {file}…",
+    "value": "Įdiegiamas {file}…",
+    "source": "ai-claude"
   },
   "settings.add-ons.invalid-add-on-missing-minimum-version": {
     "en": "Invalid add-on: minimumJczVersion is missing",

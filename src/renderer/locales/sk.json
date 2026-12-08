@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.17-ai",
+  "@version": "0.15.18-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -49,6 +49,7 @@
     "must-remove": "Musí odstrániť",
     "next": "Ďalej",
     "no": "Nie",
+    "ok": "OK",
     "open": "Otvor",
     "pass": "Prenechať",
     "play-again": "Hrať znova",
@@ -1181,6 +1182,7 @@
   "settings": {
     "add-ons": {
       "add-on-already-installed": "Doplnok {id} je už nainštalovaný. Pred jeho preinštalovaním, ho musíte najprv odstrániť.",
+      "add-on-installed-plural": "Nie je nainštalovaný žiadny doplnok | Nainštalovaný doplnok | Nainštalované {count} doplnky | Nainštalovaných {count} doplnkov",
       "add-on-requires-newer-app": "Doplnok vyžaduje FanCloisterZone {version} alebo novší",
       "add-on-url": "Adresa URL grafiky kartičiek",
       "add-ons-definition-not-available": "Nie je dostupná definícia súborov Doplnkov na stiahnutie.",
@@ -1195,6 +1197,7 @@
       "install-add-on": "Nainštalujte doplnok",
       "installation-is-not-allowed-during-game": "Inštalácia nie je povolená počas hry.",
       "installed-add-ons": "Nainštalované doplnky",
+      "installing-file": "Inštaluje sa {file}…",
       "invalid-add-on-missing-minimum-version": "Chybný doplnok: chýba minimumJczVersion",
       "invalid-add-on-multiple-folders-in-root": "Chybný doplnok: súbor musí obsahovať len jeden hlavný podpriečinok",
       "invalid-add-on-version-not-a-number": "Chybný doplnok: verzia musí byť číslo, nie text",

@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.17",
+  "@version": "0.15.18",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -49,6 +49,7 @@
     "must-remove": "trebuie să îndepărteze",
     "next": "Înainte",
     "no": "Nu",
+    "ok": "OK",
     "open": "Deschide",
     "pass": "Omite",
     "play-again": "Joacă din nou",
@@ -1181,6 +1182,7 @@
   "settings": {
     "add-ons": {
       "add-on-already-installed": "Add-on-ul {id} este deja instalat. Dacă vrei să îl reinstalezi, te rugăm ca mai întâi să îl elimini.",
+      "add-on-installed-plural": "Nu este instalat niciun add-on | Add-on instalat | {count} add-on-uri instalate",
       "add-on-requires-newer-app": "Add-on-ul are nevoie de FanCloisterZone {version} sau mai mult",
       "add-on-url": "URL-ul add-on-ului",
       "add-ons-definition-not-available": "Definiția add-on-urilor nu este disponibilă",
@@ -1195,6 +1197,7 @@
       "install-add-on": "Instalează add-on",
       "installation-is-not-allowed-during-game": "Instalarea nu este permisă în timpul jocului.",
       "installed-add-ons": "Add-on-uri instalate",
+      "installing-file": "Se instalează {file}…",
       "invalid-add-on-missing-minimum-version": "Add-on nevalabil: minimumJczVersion lipsește",
       "invalid-add-on-multiple-folders-in-root": "Add-on invalid: pachetul trebuie să conțină un singur director în rădăcină",
       "invalid-add-on-version-not-a-number": "Add-on nevalabil: versiunea trebuie să fie un număr, nu text",

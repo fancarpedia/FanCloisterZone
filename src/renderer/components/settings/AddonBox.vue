@@ -1,6 +1,6 @@
 <template>
   <div
-    :class="{ 'with-artwork': showArtwork, 'addon-box': true }"
+    :class="{ 'with-artwork': showArtwork, 'addon-box': true, 'full-description': fullDescription }"
   >
     <div class="addon-row">
       <!-- the add-on's icon: its expansion symbol (the same as in the "available" list and the game
@@ -13,8 +13,9 @@
 
       <div class="addon-info">
         <h5>{{ title }} <small class="version">v{{ addon.json.version }}</small></h5>
-        <!-- first line only; "…" shows the rest -->
-        <ClampedText v-if="description" class="description" :text="description" />
+        <!-- first line only; "…" shows the rest — or all of it (fullDescription) -->
+        <div v-if="description && fullDescription" class="description">{{ description }}</div>
+        <ClampedText v-else-if="description" class="description" :text="description" />
       </div>
 
       <div
@@ -67,7 +68,9 @@ export default {
   props: {
     addon: { type: Object, required: true },
     disabled: { type: Boolean, default: false },
-    showArtwork: { type: Boolean, default: true }
+    showArtwork: { type: Boolean, default: true },
+    // the whole description instead of its first line (the "installed" popup)
+    fullDescription: { type: Boolean, default: false }
   },
 
   computed: {
@@ -105,9 +108,11 @@ export default {
   +theme using ($theme)
     background: map-get($theme, 'board-bg')
 
+  // the icon at the top left, beside the name — not in the middle of a description that is
+  // expanded ("…") or shown whole (the "installed" popup)
   .addon-row
     display: flex
-    align-items: center
+    align-items: flex-start
     gap: 12px
 
   .addon-icon
