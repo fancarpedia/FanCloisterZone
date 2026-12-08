@@ -1,4 +1,3 @@
 {
-  "game-setup.timer.ran-out-of-time": "Baigėsi laikas",
-  "game-setup.timer.ran-out-order": "Baigėsi laikas: nr. {order}"
+  "game.scoring.shared-mechanics": "Pagal bendrą mechaniką"
 }

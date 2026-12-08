@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9-ai",
+  "@version": "0.15.11-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Ещё не выложено ни одного тайла",
     "ok": "Ок",
     "reload-add-ons": "Перезагрузить дополнения",
+    "reload-tests": "Перезагрузить тесты",
     "result": "Результат",
     "save-test-scenario": "Сохранить тестовый сценарий",
     "shapes": "Формы",
@@ -622,6 +623,7 @@
       "royal-privilege-placed": "жетон размещён",
       "royal-privilege-quadrant": "четверть",
       "royal-privilege-whole-board": "всё поле",
+      "shared-mechanics": "По общим механикам",
       "turn-start": "начало хода"
     },
     "tile-pack-dialog": {

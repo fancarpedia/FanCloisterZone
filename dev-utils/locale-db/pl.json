@@ -214,6 +214,11 @@
     "value": "Nie położono jeszcze żadnego kafelka",
     "source": "manual"
   },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Przeładuj Testy",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Krok wstecz w zapisanej grze",
@@ -1413,6 +1418,11 @@
     "en": "whole board",
     "value": "cała plansza",
     "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "Według wspólnych mechanik",
+    "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",

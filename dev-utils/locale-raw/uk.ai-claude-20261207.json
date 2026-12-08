@@ -1,4 +1,3 @@
 {
-  "game-setup.timer.ran-out-of-time": "Час вичерпано",
-  "game-setup.timer.ran-out-order": "Час вичерпано: № {order}"
+  "game.scoring.shared-mechanics": "За спільними механіками"
 }

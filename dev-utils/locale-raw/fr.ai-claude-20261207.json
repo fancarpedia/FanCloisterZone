@@ -1,4 +1,3 @@
 {
-  "game-setup.timer.ran-out-of-time": "Temps écoulé",
-  "game-setup.timer.ran-out-order": "Temps écoulé : n° {order}"
+  "game.scoring.shared-mechanics": "Par mécaniques communes"
 }

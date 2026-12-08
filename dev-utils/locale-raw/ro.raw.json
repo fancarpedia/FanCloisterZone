@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9",
+  "@version": "<span class="mw-translate-fuzzy">0.15.10</span>",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Nu a fost plasat încă niciun cartonaș",
     "ok": "În regulă",
     "reload-add-ons": "Reîncarcă add-on-urile",
+    "reload-tests": "<span lang="en" dir="ltr" class="mw-content-ltr">Reload Tests</span>",
     "result": "Rezultat",
     "save-test-scenario": "Salvează scenariul testului",
     "shapes": "Forme",
@@ -616,6 +617,7 @@
       "royal-privilege-placed": "jeton plasat",
       "royal-privilege-quadrant": "cvadrant",
       "royal-privilege-whole-board": "întreaga tablă",
+      "shared-mechanics": "Prin mecansime împărtășite",
       "turn-start": "începutul turei"
     },
     "tile-pack-dialog": {

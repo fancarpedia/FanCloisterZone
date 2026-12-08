@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9-ai",
+  "@version": "0.15.11-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Er is nog geen tegel gelegd",
     "ok": "OK",
     "reload-add-ons": "Add-ons herladen",
+    "reload-tests": "Tests herladen",
     "result": "Resultaat",
     "save-test-scenario": "Testscenario opslaan",
     "shapes": "Vormen",
@@ -622,6 +623,7 @@
       "royal-privilege-placed": "fiche gelegd",
       "royal-privilege-quadrant": "kwadrant",
       "royal-privilege-whole-board": "hele speelveld",
+      "shared-mechanics": "Per gedeeld mechanisme",
       "turn-start": "start beurt"
     },
     "tile-pack-dialog": {

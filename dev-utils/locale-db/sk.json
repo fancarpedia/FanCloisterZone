@@ -199,6 +199,11 @@
     "value": "Zatiaľ nebola položená žiadna kartička",
     "source": "manual"
   },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Znovu načítať testy",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Krok späť v uloženej hre",
@@ -1363,6 +1368,11 @@
     "en": "whole board",
     "value": "celá plocha",
     "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "Podľa spoločných mechaník",
+    "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",

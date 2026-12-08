@@ -169,6 +169,11 @@
     "value": "Encara no s'ha col·locat cap peça",
     "source": "manual"
   },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Recarrega les proves",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Un pas enrere a la partida desada",
@@ -1288,6 +1293,11 @@
     "en": "whole board",
     "value": "tot el tauler",
     "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "Per mecàniques compartides",
+    "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",

@@ -156,6 +156,7 @@
     "no-placed-tiles": "Zatiaľ nebola položená žiadna kartička",
     "ok": "OK",
     "reload-add-ons": "Znovu načítať doplnky",
+    "reload-tests": "<span lang="en" dir="ltr" class="mw-content-ltr">Reload Tests</span>",
     "result": "Výsledok",
     "save-test-scenario": "Uložiť testovací scenár",
     "shapes": "Tvary",
@@ -616,6 +617,7 @@
       "royal-privilege-placed": "žetón umiestnený",
       "royal-privilege-quadrant": "kvadrant",
       "royal-privilege-whole-board": "celá plocha",
+      "shared-mechanics": "<span lang="en" dir="ltr" class="mw-content-ltr">By shared mechanics</span>",
       "turn-start": "začiatok ťahu"
     },
     "tile-pack-dialog": {

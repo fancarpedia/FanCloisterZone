@@ -1,4 +1,3 @@
 {
-  "game-setup.timer.ran-out-of-time": "Время вышло",
-  "game-setup.timer.ran-out-order": "Время вышло: № {order}"
+  "game.scoring.shared-mechanics": "По общим механикам"
 }

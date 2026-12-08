@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9-ai",
+  "@version": "0.15.11-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Položena ni bila še nobena ploščica",
     "ok": "V redu",
     "reload-add-ons": "Ponovno naloži dodatke",
+    "reload-tests": "Ponovno naloži teste",
     "result": "Rezultat",
     "save-test-scenario": "Shrani testni scenarij",
     "shapes": "Oblike",
@@ -622,6 +623,7 @@
       "royal-privilege-placed": "žeton postavljen",
       "royal-privilege-quadrant": "kvadrant",
       "royal-privilege-whole-board": "celotna plošča",
+      "shared-mechanics": "Po skupnih mehanikah",
       "turn-start": "začetek poteze"
     },
     "tile-pack-dialog": {

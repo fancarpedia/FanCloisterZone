@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9-ai",
+  "@version": "0.15.11-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Dar nepadėta nė viena kortelė",
     "ok": "Gerai",
     "reload-add-ons": "Perkrauti priedus",
+    "reload-tests": "Perkrauti testus",
     "result": "Rezultatas",
     "save-test-scenario": "Išsaugoti bandomajį scenarijų",
     "shapes": "Formos",
@@ -622,6 +623,7 @@
       "royal-privilege-placed": "žetonas padėtas",
       "royal-privilege-quadrant": "ketvirtis",
       "royal-privilege-whole-board": "visa lenta",
+      "shared-mechanics": "Pagal bendrą mechaniką",
       "turn-start": "prasideda ėjimas"
     },
     "tile-pack-dialog": {

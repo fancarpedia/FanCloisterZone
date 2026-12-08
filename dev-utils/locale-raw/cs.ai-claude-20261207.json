@@ -1,4 +1,3 @@
 {
-  "game-setup.timer.ran-out-of-time": "Vypršel čas",
-  "game-setup.timer.ran-out-order": "Vypršel čas: č. {order}"
+  "game.scoring.shared-mechanics": "Podle sdílených mechanik"
 }

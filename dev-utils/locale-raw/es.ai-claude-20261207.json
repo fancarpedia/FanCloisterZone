@@ -1,4 +1,3 @@
 {
-  "game-setup.timer.ran-out-of-time": "Se quedó sin tiempo",
-  "game-setup.timer.ran-out-order": "Se quedó sin tiempo: n.º {order}"
+  "game.scoring.shared-mechanics": "Por mecánicas compartidas"
 }

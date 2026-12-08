@@ -22,6 +22,11 @@
             <v-btn color="secondary" @click="resetAll">
               {{ $nuxt.$t('button.reset-all') }}
             </v-btn>
+
+            <v-btn color="secondary" :loading="loadingTests" @click="reloadTests">
+              <v-icon left small>fa-sync-alt</v-icon>
+              {{ $nuxt.$t('dev.reload-tests') }}
+            </v-btn>
           </div>
 
           <div>
@@ -195,12 +200,18 @@ export default {
       // v-autocomplete otherwise keeps "king" in the box after choosing kingdom-palace)
       elementSearch: '',
       expansions: Expansion.all(),
+      // the expansions (add-ons) were reloaded while a test ran: read the folder again once idle
+      rescanWhenIdle: false,
       timerSeconds: 0,
       timerInterval: null,
     }
   },
 
   computed: {
+    busy () {
+      return this.isRunningAll || !!this.currentRun
+    },
+
     filteredTests () {
       // case-insensitive; every word typed must appear in the test name (its path relative to the
       // tests folder, e.g. "mage-and-witch/mage"); / and \ match each other
@@ -253,15 +264,28 @@ export default {
   watch: {
     // Re-scan when the engine-tests folder setting changes while the runner stays open
     // (e.g. it started empty/invalid and the user pointed it at a real folder).
-    '$store.state.settings.testRunnerFolder': async function () {
-      if (this.isRunningAll || this.currentRun) {
-        this.stopRunning = true
-        this.abortCurrentRun()
-        try {
-          await this.runningPromise
-        } catch (e) { /* ignore, we're reloading */ }
+    '$store.state.settings.testRunnerFolder': function () {
+      this.reloadTests()
+    },
+
+    // The expansions (add-ons included) were (re)loaded. After a reload of the window the runner
+    // mounts — and reads the tests — before the layout has loaded the add-ons, so every test of an
+    // add-on set showed "Missing expansions"; an add-on installed or updated later changes them too.
+    // Read the tests again against the loaded expansions (results of unchanged files are kept).
+    '$store.state.tilesVersion': function () {
+      this.expansions = Expansion.all()
+      if (this.busy) {
+        this.rescanWhenIdle = true
+      } else {
+        this.loadTests()
       }
-      this.loadTests()
+    },
+
+    busy (busy) {
+      if (!busy && this.rescanWhenIdle) {
+        this.rescanWhenIdle = false
+        this.loadTests()
+      }
     }
   },
 
@@ -273,6 +297,18 @@ export default {
   },
 
   methods: {
+    // Reload button (and a changed test folder): stop what is running, then read the folder again
+    async reloadTests () {
+      if (this.isRunningAll || this.currentRun) {
+        this.stopRunning = true
+        this.abortCurrentRun()
+        try {
+          await this.runningPromise
+        } catch (e) { /* ignore, we're reloading */ }
+      }
+      await this.loadTests()
+    },
+
     async loadTests () {
       // a newer scan (the folder setting changed meanwhile) wins: only it ends the spinner and
       // replaces the list
@@ -295,7 +331,7 @@ export default {
         e.name.toLowerCase().replace(/_/g, '-')
       )
 
-      const processFile = async (filePath, relativeName) => {
+      const processFile = async (filePath, relativeName, mtime) => {
         let disabled = false
         // a save file without a test block can't be run, but it is still a game to open; missing
         // expansions or an unreadable file can't be opened either
@@ -340,7 +376,8 @@ export default {
           openable,
           error: error.join(', '),
           requiredSets,
-          elements
+          elements,
+          mtime
         })
       }
 
@@ -353,7 +390,7 @@ export default {
           if (stat.isDirectory()) {
             await processFolder(fullPath, relPath)
           } else if (entry.toLowerCase().endsWith('.jcz')) {
-            await processFile(fullPath, relPath)
+            await processFile(fullPath, relPath, stat.mtimeMs)
           }
         }
       }
@@ -368,7 +405,13 @@ export default {
         return
       }
 
-      if (scan === this.loadingScan) this.tests = tests
+      if (scan !== this.loadingScan) return
+      // a reload keeps the result of a test whose file has not changed since it was run
+      const previous = new Map(this.tests.map(t => [t.file, t]))
+      this.tests = tests.map(t => {
+        const old = previous.get(t.file)
+        return old && old.result && old.mtime === t.mtime ? { ...t, result: old.result } : t
+      })
     },
 
     startTimer () {

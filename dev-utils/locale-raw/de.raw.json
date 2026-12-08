@@ -156,6 +156,7 @@
     "no-placed-tiles": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile has been placed yet</span>",
     "ok": "OK",
     "reload-add-ons": "Add-Ons neu laden",
+    "reload-tests": "<span lang="en" dir="ltr" class="mw-content-ltr">Reload Tests</span>",
     "result": "Ergebnis",
     "save-test-scenario": "Testszenario speichern",
     "shapes": "Formen",
@@ -616,6 +617,7 @@
       "royal-privilege-placed": "<span lang="en" dir="ltr" class="mw-content-ltr">token placed</span>",
       "royal-privilege-quadrant": "<span lang="en" dir="ltr" class="mw-content-ltr">quadrant</span>",
       "royal-privilege-whole-board": "<span lang="en" dir="ltr" class="mw-content-ltr">whole board</span>",
+      "shared-mechanics": "<span lang="en" dir="ltr" class="mw-content-ltr">By shared mechanics</span>",
       "turn-start": "Beginn des Zugs"
     },
     "tile-pack-dialog": {

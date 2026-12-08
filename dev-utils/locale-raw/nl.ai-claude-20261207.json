@@ -1,4 +1,3 @@
 {
-  "game-setup.timer.ran-out-of-time": "Tijd verstreken",
-  "game-setup.timer.ran-out-order": "Tijd verstreken: nr. {order}"
+  "game.scoring.shared-mechanics": "Per gedeeld mechanisme"
 }

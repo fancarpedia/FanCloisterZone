@@ -156,6 +156,7 @@
     "no-placed-tiles": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile has been placed yet</span>",
     "ok": "<span lang="en" dir="ltr" class="mw-content-ltr">OK</span>",
     "reload-add-ons": "<span lang="en" dir="ltr" class="mw-content-ltr">Reload Add-ons</span>",
+    "reload-tests": "<span lang="en" dir="ltr" class="mw-content-ltr">Reload Tests</span>",
     "result": "<span lang="en" dir="ltr" class="mw-content-ltr">Result</span>",
     "save-test-scenario": "<span lang="en" dir="ltr" class="mw-content-ltr">Save Test Scenario</span>",
     "shapes": "<span lang="en" dir="ltr" class="mw-content-ltr">Shapes</span>",
@@ -616,6 +617,7 @@
       "royal-privilege-placed": "<span lang="en" dir="ltr" class="mw-content-ltr">token placed</span>",
       "royal-privilege-quadrant": "<span lang="en" dir="ltr" class="mw-content-ltr">quadrant</span>",
       "royal-privilege-whole-board": "<span lang="en" dir="ltr" class="mw-content-ltr">whole board</span>",
+      "shared-mechanics": "<span lang="en" dir="ltr" class="mw-content-ltr">By shared mechanics</span>",
       "turn-start": "<span lang="en" dir="ltr" class="mw-content-ltr">turn start</span>"
     },
     "tile-pack-dialog": {

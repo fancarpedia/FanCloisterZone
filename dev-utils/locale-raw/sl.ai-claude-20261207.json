@@ -1,4 +1,3 @@
 {
-  "game-setup.timer.ran-out-of-time": "Zmanjkalo časa",
-  "game-setup.timer.ran-out-order": "Zmanjkalo časa: št. {order}"
+  "game.scoring.shared-mechanics": "Po skupnih mehanikah"
 }

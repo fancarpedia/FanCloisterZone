@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9-ai",
+  "@version": "0.15.11-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Aucune tuile n'a encore été posée",
     "ok": "OK",
     "reload-add-ons": "Recharger les modules complémentaires",
+    "reload-tests": "Recharger les tests",
     "result": "Résultat",
     "save-test-scenario": "Enregistrer le scénario de test",
     "shapes": "Formes",
@@ -622,6 +623,7 @@
       "royal-privilege-placed": "jeton posé",
       "royal-privilege-quadrant": "quadrant",
       "royal-privilege-whole-board": "tout le plateau",
+      "shared-mechanics": "Par mécaniques communes",
       "turn-start": "début du tour"
     },
     "tile-pack-dialog": {

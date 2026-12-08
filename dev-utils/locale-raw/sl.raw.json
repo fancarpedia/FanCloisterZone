@@ -156,6 +156,7 @@
     "no-placed-tiles": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile has been placed yet</span>",
     "ok": "V redu",
     "reload-add-ons": "Ponovno naloži dodatke",
+    "reload-tests": "<span lang="en" dir="ltr" class="mw-content-ltr">Reload Tests</span>",
     "result": "Rezultat",
     "save-test-scenario": "Shrani testni scenarij",
     "shapes": "Oblike",
@@ -616,6 +617,7 @@
       "royal-privilege-placed": "<span lang="en" dir="ltr" class="mw-content-ltr">token placed</span>",
       "royal-privilege-quadrant": "<span lang="en" dir="ltr" class="mw-content-ltr">quadrant</span>",
       "royal-privilege-whole-board": "<span lang="en" dir="ltr" class="mw-content-ltr">whole board</span>",
+      "shared-mechanics": "<span lang="en" dir="ltr" class="mw-content-ltr">By shared mechanics</span>",
       "turn-start": "začetek poteze"
     },
     "tile-pack-dialog": {

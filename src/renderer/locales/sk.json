@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9-ai",
+  "@version": "0.15.11-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Zatiaľ nebola položená žiadna kartička",
     "ok": "OK",
     "reload-add-ons": "Znovu načítať doplnky",
+    "reload-tests": "Znovu načítať testy",
     "result": "Výsledok",
     "save-test-scenario": "Uložiť testovací scenár",
     "shapes": "Tvary",
@@ -622,6 +623,7 @@
       "royal-privilege-placed": "žetón umiestnený",
       "royal-privilege-quadrant": "kvadrant",
       "royal-privilege-whole-board": "celá plocha",
+      "shared-mechanics": "Podľa spoločných mechaník",
       "turn-start": "začiatok ťahu"
     },
     "tile-pack-dialog": {

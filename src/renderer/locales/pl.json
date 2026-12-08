@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9-ai",
+  "@version": "0.15.11-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Nie położono jeszcze żadnego kafelka",
     "ok": "OK",
     "reload-add-ons": "Przeładuj Dodatki",
+    "reload-tests": "Przeładuj Testy",
     "result": "Wynik",
     "save-test-scenario": "Zapisz Scenariusz Testowy",
     "shapes": "Kształty",
@@ -622,6 +623,7 @@
       "royal-privilege-placed": "żeton umieszczony",
       "royal-privilege-quadrant": "ćwiartka",
       "royal-privilege-whole-board": "cała plansza",
+      "shared-mechanics": "Według wspólnych mechanik",
       "turn-start": "start tury"
     },
     "tile-pack-dialog": {

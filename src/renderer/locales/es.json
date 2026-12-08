@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9-ai",
+  "@version": "0.15.11-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Todavía no se ha colocado ninguna loseta",
     "ok": "Correcto",
     "reload-add-ons": "Recargar Add-ons",
+    "reload-tests": "Recargar pruebas",
     "result": "Resultado",
     "save-test-scenario": "Grabar Escenario de Prueba",
     "shapes": "Formas",
@@ -622,6 +623,7 @@
       "royal-privilege-placed": "ficha colocada",
       "royal-privilege-quadrant": "cuadrante",
       "royal-privilege-whole-board": "todo el tablero",
+      "shared-mechanics": "Por mecánicas compartidas",
       "turn-start": "comienzo del turno"
     },
     "tile-pack-dialog": {

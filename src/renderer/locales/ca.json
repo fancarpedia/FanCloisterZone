@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9-ai",
+  "@version": "0.15.11-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Encara no s'ha col·locat cap peça",
     "ok": "D'acord",
     "reload-add-ons": "Torna a carregar els complements",
+    "reload-tests": "Recarrega les proves",
     "result": "Resultat",
     "save-test-scenario": "Desa l'escenari de proves",
     "shapes": "Formes",
@@ -622,8 +623,8 @@
       "royal-privilege-placed": "fitxa col·locada",
       "royal-privilege-quadrant": "quadrant",
       "royal-privilege-whole-board": "tot el tauler",
-      "turn-start": "inici del torn",
-      "shared-mechanics": "By shared mechanics"
+      "shared-mechanics": "Per mecàniques compartides",
+      "turn-start": "inici del torn"
     },
     "tile-pack-dialog": {
       "disabled-show-remaining": "Mode torneig: les peces de la partida no es mostren.",

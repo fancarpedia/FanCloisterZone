@@ -1,4 +1,3 @@
 {
-  "game-setup.timer.ran-out-of-time": "Sense temps",
-  "game-setup.timer.ran-out-order": "Sense temps: núm. {order}"
+  "game.scoring.shared-mechanics": "Per mecàniques compartides"
 }

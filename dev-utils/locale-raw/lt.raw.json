@@ -156,6 +156,7 @@
     "no-placed-tiles": "<span lang="en" dir="ltr" class="mw-content-ltr">No tile has been placed yet</span>",
     "ok": "Gerai",
     "reload-add-ons": "Perkrauti priedus",
+    "reload-tests": "<span lang="en" dir="ltr" class="mw-content-ltr">Reload Tests</span>",
     "result": "Rezultatas",
     "save-test-scenario": "Išsaugoti bandomajį scenarijų",
     "shapes": "Formos",
@@ -616,6 +617,7 @@
       "royal-privilege-placed": "<span lang="en" dir="ltr" class="mw-content-ltr">token placed</span>",
       "royal-privilege-quadrant": "<span lang="en" dir="ltr" class="mw-content-ltr">quadrant</span>",
       "royal-privilege-whole-board": "<span lang="en" dir="ltr" class="mw-content-ltr">whole board</span>",
+      "shared-mechanics": "<span lang="en" dir="ltr" class="mw-content-ltr">By shared mechanics</span>",
       "turn-start": "prasideda ėjimas"
     },
     "tile-pack-dialog": {

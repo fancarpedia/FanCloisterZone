@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9-ai",
+  "@version": "0.15.11-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Zatím nebyla položena žádná kartička",
     "ok": "OK",
     "reload-add-ons": "Znovu načíst doplnky",
+    "reload-tests": "Znovu načíst testy",
     "result": "Výsledek",
     "save-test-scenario": "Uložit testovací scénář",
     "shapes": "Tvary",
@@ -622,8 +623,8 @@
       "royal-privilege-placed": "žeton umístěn",
       "royal-privilege-quadrant": "kvadrant",
       "royal-privilege-whole-board": "celá plocha",
-      "turn-start": "otočit startovní kartičku",
-      "shared-mechanics": "By shared mechanics"
+      "shared-mechanics": "Podle sdílených mechanik",
+      "turn-start": "otočit startovní kartičku"
     },
     "tile-pack-dialog": {
       "disabled-show-remaining": "Turnajový režim: kartičky hry se nezobrazují.",

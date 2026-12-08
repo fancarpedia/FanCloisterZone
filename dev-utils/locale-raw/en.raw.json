@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9",
+  "@version": "0.15.11",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "No tile has been placed yet",
     "ok": "OK",
     "reload-add-ons": "Reload Add-ons",
+    "reload-tests": "Reload Tests",
     "result": "Result",
     "save-test-scenario": "Save Test Scenario",
     "shapes": "Shapes",
@@ -616,6 +617,7 @@
       "royal-privilege-placed": "token placed",
       "royal-privilege-quadrant": "quadrant",
       "royal-privilege-whole-board": "whole board",
+      "shared-mechanics": "By shared mechanics",
       "turn-start": "turn start"
     },
     "tile-pack-dialog": {

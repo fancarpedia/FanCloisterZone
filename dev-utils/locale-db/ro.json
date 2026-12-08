@@ -134,6 +134,11 @@
     "value": "Filtrează testele după nume",
     "source": "manual"
   },
+  "dev.reload-tests": {
+    "en": "Reload Tests",
+    "value": "Reîncarcă testele",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Un pas înapoi în partida salvată",
@@ -583,6 +588,11 @@
     "en": "You win!",
     "value": "Ai câștigat!",
     "source": "manual"
+  },
+  "game.scoring.shared-mechanics": {
+    "en": "By shared mechanics",
+    "value": "După mecanisme comune",
+    "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {
     "en": "Tournament mode: the tiles of the game are not shown.",

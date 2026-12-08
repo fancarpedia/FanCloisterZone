@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.9-ai",
+  "@version": "0.15.11-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -156,6 +156,7 @@
     "no-placed-tiles": "Ще не викладено жодного тайла",
     "ok": "OK",
     "reload-add-ons": "Перезавантажити додатки",
+    "reload-tests": "Перезавантажити тести",
     "result": "Результат",
     "save-test-scenario": "Зберегти тестовий сценарій",
     "shapes": "Форми",
@@ -622,6 +623,7 @@
       "royal-privilege-placed": "жетон розміщено",
       "royal-privilege-quadrant": "чверть",
       "royal-privilege-whole-board": "усе поле",
+      "shared-mechanics": "За спільними механіками",
       "turn-start": "початок ходу"
     },
     "tile-pack-dialog": {
