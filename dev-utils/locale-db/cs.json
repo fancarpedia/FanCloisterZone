@@ -1079,6 +1079,31 @@
     "value": "Sledují",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Koupil {player}, zaplatil hráči {bidder} 0 bodů | Koupil {player}, zaplatil hráči {bidder} 1 bod | Koupil {player}, zaplatil hráči {bidder} {points} body | Koupil {player}, zaplatil hráči {bidder} {points} bodů",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Koupil {player} za 0 bodů | Koupil {player} za 1 bod | Koupil {player} za {points} body | Koupil {player} za {points} bodů",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Vybral {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "Poslední kartička, zdarma pro {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Prodal {player} hráči {bidder} za 0 bodů | Prodal {player} hráči {bidder} za 1 bod | Prodal {player} hráči {bidder} za {points} body | Prodal {player} hráči {bidder} za {points} bodů",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Přeměnil hráč {player}",

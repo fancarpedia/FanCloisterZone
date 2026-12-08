@@ -540,6 +540,11 @@
       "watching": "<span lang="en" dir="ltr" class="mw-content-ltr">Watching</span>"
     },
     "placement": {
+      "bazaar-bought-from-plural": "<span lang="en" dir="ltr" class="mw-content-ltr">Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points</span>",
+      "bazaar-bought-plural": "<span lang="en" dir="ltr" class="mw-content-ltr">Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points</span>",
+      "bazaar-chosen-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Chosen by {player}</span>",
+      "bazaar-last-tile": "<span lang="en" dir="ltr" class="mw-content-ltr">The last tile, left to {player} for free</span>",
+      "bazaar-sold-plural": "<span lang="en" dir="ltr" class="mw-content-ltr">Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points</span>",
       "converted-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Converted by {player}</span>",
       "deployed-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Deployed by {player}</span>",
       "deployed-through-portal-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Deployed through the Magic portal by {player}</span>",

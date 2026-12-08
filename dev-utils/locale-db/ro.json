@@ -459,6 +459,31 @@
     "value": "Regate",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Cumpărat de {player}, care i-a plătit lui {bidder} 0 puncte | Cumpărat de {player}, care i-a plătit lui {bidder} 1 punct | Cumpărat de {player}, care i-a plătit lui {bidder} {points} puncte | Cumpărat de {player}, care i-a plătit lui {bidder} {points} de puncte",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Cumpărat de {player} pentru 0 puncte | Cumpărat de {player} pentru 1 punct | Cumpărat de {player} pentru {points} puncte | Cumpărat de {player} pentru {points} de puncte",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Ales de {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "Ultimul cartonaș, lăsat gratuit lui {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Vândut de {player} lui {bidder} pentru 0 puncte | Vândut de {player} lui {bidder} pentru 1 punct | Vândut de {player} lui {bidder} pentru {points} puncte | Vândut de {player} lui {bidder} pentru {points} de puncte",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Transformat de {player}",

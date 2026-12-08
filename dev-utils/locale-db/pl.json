@@ -1104,6 +1104,31 @@
     "value": "Obserwują",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Kupione przez {player} za 0 punktów dla {bidder} | Kupione przez {player} za 1 punkt dla {bidder} | Kupione przez {player} za {points} punkty dla {bidder} | Kupione przez {player} za {points} punktów dla {bidder}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Kupione przez {player} za 0 punktów | Kupione przez {player} za 1 punkt | Kupione przez {player} za {points} punkty | Kupione przez {player} za {points} punktów",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Wybrane przez {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "Ostatnia płytka, za darmo dla {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Sprzedane przez {player} dla {bidder} za 0 punktów | Sprzedane przez {player} dla {bidder} za 1 punkt | Sprzedane przez {player} dla {bidder} za {points} punkty | Sprzedane przez {player} dla {bidder} za {points} punktów",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Przekształcił gracz {player}",

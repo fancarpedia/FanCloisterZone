@@ -1104,6 +1104,31 @@
     "value": "Kijkt mee",
     "source": "manual"
   },
+  "game.placement.bazaar-bought-from-plural": {
+    "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+    "value": "Gekocht door {player}, die {bidder} 0 punten betaalde | Gekocht door {player}, die {bidder} 1 punt betaalde | Gekocht door {player}, die {bidder} {points} punten betaalde",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-bought-plural": {
+    "en": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+    "value": "Gekocht door {player} voor 0 punten | Gekocht door {player} voor 1 punt | Gekocht door {player} voor {points} punten",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-chosen-by": {
+    "en": "Chosen by {player}",
+    "value": "Gekozen door {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-last-tile": {
+    "en": "The last tile, left to {player} for free",
+    "value": "De laatste tegel, gratis voor {player}",
+    "source": "ai-claude"
+  },
+  "game.placement.bazaar-sold-plural": {
+    "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
+    "value": "Verkocht door {player} aan {bidder} voor 0 punten | Verkocht door {player} aan {bidder} voor 1 punt | Verkocht door {player} aan {bidder} voor {points} punten",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Omgezet door {player}",

@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11",
+  "@version": "0.15.12",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -540,6 +540,11 @@
       "watching": "Watching"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
+      "bazaar-bought-plural": "Bought by {player} for 0 points | Bought by {player} for 1 point | Bought by {player} for {points} points",
+      "bazaar-chosen-by": "Chosen by {player}",
+      "bazaar-last-tile": "The last tile, left to {player} for free",
+      "bazaar-sold-plural": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
       "converted-by": "Converted by {player}",
       "deployed-by": "Deployed by {player}",
       "deployed-through-portal-by": "Deployed through the Magic portal by {player}",

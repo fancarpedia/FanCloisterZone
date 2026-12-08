@@ -13,6 +13,21 @@ WikiCarpedia page  ->  dev-utils/locale-pages/<code>.txt   (SOURCE, saved by han
 copies lag the wiki (see the version table below), so a value identical to English there just as often
 means *translated on the wiki after the last download* as *never translated*.
 
+## What is kept in the repo
+
+Everything needed to reproduce the locale files on another computer:
+
+- `locale-db/<code>.json` - the translation memory: **every** translation that is not (yet) on the wiki
+  page (AI-filled and hand-merged), with the English it was made from. This is the only file that
+  cannot be re-created - keep it committed.
+- `locale-raw/<code>.raw.json` - the last downloaded wiki locale blocks (an offline baseline; `sync-locales`
+  downloads them again).
+- the scripts in this folder and this document.
+
+Everything else in `locale-raw/` (`*.todo.json`, `*.filled.json`, `*.ai-claude-<date>.json`, `PENDING.json`,
+one-off merge files) is a work file and is gitignored; merge a hand-made `{key: text}` file with
+`--merge`, then delete it - its content lives in the memory. `locale-pages/` is scratch too.
+
 ## The one rule
 
 **Never change an existing translation. Only untranslated or outdated ones.**
