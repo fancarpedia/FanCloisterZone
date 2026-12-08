@@ -20,12 +20,11 @@ Everything needed to reproduce the locale files on another computer:
 - `locale-db/<code>.json` - the translation memory: **every** translation that is not (yet) on the wiki
   page (AI-filled and hand-merged), with the English it was made from. This is the only file that
   cannot be re-created - keep it committed.
-- `locale-raw/<code>.raw.json` - the last downloaded wiki locale blocks (an offline baseline; `sync-locales`
-  downloads them again).
 - the scripts in this folder and this document.
 
-Everything else in `locale-raw/` (`*.todo.json`, `*.filled.json`, `*.ai-claude-<date>.json`, `PENDING.json`,
-one-off merge files) is a work file and is gitignored; merge a hand-made `{key: text}` file with
+Everything in `locale-raw/` is a work file and is gitignored - the downloaded wiki locale blocks
+(`*.raw.json`, downloaded live again by every `sync-locales` run), `*.todo.json`, `*.filled.json`,
+`*.ai-claude-<date>.json`, `PENDING.json` and one-off merge files; merge a hand-made `{key: text}` file with
 `--merge`, then delete it - its content lives in the memory. `locale-pages/` is scratch too.
 
 ## The one rule
@@ -74,7 +73,9 @@ node dev-utils/ai-translate.js --lang <c> --dry-run         # ask + check, keep 
 ```
 
 `ai-translate.js` sends the work list's empty items to Claude Code headless (`claude -p`, read-only tools,
-the user's own login - no API key), 60 per request (`--batch`). Claude reads this file, the glossaries and
+the user's own login - no API key), 60 per request (`--batch`), in one Claude session per language: the
+first request carries the instructions, every further batch of that language resumes the session
+(`--resume`) with only the new strings, and the next language starts a new session. Claude reads this file, the glossaries and
 `locales/<c>.json` for the terminology. Each answer is checked - the `{placeholders}` must be exactly the
 English ones, a plural string must have nplurals + 1 forms - and a failing one stays untranslated and is
 reported. Accepted answers are saved to `locale-raw/<c>.ai-claude-<date>.json` and merged into the memory

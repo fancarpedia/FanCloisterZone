@@ -26,6 +26,12 @@
 //
 // Claude Code runs with the user's own login (no API key here) and with read-only tools, so it
 // can look up the terminology in TRANSLATIONS.md, the glossaries and the language's locale file.
+//
+// One Claude session per language: the first request carries the full instructions (and Claude
+// reads the guides and the locale file once); every further batch of the same language resumes
+// that session (`--resume <session_id>`) with only the new strings. A new language starts a new
+// session, so one language's wording never leaks into another. If resuming fails, that batch is
+// asked again in a fresh session with the full instructions.
 
 const { spawnSync, execFileSync } = require('child_process')
 const fs = require('fs')
@@ -107,15 +113,32 @@ function problem (lang, en, value) {
   return null
 }
 
-function buildPrompt (lang, items) {
-  const name = LANGUAGE_NAMES[lang] || lang
-  const forms = PLURAL_FORMS[lang]
+function requestOf (items) {
   const request = {}
   for (const it of items) {
     request[it.keyPath] = it.kind === 'outdated'
       ? { en: it.en, staleTranslation: it.stale }
       : { en: it.en }
   }
+  return request
+}
+
+/** A further batch in the language's session: the instructions are already known there. */
+function buildFollowUpPrompt (lang, items) {
+  const name = LANGUAGE_NAMES[lang] || lang
+  return [
+    'More strings of the same app into ' + name + ', with exactly the same rules and terminology as before.',
+    'Answer with ONLY a JSON object that maps each key below to its ' + name + ' translation (a string).',
+    'No commentary, no Markdown, no code fence.',
+    '',
+    JSON.stringify(requestOf(items), null, 2)
+  ].join(NL)
+}
+
+function buildPrompt (lang, items) {
+  const name = LANGUAGE_NAMES[lang] || lang
+  const forms = PLURAL_FORMS[lang]
+  const request = requestOf(items)
   const glossary = lang === 'uk' ? ' and dev-utils/UK_GLOSSARY.md' : ''
   return [
     'Translate user-interface strings of FanCloisterZone, a Carcassonne board game app, from English into ' + name + ' (locale code "' + lang + '").',
@@ -151,9 +174,11 @@ function extractObject (text) {
   return JSON.parse(s.slice(start, end + 1))
 }
 
-/** One `claude -p` request; returns the { key: translation } object it answered. */
-function askClaude (args, prompt) {
+/** One `claude -p` request — in the session `sessionId` when given (resumed), else a new one.
+ *  Returns { answer: { key: translation }, sessionId } (sessionId: the session to resume next). */
+function askClaude (args, prompt, sessionId = null) {
   const cliArgs = ['-p', '--output-format', 'json', '--allowedTools', 'Read,Grep,Glob']
+  if (sessionId) cliArgs.push('--resume', sessionId)
   if (args.model) cliArgs.push('--model', args.model)
   const res = spawnSync(args.claude, cliArgs, {
     cwd: ROOT,
@@ -178,11 +203,11 @@ function askClaude (args, prompt) {
   try {
     envelope = JSON.parse(res.stdout)
   } catch (e) {
-    // an older CLI without --output-format json: the answer itself
-    return extractObject(res.stdout)
+    // an older CLI without --output-format json: the answer itself (no session to resume)
+    return { answer: extractObject(res.stdout), sessionId: null }
   }
   if (envelope.is_error) throw new Error('claude reported an error: ' + String(envelope.result || '').slice(0, 500))
-  return extractObject(envelope.result)
+  return { answer: extractObject(envelope.result), sessionId: envelope.session_id || sessionId || null }
 }
 
 /** Translate one language's open work list items. Returns { accepted, rejected, file }. */
@@ -204,12 +229,28 @@ function translateLang (lang, args) {
   console.log(lang + ': ' + items.length + ' string(s) to translate')
   const accepted = {}
   const rejected = []
+  // this language's Claude session (null until the first answer)
+  let session = null
   for (let i = 0; i < items.length; i += args.batch) {
     const batch = items.slice(i, i + args.batch)
-    process.stdout.write('  asking Claude for ' + (i + 1) + '-' + (i + batch.length) + ' … ')
+    process.stdout.write('  asking Claude for ' + (i + 1) + '-' + (i + batch.length) +
+      (session ? ' (same session)' : '') + ' … ')
     let answer
     try {
-      answer = askClaude(args, buildPrompt(lang, batch))
+      let reply
+      if (session) {
+        try {
+          reply = askClaude(args, buildFollowUpPrompt(lang, batch), session)
+        } catch (err) {
+          // the session could not be resumed: this batch in a fresh one, with the full instructions
+          process.stdout.write('(resume failed, new session) ')
+          reply = askClaude(args, buildPrompt(lang, batch))
+        }
+      } else {
+        reply = askClaude(args, buildPrompt(lang, batch))
+      }
+      answer = reply.answer
+      session = reply.sessionId
     } catch (err) {
       console.log('FAILED')
       console.log('    ' + err.message)
