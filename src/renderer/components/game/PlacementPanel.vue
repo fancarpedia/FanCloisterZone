@@ -60,6 +60,14 @@
         <!-- a tower piece as the action panel shows it (TowerPieceItem.vue), not the icon; else the
              token, in the colour of tokenPlayer (whose token it is: a tunnel token's colour) -->
         <img v-else-if="towerPieceImage" :src="towerPieceImage" class="tower-piece-image">
+        <!-- a Royal Privilege turned over since: its face as it lies (turned with the board) -->
+        <div
+          v-else-if="expr.privilege"
+          class="royal-privilege-face-wrap"
+          :style="{ transform: `rotate(${boardRotation || 0}deg)` }"
+        >
+          <RoyalPrivilegeFace :type="expr.privilege.type" :rotation="expr.privilege.rotation" :width="40" :height="40" />
+        </div>
         <TokenImage v-else-if="expr.token" :token="expr.token" :player="tokenPlayer" :height="40" />
       </div>
       <!-- … the meeples it ate on the way (a dragon move), crossed out -->
@@ -86,11 +94,12 @@
 // game did it as a consequence of something else (an engine PlacementCause: "Caused by: …", with
 // the cause — placed tile, deployed meeple, moving figure — drawn before the figure).
 // Like DiceRollPanel / ReturnedMeeplePanel: set through board/placementPanel, cleared on click/leave.
-import { mapGetters } from 'vuex'
+import { mapGetters, mapState } from 'vuex'
 
 import EatenMeeple from '@/components/game/EatenMeeple'
 import Meeple from '@/components/game/Meeple'
 import NeutralFigure from '@/components/game/NeutralFigure'
+import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 import TokenImage from '@/components/game/TokenImage'
 import { causeTitle, figureName } from '@/utils/placement-cause'
@@ -151,6 +160,7 @@ export default {
     EatenMeeple,
     Meeple,
     NeutralFigure,
+    RoyalPrivilegeFace,
     StandaloneTileImage,
     TokenImage
   },
@@ -172,6 +182,10 @@ export default {
   },
 
   computed: {
+    ...mapState({
+      boardRotation: state => state.board.rotate
+    }),
+
     ...mapGetters({
       colorCssClass: 'game/colorCssClass',
       tileOn: 'game/tileOn'
@@ -224,6 +238,10 @@ export default {
     subtitle () {
       // a line the event has already worded (a bazaar auction: who paid whom, how much)
       if (this.expr.subtitleText) return this.expr.subtitleText
+      // a Royal Privilege turned over since: its kind (corner, cross, …)
+      if (this.expr.privilege && this.$te('game.scoring.royal-privilege-' + this.expr.privilege.type)) {
+        return this.$t('game.scoring.royal-privilege-' + this.expr.privilege.type)
+      }
       // a fixed explanation line (e.g. why a tile was discarded)
       if (this.expr.subtitleKey) return this.$t(this.expr.subtitleKey)
       if (this.expr.cause) return causeTitle(this.expr.cause, this)

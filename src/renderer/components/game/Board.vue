@@ -53,6 +53,10 @@
     />
     <g :transform="transform">
       <ScoreLayer />
+      <RoyalPrivilegeRangeLayer
+        v-if="layers.RoyalPrivilegeRangeLayer"
+        v-bind="layers.RoyalPrivilegeRangeLayer"
+      />
       <EventMeeplesLayer
         v-if="layers.EventMeeplesLayer"
         v-bind="layers.EventMeeplesLayer"
@@ -129,6 +133,7 @@ import DragonPathLayer from '@/components/game/layers/DragonPathLayer'
 import EventMeeplesLayer from '@/components/game/layers/EventMeeplesLayer'
 import NeutralFigureGhostLayer from '@/components/game/layers/NeutralFigureGhostLayer'
 import MeepleLayer from '@/components/game/layers/MeepleLayer'
+import RoyalPrivilegeRangeLayer from '@/components/game/layers/RoyalPrivilegeRangeLayer'
 import ScoreLayer from '@/components/game/layers/ScoreLayer'
 import TileLayer from '@/components/game/layers/TileLayer'
 import TilePlacementLayer from '@/components/game/layers/TilePlacementLayer'
@@ -144,7 +149,7 @@ const KEY_PRESSED_OFFSET = 30
 // Held down to pan continuously — these drive the repeat loop in onKeyDown.
 const PAN_KEYS = ['a', 's', 'd', 'w']
 // One action per press, however long the key is held: rotate and the hint/history toggles.
-const ACTION_KEYS = ['r', 'f', 'h', 't', 'p']
+const ACTION_KEYS = ['r', 'f', 'h', 't', 'p', 'b']
 
 // Length of one quarter-turn. Long enough to read as a turn, short enough not to delay play.
 const ROTATE_DURATION = 480
@@ -169,6 +174,7 @@ export default {
     EventMeeplesLayer,
     NeutralFigureGhostLayer,
     MeepleLayer,
+    RoyalPrivilegeRangeLayer,
     ScoreLayer,
     TileLayer,
     TilePlacementLayer,
@@ -388,6 +394,9 @@ export default {
               break
             case 'p':
               this.$store.commit('togglePotentialScore')
+              break
+            case 'b':
+              this.$store.commit('toggleScoringBoard', this.$store.getters.scoringBoardShown)
               break
           }
           return

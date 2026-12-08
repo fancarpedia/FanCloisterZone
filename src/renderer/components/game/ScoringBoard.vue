@@ -28,8 +28,8 @@
 
       <!-- markers ("new stuff" on a scoring place): any number per place, none by default -->
       <g class="markers">
-        <g v-for="(m, i) in markerItems" :key="'m' + i">
-          <title v-if="m.marker.title">{{ m.marker.title }}</title>
+        <g v-for="(m, i) in markerItems" :key="'m' + i" :class="{ stacked: m.stackCount > 1 }">
+          <title v-if="m.marker.title">{{ m.stackCount > 1 ? `${m.marker.title} (${m.stackCount})` : m.marker.title }}</title>
           <image
             v-if="m.marker.src"
             :href="m.marker.src"
@@ -148,4 +148,8 @@ export default {
 
   .hit
     fill: transparent
+
+  // a pile of tokens: each one's edge shows under the next
+  .markers .stacked image
+    filter: drop-shadow(0 1.5px 0.8px rgba(0, 0, 0, 0.6))
 </style>

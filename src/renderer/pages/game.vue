@@ -159,11 +159,9 @@ import GameSetupDialog from '@/components/game/dialogs/GameSetupDialog.vue'
 import Meeple from '@/components/game/Meeple'
 import PreDrawHand from '@/components/game/PreDrawHand.vue'
 import ScoringBoard from '@/components/game/ScoringBoard.vue'
-import { GameElement } from '@/models/elements'
-import { elementsNeedScoringBoard } from '@/utils/scoring-board'
 import { pileMarkers } from '@/utils/royal-privileges'
 
-const ROYAL_PRIVILEGE_SRC = require('~/assets/figures/royal_privilege.svg')
+const ROYAL_PRIVILEGE_SRC = require('~/assets/figures/royal_privilege.png')
 
 // How densely the player panels in the aside can be packed: 0 is roomy, MAX_SHRINK is tightest.
 // Each level needs a matching `aside.shrink-N` rule in this file's styles.
@@ -235,9 +233,9 @@ export default {
       activePlayerIndicatorBgColor: state => state.settings.activePlayerIndicatorBgColor,
       showGameStats: state => state.game.showGameStats,
       showPlayerSupply: state => state.showPlayerSupply,
-      // always (setting), or in a game using an element that asks for it (Inns, Mini Meeple, …)
-      showScoringBoard: state => !!state.settings.scoringBoardAlways ||
-        elementsNeedScoringBoard(state.game.setup?.elements, GameElement.get),
+      // as toggled from the menu (B), else always (setting) or in a game using an element that
+      // asks for it (Inns, Mini Meeple, …) — store getter scoringBoardShown
+      showScoringBoard: (state, getters) => getters.scoringBoardShown,
       setup: state => state.game.setup,
       // Royal Privileges: the face-down token piles on the scoring board (place -> count)
       royalPrivilegePiles: state => state.game.tokens?.ROYAL_PRIVILEGE_PILES

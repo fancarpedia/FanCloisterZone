@@ -6,6 +6,8 @@
     @mouseenter="onMouseEnter"
     @mouseleave="onMouseLeave"
   >
+    <!-- a Royal Privilege shows its back here even once turned over: its face is shown with its
+         score (PointsEvent) -->
     <TokenImage
       :class="cssClass"
       :token="ev.token"

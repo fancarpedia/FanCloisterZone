@@ -1,7 +1,7 @@
 <template>
   <section @click="onClick">
     <div class="expr-title">
-      <ScoringIcon :name="expr.name" :size="60" class="title-icon" />
+      <ScoringIcon :name="expr.name" :size="60" :privilege-rotation="privilegeRotation" class="title-icon" />
       <div class="title-text">
         <div>{{ title }}</div>
         <div v-if="subtitle" class="sub">{{ subtitle }}</div>
@@ -50,6 +50,8 @@
 
 <script>
 import { mapGetters } from 'vuex'
+
+import { revealedAt } from '@/utils/royal-privileges'
 
 import { Expansion } from '@/models/expansions'
 import ExpressionItem from '@/components/game/ExpressionItem'
@@ -140,6 +142,14 @@ export default {
   },
 
   computed: {
+    // a revealed Royal Privilege: its rotation as it lay (the face is drawn as on the board)
+    privilegeRotation () {
+      const name = this.expr.name || ''
+      if (!name.startsWith('royal-privilege.') || name === 'royal-privilege.placed') return null
+      const r = revealedAt(this.$store.state.game.tokens?.ROYAL_PRIVILEGE_REVEALED, this.expr.ptr)
+      return r ? r.rotation : null
+    },
+
     ...mapGetters({
       colorCssClass: 'game/colorCssClass'
     }),

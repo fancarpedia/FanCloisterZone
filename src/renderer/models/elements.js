@@ -279,7 +279,7 @@ export const ELEMENT_ICONS = {
   'castle': { fig: 'castle.png', w: 66 },
   'bards-lute': { fig: 'bards_note.png', h: 50 },
   'curd-cheese': { fig: 'curd_cheese.svg', h: 55 },
-  'royal-privileges': { fig: 'royal_privilege.svg', h: 50 },
+  'royal-privileges': { fig: 'royal_privilege.png', h: 50 },
   'tunnel': { token: 'tunnel' },
   'ferry': { fig: 'ferry.png', h: 30 },
   'little-buildings': { fig: 'lb.png' },

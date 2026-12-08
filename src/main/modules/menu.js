@@ -30,6 +30,7 @@ const DEFAULT_ENABLED = {
   'zoom-out': false,
   'rotate': false,
   'toggle-history': false,
+  'toggle-scoring-board': false,
   'game-tiles': false,
   'game-farm-hints': false,
   'game-feature-hints': false,
@@ -48,7 +49,8 @@ const DEFAULT_CHECKED = {
   'game-farm-hints': false,
   'game-feature-hints': false,
   'game-potential-score': false,
-  'toggle-history': true
+  'toggle-history': true,
+  'toggle-scoring-board': false
 }
 
 function applyWindowState (wcId) {
@@ -152,6 +154,7 @@ async function createMenu(win, messages) {
         { id: 'zoom-in', label: $t('menu.zoom-in') || 'Zoom In', accelerator: 'numadd', registerAccelerator: false, click() { targetWin().webContents.send('menu.zoom-in') } },
         { id: 'zoom-out', label: $t('menu.zoom-out') || 'Zoom Out', accelerator: 'numsub', registerAccelerator: false, click() { targetWin().webContents.send('menu.zoom-out') } },
         { id: 'rotate', label: withKey($t('menu.rotate') || 'Rotate', 'R'), click() { targetWin().webContents.send('menu.rotate') } },
+        { id: 'toggle-scoring-board', label: withKey($t('menu.toggle-scoring-board') || 'Scoring Board', 'B'), type: 'checkbox', checked: DEFAULT_CHECKED['toggle-scoring-board'], click() { targetWin().webContents.send('menu.game-scoring-board') } },
         { type: 'separator' },
         { id: 'game-tiles', label: $t('menu.tiles') || 'Tiles', click() { targetWin().webContents.send('menu.game-tiles') } },
         { id: 'game-farm-hints', label: withKey($t('menu.farm-hints') || 'Farm Hints', 'F'), type: 'checkbox', checked: DEFAULT_CHECKED['game-farm-hints'], click() { targetWin().webContents.send('menu.game-farm-hints') } },

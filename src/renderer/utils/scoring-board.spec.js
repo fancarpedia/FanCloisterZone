@@ -60,6 +60,26 @@ describe('markerLayout', () => {
     expect(five[1].x).toBeGreaterThan(five[0].x)
     expect(l.find(m => m.marker.id === 'c').place).toBe(10)
   })
+
+  it('piles stacked markers of one image on one slot, each a little higher', () => {
+    const rp = { place: 10, src: 'rp.svg', stack: true }
+    const l = markerLayout([rp, rp, rp, { place: 10, src: 'other.svg' }])
+    const pile = l.filter(m => m.marker.src === 'rp.svg')
+    expect(pile).toHaveLength(3)
+    // two slots on the place: the pile and the other marker
+    expect(pile[0].size).toBeCloseTo(PITCH / 2)
+    expect(pile.map(m => m.stackIndex)).toEqual([0, 1, 2])
+    expect(pile.every(m => m.stackCount === 3)).toBe(true)
+    expect(pile[1].y).toBeLessThan(pile[0].y)
+    expect(pile[2].y).toBeLessThan(pile[1].y)
+    expect(l.find(m => m.marker.src === 'other.svg').x).toBeGreaterThan(pile[0].x)
+  })
+
+  it('keeps a single pile full size', () => {
+    const rp = { place: 0, src: 'rp.svg', stack: true }
+    const l = markerLayout([rp, rp])
+    expect(l.every(m => m.size === MARKER_SIZE)).toBe(true)
+  })
 })
 
 describe('collapsedLayout', () => {

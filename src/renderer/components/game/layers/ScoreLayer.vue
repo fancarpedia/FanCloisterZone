@@ -1,7 +1,7 @@
 <template>
   <g
     id="score-layer"
-    :class="{ 'muted': local && layers.MeepleSelectLayer }"
+    :class="{ 'muted': local && (layers.MeepleSelectLayer || layers.FeatureSelectLayer) }"
   >
     <g
       v-for="(scores, key) in scoreSources"

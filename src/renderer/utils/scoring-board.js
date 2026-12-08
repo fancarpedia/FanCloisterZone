@@ -23,12 +23,16 @@ export const COLLAPSED_MEEPLE_SIZE = 24
 // several meeples on one place overlap, spread over at most this width
 export const COLLAPSED_SPREAD = PITCH * 1.3
 
-// The markers band ("new stuff" placed on a scoring place) sits on the top edge of the stones,
-// half above the board - drawn outside the viewBox (the svg has overflow: visible). Collapsed,
-// it moves above the meeple band (COLLAPSED_MARKER_TOP).
+// The markers band ("new stuff" placed on a scoring place) lies on the top of the stone, over the
+// upper part of the number cell: its bottom edge just above the digits (which start at y = 35), a
+// pile reaching above the board's top edge (the svg has overflow: visible). The same on the
+// collapsed board, where it overlaps the top of the meeple band.
 export const MARKER_SIZE = 34
-export const MARKER_TOP = -18
-export const COLLAPSED_MARKER_TOP = -28 - MARKER_SIZE
+export const MARKER_TOP = -3
+export const COLLAPSED_MARKER_TOP = MARKER_TOP
+// markers with `stack` (a pile of tokens) lie on one another, each this much higher and to the right
+export const STACK_STEP_Y = 4
+export const STACK_STEP_X = 1
 
 /** The place (0-49) a score stands on. Negative scores wrap too: -2 -> 48. */
 export function boardPlace (points) {
@@ -82,21 +86,31 @@ export function collapsedLayout (place, count) {
 
 /**
  * Markers ({ place, ... }) grouped by place and laid out side by side, centred on the place and
- * shrunk to fit its width when there are several. Places with no marker get nothing.
+ * shrunk to fit its width when there are several. Places with no marker get nothing. Markers with
+ * `stack: true` and the same `src` on one place are one pile (one slot), each a little higher.
  */
 export function markerLayout (markers, top = MARKER_TOP) {
   const byPlace = {}
   for (const m of markers || []) {
     const place = boardPlace(m.place)
-    ;(byPlace[place] = byPlace[place] || []).push(m)
+    const slots = (byPlace[place] = byPlace[place] || [])
+    // a `stack` marker joins the pile of the same image on its place (one slot), drawn as a pile
+    const pile = m.stack && slots.find(s => s.stack && s.list[0].src === m.src)
+    if (pile) pile.list.push(m)
+    else slots.push({ stack: !!m.stack, list: [m] })
   }
   const out = []
-  for (const [placeKey, list] of Object.entries(byPlace)) {
+  for (const [placeKey, slots] of Object.entries(byPlace)) {
     const place = Number(placeKey)
-    const size = Math.min(MARKER_SIZE, PITCH / list.length)
-    const left = placeX(place) - (size * list.length) / 2
-    list.forEach((marker, i) => {
-      out.push({ marker, place, x: left + i * size, y: top + (MARKER_SIZE - size) / 2, size })
+    const size = Math.min(MARKER_SIZE, PITCH / slots.length)
+    const left = placeX(place) - (size * slots.length) / 2
+    slots.forEach((slot, i) => {
+      const x = left + i * size
+      const y = top + (MARKER_SIZE - size) / 2
+      // a pile: the bottom token first, each next one a little higher (drawn over it)
+      slot.list.forEach((marker, k) => {
+        out.push({ marker, place, x: x + k * STACK_STEP_X, y: y - k * STACK_STEP_Y, size, stackIndex: k, stackCount: slot.list.length })
+      })
     })
   }
   return out

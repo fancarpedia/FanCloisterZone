@@ -12,6 +12,7 @@
       :tile-id="lakeTile.id"
       :rotation="lakeTile.rotation"
       :size="36"
+      :style="{ transform: `rotate(${$store.state.board.rotate || 0}deg)` }"
     />
     <Meeple v-else :type="meeple" />
     <span class="badge">2×</span>
@@ -83,13 +84,10 @@ export default {
       return this.ev.cause === 'river-volcano'
     },
 
-    // the volcano lake as it lies on the board ({ id, rotation }), or null — turned with the board
-    // as it shows on screen
+    // the volcano lake as it lies on the board ({ id, rotation }), or null — the picture is turned
+    // with the board by CSS (template), smoothly while the board turns
     lakeTile () {
-      const tile = this.ev.tile ? this.tileOn(this.ev.tile) : null
-      if (!tile) return null
-      const rotation = withBoardRotation(tile.rotation, this.$store.state.board.rotate)
-      return { ...tile, rotation }
+      return this.ev.tile ? this.tileOn(this.ev.tile) : null
     }
   },
 
@@ -101,7 +99,8 @@ export default {
           player: this.ev.player,
           titleKey: 'game.placement.title.double-turn-river-volcano',
           subtitleKey: 'game.event.double-turn-river-volcano',
-          ...(this.lakeTile ? { tile: this.lakeTile } : {})
+          // the panel's picture is snapped to the board's quarter turn, as it shows on screen
+          ...(this.lakeTile ? { tile: { ...this.lakeTile, rotation: withBoardRotation(this.lakeTile.rotation, this.$store.state.board.rotate) } } : {})
         })
         if (this.ev.tile) {
           this.$store.dispatch('board/showLayer', {

@@ -1,26 +1,51 @@
 <template>
   <div class="points-source">
-    <div
-      v-for="(p, idx) in ev.points"
-      :key="idx"
-      :class="'points ' + colorCssClass(p.player)"
-      @mouseenter="onMouseEnter(p)"
-      @mouseleave="onMouseLeave()"
-      @pointerdown="pointerType = $event.pointerType"
-      @click="onClick"
-    >
-      {{ p.points }}
-    </div>
+    <template v-for="(p, idx) in ev.points">
+      <!-- a revealed Royal Privilege: its face before its score, as it lay on the board (its own
+           rotation, turned with the board — smoothly while the board turns) -->
+      <span
+        v-if="privilegeFace(p)"
+        :key="'face' + idx"
+        class="royal-privilege-face-wrap"
+        :style="{ transform: `rotate(${boardRotation || 0}deg)` }"
+        @mouseenter="onMouseEnter(p)"
+        @mouseleave="onMouseLeave()"
+      >
+        <RoyalPrivilegeFace
+          :type="privilegeFace(p).type"
+          :rotation="privilegeFace(p).rotation"
+          :width="26"
+          :height="26"
+        />
+      </span>
+      <div
+        :key="idx"
+        :class="'points ' + colorCssClass(p.player)"
+        @mouseenter="onMouseEnter(p)"
+        @mouseleave="onMouseLeave()"
+        @pointerdown="pointerType = $event.pointerType"
+        @click="onClick"
+      >
+        {{ p.points }}
+      </div>
+    </template>
   </div>
 </template>
 
 <script>
 import { mapGetters } from 'vuex'
 
+import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
+
 import { isMeepleOffSpot } from '@/utils/meeple-spot'
 import { playerGoldSources } from '@/utils/gold-history'
+import { privilegeCells, revealedAt, ROYAL_PRIVILEGE_TYPES } from '@/utils/royal-privileges'
 
 export default {
+  components: {
+    RoyalPrivilegeFace
+  },
+
   props: {
     ev: { type: Object, required: true },
     // all events of the same turn — courier points find the courier move that preceded them
@@ -42,10 +67,23 @@ export default {
       tileOn: 'game/tileOn',
       featureOn: 'game/featureOn',
       colorCssClass: 'game/colorCssClass'
-    })
+    }),
+
+    boardRotation () {
+      return this.$store.state.board.rotate
+    }
   },
 
   methods: {
+    // the revealed Royal Privilege a score belongs to, { type, rotation }, or null (a laid token's
+    // points, 'royal-privilege.placed', keep showing nothing: it was laid face down)
+    privilegeFace (points) {
+      const [head, kind] = (points.name || '').split('.')
+      if (head !== 'royal-privilege' || !ROYAL_PRIVILEGE_TYPES.includes(kind)) return null
+      const revealed = revealedAt(this.$store.state.game.tokens?.ROYAL_PRIVILEGE_REVEALED, points.ptr)
+      return { type: kind, rotation: revealed ? revealed.rotation : 0 }
+    },
+
     // A ransom's points (the payer's -3, the jailer's +3) say nothing of whose follower was bought
     // back: take it from the turn's ransom-paid event (hidden from the history, kept in the turn's
     // events) — the one this player paid (payment) or received (income) — and draw that follower,
@@ -209,6 +247,15 @@ export default {
         return
       }
 
+      // Royal Privileges: the cells the token counted — the 4 neighbours of a laid token, the area
+      // of a revealed one (cut to the placed tiles) — with the token's own cell, and every follower
+      // it counted ringed, drawn where it stood (it may have left the board since)
+      if (name.startsWith('royal-privilege.') && Array.isArray(ptr)) {
+        this.showPrivilege(name.slice('royal-privilege.'.length), ptr, meeples)
+        this.$store.commit('board/pointsExpression', points)
+        return
+      }
+
       if (meeples && meeples.length) {
         // followers were returned to supply when the feature scored — draw them
         // back at their original positions so the player can see who scored, and crown
@@ -267,6 +314,41 @@ export default {
         }
       }
       return null
+    },
+
+    showPrivilege (kind, position, meeples) {
+      const { placedTiles, tokens } = this.$store.state.game
+      const tiles = placedTiles || []
+      const has = ([x, y]) => tiles.some(({ position: p }) => p[0] === x && p[1] === y)
+      let cells
+      let revealed = null
+      if (kind === 'placed') {
+        cells = privilegeCells('placed', 0, position)
+      } else {
+        revealed = revealedAt(tokens?.ROYAL_PRIVILEGE_REVEALED, position)
+        const xs = tiles.map(t => t.position[0])
+        const ys = tiles.map(t => t.position[1])
+        const bounds = tiles.length
+          ? { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) }
+          : null
+        cells = privilegeCells(kind, revealed ? revealed.rotation : 0, position, bounds)
+      }
+      this.showTiles([position, ...cells.filter(has)])
+      // the whole range, empty spots included, outlined in red as the Wagon's move range
+      this.$store.dispatch('board/showLayer', {
+        layer: 'RoyalPrivilegeRangeLayer',
+        props: {
+          cells: [position, ...cells],
+          // a revealed token: its area endless, and its face at tile size
+          area: kind === 'placed' ? null : { position, type: kind, rotation: revealed ? revealed.rotation : 0 }
+        }
+      })
+      if (meeples && meeples.length) {
+        this.$store.dispatch('board/showLayer', {
+          layer: 'EventMeeplesLayer',
+          props: { meeples: meeples.map(m => ({ ...m, involved: true })), winners: [] }
+        })
+      }
     },
 
     showTile (position) {
@@ -346,6 +428,7 @@ export default {
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'NeutralFigureGhostLayer' })
+      this.$store.dispatch('board/hideLayerDebounced', { layer: 'RoyalPrivilegeRangeLayer' })
       if (!this.persistBreakdown) {
         this.$store.commit('board/pointsExpression', null)
       }
@@ -386,6 +469,12 @@ export default {
 <style lang="sass" scoped>
 .points-source
   display: flex
+  align-items: center
+
+// the face of a revealed Royal Privilege, before its score bullet
+.royal-privilege-face-wrap
+  display: inline-flex
+  margin-right: 4px
 
 .points
   width: 40px
@@ -400,12 +489,13 @@ export default {
   margin-bottom: -1px
   background-clip: content-box
 
-  &:first-child
+  // of-type: a Royal Privilege face (a span) may stand before a bullet (a div)
+  &:first-of-type
     border-radius: 13px 0 0 13px
 
-  &:last-child
+  &:last-of-type
     border-radius: 0 13px 13px 0
 
-  &:first-child:last-child
+  &:first-of-type:last-of-type
     border-radius: 13px
 </style>

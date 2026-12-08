@@ -6,7 +6,7 @@
       {{ local
         ? $t('game.action.royal-privilege-place', { place: actionItem.pile })
         : $t('game.action.royal-privilege-player-must-place') }}
-      <img src="~/assets/figures/royal_privilege.svg" :height="$vuetify.breakpoint.height > 768 ? 30 : 20">
+      <img src="~/assets/figures/royal_privilege.png" :height="$vuetify.breakpoint.height > 768 ? 30 : 20">
     </div>
     <slot plain />
   </section>

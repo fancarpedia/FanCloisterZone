@@ -2,7 +2,14 @@
   <span v-if="icon" class="scoring-icon">
     <StandaloneTileImage v-if="icon.kind === 'tile'" :tile-id="icon.value" :size="iconSize" :style="boxStyle" />
     <img v-else-if="icon.kind === 'tile-back'" class="tile-back" :src="icon.value" :width="iconSize" :height="iconSize">
-    <RoyalPrivilegeFace v-else-if="icon.kind === 'royal-privilege'" :type="icon.value" :width="iconSize" :height="iconSize" />
+    <!-- a revealed Royal Privilege: as it lay (its rotation, turned with the board) when known -->
+    <span
+      v-else-if="icon.kind === 'royal-privilege'"
+      class="royal-privilege-face-wrap"
+      :style="privilegeRotation === null ? null : { transform: `rotate(${boardRotation || 0}deg)` }"
+    >
+      <RoyalPrivilegeFace :type="icon.value" :rotation="privilegeRotation || 0" :width="iconSize" :height="iconSize" />
+    </span>
     <img v-else-if="icon.kind === 'img'" :src="icon.value" :height="iconSize">
     <TokenImage v-else-if="icon.kind === 'token'" :token="icon.value" :height="iconSize" />
     <NeutralFigure v-else-if="icon.kind === 'figure'" :figure="icon.value" :width="iconSize" :height="iconSize" />
@@ -47,7 +54,7 @@ const MAPPING = {
   'trade-goods': { kind: 'img', value: require('~/assets/figures/trade.png') },
   'curd-cheese': { kind: 'img', value: require('~/assets/figures/curd_cheese.svg') },
   // Royal Privileges: a token laid (its back) — a revealed one shows its face (kind 'royal-privilege')
-  'royal-privilege': { kind: 'img', value: require('~/assets/figures/royal_privilege.svg') },
+  'royal-privilege': { kind: 'img', value: require('~/assets/figures/royal_privilege.png') },
   'shrine': { kind: 'img', value: require('~/assets/features/C1/shrine.jpg') },
   'king': { kind: 'img', value: require('~/assets/figures/king.png') },
   'robber': { kind: 'img', value: require('~/assets/figures/robber.png') },
@@ -85,7 +92,9 @@ export default {
 
   props: {
     name: { type: String, required: true },
-    size: { type: Number, default: 32 }
+    size: { type: Number, default: 32 },
+    // a revealed Royal Privilege's rotation (quarter turns); null = drawn north up
+    privilegeRotation: { type: Number, default: null }
   },
 
   data () {
@@ -95,6 +104,10 @@ export default {
   },
 
   computed: {
+    boardRotation () {
+      return this.$store.state.board.rotate
+    },
+
     icon () {
       // a revealed Royal Privilege: the face of its kind (north up)
       const [head, kind] = this.name.split('.')
@@ -133,6 +146,9 @@ export default {
   display: inline-flex
   align-items: center
   justify-content: center
+
+.royal-privilege-face-wrap
+  display: inline-flex
 
   .tile-back
     object-fit: contain

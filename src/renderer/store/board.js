@@ -171,7 +171,7 @@ export const actions = {
   // meeples and ghosts, and whatever it put in the action panel's place (the active panel is
   // back). For touch screens, where a tapped event stays "hovered" until the board is tapped.
   clearHistoryHover ({ commit, dispatch, state }) {
-    for (const layer of ['EmphasizeLayer', 'EventMeeplesLayer', 'NeutralFigureGhostLayer', 'DragonPathLayer']) {
+    for (const layer of ['EmphasizeLayer', 'EventMeeplesLayer', 'NeutralFigureGhostLayer', 'DragonPathLayer', 'RoyalPrivilegeRangeLayer']) {
       if (state.layers[layer]) dispatch('hideLayer', { layer })
     }
     for (const panel of HISTORY_PANELS) {

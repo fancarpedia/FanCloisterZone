@@ -134,7 +134,8 @@ export default {
     }),
 
     ...mapGetters({
-      undoAllowed: 'game/isUndoAllowed'
+      undoAllowed: 'game/isUndoAllowed',
+      scoringBoardShown: 'scoringBoardShown'
     }),
 
     // Resign is offered in a running online game that is not over (or already resigned)
@@ -321,11 +322,17 @@ export default {
       this.syncMenuChecks()
     },
 
+    scoringBoardShown () {
+      this.syncMenuChecks()
+    },
+
     // In a game window, report the running gameId so a later online join focuses this window.
     '$store.state.game.id' (id) {
       if (this.$windows.isGameWindow() && id) {
         this.$windows.setGameId(id)
       }
+      // another game: the scoring board back to automatic
+      this.$store.commit('scoringBoardToggle', null)
       this.updateTitle()
     },
 
@@ -452,6 +459,9 @@ export default {
     })
     ipcRenderer.on('menu.game-history', () => {
       this.$store.commit('toggleGameHistory')
+    })
+    ipcRenderer.on('menu.game-scoring-board', () => {
+      this.$store.commit('toggleScoringBoard', this.$store.getters.scoringBoardShown)
     })
     ipcRenderer.on('menu.game-setup', () => {
       this.$store.commit('showGameSetup', true)
@@ -839,6 +849,7 @@ export default {
         'zoom-out': gameRunning,
         'rotate': gameRunning,
         'toggle-history': gameRunning,
+        'toggle-scoring-board': gameRunning,
         'game-tiles': gameRunning && !this.tournament,
         // Tournament mode: no farm / feature hints, no potential final score
         'game-farm-hints': gameRunning && !this.tournament,
@@ -861,6 +872,7 @@ export default {
         'game-feature-hints': this.showGameFeatureHints,
         'game-potential-score': this.showPotentialScore,
         'toggle-history': this.showGameHistory,
+        'toggle-scoring-board': this.scoringBoardShown,
         'local-play-online': this.$store.getters['settings/isLocalPlayOnline']
       })
     },
