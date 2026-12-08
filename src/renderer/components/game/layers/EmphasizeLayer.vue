@@ -159,6 +159,17 @@
             :x="0" :y="0" :r="BASE_SIZE * 0.3"
             :transform="p"
           />
+          <!-- extra features opened on top in their own shape (e.g. the scored features that let a
+               follower into the City of Carcassonne): lit like the subject, no border -->
+          <g
+            v-for="(feature, idx) in extraFeaturePlaces"
+            :key="'extra-feature-' + idx"
+            :transform="transformPosition(feature.tile.position)"
+          >
+            <g :transform="transformRotation(feature.rotation) + ' ' + (feature.transform || '')">
+              <FeatureClip :clip="feature.clip" />
+            </g>
+          </g>
           <!-- extra whole tiles opened on top (e.g. the tile whose placement caused the event) -->
           <rect
             v-for="(pos, idx) in emphasis.extraTiles || []"
@@ -298,12 +309,17 @@
         stroke-opacity="0.4"
       />
     </g>
+    <!-- the names of the lit City of Carcassonne districts -->
+    <g v-if="districtSpots.length" :transform="globalTransform">
+      <CocDistrictLabels :pointers="districtSpots" />
+    </g>
   </g>
 </template>
 
 <script>
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import FeatureClip from '@/components/game/layers/FeatureClip.vue'
+import CocDistrictLabels from '@/components/game/layers/CocDistrictLabels.vue'
 import { BASE_SIZE } from '@/constants/ui'
 import { CROWN_PATH, crownTransform, eventMeepleGroups } from '@/utils/event-meeples'
 
@@ -326,6 +342,7 @@ const TOKEN_ART = {
 
 export default {
   components: {
+    CocDistrictLabels,
     FeatureClip
   },
 
@@ -543,6 +560,35 @@ export default {
     // emphasis.involved: [{ tile, feature, location }] — the shapes to tint (see the template)
     // a shape the artwork does not define (e.g. a marketplace in an artwork without one) is skipped
     // on its own — the rest is still tinted
+    // every lit spot that may be a City of Carcassonne district (CocDistrictLabels keeps only those)
+    districtSpots () {
+      const e = this.emphasis || {}
+      const placeSpot = p => p && p.tile && { position: p.tile.position, feature: p.feature, location: p.location }
+      return [
+        e.type === 'meeple' ? e : null,
+        ...(e.extraPoints || []),
+        ...(e.points || []),
+        ...(e.type === 'feature' ? (e.places || []).map(placeSpot) : []),
+        ...(e.extraFeatures || []).map(placeSpot),
+        ...(e.involved || []).map(placeSpot)
+      ].filter(Boolean)
+    },
+
+    // emphasis.extraFeatures ({ tile, feature, location }) → shapes opened in the dimming
+    extraFeaturePlaces () {
+      const out = []
+      for (const p of this.emphasis.extraFeatures || []) {
+        if (!p || !p.tile) continue
+        try {
+          const f = this.$theme.getFeature(p.tile, p.feature, p.location, this.bridges)
+          if (f && f.clip) out.push({ tile: p.tile, ...f })
+        } catch (e) {
+          console.warn('No shape for extra feature', p.feature, p.location, e.message)
+        }
+      }
+      return out
+    },
+
     involvedPlaces () {
       const out = []
       for (const p of this.emphasis.involved || []) {

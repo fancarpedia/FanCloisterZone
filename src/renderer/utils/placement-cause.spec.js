@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { causeHighlight, causeMeeple, causeTitle, withCause } from './placement-cause'
+import { causeFeaturePlaces, causeFeaturePointers, causeScoredMeeples, causeHighlight, causeMeeple, causeTitle, withCause } from './placement-cause'
 import en from '@/locales/en.json'
 
 const get = key => key.split('.').reduce((o, k) => (o ? o[k] : undefined), en)
@@ -107,5 +107,63 @@ describe('placed tile and castle wording', () => {
 describe('removed-with wording', () => {
   it('names the source and the player', () => {
     expect(vm.$t('game.placement.removed-with', { source: 'Princess', player: 'Betty' })).toBe('Princess, by Betty')
+  })
+})
+
+describe('feature-scored cause (City of Carcassonne)', () => {
+  const city = { type: 'City', places: [[0, 0, 'N'], [0, -1, 'S']] }
+  const road = { type: 'Road', places: [[1, 0, 'WE']] }
+  const cause = {
+    type: 'feature-scored',
+    pointers: [
+      { position: [0, 0], feature: 'City', location: 'N' },
+      // a score source with positions (ScorePositionsFeaturePointer)
+      { featurePointer: { position: [1, 0], feature: 'Road', location: 'WE' }, positions: [[1, 0]] },
+      // the same city named by a second score: lit once
+      { position: [0, -1], feature: 'City', location: 'S' }
+    ]
+  }
+  const featureOn = ({ position }) => (position[0] === 1 ? road : city)
+  const tileOn = p => ({ position: [p[0], p[1]] })
+
+  it('unwraps every pointer shape', () => {
+    expect(causeFeaturePointers(cause).map(p => p.location)).toEqual(['N', 'WE', 'S'])
+  })
+
+  it('lights every tile of each scored feature once', () => {
+    const places = causeFeaturePlaces(cause, featureOn, tileOn)
+    expect(places.map(p => [p.tile.position, p.feature, p.location])).toEqual([
+      [[0, 0], 'City', 'N'], [[0, -1], 'City', 'S'], [[1, 0], 'Road', 'WE']
+    ])
+  })
+
+  it('adds no tiles or points of its own and has a title', () => {
+    expect(causeHighlight(cause)).toEqual({ extraPoints: [], extraTiles: [] })
+    expect(causeFeaturePlaces({ type: 'rule', name: 'trap' }, featureOn, tileOn)).toEqual([])
+    expect(causeTitle(cause, vm)).toBe('Caused by: an opponent scoring without you')
+  })
+})
+
+describe('causeScoredMeeples', () => {
+  const city = { position: [0, 0], feature: 'City', location: 'N' }
+  const knight = { type: 'SmallFollower', player: 1, position: [0, 0], feature: 'City', location: 'N' }
+  const thief = { type: 'SmallFollower', player: 2, position: [2, 0], feature: 'Road', location: 'WE' }
+  const deployed = { type: 'meeple-deployed' }
+  const siblings = [
+    { type: 'points', points: [{ ptr: city, meeples: [knight] }, { ptr: { position: [2, 0], feature: 'Road', location: 'WE' }, meeples: [thief] }] },
+    // the same city named again (another player's share): its meeples once
+    { type: 'points', points: [{ ptr: { featurePointer: city, positions: [[0, 0]] }, meeples: [knight] }] },
+    deployed,
+    // after the deployment: not a cause
+    { type: 'points', points: [{ ptr: { position: [2, 0], feature: 'Road', location: 'WE' }, meeples: [thief] }] }
+  ]
+  const cause = { type: 'feature-scored', pointers: [city] }
+
+  it('returns the meeples of the scored features named by the cause, before the event, once', () => {
+    expect(causeScoredMeeples(cause, siblings, deployed)).toEqual([knight])
+  })
+
+  it('returns nothing without a feature-scored cause', () => {
+    expect(causeScoredMeeples(null, siblings, deployed)).toEqual([])
   })
 })

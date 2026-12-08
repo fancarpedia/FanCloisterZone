@@ -4,10 +4,22 @@ import { reverseSeatOrder } from '@/store/rematch'
 // after a resignation (ResignationPanel). Both start the next game in THIS window.
 export default {
   computed: {
+    // watching an online game without a seat of this client: not their game to play again or to
+    // rematch — the end panels offer neither (a client id may carry a per-window suffix --…:
+    // compared by its base, as the lobby does)
+    isObserver () {
+      if (!this.$store.state.game.key) return false
+      const base = id => (id ? String(id).split('--')[0] : null)
+      const mine = base(this.$store.state.settings.clientId)
+      const slots = this.$store.state.game.slots || []
+      return !slots.some(s => s.clientId && base(s.clientId) === mine)
+    },
+
     // Rematch swaps/reshuffles the seating: always possible for local games; for online games
     // only when every occupied seat belongs to THIS client (hotseat) — remote players can't be
     // re-seated automatically.
     rematchAvailable () {
+      if (this.isObserver) return false
       if (!this.$store.state.game.key) return true
       const { slots } = this.$store.state.game
       const clientId = this.$store.state.settings.clientId

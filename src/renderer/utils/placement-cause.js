@@ -4,6 +4,8 @@
 //   tile-placed     { position }                → open that whole tile in the dimming
 //   meeple-deployed { pointer, meeple }         → open the meeple's spot (and pulse it if gone)
 //   figure-moved    { figure, pointer }         → open where the figure went
+//   feature-scored  { pointers }                → open the scored features in their own shape
+//                                                 (causeFeatures; e.g. the City of Carcassonne)
 //   rule            { name }                    → nothing on the board, a tooltip only
 
 // a pointer of any shape → { position, feature, location } or a bare [x, y] position
@@ -39,6 +41,61 @@ export const withCause = (emphasis, cause) => {
     extraPoints: [...(emphasis.extraPoints || []), ...extraPoints],
     extraTiles: [...(emphasis.extraTiles || []), ...extraTiles]
   }
+}
+
+// the scored features a cause names (feature-scored: the scores that let the turn player deploy
+// into the City of Carcassonne) as { position, feature, location } pointers; resolve each with the
+// game/featureOn getter and open its places through EmphasizeLayer's extraFeatures
+export const causeFeaturePointers = cause => {
+  if (!cause || cause.type !== 'feature-scored') return []
+  return (cause.pointers || []).map(spotOf).filter(p => p && !Array.isArray(p) && p.location)
+}
+
+// featureOn / tileOn (the game store getters) → EmphasizeLayer extraFeatures places, every tile of
+// every scored feature (each feature once, though several scores may name it)
+export const causeFeaturePlaces = (cause, featureOn, tileOn) => {
+  const out = []
+  const seen = new Set()
+  for (const ptr of causeFeaturePointers(cause)) {
+    const feature = featureOn(ptr)
+    if (!feature || !feature.places) continue
+    for (const p of feature.places) {
+      const key = p.join(',')
+      if (seen.has(key)) continue
+      seen.add(key)
+      const tile = tileOn(p)
+      if (tile) out.push({ tile, feature: feature.type, location: p[2] })
+    }
+  }
+  return out
+}
+
+// the meeples that stood on the scored features a feature-scored cause names, from the points
+// events before `ev` in its turn (siblings) whose score source is one of them — each once, in
+// EventMeeplesLayer shape. Scored features are completed, so these have usually left the board.
+export const causeScoredMeeples = (cause, siblings, ev) => {
+  const ptrs = causeFeaturePointers(cause)
+  if (!ptrs.length) return []
+  const key = p => p && [p.position && p.position.join(','), p.feature, p.location].join('|')
+  const wanted = new Set(ptrs.map(key))
+  const list = siblings || []
+  const end = list.indexOf(ev) < 0 ? list.length : list.indexOf(ev)
+  const out = []
+  const seen = new Set()
+  for (let i = 0; i < end; i++) {
+    const e = list[i]
+    if (!e || e.type !== 'points') continue
+    for (const p of e.points || []) {
+      if (!wanted.has(key(spotOf(p.ptr)))) continue
+      for (const m of p.meeples || []) {
+        const k = [key(m), m.type, m.player].join('|')
+        if (seen.has(k)) continue
+        seen.add(k)
+        out.push(m)
+      }
+    }
+  }
+  return out
 }
 
 // the deployed meeple a cause names, in EventMeeplesLayer shape (to pulse it once it has left)

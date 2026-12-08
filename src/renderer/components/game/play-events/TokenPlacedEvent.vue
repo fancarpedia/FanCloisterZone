@@ -100,7 +100,10 @@ export default {
       } else if (Array.isArray(this.ev.to)) {
         emphasis = {
           type: 'tile',
-          position: this.ev.to
+          position: this.ev.to,
+          // a little building stands in the middle of its tile and may overhang it: opened in its
+          // own silhouette with a lit margin, as a Bards note (a tile holds one building at most)
+          littleBuildings: this.ev.token.startsWith('LB_')
         }
       } else {
         emphasis = {

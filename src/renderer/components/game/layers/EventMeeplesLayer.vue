@@ -31,8 +31,20 @@
         v-for="(meeple, idx) in group.meeples"
         :key="idx"
         :transform="`translate(${meeple.x} ${meeple.y})`"
-        :class="colorCssClass(meeple.player)"
+        :class="[colorCssClass(meeple.player), { origin: meeple.origin }]"
       >
+        <!-- where a moved meeple came FROM: a faded grey ghost in a slowly turning dashed ring, as a
+             moved neutral figure's origin (NeutralFigureGhostLayer), so it is not mistaken for where
+             it went -->
+        <circle
+          v-if="meeple.origin"
+          class="origin-ring"
+          cx="0" cy="0"
+          :r="MEEPLE_SIZE * meeple.size * 0.62"
+          fill="none"
+          :stroke-width="BASE_SIZE * 0.025"
+          :stroke-dasharray="BASE_SIZE * 0.05 + ' ' + BASE_SIZE * 0.04"
+        />
         <!-- counted for a score without scoring itself (watchtower / Big Top / courier): an amber ring -->
         <circle
           v-if="meeple.involved"
@@ -70,7 +82,8 @@
 // concerns at their board positions (type + owner colour). Used by:
 //   - PointsEvent / score bullets — the followers that scored a feature (returned to
 //     supply, so this redraws their original positions)
-//   - MeepleDeployedEvent — the meeple that was just deployed
+//   - MeepleDeployedEvent — the meeple that was just deployed (a moved one also where it came from,
+//     `origin`: a faded grey ghost in a dashed ring)
 //   - a dragon move / a meeple it ate — every meeple eaten on that flight, `eaten`: a red cross
 import { mapState } from 'vuex'
 import kebabCase from 'lodash/kebabCase'
@@ -145,6 +158,35 @@ export default {
   opacity: 0.85
   // subtle pulse so the temporary event meeple reads as a highlight
   animation: event-meeple-pulse 1s ease-in-out infinite
+
+// the spot a moved meeple came from: grey, pulsing faintly, inside a slowly turning dashed ring
+.origin
+  .event-meeple
+    animation: origin-meeple-pulse 1.6s ease-in-out infinite
+    filter: grayscale(1)
+
+  .origin-ring
+    // the "where it was" line (docs/HIGHLIGHTING.md) — lighter on the dark theme
+    +theme using ($theme)
+      stroke: map-get($theme, 'past-outline-stroke')
+    transform-box: fill-box
+    transform-origin: center
+    animation: origin-ring-spin 6s linear infinite
+    pointer-events: none
+
+@keyframes origin-meeple-pulse
+  0%
+    opacity: 0.2
+  50%
+    opacity: 0.6
+  100%
+    opacity: 0.2
+
+@keyframes origin-ring-spin
+  from
+    transform: rotate(0deg)
+  to
+    transform: rotate(360deg)
 
 @keyframes event-meeple-pulse
   0%

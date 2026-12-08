@@ -104,7 +104,8 @@ export default {
       // (a builder's double turn shows the tile placed in the second part, from its own turn's events)
       // (a dragon move / a meeple it ate show the whole flight: its path and everything it ate)
       // (a bazaar tile tells whether it was the last one, handed out without an auction)
-      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, MeepleReturnedEvent, TileAuctionedEvent].includes(this.component)
+      // (a City of Carcassonne deployment draws the meeples of the scores that allowed it)
+      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, MeepleReturnedEvent, TileAuctionedEvent, MeepleDeployedEvent].includes(this.component)
         ? { siblings: this.siblings }
         : {}
     }

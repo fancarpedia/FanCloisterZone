@@ -3,6 +3,8 @@
     <div class="expr-title">
       <div>{{ title }}</div>
       <div v-if="subtitle" class="sub">{{ subtitle }}</div>
+      <!-- an extra line under the subtitle (e.g. deployed into the City of Carcassonne) -->
+      <div v-if="expr.noteText || expr.noteKey" class="sub">{{ expr.noteText || $t(expr.noteKey) }}</div>
     </div>
     <div class="expr-row">
       <!-- the cause first … -->
@@ -161,7 +163,10 @@ export default {
     //   dragon ate on its move, drawn crossed out after it — titleKey / byKey override the generic title
     //   and the "… by <player>" line (a placed tile, a castle); subtitleKey is a fixed second line
     //   (a discarded tile: why); subtitleText is a second line already worded by the event
-    //   (a bazaar auction result)
+    //   (a bazaar auction result); noteKey / noteText is an extra line under it (a City of
+    //   Carcassonne deployment, with its district); triggerMeeple: { type, player } — the meeple
+    //   whose deployment led to it (the Count moving after a City of Carcassonne deployment), drawn
+    //   before the figure
     expr: { type: Object, required: true }
   },
 
@@ -257,6 +262,7 @@ export default {
     // to draw the figure standing beside it
     besideMeeple () {
       const c = this.expr.cause
+      if (this.expr.triggerMeeple) return null // drawn as the cause instead (causeVisual)
       if (!this.expr.figure || !c || c.type !== 'meeple-deployed' || !c.meeple) return null
       return { type: c.meeple.type, player: c.meeple.player }
     },
@@ -280,6 +286,10 @@ export default {
       if (!this.expr.cause && this.expr.source && SOURCE_IMAGES[this.expr.source]) {
         // the tower that captured a follower: the same size as a placed tower piece here
         return { image: SOURCE_IMAGES[this.expr.source], towerPiece: this.expr.source === 'TOWER' }
+      }
+      // the meeple whose deployment moved the figure (the Count after a City of Carcassonne deployment)
+      if (this.expr.triggerMeeple) {
+        return { meeple: this.expr.triggerMeeple.type, player: this.expr.triggerMeeple.player }
       }
       const c = this.expr.cause
       if (!c) return null
