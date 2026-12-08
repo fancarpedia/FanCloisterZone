@@ -114,6 +114,24 @@ Add engine's socket address to jcz-config.json (you can find location in Main me
 JCZ_CONFIG=/home/user/.config/Electron/jcz-config-2.json JCZ_NETWORK_DELAY=1-50 yarn dev
 ```
 
+### Test the "New version" box in dev
+
+The update box shows GitHub release notes (Markdown rendered by `src/main/modules/releaseNotes.js`,
+tests in `releaseNotes.spec.js`). To see it without a real newer release:
+
+```sh
+# a made-up release whose notes use every Markdown feature (tables, links, escaped HTML, ...);
+# it has no installer, so the download button does nothing
+yarn run dev:simulate-update
+
+# act as version 7.0.0, so the real GitHub releases after it are offered (channel rules apply);
+# do not click Download / Install, it fetches and runs the real installer
+yarn run dev:simulate-version
+```
+
+Any other version works through the environment variable, e.g. `FCZ_SIMULATE_VERSION=7.2.0 yarn dev`
+(Windows cmd: `set FCZ_SIMULATE_VERSION=7.2.0&& yarn dev`).
+
 ## Special downgrades
 
 Envoronment requires node 16, yarn 1~~, java 17~~

@@ -192,7 +192,7 @@ export default {
 
 <style scoped>
 .downloader {
-  margin: 30px auto;
+  margin: 0 auto 12px;
   text-align: center;
 }
 

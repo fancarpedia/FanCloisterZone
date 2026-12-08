@@ -3,7 +3,8 @@ import { autoUpdater } from 'electron-updater'
 import electronLogger from 'electron-log'
 import { compareVersions } from 'compare-versions'
 import fetch from 'node-fetch'
-import { marked } from 'marked'
+
+import { renderReleaseNotes } from './releaseNotes'
 
 let diffDown = {
   percent: 0,
@@ -17,30 +18,71 @@ let diffDownHelper = {
   lastSize: 0
 }
 
-marked.setOptions({ // Settings for GitHub Release markdown
-  gfm: true,
-  breaks: true,
-  mangle: false,
-  headerIds: true
-});
-
 let win = null
 let updateInfo = null
 
 // a running app looks for a new release again every 24 hours after its launch
 const UPDATE_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
 
-/**
- * Get the newest release according to channel and SemVer rules
- * @param {string} channel - 'stable' | 'beta' | 'alpha'
- * @param {string} currentVersion - app.getVersion()
- */
+// --- Simulated release, for testing the update box ------------------------------------------
+// See the "New version" box without a real newer release:
+//   FCZ_SIMULATE_VERSION=7.0.0  - the app acts as if it were version 7.0.0, so the real GitHub
+//                                  releases after it are offered (channel rules still apply)
+//   FCZ_SIMULATE_UPDATE=sample  - a made-up release whose notes use every Markdown feature
+//                                  (no installer, so the download button does nothing)
+const SIMULATE_VERSION = (process.env.FCZ_SIMULATE_VERSION || '').trim().replace(/^v/, '')
+const SIMULATE_UPDATE = (process.env.FCZ_SIMULATE_UPDATE || '').trim().toLowerCase()
+
+const SAMPLE_RELEASE_NOTES = [
+  '<!-- template hint: this comment must not show -->',
+  '## What\'s Changed',
+  '',
+  '### New',
+  '* **Royal Privileges** \u2014 tokens under tiles, turned over when covered',
+  '* _Scoring Board_ menu switch (B)',
+  '',
+  '### Fixed',
+  '1. ~~Old bug~~ fixed',
+  '2. Second numbered item',
+  'with a line break inside',
+  '',
+  '| Expansion | Status |',
+  '|---|---|',
+  '| Royal Privileges | new |',
+  '| Curd Cheese | updated |',
+  '',
+  '> A quoted note with `inline code`.',
+  '',
+  'Raw HTML must show as text: <script>alert(1)</script> <b>not bold</b>',
+  '',
+  'Unsafe link stays text: [click](javascript:alert(1))',
+  '',
+  'Links: [WikiCarpedia](https://wikicarpedia.com) and https://github.com/fancarpedia/FanCloisterZone/releases',
+  '',
+  '**Full Changelog**: https://github.com/fancarpedia/FanCloisterZone/compare/v7.3.5...v99.0.0'
+].join('\r\n')
+
+function sampleRelease () {
+  return {
+    version: '99.0.0',
+    prerelease: false,
+    alpha: false,
+    beta: false,
+    rc: false,
+    assetUrl: { exe: null, dmg: null, appImage: null },
+    releaseNotes: renderReleaseNotes(SAMPLE_RELEASE_NOTES, 'v99.0.0')
+  }
+}
+
 /**
  * Get the newest release according to channel and SemVer rules
  * @param {string} channel - 'stable' | 'beta' | 'dev'
  * @param {string} currentVersion - app.getVersion()
  */
 async function getLatestReleaseByChannel(channel, currentVersion) {
+  if (SIMULATE_UPDATE === 'sample' || SIMULATE_UPDATE === '1') return sampleRelease()
+  if (SIMULATE_VERSION) currentVersion = SIMULATE_VERSION
+
   const isCurrentAlpha = /-alpha/i.test(currentVersion)
   const isCurrentBeta = /-beta/i.test(currentVersion)
   const isCurrentRc = /-rc/i.test(currentVersion)
@@ -69,7 +111,7 @@ async function getLatestReleaseByChannel(channel, currentVersion) {
           dmg: getAsset('.dmg'),
           appImage: getAsset('.AppImage')
         },
-        releaseNotes: (r.body ? marked.parse(r.body || '') : r.tag_name)
+        releaseNotes: renderReleaseNotes(r.body, r.tag_name)
       }
     })
 

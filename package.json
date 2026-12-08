@@ -9,6 +9,8 @@
   "scripts": {
     "download-game-engine": "node build-scripts/download-game-engine.js",
     "dev": "node .electron-nuxt/dev.js",
+    "dev:simulate-update": "cross-env FCZ_SIMULATE_UPDATE=sample node .electron-nuxt/dev.js",
+    "dev:simulate-version": "cross-env FCZ_SIMULATE_VERSION=7.0.0 node .electron-nuxt/dev.js",
     "build": "yarn run download-game-engine && node .electron-nuxt/build.js",
     "rebuild": "node .electron-nuxt/build.js",
     "build:web": "node web-build/build.js",
@@ -44,6 +46,8 @@
     "@types/node": "16.11.26"
   },
   "devDependencies": {
+    "@babel/core": "7.15.0",
+    "@babel/preset-env": "7.15.0",
     "@fortawesome/fontawesome-free": "6.3.0",
     "@nuxtjs/eslint-config": "6.0.1",
     "@nuxtjs/vuetify": "1.12.3",
@@ -90,7 +94,7 @@
     "flag-icons": "7.2.3",
     "fs-extra": "^11.3.2",
     "lodash": "^4.17.21",
-    "marked": "4.0.18",
+    "markdown-it": "15.0.3",
     "megajs": "1.1.2",
     "moment": "^2.29.4",
     "paper": "^0.12.17",

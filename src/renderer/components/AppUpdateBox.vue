@@ -21,15 +21,17 @@
         :startingText="$t('index.update.starting')"
       />
 
-      <h4>{{ $t('index.update.release-notes') }}</h4>
+      <h4>{{ $t('index.update.release-notes') }} <span class="release-version">v{{ updateInfo.version }}</span></h4>
       <div class="update-release-notes">
-        <div v-html="updateInfo.releaseNotes" />
+        <!-- HTML from src/main/modules/releaseNotes.js (markdown-it, raw HTML escaped) -->
+        <div class="release-notes-html" @click="openReleaseNoteLink" v-html="updateInfo.releaseNotes" />
       </div>
     </div>
   </div>
 </template>
 
 <script>
+import { shell } from 'electron'
 import { mapState } from 'vuex'
 
 import InstallerDownloader from '@/components/InstallerDownloader'
@@ -59,6 +61,16 @@ export default {
       const { progress, size } = this.download || {}
       return size ? Math.min(100, Math.round((progress || 0) / size * 100)) : 0
     }
+  },
+
+  methods: {
+    // a link in the release notes opens in the system browser, never inside the app window
+    openReleaseNoteLink (ev) {
+      const link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null
+      if (!link) return
+      ev.preventDefault()
+      if (/^https?:/i.test(link.href)) shell.openExternal(link.href)
+    }
   }
 }
 </script>
@@ -81,12 +93,17 @@ export default {
     font-weight: 500
 
 .update-box
-  padding: 20px
+  padding: 12px 20px 16px
   color: black
   text-align: center
 
   +theme using ($theme)
     background-color: map-get($theme, 'update-box-backgrouncolor')
+
+  .release-version
+    font-weight: 400
+    opacity: .8
+    margin-left: 4px
 
   .update-action
     margin: 20px 0
@@ -115,9 +132,75 @@ export default {
       &:hover
         background: linear-gradient(180deg, #66b2ff, #007bff)
 
-  ::v-deep ul
-    list-style: none
+  // release notes (Markdown from GitHub): the app's own font and the update box's colours, with
+  // small gaps and GitHub's list / table / code layout
+  .release-notes-html
+    word-wrap: break-word
 
-  ::v-deep a
-    color: white
+    ::v-deep
+      > :first-child
+        margin-top: 0 !important
+
+      > :last-child
+        margin-bottom: 0 !important
+
+      p, blockquote, ul, ol, dl, table, pre
+        margin-top: 0
+        margin-bottom: 8px
+
+      h1, h2, h3, h4, h5, h6
+        margin-top: 12px
+        margin-bottom: 6px
+
+      ul, ol
+        padding-left: 2em
+
+      ul
+        list-style: disc
+
+      ol
+        list-style: decimal
+
+      ul ul, ol ul
+        list-style: circle
+
+      ul ul, ul ol, ol ol, ol ul
+        margin-top: 0
+        margin-bottom: 0
+
+      li > p
+        margin-top: 8px
+
+      a
+        color: white
+
+      blockquote
+        padding: 0 1em
+        border-left: .25em solid rgba(0, 0, 0, .3)
+
+      code
+        padding: .2em .4em
+        font-size: 85%
+        border-radius: 6px
+        background-color: rgba(0, 0, 0, .12)
+
+      pre
+        padding: 10px
+        overflow: auto
+        border-radius: 6px
+        background-color: rgba(0, 0, 0, .12)
+
+        code
+          padding: 0
+          background: transparent
+
+      table
+        border-collapse: collapse
+
+        th, td
+          padding: 4px 10px
+          border: 1px solid rgba(0, 0, 0, .3)
+
+      img
+        max-width: 100%
 </style>
