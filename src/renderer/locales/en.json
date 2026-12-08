@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13",
+  "@version": "0.15.14",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "Nothing eaten on the way",
       "eaten-by": "Eaten by {figure}",
       "exchanged-reason": "Each player got their own meeple back",
+      "gold-adjacent": "Placed on a tile next to the gold mine",
+      "gold-from-tiles": "From 0 tiles | From 1 tile | From {count} tiles",
       "moved-by": "Moved by {player}",
       "placed-by": "Placed by {player}",
       "removed-with": "{source}, by {player}",

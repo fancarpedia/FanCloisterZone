@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13-ai",
+  "@version": "0.15.14-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "Po ceste nič nezjedol",
       "eaten-by": "Zjedol: {figure}",
       "exchanged-reason": "Každý hráč dostal späť svojho spoločníka",
+      "gold-adjacent": "Umiestnené na kartičke vedľa zlatej bane",
+      "gold-from-tiles": "Z 0 kartičiek | Z 1 kartičky | Z {count} kartičiek | Z {count} kartičiek",
       "moved-by": "Presunul hráč {player}",
       "placed-by": "Položil hráč {player}",
       "removed-with": "{source}, hráč {player}",

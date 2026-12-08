@@ -1379,6 +1379,16 @@
     "value": "Kiekvienas žaidėjas atgavo savo miplą",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Padėta ant plytelės šalia aukso kasyklos",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Iš 0 plytelių | Iš {count} plytelės | Iš {count} plytelių | Iš {count} plytelių",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Perkėlė {player}",

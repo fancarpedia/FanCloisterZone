@@ -1199,6 +1199,16 @@
     "value": "Każdy gracz odzyskał swojego podwładnego",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Umieszczono na płytce obok kopalni złota",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Z 0 płytek | Z {count} płytki | Z {count} płytek | Z {count} płytek",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Przesunął gracz {player}",

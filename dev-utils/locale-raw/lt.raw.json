@@ -561,6 +561,8 @@
       "dragon-ate-nothing": "<span lang="en" dir="ltr" class="mw-content-ltr">Nothing eaten on the way</span>",
       "eaten-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Eaten by {figure}</span>",
       "exchanged-reason": "<span lang="en" dir="ltr" class="mw-content-ltr">Each player got their own meeple back</span>",
+      "gold-adjacent": "<span lang="en" dir="ltr" class="mw-content-ltr">Placed on a tile next to the gold mine</span>",
+      "gold-from-tiles": "<span lang="en" dir="ltr" class="mw-content-ltr">From 0 tiles | From 1 tile | From {count} tiles</span>",
       "moved-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Moved by {player}</span>",
       "placed-by": "<span lang="en" dir="ltr" class="mw-content-ltr">Placed by {player}</span>",
       "removed-with": "<span lang="en" dir="ltr" class="mw-content-ltr">{source}, by {player}</span>",

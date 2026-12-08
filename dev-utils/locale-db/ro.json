@@ -504,6 +504,16 @@
     "value": "Fiecare jucător și-a recuperat propriul meeple",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Plasat pe un cartonaș lângă mina de aur",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Din 0 cartonașe | Din 1 cartonaș | Din {count} cartonașe | Din {count} de cartonașe",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Mutat de {player}",

@@ -18,6 +18,7 @@
 import { mapGetters } from 'vuex'
 
 import { isMeepleOffSpot } from '@/utils/meeple-spot'
+import { playerGoldSources } from '@/utils/gold-history'
 
 export default {
   props: {
@@ -79,6 +80,19 @@ export default {
       // and/or the fairy figure ONLY if they have since been removed from that spot — so the player
       // can see who/what earned the bonus even after the meeple or fairy is gone.
       const name = points.name || ''
+      // final scoring of gold: every tile this player's gold was taken from during the game, with
+      // the pieces drawn back where they lay (how many from each)
+      if (name === 'gold' && !ptr) {
+        const golds = playerGoldSources(this.$store.state.game.history, points.player)
+        if (golds.length) {
+          this.$store.dispatch('board/showLayer', {
+            layer: 'EmphasizeLayer',
+            props: { emphasis: { type: 'tiles', positions: golds.map(g => g.position), golds } }
+          })
+        }
+        this.$store.commit('board/pointsExpression', points)
+        return
+      }
       const isBlack = name.startsWith('black-fairy')
       if (isBlack || name.startsWith('fairy')) {
         const figure = isBlack ? 'black-fairy' : 'fairy'

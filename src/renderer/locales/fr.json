@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13-ai",
+  "@version": "0.15.14-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "Rien n'a été dévoré en chemin",
       "eaten-by": "Dévoré par : {figure}",
       "exchanged-reason": "Chaque joueur a récupéré son propre meeple",
+      "gold-adjacent": "Posé sur une tuile voisine de la mine d’or",
+      "gold-from-tiles": "De 0 tuile | De 1 tuile | De {count} tuiles",
       "moved-by": "Déplacé par {player}",
       "placed-by": "Placé par {player}",
       "removed-with": "{source}, par {player}",

@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13-ai",
+  "@version": "0.15.14-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "Дорогою нічого не з'їдено",
       "eaten-by": "З'їв: {figure}",
       "exchanged-reason": "Кожен гравець повернув свого підданця",
+      "gold-adjacent": "Розміщено на плитці поруч із золотою копальнею",
+      "gold-from-tiles": "З 0 плиток | З {count} плитки | З {count} плиток | З {count} плиток",
       "moved-by": "Перемістив {player}",
       "placed-by": "Виклав {player}",
       "removed-with": "{source}, гравець {player}",

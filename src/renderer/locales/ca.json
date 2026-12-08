@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13-ai",
+  "@version": "0.15.14-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "No ha devorat res pel camí",
       "eaten-by": "Devorat per: {figure}",
       "exchanged-reason": "Cada jugador ha recuperat el seu propi seguidor",
+      "gold-adjacent": "Col·locat en una peça al costat de la mina d'or",
+      "gold-from-tiles": "De 0 peces | D'1 peça | De {count} peces",
       "moved-by": "Mogut per {player}",
       "placed-by": "Posat per {player}",
       "removed-with": "{source}, per {player}",

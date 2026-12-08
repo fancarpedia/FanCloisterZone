@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13-ai",
+  "@version": "0.15.14-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "Unterwegs nichts gefressen",
       "eaten-by": "Gefressen von: {figure}",
       "exchanged-reason": "Jeder Spieler hat seinen eigenen Meeple zurückbekommen",
+      "gold-adjacent": "Auf ein Plättchen neben der Goldmine gelegt",
+      "gold-from-tiles": "Von 0 Plättchen | Von 1 Plättchen | Von {count} Plättchen",
       "moved-by": "Versetzt von {player}",
       "placed-by": "Gelegt von {player}",
       "removed-with": "{source}, von {player}",

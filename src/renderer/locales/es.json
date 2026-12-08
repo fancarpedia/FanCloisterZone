@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13-ai",
+  "@version": "0.15.14-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "No ha devorado nada por el camino",
       "eaten-by": "Devorado por: {figure}",
       "exchanged-reason": "Cada jugador ha recuperado su propio seguidor",
+      "gold-adjacent": "Colocado en una loseta junto a la mina de oro",
+      "gold-from-tiles": "De 0 losetas | De 1 loseta | De {count} losetas",
       "moved-by": "Movido por {player}",
       "placed-by": "Puesto por {player}",
       "removed-with": "{source}, por {player}",

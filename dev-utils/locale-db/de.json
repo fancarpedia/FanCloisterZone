@@ -1194,6 +1194,16 @@
     "value": "Jeder Spieler hat seinen eigenen Meeple zurückbekommen",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Auf ein Plättchen neben der Goldmine gelegt",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "Von 0 Plättchen | Von 1 Plättchen | Von {count} Plättchen",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Versetzt von {player}",

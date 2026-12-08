@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13-ai",
+  "@version": "0.15.14-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "По пути ничего не съедено",
       "eaten-by": "Съел: {figure}",
       "exchanged-reason": "Каждый игрок вернул своего мипла",
+      "gold-adjacent": "Выложен на тайл рядом с золотой шахтой",
+      "gold-from-tiles": "С 0 тайлов | С {count} тайла | С {count} тайлов | С {count} тайлов",
       "moved-by": "Переместил {player}",
       "placed-by": "Выложил {player}",
       "removed-with": "{source}, игрок {player}",

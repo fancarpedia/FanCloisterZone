@@ -3844,6 +3844,16 @@
     "value": "Кожен гравець повернув свого підданця",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Розміщено на плитці поруч із золотою копальнею",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "З 0 плиток | З {count} плитки | З {count} плиток | З {count} плиток",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Перемістив {player}",

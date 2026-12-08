@@ -561,6 +561,8 @@
       "dragon-ate-nothing": "Po ceste nič nezjedol",
       "eaten-by": "Zjedol: {figure}",
       "exchanged-reason": "Každý hráč dostal späť svojho spoločníka",
+      "gold-adjacent": "<span lang="en" dir="ltr" class="mw-content-ltr">Placed on a tile next to the gold mine</span>",
+      "gold-from-tiles": "<span lang="en" dir="ltr" class="mw-content-ltr">From 0 tiles | From 1 tile | From {count} tiles</span>",
       "moved-by": "Presunul hráč {player}",
       "placed-by": "Položil hráč {player}",
       "removed-with": "{source}, hráč {player}",

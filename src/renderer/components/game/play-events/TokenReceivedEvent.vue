@@ -45,6 +45,31 @@ export default {
           byKey: 'game.placement.received-by'
         })
       }
+      // gold taken off the tiles of a scored feature: who got it and from how many tiles, and the
+      // pieces drawn back where they lay (ev.golds: how many from each tile; older games have only
+      // the tiles)
+      if (this.ev.token === 'GOLD' && this.ev.positions) {
+        const tiles = this.ev.positions.length
+        this.$store.commit('board/placementPanel', {
+          kind: 'received',
+          token: this.ev.token,
+          player: this.ev.player,
+          byPlayer: true,
+          byKey: 'game.placement.received-by',
+          noteText: this.$tc('game.placement.gold-from-tiles', tiles, { count: tiles })
+        })
+        this.$store.dispatch('board/showLayer', {
+          layer: 'EmphasizeLayer',
+          props: {
+            emphasis: {
+              type: 'tiles',
+              positions: this.ev.positions,
+              golds: this.ev.golds || this.ev.positions.map(position => ({ position, count: null }))
+            }
+          }
+        })
+        return
+      }
       if (this.ev.feature) {
         const feature = this.featureOn(this.ev.feature)
         const places = feature.places.map(p => {
@@ -78,7 +103,7 @@ export default {
 
     onMouseLeave () {
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
-      if (this.ev.token === 'CURD_CHEESE') {
+      if (this.ev.token === 'CURD_CHEESE' || this.ev.token === 'GOLD') {
         this.$store.commit('board/placementPanel', null)
       }
     }

@@ -1199,6 +1199,16 @@
     "value": "Cada jugador ha recuperado su propio seguidor",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Colocado en una loseta junto a la mina de oro",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "De 0 losetas | De 1 loseta | De {count} losetas",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Movido por {player}",

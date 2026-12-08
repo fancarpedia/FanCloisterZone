@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13-ai",
+  "@version": "0.15.14-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "Po cestě nic nesežral",
       "eaten-by": "Sežral: {figure}",
       "exchanged-reason": "Každý hráč dostal zpět svého družiníka",
+      "gold-adjacent": "Umístěno na kartičku vedle zlatého dolu",
+      "gold-from-tiles": "Z 0 kartiček | Z 1 kartičky | Z {count} kartiček | Z {count} kartiček",
       "moved-by": "Přesunul hráč {player}",
       "placed-by": "Položil hráč {player}",
       "removed-with": "{source}, hráč {player}",

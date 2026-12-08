@@ -1089,6 +1089,16 @@
     "value": "Cada jugador ha recuperat el seu propi seguidor",
     "source": "manual"
   },
+  "game.placement.gold-adjacent": {
+    "en": "Placed on a tile next to the gold mine",
+    "value": "Col·locat en una peça al costat de la mina d'or",
+    "source": "ai-claude"
+  },
+  "game.placement.gold-from-tiles": {
+    "en": "From 0 tiles | From 1 tile | From {count} tiles",
+    "value": "De 0 peces | D'1 peça | De {count} peces",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Mogut per {player}",

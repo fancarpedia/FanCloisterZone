@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13-ai",
+  "@version": "0.15.14-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "Na poti ni pojedel ničesar",
       "eaten-by": "Pojedel: {figure}",
       "exchanged-reason": "Vsak igralec je dobil nazaj svojega človečka",
+      "gold-adjacent": "Položen na ploščico ob zlatem rudniku",
+      "gold-from-tiles": "Iz 0 ploščic | Iz {count} ploščice | Iz {count} ploščic | Iz {count} ploščic | Iz {count} ploščic",
       "moved-by": "Premaknil {player}",
       "placed-by": "Položil {player}",
       "removed-with": "{source}, igralec {player}",

@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13-ai",
+  "@version": "0.15.14-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "Onderweg niets opgegeten",
       "eaten-by": "Opgegeten door: {figure}",
       "exchanged-reason": "Elke speler heeft zijn eigen meeple terug",
+      "gold-adjacent": "Gelegd op een tegel naast de goudmijn",
+      "gold-from-tiles": "Van 0 tegels | Van 1 tegel | Van {count} tegels",
       "moved-by": "Verplaatst door {player}",
       "placed-by": "Gelegd door {player}",
       "removed-with": "{source}, door {player}",

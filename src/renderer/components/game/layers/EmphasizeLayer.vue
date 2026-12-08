@@ -309,6 +309,27 @@
         stroke-opacity="0.4"
       />
     </g>
+    <!-- gold pieces the history draws back where they lay (taken by a scoring since, or the piece a
+         gold mine placed), over the dimming — drawn as TokenLayer draws gold: the piece and how
+         many (the count is left out when unknown) -->
+    <g v-if="(emphasis.golds || []).length" :transform="globalTransform" class="event-golds">
+      <g
+        v-for="(g, idx) in emphasis.golds"
+        :key="'gold-' + idx"
+        :transform="transformPosition(g.position) + ' ' + upright(750, 92.5)"
+      >
+        <rect x="500" width="500" height="185" fill="black" fill-opacity="0.4" />
+        <image x="510" :href="GOLD_IMAGE" height="185" />
+        <text
+          v-if="g.count"
+          x="875" y="145"
+          fill="white"
+          :style="{ 'font-size': '154px', 'font-weight': 500 }"
+        >
+          {{ g.count }}
+        </text>
+      </g>
+    </g>
     <!-- the names of the lit City of Carcassonne districts -->
     <g v-if="districtSpots.length" :transform="globalTransform">
       <CocDistrictLabels :pointers="districtSpots" />
@@ -336,6 +357,8 @@ const LITTLE_BUILDINGS = {
 const TOKENS_SVG = require('~/assets/tokens.svg')
 
 // tokens the history can draw back (emphasis.tokens), sized as on the board (TokenLayer)
+const GOLD_IMAGE = require('~/assets/figures/gold.png')
+
 const TOKEN_ART = {
   CURD_CHEESE: { src: require('~/assets/figures/curd_cheese.svg'), w: 240, h: 300 }
 }
@@ -361,6 +384,7 @@ export default {
     // lit margin around it
     return {
       BASE_SIZE,
+      GOLD_IMAGE,
       FRAME_3X3: [lo, lo, hi, lo, hi, hi, lo, hi].join(' '),
       TUNNEL_RADIUS: 240,
       NOTE_SRC,

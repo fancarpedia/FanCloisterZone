@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.13",
+  "@version": "0.15.14-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -566,6 +566,8 @@
       "dragon-ate-nothing": "Nimic mâncat pe drum",
       "eaten-by": "Mâncat de {figure}",
       "exchanged-reason": "Fiecare jucător și-a luat propriul meeple înapoi",
+      "gold-adjacent": "Plasat pe un cartonaș lângă mina de aur",
+      "gold-from-tiles": "Din 0 cartonașe | Din 1 cartonaș | Din {count} cartonașe | Din {count} de cartonașe",
       "moved-by": "Mutat de {player}",
       "placed-by": "Plasat de {player}",
       "removed-with": "{source}, de {player}",

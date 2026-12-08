@@ -72,6 +72,8 @@ export default {
       const panel = { kind, token: this.ev.token, to: this.ev.to, tokenPlayer: this.player }
       if (this.ev.cause) {
         panel.cause = this.ev.cause
+        // the gold mine's second piece, on a neighbouring tile: said on an extra line
+        if (this.isAdjacentGold()) panel.noteKey = 'game.placement.gold-adjacent'
       } else {
         Object.assign(panel, { player: this.player, byPlayer: true, byKey: 'game.placement.placed-by' })
       }
@@ -101,6 +103,8 @@ export default {
         emphasis = {
           type: 'tile',
           position: this.ev.to,
+          // the gold piece placed here, drawn where it lay (it may have been taken since)
+          ...(this.ev.token === 'GOLD' ? { golds: [{ position: this.ev.to, count: 1 }] } : {}),
           // a little building stands in the middle of its tile and may overhang it: opened in its
           // own silhouette with a lit margin, as a Bards note (a tile holds one building at most)
           littleBuildings: this.ev.token.startsWith('LB_')
@@ -117,6 +121,13 @@ export default {
           emphasis: withCause(emphasis, this.ev.cause)
         }
       })
+    },
+
+    // a gold piece placed on another tile than the gold mine that caused it (its neighbour)
+    isAdjacentGold () {
+      const { token, to, cause } = this.ev
+      if (token !== 'GOLD' || !Array.isArray(to) || !cause || cause.type !== 'tile-placed' || !cause.position) return false
+      return cause.position[0] !== to[0] || cause.position[1] !== to[1]
     },
 
     // { type: 'feature', places: [the token's own segment] } for a token on a feature pointer, or null
