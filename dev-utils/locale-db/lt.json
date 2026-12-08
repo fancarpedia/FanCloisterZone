@@ -349,6 +349,11 @@
     "value": "Karkasono bardai",
     "source": "manual"
   },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Padėjus kortelę su liutnia, galite padėti natą ant kelio, miesto ar lauko. Užbaigtas objektas gauna premiją už savo natą; neužbaigtas objektas su nata negauna taškų.",
+    "source": "ai-claude"
+  },
   "expansion.fish-huts": {
     "en": "Fish Huts",
     "value": "Žvejų trobelės",

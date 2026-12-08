@@ -159,6 +159,11 @@
     "value": "Barzii din Carcassonne",
     "source": "manual"
   },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Plasarea unui cartonaș cu lăută îți permite să pui o notă pe un drum, un oraș sau un câmp. Un teritoriu finalizat aduce un bonus pentru nota sa; unul nefinalizat cu notă nu aduce niciun punct.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Colibe pescărești",

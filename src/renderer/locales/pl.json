@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.18-ai",
+  "@version": "0.15.19-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -203,6 +203,7 @@
     "action-tiles": "Płytki akcji",
     "action-tiles-description": "Osiem płytek pełnych elementów z oficjalnych rozszerzeń: maszyny latające, magiczne ścieżki, smoki, mag i wiedźma, wieże, wzgórza, winiarnie, bazar i karczmy.",
     "bards-of-carcassonne": "Bardowie z Carcassonne",
+    "bards-of-carcassonne-description": "Położenie płytki z lutnią pozwala położyć nutę na drodze, w mieście lub na polu. Ukończony obszar otrzymuje premię za swoją nutę; nieukończony z nutą nie daje punktów.",
     "basic": "Gra podstawowa",
     "besiegers": "Oblężnicy",
     "black-tower": "Czarna Wieża",

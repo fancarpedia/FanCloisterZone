@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.18-ai",
+  "@version": "0.15.19-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -203,6 +203,7 @@
     "action-tiles": "Peces d'acció",
     "action-tiles-description": "Vuit peces plenes d'elements d'expansions oficials: màquines voladores, portals màgics, dracs, mag i bruixa, torres, turons, vinyes, un basar i fondes.",
     "bards-of-carcassonne": "Bards de Carcassona",
+    "bards-of-carcassonne-description": "Col·locar una peça de llaüt us permet posar una nota en un camí, una ciutat o un camp. Un element completat puntua una bonificació per la seva nota; un d'incomplet amb nota no puntua res.",
     "basic": "Joc base",
     "besiegers": "Els càtars",
     "black-tower": "Torre negra",

@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.18",
+  "@version": "0.15.19",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -203,6 +203,7 @@
     "action-tiles": "Action tiles",
     "action-tiles-description": "Eight tiles packed with official expansion features: flying machines, magic portals, dragons, mage and witch, towers, hills, vineyards, a bazaar and inns.",
     "bards-of-carcassonne": "Bards of Carcassonne",
+    "bards-of-carcassonne-description": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
     "basic": "Base game",
     "besiegers": "The Besiegers",
     "black-tower": "Black Tower",

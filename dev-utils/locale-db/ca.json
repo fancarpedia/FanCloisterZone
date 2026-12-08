@@ -214,6 +214,11 @@
     "value": "Bards de Carcassona",
     "source": "manual"
   },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Col·locar una peça de llaüt us permet posar una nota en un camí, una ciutat o un camp. Un element completat puntua una bonificació per la seva nota; un d'incomplet amb nota no puntua res.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Cabanes de peixaters",

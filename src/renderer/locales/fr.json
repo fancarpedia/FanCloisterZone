@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.18-ai",
+  "@version": "0.15.19-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -203,6 +203,7 @@
     "action-tiles": "Tuiles Action",
     "action-tiles-description": "Huit tuiles pleines d'éléments des extensions officielles : ornithoptères, portails magiques, dragons, mage et sorcière, tours, collines, vignobles, bazar et auberges.",
     "bards-of-carcassonne": "Les Bardes de Carcassonne",
+    "bards-of-carcassonne-description": "Poser une tuile luth vous permet de placer une note sur une route, une ville ou un pré. Un élément achevé rapporte un bonus pour sa note ; un élément inachevé avec une note ne rapporte rien.",
     "basic": "Jeu de base",
     "besiegers": "Les Assiégeants",
     "black-tower": "La Tour Noire",

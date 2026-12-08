@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.18-ai",
+  "@version": "0.15.19-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -203,6 +203,7 @@
     "action-tiles": "Actietegels",
     "action-tiles-description": "Acht tegels vol elementen uit officiële uitbreidingen: vliegtuigen, magische poorten, draken, tovenaar en heks, torens, heuvels, wijngaarden, een bazaar en herbergen.",
     "bards-of-carcassonne": "Barden van Carcassonne",
+    "bards-of-carcassonne-description": "Met een luittegel zet je een noot op een weg, stad of weide. Een voltooid gebied scoort een bonus voor zijn noot; een onvoltooid gebied met een noot scoort niets.",
     "basic": "Basisspel",
     "besiegers": "De Belegeraars",
     "black-tower": "Zwarte toren",

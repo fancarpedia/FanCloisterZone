@@ -294,6 +294,11 @@
     "value": "Bardi z Carcassonne",
     "source": "manual"
   },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Umístění kartičky s loutnou vám umožní položit notu na cestu, město nebo louku. Dokončený prvek získá za svou notu bonus; nedokončený prvek s notou nezíská nic.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Fish Huts",

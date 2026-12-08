@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.18-ai",
+  "@version": "0.15.19-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -203,6 +203,7 @@
     "action-tiles": "Veiksmo kortelės",
     "action-tiles-description": "Aštuonios kortelės su oficialių plėtinių objektais: skraidančios mašinos, magiški portalai, drakonai, burtininkas ir ragana, bokštai, kalvos, vynuogynai, turgus, užeigos.",
     "bards-of-carcassonne": "Karkasono bardai",
+    "bards-of-carcassonne-description": "Padėjus kortelę su liutnia, galite padėti natą ant kelio, miesto ar lauko. Užbaigtas objektas gauna premiją už savo natą; neužbaigtas objektas su nata negauna taškų.",
     "basic": "Pagrindinis žaidimas",
     "besiegers": "Apgultis",
     "black-tower": "Juodasis Bokštas",

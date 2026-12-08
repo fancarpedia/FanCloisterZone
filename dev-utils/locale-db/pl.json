@@ -309,6 +309,11 @@
     "value": "Bardowie z Carcassonne",
     "source": "manual"
   },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Położenie płytki z lutnią pozwala położyć nutę na drodze, w mieście lub na polu. Ukończony obszar otrzymuje premię za swoją nutę; nieukończony z nutą nie daje punktów.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Haty Rybackie",

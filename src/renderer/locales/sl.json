@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.18-ai",
+  "@version": "0.15.19-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -203,6 +203,7 @@
     "action-tiles": "Akcijske ploščice",
     "action-tiles-description": "Osem ploščic, polnih elementov uradnih razširitev: leteči stroji, čarobni portali, zmaji, čarovnik in čarovnica, stolpi, hribi, vinogradi, bazar in gostilne.",
     "bards-of-carcassonne": "Bardi iz Carcassonna",
+    "bards-of-carcassonne-description": "Postavitev ploščice z lutnjo ti omogoča, da postaviš noto na cesto, mesto ali polje. Dokončano območje prinese bonus za svojo noto; nedokončano z noto ne prinese točk.",
     "basic": "Osnovna igra",
     "besiegers": "Oblegovalci",
     "black-tower": "Črni stolp",

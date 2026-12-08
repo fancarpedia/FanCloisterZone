@@ -214,6 +214,11 @@
     "value": "Les Bardes de Carcassonne",
     "source": "manual"
   },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Poser une tuile luth vous permet de placer une note sur une route, une ville ou un pré. Un élément achevé rapporte un bonus pour sa note ; un élément inachevé avec une note ne rapporte rien.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Cabanes de pêche",

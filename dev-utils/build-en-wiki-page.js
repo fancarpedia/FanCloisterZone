@@ -164,7 +164,7 @@ const main = async () => {
   // no newline after the last line, as the wiki stores it
   fs.writeFileSync(outPath, out.join(nl))
   console.log(`@version ${live ? live[1] : '?'} -> ${newVersion} (en.json too)`)
-  console.log(`written: ${path.relative(ROOT, outPath)}`)
+  console.log(`written: ${path.resolve(outPath)}`)
   console.log(JSON.stringify({ added, changed, removed }, null, 1))
 }
 

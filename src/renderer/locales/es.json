@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.18-ai",
+  "@version": "0.15.19-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -203,6 +203,7 @@
     "action-tiles": "Losetas de acción",
     "action-tiles-description": "Ocho losetas llenas de elementos de expansiones oficiales: máquinas voladoras, portales mágicos, dragones, mago y bruja, torres, colinas, viñedos, un bazar y posadas.",
     "bards-of-carcassonne": "Bardos de Carcassonne",
+    "bards-of-carcassonne-description": "Colocar una loseta con laúd te permite poner una nota en un camino, ciudad o campo. Un elemento completado puntúa una bonificación por su nota; uno sin completar con nota no puntúa nada.",
     "basic": "Juego base",
     "besiegers": "El Asedio",
     "black-tower": "Torre Negra",

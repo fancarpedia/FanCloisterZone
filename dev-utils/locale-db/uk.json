@@ -859,6 +859,11 @@
     "value": "Барди Каркассона",
     "source": "manual"
   },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Виклавши плитку з лютнею, ви можете розмістити ноту на дорозі, у місті чи на полі. Завершений об’єкт приносить бонус за свою ноту, а незавершений об’єкт із нотою не приносить очок.",
+    "source": "ai-claude"
+  },
   "expansion.basic": {
     "en": "Base game",
     "value": "Базова гра",

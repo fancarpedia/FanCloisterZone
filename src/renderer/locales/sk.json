@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.18-ai",
+  "@version": "0.15.19-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -203,6 +203,7 @@
     "action-tiles": "Akčné kartičky",
     "action-tiles-description": "Osem kartičiek plných prvkov oficiálnych rozšírení: lietacie stroje, tajné chodby, draky, mág a čarodejnica, veže, kopce, vinice, bazár a hostince.",
     "bards-of-carcassonne": "Bardi z Carcassonne",
+    "bards-of-carcassonne-description": "Priložením kartičky s lutnou môžete umiestniť notu na cestu, mesto alebo lúku. Dokončené územie s notou získa bonus; nedokončené územie s notou nezíska nič.",
     "basic": "Základná hra",
     "besiegers": "Obliehanie",
     "black-tower": "Čierna veža",

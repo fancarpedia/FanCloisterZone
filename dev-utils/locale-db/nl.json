@@ -309,6 +309,11 @@
     "value": "Barden van Carcassonne",
     "source": "manual"
   },
+  "expansion.bards-of-carcassonne-description": {
+    "en": "Placing a lute tile lets you put a note on a road, city or field. A completed feature scores a bonus for its note; an unfinished one with a note scores nothing.",
+    "value": "Met een luittegel zet je een noot op een weg, stad of weide. Een voltooid gebied scoort een bonus voor zijn noot; een onvoltooid gebied met een noot scoort niets.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Vissershutten",
