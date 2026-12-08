@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11-ai",
+  "@version": "0.15.12-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -545,6 +545,11 @@
       "watching": "Observant"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Comprada per {player}, que ha pagat 0 punts a {bidder} | Comprada per {player}, que ha pagat 1 punt a {bidder} | Comprada per {player}, que ha pagat {points} punts a {bidder}",
+      "bazaar-bought-plural": "Comprada per {player} per 0 punts | Comprada per {player} per 1 punt | Comprada per {player} per {points} punts",
+      "bazaar-chosen-by": "Triada per {player}",
+      "bazaar-last-tile": "L'última peça, per a {player} de franc",
+      "bazaar-sold-plural": "Venuda per {player} a {bidder} per 0 punts | Venuda per {player} a {bidder} per 1 punt | Venuda per {player} a {bidder} per {points} punts",
       "converted-by": "Convertit per {player}",
       "deployed-by": "Col·locat per {player}",
       "deployed-through-portal-by": "Col·locat a través del portal màgic per {player}",

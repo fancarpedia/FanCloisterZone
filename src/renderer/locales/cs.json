@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11-ai",
+  "@version": "0.15.12-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -545,6 +545,11 @@
       "watching": "Sledují"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Koupil {player}, zaplatil hráči {bidder} 0 bodů | Koupil {player}, zaplatil hráči {bidder} 1 bod | Koupil {player}, zaplatil hráči {bidder} {points} body | Koupil {player}, zaplatil hráči {bidder} {points} bodů",
+      "bazaar-bought-plural": "Koupil {player} za 0 bodů | Koupil {player} za 1 bod | Koupil {player} za {points} body | Koupil {player} za {points} bodů",
+      "bazaar-chosen-by": "Vybral {player}",
+      "bazaar-last-tile": "Poslední kartička, zdarma pro {player}",
+      "bazaar-sold-plural": "Prodal {player} hráči {bidder} za 0 bodů | Prodal {player} hráči {bidder} za 1 bod | Prodal {player} hráči {bidder} za {points} body | Prodal {player} hráči {bidder} za {points} bodů",
       "converted-by": "Přeměnil hráč {player}",
       "deployed-by": "Umístil hráč {player}",
       "deployed-through-portal-by": "Umístil hráč {player} přes Tajnou chodbu",

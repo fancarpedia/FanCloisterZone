@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11-ai",
+  "@version": "0.15.12-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -545,6 +545,11 @@
       "watching": "Observando"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Comprada por {player}, que pagó a {bidder} 0 puntos | Comprada por {player}, que pagó a {bidder} 1 punto | Comprada por {player}, que pagó a {bidder} {points} puntos",
+      "bazaar-bought-plural": "Comprada por {player} por 0 puntos | Comprada por {player} por 1 punto | Comprada por {player} por {points} puntos",
+      "bazaar-chosen-by": "Elegida por {player}",
+      "bazaar-last-tile": "La última loseta, para {player} gratis",
+      "bazaar-sold-plural": "Vendida por {player} a {bidder} por 0 puntos | Vendida por {player} a {bidder} por 1 punto | Vendida por {player} a {bidder} por {points} puntos",
       "converted-by": "Convertido por {player}",
       "deployed-by": "Colocado por {player}",
       "deployed-through-portal-by": "Colocado a través del portal mágico por {player}",

@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11-ai",
+  "@version": "0.15.12-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -545,6 +545,11 @@
       "watching": "Sledujú"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Kúpil {player}, ktorý zaplatil {bidder} 0 bodov | Kúpil {player}, ktorý zaplatil {bidder} 1 bod | Kúpil {player}, ktorý zaplatil {bidder} {points} body | Kúpil {player}, ktorý zaplatil {bidder} {points} bodov",
+      "bazaar-bought-plural": "Kúpil {player} za 0 bodov | Kúpil {player} za 1 bod | Kúpil {player} za {points} body | Kúpil {player} za {points} bodov",
+      "bazaar-chosen-by": "Vybral {player}",
+      "bazaar-last-tile": "Posledná kartička, zadarmo pre {player}",
+      "bazaar-sold-plural": "Predal {player} hráčovi {bidder} za 0 bodov | Predal {player} hráčovi {bidder} za 1 bod | Predal {player} hráčovi {bidder} za {points} body | Predal {player} hráčovi {bidder} za {points} bodov",
       "converted-by": "Premenil hráč {player}",
       "deployed-by": "Umiestnil hráč {player}",
       "deployed-through-portal-by": "Umiestnil hráč {player} cez Tajnú chodbu",

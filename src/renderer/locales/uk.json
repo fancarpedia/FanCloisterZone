@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11-ai",
+  "@version": "0.15.12-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -545,6 +545,11 @@
       "watching": "Спостерігають"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Купив {player}, заплативши {bidder} 0 очок | Купив {player}, заплативши {bidder} {points} очко | Купив {player}, заплативши {bidder} {points} очка | Купив {player}, заплативши {bidder} {points} очок",
+      "bazaar-bought-plural": "Купив {player} за 0 очок | Купив {player} за {points} очко | Купив {player} за {points} очка | Купив {player} за {points} очок",
+      "bazaar-chosen-by": "Вибрав {player}",
+      "bazaar-last-tile": "Остання плитка, залишена {player} безплатно",
+      "bazaar-sold-plural": "Продав {player} гравцю {bidder} за 0 очок | Продав {player} гравцю {bidder} за {points} очко | Продав {player} гравцю {bidder} за {points} очка | Продав {player} гравцю {bidder} за {points} очок",
       "converted-by": "Перетворив {player}",
       "deployed-by": "Розмістив {player}",
       "deployed-through-portal-by": "Розмістив {player} через магічний портал",

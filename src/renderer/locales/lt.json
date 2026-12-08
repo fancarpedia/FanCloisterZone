@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11-ai",
+  "@version": "0.15.12-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -545,6 +545,11 @@
       "watching": "Stebi"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Nupirko {player} ir sumokėjo žaidėjui {bidder} 0 taškų | Nupirko {player} ir sumokėjo žaidėjui {bidder} {points} tašką | Nupirko {player} ir sumokėjo žaidėjui {bidder} {points} taškus | Nupirko {player} ir sumokėjo žaidėjui {bidder} {points} taškų",
+      "bazaar-bought-plural": "Nupirko {player} už 0 taškų | Nupirko {player} už {points} tašką | Nupirko {player} už {points} taškus | Nupirko {player} už {points} taškų",
+      "bazaar-chosen-by": "Pasirinko {player}",
+      "bazaar-last-tile": "Paskutinė kortelė, nemokamai palikta žaidėjui {player}",
+      "bazaar-sold-plural": "Pardavė {player} žaidėjui {bidder} už 0 taškų | Pardavė {player} žaidėjui {bidder} už {points} tašką | Pardavė {player} žaidėjui {bidder} už {points} taškus | Pardavė {player} žaidėjui {bidder} už {points} taškų",
       "converted-by": "Pavertė {player}",
       "deployed-by": "Padėjo {player}",
       "deployed-through-portal-by": "Padėjo {player} per magiškąjį portalą",

@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11-ai",
+  "@version": "0.15.12-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -545,6 +545,11 @@
       "watching": "Opazujejo"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Kupec: {player}, plačilo za {bidder}: 0 točk | Kupec: {player}, plačilo za {bidder}: {points} točka | Kupec: {player}, plačilo za {bidder}: {points} točki | Kupec: {player}, plačilo za {bidder}: {points} točke | Kupec: {player}, plačilo za {bidder}: {points} točk",
+      "bazaar-bought-plural": "Kupec: {player}, za 0 točk | Kupec: {player}, za {points} točko | Kupec: {player}, za {points} točki | Kupec: {player}, za {points} točke | Kupec: {player}, za {points} točk",
+      "bazaar-chosen-by": "Izbira: {player}",
+      "bazaar-last-tile": "Zadnja ploščica, brezplačno za {player}",
+      "bazaar-sold-plural": "Prodajalec: {player}, kupec: {bidder}, za 0 točk | Prodajalec: {player}, kupec: {bidder}, za {points} točko | Prodajalec: {player}, kupec: {bidder}, za {points} točki | Prodajalec: {player}, kupec: {bidder}, za {points} točke | Prodajalec: {player}, kupec: {bidder}, za {points} točk",
       "converted-by": "Spremenil {player}",
       "deployed-by": "Postavil {player}",
       "deployed-through-portal-by": "Postavil {player} skozi čarobni portal",

@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11-ai",
+  "@version": "0.15.12-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -545,6 +545,11 @@
       "watching": "Urmărește"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Cumpărat de {player}, care i-a plătit lui {bidder} 0 puncte | Cumpărat de {player}, care i-a plătit lui {bidder} 1 punct | Cumpărat de {player}, care i-a plătit lui {bidder} {points} puncte | Cumpărat de {player}, care i-a plătit lui {bidder} {points} de puncte",
+      "bazaar-bought-plural": "Cumpărat de {player} pentru 0 puncte | Cumpărat de {player} pentru 1 punct | Cumpărat de {player} pentru {points} puncte | Cumpărat de {player} pentru {points} de puncte",
+      "bazaar-chosen-by": "Ales de {player}",
+      "bazaar-last-tile": "Ultimul cartonaș, lăsat gratuit lui {player}",
+      "bazaar-sold-plural": "Vândut de {player} lui {bidder} pentru 0 puncte | Vândut de {player} lui {bidder} pentru 1 punct | Vândut de {player} lui {bidder} pentru {points} puncte | Vândut de {player} lui {bidder} pentru {points} de puncte",
       "converted-by": "Convertit de {player}",
       "deployed-by": "Depus de {player}",
       "deployed-through-portal-by": "Depus prin coridorul fermecat de {player}",

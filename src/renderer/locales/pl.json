@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11-ai",
+  "@version": "0.15.12-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -545,6 +545,11 @@
       "watching": "Obserwują"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Kupione przez {player} za 0 punktów dla {bidder} | Kupione przez {player} za 1 punkt dla {bidder} | Kupione przez {player} za {points} punkty dla {bidder} | Kupione przez {player} za {points} punktów dla {bidder}",
+      "bazaar-bought-plural": "Kupione przez {player} za 0 punktów | Kupione przez {player} za 1 punkt | Kupione przez {player} za {points} punkty | Kupione przez {player} za {points} punktów",
+      "bazaar-chosen-by": "Wybrane przez {player}",
+      "bazaar-last-tile": "Ostatnia płytka, za darmo dla {player}",
+      "bazaar-sold-plural": "Sprzedane przez {player} dla {bidder} za 0 punktów | Sprzedane przez {player} dla {bidder} za 1 punkt | Sprzedane przez {player} dla {bidder} za {points} punkty | Sprzedane przez {player} dla {bidder} za {points} punktów",
       "converted-by": "Przekształcił gracz {player}",
       "deployed-by": "Umieścił gracz {player}",
       "deployed-through-portal-by": "Umieścił gracz {player} przez Magiczną Ścieżkę",

@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11-ai",
+  "@version": "0.15.12-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -545,6 +545,11 @@
       "watching": "Kijkt mee"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Gekocht door {player}, die {bidder} 0 punten betaalde | Gekocht door {player}, die {bidder} 1 punt betaalde | Gekocht door {player}, die {bidder} {points} punten betaalde",
+      "bazaar-bought-plural": "Gekocht door {player} voor 0 punten | Gekocht door {player} voor 1 punt | Gekocht door {player} voor {points} punten",
+      "bazaar-chosen-by": "Gekozen door {player}",
+      "bazaar-last-tile": "De laatste tegel, gratis voor {player}",
+      "bazaar-sold-plural": "Verkocht door {player} aan {bidder} voor 0 punten | Verkocht door {player} aan {bidder} voor 1 punt | Verkocht door {player} aan {bidder} voor {points} punten",
       "converted-by": "Omgezet door {player}",
       "deployed-by": "Geplaatst door {player}",
       "deployed-through-portal-by": "Via de magische poort geplaatst door {player}",

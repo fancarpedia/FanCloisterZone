@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.11-ai",
+  "@version": "0.15.12-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -545,6 +545,11 @@
       "watching": "Наблюдают"
     },
     "placement": {
+      "bazaar-bought-from-plural": "Купил {player}, заплатив {bidder} 0 очков | Купил {player}, заплатив {bidder} {points} очко | Купил {player}, заплатив {bidder} {points} очка | Купил {player}, заплатив {bidder} {points} очков",
+      "bazaar-bought-plural": "Купил {player} за 0 очков | Купил {player} за {points} очко | Купил {player} за {points} очка | Купил {player} за {points} очков",
+      "bazaar-chosen-by": "Выбрал {player}",
+      "bazaar-last-tile": "Последний тайл, бесплатно достался {player}",
+      "bazaar-sold-plural": "{player} продал игроку {bidder} за 0 очков | {player} продал игроку {bidder} за {points} очко | {player} продал игроку {bidder} за {points} очка | {player} продал игроку {bidder} за {points} очков",
       "converted-by": "Преобразовал {player}",
       "deployed-by": "Разместил {player}",
       "deployed-through-portal-by": "Разместил {player} через магический портал",
