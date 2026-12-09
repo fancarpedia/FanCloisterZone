@@ -58,6 +58,11 @@ Used by:
   `ScoreFeature`). The scored road is lit. The square and the bonus roads are tinted as one joined
   shape (rule 0).
 
+- a **wind-rose bonus**: the wind rose it was measured from (the start tile's, or the last blue wind
+  rose tile placed) — a whole tile, sent as `involvedTiles` (`withInvolvedTiles`) and passed to
+  `emphasis.involvedTiles`: the tile tinted with `.involved-fill`, its border
+  (`.involved-tile-outline`, 12 wide) all outside the tile. The placed tile that scored is lit.
+
 A shape the artwork does not define is skipped on its own (`involvedPlaces`); the rest is still
 tinted.
 
