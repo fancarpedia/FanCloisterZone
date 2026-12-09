@@ -330,9 +330,16 @@ function buildWindow ({ role = 'main', hidden = false } = {}) {
       warmWin = null
       warmWinReady = false
     }
-    // Closing the lobby quits the app (and with it any remaining game windows).
+    // Closing the lobby quits the app (and with it any remaining game windows). The windows left
+    // are destroyed first: app.quit() only closes them, and a window that keeps itself open — the
+    // hidden pre-warmed game window, a close vetoed by a handler — left the app (and `yarn run dev`)
+    // running with no window on screen. Open games were confirmed in the lobby's close handler
+    // above (showCloseAllGamesDialog); the rest have nothing to lose.
     if (st && st.role === 'main') {
+      BrowserWindow.getAllWindows().forEach(w => { if (!w.isDestroyed()) w.destroy() })
       app.quit()
+      // and if anything still holds the process (it happened only sometimes), force it out
+      setTimeout(() => app.exit(0), 2000)
     } else {
       // When a game window closes, bring back the window that ran it: a window showing the Test
       // Runner (its test games open in their own windows) if there is one, else the main (lobby).
