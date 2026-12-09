@@ -130,11 +130,13 @@
       </v-row>
     </template>
 
+    <!-- the game setup and the tiles in one dialog; Close always at the bottom -->
     <v-dialog
-      v-model="tilePackOpen"
+      v-model="gameInfoOpen"
       max-width="800"
+      scrollable
     >
-      <TilePackDialog @close="tilePackOpen = false" />
+      <GameSetupDialog v-if="gameInfoOpen" :focus-tiles="tilePackOpen" @close="gameInfoOpen = false" />
     </v-dialog>
 
     <!-- dev "Pick Next Tile" (Dev menu) -->
@@ -143,13 +145,6 @@
       max-width="800"
     >
       <TilePackDialog v-if="nextTilePicker" pick-next @close="nextTilePicker = false" />
-    </v-dialog>
-
-    <v-dialog
-      v-model="showGameSetup"
-      max-width="600"
-    >
-      <GameSetupDialog @close="showGameSetup = false" />
     </v-dialog>
   </div>
 </template>
@@ -295,6 +290,21 @@ export default {
 
       set (value) {
         this.$store.commit('game/nextTilePicker', value)
+      }
+    },
+
+    // one dialog for both: the game setup (menu Game setup) and the tiles (menu Tiles, the tile
+    // pack size)
+    gameInfoOpen: {
+      get () {
+        return this.tilePackOpen || this.showGameSetup
+      },
+
+      set (value) {
+        if (!value) {
+          this.tilePackOpen = false
+          this.showGameSetup = false
+        }
       }
     },
 

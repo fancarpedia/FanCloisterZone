@@ -1,6 +1,7 @@
 <template>
-  <v-card>
-    <v-card-title class="headline">
+  <v-card :flat="embedded" :class="{ embedded }">
+    <!-- embedded (GameSetupDialog): a section of that dialog, under its title, with its Close -->
+    <v-card-title :class="embedded ? 'section-heading' : 'headline'">
       {{ pickNext ? $t('dev.pick-next-tile') : $t('game.tile-pack-dialog.tiles') }}
       <div  v-if="!options.puristTiles && started && !pickNext" class="switch-wrapper">
         <v-switch
@@ -89,7 +90,7 @@
         <TileDistributionLive :sets="sets" :rules="rules" :remaining="true" :available-only="showAvailableOnly" />
       </template>
     </v-card-text>
-    <v-card-actions>
+    <v-card-actions v-if="!embedded">
       <v-spacer />
       <v-btn
         text
@@ -116,7 +117,9 @@ export default {
 
   props: {
     // dev "Pick Next Tile": only the tiles left, picked with a click
-    pickNext: { type: Boolean, default: false }
+    pickNext: { type: Boolean, default: false },
+    // a section of GameSetupDialog: no card of its own, no Close
+    embedded: { type: Boolean, default: false }
   },
 
   data () {
@@ -148,6 +151,17 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+// a section of GameSetupDialog: no padding of its own (the dialog's body has it)
+.embedded
+  background: transparent !important
+
+  .section-heading
+    padding: 16px 0 8px
+    font-size: 18px
+
+  .v-card__text
+    padding: 0
+
 h2
   font-weight: 300
   font-size: 16px
