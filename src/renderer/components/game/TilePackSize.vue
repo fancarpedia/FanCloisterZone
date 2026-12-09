@@ -60,14 +60,15 @@ section
   +theme using ($theme)
     color: map-get($theme, 'gray-text-color')
 
-// the discarded tiles: top-right corner — the bottom row belongs to the game code
+// the discarded tiles: left, vertically centred — the bottom row belongs to the game code
 .removed-tiles
   position: absolute
   display: flex
   justify-content: center
   align-items: center
-  right: 6px
-  top: 4px
+  left: 6px
+  top: 50%
+  transform: translateY(-50%)
 
   .v-icon, span
     font-size: 24px
@@ -78,11 +79,6 @@ section
   span
     font-weight: bold
     margin-left: 4px
-
-  // the web build's burger menu takes the top-right corner: the discarded tiles go top-left
-  .with-web-menu &
-    right: auto
-    left: 6px
 
   // a tile (square) with a cross centred on it, the cross ~60% of the square at any size
   .ico-wrapper
@@ -97,13 +93,17 @@ section
       transform: translate(-50%, -50%)
       color: white !important
 
+    // the square in the red of the discarded tiles' X in the tiles dialog (TilePackDialog
+    // .discarded-mark), the cross white on it
+    .v-icon:not(.times)
+      +theme using ($theme)
+        color: map-get($theme, 'removed-color') !important
+
 @media (max-height: 768px)
   .v-icon, .size
     font-size: 28px
 
   .removed-tiles
-    top: 2px
-
     .v-icon, span
       font-size: 16px
 
