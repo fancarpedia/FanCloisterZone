@@ -6,7 +6,7 @@
       <div class="grid summary" :style="cols">
         <div />
         <!-- coop: no ranking — the whole team wins or loses together -->
-        <div v-for="p in players" :key="'rank-'+p.index" class="rank">
+        <div v-for="p in players" :key="'rank-'+p.index" class="rank span3">
           <template v-if="coop">{{ coop.lost ? '💔' : '🏆' }}</template>
           <!-- the first player whose time ran out: lost on time, placed last -->
           <template v-else-if="p.timedOut"><span :title="$t('game-setup.timer.lost-on-time')">⏱</span></template>
@@ -20,6 +20,7 @@
         <div
           v-for="p in players"
           :key="'ico-'+p.index"
+          class="span3"
           :class="colorCssClass(p.index)"
         >
           <!-- an AI player: a robot head on the meeple, as in the lobby and the slot selection -->
@@ -27,12 +28,12 @@
         </div>
 
         <div />
-        <div v-for="p in players" :key="'name-'+p.index" class="name">
+        <div v-for="p in players" :key="'name-'+p.index" class="name span3">
           {{ p.name }}
         </div>
 
         <div />
-        <div v-for="p in players" :key="'points-'+p.index" class="points" :class="colorCssClass(p.index)">
+        <div v-for="p in players" :key="'points-'+p.index" class="points span3" :class="colorCssClass(p.index)">
           <div>
             {{ p.points }}
           </div>
@@ -44,7 +45,7 @@
             <div class="header-title">{{ $t('game.feature.placed-tiles') }}</div>
           </div>
         </div>
-        <div v-for="(val, idx) in stats.tiles" :key="'tiles-'+idx" class="tiles value">
+        <div v-for="(val, idx) in stats.tiles" :key="'tiles-'+idx" class="tiles value span3">
           {{ val }}
         </div>
 
@@ -60,7 +61,7 @@
           <div
             v-for="(t, idx) in overTime"
             :key="'time-'+idx"
-            class="time-left value over"
+            class="time-left value over span3"
             :title="t ? (t.lost ? $t('game-setup.timer.lost-on-time') : (t.order ? $t('game-setup.timer.ran-out-order', { order: t.order }) : null)) : null"
           >
             <template v-if="t">
@@ -68,6 +69,15 @@
               {{ t.text }}
             </template>
           </div>
+        </template>
+
+        <!-- every player has three columns: points scored during the game, the total, and in the
+             final scoring -->
+        <div />
+        <template v-for="p in players">
+          <div :key="'during-h-'+p.index" class="part-header during">{{ $t('game.scoring.during-game') }}</div>
+          <div :key="'total-h-'+p.index" class="part-header total">{{ $t('game.scoring.total') }}</div>
+          <div :key="'final-h-'+p.index" class="part-header final">{{ $t('game.scoring.final-scoring') }}</div>
         </template>
       </div>
 
@@ -85,11 +95,11 @@
           </div>
         </div>
         <div
-          v-for="(val, idx) in stats.points[cat.name]"
-          :key="cat.name + '-' + idx"
-          class="value"
+          v-for="(c, i) in parts(cat.points, cat.final)"
+          :key="cat.name + '-' + i"
+          :class="['value', c.cls]"
         >
-          {{ val }}
+          {{ c.text }}
         </div>
 
         <template v-for="item in cat.items">
@@ -104,11 +114,11 @@
             </div>
           </div>
           <div
-            v-for="(val, idx) in item.points"
-            :key="cat.name + '-' + item.name + '-' + idx"
-            class="value item-value"
+            v-for="(c, i) in parts(item.points, item.final)"
+            :key="cat.name + '-' + item.name + '-' + i"
+            :class="['value', 'item-value', c.cls]"
           >
-            {{ val }}
+            {{ c.text }}
           </div>
         </template>
       </div>
@@ -131,11 +141,11 @@
             </div>
           </div>
           <div
-            v-for="(val, idx) in group.points"
-            :key="'shared-' + group.name + '-' + idx"
-            class="value"
+            v-for="(c, i) in parts(group.points, group.final)"
+            :key="'shared-' + group.name + '-' + i"
+            :class="['value', c.cls]"
           >
-            {{ val }}
+            {{ c.text }}
           </div>
 
           <template v-for="row in group.rows">
@@ -148,11 +158,11 @@
               </div>
             </div>
             <div
-              v-for="(val, idx) in row.points"
-              :key="'shared-' + group.name + '-' + row.category + '-' + idx"
-              class="value item-value"
+              v-for="(c, i) in parts(row.points, row.final)"
+              :key="'shared-' + group.name + '-' + row.category + '-' + i"
+              :class="['value', 'item-value', c.cls]"
             >
-              {{ val }}
+              {{ c.text }}
             </div>
           </template>
         </div>
@@ -295,10 +305,91 @@ export default {
     },
 
     cols () {
-      return `grid-template-columns: 60px repeat(${this.players.length}, 1fr)`
+      // three columns per player: during the game, total, final scoring — the total only as wide as
+      // it needs, the parts beside it pushed close to it (see .during / .final)
+      return `grid-template-columns: 60px repeat(${this.players.length}, minmax(0, 1fr) auto minmax(0, 1fr))`
     },
 
+    // the points of the whole game, and in `final` the same of the final scoring only (the
+    // history's finalScoring part) — what was scored during the game is the difference
     stats () {
+      return { ...this.collectStats(false), final: this.collectStats(true) }
+    },
+
+    // visible categories (always-shown + scored optional ones), each with its ordered,
+    // non-zero item breakdown rows
+    categories () {
+      const s = this.stats
+      const zero = () => (new Array(this.players.length)).fill(0)
+      return CATEGORIES
+        // Keep Building (coop) is played without field scoring — never show the fields row
+        .filter(c => !(this.coop && c.name === 'field'))
+        .filter(c => c.always || s.points[c.name].some(p => p))
+        .map(c => {
+          const items = Object.entries(s.items[c.name] || {})
+            .filter(([, pts]) => pts.some(p => p))
+            .map(([name, points]) => ({ name, points, final: (s.final.items[c.name] || {})[name] || zero() }))
+          return {
+            name: c.name,
+            title: c.title,
+            points: s.points[c.name],
+            final: s.final.points[c.name],
+            // a single breakdown row usually just duplicates the category total, so the
+            // breakdown shows only with 2+ items — except `explode` categories (castle,
+            // watchtower, fairy, flowers, courier), whose sub-rows carry extra meaning
+            // (which feature/source scored) and are always shown
+            items: (c.explode || items.length > 1) ? items : []
+          }
+        })
+    },
+
+    // the shared mechanics that scored for anybody: the total per player and a row per feature
+    // they scored in (CATEGORIES order, anything else after it)
+    sharedGroups () {
+      const shared = this.stats.shared
+      const finalShared = this.stats.final.shared
+      const zero = () => (new Array(this.players.length)).fill(0)
+      const sum = (rows, key) => this.players.map((p, idx) => rows.reduce((s, r) => s + r[key][idx], 0))
+      const order = cat => {
+        const i = CATEGORIES.findIndex(c => c.name === cat)
+        return i < 0 ? CATEGORIES.length : i
+      }
+      return SHARED_MECHANICS
+        .filter(g => shared[g.name])
+        .map(g => {
+          const rows = Object.entries(shared[g.name])
+            .filter(([, pts]) => pts.some(p => p))
+            .sort(([a], [b]) => order(a) - order(b) || a.localeCompare(b))
+            .map(([category, points]) => ({ category, points, final: (finalShared[g.name] || {})[category] || zero() }))
+          return { name: g.name, title: g.title, element: g.element, points: sum(rows, 'points'), final: sum(rows, 'final'), rows }
+        })
+        .filter(g => g.rows.length)
+    }
+  },
+
+  mounted () {
+    const computeWidth = () => {
+      const { width: parentWidth } = this.$parent.$el.getBoundingClientRect()
+      const asideWidth = parseInt(getComputedStyle(document.body).getPropertyValue('--aside-width-plus-gap'), 10)
+      const maxWidth = parentWidth - asideWidth - 40 // 40px for padding
+      const width = 60 + this.players.length * 240
+      this.width = Math.min(maxWidth, width)
+    }
+    computeWidth()
+
+    this.resizeObserver = new ResizeObserver(debounce(entries => {
+      computeWidth()
+    }), 1000)
+    this.resizeObserver.observe(this.$parent.$el)
+  },
+
+  beforeDestroy () {
+    this.resizeObserver.disconnect()
+  },
+
+  methods: {
+    // the stats of the game's history; `finalOnly`: of its final scoring only
+    collectStats (finalOnly) {
       const stats = {
         clock: (new Array(this.players.length)).fill('0:00'),
         tiles: (new Array(this.players.length)).fill(0),
@@ -368,6 +459,7 @@ export default {
         return null
       }
       this.history.forEach(h => {
+        if (finalOnly && !h.finalScoring) return
         h.events.forEach(ev => {
           if (ev.type === 'tile-placed') {
             const idx = this.players.findIndex(p => p.index === h.player)
@@ -415,77 +507,24 @@ export default {
           }
         })
       })
-      // console.log(stats)
       return stats
     },
 
-    // visible categories (always-shown + scored optional ones), each with its ordered,
-    // non-zero item breakdown rows
-    categories () {
-      const s = this.stats
-      return CATEGORIES
-        // Keep Building (coop) is played without field scoring — never show the fields row
-        .filter(c => !(this.coop && c.name === 'field'))
-        .filter(c => c.always || s.points[c.name].some(p => p))
-        .map(c => {
-          const items = Object.entries(s.items[c.name] || {})
-            .filter(([, pts]) => pts.some(p => p))
-            .map(([name, points]) => ({ name, points }))
-          return {
-            name: c.name,
-            title: c.title,
-            // a single breakdown row usually just duplicates the category total, so the
-            // breakdown shows only with 2+ items — except `explode` categories (castle,
-            // watchtower, fairy, flowers, courier), whose sub-rows carry extra meaning
-            // (which feature/source scored) and are always shown
-            items: (c.explode || items.length > 1) ? items : []
-          }
-        })
+    // the three cells of every player for a row: during the game (all − final), the total, final
+    // scoring; a part with no points shown as a dash
+    parts (points, final) {
+      const cells = []
+      ;(points || []).forEach((val, idx) => {
+        const fin = final ? final[idx] : 0
+        const during = val - fin
+        cells.push({ text: during || '–', cls: during ? 'during' : 'during none' })
+        // the total as it always was: the number, 0 included
+        cells.push({ text: val, cls: 'total' })
+        cells.push({ text: fin || '–', cls: fin ? 'final' : 'final none' })
+      })
+      return cells
     },
 
-    // the shared mechanics that scored for anybody: the total per player and a row per feature
-    // they scored in (CATEGORIES order, anything else after it)
-    sharedGroups () {
-      const shared = this.stats.shared
-      const order = cat => {
-        const i = CATEGORIES.findIndex(c => c.name === cat)
-        return i < 0 ? CATEGORIES.length : i
-      }
-      return SHARED_MECHANICS
-        .filter(g => shared[g.name])
-        .map(g => {
-          const rows = Object.entries(shared[g.name])
-            .filter(([, pts]) => pts.some(p => p))
-            .sort(([a], [b]) => order(a) - order(b) || a.localeCompare(b))
-            .map(([category, points]) => ({ category, points }))
-          const points = this.players.map((p, idx) => rows.reduce((sum, r) => sum + r.points[idx], 0))
-          return { name: g.name, title: g.title, element: g.element, points, rows }
-        })
-        .filter(g => g.rows.length)
-    }
-  },
-
-  mounted () {
-    const computeWidth = () => {
-      const { width: parentWidth } = this.$parent.$el.getBoundingClientRect()
-      const asideWidth = parseInt(getComputedStyle(document.body).getPropertyValue('--aside-width-plus-gap'), 10)
-      const maxWidth = parentWidth - asideWidth - 40 // 40px for padding
-      const width = 60 + this.players.length * 200
-      this.width = Math.min(maxWidth, width)
-    }
-    computeWidth()
-
-    this.resizeObserver = new ResizeObserver(debounce(entries => {
-      computeWidth()
-    }), 1000)
-    this.resizeObserver.observe(this.$parent.$el)
-  },
-
-  beforeDestroy () {
-    this.resizeObserver.disconnect()
-  },
-
-  methods: {
     // ScoringIcon name for a breakdown row, or null to fall back to ExpressionItem
     // a stats row backed by a game element with its own figure icon (obelisk, windmill, …)
     elementIcon (name) {
@@ -627,6 +666,41 @@ export default {
     +theme using ($theme)
       color: map-get($theme, 'gray-text-color')
       border-top: 1px solid map-get($theme, 'line-color')
+
+  // a player's three columns spanned by the summary cells (rank, meeple, name, points, tiles)
+  .span3
+    grid-column: span 3
+
+  .part-header
+    font-size: 10px
+    line-height: 1.1
+    text-align: center
+
+    +theme using ($theme)
+      color: map-get($theme, 'gray-text-color')
+
+  // the total between the two parts: the main number, the parts beside it smaller
+  .value.during, .value.final
+    font-size: 0.6em
+
+  // the parts right next to the total: during the game to its left, final scoring to its right
+  .value.during, .part-header.during
+    justify-self: end
+    text-align: right
+
+  .value.final, .part-header.final
+    justify-self: start
+    text-align: left
+
+  .value.total, .part-header.total
+    padding: 0 14px
+
+  .part-header.total
+    font-weight: 600
+
+  // a dash for no points, faded
+  .value.none
+    opacity: 0.3
 
   // a category that has a sub-feature breakdown is boxed together as one group
   // (neutral tint works in both light and dark themes)
