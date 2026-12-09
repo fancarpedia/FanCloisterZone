@@ -136,6 +136,18 @@ const REPLIES = {
   'confirm-leave-game': () =>
     window.confirm('The game is not finished. Leave anyway?'),
 
+  // three answers in the desktop app; the browser asks only "propose?" (OK) — Cancel leaves without
+  // (without `propose` — an older app in the game — OK leaves, Cancel stays)
+  'confirm-leave-timed-game': (texts = {}) => texts.propose
+    ? (window.confirm([texts.message, texts.detail, texts.propose + '?'].filter(Boolean).join('\n\n')) ? 'propose' : 'leave')
+    : (window.confirm([texts.message, texts.detail, texts.leave + '?'].filter(Boolean).join('\n\n')) ? 'leave' : 'cancel'),
+
+  'confirm-propose-turn-based': (texts = {}) =>
+    window.confirm([texts.message, texts.detail].filter(Boolean).join('\n\n') || 'Propose to play the rest of the game without the time limit?'),
+
+  'confirm-resign-game': (texts = {}) =>
+    window.confirm(texts.message || 'Do you really want to resign?'),
+
   'confirm-online-games-dialog': (texts = {}) =>
     // main returns { response } where 0 = confirm
     ({ response: window.confirm(texts.message || 'Switching the online server will close all open online games. Continue?') ? 0 : 1 }),
