@@ -16,6 +16,7 @@ import Location from '@/models/Location'
 import { randomId } from '@/utils/random'
 import { getAppVersion } from '@/utils/version'
 import { isSameFeature, generateSaveContent } from '@/utils/gameUtils'
+import { orderWithNextTile, orderWithoutQueued } from '@/utils/draw-order'
 import { verifyScenario, describeActionItem, rejectionText, describePrisoners, describeMeeplePointers } from '@/utils/testing'
 import { ransomStatusOf, capturedOf } from '@/utils/ransom'
 import { getDefaultRules } from '@/models/rules'
@@ -291,6 +292,8 @@ export const state = () => ({
   gameMessages: null,
   // dev "Step Back to Tile Placement in Save": the action panel lists the placed tiles to pick from
   stepBackPicker: false,
+  // dev "Pick Next Tile": the tile pack dialog lists the tiles left to pick the next one from
+  nextTilePicker: false,
   gameAnnotations: {},
   testScenario: null,
   testScenarioResult: null,
@@ -301,6 +304,10 @@ export const state = () => ({
 export const mutations = {
   stepBackPicker (state, value) {
     state.stepBackPicker = !!value
+  },
+
+  nextTilePicker (state, value) {
+    state.nextTilePicker = !!value
   },
 
   clear (state) {
@@ -341,6 +348,7 @@ export const mutations = {
     state.initialRandom = null
     state.gameMessages = null
     state.stepBackPicker = false
+    state.nextTilePicker = false
     state.gameAnnotations = {}
     state.testScenario = null
     state.testScenarioResult = null
@@ -826,6 +834,37 @@ export const actions = {
     }
     await dispatch('close', { redirect: false })
     return dispatch('load', { saved: content, forceLocal: online })
+  },
+
+  // Dev: reopen the current game, as it stands (the whole history), with a new predefined draw
+  // order (gameAnnotations.drawOrder, utils/draw-order.js) — the other annotations kept. Opened the
+  // same way as stepBack (an online game as a local copy in its own window).
+  async reopenWithDrawOrder ({ state, commit, dispatch, rootState }, drawOrder) {
+    commit('nextTilePicker', false)
+    if (!state.id || !state.gameMessages) return
+    const online = rootState.networking.connectionType === 'online'
+    const content = generateSaveContent(state, false)
+    content.gameAnnotations = { ...(state.gameAnnotations || {}), drawOrder: [...drawOrder] }
+    const last = content.replay[content.replay.length - 1]
+    content.clock = last && last.clock ? last.clock : 0
+    console.log(`%c dev %c reopen with draw order: ${drawOrder.join(' ')}`, 'color: #888', '')
+    if (online && this._vm.$windows && this._vm.$windows.openGame({ kind: 'load', payload: { saved: content, forceLocal: true } }, { force: true })) {
+      return
+    }
+    await dispatch('close', { redirect: false })
+    return dispatch('load', { saved: content, forceLocal: online })
+  },
+
+  // Dev "Pick Next Tile": the picked tile comes next (replacing a drawn tile still waiting)
+  pickNextTile ({ state, dispatch }, tileId) {
+    const { drawOrder } = state.gameAnnotations
+    return dispatch('reopenWithDrawOrder', orderWithNextTile(drawOrder, state.history, state.action, tileId))
+  },
+
+  // Dev: the predefined order box's "x": the queued tile at `index` taken out of the order
+  removeQueuedTile ({ state, dispatch }, index) {
+    const { drawOrder } = state.gameAnnotations
+    return dispatch('reopenWithDrawOrder', orderWithoutQueued(drawOrder, state.history, state.action, index))
   },
 
   async savescenario ({ state, commit, dispatch }, { endGame = false } = {}) {

@@ -484,6 +484,9 @@ export default {
     ipcRenderer.on('menu.dev-step-back-tile', () => {
       this.$store.commit('game/stepBackPicker', !this.$store.state.game.stepBackPicker)
     })
+    ipcRenderer.on('menu.dev-pick-next-tile', () => {
+      this.$store.commit('game/nextTilePicker', !this.$store.state.game.nextTilePicker)
+    })
     ipcRenderer.on('menu.test-runner', () => {
       this.$router.push('/test-runner')
     })
@@ -851,7 +854,8 @@ export default {
         'save-for-test-runner-end-game': gameRunning,
         // any running game (an online one is reloaded as a local copy)
         'dev-step-back-tile': gameRunning,
-        'dev-step-back': gameRunning
+        'dev-step-back': gameRunning,
+        'dev-pick-next-tile': gameRunning
       })
     },
 

@@ -1,8 +1,8 @@
 <template>
   <v-card>
     <v-card-title class="headline">
-      {{ $t('game.tile-pack-dialog.tiles') }}
-      <div  v-if="!options.puristTiles && started" class="switch-wrapper">
+      {{ pickNext ? $t('dev.pick-next-tile') : $t('game.tile-pack-dialog.tiles') }}
+      <div  v-if="!options.puristTiles && started && !pickNext" class="switch-wrapper">
         <v-switch
           v-model="showAvailableOnly"
           dense
@@ -12,7 +12,19 @@
       </div>
     </v-card-title>
     <v-card-text>
-      <template v-if="removedTiles && removedTiles.length">
+      <!-- dev "Pick Next Tile": the tiles left; a click reopens the game with that tile next -->
+      <template v-if="pickNext">
+        <p>{{ $t('dev.pick-next-tile-hint') }}</p>
+        <TileDistributionLive
+          class="pick-next"
+          :sets="sets"
+          :rules="rules"
+          :remaining="true"
+          :available-only="true"
+          @tile-click="id => $store.dispatch('game/pickNextTile', id)"
+        />
+      </template>
+      <template v-else-if="removedTiles && removedTiles.length">
         <h2>{{ $t('game.tile-pack-dialog.discarded-tiles') }}</h2>
         <div class="removed-tiles-list">
           <!-- crossed out: a discarded tile is out of the game (the history marks it the same way,
@@ -33,7 +45,8 @@
 
       <!-- not started yet (the open game / take a slot page): the starting tiles, then the game's
            tiles as the setup shows them — the supply tiles included, groupable by tile set -->
-      <template v-if="!started">
+      <template v-if="pickNext" />
+      <template v-else-if="!started">
         <template v-if="startTiles.length">
           <h2>{{ $t('game-setup.rules.starting-tiles-configuration') }}</h2>
           <div class="start-tiles-list">
@@ -102,6 +115,8 @@ export default {
   },
 
   props: {
+    // dev "Pick Next Tile": only the tiles left, picked with a click
+    pickNext: { type: Boolean, default: false }
   },
 
   data () {
@@ -149,6 +164,12 @@ h2
   justify-content: center
   gap: 4px
   margin-bottom: 10px
+
+.pick-next ::v-deep svg
+  cursor: pointer
+
+  &:hover
+    opacity: 0.75
 
 .removed-tiles-list
   display: flex

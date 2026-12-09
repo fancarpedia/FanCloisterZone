@@ -4,6 +4,16 @@
       <div v-if="forcedDraw" class="forced-draw">
         {{ $t('dev.game-created-in-development-mode') }}<br />
         {{ $t('dev.tile-draw-order-is-predefined') }}
+        <!-- the tiles still to come, in order; "x" reopens the game without that one -->
+        <div v-if="drawQueue.length" class="draw-queue">
+          <template v-for="(tileId, idx) in drawQueue">
+            <span v-if="tileId === '#END'" :key="idx" class="queue-end">{{ $t('dev.draw-order-end') }}</span>
+            <div v-else :key="idx" class="queued-tile">
+              <StandaloneTileImage :tile-id="tileId" :size="40" :title="tileId" />
+              <v-icon x-small class="remove" :title="$t('dev.remove-from-draw-order')" @click="$store.dispatch('game/removeQueuedTile', idx)">fas fa-times</v-icon>
+            </div>
+          </template>
+        </div>
       </div>
       <TestResult v-if="testScenarioResult" :result="testScenarioResult" />
       <Board />
@@ -127,6 +137,14 @@
       <TilePackDialog @close="tilePackOpen = false" />
     </v-dialog>
 
+    <!-- dev "Pick Next Tile" (Dev menu) -->
+    <v-dialog
+      v-model="nextTilePicker"
+      max-width="800"
+    >
+      <TilePackDialog v-if="nextTilePicker" pick-next @close="nextTilePicker = false" />
+    </v-dialog>
+
     <v-dialog
       v-model="showGameSetup"
       max-width="600"
@@ -155,6 +173,8 @@ import PlayEvents from '@/components/game/PlayEvents.vue'
 import TestResult from '@/components/game/TestResult.vue'
 import TilePackDialog from '@/components/game/dialogs/TilePackDialog.vue'
 import TilePackSize from '@/components/game/TilePackSize.vue'
+import StandaloneTileImage from '@/components/game/StandaloneTileImage'
+import { queuedTiles } from '@/utils/draw-order'
 import GameSetupDialog from '@/components/game/dialogs/GameSetupDialog.vue'
 import Meeple from '@/components/game/Meeple'
 import PreDrawHand from '@/components/game/PreDrawHand.vue'
@@ -169,6 +189,7 @@ const MAX_SHRINK = SHRINK_LEVELS[SHRINK_LEVELS.length - 1]
 
 export default {
   components: {
+    StandaloneTileImage,
     ObserversPanel,
     DiscardedTileNotice,
     TurnBasedProposal,
@@ -227,6 +248,8 @@ export default {
         const { drawOrder, endTurn } = state.game.gameAnnotations
         return !!(drawOrder || endTurn)
       },
+      // what is left of the predefined draw order (dev)
+      drawQueue: state => queuedTiles(state.game.gameAnnotations.drawOrder, state.game.history, state.game.action),
       gameHash: state => state.game.hash,
       playerListRotate: state => state.settings.playerListRotate,
       activePlayerIndicatorBgColor: state => state.settings.activePlayerIndicatorBgColor,
@@ -263,6 +286,16 @@ export default {
       }
 
       return players
+    },
+
+    nextTilePicker: {
+      get () {
+        return this.$store.state.game.nextTilePicker
+      },
+
+      set (value) {
+        this.$store.commit('game/nextTilePicker', value)
+      }
     },
 
     tilePackOpen: {
@@ -511,6 +544,29 @@ export default {
     background-color: #AD1457
     color: white
     font-weight: 600
+
+    .draw-queue
+      display: flex
+      flex-wrap: wrap
+      align-items: center
+      gap: 4px
+      max-width: 300px
+      margin-top: 4px
+
+    .queued-tile
+      position: relative
+
+      .remove
+        position: absolute
+        top: -4px
+        right: -4px
+        color: white
+        background: #AD1457
+        border-radius: 50%
+        cursor: pointer
+
+    .queue-end
+      font-size: 12px
 
 .board
   flex: 1
