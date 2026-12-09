@@ -2,8 +2,9 @@
   <div
     class="final-scoring-events"
   >
+    <!-- a row's events wrap after 6 pills (utils/final-scoring-lines) -->
     <EventsRow
-      v-for="(row, i) in nonEmptyRows"
+      v-for="(row, i) in lines"
       :key="i"
       :row="row"
       final
@@ -15,6 +16,7 @@
 import { mapGetters, mapState } from 'vuex'
 
 import EventsRow from '@/components/game/play-events/EventsRow'
+import { splitIntoLines } from '@/utils/final-scoring-lines'
 
 // final scores earned by a figure rather than a feature — shown together under "Figures"
 const FIGURE_TYPES = new Set(['fairy', 'black-fairy', 'ringmaster', 'bigtop', 'obelisk', 'windmill', 'decinsky-sneznik'])
@@ -32,6 +34,18 @@ export default {
     ...mapState({
       history: state => state.game.history
     }),
+
+    // each row in lines of at most 6 pills, the title on the first one; the events keep the whole
+    // row as their siblings
+    lines () {
+      const lines = []
+      ;(this.nonEmptyRows || []).forEach(row => {
+        splitIntoLines(row.events).forEach((events, i) => {
+          lines.push({ title: i ? null : row.title, events, turnEvents: row.events })
+        })
+      })
+      return lines
+    },
 
     nonEmptyRows () {
       const item = this.history[this.history.length - 1]
