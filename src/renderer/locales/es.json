@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -625,8 +625,10 @@
       "barn-connected": "granero conectado",
       "barn-placed": "granero colocado",
       "challenged": "desafiado",
+      "during-game": "Durante la partida",
       "empty": "vacío",
       "feature-scored": "elemento puntuado",
+      "final-scoring": "Puntuación final",
       "income": "ingreso",
       "incomplete": "incompleto/a",
       "item-cloth": "Tela",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "cuadrante",
       "royal-privilege-whole-board": "todo el tablero",
       "shared-mechanics": "Por mecánicas compartidas",
+      "total": "Total",
       "turn-start": "comienzo del turno"
     },
     "tile-pack-dialog": {

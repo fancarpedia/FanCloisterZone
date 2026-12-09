@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23",
+  "@version": "0.15.24",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -625,8 +625,10 @@
       "barn-connected": "barn connected",
       "barn-placed": "barn placed",
       "challenged": "challenged",
+      "during-game": "During game",
       "empty": "empty",
       "feature-scored": "feature scored",
+      "final-scoring": "Final scoring",
       "income": "income",
       "incomplete": "incomplete",
       "item-cloth": "Cloth",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "quadrant",
       "royal-privilege-whole-board": "whole board",
       "shared-mechanics": "By shared mechanics",
+      "total": "Total",
       "turn-start": "turn start"
     },
     "tile-pack-dialog": {

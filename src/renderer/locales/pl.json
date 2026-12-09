@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -625,8 +625,10 @@
       "barn-connected": "połączona stodoła",
       "barn-placed": "położona stodoła",
       "challenged": "Wyzwanie",
+      "during-game": "W trakcie gry",
       "empty": "puste",
       "feature-scored": "puntkowany obszar",
+      "final-scoring": "Końcowa punktacja",
       "income": "przychód",
       "incomplete": "Nieukończone",
       "item-cloth": "Sukno",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "ćwiartka",
       "royal-privilege-whole-board": "cała plansza",
       "shared-mechanics": "Według wspólnych mechanik",
+      "total": "Suma",
       "turn-start": "start tury"
     },
     "tile-pack-dialog": {

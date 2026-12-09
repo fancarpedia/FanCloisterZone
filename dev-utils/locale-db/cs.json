@@ -1454,6 +1454,16 @@
     "value": "Vyhráli jste!",
     "source": "manual"
   },
+  "game.scoring.during-game": {
+    "en": "During game",
+    "value": "Během hry",
+    "source": "ai-claude"
+  },
+  "game.scoring.final-scoring": {
+    "en": "Final scoring",
+    "value": "Závěrečné vyhodnocení",
+    "source": "ai-claude"
+  },
   "game.scoring.item-cloth": {
     "en": "Cloth",
     "value": "Sukno",
@@ -1557,6 +1567,11 @@
   "game.scoring.shared-mechanics": {
     "en": "By shared mechanics",
     "value": "Podle sdílených mechanik",
+    "source": "ai-claude"
+  },
+  "game.scoring.total": {
+    "en": "Total",
+    "value": "Celkem",
     "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

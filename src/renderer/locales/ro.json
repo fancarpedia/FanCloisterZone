@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23",
+  "@version": "0.15.24",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -625,8 +625,10 @@
       "barn-connected": "moșie conectată",
       "barn-placed": "moșie plasată",
       "challenged": "provocat",
+      "during-game": "În timpul jocului",
       "empty": "gol",
       "feature-scored": "teritoriu evaluat",
+      "final-scoring": "Evaluarea finală",
       "income": "încasare",
       "incomplete": "nefinalizat",
       "item-cloth": "Postav",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "cvadrant",
       "royal-privilege-whole-board": "întreaga tablă",
       "shared-mechanics": "Prin mecansime împărtășite",
+      "total": "Total",
       "turn-start": "începutul turei"
     },
     "tile-pack-dialog": {

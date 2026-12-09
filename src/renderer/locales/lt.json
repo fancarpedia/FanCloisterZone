@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -625,8 +625,10 @@
       "barn-connected": "tvartas sujungtas",
       "barn-placed": "tvartas pastatytas",
       "challenged": "mesti iššūkį",
+      "during-game": "Žaidimo metu",
       "empty": "tuščias",
       "feature-scored": "gauti taškus",
+      "final-scoring": "Galutinis taškų skaičiavimas",
       "income": "pajamos",
       "incomplete": "Nepabaigtas",
       "item-cloth": "Audinys",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "ketvirtis",
       "royal-privilege-whole-board": "visa lenta",
       "shared-mechanics": "Pagal bendrą mechaniką",
+      "total": "Iš viso",
       "turn-start": "prasideda ėjimas"
     },
     "tile-pack-dialog": {

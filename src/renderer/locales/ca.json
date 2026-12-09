@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -625,8 +625,10 @@
       "barn-connected": "graner connectat",
       "barn-placed": "graner col·locat",
       "challenged": "desafiat",
+      "during-game": "Durant la partida",
       "empty": "buit",
       "feature-scored": "element puntuat",
+      "final-scoring": "Puntuació final",
       "income": "ingrés",
       "incomplete": "incomplet",
       "item-cloth": "Teixit",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "quadrant",
       "royal-privilege-whole-board": "tot el tauler",
       "shared-mechanics": "Per mecàniques compartides",
+      "total": "Total",
       "turn-start": "inici del torn"
     },
     "tile-pack-dialog": {

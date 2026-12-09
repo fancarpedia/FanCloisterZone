@@ -1104,6 +1104,16 @@
     "value": "Vous avez gagné !",
     "source": "manual"
   },
+  "game.scoring.during-game": {
+    "en": "During game",
+    "value": "En cours de partie",
+    "source": "ai-claude"
+  },
+  "game.scoring.final-scoring": {
+    "en": "Final scoring",
+    "value": "Décompte final",
+    "source": "ai-claude"
+  },
   "game.scoring.item-cloth": {
     "en": "Cloth",
     "value": "Tissu",
@@ -1207,6 +1217,11 @@
   "game.scoring.shared-mechanics": {
     "en": "By shared mechanics",
     "value": "Par mécaniques communes",
+    "source": "ai-claude"
+  },
+  "game.scoring.total": {
+    "en": "Total",
+    "value": "Total",
     "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -625,8 +625,10 @@
       "barn-connected": "клуню приєднано",
       "barn-placed": "клуню розміщено",
       "challenged": "кинуто виклик",
+      "during-game": "Під час гри",
       "empty": "порожньо",
       "feature-scored": "об’єкт пораховано",
+      "final-scoring": "Підсумковий підрахунок",
       "income": "дохід",
       "incomplete": "незавершено",
       "item-cloth": "Тканина",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "чверть",
       "royal-privilege-whole-board": "усе поле",
       "shared-mechanics": "За спільними механіками",
+      "total": "Разом",
       "turn-start": "початок ходу"
     },
     "tile-pack-dialog": {

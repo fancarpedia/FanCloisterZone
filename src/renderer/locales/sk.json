@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -625,8 +625,10 @@
       "barn-connected": "prepojenie so stodolou",
       "barn-placed": "umiestnenie stodoly",
       "challenged": "vyzvanie",
+      "during-game": "Počas hry",
       "empty": "prázdny",
       "feature-scored": "skórovanie",
+      "final-scoring": "Záverečné bodovanie",
       "income": "príjem",
       "incomplete": "neukočené",
       "item-cloth": "Plátno",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "kvadrant",
       "royal-privilege-whole-board": "celá plocha",
       "shared-mechanics": "Podľa spoločných mechaník",
+      "total": "Spolu",
       "turn-start": "začiatok ťahu"
     },
     "tile-pack-dialog": {

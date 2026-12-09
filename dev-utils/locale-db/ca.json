@@ -1369,6 +1369,16 @@
     "value": "Heu guanyat!",
     "source": "manual"
   },
+  "game.scoring.during-game": {
+    "en": "During game",
+    "value": "Durant la partida",
+    "source": "ai-claude"
+  },
+  "game.scoring.final-scoring": {
+    "en": "Final scoring",
+    "value": "Puntuació final",
+    "source": "ai-claude"
+  },
   "game.scoring.income": {
     "en": "income",
     "value": "ingrés",
@@ -1477,6 +1487,11 @@
   "game.scoring.shared-mechanics": {
     "en": "By shared mechanics",
     "value": "Per mecàniques compartides",
+    "source": "ai-claude"
+  },
+  "game.scoring.total": {
+    "en": "Total",
+    "value": "Total",
     "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

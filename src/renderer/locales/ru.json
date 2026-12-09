@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -625,8 +625,10 @@
       "barn-connected": "амбар подключен",
       "barn-placed": "амбар выставлен",
       "challenged": "подвергается вызову",
+      "during-game": "Во время игры",
       "empty": "пусто",
       "feature-scored": "функция набрана очков",
+      "final-scoring": "Финальный подсчёт",
       "income": "доход",
       "incomplete": "неполный",
       "item-cloth": "Ткань",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "четверть",
       "royal-privilege-whole-board": "всё поле",
       "shared-mechanics": "По общим механикам",
+      "total": "Итого",
       "turn-start": "начало хода"
     },
     "tile-pack-dialog": {

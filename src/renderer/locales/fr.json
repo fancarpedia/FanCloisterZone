@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -625,8 +625,10 @@
       "barn-connected": "grange connectée",
       "barn-placed": "grange posée",
       "challenged": "défiée",
+      "during-game": "En cours de partie",
       "empty": "vide",
       "feature-scored": "zone évaluée",
+      "final-scoring": "Décompte final",
       "income": "revenu",
       "incomplete": "incomplète",
       "item-cloth": "Tissu",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "quadrant",
       "royal-privilege-whole-board": "tout le plateau",
       "shared-mechanics": "Par mécaniques communes",
+      "total": "Total",
       "turn-start": "début du tour"
     },
     "tile-pack-dialog": {

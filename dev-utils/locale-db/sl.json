@@ -1479,6 +1479,16 @@
     "value": "Zmagal si!",
     "source": "manual"
   },
+  "game.scoring.during-game": {
+    "en": "During game",
+    "value": "Med igro",
+    "source": "ai-claude"
+  },
+  "game.scoring.final-scoring": {
+    "en": "Final scoring",
+    "value": "Končno točkovanje",
+    "source": "ai-claude"
+  },
   "game.scoring.income": {
     "en": "income",
     "value": "prihodek",
@@ -1602,6 +1612,11 @@
   "game.scoring.shared-mechanics": {
     "en": "By shared mechanics",
     "value": "Po skupnih mehanikah",
+    "source": "ai-claude"
+  },
+  "game.scoring.total": {
+    "en": "Total",
+    "value": "Skupaj",
     "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

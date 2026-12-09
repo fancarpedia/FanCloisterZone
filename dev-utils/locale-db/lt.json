@@ -1649,6 +1649,16 @@
     "value": "Jūs laimėjote!",
     "source": "manual"
   },
+  "game.scoring.during-game": {
+    "en": "During game",
+    "value": "Žaidimo metu",
+    "source": "ai-claude"
+  },
+  "game.scoring.final-scoring": {
+    "en": "Final scoring",
+    "value": "Galutinis taškų skaičiavimas",
+    "source": "ai-claude"
+  },
   "game.scoring.income": {
     "en": "income",
     "value": "pajamos",
@@ -1772,6 +1782,11 @@
   "game.scoring.shared-mechanics": {
     "en": "By shared mechanics",
     "value": "Pagal bendrą mechaniką",
+    "source": "ai-claude"
+  },
+  "game.scoring.total": {
+    "en": "Total",
+    "value": "Iš viso",
     "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

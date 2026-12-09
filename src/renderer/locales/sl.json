@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -625,8 +625,10 @@
       "barn-connected": "skedenj povezan",
       "barn-placed": "skedenj postavljen",
       "challenged": "izzvan",
+      "during-game": "Med igro",
       "empty": "prazno",
       "feature-scored": "značilnost točkovana",
+      "final-scoring": "Končno točkovanje",
       "income": "prihodek",
       "incomplete": "nedokončano",
       "item-cloth": "Blago",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "kvadrant",
       "royal-privilege-whole-board": "celotna plošča",
       "shared-mechanics": "Po skupnih mehanikah",
+      "total": "Skupaj",
       "turn-start": "začetek poteze"
     },
     "tile-pack-dialog": {

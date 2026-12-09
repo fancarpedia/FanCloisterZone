@@ -4129,6 +4129,11 @@
     "value": "кинуто виклик",
     "source": "manual"
   },
+  "game.scoring.during-game": {
+    "en": "During game",
+    "value": "Під час гри",
+    "source": "ai-claude"
+  },
   "game.scoring.empty": {
     "en": "empty",
     "value": "порожньо",
@@ -4138,6 +4143,11 @@
     "en": "feature scored",
     "value": "об’єкт пораховано",
     "source": "manual"
+  },
+  "game.scoring.final-scoring": {
+    "en": "Final scoring",
+    "value": "Підсумковий підрахунок",
+    "source": "ai-claude"
   },
   "game.scoring.income": {
     "en": "income",
@@ -4267,6 +4277,11 @@
   "game.scoring.shared-mechanics": {
     "en": "By shared mechanics",
     "value": "За спільними механіками",
+    "source": "ai-claude"
+  },
+  "game.scoring.total": {
+    "en": "Total",
+    "value": "Разом",
     "source": "ai-claude"
   },
   "game.scoring.turn-start": {

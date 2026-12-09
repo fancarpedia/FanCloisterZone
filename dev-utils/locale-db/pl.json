@@ -1479,6 +1479,16 @@
     "value": "Wygrałeś!",
     "source": "manual"
   },
+  "game.scoring.during-game": {
+    "en": "During game",
+    "value": "W trakcie gry",
+    "source": "ai-claude"
+  },
+  "game.scoring.final-scoring": {
+    "en": "Final scoring",
+    "value": "Końcowa punktacja",
+    "source": "ai-claude"
+  },
   "game.scoring.income": {
     "en": "income",
     "value": "przychód",
@@ -1602,6 +1612,11 @@
   "game.scoring.shared-mechanics": {
     "en": "By shared mechanics",
     "value": "Według wspólnych mechanik",
+    "source": "ai-claude"
+  },
+  "game.scoring.total": {
+    "en": "Total",
+    "value": "Suma",
     "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -625,8 +625,10 @@
       "barn-connected": "Gutshof verbunden",
       "barn-placed": "Gutshof gesetzt",
       "challenged": "herausgefordert",
+      "during-game": "Während des Spiels",
       "empty": "leer",
       "feature-scored": "Gebiet gewertet",
+      "final-scoring": "Schlusswertung",
       "income": "Einnahmen",
       "incomplete": "unvollendet",
       "item-cloth": "Stoff",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "Quadrant",
       "royal-privilege-whole-board": "ganze Auslage",
       "shared-mechanics": "Nach gemeinsamen Mechaniken",
+      "total": "Gesamt",
       "turn-start": "Beginn des Zugs"
     },
     "tile-pack-dialog": {

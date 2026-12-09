@@ -1449,6 +1449,16 @@
     "value": "Vyhrali ste!",
     "source": "manual"
   },
+  "game.scoring.during-game": {
+    "en": "During game",
+    "value": "Počas hry",
+    "source": "ai-claude"
+  },
+  "game.scoring.final-scoring": {
+    "en": "Final scoring",
+    "value": "Záverečné bodovanie",
+    "source": "ai-claude"
+  },
   "game.scoring.item-cloth": {
     "en": "Cloth",
     "value": "Súkno",
@@ -1552,6 +1562,11 @@
   "game.scoring.shared-mechanics": {
     "en": "By shared mechanics",
     "value": "Podľa spoločných mechaník",
+    "source": "ai-claude"
+  },
+  "game.scoring.total": {
+    "en": "Total",
+    "value": "Spolu",
     "source": "ai-claude"
   },
   "game.tile-pack-dialog.disabled-show-remaining": {

@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -625,8 +625,10 @@
       "barn-connected": "připojen statek",
       "barn-placed": "umístění statku",
       "challenged": "vyzve",
+      "during-game": "Během hry",
       "empty": "prázdný",
       "feature-scored": "území vyhodnoceno",
+      "final-scoring": "Závěrečné vyhodnocení",
       "income": "příjem",
       "incomplete": "nedokončené",
       "item-cloth": "Plátno",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "kvadrant",
       "royal-privilege-whole-board": "celá plocha",
       "shared-mechanics": "Podle sdílených mechanik",
+      "total": "Celkem",
       "turn-start": "otočit startovní kartičku"
     },
     "tile-pack-dialog": {

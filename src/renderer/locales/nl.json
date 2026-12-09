@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.23-ai",
+  "@version": "0.15.24-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -625,8 +625,10 @@
       "barn-connected": "herenboerderij gekoppeld",
       "barn-placed": "herenboerderij gezet",
       "challenged": "uitgedaagd",
+      "during-game": "Tijdens het spel",
       "empty": "leeg",
       "feature-scored": "project geteld",
+      "final-scoring": "Eindtelling",
       "income": "inkomsten",
       "incomplete": "onafgebouwd",
       "item-cloth": "Stof",
@@ -653,6 +655,7 @@
       "royal-privilege-quadrant": "kwadrant",
       "royal-privilege-whole-board": "hele speelveld",
       "shared-mechanics": "Per gedeeld mechanisme",
+      "total": "Totaal",
       "turn-start": "start beurt"
     },
     "tile-pack-dialog": {
