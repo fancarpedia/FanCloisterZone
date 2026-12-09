@@ -209,6 +209,21 @@ export default {
         return
       }
 
+      // Wind rose bonus: the tile placed in the right quadrant, and the wind rose it was measured
+      // from (the start tile's, or the blue wind rose tile once placed) tinted as counted
+      // (docs/HIGHLIGHTING.md, amber). Its position comes with the points (involvedTiles).
+      if (name === 'wind-rose') {
+        const at = this.ptrPosition(ptr)
+        if (at) {
+          this.$store.dispatch('board/showLayer', {
+            layer: 'EmphasizeLayer',
+            props: { emphasis: { type: 'tile', position: at, involvedTiles: points.involvedTiles || [] } }
+          })
+        }
+        this.$store.commit('board/pointsExpression', points)
+        return
+      }
+
       // Church bonus (Darmstadt): the church's tile and the 8 around it, the church itself tinted as
       // counted, and every follower in that area drawn where it stood (the meeples have usually
       // left with the monastery's scoring) — the winners of the majority crowned, the others

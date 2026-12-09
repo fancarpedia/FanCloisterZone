@@ -177,6 +177,13 @@
             :x="0" :y="0" :width="BASE_SIZE" :height="BASE_SIZE"
             :transform="transformPosition(pos)"
           />
+          <!-- whole tiles counted for a score (tinted below) are opened too -->
+          <rect
+            v-for="(pos, idx) in emphasis.involvedTiles || []"
+            :key="'involved-tile-open-' + idx"
+            :x="0" :y="0" :width="BASE_SIZE" :height="BASE_SIZE"
+            :transform="transformPosition(pos)"
+          />
         </g>
       </mask>
     </defs>
@@ -229,6 +236,18 @@
             <FeatureClip :clip="feature.clip" />
           </g>
         </g>
+      </g>
+    </g>
+    <!-- whole tiles counted for a score without scoring themselves (the wind rose a wind-rose bonus
+         was measured from): the same amber tint, the border 12 outside the tile -->
+    <g v-if="(emphasis.involvedTiles || []).length" :transform="globalTransform" class="involved-shapes">
+      <g
+        v-for="(pos, idx) in emphasis.involvedTiles"
+        :key="'involved-tile-' + idx"
+        :transform="transformPosition(pos)"
+      >
+        <rect class="involved-fill" :x="0" :y="0" :width="BASE_SIZE" :height="BASE_SIZE" />
+        <rect class="involved-tile-outline" :x="-6" :y="-6" :width="BASE_SIZE + 12" :height="BASE_SIZE + 12" />
       </g>
     </g>
     <!-- a tunnel token's road as it was when the token was placed: the "where it was" mark — a thin
@@ -813,6 +832,13 @@ export default {
     fill: none
     stroke: rgba(255, 143, 0, 0.9)
     stroke-width: 24
+    stroke-linejoin: round
+
+  // a whole tile's border: 12 wide, all of it outside the tile
+  .involved-tile-outline
+    fill: none
+    stroke: rgba(255, 143, 0, 0.9)
+    stroke-width: 12
     stroke-linejoin: round
 
 .emphasize-lightbox
