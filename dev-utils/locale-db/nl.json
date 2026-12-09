@@ -194,6 +194,11 @@
     "value": "OK — de engine is het nu eens: haal de test uit disagrees",
     "source": "manual"
   },
+  "dev.draw-order-end": {
+    "en": "game end",
+    "value": "einde van het spel",
+    "source": "ai-claude"
+  },
   "dev.expected-fail": {
     "en": "Expected fail (engine disagrees)",
     "value": "Verwachte mislukking (engine is het oneens)",
@@ -219,9 +224,24 @@
     "value": "Er is nog geen tegel gelegd",
     "source": "manual"
   },
+  "dev.pick-next-tile": {
+    "en": "Pick Next Tile",
+    "value": "Volgende tegel kiezen",
+    "source": "ai-claude"
+  },
+  "dev.pick-next-tile-hint": {
+    "en": "Pick a tile: the game reopens as it stands with that tile next",
+    "value": "Kies een tegel: het spel wordt heropend zoals het nu staat, met die tegel als volgende",
+    "source": "ai-claude"
+  },
   "dev.reload-tests": {
     "en": "Reload Tests",
     "value": "Tests herladen",
+    "source": "ai-claude"
+  },
+  "dev.remove-from-draw-order": {
+    "en": "Remove from the draw order",
+    "value": "Verwijderen uit de trekvolgorde",
     "source": "ai-claude"
   },
   "dev.step-back-in-save": {

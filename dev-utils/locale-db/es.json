@@ -194,6 +194,11 @@
     "value": "Correcto — ahora el motor está de acuerdo: saca la prueba de disagrees",
     "source": "manual"
   },
+  "dev.draw-order-end": {
+    "en": "game end",
+    "value": "fin de la partida",
+    "source": "ai-claude"
+  },
   "dev.expected-fail": {
     "en": "Expected fail (engine disagrees)",
     "value": "Fallo esperado (el motor no está de acuerdo)",
@@ -219,9 +224,24 @@
     "value": "Todavía no se ha colocado ninguna loseta",
     "source": "manual"
   },
+  "dev.pick-next-tile": {
+    "en": "Pick Next Tile",
+    "value": "Elegir la siguiente loseta",
+    "source": "ai-claude"
+  },
+  "dev.pick-next-tile-hint": {
+    "en": "Pick a tile: the game reopens as it stands with that tile next",
+    "value": "Elige una loseta: la partida se reabre tal como está con ella como siguiente",
+    "source": "ai-claude"
+  },
   "dev.reload-tests": {
     "en": "Reload Tests",
     "value": "Recargar pruebas",
+    "source": "ai-claude"
+  },
+  "dev.remove-from-draw-order": {
+    "en": "Remove from the draw order",
+    "value": "Quitar del orden de robo",
     "source": "ai-claude"
   },
   "dev.step-back-in-save": {

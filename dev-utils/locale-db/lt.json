@@ -224,6 +224,11 @@
     "value": "Gerai — variklis dabar sutinka: perkelkite testą iš disagrees",
     "source": "manual"
   },
+  "dev.draw-order-end": {
+    "en": "game end",
+    "value": "žaidimo pabaiga",
+    "source": "ai-claude"
+  },
   "dev.expected-fail": {
     "en": "Expected fail (engine disagrees)",
     "value": "Laukiama nesėkmė (variklis nesutinka)",
@@ -254,9 +259,24 @@
     "value": "Dar nepadėta nė viena kortelė",
     "source": "manual"
   },
+  "dev.pick-next-tile": {
+    "en": "Pick Next Tile",
+    "value": "Pasirinkti kitą plytelę",
+    "source": "ai-claude"
+  },
+  "dev.pick-next-tile-hint": {
+    "en": "Pick a tile: the game reopens as it stands with that tile next",
+    "value": "Pasirinkite plytelę: žaidimas atsidarys dabartinėje būsenoje, o ši plytelė bus kita",
+    "source": "ai-claude"
+  },
   "dev.reload-tests": {
     "en": "Reload Tests",
     "value": "Perkrauti testus",
+    "source": "ai-claude"
+  },
+  "dev.remove-from-draw-order": {
+    "en": "Remove from the draw order",
+    "value": "Pašalinti iš traukimo eilės",
     "source": "ai-claude"
   },
   "dev.step-back-in-save": {

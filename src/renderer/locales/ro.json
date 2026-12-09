@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.21-ai",
+  "@version": "0.15.23",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -144,6 +144,7 @@
     "continue-game": "Continuă partida",
     "dev": "Dez",
     "disagreement-resolved": "OK — motorul este de acord acum: mută testul în afara dezacordurilor",
+    "draw-order-end": "sfârșitul jocului",
     "dump-hosted-game-server-state": "Golește starea serverului partidei găzduite",
     "edition": "Ediție",
     "expected-fail": "Eșec așteptat (motorul nu este de acord)",
@@ -156,8 +157,11 @@
     "mode": "Mod",
     "no-placed-tiles": "Nu a fost plasat încă niciun cartonaș",
     "ok": "În regulă",
+    "pick-next-tile": "Alege următorul cartonaș",
+    "pick-next-tile-hint": "Alege un cartonaș: jocul se redeschide așa cum este cu acel cartonaș ca următorul",
     "reload-add-ons": "Reîncarcă add-on-urile",
     "reload-tests": "Reîncarcă testele",
+    "remove-from-draw-order": "Înlătură din ordinea de tragere",
     "result": "Rezultat",
     "save-test-scenario": "Salvează scenariul testului",
     "shapes": "Forme",
@@ -599,7 +603,7 @@
         "revealed": "{figure}, dezvăluit și evaluat",
         "scoring-abbot": "Se evaluează abatele",
         "tile-placed": "Cartonaș plasat",
-        "tile-placed-from-bazaar": "Cartonaș de la bazar plasat"
+        "tile-placed-from-bazaar": "Cartonașul de la bazar a fost plasat"
       }
     },
     "ransom": {

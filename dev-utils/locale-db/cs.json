@@ -179,6 +179,11 @@
     "value": "OK — engine teď souhlasí: přesuňte test ze složky disagrees",
     "source": "manual"
   },
+  "dev.draw-order-end": {
+    "en": "game end",
+    "value": "konec hry",
+    "source": "ai-claude"
+  },
   "dev.expected-fail": {
     "en": "Expected fail (engine disagrees)",
     "value": "Očekávané selhání (engine nesouhlasí)",
@@ -204,9 +209,24 @@
     "value": "Zatím nebyla položena žádná kartička",
     "source": "manual"
   },
+  "dev.pick-next-tile": {
+    "en": "Pick Next Tile",
+    "value": "Vybrat další kartičku",
+    "source": "ai-claude"
+  },
+  "dev.pick-next-tile-hint": {
+    "en": "Pick a tile: the game reopens as it stands with that tile next",
+    "value": "Vyberte kartičku: hra se znovu otevře v aktuálním stavu a tato kartička bude další na tahu",
+    "source": "ai-claude"
+  },
   "dev.reload-tests": {
     "en": "Reload Tests",
     "value": "Znovu načíst testy",
+    "source": "ai-claude"
+  },
+  "dev.remove-from-draw-order": {
+    "en": "Remove from the draw order",
+    "value": "Odebrat z pořadí tažení",
     "source": "ai-claude"
   },
   "dev.step-back-in-save": {

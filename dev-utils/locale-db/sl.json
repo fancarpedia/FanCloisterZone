@@ -194,6 +194,11 @@
     "value": "V redu — pogon se zdaj strinja: premakni test iz disagrees",
     "source": "manual"
   },
+  "dev.draw-order-end": {
+    "en": "game end",
+    "value": "konec igre",
+    "source": "ai-claude"
+  },
   "dev.expected-fail": {
     "en": "Expected fail (engine disagrees)",
     "value": "Pričakovan neuspeh (pogon se ne strinja)",
@@ -219,9 +224,24 @@
     "value": "Položena ni bila še nobena ploščica",
     "source": "manual"
   },
+  "dev.pick-next-tile": {
+    "en": "Pick Next Tile",
+    "value": "Izberi naslednjo ploščico",
+    "source": "ai-claude"
+  },
+  "dev.pick-next-tile-hint": {
+    "en": "Pick a tile: the game reopens as it stands with that tile next",
+    "value": "Izberi ploščico: igra se znova odpre v trenutnem stanju s to ploščico kot naslednjo",
+    "source": "ai-claude"
+  },
   "dev.reload-tests": {
     "en": "Reload Tests",
     "value": "Ponovno naloži teste",
+    "source": "ai-claude"
+  },
+  "dev.remove-from-draw-order": {
+    "en": "Remove from the draw order",
+    "value": "Odstrani iz vrstnega reda risanja",
     "source": "ai-claude"
   },
   "dev.step-back-in-save": {

@@ -149,6 +149,11 @@
     "value": "OK — le moteur est maintenant d'accord : sortez le test de disagrees",
     "source": "manual"
   },
+  "dev.draw-order-end": {
+    "en": "game end",
+    "value": "fin de partie",
+    "source": "ai-claude"
+  },
   "dev.expected-fail": {
     "en": "Expected fail (engine disagrees)",
     "value": "Échec attendu (le moteur n'est pas d'accord)",
@@ -174,9 +179,24 @@
     "value": "Aucune tuile n'a encore été posée",
     "source": "manual"
   },
+  "dev.pick-next-tile": {
+    "en": "Pick Next Tile",
+    "value": "Choisir la prochaine tuile",
+    "source": "ai-claude"
+  },
+  "dev.pick-next-tile-hint": {
+    "en": "Pick a tile: the game reopens as it stands with that tile next",
+    "value": "Choisissez une tuile : la partie se rouvre en l'état avec cette tuile comme prochaine",
+    "source": "ai-claude"
+  },
   "dev.reload-tests": {
     "en": "Reload Tests",
     "value": "Recharger les tests",
+    "source": "ai-claude"
+  },
+  "dev.remove-from-draw-order": {
+    "en": "Remove from the draw order",
+    "value": "Retirer de l'ordre de pioche",
     "source": "ai-claude"
   },
   "dev.step-back-in-save": {

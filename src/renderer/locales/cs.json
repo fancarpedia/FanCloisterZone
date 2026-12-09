@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.21-ai",
+  "@version": "0.15.23-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -144,6 +144,7 @@
     "continue-game": "Pokračovat ve hře",
     "dev": "Vývojové",
     "disagreement-resolved": "OK — engine teď souhlasí: přesuňte test ze složky disagrees",
+    "draw-order-end": "konec hry",
     "dump-hosted-game-server-state": "Dump Stavu herného serveru",
     "edition": "Edice",
     "expected-fail": "Očekávané selhání (engine nesouhlasí)",
@@ -156,8 +157,11 @@
     "mode": "Mód",
     "no-placed-tiles": "Zatím nebyla položena žádná kartička",
     "ok": "OK",
+    "pick-next-tile": "Vybrat další kartičku",
+    "pick-next-tile-hint": "Vyberte kartičku: hra se znovu otevře v aktuálním stavu a tato kartička bude další na tahu",
     "reload-add-ons": "Znovu načíst doplnky",
     "reload-tests": "Znovu načíst testy",
+    "remove-from-draw-order": "Odebrat z pořadí tažení",
     "result": "Výsledek",
     "save-test-scenario": "Uložit testovací scénář",
     "shapes": "Tvary",
@@ -605,8 +609,8 @@
     "ransom": {
       "already-paid": "V tomto tahu už byl jeden družiník vykoupen — jen jeden za tah",
       "can": "Vykoupit za 3 body",
-      "exchange-pending": "Nejdřív vyberte, který z vašich družiníků se vymění za zajatého",
-      "not-enough-points": "Nedostatek bodů na výkupné — jsou potřeba 3 body",
+      "exchange-pending": "Najprve vyberte, který z vašich družiníků se vymění za zajatého",
+      "not-enough-points": "Nedostatek bodů na vykoupení — potřebné jsou 3 body",
       "not-their-action": "Zajatý — jeho majitel ho může ve svém tahu vykoupit za 3 body"
     },
     "resign": {
@@ -625,7 +629,7 @@
       "feature-scored": "území vyhodnoceno",
       "income": "příjem",
       "incomplete": "nedokončené",
-      "item-cloth": "Sukno",
+      "item-cloth": "Plátno",
       "item-darmstadtium": "Darmstadtium",
       "item-grain": "Obilí",
       "item-house": "Dům",
@@ -652,7 +656,7 @@
       "turn-start": "otočit startovní kartičku"
     },
     "tile-pack-dialog": {
-      "disabled-show-remaining": "Turnajový režim: kartičky hry se nezobrazují.",
+      "disabled-show-remaining": "Turnajový režim: kartičky hry sa nezobrazují.",
       "discarded-tiles": "Vyřazené kartičky",
       "game-tiles": "Kartičky ke hře",
       "hidden-tiles-under-hill-plural": "Pod kopcem není žádná kartička. | Nezapomeňte, že pod kopcem se skrývá 1 neznámá kartička ze seznamu. | Nezapomeňte, že pod kopcem se skrývají {count} neznámé kartičky ze seznamu. | Nezapomeňte, že pod kopcem se skrývá {count} neznámých kartiček ze seznamu.",

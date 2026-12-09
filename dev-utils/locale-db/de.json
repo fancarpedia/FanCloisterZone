@@ -194,6 +194,11 @@
     "value": "OK — die Engine stimmt jetzt überein: verschiebe den Test aus disagrees",
     "source": "manual"
   },
+  "dev.draw-order-end": {
+    "en": "game end",
+    "value": "Spielende",
+    "source": "ai-claude"
+  },
   "dev.expected-fail": {
     "en": "Expected fail (engine disagrees)",
     "value": "Erwarteter Fehlschlag (Engine weicht ab)",
@@ -219,9 +224,24 @@
     "value": "Es wurde noch kein Plättchen gelegt",
     "source": "manual"
   },
+  "dev.pick-next-tile": {
+    "en": "Pick Next Tile",
+    "value": "Nächstes Plättchen wählen",
+    "source": "ai-claude"
+  },
+  "dev.pick-next-tile-hint": {
+    "en": "Pick a tile: the game reopens as it stands with that tile next",
+    "value": "Plättchen wählen: Das Spiel wird im aktuellen Stand mit diesem Plättchen als nächstem neu geöffnet",
+    "source": "ai-claude"
+  },
   "dev.reload-tests": {
     "en": "Reload Tests",
     "value": "Tests neu laden",
+    "source": "ai-claude"
+  },
+  "dev.remove-from-draw-order": {
+    "en": "Remove from the draw order",
+    "value": "Aus der Ziehreihenfolge entfernen",
     "source": "ai-claude"
   },
   "dev.step-back-in-save": {

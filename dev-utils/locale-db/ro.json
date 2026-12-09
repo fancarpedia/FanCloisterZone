@@ -129,14 +129,34 @@
     "value": "Continuă partida",
     "source": "manual"
   },
+  "dev.draw-order-end": {
+    "en": "game end",
+    "value": "sfârșitul partidei",
+    "source": "ai-claude"
+  },
   "dev.filter-tests-by-name": {
     "en": "Filter tests by name",
     "value": "Filtrează testele după nume",
     "source": "manual"
   },
+  "dev.pick-next-tile": {
+    "en": "Pick Next Tile",
+    "value": "Alege următorul cartonaș",
+    "source": "ai-claude"
+  },
+  "dev.pick-next-tile-hint": {
+    "en": "Pick a tile: the game reopens as it stands with that tile next",
+    "value": "Alege un cartonaș: partida se redeschide în starea actuală, cu acel cartonaș următorul",
+    "source": "ai-claude"
+  },
   "dev.reload-tests": {
     "en": "Reload Tests",
     "value": "Reîncarcă testele",
+    "source": "ai-claude"
+  },
+  "dev.remove-from-draw-order": {
+    "en": "Remove from the draw order",
+    "value": "Elimină din ordinea tragerii",
     "source": "ai-claude"
   },
   "dev.step-back-in-save": {

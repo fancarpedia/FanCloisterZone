@@ -609,6 +609,11 @@
     "value": "OK — тепер рушій погоджується: перенесіть тест із disagrees",
     "source": "manual"
   },
+  "dev.draw-order-end": {
+    "en": "game end",
+    "value": "кінець гри",
+    "source": "ai-claude"
+  },
   "dev.dump-hosted-game-server-state": {
     "en": "Dump Hosted Game Server State",
     "value": "Вивантажити стан сервера гри",
@@ -669,6 +674,16 @@
     "value": "OK",
     "source": "manual"
   },
+  "dev.pick-next-tile": {
+    "en": "Pick Next Tile",
+    "value": "Вибрати наступний тайл",
+    "source": "ai-claude"
+  },
+  "dev.pick-next-tile-hint": {
+    "en": "Pick a tile: the game reopens as it stands with that tile next",
+    "value": "Виберіть тайл: гра відкриється знову в поточному стані з ним як наступним",
+    "source": "ai-claude"
+  },
   "dev.reload-add-ons": {
     "en": "Reload Add-ons",
     "value": "Перезавантажити додатки",
@@ -677,6 +692,11 @@
   "dev.reload-tests": {
     "en": "Reload Tests",
     "value": "Перезавантажити тести",
+    "source": "ai-claude"
+  },
+  "dev.remove-from-draw-order": {
+    "en": "Remove from the draw order",
+    "value": "Вилучити з порядку витягування",
     "source": "ai-claude"
   },
   "dev.result": {

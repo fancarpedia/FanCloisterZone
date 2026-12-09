@@ -194,6 +194,11 @@
     "value": "Ок — теперь движок согласен: перенесите тест из disagrees",
     "source": "manual"
   },
+  "dev.draw-order-end": {
+    "en": "game end",
+    "value": "конец игры",
+    "source": "ai-claude"
+  },
   "dev.expected-fail": {
     "en": "Expected fail (engine disagrees)",
     "value": "Ожидаемый провал (движок не согласен)",
@@ -219,9 +224,24 @@
     "value": "Ещё не выложено ни одного тайла",
     "source": "manual"
   },
+  "dev.pick-next-tile": {
+    "en": "Pick Next Tile",
+    "value": "Выбрать следующий тайл",
+    "source": "ai-claude"
+  },
+  "dev.pick-next-tile-hint": {
+    "en": "Pick a tile: the game reopens as it stands with that tile next",
+    "value": "Выберите тайл: игра откроется заново в текущем состоянии, и он будет следующим",
+    "source": "ai-claude"
+  },
   "dev.reload-tests": {
     "en": "Reload Tests",
     "value": "Перезагрузить тесты",
+    "source": "ai-claude"
+  },
+  "dev.remove-from-draw-order": {
+    "en": "Remove from the draw order",
+    "value": "Убрать из порядка тайлов",
     "source": "ai-claude"
   },
   "dev.step-back-in-save": {

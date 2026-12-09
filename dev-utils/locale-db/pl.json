@@ -194,6 +194,11 @@
     "value": "OK — silnik się teraz zgadza: przenieś test z disagrees",
     "source": "manual"
   },
+  "dev.draw-order-end": {
+    "en": "game end",
+    "value": "koniec gry",
+    "source": "ai-claude"
+  },
   "dev.expected-fail": {
     "en": "Expected fail (engine disagrees)",
     "value": "Oczekiwany błąd (silnik się nie zgadza)",
@@ -219,9 +224,24 @@
     "value": "Nie położono jeszcze żadnego kafelka",
     "source": "manual"
   },
+  "dev.pick-next-tile": {
+    "en": "Pick Next Tile",
+    "value": "Wybierz następny kafelek",
+    "source": "ai-claude"
+  },
+  "dev.pick-next-tile-hint": {
+    "en": "Pick a tile: the game reopens as it stands with that tile next",
+    "value": "Wybierz kafelek: gra otworzy się ponownie w obecnym stanie z tym kafelkiem jako następnym",
+    "source": "ai-claude"
+  },
   "dev.reload-tests": {
     "en": "Reload Tests",
     "value": "Przeładuj Testy",
+    "source": "ai-claude"
+  },
+  "dev.remove-from-draw-order": {
+    "en": "Remove from the draw order",
+    "value": "Usuń z kolejności dobierania",
     "source": "ai-claude"
   },
   "dev.step-back-in-save": {
