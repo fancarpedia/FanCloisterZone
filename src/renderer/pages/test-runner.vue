@@ -23,7 +23,9 @@
               {{ $nuxt.$t('button.reset-all') }}
             </v-btn>
 
-            <v-btn color="secondary" :loading="loadingTests" @click="reloadTests">
+            <!-- hidden until the tests folder has been read once (the first read shows the big
+                 spinner instead) -->
+            <v-btn v-if="testsRead" color="secondary" :loading="loadingTests" @click="reloadTests">
               <v-icon left small>fa-sync-alt</v-icon>
               {{ $nuxt.$t('dev.reload-tests') }}
             </v-btn>
@@ -192,6 +194,8 @@ export default {
       closing: false,
       // reading the tests folder: the spinner in the middle of the page
       loadingTests: false,
+      // the tests folder has been read at least once: until then there is nothing to reload
+      testsRead: false,
       tests: [],
       selectedExpansions: [],
       nameFilter: '',
@@ -317,7 +321,10 @@ export default {
       try {
         await this.scanTests(scan)
       } finally {
-        if (scan === this.loadingScan) this.loadingTests = false
+        if (scan === this.loadingScan) {
+          this.loadingTests = false
+          this.testsRead = true
+        }
       }
     },
 

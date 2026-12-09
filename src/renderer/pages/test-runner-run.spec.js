@@ -102,7 +102,15 @@ describe('test runner folder scan', () => {
     const load = methodBody('async loadTests () {', 'async scanTests (scan) {')
     expect(load).toContain('this.loadingTests = true')
     // ended in finally — also when the folder does not exist or a file cannot be read
-    expect(load).toMatch(/finally \{\s*if \(scan === this\.loadingScan\) this\.loadingTests = false/)
+    expect(load).toMatch(/finally \{\s*if \(scan === this\.loadingScan\) \{\s*this\.loadingTests = false/)
+  })
+
+  it('hides Reload until the tests folder has been read once', () => {
+    expect(src).toMatch(/<v-btn v-if="testsRead"[^>]*@click="reloadTests">/)
+    expect(src).toContain('testsRead: false,')
+    const load = methodBody('async loadTests () {', 'async scanTests (scan) {')
+    // set when the (latest) read ends, also when it failed: then Reload is how to retry
+    expect(load).toMatch(/finally \{\s*if \(scan === this\.loadingScan\) \{\s*this\.loadingTests = false\s*this\.testsRead = true/)
   })
 })
 
