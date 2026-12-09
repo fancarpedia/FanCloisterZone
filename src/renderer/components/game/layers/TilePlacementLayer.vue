@@ -15,7 +15,7 @@
     </g>
 
     <g
-      v-for="{ position: pos, rotations, bridgeMode } in optionViews"
+      v-for="{ position: pos, rotations, bridges, bridgeMode } in optionViews"
       :key="positionAsKey(pos)"
       :transform="transformPosition(pos)"
     >
@@ -45,9 +45,9 @@
       <rect
         :x="0" :y="0" :width="BASE_SIZE" :height="BASE_SIZE"
         :style="{'pointer-events': 'all', fill: 'none'}"
-        @mouseenter="local && onMouseOver(pos, getForcedRotation(rotations))"
+        @mouseenter="local && onMouseOver(pos, getDefaultRotation(rotations, bridges))"
         @mouseleave="local && onMouseLeave()"
-        @click="ev => local && onClick(ev, rotations, pos)"
+        @click="ev => local && onClick(ev, rotations, pos, bridges)"
       />
     </g>
   </g>
@@ -57,6 +57,7 @@
 import { mapState } from 'vuex'
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import { BASE_SIZE } from '@/constants/ui'
+import { preferredRotation } from '@/utils/tile-placement-rotation'
 
 export default {
   mixins: [LayerMixin],
@@ -136,6 +137,16 @@ export default {
       this.$store.commit('board/tilePlacementMouseOver', null)
     },
 
+    // entering a square: a legal rotation, and one that needs no bridge when there is one
+    // (utils/tile-placement-rotation.js). Turning the tile later (rotate) keeps any legal rotation.
+    getDefaultRotation (rotations, bridges) {
+      const r = preferredRotation(this.rotation, rotations, bridges)
+      if (r !== this.rotation) {
+        this.$root.$emit('tile-placement.rotation', r)
+      }
+      return r
+    },
+
     getForcedRotation (rotations) {
       if (!rotations.includes(this.rotation)) {
         this.$root.$emit('tile-placement.rotation', rotations[0])
@@ -143,12 +154,14 @@ export default {
       return this.rotation
     },
 
-    onClick (ev, rotations, position) {
+    onClick (ev, rotations, position, bridges) {
       if (this.isDragging(ev)) {
         return
       }
 
-      const rotation = this.getForcedRotation(rotations)
+      // a click without hovering first (touch) places at the default rotation, as hovering would
+      const hovered = this.mouseOver && this.mouseOver[0] === position
+      const rotation = hovered ? this.getForcedRotation(rotations) : this.getDefaultRotation(rotations, bridges)
       if (rotations.includes(rotation)) {
         this.$root.$emit('tile-placement.select', { position, rotation })
       }
