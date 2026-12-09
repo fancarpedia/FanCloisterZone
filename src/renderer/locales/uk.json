@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20-ai",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "2-й хід: будівельником розширено об'єкт",
       "double-turn-river-volcano": "2-й хід: дракон вступає в гру на вулканічному озері",
+      "dragon-blocked-plural": "Дракон не зміг рушити: шлях заступає фея | Дракон зупинився після {steps} кроку: шлях заступає фея | Дракон зупинився після {steps} кроків: шлях заступає фея | Дракон зупинився після {steps} кроків: шлях заступає фея",
       "meeple-awarded": "Отримав підданця",
       "meeple-awarded-hole": "Заповнив прогалину"
     },
@@ -588,6 +589,7 @@
         "discarded": "Скинуто",
         "double-turn": "Другий хід завдяки будівельнику",
         "double-turn-river-volcano": "Другий хід завдяки вулканічному озеру",
+        "dragon-blocked": "Фея заблокувала дракона",
         "exchanged": "Обмін полоненими",
         "moved": "Переміщення: {figure}",
         "placed": "Розміщення: {figure}",
@@ -596,7 +598,8 @@
         "removed": "Вилучення: {figure}",
         "revealed": "{figure}: розкрито й підраховано",
         "scoring-abbot": "Підрахунок абата",
-        "tile-placed": "Плитку викладено"
+        "tile-placed": "Плитку викладено",
+        "tile-placed-from-bazaar": "Викладено плитку з базару"
       }
     },
     "ransom": {

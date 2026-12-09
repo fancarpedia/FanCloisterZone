@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20-ai",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "2. poteza: z graditeljem je razširil območje",
       "double-turn-river-volcano": "2. poteza: zmaj vstopi v igro na vulkanskem jezeru",
+      "dragon-blocked-plural": "Zmaj se ni mogel premakniti, na poti mu stoji Vila | Zmaj se je ustavil po 1 koraku, na poti mu stoji Vila | Zmaj se je ustavil po {steps} korakih, na poti mu stoji Vila | Zmaj se je ustavil po {steps} korakih, na poti mu stoji Vila | Zmaj se je ustavil po {steps} korakih, na poti mu stoji Vila",
       "meeple-awarded": "Prejel je človečka",
       "meeple-awarded-hole": "Zapolnil je vrzel"
     },
@@ -588,6 +589,7 @@
         "discarded": "Zavržena",
         "double-turn": "Druga poteza po zaslugi graditelja",
         "double-turn-river-volcano": "Druga poteza po zaslugi vulkanskega jezera",
+        "dragon-blocked": "Vila je ustavila zmaja",
         "exchanged": "Izmenjava ujetnikov",
         "moved": "Premik: {figure}",
         "placed": "Postavitev: {figure}",
@@ -596,7 +598,8 @@
         "removed": "Odstranitev: {figure}",
         "revealed": "{figure} razkrit in točkovan",
         "scoring-abbot": "Točkovanje opata",
-        "tile-placed": "Ploščica položena"
+        "tile-placed": "Ploščica položena",
+        "tile-placed-from-bazaar": "Ploščica z bazarja položena"
       }
     },
     "ransom": {

@@ -1104,6 +1104,11 @@
     "value": "2. poteza: zmaj vstopi v igro na vulkanskem jezeru",
     "source": "manual"
   },
+  "game.event.dragon-blocked-plural": {
+    "en": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way",
+    "value": "Zmaj se ni mogel premakniti, na poti mu stoji Vila | Zmaj se je ustavil po 1 koraku, na poti mu stoji Vila | Zmaj se je ustavil po {steps} korakih, na poti mu stoji Vila | Zmaj se je ustavil po {steps} korakih, na poti mu stoji Vila | Zmaj se je ustavil po {steps} korakih, na poti mu stoji Vila",
+    "source": "ai-claude"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Prejel je človečka",
@@ -1344,6 +1349,11 @@
     "value": "Druga poteza po zaslugi vulkanskega jezera",
     "source": "manual"
   },
+  "game.placement.title.dragon-blocked": {
+    "en": "Fairy blocked the dragon",
+    "value": "Vila je ustavila zmaja",
+    "source": "ai-claude"
+  },
   "game.placement.title.exchanged": {
     "en": "Prisoners exchanged",
     "value": "Izmenjava ujetnikov",
@@ -1388,6 +1398,11 @@
     "en": "Tile placed",
     "value": "Ploščica položena",
     "source": "manual"
+  },
+  "game.placement.title.tile-placed-from-bazaar": {
+    "en": "Bazaar tile placed",
+    "value": "Ploščica z bazarja položena",
+    "source": "ai-claude"
   },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",

@@ -3414,6 +3414,11 @@
     "value": "2-й хід: дракон вступає в гру на вулканічному озері",
     "source": "manual"
   },
+  "game.event.dragon-blocked-plural": {
+    "en": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way",
+    "value": "Дракон не зміг рушити: шлях заступає фея | Дракон зупинився після {steps} кроку: шлях заступає фея | Дракон зупинився після {steps} кроків: шлях заступає фея | Дракон зупинився після {steps} кроків: шлях заступає фея",
+    "source": "ai-claude"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Отримав підданця",
@@ -3979,6 +3984,11 @@
     "value": "Другий хід завдяки вулканічному озеру",
     "source": "manual"
   },
+  "game.placement.title.dragon-blocked": {
+    "en": "Fairy blocked the dragon",
+    "value": "Фея заблокувала дракона",
+    "source": "ai-claude"
+  },
   "game.placement.title.exchanged": {
     "en": "Prisoners exchanged",
     "value": "Обмін полоненими",
@@ -4023,6 +4033,11 @@
     "en": "Tile placed",
     "value": "Плитку викладено",
     "source": "manual"
+  },
+  "game.placement.title.tile-placed-from-bazaar": {
+    "en": "Bazaar tile placed",
+    "value": "Викладено плитку з базару",
+    "source": "ai-claude"
   },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",

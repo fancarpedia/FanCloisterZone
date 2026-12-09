@@ -1104,6 +1104,11 @@
     "value": "2.º turno: el dragón entra en juego en el lago del volcán",
     "source": "manual"
   },
+  "game.event.dragon-blocked-plural": {
+    "en": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way",
+    "value": "El dragón no pudo moverse, el Hada le cierra el paso | El dragón se detuvo tras 1 paso, el Hada le cierra el paso | El dragón se detuvo tras {steps} pasos, el Hada le cierra el paso",
+    "source": "ai-claude"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Ha ganado un seguidor",
@@ -1344,6 +1349,11 @@
     "value": "Segundo turno gracias al lago del volcán",
     "source": "manual"
   },
+  "game.placement.title.dragon-blocked": {
+    "en": "Fairy blocked the dragon",
+    "value": "El Hada bloqueó al dragón",
+    "source": "ai-claude"
+  },
   "game.placement.title.exchanged": {
     "en": "Prisoners exchanged",
     "value": "Intercambio de prisioneros",
@@ -1388,6 +1398,11 @@
     "en": "Tile placed",
     "value": "Loseta colocada",
     "source": "manual"
+  },
+  "game.placement.title.tile-placed-from-bazaar": {
+    "en": "Bazaar tile placed",
+    "value": "Loseta del bazar colocada",
+    "source": "ai-claude"
   },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",

@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20-ai",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "2. tura: rozbudował obszar budowniczym",
       "double-turn-river-volcano": "2. tura: smok wchodzi do gry na jeziorze wulkanu",
+      "dragon-blocked-plural": "Smok nie mógł się ruszyć, drogę zagradza mu Wróżka | Smok zatrzymał się po 1 kroku, drogę zagradza mu Wróżka | Smok zatrzymał się po {steps} krokach, drogę zagradza mu Wróżka | Smok zatrzymał się po {steps} krokach, drogę zagradza mu Wróżka",
       "meeple-awarded": "Otrzymał podwładnego",
       "meeple-awarded-hole": "Wypełnił lukę"
     },
@@ -588,6 +589,7 @@
         "discarded": "Odrzucona",
         "double-turn": "Druga tura dzięki budowniczemu",
         "double-turn-river-volcano": "Druga tura dzięki jezioru wulkanu",
+        "dragon-blocked": "Wróżka zablokowała smoka",
         "exchanged": "Wymiana zakładników",
         "moved": "Przesunięcie: {figure}",
         "placed": "Umieszczenie: {figure}",
@@ -596,7 +598,8 @@
         "removed": "Usunięcie: {figure}",
         "revealed": "{figure} odkryty i podliczony",
         "scoring-abbot": "Punktowanie Opata",
-        "tile-placed": "Płytka położona"
+        "tile-placed": "Płytka położona",
+        "tile-placed-from-bazaar": "Płytka z bazaru położona"
       }
     },
     "ransom": {

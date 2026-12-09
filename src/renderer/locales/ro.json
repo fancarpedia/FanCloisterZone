@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "A doua tură: s-a extins un teritoriu cu constructorul",
       "double-turn-river-volcano": "A doua tură: dragonul intră în joc pe lacul cu vulcan",
+      "dragon-blocked-plural": "Dragonul nu s-a putut muta; zâna îi stă în cale | Dragonul s-a oprit după 1 pas; zâna îi stă în cale | Dragonul s-a oprit după {steps} pași; zâna îi stă în cale",
       "meeple-awarded": "A dobândit un meeple",
       "meeple-awarded-hole": "Umplut o gaură"
     },
@@ -588,6 +589,7 @@
         "discarded": "Decartat",
         "double-turn": "A doua tură de către constructor",
         "double-turn-river-volcano": "A doua tură de către lacul cu vulcan",
+        "dragon-blocked": "Zâna a blocat dragonul",
         "exchanged": "Prizonierii schimbați între ei",
         "moved": "{figure} s-a mutat",
         "placed": "{figure} s-a plasat",
@@ -596,7 +598,8 @@
         "removed": "{figure} s-a înlăturat",
         "revealed": "{figure}, dezvăluit și evaluat",
         "scoring-abbot": "Se evaluează abatele",
-        "tile-placed": "Cartonaș plasat"
+        "tile-placed": "Cartonaș plasat",
+        "tile-placed-from-bazaar": "Cartonaș de la bazar plasat"
       }
     },
     "ransom": {

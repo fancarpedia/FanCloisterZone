@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20-ai",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "2.º turno: ha ampliado una zona con el constructor",
       "double-turn-river-volcano": "2.º turno: el dragón entra en juego en el lago del volcán",
+      "dragon-blocked-plural": "El dragón no pudo moverse, el Hada le cierra el paso | El dragón se detuvo tras 1 paso, el Hada le cierra el paso | El dragón se detuvo tras {steps} pasos, el Hada le cierra el paso",
       "meeple-awarded": "Ha ganado un seguidor",
       "meeple-awarded-hole": "Ha rellenado un hueco"
     },
@@ -588,6 +589,7 @@
         "discarded": "Descartada",
         "double-turn": "Segundo turno gracias al constructor",
         "double-turn-river-volcano": "Segundo turno gracias al lago del volcán",
+        "dragon-blocked": "El Hada bloqueó al dragón",
         "exchanged": "Intercambio de prisioneros",
         "moved": "Movimiento: {figure}",
         "placed": "Colocación: {figure}",
@@ -596,7 +598,8 @@
         "removed": "Retirada: {figure}",
         "revealed": "{figure} revelada y puntuada",
         "scoring-abbot": "Puntuación del abad",
-        "tile-placed": "Loseta colocada"
+        "tile-placed": "Loseta colocada",
+        "tile-placed-from-bazaar": "Loseta del bazar colocada"
       }
     },
     "ransom": {

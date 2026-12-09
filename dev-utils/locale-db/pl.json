@@ -1104,6 +1104,11 @@
     "value": "2. tura: smok wchodzi do gry na jeziorze wulkanu",
     "source": "manual"
   },
+  "game.event.dragon-blocked-plural": {
+    "en": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way",
+    "value": "Smok nie mógł się ruszyć, drogę zagradza mu Wróżka | Smok zatrzymał się po 1 kroku, drogę zagradza mu Wróżka | Smok zatrzymał się po {steps} krokach, drogę zagradza mu Wróżka | Smok zatrzymał się po {steps} krokach, drogę zagradza mu Wróżka",
+    "source": "ai-claude"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Otrzymał podwładnego",
@@ -1344,6 +1349,11 @@
     "value": "Druga tura dzięki jezioru wulkanu",
     "source": "manual"
   },
+  "game.placement.title.dragon-blocked": {
+    "en": "Fairy blocked the dragon",
+    "value": "Wróżka zablokowała smoka",
+    "source": "ai-claude"
+  },
   "game.placement.title.exchanged": {
     "en": "Prisoners exchanged",
     "value": "Wymiana zakładników",
@@ -1388,6 +1398,11 @@
     "en": "Tile placed",
     "value": "Płytka położona",
     "source": "manual"
+  },
+  "game.placement.title.tile-placed-from-bazaar": {
+    "en": "Bazaar tile placed",
+    "value": "Płytka z bazaru położona",
+    "source": "ai-claude"
   },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",

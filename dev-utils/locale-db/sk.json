@@ -1074,6 +1074,11 @@
     "value": "2. ťah: drak vstupuje do hry na sopečnom jazere",
     "source": "manual"
   },
+  "game.event.dragon-blocked-plural": {
+    "en": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way",
+    "value": "Drak sa nemohol pohnúť, v ceste mu stojí víla | Drak zastavil po 1 kroku, v ceste mu stojí víla | Drak zastavil po {steps} krokoch, v ceste mu stojí víla | Drak zastavil po {steps} krokoch, v ceste mu stojí víla",
+    "source": "ai-claude"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Získal figúrku",
@@ -1314,6 +1319,11 @@
     "value": "Druhý ťah vďaka sopečnému jazeru",
     "source": "manual"
   },
+  "game.placement.title.dragon-blocked": {
+    "en": "Fairy blocked the dragon",
+    "value": "Víla zablokovala draka",
+    "source": "ai-claude"
+  },
   "game.placement.title.exchanged": {
     "en": "Prisoners exchanged",
     "value": "Výmena zajatcov",
@@ -1358,6 +1368,11 @@
     "en": "Tile placed",
     "value": "Položená kartička",
     "source": "manual"
+  },
+  "game.placement.title.tile-placed-from-bazaar": {
+    "en": "Bazaar tile placed",
+    "value": "Položená kartička z bazáru",
+    "source": "ai-claude"
   },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",

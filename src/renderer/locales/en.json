@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20",
+  "@version": "0.15.21",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -465,9 +465,9 @@
     "event": {
       "double-turn-builder": "2nd turn: extended a feature with the builder",
       "double-turn-river-volcano": "2nd turn: dragon enters the game on the volcano lake",
+      "dragon-blocked-plural": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way",
       "meeple-awarded": "Earned a meeple",
-      "meeple-awarded-hole": "Filled a hole",
-      "dragon-blocked-plural": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way"
+      "meeple-awarded-hole": "Filled a hole"
     },
     "feature": {
       "acrobats": "Acrobats",
@@ -589,6 +589,7 @@
         "discarded": "Discarded",
         "double-turn": "Second turn by the builder",
         "double-turn-river-volcano": "Second turn by the volcano lake",
+        "dragon-blocked": "Fairy blocked the dragon",
         "exchanged": "Prisoners exchanged",
         "moved": "{figure} moved",
         "placed": "{figure} placed",
@@ -598,7 +599,7 @@
         "revealed": "{figure} revealed and scored",
         "scoring-abbot": "Scoring Abbot",
         "tile-placed": "Tile placed",
-        "dragon-blocked": "Fairy blocked the dragon"
+        "tile-placed-from-bazaar": "Bazaar tile placed"
       }
     },
     "ransom": {

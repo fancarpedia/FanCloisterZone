@@ -639,6 +639,11 @@
     "value": "Cartonaș plasat",
     "source": "manual"
   },
+  "game.placement.title.tile-placed-from-bazaar": {
+    "en": "Bazaar tile placed",
+    "value": "Cartonaș de la bazar plasat",
+    "source": "ai-claude"
+  },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",
     "value": "Un meeple a fost deja răscumpărat în această tură — doar unul pe tură",

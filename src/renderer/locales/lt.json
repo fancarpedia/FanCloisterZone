@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20-ai",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "2-as ėjimas: statybininku išplėtė vietovę",
       "double-turn-river-volcano": "2-as ėjimas: drakonas įžengia į žaidimą prie ugnikalnio ežero",
+      "dragon-blocked-plural": "Drakonas negalėjo judėti, kelią jam užstoja Fėja | Drakonas sustojo po {steps} žingsnio, kelią jam užstoja Fėja | Drakonas sustojo po {steps} žingsnių, kelią jam užstoja Fėja | Drakonas sustojo po {steps} žingsnių, kelią jam užstoja Fėja",
       "meeple-awarded": "Gavo Miplą",
       "meeple-awarded-hole": "Užpildė tarpą"
     },
@@ -588,6 +589,7 @@
         "discarded": "Išmesta",
         "double-turn": "Antras ėjimas dėl statybininko",
         "double-turn-river-volcano": "Antras ėjimas dėl ugnikalnio ežero",
+        "dragon-blocked": "Fėja užblokavo drakoną",
         "exchanged": "Belaisvių mainai",
         "moved": "Perkėlimas: {figure}",
         "placed": "Padėjimas: {figure}",
@@ -596,7 +598,8 @@
         "removed": "Pašalinimas: {figure}",
         "revealed": "{figure} atskleistas ir įvertintas",
         "scoring-abbot": "Abato įvertinimas",
-        "tile-placed": "Padėta kortelė"
+        "tile-placed": "Padėta kortelė",
+        "tile-placed-from-bazaar": "Padėta turgaus kortelė"
       }
     },
     "ransom": {

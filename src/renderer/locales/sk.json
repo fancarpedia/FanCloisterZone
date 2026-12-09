@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20-ai",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "2. ťah: staviteľom rozšíril územie",
       "double-turn-river-volcano": "2. ťah: drak vstupuje do hry na sopečnom jazere",
+      "dragon-blocked-plural": "Drak sa nemohol pohnúť, v ceste mu stojí víla | Drak zastavil po 1 kroku, v ceste mu stojí víla | Drak zastavil po {steps} krokoch, v ceste mu stojí víla | Drak zastavil po {steps} krokoch, v ceste mu stojí víla",
       "meeple-awarded": "Získal figúrku",
       "meeple-awarded-hole": "Zaplnil dieru"
     },
@@ -588,6 +589,7 @@
         "discarded": "Vyradená",
         "double-turn": "Druhý ťah vďaka staviteľovi",
         "double-turn-river-volcano": "Druhý ťah vďaka sopečnému jazeru",
+        "dragon-blocked": "Víla zablokovala draka",
         "exchanged": "Výmena zajatcov",
         "moved": "Presun: {figure}",
         "placed": "Umiestnenie: {figure}",
@@ -596,7 +598,8 @@
         "removed": "Odstránenie: {figure}",
         "revealed": "{figure} odhalený a vyhodnotený",
         "scoring-abbot": "Vyhodnotenie opáta",
-        "tile-placed": "Položená kartička"
+        "tile-placed": "Položená kartička",
+        "tile-placed-from-bazaar": "Položená kartička z bazáru"
       }
     },
     "ransom": {

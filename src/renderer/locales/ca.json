@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20-ai",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "2n torn: ha ampliat una zona amb el constructor",
       "double-turn-river-volcano": "2n torn: el drac entra en joc al llac del volcà",
+      "dragon-blocked-plural": "El drac no s'ha pogut moure, la Fada li barra el pas | El drac s'ha aturat després d'1 pas, la Fada li barra el pas | El drac s'ha aturat després de {steps} passos, la Fada li barra el pas",
       "meeple-awarded": "Ha obtingut un seguidor",
       "meeple-awarded-hole": "Ha omplert un buit"
     },
@@ -588,6 +589,7 @@
         "discarded": "Descartada",
         "double-turn": "Segon torn gràcies al constructor",
         "double-turn-river-volcano": "Segon torn gràcies al llac del volcà",
+        "dragon-blocked": "La Fada ha bloquejat el drac",
         "exchanged": "Intercanvi de presoners",
         "moved": "Moviment: {figure}",
         "placed": "Col·locació: {figure}",
@@ -596,7 +598,8 @@
         "removed": "Retirada: {figure}",
         "revealed": "{figure} revelada i puntuada",
         "scoring-abbot": "Puntuació de l'abat",
-        "tile-placed": "Peça col·locada"
+        "tile-placed": "Peça col·locada",
+        "tile-placed-from-bazaar": "Peça del basar col·locada"
       }
     },
     "ransom": {

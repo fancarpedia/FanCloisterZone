@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20-ai",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "2. Zug: ein Gebiet mit dem Baumeister erweitert",
       "double-turn-river-volcano": "2. Zug: Der Drache kommt am Vulkansee ins Spiel",
+      "dragon-blocked-plural": "Der Drache konnte sich nicht bewegen, die Fee steht ihm im Weg | Der Drache hielt nach 1 Schritt an, die Fee steht ihm im Weg | Der Drache hielt nach {steps} Schritten an, die Fee steht ihm im Weg",
       "meeple-awarded": "Meeple erhalten",
       "meeple-awarded-hole": "Lücke gefüllt"
     },
@@ -588,6 +589,7 @@
         "discarded": "Abgelegt",
         "double-turn": "Zweiter Zug durch den Baumeister",
         "double-turn-river-volcano": "Zweiter Zug durch den Vulkansee",
+        "dragon-blocked": "Die Fee hat den Drachen blockiert",
         "exchanged": "Gefangene ausgetauscht",
         "moved": "{figure} versetzt",
         "placed": "{figure} eingesetzt",
@@ -596,7 +598,8 @@
         "removed": "{figure} entfernt",
         "revealed": "{figure} aufgedeckt und gewertet",
         "scoring-abbot": "Abt gewertet",
-        "tile-placed": "Plättchen gelegt"
+        "tile-placed": "Plättchen gelegt",
+        "tile-placed-from-bazaar": "Basarplättchen gelegt"
       }
     },
     "ransom": {

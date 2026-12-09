@@ -35,3 +35,24 @@ export function auctionResult (ev, siblings = [], noAuction = false) {
   }
   return { ...base, key: 'bazaar-bought-plural', plural: true, owner: player }
 }
+
+// The auction a Bazaar tile placed from the supply (history tile-placed with source 'bazaar') was
+// won at: the latest tile-auctioned event of that tile, at or before the placement's turn, that
+// handed it to the placing player. Returns { ev, siblings } (siblings: the events of the auction's
+// turn, for auctionResult), or null when there is none (e.g. history cut short).
+export function bazaarAuctionOf (history, placedEv, player, noAuction = false) {
+  if (!placedEv || placedEv.source !== 'bazaar') return null
+  const turns = history || []
+  let start = turns.findIndex(t => (t.events || []).includes(placedEv))
+  if (start === -1) start = turns.length - 1
+  for (let i = start; i >= 0; i--) {
+    const events = turns[i].events || []
+    const upTo = i === start && events.includes(placedEv) ? events.indexOf(placedEv) : events.length
+    for (let j = upTo - 1; j >= 0; j--) {
+      const e = events[j]
+      if (e.type !== 'tile-auctioned' || e.tile !== placedEv.tile) continue
+      if (auctionResult(e, events, noAuction).owner === player) return { ev: e, siblings: events }
+    }
+  }
+  return null
+}

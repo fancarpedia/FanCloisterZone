@@ -1264,6 +1264,11 @@
     "value": "2-as ėjimas: drakonas įžengia į žaidimą prie ugnikalnio ežero",
     "source": "manual"
   },
+  "game.event.dragon-blocked-plural": {
+    "en": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way",
+    "value": "Drakonas negalėjo judėti, kelią jam užstoja Fėja | Drakonas sustojo po {steps} žingsnio, kelią jam užstoja Fėja | Drakonas sustojo po {steps} žingsnių, kelią jam užstoja Fėja | Drakonas sustojo po {steps} žingsnių, kelią jam užstoja Fėja",
+    "source": "ai-claude"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Gavo Miplą",
@@ -1514,6 +1519,11 @@
     "value": "Antras ėjimas dėl ugnikalnio ežero",
     "source": "manual"
   },
+  "game.placement.title.dragon-blocked": {
+    "en": "Fairy blocked the dragon",
+    "value": "Fėja užblokavo drakoną",
+    "source": "ai-claude"
+  },
   "game.placement.title.exchanged": {
     "en": "Prisoners exchanged",
     "value": "Belaisvių mainai",
@@ -1558,6 +1568,11 @@
     "en": "Tile placed",
     "value": "Padėta kortelė",
     "source": "manual"
+  },
+  "game.placement.title.tile-placed-from-bazaar": {
+    "en": "Bazaar tile placed",
+    "value": "Padėta turgaus kortelė",
+    "source": "ai-claude"
   },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",

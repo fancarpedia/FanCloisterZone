@@ -1104,6 +1104,11 @@
     "value": "2e beurt: de draak komt in het spel op het vulkaanmeer",
     "source": "manual"
   },
+  "game.event.dragon-blocked-plural": {
+    "en": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way",
+    "value": "De draak kon niet bewegen, de fee staat in de weg | De draak stopte na 1 stap, de fee staat in de weg | De draak stopte na {steps} stappen, de fee staat in de weg",
+    "source": "ai-claude"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Heeft een meeple gekregen",
@@ -1344,6 +1349,11 @@
     "value": "Tweede beurt dankzij het vulkaanmeer",
     "source": "manual"
   },
+  "game.placement.title.dragon-blocked": {
+    "en": "Fairy blocked the dragon",
+    "value": "Fee blokkeerde de draak",
+    "source": "ai-claude"
+  },
   "game.placement.title.exchanged": {
     "en": "Prisoners exchanged",
     "value": "Gevangenen geruild",
@@ -1388,6 +1398,11 @@
     "en": "Tile placed",
     "value": "Tegel gelegd",
     "source": "manual"
+  },
+  "game.placement.title.tile-placed-from-bazaar": {
+    "en": "Bazaar tile placed",
+    "value": "Bazaartegel gelegd",
+    "source": "ai-claude"
   },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",

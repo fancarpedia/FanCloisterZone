@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20-ai",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "2-й ход: строителем расширен объект",
       "double-turn-river-volcano": "2-й ход: дракон вступает в игру на вулканическом озере",
+      "dragon-blocked-plural": "Дракон не смог сдвинуться, Фея преграждает ему путь | Дракон остановился через {steps} шаг, Фея преграждает ему путь | Дракон остановился через {steps} шага, Фея преграждает ему путь | Дракон остановился через {steps} шагов, Фея преграждает ему путь",
       "meeple-awarded": "Получил мипла",
       "meeple-awarded-hole": "Заполнил пустое место"
     },
@@ -588,6 +589,7 @@
         "discarded": "Сброшен",
         "double-turn": "Второй ход благодаря строителю",
         "double-turn-river-volcano": "Второй ход благодаря вулканическому озеру",
+        "dragon-blocked": "Фея заблокировала дракона",
         "exchanged": "Обмен пленными",
         "moved": "Перемещение: {figure}",
         "placed": "Размещение: {figure}",
@@ -596,7 +598,8 @@
         "removed": "Удаление: {figure}",
         "revealed": "{figure}: раскрыт и подсчитан",
         "scoring-abbot": "Подсчёт аббата",
-        "tile-placed": "Тайл выложен"
+        "tile-placed": "Тайл выложен",
+        "tile-placed-from-bazaar": "Размещён тайл базара"
       }
     },
     "ransom": {

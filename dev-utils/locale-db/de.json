@@ -1099,6 +1099,11 @@
     "value": "2. Zug: Der Drache kommt am Vulkansee ins Spiel",
     "source": "manual"
   },
+  "game.event.dragon-blocked-plural": {
+    "en": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way",
+    "value": "Der Drache konnte sich nicht bewegen, die Fee steht ihm im Weg | Der Drache hielt nach 1 Schritt an, die Fee steht ihm im Weg | Der Drache hielt nach {steps} Schritten an, die Fee steht ihm im Weg",
+    "source": "ai-claude"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Meeple erhalten",
@@ -1339,6 +1344,11 @@
     "value": "Zweiter Zug durch den Vulkansee",
     "source": "manual"
   },
+  "game.placement.title.dragon-blocked": {
+    "en": "Fairy blocked the dragon",
+    "value": "Die Fee hat den Drachen blockiert",
+    "source": "ai-claude"
+  },
   "game.placement.title.exchanged": {
     "en": "Prisoners exchanged",
     "value": "Gefangene ausgetauscht",
@@ -1383,6 +1393,11 @@
     "en": "Tile placed",
     "value": "Plättchen gelegt",
     "source": "manual"
+  },
+  "game.placement.title.tile-placed-from-bazaar": {
+    "en": "Bazaar tile placed",
+    "value": "Basarplättchen gelegt",
+    "source": "ai-claude"
   },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",

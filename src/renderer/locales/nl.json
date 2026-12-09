@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20-ai",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "2e beurt: een gebied uitgebreid met de bouwmeester",
       "double-turn-river-volcano": "2e beurt: de draak komt in het spel op het vulkaanmeer",
+      "dragon-blocked-plural": "De draak kon niet bewegen, de fee staat in de weg | De draak stopte na 1 stap, de fee staat in de weg | De draak stopte na {steps} stappen, de fee staat in de weg",
       "meeple-awarded": "Heeft een meeple gekregen",
       "meeple-awarded-hole": "Heeft een gat opgevuld"
     },
@@ -588,6 +589,7 @@
         "discarded": "Afgelegd",
         "double-turn": "Tweede beurt dankzij de bouwmeester",
         "double-turn-river-volcano": "Tweede beurt dankzij het vulkaanmeer",
+        "dragon-blocked": "Fee blokkeerde de draak",
         "exchanged": "Gevangenen geruild",
         "moved": "{figure} verplaatst",
         "placed": "{figure} geplaatst",
@@ -596,7 +598,8 @@
         "removed": "{figure} verwijderd",
         "revealed": "{figure} onthuld en gewaardeerd",
         "scoring-abbot": "Abt gewaardeerd",
-        "tile-placed": "Tegel gelegd"
+        "tile-placed": "Tegel gelegd",
+        "tile-placed-from-bazaar": "Bazaartegel gelegd"
       }
     },
     "ransom": {

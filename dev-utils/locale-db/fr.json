@@ -754,6 +754,11 @@
     "value": "2e tour : le dragon entre en jeu sur le lac du volcan",
     "source": "manual"
   },
+  "game.event.dragon-blocked-plural": {
+    "en": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way",
+    "value": "Le dragon n'a pas pu bouger, la fée lui barre la route | Le dragon s'est arrêté après 1 case, la fée lui barre la route | Le dragon s'est arrêté après {steps} cases, la fée lui barre la route",
+    "source": "ai-claude"
+  },
   "game.feature.kingdom": {
     "en": "Kingdom",
     "value": "Royaume",
@@ -969,6 +974,11 @@
     "value": "Deuxième tour grâce au lac du volcan",
     "source": "manual"
   },
+  "game.placement.title.dragon-blocked": {
+    "en": "Fairy blocked the dragon",
+    "value": "La fée a bloqué le dragon",
+    "source": "ai-claude"
+  },
   "game.placement.title.exchanged": {
     "en": "Prisoners exchanged",
     "value": "Échange de prisonniers",
@@ -1013,6 +1023,11 @@
     "en": "Tile placed",
     "value": "Tuile posée",
     "source": "manual"
+  },
+  "game.placement.title.tile-placed-from-bazaar": {
+    "en": "Bazaar tile placed",
+    "value": "Tuile du bazar posée",
+    "source": "ai-claude"
   },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",

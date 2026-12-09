@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.20-ai",
+  "@version": "0.15.21-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -465,6 +465,7 @@
     "event": {
       "double-turn-builder": "2e tour : a agrandi une zone grâce au bâtisseur",
       "double-turn-river-volcano": "2e tour : le dragon entre en jeu sur le lac du volcan",
+      "dragon-blocked-plural": "Le dragon n'a pas pu bouger, la fée lui barre la route | Le dragon s'est arrêté après 1 case, la fée lui barre la route | Le dragon s'est arrêté après {steps} cases, la fée lui barre la route",
       "meeple-awarded": "A gagné un meeple",
       "meeple-awarded-hole": "A bouché un trou"
     },
@@ -588,6 +589,7 @@
         "discarded": "Défaussée",
         "double-turn": "Deuxième tour grâce au bâtisseur",
         "double-turn-river-volcano": "Deuxième tour grâce au lac du volcan",
+        "dragon-blocked": "La fée a bloqué le dragon",
         "exchanged": "Échange de prisonniers",
         "moved": "Déplacement : {figure}",
         "placed": "Pose : {figure}",
@@ -596,7 +598,8 @@
         "removed": "Retrait : {figure}",
         "revealed": "{figure} révélé et décompté",
         "scoring-abbot": "Décompte de l’abbé",
-        "tile-placed": "Tuile posée"
+        "tile-placed": "Tuile posée",
+        "tile-placed-from-bazaar": "Tuile du bazar posée"
       }
     },
     "ransom": {

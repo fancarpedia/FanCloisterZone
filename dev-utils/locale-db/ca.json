@@ -989,6 +989,11 @@
     "value": "2n torn: el drac entra en joc al llac del volcà",
     "source": "manual"
   },
+  "game.event.dragon-blocked-plural": {
+    "en": "The dragon could not move, the Fairy stands in its way | The dragon stopped after 1 step, the Fairy stands in its way | The dragon stopped after {steps} steps, the Fairy stands in its way",
+    "value": "El drac no s'ha pogut moure, la Fada li barra el pas | El drac s'ha aturat després d'1 pas, la Fada li barra el pas | El drac s'ha aturat després de {steps} passos, la Fada li barra el pas",
+    "source": "ai-claude"
+  },
   "game.event.meeple-awarded": {
     "en": "Earned a meeple",
     "value": "Ha obtingut un seguidor",
@@ -1234,6 +1239,11 @@
     "value": "Segon torn gràcies al llac del volcà",
     "source": "manual"
   },
+  "game.placement.title.dragon-blocked": {
+    "en": "Fairy blocked the dragon",
+    "value": "La Fada ha bloquejat el drac",
+    "source": "ai-claude"
+  },
   "game.placement.title.exchanged": {
     "en": "Prisoners exchanged",
     "value": "Intercanvi de presoners",
@@ -1278,6 +1288,11 @@
     "en": "Tile placed",
     "value": "Peça col·locada",
     "source": "manual"
+  },
+  "game.placement.title.tile-placed-from-bazaar": {
+    "en": "Bazaar tile placed",
+    "value": "Peça del basar col·locada",
+    "source": "ai-claude"
   },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",
