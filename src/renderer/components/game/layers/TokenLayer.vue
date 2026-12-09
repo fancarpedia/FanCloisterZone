@@ -90,6 +90,20 @@
       <!-- 80×100 artwork (a stack of 5 cheeses) at 3×, centred on the point -->
       <image href="~/assets/figures/curd_cheese.svg" width="240" height="300" />
     </g>
+    <!-- Royal Privileges: face-down tokens on empty spots, centred in the cell (900×900, so the
+         500×500 token from 200,200) and kept upright around that centre. Never in the way of a
+         click; see-through while a tile is being placed over it. A revealed token leaves the
+         board: its face is shown in the history, before its score. -->
+    <g
+      v-for="position in (tokens.ROYAL_PRIVILEGE || [])"
+      :key="'royal-privilege-' + positionAsKey(position)"
+      :transform="transformPosition(position) + ' ' + upright(450, 450)"
+      :class="['royal-privilege', { 'under-placement': isUnderPlacement(position), 'awaiting-reveal': isAwaitingReveal(position) }]"
+    >
+      <!-- waiting for the turn player to lay the covered token vertically or horizontally: it
+           keeps turning between the two ways -->
+      <image class="token-art" href="~/assets/figures/royal_privilege.png" x="200" y="200" width="500" height="500" />
+    </g>
     <g
       v-for="pointer in tokens.GAMBLERSLUCKSHIELD_0"
       :key="'gamblers-luck-shield-' + pointerAsKey(pointer)"
@@ -131,13 +145,11 @@
 <script>
 import { mapGetters, mapState } from 'vuex'
 import LayerMixin from '@/components/game/layers/LayerMixin'
+import { coveredToken } from '@/utils/royal-privileges'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
 
 export default {
-  components: {
-  },
-
   mixins: [LayerMixin],
 
   data () {
@@ -150,8 +162,18 @@ export default {
     }),
 
     ...mapState({
-      tokens: state => state.game.tokens
+      tokens: state => state.game.tokens,
+      // [position, rotation] of the hovered tile placement, or null
+      placementMouseOver: state => state.board.tilePlacementMouseOver,
+      phase: state => state.game.phase,
+      placedTiles: state => state.game.placedTiles
     }),
+
+    // the token the just-placed tile covers while its reveal waits for the player's choice
+    awaitingReveal () {
+      if (this.phase !== 'TilePlacementConfirmPhase') return null
+      return coveredToken(this.tokens, this.placedTiles)
+    },
 
     tunnels () {
       return Object.keys(this.tokens).filter(k => k.startsWith('TUNNEL_')).map(k => {
@@ -166,6 +188,17 @@ export default {
   },
 
   methods: {
+    isAwaitingReveal (position) {
+      const p = this.awaitingReveal
+      return !!p && p[0] === position[0] && p[1] === position[1]
+    },
+
+    // a tile is being placed (hovered) on this token's cell
+    isUnderPlacement (position) {
+      const over = this.placementMouseOver && this.placementMouseOver[0]
+      return !!over && over[0] === position[0] && over[1] === position[1]
+    },
+
     ferryTransform (location) {
       if (location === 'WE') return ''
       if (location === 'NS') return 'rotate(90 450 450)'
@@ -179,4 +212,29 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+.royal-privilege
+  pointer-events: none
+  transition: opacity 0.15s
+
+  &.under-placement
+    opacity: 0.35
+
+  // waiting for the choice: the token turns a quarter and back (vertical ⇄ horizontal), pausing
+  // at each way
+  &.awaiting-reveal .token-art
+    transform-box: fill-box
+    transform-origin: center
+    animation: royal-privilege-turn 2.4s ease-in-out infinite
+
+@keyframes royal-privilege-turn
+  0%, 30%
+    transform: rotate(0deg)
+  50%, 80%
+    transform: rotate(90deg)
+  100%
+    transform: rotate(0deg)
+
+@media (prefers-reduced-motion: reduce)
+  .royal-privilege.awaiting-reveal .token-art
+    animation: none
 </style>

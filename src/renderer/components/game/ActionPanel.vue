@@ -153,6 +153,7 @@ import FerryPhaseAction from '@/components/game/actions/FerryPhaseAction.vue'
 import GameResultPanel from '@/components/game/GameResultPanel.vue'
 import ResignationPanel from '@/components/game/ResignationPanel.vue'
 import GoldPiecePhaseAction from '@/components/game/actions/GoldPiecePhaseAction.vue'
+import RoyalPrivilegePlacementPhaseAction from '@/components/game/actions/RoyalPrivilegePlacementPhaseAction.vue'
 import PointsExpression from '@/components/game/PointsExpression.vue'
 import RemoveMageOrWitchAction from '@/components/game/actions/RemoveMageOrWitchAction.vue'
 import AwardedMeeplePanel from '@/components/game/AwardedMeeplePanel.vue'
@@ -200,6 +201,7 @@ export default {
     GameResultPanel,
     ResignationPanel,
     GoldPiecePhaseAction,
+    RoyalPrivilegePlacementPhaseAction,
     FerryPhaseAction,
     PointsExpression,
     RemoveMageOrWitchAction,

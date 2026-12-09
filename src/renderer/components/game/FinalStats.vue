@@ -223,6 +223,8 @@ const CATEGORIES = [
   { name: 'decinsky-sneznik', title: 'game.element.decinsky-sneznik' },
   { name: 'river', title: 'game.feature.fishermen' },
   { name: 'courier', title: 'game.element.courier', explode: true },
+  // Royal Privileges: tokens laid (scoring their neighbours) vs tokens turned over (their area)
+  { name: 'royal-privilege', title: 'game.element.royal-privileges', explode: true },
   { name: 'fishhut', title: 'game.feature.fishhut' }
 ]
 
@@ -428,7 +430,8 @@ export default {
           'decinsky-sneznik': (new Array(this.players.length)).fill(0),
           'river': (new Array(this.players.length)).fill(0),
           'courier': (new Array(this.players.length)).fill(0),
-          'fishhut': (new Array(this.players.length)).fill(0)
+          'fishhut': (new Array(this.players.length)).fill(0),
+          'royal-privilege': (new Array(this.players.length)).fill(0)
         },
         // per-category item breakdown: { category: { itemName: [pointsPerPlayer] } }
         items: {},
@@ -489,6 +492,9 @@ export default {
                 } else if (cat === 'courier') {
                   // courier.<feature expression> — group by the scored feature
                   addItem(cat, 'feature.' + (name.split('.')[1] || 'other'), idx, points)
+                } else if (cat === 'royal-privilege') {
+                  // royal-privilege.placed (token laid) vs royal-privilege.<kind> (token turned over)
+                  addItem(cat, name === 'royal-privilege.placed' ? name : 'royal-privilege.revealed', idx, points)
                 } else if (cat === 'flowers') {
                   // flowers bonus — group by the feature/figure it was earned on
                   const feature = featureOf(ptr)
@@ -537,6 +543,9 @@ export default {
       if (name.startsWith('fairy.')) return 'fairy'
       if (name.startsWith('black-fairy.')) return 'black-fairy'
       if (name.startsWith('ransompaid.')) return 'tower'
+      // a laid token shows its back, a turned-over one a face
+      if (name === 'royal-privilege.placed') return 'royal-privilege'
+      if (name === 'royal-privilege.revealed') return 'royal-privilege.cross'
       if (name.startsWith('feature.')) return name.split('.')[1]
       return null
     },
@@ -556,6 +565,8 @@ export default {
       if (name === 'fairy.completed' || name === 'black-fairy.completed') return this.$t('game.scoring.feature-scored')
       if (name === 'ransompaid.income') return this.$t('game.scoring.income')
       if (name === 'ransompaid.payment') return this.$t('game.scoring.payment')
+      if (name === 'royal-privilege.placed') return this.$t('game.scoring.royal-privilege-placed')
+      if (name === 'royal-privilege.revealed') return this.$t('game.scoring.royal-privilege-revealed')
       if (name.startsWith('castle.') || name.startsWith('feature.')) {
         const f = name.split('.')[1]
         if (this.$te('game.feature.' + f)) return this.$t('game.feature.' + f)

@@ -2,6 +2,9 @@ import fs from 'fs'
 import { execFile } from 'child_process'
 import crypto from 'crypto'
 
+import { GameElement } from '@/models/elements'
+import { elementsNeedScoringBoard } from '@/utils/scoring-board'
+
 export const state = () => ({
   // bumped on every expansion (re)load — $tiles is not reactive, so views listing expansions
   // (the Tile Set Boxes) depend on this to show an add-on installed while the app runs
@@ -21,6 +24,9 @@ export const state = () => ({
   showGameFeatureHints: false,
   showPotentialScore: false,
   showGameHistory: true,
+  // the bottom scoring board turned on / off for this game from the menu (B); null = automatic
+  // (the setting "always", or a game using an element that asks for it)
+  scoringBoardToggle: null,
   // Player supply (followers, tokens, prisoners) in the aside. Starts collapsed: it only has an
   // effect on small screens, where the full panels leave no room for the board, and there the
   // score and flowers alone are what a player needs at a glance.
@@ -102,6 +108,15 @@ export const mutations = {
     state.showGameHistory = !state.showGameHistory
   },
 
+  // `shown`: whether the scoring board shows now — the toggle turns it the other way
+  toggleScoringBoard (state, shown) {
+    state.scoringBoardToggle = !shown
+  },
+
+  scoringBoardToggle (state, value) {
+    state.scoringBoardToggle = value
+  },
+
   togglePlayerSupply (state) {
     state.showPlayerSupply = !state.showPlayerSupply
   },
@@ -152,7 +167,13 @@ export const mutations = {
 }
 
 export const getters = {
-  loaded: state => state.loaded.addons && state.loaded.tiles
+  loaded: state => state.loaded.addons && state.loaded.tiles,
+
+  // the bottom scoring board: as toggled from the menu, else always (setting) or in a game using an
+  // element that asks for it (Inns, Mini Meeple, Royal Privileges, …)
+  scoringBoardShown: state => state.scoringBoardToggle !== null
+    ? state.scoringBoardToggle
+    : (!!state.settings.scoringBoardAlways || elementsNeedScoringBoard(state.game.setup?.elements, GameElement.get))
 }
 
 export const actions = {

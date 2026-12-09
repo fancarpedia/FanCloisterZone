@@ -1,7 +1,7 @@
 <template>
   <section @click="onClick">
     <div class="expr-title">
-      <ScoringIcon :name="expr.name" :size="60" class="title-icon" />
+      <ScoringIcon :name="expr.name" :size="60" :privilege-rotation="privilegeRotation" class="title-icon" />
       <div class="title-text">
         <div>{{ title }}</div>
         <div v-if="subtitle" class="sub">{{ subtitle }}</div>
@@ -51,6 +51,8 @@
 <script>
 import { mapGetters } from 'vuex'
 
+import { revealedAt } from '@/utils/royal-privileges'
+
 import { Expansion } from '@/models/expansions'
 import ExpressionItem from '@/components/game/ExpressionItem'
 import Meeple from '@/components/game/Meeple'
@@ -79,6 +81,8 @@ const TITLE_MAPPING = {
   'kingdom': 'game.feature.kingdom',
   'trade-goods': 'game.feature.trade-goods',
   'curd-cheese': 'game.element.curd-cheese',
+  // Royal Privileges: 'royal-privilege.placed' / 'royal-privilege.<kind>' (subtitle below)
+  'royal-privilege': 'game.element.royal-privileges',
   'king': 'game.feature.king',
   'ringmaster': 'game.feature.ringmaster',
   'robber': 'game.feature.robber',
@@ -110,7 +114,14 @@ const SUBTITLE_MAPPING = {
   'barn-placed': 'game.scoring.barn-placed',
   'barn-connected': 'game.scoring.barn-connected',
   'payment': 'game.scoring.payment',
-  'income': 'game.scoring.income'
+  'income': 'game.scoring.income',
+  'royal-privilege.placed': 'game.scoring.royal-privilege-placed',
+  'royal-privilege.corner': 'game.scoring.royal-privilege-corner',
+  'royal-privilege.cross': 'game.scoring.royal-privilege-cross',
+  'royal-privilege.band-one-way': 'game.scoring.royal-privilege-band-one-way',
+  'royal-privilege.quadrant': 'game.scoring.royal-privilege-quadrant',
+  'royal-privilege.band-both-ways': 'game.scoring.royal-privilege-band-both-ways',
+  'royal-privilege.whole-board': 'game.scoring.royal-privilege-whole-board'
 }
 
 export default {
@@ -131,6 +142,14 @@ export default {
   },
 
   computed: {
+    // a revealed Royal Privilege: its rotation as it lay (the face is drawn as on the board)
+    privilegeRotation () {
+      const name = this.expr.name || ''
+      if (!name.startsWith('royal-privilege.') || name === 'royal-privilege.placed') return null
+      const r = revealedAt(this.$store.state.game.tokens?.ROYAL_PRIVILEGE_REVEALED, this.expr.ptr)
+      return r ? r.rotation : null
+    },
+
     ...mapGetters({
       colorCssClass: 'game/colorCssClass'
     }),

@@ -1,7 +1,10 @@
 <template>
+  <!-- the tile at its own rotation, turned with the board by CSS: the board's angle is committed
+       every frame while it turns, so the picture turns smoothly along with it -->
   <StandaloneTileImage
     :tile-id="ev.tile"
-    :rotation="shownRotation"
+    :rotation="ev.rotation"
+    :style="{ transform: `rotate(${boardRotation || 0}deg)` }"
     :title="ev.historyKey"
     @mouseenter.native="onMouseEnter"
     @mouseleave.native="onMouseLeave"
@@ -28,6 +31,10 @@ export default {
   },
 
   computed: {
+    boardRotation () {
+      return this.$store.state.board.rotate
+    },
+
     // the tile turned as it lies on screen: its own rotation plus the board's (a rotated board turns
     // every placed tile with it; the history shows it the same way)
     shownRotation () {

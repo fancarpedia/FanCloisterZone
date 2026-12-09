@@ -6,6 +6,8 @@
     @mouseenter="onMouseEnter"
     @mouseleave="onMouseLeave"
   >
+    <!-- a Royal Privilege shows its back here even once turned over: its face is shown with its
+         score (PointsEvent) -->
     <TokenImage
       :class="cssClass"
       :token="ev.token"
@@ -22,8 +24,9 @@ import TokenImage from '@/components/game/TokenImage'
 import { causeTitle, withCause } from '@/utils/placement-cause'
 import { tunnelRoadThenAndNow } from '@/utils/tunnel-road'
 
-// CURD = CURD_CHEESE (Olomouc Curd Cheese: a stack of 5 cheeses, unreadable at the small size)
-const FULL_SIZE_TOKENS = new Set(['WOLF', 'SHEEP', 'TUNNEL', 'FERRY', 'LB', 'BARDS', 'CURD'])
+// CURD = CURD_CHEESE (Olomouc Curd Cheese: a stack of 5 cheeses, unreadable at the small size),
+// ROYAL = ROYAL_PRIVILEGE (a face-down Royal Privilege token)
+const FULL_SIZE_TOKENS = new Set(['WOLF', 'SHEEP', 'TUNNEL', 'FERRY', 'LB', 'BARDS', 'CURD', 'ROYAL'])
 
 export default {
   components: {
