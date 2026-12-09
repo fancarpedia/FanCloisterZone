@@ -307,9 +307,17 @@ export default {
       this.$store.commit('toggleGameHistory')
     },
 
-    // moves the history by delta px, kept within the events' height
+    // the collapsed bottom scoring board's height when it is shown (pages/game.vue
+    // --scoring-board-height: 100vw * 99 / 1920; hidden on small screens), else 0
+    scoringBoardHeight () {
+      const board = document.querySelector('.game-view.with-scoring-board .scoring-board')
+      return board && board.offsetParent !== null ? document.documentElement.clientWidth * 99 / 1920 : 0
+    },
+
+    // moves the history by delta px, kept within the events' height — its end (the first placed
+    // tile) can be scrolled up to the top of the scoring board, not hidden below it
     scrollBy (delta) {
-      const availableHeight = document.documentElement.clientHeight - this.baseY
+      const availableHeight = document.documentElement.clientHeight - this.baseY - this.scoringBoardHeight()
       const maxOffset = this.eventsHeight - availableHeight + this.finalOffset
       this.offset = Math.min(Math.max(0, this.offset + delta), Math.max(0, maxOffset))
     },
