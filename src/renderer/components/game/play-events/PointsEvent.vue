@@ -209,6 +209,40 @@ export default {
         return
       }
 
+      // Church bonus (Darmstadt): the church's tile and the 8 around it, the church itself tinted as
+      // counted, and every follower in that area drawn where it stood (the meeples have usually
+      // left with the monastery's scoring) — the winners of the majority crowned, the others
+      // ringed; the majority itself is in the breakdown (PointsExpression).
+      if (name === 'church') {
+        const church = (points.involved || [])[0]
+        if (church && church.position) {
+          const area = []
+          for (let dx = -1; dx <= 1; dx++) {
+            for (let dy = -1; dy <= 1; dy++) area.push([church.position[0] + dx, church.position[1] + dy])
+          }
+          this.showTiles(area, [], [{
+            tile: this.tileOn([church.position[0], church.position[1], church.location]),
+            feature: church.feature,
+            location: church.location
+          }])
+        } else if (ptr) {
+          this.showTile(this.ptrPosition(ptr))
+        }
+        const drawn = [
+          ...(meeples || []),
+          ...(points.involvedMeeples || []).map(m => ({ ...m, involved: true }))
+        ]
+        if (drawn.length) {
+          const winners = (majority || []).filter(s => s.winner).map(s => s.player)
+          this.$store.dispatch('board/showLayer', {
+            layer: 'EventMeeplesLayer',
+            props: { meeples: drawn, winners }
+          })
+        }
+        this.$store.commit('board/pointsExpression', points)
+        return
+      }
+
       if (meeples && meeples.length) {
         // followers were returned to supply when the feature scored — draw them
         // back at their original positions so the player can see who scored, and crown
