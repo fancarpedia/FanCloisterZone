@@ -71,12 +71,12 @@
           </div>
         </template>
 
-        <!-- every player has three columns: points scored during the game, the total, and in the
+        <!-- every player has three columns: the total, points scored during the game, and in the
              final scoring -->
         <div />
         <template v-for="p in players">
-          <div :key="'during-h-'+p.index" class="part-header during">{{ $t('game.scoring.during-game') }}</div>
           <div :key="'total-h-'+p.index" class="part-header total">{{ $t('game.scoring.total') }}</div>
+          <div :key="'during-h-'+p.index" class="part-header during">{{ $t('game.scoring.during-game') }}</div>
           <div :key="'final-h-'+p.index" class="part-header final">{{ $t('game.scoring.final-scoring') }}</div>
         </template>
       </div>
@@ -305,8 +305,8 @@ export default {
     },
 
     cols () {
-      // three columns per player: during the game, total, final scoring — the total only as wide as
-      // it needs, the parts beside it pushed close to it (see .during / .final)
+      // three columns per player: total, during the game, final scoring — the middle one only as
+      // wide as it needs, the others pushed close to it (see .total / .final)
       return `grid-template-columns: 60px repeat(${this.players.length}, minmax(0, 1fr) auto minmax(0, 1fr))`
     },
 
@@ -510,16 +510,16 @@ export default {
       return stats
     },
 
-    // the three cells of every player for a row: during the game (all − final), the total, final
+    // the three cells of every player for a row: the total, during the game (all − final), final
     // scoring; a part with no points shown as a dash
     parts (points, final) {
       const cells = []
       ;(points || []).forEach((val, idx) => {
         const fin = final ? final[idx] : 0
         const during = val - fin
-        cells.push({ text: during || '–', cls: during ? 'during' : 'during none' })
         // the total as it always was: the number, 0 included
         cells.push({ text: val, cls: 'total' })
+        cells.push({ text: during || '–', cls: during ? 'during' : 'during none' })
         cells.push({ text: fin || '–', cls: fin ? 'final' : 'final none' })
       })
       return cells
@@ -679,21 +679,22 @@ export default {
     +theme using ($theme)
       color: map-get($theme, 'gray-text-color')
 
-  // the total between the two parts: the main number, the parts beside it smaller
+  // the total first, the main number; the two parts after it smaller
   .value.during, .value.final
     font-size: 0.6em
 
-  // the parts right next to the total: during the game to its left, final scoring to its right
-  .value.during, .part-header.during
+  // kept close together: the total right-aligned, during the game in the middle, final scoring
+  // left-aligned
+  .value.total, .part-header.total
     justify-self: end
     text-align: right
+
+  .value.during, .part-header.during
+    padding: 0 14px
 
   .value.final, .part-header.final
     justify-self: start
     text-align: left
-
-  .value.total, .part-header.total
-    padding: 0 14px
 
   .part-header.total
     font-weight: 600
