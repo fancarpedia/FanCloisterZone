@@ -305,6 +305,14 @@ export default {
         return
       }
 
+      // A score with no place of its own but what it was for (final King / Robber Baron: every
+      // completed city / road counted, or the King's city / the Robber Baron's road): those, lit
+      if (!ptr && (points.involved || []).length) {
+        this.showFeatures(...points.involved.map(p => this.featureOn(p)))
+        this.$store.commit('board/pointsExpression', points)
+        return
+      }
+
       if (meeples && meeples.length) {
         // followers were returned to supply when the feature scored — draw them
         // back at their original positions so the player can see who scored, and crown
