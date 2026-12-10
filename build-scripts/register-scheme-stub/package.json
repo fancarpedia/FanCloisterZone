@@ -1,0 +1,7 @@
+{
+  "name": "register-scheme",
+  "version": "0.0.2-stub",
+  "description": "No-op stand-in for discord-rpc's optional native register-scheme (see index.js)",
+  "main": "index.js",
+  "license": "MIT"
+}

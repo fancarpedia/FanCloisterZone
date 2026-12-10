@@ -43,7 +43,8 @@
     "node": ">=16.0.0"
   },
   "resolutions": {
-    "@types/node": "22.20.7"
+    "@types/node": "22.20.7",
+    "register-scheme": "file:./build-scripts/register-scheme-stub"
   },
   "devDependencies": {
     "@babel/core": "7.15.0",
