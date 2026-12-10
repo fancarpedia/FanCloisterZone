@@ -33,7 +33,7 @@
 
     <g v-if="!layers.TilePlacementLayer">
       <rect
-        v-for="({position: pos}) in tiles"
+        v-for="({position: pos}) in boardTiles"
         :key="'bg-' + positionAsKey(pos)"
         class="tiles-border"
         :x="-BORDER_SIZE"
@@ -88,7 +88,7 @@
     <g
       v-for="bucket in layerBuckets"
       :key="bucket.id"
-      :transform="bucket.transform"
+      :transform="bucketTransform(bucket)"
       :opacity="bucket.opacity"
     >
       <component
@@ -98,6 +98,19 @@
         v-bind="layer.props"
       />
     </g>
+
+    <!-- Royal Privileges: a red frame round the tilted tile while its covered token waits for the
+         player to choose the token's rotation -->
+    <rect
+      v-if="awaitingReveal"
+      class="awaiting-reveal-frame"
+      x="0"
+      y="0"
+      :width="BASE_SIZE"
+      :height="BASE_SIZE"
+      :rx="BASE_SIZE * 0.06"
+      :transform="`${transformPosition(awaitingReveal)} rotate(${AWAITING_REVEAL_TILT} ${BASE_SIZE / 2} ${BASE_SIZE / 2})`"
+    />
 
     <g
       v-for="({ position: pos, player }) in lastPlacements"
@@ -124,6 +137,9 @@ import TileImage from '@/components/game/TileImage'
 import { BASE_SIZE } from '@/constants/ui'
 
 const PREVIEW_OPACITY = 0.8
+// Royal Privileges: a tile laid on a face-down token is not placed until the token is revealed;
+// meanwhile it lies there tilted by this many degrees, while the player chooses the token's rotation
+const AWAITING_REVEAL_TILT = 5
 
 export default {
   components: {
@@ -135,6 +151,7 @@ export default {
   data () {
     return {
       PREVIEW_OPACITY,
+      AWAITING_REVEAL_TILT,
       BASE_SIZE,
       TRIANGLE_SIZE: BASE_SIZE * 0.12,
       BORDER_SIZE: BASE_SIZE * 0.08,
@@ -151,12 +168,29 @@ export default {
       layers: state => state.board.layers,
       playersCount: state => state.game.players.length,
       history: state => state.game.history,
-      tilePlacementMouseOver: state => state.board.tilePlacementMouseOver
+      tilePlacementMouseOver: state => state.board.tilePlacementMouseOver,
+      tokens: state => state.game.tokens
     }),
 
     ...mapGetters({
       bounds: 'board/bounds'
     }),
+
+    // the tile laid on a royal privilege token, held back by the engine until the token is
+    // revealed ({ id, position, rotation }, like a placed tile), or null
+    pendingTile () {
+      return this.tokens?.ROYAL_PRIVILEGE_PENDING || null
+    },
+
+    // the placed tiles plus the held-back one, which is drawn lying in its place
+    boardTiles () {
+      return this.pendingTile ? [...this.tiles, this.pendingTile] : this.tiles
+    },
+
+    // the position of the held-back tile, whose token waits for its rotation, or null
+    awaitingReveal () {
+      return this.pendingTile ? this.pendingTile.position : null
+    },
 
     lastPlacements () {
       const placements = []
@@ -180,7 +214,7 @@ export default {
   },
 
   watch: {
-    tiles (tiles) {
+    boardTiles (tiles) {
       this.onTilesChange(tiles)
     },
 
@@ -188,18 +222,24 @@ export default {
       if (val) {
         const [position, rotation] = val
         const { tileId } = this.$store.state.board.layers.TilePlacementLayer
-        this.onTilesChange([...this.tiles, { id: tileId, position, rotation }], position)
+        this.onTilesChange([...this.boardTiles, { id: tileId, position, rotation }], position)
       } else {
-        this.onTilesChange(this.tiles)
+        this.onTilesChange(this.boardTiles)
       }
     }
   },
 
   mounted () {
-    this.onTilesChange(this.tiles)
+    this.onTilesChange(this.boardTiles)
   },
 
   methods: {
+    bucketTransform (bucket) {
+      const p = this.awaitingReveal
+      if (!p || p[0] !== bucket.position[0] || p[1] !== bucket.position[1]) return bucket.transform
+      return `${this.transformPosition(bucket.position)} rotate(${AWAITING_REVEAL_TILT} ${BASE_SIZE / 2} ${BASE_SIZE / 2}) ${bucket.scaleTransform}`
+    },
+
     onTilesChange (tiles, previewPosition) {
       const tileLayers = {}
       const artworks = {}
@@ -247,6 +287,7 @@ export default {
               id: `${this.positionAsKey(tile.position)}^${z}`,
               position: tile.position,
               transform: `${this.transformPosition(tile.position)} ${artwork.scaleTransform}`,
+              scaleTransform: artwork.scaleTransform,
               layers: [],
               opacity: tile.position === previewPosition ? PREVIEW_OPACITY : 1
             }
@@ -268,6 +309,12 @@ export default {
 .tiles-border
   +theme using ($theme)
     fill: map-get($theme, 'cards-bg')
+
+.awaiting-reveal-frame
+  fill: none
+  stroke: #e53935
+  stroke-width: 30
+  pointer-events: none
 
 .board.overlay #tile-layer
   opacity: 0.3

@@ -299,6 +299,11 @@ export default {
       if (itemType === 'Confirm') {
         return CommitActionPhaseAction
       }
+      // Royal Privileges: a tile laid on a token waits, in the phase that laid it, for the token's
+      // rotation (the engine holds the placement back until the token is revealed)
+      if (this.action.items[0]?.royalPrivilege) {
+        return TilePlacementConfirmPhaseAction
+      }
 
       const component = MAPPING[this.phase]
       if (component) {
