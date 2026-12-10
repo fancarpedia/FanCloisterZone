@@ -6,7 +6,10 @@
     <!-- Which image an element uses comes from ELEMENT_ICONS (models/elements.js) so it cannot
          drift from the setup boxes; only the SIZE is local, because the overview draws bigger
          than the 55px setup tiles. -->
-    <svg v-if="icon && icon.meeple" class="meeple" :width="70" :height="70">
+    <!-- the shrine element is the monastery / shrine challenge: the challenge picture, as its Rules
+         tab box draws it (ELEMENT_ICONS keeps the shrine itself, which the final stats show) -->
+    <img v-if="element === 'shrine'" :src="featureSrc('C1/shrine-challenge.png')" :height="70">
+    <svg v-else-if="icon && icon.meeple" class="meeple" :width="70" :height="70">
       <use :href="`${MEEPLES_SVG}#${icon.meeple}`" />
     </svg>
     <svg v-else-if="icon && icon.token" class="meeple" :width="70" :height="70">
@@ -48,6 +51,7 @@
 
 <script>
 import { elementLocaleId, getElementIcon } from '@/models/elements'
+import { featureTitleKey } from '@/utils/feature-title'
 import NeutralFigure from '@/components/game/NeutralFigure'
 import OverviewTile from '@/components/game-setup/overview/OverviewTile'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
@@ -120,8 +124,10 @@ export default {
     },
 
     elementTitle () {
-      if (this.$te('game.feature.' + this.element)) {
-        return this.$t('game.feature.' + this.element)
+      // named as in the Rules tab: the shrine element is the monastery / shrine challenge
+      const featureKey = featureTitleKey(this.element)
+      if (this.$te(featureKey)) {
+        return this.$t(featureKey)
       }
       const key = 'game.element.' + elementLocaleId(this.element)
       if (this.$te(key)) {
