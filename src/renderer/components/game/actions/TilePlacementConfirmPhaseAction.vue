@@ -74,9 +74,10 @@ export default {
       return isSmallScreen()
     },
 
-    // the engine says so (action.royalPrivilege); an older engine only by the covered token
+    // the engine says so on the confirm item (items[0].royalPrivilege, as ActionPanel routes it here);
+    // an older engine, which placed the tile before the confirmation, only by the covered token
     privilegeCovered () {
-      return !!this.action.royalPrivilege || !!coveredToken(this.tokens, this.placedTiles)
+      return !!this.action.items?.[0]?.royalPrivilege || !!coveredToken(this.tokens, this.placedTiles)
     }
   },
 
