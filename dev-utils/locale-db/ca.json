@@ -799,6 +799,16 @@
     "value": "Aquesta peça gira una fitxa de Privilegi Reial.",
     "source": "manual"
   },
+  "game.action.royal-privilege-turn-horizontal": {
+    "en": "Horizontally",
+    "value": "Horitzontalment",
+    "source": "ai-claude"
+  },
+  "game.action.royal-privilege-turn-vertical": {
+    "en": "Vertically",
+    "value": "Verticalment",
+    "source": "ai-claude"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Trieu quin element es puntua primer",
@@ -1479,6 +1489,11 @@
     "value": "quadrant",
     "source": "manual"
   },
+  "game.scoring.royal-privilege-revealed": {
+    "en": "token turned over",
+    "value": "fitxa girada",
+    "source": "ai-claude"
+  },
   "game.scoring.royal-privilege-whole-board": {
     "en": "whole board",
     "value": "tot el tauler",
@@ -1788,6 +1803,11 @@
     "en": "Resign Game",
     "value": "Abandonar la partida",
     "source": "manual"
+  },
+  "menu.toggle-scoring-board": {
+    "en": "Scoring Board",
+    "value": "Tauler de puntuació",
+    "source": "ai-claude"
   },
   "open-windows.close": {
     "en": "Close window",

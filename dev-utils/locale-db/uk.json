@@ -2954,6 +2954,16 @@
     "value": "Ця плитка перевертає жетон королівського привілею.",
     "source": "manual"
   },
+  "game.action.royal-privilege-turn-horizontal": {
+    "en": "Horizontally",
+    "value": "Горизонтально",
+    "source": "ai-claude"
+  },
+  "game.action.royal-privilege-turn-vertical": {
+    "en": "Vertically",
+    "value": "Вертикально",
+    "source": "ai-claude"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Виберіть, який об’єкт підрахувати першим",
@@ -4269,6 +4279,11 @@
     "value": "чверть",
     "source": "manual"
   },
+  "game.scoring.royal-privilege-revealed": {
+    "en": "token turned over",
+    "value": "жетон перевернуто",
+    "source": "ai-claude"
+  },
   "game.scoring.royal-privilege-whole-board": {
     "en": "whole board",
     "value": "усе поле",
@@ -4963,6 +4978,11 @@
     "en": "Toggle History",
     "value": "Перемкнути історію",
     "source": "manual"
+  },
+  "menu.toggle-scoring-board": {
+    "en": "Scoring Board",
+    "value": "Поле підрахунку очок",
+    "source": "ai-claude"
   },
   "menu.undo": {
     "en": "Undo",

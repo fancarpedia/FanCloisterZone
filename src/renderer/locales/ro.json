@@ -192,7 +192,7 @@
       "close-all-games": "Închide toate partidele",
       "keep-playing": "Continuă să joci",
       "open-game-windows": "Deschide ferestrele partidelor",
-      "open-game-windows-description": "Sunt deschise ferestrele unor partide. Închiderea ferestrei principale le va închide pe toate și va duce la părăsirea aplicației."
+      "open-game-windows-description": "Ferestrele unor partide sunt deschise. Închiderea ferestrei principale le va închide pe toate și va duce la părăsirea aplicației."
     },
     "close-local-game": {
       "continue-playing": "Continuă să joci",
@@ -364,6 +364,8 @@
       "royal-privilege-place": "Plasează jetonul privilegiului regal de la {place} de scor cu fața în jos în dreptul cartonașelor",
       "royal-privilege-player-must-place": "Jucătorul trebuie să plaseze jetonul privilegiului regal",
       "royal-privilege-reveal": "Acesta cartonaș întoarce pe cealaltă parte un jeton cu privilegiu regal.",
+      "royal-privilege-turn-horizontal": "Orizontal",
+      "royal-privilege-turn-vertical": "Vertical",
       "score-first-choose": "Alege pe care teritoriu să îl evaluezi primul",
       "score-first-player-must-choose": "Jucătorul trebuie să aleagă pe care teritoriu să îl evalueze primul",
       "shepherd-placement": "Plasarea oierului",
@@ -653,6 +655,7 @@
       "royal-privilege-cross": "cruce",
       "royal-privilege-placed": "jeton plasat",
       "royal-privilege-quadrant": "cvadrant",
+      "royal-privilege-revealed": "jeton întors pe cealaltă parte",
       "royal-privilege-whole-board": "întreaga tablă",
       "shared-mechanics": "Prin mecansime împărtășite",
       "total": "Total",
@@ -1157,6 +1160,7 @@
     "show-game-setup": "Arată configurația partidei",
     "tiles": "Cartonașe",
     "toggle-history": "Comută istoricul",
+    "toggle-scoring-board": "Tablă de punctaj",
     "undo": "Anulează",
     "zoom-in": "Mărește",
     "zoom-out": "Micșorează"
@@ -1171,7 +1175,7 @@
       "online": "Partidă online"
     },
     "progress": "Cartonașe plasate / total",
-    "title": "Ferestrele partidelor deschise"
+    "title": "Ferestrele deschise ale partidelor"
   },
   "predraw": {
     "draw": "Trage un cartonaș",

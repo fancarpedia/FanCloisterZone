@@ -1059,6 +1059,16 @@
     "value": "Ši kortelė atverčia Karališkosios privilegijos žetoną.",
     "source": "manual"
   },
+  "game.action.royal-privilege-turn-horizontal": {
+    "en": "Horizontally",
+    "value": "Horizontaliai",
+    "source": "ai-claude"
+  },
+  "game.action.royal-privilege-turn-vertical": {
+    "en": "Vertically",
+    "value": "Vertikaliai",
+    "source": "ai-claude"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Pasirink, kuris objektas skaičiuojamas pirmas",
@@ -1774,6 +1784,11 @@
     "value": "ketvirtis",
     "source": "manual"
   },
+  "game.scoring.royal-privilege-revealed": {
+    "en": "token turned over",
+    "value": "žetonas atverstas",
+    "source": "ai-claude"
+  },
   "game.scoring.royal-privilege-whole-board": {
     "en": "whole board",
     "value": "visa lenta",
@@ -2113,6 +2128,11 @@
     "en": "Resign Game",
     "value": "Pasiduoti",
     "source": "manual"
+  },
+  "menu.toggle-scoring-board": {
+    "en": "Scoring Board",
+    "value": "Taškų lenta",
+    "source": "ai-claude"
   },
   "open-windows.close": {
     "en": "Close window",

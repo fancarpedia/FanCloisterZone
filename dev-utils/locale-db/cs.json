@@ -884,6 +884,16 @@
     "value": "Tato kartička otočí žeton královského privilegia.",
     "source": "manual"
   },
+  "game.action.royal-privilege-turn-horizontal": {
+    "en": "Horizontally",
+    "value": "Vodorovně",
+    "source": "ai-claude"
+  },
+  "game.action.royal-privilege-turn-vertical": {
+    "en": "Vertically",
+    "value": "Svisle",
+    "source": "ai-claude"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Vyberte, které území se vyhodnotí jako první",
@@ -1559,6 +1569,11 @@
     "value": "kvadrant",
     "source": "manual"
   },
+  "game.scoring.royal-privilege-revealed": {
+    "en": "token turned over",
+    "value": "žeton otočen",
+    "source": "ai-claude"
+  },
   "game.scoring.royal-privilege-whole-board": {
     "en": "whole board",
     "value": "celá plocha",
@@ -1883,6 +1898,11 @@
     "en": "Resign Game",
     "value": "Vzdát hru",
     "source": "manual"
+  },
+  "menu.toggle-scoring-board": {
+    "en": "Scoring Board",
+    "value": "Počítadlo bodů",
+    "source": "ai-claude"
   },
   "open-windows.close": {
     "en": "Close window",

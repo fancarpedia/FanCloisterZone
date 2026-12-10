@@ -909,6 +909,16 @@
     "value": "Esta loseta da la vuelta a una ficha de Privilegio Real.",
     "source": "manual"
   },
+  "game.action.royal-privilege-turn-horizontal": {
+    "en": "Horizontally",
+    "value": "Horizontalmente",
+    "source": "ai-claude"
+  },
+  "game.action.royal-privilege-turn-vertical": {
+    "en": "Vertically",
+    "value": "Verticalmente",
+    "source": "ai-claude"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Elige qué zona se puntúa primero",
@@ -1604,6 +1614,11 @@
     "value": "cuadrante",
     "source": "manual"
   },
+  "game.scoring.royal-privilege-revealed": {
+    "en": "token turned over",
+    "value": "ficha volteada",
+    "source": "ai-claude"
+  },
   "game.scoring.royal-privilege-whole-board": {
     "en": "whole board",
     "value": "todo el tablero",
@@ -1938,6 +1953,11 @@
     "en": "Resign Game",
     "value": "Rendirse",
     "source": "manual"
+  },
+  "menu.toggle-scoring-board": {
+    "en": "Scoring Board",
+    "value": "Tablero de puntuación",
+    "source": "ai-claude"
   },
   "open-windows.close": {
     "en": "Close window",

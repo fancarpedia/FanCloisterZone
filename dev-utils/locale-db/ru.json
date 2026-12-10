@@ -909,6 +909,16 @@
     "value": "Этот тайл переворачивает жетон королевской привилегии.",
     "source": "manual"
   },
+  "game.action.royal-privilege-turn-horizontal": {
+    "en": "Horizontally",
+    "value": "Горизонтально",
+    "source": "ai-claude"
+  },
+  "game.action.royal-privilege-turn-vertical": {
+    "en": "Vertically",
+    "value": "Вертикально",
+    "source": "ai-claude"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Выберите, какое строение подсчитать первым",
@@ -1604,6 +1614,11 @@
     "value": "четверть",
     "source": "manual"
   },
+  "game.scoring.royal-privilege-revealed": {
+    "en": "token turned over",
+    "value": "жетон перевёрнут",
+    "source": "ai-claude"
+  },
   "game.scoring.royal-privilege-whole-board": {
     "en": "whole board",
     "value": "всё поле",
@@ -1938,6 +1953,11 @@
     "en": "Resign Game",
     "value": "Сдаться",
     "source": "manual"
+  },
+  "menu.toggle-scoring-board": {
+    "en": "Scoring Board",
+    "value": "Поле подсчёта очков",
+    "source": "ai-claude"
   },
   "open-windows.close": {
     "en": "Close window",

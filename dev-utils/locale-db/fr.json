@@ -604,6 +604,16 @@
     "value": "Cette tuile retourne un jeton de Privilège royal.",
     "source": "manual"
   },
+  "game.action.royal-privilege-turn-horizontal": {
+    "en": "Horizontally",
+    "value": "Horizontalement",
+    "source": "ai-claude"
+  },
+  "game.action.royal-privilege-turn-vertical": {
+    "en": "Vertically",
+    "value": "Verticalement",
+    "source": "ai-claude"
+  },
   "game.action.tile-discarded-notice-plural": {
     "en": "These tiles can't be placed anywhere, so they were discarded | This tile can't be placed anywhere, so it was discarded | These tiles can't be placed anywhere, so they were discarded",
     "value": "Ces tuiles ne peuvent être posées nulle part, elles ont donc été défaussées | Cette tuile ne peut être posée nulle part, elle a donc été défaussée | Ces tuiles ne peuvent être posées nulle part, elles ont donc été défaussées",
@@ -1209,6 +1219,11 @@
     "value": "quadrant",
     "source": "manual"
   },
+  "game.scoring.royal-privilege-revealed": {
+    "en": "token turned over",
+    "value": "jeton retourné",
+    "source": "ai-claude"
+  },
   "game.scoring.royal-privilege-whole-board": {
     "en": "whole board",
     "value": "tout le plateau",
@@ -1433,6 +1448,11 @@
     "en": "Resign Game",
     "value": "Abandonner la partie",
     "source": "manual"
+  },
+  "menu.toggle-scoring-board": {
+    "en": "Scoring Board",
+    "value": "Piste de score",
+    "source": "ai-claude"
   },
   "predraw.no-tiles-left": {
     "en": "No tiles left to draw",

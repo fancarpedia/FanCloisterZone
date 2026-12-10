@@ -904,6 +904,16 @@
     "value": "Dieses Plättchen deckt einen Königsprivileg-Marker auf.",
     "source": "manual"
   },
+  "game.action.royal-privilege-turn-horizontal": {
+    "en": "Horizontally",
+    "value": "Waagerecht",
+    "source": "ai-claude"
+  },
+  "game.action.royal-privilege-turn-vertical": {
+    "en": "Vertically",
+    "value": "Senkrecht",
+    "source": "ai-claude"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Wähle, welches Gebiet zuerst gewertet wird",
@@ -1599,6 +1609,11 @@
     "value": "Quadrant",
     "source": "manual"
   },
+  "game.scoring.royal-privilege-revealed": {
+    "en": "token turned over",
+    "value": "Marker aufgedeckt",
+    "source": "ai-claude"
+  },
   "game.scoring.royal-privilege-whole-board": {
     "en": "whole board",
     "value": "ganze Auslage",
@@ -1933,6 +1948,11 @@
     "en": "Resign Game",
     "value": "Spiel aufgeben",
     "source": "manual"
+  },
+  "menu.toggle-scoring-board": {
+    "en": "Scoring Board",
+    "value": "Wertungstafel",
+    "source": "ai-claude"
   },
   "open-windows.close": {
     "en": "Close window",

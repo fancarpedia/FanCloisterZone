@@ -909,6 +909,16 @@
     "value": "Ta ploščica obrne žeton kraljevega privilegija.",
     "source": "manual"
   },
+  "game.action.royal-privilege-turn-horizontal": {
+    "en": "Horizontally",
+    "value": "Vodoravno",
+    "source": "ai-claude"
+  },
+  "game.action.royal-privilege-turn-vertical": {
+    "en": "Vertically",
+    "value": "Navpično",
+    "source": "ai-claude"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Izberi, katera značilnost se točkuje prva",
@@ -1604,6 +1614,11 @@
     "value": "kvadrant",
     "source": "manual"
   },
+  "game.scoring.royal-privilege-revealed": {
+    "en": "token turned over",
+    "value": "žeton obrnjen",
+    "source": "ai-claude"
+  },
   "game.scoring.royal-privilege-whole-board": {
     "en": "whole board",
     "value": "celotna plošča",
@@ -1938,6 +1953,11 @@
     "en": "Resign Game",
     "value": "Predaj Igro",
     "source": "manual"
+  },
+  "menu.toggle-scoring-board": {
+    "en": "Scoring Board",
+    "value": "Tabla za točkovanje",
+    "source": "ai-claude"
   },
   "open-windows.close": {
     "en": "Close window",

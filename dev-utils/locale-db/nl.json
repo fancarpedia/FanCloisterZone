@@ -909,6 +909,16 @@
     "value": "Deze tegel draait een Koninklijk-privilegefiche om.",
     "source": "manual"
   },
+  "game.action.royal-privilege-turn-horizontal": {
+    "en": "Horizontally",
+    "value": "Horizontaal",
+    "source": "ai-claude"
+  },
+  "game.action.royal-privilege-turn-vertical": {
+    "en": "Vertically",
+    "value": "Verticaal",
+    "source": "ai-claude"
+  },
   "game.action.score-first-choose": {
     "en": "Choose which feature to score first",
     "value": "Kies welk project als eerste wordt gewaardeerd",
@@ -1604,6 +1614,11 @@
     "value": "kwadrant",
     "source": "manual"
   },
+  "game.scoring.royal-privilege-revealed": {
+    "en": "token turned over",
+    "value": "fiche omgedraaid",
+    "source": "ai-claude"
+  },
   "game.scoring.royal-privilege-whole-board": {
     "en": "whole board",
     "value": "hele speelveld",
@@ -1938,6 +1953,11 @@
     "en": "Resign Game",
     "value": "Spel opgeven",
     "source": "manual"
+  },
+  "menu.toggle-scoring-board": {
+    "en": "Scoring Board",
+    "value": "Scorebord",
+    "source": "ai-claude"
   },
   "open-windows.close": {
     "en": "Close window",
