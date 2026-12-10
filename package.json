@@ -1,6 +1,10 @@
 {
   "name": "fancloisterzone",
+<<<<<<< HEAD
   "version": "7.4.0-alpha.6",
+=======
+  "version": "7.4.0-alpha.4",
+>>>>>>> branch 'typescriptengine' of https://github.com/fancarpedia/FanCloisterZone.git
   "description": "FanCloisterZone",
   "repository": "github:fancarpedia/FanCloisterZone",
   "license": "AGPL-3.0-or-later",
