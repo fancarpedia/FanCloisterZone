@@ -102,6 +102,16 @@
     >
       <image href="~/assets/figures/royal_privilege.png" x="240" y="240" width="420" height="420" />
     </g>
+    <!-- a token just revealed (its rotation confirmed): its face stays on the tile laid over it for
+         a moment, then fades out. Turned with the board, not upright: the face points at its area. -->
+    <g
+      v-for="r in revealing"
+      :key="'royal-privilege-revealed-' + r.key"
+      :transform="transformPosition(r.position)"
+      class="royal-privilege revealed"
+    >
+      <RoyalPrivilegeFace :type="r.type" :rotation="r.rotation" x="240" y="240" width="420" height="420" />
+    </g>
     <g
       v-for="pointer in tokens.GAMBLERSLUCKSHIELD_0"
       :key="'gamblers-luck-shield-' + pointerAsKey(pointer)"
@@ -143,14 +153,37 @@
 <script>
 import { mapGetters, mapState } from 'vuex'
 import LayerMixin from '@/components/game/layers/LayerMixin'
+import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
+// how long a revealed Royal Privilege stays on the board (the fade is the last part of it)
+const REVEALED_VISIBLE_MS = 3000
 
 export default {
+  components: {
+    RoyalPrivilegeFace
+  },
+
   mixins: [LayerMixin],
 
   data () {
-    return { TOKENS_SVG }
+    // revealing: the tokens revealed just now, shown for REVEALED_VISIBLE_MS
+    return { TOKENS_SVG, revealing: [] }
+  },
+
+  watch: {
+    // A reveal appends to the revealed list. Only a growing list that existed before counts: a game
+    // loaded or replayed sets the whole list at once and shows nothing.
+    'tokens.ROYAL_PRIVILEGE_REVEALED' (now, before) {
+      if (!Array.isArray(before) || !Array.isArray(now) || now.length <= before.length) return
+      for (const r of now.slice(before.length)) {
+        const shown = { ...r, key: r.position.join(',') + '@' + Date.now() }
+        this.revealing.push(shown)
+        setTimeout(() => {
+          this.revealing = this.revealing.filter(x => x !== shown)
+        }, REVEALED_VISIBLE_MS)
+      }
+    }
   },
 
   computed: {
@@ -202,4 +235,14 @@ export default {
 
   &.under-placement
     opacity: 0.65
+
+  // held, then faded out over the last half second of REVEALED_VISIBLE_MS
+  &.revealed
+    animation: royal-privilege-revealed 3s linear forwards
+
+@keyframes royal-privilege-revealed
+  0%, 83%
+    opacity: 1
+  100%
+    opacity: 0
 </style>
