@@ -317,6 +317,9 @@ export const webFrame = {
   setLayoutZoomLevelLimits: () => {}
 }
 
+// Electron's webUtils.getPathForFile (a dropped file's path): a browser file has none —
+// return what File.path gave before (undefined), so the drop handler behaves as it did.
+export const webUtils = { getPathForFile: (file) => file.path }
 export const remote = {}
 export const app = {}
-export default { ipcRenderer, shell, clipboard, webFrame, remote, app }
+export default { ipcRenderer, shell, clipboard, webFrame, webUtils, remote, app }

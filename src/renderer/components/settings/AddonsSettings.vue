@@ -120,7 +120,7 @@
 
 <script>
 import path from 'path'
-import { shell, ipcRenderer } from 'electron'
+import { shell, ipcRenderer, webUtils } from 'electron'
 import AddonBox from '@/components/settings/AddonBox'
 import AddonsReloadObserverMixin from '@/components/AddonsReloadObserverMixin'
 import { addonTitle } from '@/utils/display-names'
@@ -202,7 +202,8 @@ export default {
           const ext = name.split('.').pop()
           return ext === 'jca'
         })
-        .map(f => f.path)
+        // File.path was removed in Electron 32 — webUtils gives the dropped file's path
+        .map(f => webUtils.getPathForFile(f))
       await this.install(files)
       this.dragover = false
     },

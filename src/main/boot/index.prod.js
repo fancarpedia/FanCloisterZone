@@ -1,7 +1,7 @@
 /* eslint-disable */
-import { app, protocol } from 'electron'
+import { app, protocol, net } from 'electron'
 import * as path from 'path'
-import { URL } from 'url'
+import { URL, pathToFileURL } from 'url'
 
 const PRODUCTION_APP_PROTOCOL = 'app'
 const PRODUCTION_APP_PATH = path.join(__dirname, '..', 'renderer')
@@ -9,7 +9,7 @@ const PRODUCTION_APP_PATH = path.join(__dirname, '..', 'renderer')
 
 // Scheme must be registered before the app is ready
 protocol.registerSchemesAsPrivileged([
-  { scheme: PRODUCTION_APP_PROTOCOL, privileges: { secure: true, standard: true } }
+  { scheme: PRODUCTION_APP_PROTOCOL, privileges: { secure: true, standard: true, supportFetchAPI: true } }
 ]);
 
 
@@ -18,15 +18,14 @@ app.once('ready', () => {
 })
 
 // Credits: https://github.com/nklayman/vue-cli-plugin-electron-builder/blob/master/lib/createProtocol.js
+// protocol.handle replaces protocol.registerFileProtocol (deprecated since Electron 25): serve the
+// file from the built renderer through net.fetch of its file: URL.
 function registerProtocol(scheme) {
-  protocol.registerFileProtocol(
-    scheme,
-    (request, callback) => {
-      const relativePath = path.normalize(new URL(request.url).pathname)
-      const absolutePath = path.join(PRODUCTION_APP_PATH, relativePath)
-      callback({ path: absolutePath })
-    }
-  )
+  protocol.handle(scheme, (request) => {
+    const relativePath = path.normalize(decodeURIComponent(new URL(request.url).pathname))
+    const absolutePath = path.join(PRODUCTION_APP_PATH, relativePath)
+    return net.fetch(pathToFileURL(absolutePath).toString())
+  })
 }
 
 // Require `main` process to boot app

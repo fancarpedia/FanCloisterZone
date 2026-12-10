@@ -93,7 +93,8 @@ const macOS = {
       }
     ],
     icon: ICONS_DIR + 'fcz-icon.icns',
-    minimumSystemVersion: '10.13.6',
+    // Electron 38+ runs on macOS 12 (Monterey) or newer
+    minimumSystemVersion: '12.0',
     identity: null,  // disable code signing on CI
     // Safety net for the universal merge: tolerate arch-differing static-library
     // archives (e.g. node-gyp's throwaway nothing.a) instead of aborting with

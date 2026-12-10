@@ -250,9 +250,11 @@ function buildWindow ({ role = 'main', hidden = false } = {}) {
 
   // Forward renderer console (esp. uncaught render errors) to the main-process stdout, so a
   // crash that closes the window too fast to read in DevTools is still visible in the terminal.
-  win.webContents.on('console-message', (event, level, message, line, sourceId) => {
-    if (level >= 2) { // 2 = warning, 3 = error
-      console.log(`[renderer ${wcId}] ${level === 3 ? 'ERROR' : 'WARN'}: ${message}  (${sourceId}:${line})`)
+  // (Electron 35+: the details come on the event; level is 'debug' | 'info' | 'warning' | 'error')
+  win.webContents.on('console-message', (event) => {
+    const { level, message, lineNumber, sourceId } = event
+    if (level === 'warning' || level === 'error') {
+      console.log(`[renderer ${wcId}] ${level === 'error' ? 'ERROR' : 'WARN'}: ${message}  (${sourceId}:${lineNumber})`)
     }
   })
   win.webContents.on('render-process-gone', (event, details) => {
