@@ -125,8 +125,12 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+// the two token turns sit close to each other and to the text (the reveal fits a narrow panel)
 .v-btn
-  margin: 0 20px
+  margin: 0 6px
+
+.privilege-turn + .privilege-turn
+  margin-left: 0
 
 .privilege img
   vertical-align: middle
