@@ -1,6 +1,7 @@
 /* eslint-disable */
-import { Menu, MenuItem, app } from 'electron'
-import installExtension, { VUEJS_DEVTOOLS } from 'electron-devtools-installer';
+import { Menu, MenuItem, app, session } from 'electron'
+import { VUEJS_DEVTOOLS } from 'electron-devtools-installer';
+import downloadChromeExtension from 'electron-devtools-installer/dist/downloadChromeExtension';
 import { ELECTRON_RELAUNCH_CODE } from '../../../.electron-nuxt/config'
 process.env.ELECTRON_DISABLE_SECURITY_WARNINGS = 'true'
 
@@ -25,7 +26,13 @@ app.on('ready', () => {
   // allowFileAccess is the documented workaround for the harmless-but-noisy
   // "Electron sandbox_bundle.js script failed to run" console errors the extension's
   // sandboxed frames otherwise emit on startup.
-  installExtension(VUEJS_DEVTOOLS, { loadExtensionOptions: { allowFileAccess: true } })
+  // electron-devtools-installer 3.x loads it with session.loadExtension, deprecated since
+  // Electron 36: only its download is used, the extension is loaded via session.extensions
+  downloadChromeExtension(VUEJS_DEVTOOLS.id, false)
+    .then((folder) => {
+      const extensions = session.defaultSession.extensions || session.defaultSession
+      return extensions.loadExtension(folder, { allowFileAccess: true })
+    })
     .catch((err) => console.log('vue-devtools install failed:', err.message))
 })
 
