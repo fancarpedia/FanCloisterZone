@@ -36,6 +36,9 @@ export const emphasisPositions = emphasis => {
   }
   ;(emphasis.extraPoints || []).forEach(add)
   ;(emphasis.extraTiles || []).forEach(add)
+  // what was counted too (amber): part of the area the event is about
+  ;(emphasis.involved || []).forEach(place => add(place.tile))
+  ;(emphasis.involvedTiles || []).forEach(add)
   if (emphasis.frame) add(emphasis.frame)
   return out
 }
@@ -49,6 +52,26 @@ export const emphasisCenter = emphasis => {
     x: (Math.min(...xs) + Math.max(...xs) + 1) / 2,
     y: (Math.min(...ys) + Math.max(...ys) + 1) / 2
   }
+}
+
+/** The size of the tiles the highlight touches ({ width, height } in tiles), or null. */
+export const emphasisSize = emphasis => {
+  const positions = emphasisPositions(emphasis)
+  if (!positions.length) return null
+  const xs = positions.map(p => p[0])
+  const ys = positions.map(p => p[1])
+  return { width: Math.max(...xs) - Math.min(...xs) + 1, height: Math.max(...ys) - Math.min(...ys) + 1 }
+}
+
+/**
+ * The zoom that fits an area `size` tiles big into a view `view` px big (a margin of `margin` of the
+ * view kept free), the board turned `rotate` degrees: a quarter turn swaps the area's sides.
+ */
+export const zoomFitting = ({ size, view, rotate, baseSize, margin = 0.1 }) => {
+  const turned = Math.round((rotate || 0) / 90) % 2 !== 0
+  const w = (turned ? size.height : size.width) * baseSize
+  const h = (turned ? size.width : size.height) * baseSize
+  return Math.min(view.width * (1 - margin) / w, view.height * (1 - margin) / h)
 }
 
 /**

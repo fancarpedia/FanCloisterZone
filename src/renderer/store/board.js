@@ -102,6 +102,11 @@ export const mutations = {
     state.zoom = zoom
   },
 
+  // a zoom set directly (the history hover fitting its highlight), kept within changeZoom's limits
+  setZoom (state, zoom) {
+    state.zoom = Math.min(0.4, Math.max(0.03, zoom))
+  },
+
   changeRotate (state, rotate) {
     state.rotate = rotate
   },

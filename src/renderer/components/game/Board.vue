@@ -115,7 +115,7 @@ import Vue from 'vue'
 import { mapGetters, mapState } from 'vuex'
 
 import { centerOf, recenterAfterResize } from '@/utils/view-center'
-import { emphasisCenter, offsetsCentering } from '@/utils/emphasis-center'
+import { emphasisCenter, emphasisSize, offsetsCentering, zoomFitting } from '@/utils/emphasis-center'
 import BridgeLayer from '@/components/game/layers/BridgeLayer'
 import BridgeSelectLayer from '@/components/game/layers/BridgeSelectLayer'
 import CastleLayer from '@/components/game/layers/CastleLayer'
@@ -322,19 +322,25 @@ export default {
   watch: {
     // Hovering a history event slides its spot into the middle of the view; moving on to the next
     // event slides on from there. Between two events (no highlight for a moment) nothing moves.
+    // A highlight bigger than the view (a long road, a revealed Royal Privilege's area, the whole
+    // board) zooms out until it fits; a smaller one goes back to the player's own zoom, never closer.
     historyHoverCenter (center, prev) {
       if (!center) return
       if (prev && prev.x === center.x && prev.y === center.y) return
       if (!this.panBeforeHover) {
-        this.panBeforeHover = { offsetX: this.offsetX, offsetY: this.offsetY }
+        this.panBeforeHover = { offsetX: this.offsetX, offsetY: this.offsetY, zoom: this.$store.state.board.zoom }
       }
-      this.animatePan(offsetsCentering({
-        center,
-        target: this.visibleCenter(),
-        zoom: parseFloat(this.zoom),
-        rotate: this.rotate,
-        baseSize: BASE_SIZE
-      }))
+      const zoom = this.hoverZoom(this.panBeforeHover.zoom)
+      this.animatePan({
+        ...offsetsCentering({
+          center,
+          target: this.visibleCenter(),
+          zoom,
+          rotate: this.rotate,
+          baseSize: BASE_SIZE
+        }),
+        zoom
+      })
     },
 
     // Leaving the history puts the board back where the player had it.
@@ -455,6 +461,21 @@ export default {
 
     // Middle of the board area the player can actually see: the side panels and the action bar
     // cover the rest of the svg, so the geometric centre of the element is not what they look at.
+    // the zoom showing the hovered highlight whole: the player's own zoom, or less when it does not fit
+    // (the view without the action panel, so nothing of it hides under the panel)
+    hoverZoom (ownZoom) {
+      const size = emphasisSize(this.layers.EmphasizeLayer?.emphasis)
+      if (!size || !this.$refs.svg) return ownZoom
+      const { width, height } = this.$refs.svg.getBoundingClientRect()
+      const fit = zoomFitting({
+        size,
+        view: { width, height: Math.max(1, height - ACTION_PANEL_HEIGHT) },
+        rotate: this.rotate,
+        baseSize: BASE_SIZE
+      })
+      return Math.max(0.03, Math.min(ownZoom, fit))
+    },
+
     visibleCenter () {
       const { width, height } = this.$refs.svg.getBoundingClientRect()
       return centerOf(width, height)
@@ -731,18 +752,24 @@ export default {
     },
 
     // Slide the board to the given offsets (or jump, with reduced motion).
+    // to: { offsetX, offsetY, zoom? } — the zoom (when given) changes along with the pan
     animatePan (to) {
       this.stopPanAnimation()
+      const zoomTo = to.zoom === undefined ? null : to.zoom
       if (this.prefersReducedMotion()) {
+        if (zoomTo !== null) this.$store.commit('board/setZoom', zoomTo)
         this.offsetX = to.offsetX
         this.offsetY = to.offsetY
         return
       }
-      const from = { offsetX: this.offsetX, offsetY: this.offsetY }
+      const from = { offsetX: this.offsetX, offsetY: this.offsetY, zoom: this.$store.state.board.zoom }
       const start = performance.now()
       const step = now => {
         const t = Math.min(1, (now - start) / HOVER_PAN_DURATION)
         const k = easeInOutCubic(t)
+        if (zoomTo !== null && zoomTo !== from.zoom) {
+          this.$store.commit('board/setZoom', from.zoom + (zoomTo - from.zoom) * k)
+        }
         this.offsetX = from.offsetX + (to.offsetX - from.offsetX) * k
         this.offsetY = from.offsetY + (to.offsetY - from.offsetY) * k
         this.panAnimation = t < 1 ? requestAnimationFrame(step) : null
