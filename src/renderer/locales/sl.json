@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24-ai",
+  "@version": "0.15.25-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Nedokončana lokalna igra",
       "unfinished-local-game-description": "Imate nedokončano lokalno igro. Če zaprete okno aplikacije, se boste predali in izgubili napredek v tej igri."
     }
+  },
+  "errors": {
+    "game-error-title": "Napaka igre",
+    "game-setup": "Nastavitev igre ni uspela: {error}",
+    "invalid-action-title": "Neveljavno dejanje",
+    "rotate-tile-illegal": "Ta zasuk tukaj ni dovoljen",
+    "rotate-tile-not-possible": "Postavljene ploščice ni mogoče zasukati",
+    "undo-previous-turn": "Razveljavitev ni na voljo, to je prva poteza igralčevega kroga"
   },
   "expansion": {
     "-unknown": "Manjkajoča razširitev",

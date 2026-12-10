@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24-ai",
+  "@version": "0.15.25-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Partida local no acabada",
       "unfinished-local-game-description": "Teniu una partida local per acabar. Si tanqueu la finestra de l'aplicació, renunciareu i perdreu la partida."
     }
+  },
+  "errors": {
+    "game-error-title": "Error de la partida",
+    "game-setup": "No s'ha pogut configurar la partida: {error}",
+    "invalid-action-title": "Acció no vàlida",
+    "rotate-tile-illegal": "Aquesta rotació no és vàlida aquí",
+    "rotate-tile-not-possible": "La peça col·locada no es pot girar",
+    "undo-previous-turn": "No es pot desfer, és el primer moviment del torn del jugador"
   },
   "expansion": {
     "-unknown": "Expansió desconeguda",

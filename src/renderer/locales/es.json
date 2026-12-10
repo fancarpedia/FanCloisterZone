@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24-ai",
+  "@version": "0.15.25-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Juego Local Sin Terminar",
       "unfinished-local-game-description": "Tienes una partida local sin terminar. Si cierras la ventana de la aplicación, abandonarás y perderás tu progreso en esta partida."
     }
+  },
+  "errors": {
+    "game-error-title": "Error de partida",
+    "game-setup": "Error al preparar la partida: {error}",
+    "invalid-action-title": "Acción no válida",
+    "rotate-tile-illegal": "Esa rotación no está permitida aquí",
+    "rotate-tile-not-possible": "La loseta colocada no se puede rotar",
+    "undo-previous-turn": "No se puede deshacer: es la primera jugada del turno del jugador"
   },
   "expansion": {
     "-unknown": "Expansión no encontrada",

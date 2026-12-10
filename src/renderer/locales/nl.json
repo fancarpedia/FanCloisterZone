@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24-ai",
+  "@version": "0.15.25-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Onvoltooid lokaal spel",
       "unfinished-local-game-description": "Je hebt een onvoltooid lokaal spel. Als je het appvenster sluit, geef je op en verlies je de voortgang in dit spel."
     }
+  },
+  "errors": {
+    "game-error-title": "Spelfout",
+    "game-setup": "Spel instellen mislukt: {error}",
+    "invalid-action-title": "Ongeldige actie",
+    "rotate-tile-illegal": "Deze draaiing is hier niet toegestaan",
+    "rotate-tile-not-possible": "De gelegde tegel kan niet gedraaid worden",
+    "undo-previous-turn": "Ongedaan maken is niet mogelijk, dit is de eerste zet van de beurt van de speler"
   },
   "expansion": {
     "-unknown": "Ontbrekende uitbreiding",

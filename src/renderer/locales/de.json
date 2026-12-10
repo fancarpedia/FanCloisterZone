@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24-ai",
+  "@version": "0.15.25-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Unbeendetes lokales Spiel",
       "unfinished-local-game-description": "Du hast ein unfertiges lokales Spiel. Wenn du das App-Fenster schließt, loggst du dich aus und verlierst deinen Fortschritt in diesem Spiel."
     }
+  },
+  "errors": {
+    "game-error-title": "Spielfehler",
+    "game-setup": "Spieleinrichtung fehlgeschlagen: {error}",
+    "invalid-action-title": "Ungültige Aktion",
+    "rotate-tile-illegal": "Diese Drehung ist hier nicht erlaubt",
+    "rotate-tile-not-possible": "Das gelegte Plättchen kann nicht gedreht werden",
+    "undo-previous-turn": "Rückgängig machen ist nicht möglich, es ist der erste Zug im Spielzug des Spielers"
   },
   "expansion": {
     "-unknown": "Fehlende Erweiterung",

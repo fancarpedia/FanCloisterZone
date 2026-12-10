@@ -299,6 +299,36 @@
     "value": "Jsou otevřená okna her. Zavřením hlavního okna se všechna zavřou a aplikace se ukončí.",
     "source": "manual"
   },
+  "errors.game-error-title": {
+    "en": "Game Error",
+    "value": "Chyba hry",
+    "source": "ai-claude"
+  },
+  "errors.game-setup": {
+    "en": "Game setup failed: {error}",
+    "value": "Příprava hry selhala: {error}",
+    "source": "ai-claude"
+  },
+  "errors.invalid-action-title": {
+    "en": "Invalid Action",
+    "value": "Neplatná akce",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-illegal": {
+    "en": "That rotation is not legal here",
+    "value": "Toto otočení zde není povoleno",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-not-possible": {
+    "en": "The placed tile cannot be rotated",
+    "value": "Položenou kartičku nelze otočit",
+    "source": "ai-claude"
+  },
+  "errors.undo-previous-turn": {
+    "en": "Undo is not available, it is the first move of the player's turn",
+    "value": "Krok zpět není možný, jde o první akci hráče v tahu",
+    "source": "ai-claude"
+  },
   "expansion.action-tiles": {
     "en": "Action tiles",
     "value": "Akční kartičky",

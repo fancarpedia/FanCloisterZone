@@ -219,6 +219,36 @@
     "value": "Tornar a la col·locació de peça a la partida desada",
     "source": "manual"
   },
+  "errors.game-error-title": {
+    "en": "Game Error",
+    "value": "Error de la partida",
+    "source": "ai-claude"
+  },
+  "errors.game-setup": {
+    "en": "Game setup failed: {error}",
+    "value": "No s'ha pogut configurar la partida: {error}",
+    "source": "ai-claude"
+  },
+  "errors.invalid-action-title": {
+    "en": "Invalid Action",
+    "value": "Acció no vàlida",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-illegal": {
+    "en": "That rotation is not legal here",
+    "value": "Aquesta rotació no és vàlida aquí",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-not-possible": {
+    "en": "The placed tile cannot be rotated",
+    "value": "La peça col·locada no es pot girar",
+    "source": "ai-claude"
+  },
+  "errors.undo-previous-turn": {
+    "en": "Undo is not available, it is the first move of the player's turn",
+    "value": "No es pot desfer, és el primer moviment del torn del jugador",
+    "source": "ai-claude"
+  },
   "expansion.action-tiles": {
     "en": "Action tiles",
     "value": "Peces d'acció",

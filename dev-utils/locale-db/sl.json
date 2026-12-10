@@ -314,6 +314,36 @@
     "value": "Odprta so okna iger. Če zapreš glavno okno, se bodo vsa zaprla in aplikacija se bo končala.",
     "source": "manual"
   },
+  "errors.game-error-title": {
+    "en": "Game Error",
+    "value": "Napaka igre",
+    "source": "ai-claude"
+  },
+  "errors.game-setup": {
+    "en": "Game setup failed: {error}",
+    "value": "Nastavitev igre ni uspela: {error}",
+    "source": "ai-claude"
+  },
+  "errors.invalid-action-title": {
+    "en": "Invalid Action",
+    "value": "Neveljavno dejanje",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-illegal": {
+    "en": "That rotation is not legal here",
+    "value": "Ta zasuk tukaj ni dovoljen",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-not-possible": {
+    "en": "The placed tile cannot be rotated",
+    "value": "Postavljene ploščice ni mogoče zasukati",
+    "source": "ai-claude"
+  },
+  "errors.undo-previous-turn": {
+    "en": "Undo is not available, it is the first move of the player's turn",
+    "value": "Razveljavitev ni na voljo, to je prva poteza igralčevega kroga",
+    "source": "ai-claude"
+  },
   "expansion.action-tiles": {
     "en": "Action tiles",
     "value": "Akcijske ploščice",

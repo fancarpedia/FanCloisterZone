@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24-ai",
+  "@version": "0.15.25-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Nebaigtas vietinis žaidimas",
       "unfinished-local-game-description": "Jūsų vietinis žaidimas nebaigtas. Jei uždarysite programėlės langą, pasitrauksite ir prarasite savo pažangą šiame žaidime."
     }
+  },
+  "errors": {
+    "game-error-title": "Žaidimo klaida",
+    "game-setup": "Nepavyko paruošti žaidimo: {error}",
+    "invalid-action-title": "Neleistinas veiksmas",
+    "rotate-tile-illegal": "Toks pasukimas čia neleistinas",
+    "rotate-tile-not-possible": "Padėtos kortelės pasukti negalima",
+    "undo-previous-turn": "Atšaukti negalima, tai pirmasis žaidėjo ėjimo veiksmas"
   },
   "expansion": {
     "-unknown": "Trūkstamas išplėtimas",

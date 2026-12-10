@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24",
+  "@version": "0.15.25",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Partidă locală neterminată",
       "unfinished-local-game-description": "Ai o partidă locală neterminată. Dacă închizi fereastra aplicației, vei abandona și îți vei pierde progresul din această partidă."
     }
+  },
+  "errors": {
+    "game-error-title": "Eroare a partidei",
+    "game-setup": "Configurația partidei a eșuat: {error}",
+    "invalid-action-title": "Acțiune nevalabilă",
+    "rotate-tile-illegal": "Această rotație nu este legală aici",
+    "rotate-tile-not-possible": "Cartonașul plasat nu poate fi rotit",
+    "undo-previous-turn": "Anularea nu este disponibilă; este prima mutare a turei jucătorului"
   },
   "expansion": {
     "-unknown": "Extensie lipsă",

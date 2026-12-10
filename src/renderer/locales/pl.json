@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24-ai",
+  "@version": "0.15.25-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Niedokończone gry lokalne",
       "unfinished-local-game-description": "Masz niedokończoną grę lokalną. Jeśli zamkniesz okno aplikacji, zrezygnujesz i utracisz postępy w tej grze."
     }
+  },
+  "errors": {
+    "game-error-title": "Błąd gry",
+    "game-setup": "Nie udało się przygotować gry: {error}",
+    "invalid-action-title": "Niedozwolona akcja",
+    "rotate-tile-illegal": "Tego obrotu nie można tu wykonać",
+    "rotate-tile-not-possible": "Położonej płytki nie można obrócić",
+    "undo-previous-turn": "Nie można cofnąć, to pierwszy ruch w turze gracza"
   },
   "expansion": {
     "-unknown": "Brakujące rozszerzenie",

@@ -314,6 +314,36 @@
     "value": "Er staan spelvensters open. Als je het hoofdvenster sluit, worden ze allemaal gesloten en wordt de app afgesloten.",
     "source": "manual"
   },
+  "errors.game-error-title": {
+    "en": "Game Error",
+    "value": "Spelfout",
+    "source": "ai-claude"
+  },
+  "errors.game-setup": {
+    "en": "Game setup failed: {error}",
+    "value": "Spel instellen mislukt: {error}",
+    "source": "ai-claude"
+  },
+  "errors.invalid-action-title": {
+    "en": "Invalid Action",
+    "value": "Ongeldige actie",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-illegal": {
+    "en": "That rotation is not legal here",
+    "value": "Deze draaiing is hier niet toegestaan",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-not-possible": {
+    "en": "The placed tile cannot be rotated",
+    "value": "De gelegde tegel kan niet gedraaid worden",
+    "source": "ai-claude"
+  },
+  "errors.undo-previous-turn": {
+    "en": "Undo is not available, it is the first move of the player's turn",
+    "value": "Ongedaan maken is niet mogelijk, dit is de eerste zet van de beurt van de speler",
+    "source": "ai-claude"
+  },
   "expansion.action-tiles": {
     "en": "Action tiles",
     "value": "Actietegels",

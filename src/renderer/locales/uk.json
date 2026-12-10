@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24-ai",
+  "@version": "0.15.25-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Незавершена локальна гра",
       "unfinished-local-game-description": "У вас є незавершена локальна гра. Якщо ви закриєте вікно застосунку, то здастеся й втратите свій поступ у цій грі."
     }
+  },
+  "errors": {
+    "game-error-title": "Помилка гри",
+    "game-setup": "Не вдалося налаштувати гру: {error}",
+    "invalid-action-title": "Недопустима дія",
+    "rotate-tile-illegal": "Такий поворот тут недопустимий",
+    "rotate-tile-not-possible": "Розміщену плитку не можна повернути",
+    "undo-previous-turn": "Скасування недоступне: це перша дія в ході гравця"
   },
   "expansion": {
     "-unknown": "Відсутнє доповнення",

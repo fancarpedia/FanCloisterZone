@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24-ai",
+  "@version": "0.15.25-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Незавершённая локальная игра",
       "unfinished-local-game-description": "У вас есть незавершённая локальная игра. Если вы закроете окно приложения, вы выйдете из игры и потеряете весь прогресс."
     }
+  },
+  "errors": {
+    "game-error-title": "Ошибка игры",
+    "game-setup": "Не удалось подготовить игру: {error}",
+    "invalid-action-title": "Недопустимое действие",
+    "rotate-tile-illegal": "Такой поворот здесь недопустим",
+    "rotate-tile-not-possible": "Выложенный тайл нельзя повернуть",
+    "undo-previous-turn": "Отмена недоступна: это первое действие игрока в этом ходу"
   },
   "expansion": {
     "-unknown": "Отсутствующее дополнение",

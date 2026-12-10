@@ -314,6 +314,36 @@
     "value": "Hay ventanas de partida abiertas. Al cerrar la ventana principal se cerrarán todas y la aplicación se cerrará.",
     "source": "manual"
   },
+  "errors.game-error-title": {
+    "en": "Game Error",
+    "value": "Error de partida",
+    "source": "ai-claude"
+  },
+  "errors.game-setup": {
+    "en": "Game setup failed: {error}",
+    "value": "Error al preparar la partida: {error}",
+    "source": "ai-claude"
+  },
+  "errors.invalid-action-title": {
+    "en": "Invalid Action",
+    "value": "Acción no válida",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-illegal": {
+    "en": "That rotation is not legal here",
+    "value": "Esa rotación no está permitida aquí",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-not-possible": {
+    "en": "The placed tile cannot be rotated",
+    "value": "La loseta colocada no se puede rotar",
+    "source": "ai-claude"
+  },
+  "errors.undo-previous-turn": {
+    "en": "Undo is not available, it is the first move of the player's turn",
+    "value": "No se puede deshacer: es la primera jugada del turno del jugador",
+    "source": "ai-claude"
+  },
   "expansion.action-tiles": {
     "en": "Action tiles",
     "value": "Losetas de acción",

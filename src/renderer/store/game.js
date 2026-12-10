@@ -21,6 +21,7 @@ import { verifyScenario, describeActionItem, rejectionText, describePrisoners, d
 import { ransomStatusOf, capturedOf } from '@/utils/ransom'
 import { getDefaultRules } from '@/models/rules'
 import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupUtils'
+import { errorText } from '@/utils/error-text'
 
 const getSavedGameFilters = () => {
   return [{ name: $nuxt.$t('index.local.saved-game'), extensions: ['jcz'] }]
@@ -1529,7 +1530,7 @@ export const actions = {
       ])
       // the engine could not set the game up (or refused the replay): no game to show
       if (response.type === 'ERROR') {
-        throw new Error(response.payload && response.payload.message ? response.payload.message : 'Engine error')
+        throw new Error(errorText(response.payload, $nuxt))
       }
       await dispatch('applyEngineResponse', { response, hash, message: lastMessage, allowAutoCommit: false })
     } else {
@@ -1548,7 +1549,7 @@ export const actions = {
       ])
       // the engine could not set the game up (e.g. a draw order naming a tile not in the pack)
       if (response.type === 'ERROR') {
-        throw new Error(response.payload && response.payload.message ? response.payload.message : 'Engine error')
+        throw new Error(errorText(response.payload, $nuxt))
       }
       if (response.startRotation) {
         await dispatch('keepRotatedStart', response.startRotation)
@@ -1630,9 +1631,9 @@ export const actions = {
 
   async handleEngineMessage ({ state, commit, dispatch, rootState }, message) {
 	if (message.type === 'ERROR') {
-	    commit('errorMessage', { 
-	      title: 'Invalid Action', 
-	      content: message.payload.message 
+	    commit('errorMessage', {
+	      title: $nuxt.$t('errors.invalid-action-title'),
+	      content: errorText(message.payload, $nuxt)
 	    }, { root: true })
 	    return
     }
@@ -1652,6 +1653,18 @@ export const actions = {
     const { response, hash } = await engine.writeMessage(message)
     commit('appendMessage', message)
     commit('lastMessageId', message.id)
+    // The engine refused the move (e.g. an UNDO back into the previous turn) and left the game as
+    // it was: keep the message in the log (every player's engine refuses it the same way, so the
+    // replay stays in step), keep the current state and tell only the player who sent it.
+    if (response?.type === 'ERROR') {
+      if (rootState.networking.sessionId === state.players[message.player]?.sessionId) {
+        commit('errorMessage', {
+          title: $nuxt.$t('errors.invalid-action-title'),
+          content: errorText(response.payload, $nuxt)
+        }, { root: true })
+      }
+      return
+    }
     commit('updateClock', { player: state.action?.player, clock: message.clock || 0 })
     await dispatch('applyEngineResponse', { response, hash, message, allowAutoCommit: true })
     const aiPlayer = state.players[response.action?.player]?.ai && rootState.networking.sessionId === state.players[response.action?.player]?.sessionId

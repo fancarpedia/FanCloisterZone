@@ -314,6 +314,36 @@
     "value": "Es sind Spielfenster offen. Wenn du das Hauptfenster schließt, werden alle geschlossen und die App beendet.",
     "source": "manual"
   },
+  "errors.game-error-title": {
+    "en": "Game Error",
+    "value": "Spielfehler",
+    "source": "ai-claude"
+  },
+  "errors.game-setup": {
+    "en": "Game setup failed: {error}",
+    "value": "Spieleinrichtung fehlgeschlagen: {error}",
+    "source": "ai-claude"
+  },
+  "errors.invalid-action-title": {
+    "en": "Invalid Action",
+    "value": "Ungültige Aktion",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-illegal": {
+    "en": "That rotation is not legal here",
+    "value": "Diese Drehung ist hier nicht erlaubt",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-not-possible": {
+    "en": "The placed tile cannot be rotated",
+    "value": "Das gelegte Plättchen kann nicht gedreht werden",
+    "source": "ai-claude"
+  },
+  "errors.undo-previous-turn": {
+    "en": "Undo is not available, it is the first move of the player's turn",
+    "value": "Rückgängig machen ist nicht möglich, es ist der erste Zug im Spielzug des Spielers",
+    "source": "ai-claude"
+  },
   "expansion.action-tiles": {
     "en": "Action tiles",
     "value": "Aktionsplättchen",

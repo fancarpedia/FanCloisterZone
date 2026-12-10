@@ -854,6 +854,36 @@
     "value": "У вас є незавершена локальна гра. Якщо ви закриєте вікно застосунку, то здастеся й втратите свій поступ у цій грі.",
     "source": "manual"
   },
+  "errors.game-error-title": {
+    "en": "Game Error",
+    "value": "Помилка гри",
+    "source": "ai-claude"
+  },
+  "errors.game-setup": {
+    "en": "Game setup failed: {error}",
+    "value": "Не вдалося налаштувати гру: {error}",
+    "source": "ai-claude"
+  },
+  "errors.invalid-action-title": {
+    "en": "Invalid Action",
+    "value": "Недопустима дія",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-illegal": {
+    "en": "That rotation is not legal here",
+    "value": "Такий поворот тут недопустимий",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-not-possible": {
+    "en": "The placed tile cannot be rotated",
+    "value": "Розміщену плитку не можна повернути",
+    "source": "ai-claude"
+  },
+  "errors.undo-previous-turn": {
+    "en": "Undo is not available, it is the first move of the player's turn",
+    "value": "Скасування недоступне: це перша дія в ході гравця",
+    "source": "ai-claude"
+  },
   "expansion.-unknown": {
     "en": "Missing expansion",
     "value": "Відсутнє доповнення",

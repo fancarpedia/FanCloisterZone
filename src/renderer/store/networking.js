@@ -5,6 +5,7 @@ import { connectExceptionToMessage } from '@/utils/networking'
 import { claimableRematchSlots } from '@/store/rematch'
 import { clientSupport, supportBlockerNames } from '@/utils/web-support'
 import { isWeb } from '@/utils/version'
+import { errorText } from '@/utils/error-text'
 
 /**
  * The seat to take automatically on entering a new game: the preferred colour when it is free,
@@ -117,9 +118,10 @@ class ConnectionHandler {
 	if (type === 'ERROR') {
 	  // Handle engine error gracefully
 	  const { commit } = this.ctx
-	  commit('errorMessage', { 
-	    title: 'Game Error', 
-	    content: payload.message 
+	  const vm = this.i18nVm()
+	  commit('errorMessage', {
+	    title: vm.$t('errors.game-error-title'),
+	    content: errorText(payload, vm)
 	  }, { root: true })
 	  return
 	}

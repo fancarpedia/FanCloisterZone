@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24-ai",
+  "@version": "0.15.25-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Nedohraná místní hra",
       "unfinished-local-game-description": "Máte nedohranou místní hru. Pokud zatvřete okno aplikace, vzdáte sa a stratíte svůj postup v této hře."
     }
+  },
+  "errors": {
+    "game-error-title": "Chyba hry",
+    "game-setup": "Příprava hry selhala: {error}",
+    "invalid-action-title": "Neplatná akce",
+    "rotate-tile-illegal": "Toto otočení zde není povoleno",
+    "rotate-tile-not-possible": "Položenou kartičku nelze otočit",
+    "undo-previous-turn": "Krok zpět není možný, jde o první akci hráče v tahu"
   },
   "expansion": {
     "-unknown": "Chybějící rozšíření",

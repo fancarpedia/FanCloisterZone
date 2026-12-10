@@ -354,6 +354,36 @@
     "value": "Yra atidarytų žaidimų langų. Uždarius pagrindinį langą, jie visi bus uždaryti ir programa baigs darbą.",
     "source": "manual"
   },
+  "errors.game-error-title": {
+    "en": "Game Error",
+    "value": "Žaidimo klaida",
+    "source": "ai-claude"
+  },
+  "errors.game-setup": {
+    "en": "Game setup failed: {error}",
+    "value": "Nepavyko paruošti žaidimo: {error}",
+    "source": "ai-claude"
+  },
+  "errors.invalid-action-title": {
+    "en": "Invalid Action",
+    "value": "Neleistinas veiksmas",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-illegal": {
+    "en": "That rotation is not legal here",
+    "value": "Toks pasukimas čia neleistinas",
+    "source": "ai-claude"
+  },
+  "errors.rotate-tile-not-possible": {
+    "en": "The placed tile cannot be rotated",
+    "value": "Padėtos kortelės pasukti negalima",
+    "source": "ai-claude"
+  },
+  "errors.undo-previous-turn": {
+    "en": "Undo is not available, it is the first move of the player's turn",
+    "value": "Atšaukti negalima, tai pirmasis žaidėjo ėjimo veiksmas",
+    "source": "ai-claude"
+  },
   "expansion.action-tiles": {
     "en": "Action tiles",
     "value": "Veiksmo kortelės",

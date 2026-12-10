@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24",
+  "@version": "0.15.25",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Unfinished Local Game",
       "unfinished-local-game-description": "You have an unfinished local game. If you close the app window, you will resign and lose your progress in this game."
     }
+  },
+  "errors": {
+    "game-error-title": "Game Error",
+    "game-setup": "Game setup failed: {error}",
+    "invalid-action-title": "Invalid Action",
+    "rotate-tile-illegal": "That rotation is not legal here",
+    "rotate-tile-not-possible": "The placed tile cannot be rotated",
+    "undo-previous-turn": "Undo is not available, it is the first move of the player's turn"
   },
   "expansion": {
     "-unknown": "Missing expansion",

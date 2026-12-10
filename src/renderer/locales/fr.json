@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.24-ai",
+  "@version": "0.15.25-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -200,6 +200,14 @@
       "unfinished-local-game": "Partie locale inachevée",
       "unfinished-local-game-description": "Vous avez une partie locale inachevée. Si vous fermez la fenêtre de l’application, vous abandonnerez et perdrez votre progression."
     }
+  },
+  "errors": {
+    "game-error-title": "Erreur de partie",
+    "game-setup": "Échec de la préparation de la partie : {error}",
+    "invalid-action-title": "Action invalide",
+    "rotate-tile-illegal": "Cette rotation n’est pas autorisée ici",
+    "rotate-tile-not-possible": "La tuile posée ne peut pas être pivotée",
+    "undo-previous-turn": "Annulation impossible, c’est le premier coup du tour du joueur"
   },
   "expansion": {
     "-unknown": "Extension manquante",
