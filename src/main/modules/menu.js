@@ -37,7 +37,6 @@ const DEFAULT_ENABLED = {
   'game-potential-score': false,
   'game-setup': false,
   'dump-server': false,
-  'theme-inspector': false,
   'save-for-test-runner': false,
   'save-for-test-runner-end-game': false,
   'dev-step-back': false,

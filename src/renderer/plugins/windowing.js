@@ -13,6 +13,16 @@ function readRole () {
   }
 }
 
+// A 'tool' window (Test Runner, Theme Inspector) is told which page it shows: --window-route=
+function readRoute () {
+  try {
+    const arg = (window.process.argv || []).find(a => a.startsWith('--window-route='))
+    return arg ? arg.replace('--window-route=', '') : null
+  } catch (e) {
+    return null
+  }
+}
+
 // Can this platform open a game in its own OS window? Electron can; a browser / mobile WebView
 // cannot (one document, one window), so there every game is handled in-place by the caller.
 // The web build passes --single-window (see web-build/build.js).
@@ -71,6 +81,25 @@ export default ({ app }, inject) => {
     })
   }
 
+  // A tool window boots into its page, and closes when that page goes "home" (its Close button
+  // leads to the lobby, which lives in the main window).
+  if (role === 'tool' && app.router) {
+    const toolRoute = readRoute()
+    let booted = false
+    app.router.beforeEach((to, from, next) => {
+      if (!booted && to.path === '/') {
+        booted = true
+        return next(toolRoute || '/loading')
+      }
+      booted = true
+      if (to.path === '/' || to.path === '/online') {
+        ipcRenderer.send('close-self-window')
+        return next(false)
+      }
+      next()
+    })
+  }
+
   Vue.prototype.$windows = {
     role,
 
@@ -88,6 +117,14 @@ export default ({ app }, inject) => {
       // Every call site already falls back to `dispatch(newGame) + router.push(...)`.
       if (singleWindow) return false
       ipcRenderer.invoke('open-game-window', intent)
+      return true
+    },
+
+    // Open a dev tool page ('/test-runner', '/theme-inspector') in its own window, or focus it
+    // when it is open already. False where there are no OS windows: the caller navigates in-place.
+    openTool (route) {
+      if (singleWindow) return false
+      ipcRenderer.invoke('open-tool-window', route)
       return true
     },
 

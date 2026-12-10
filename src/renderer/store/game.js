@@ -1564,7 +1564,10 @@ export const actions = {
       // listening). Surface it, unlock the UI and tear the engine down instead of hanging
       // forever or crashing the window.
       console.error('Engine setup failed', err)
-      const content = err && (err.message || err) ? (err.message || err) : 'Unable to start the game engine'
+      // A remote engine (Dev → Use Remote Engine) that is not listening fails with a bare Node
+      // AggregateError, which has no message: say which engine is not running instead
+      const remoteReason = this._vm.$engine.isRemote() ? await this._vm.$engine.probe() : null
+      const content = remoteReason || (err && (err.message || err) ? (err.message || err) : 'Unable to start the game engine')
       commit('lockUi', false)
       this._vm.$engine.kill()
       // The game has started on the server but cannot be played here: say why, and leave it —

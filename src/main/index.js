@@ -215,7 +215,7 @@ if (process.platform === 'linux') {
   app.commandLine.appendSwitch('no-sandbox')
 }
 
-function buildWindow ({ role = 'main', hidden = false } = {}) {
+function buildWindow ({ role = 'main', hidden = false, route = null } = {}) {
   const win = new BrowserWindow({
     height: 600,
     width: 1000,
@@ -238,7 +238,9 @@ function buildWindow ({ role = 'main', hidden = false } = {}) {
         '--app-version=' + getAppVersion(),
         // The renderer reads this to decide whether it is the lobby ('main') or a dedicated
         // single-game window ('game'); a game window asks for its intent via game-window.ready.
-        '--window-role=' + role
+        '--window-role=' + role,
+        // a 'tool' window (Test Runner, Theme Inspector) boots straight into its page
+        ...(route ? ['--window-route=' + route] : [])
       ],
       devTools: !process.env.SPECTRON // disable on e2e test environment
     }
@@ -438,6 +440,26 @@ ipcMain.on('game-window.ready', (event) => {
 // A renderer (lobby, or test runner) asks to open/focus a game in its own window.
 ipcMain.handle('open-game-window', (event, intent) => {
   openGameWindow(intent)
+})
+
+// Dev tools that run in their own window, one window each: a second request focuses it. They are
+// ordinary windows otherwise, so closing the lobby (which destroys every window) closes them too.
+const TOOL_ROUTES = ['/test-runner', '/theme-inspector']
+const toolWindows = new Map() // route -> BrowserWindow
+
+ipcMain.handle('open-tool-window', (event, route) => {
+  if (!TOOL_ROUTES.includes(route)) return
+  const open = toolWindows.get(route)
+  if (open && !open.isDestroyed()) {
+    if (open.isMinimized()) open.restore()
+    open.focus()
+    return
+  }
+  const win = buildWindow({ role: 'tool', route })
+  toolWindows.set(route, win)
+  win.on('closed', () => {
+    if (toolWindows.get(route) === win) toolWindows.delete(route)
+  })
 })
 
 // Every window reports the page (route name) it shows — e.g. which one runs the Test Runner, so

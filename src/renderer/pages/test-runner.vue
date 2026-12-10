@@ -543,6 +543,11 @@ export default {
         this.closing = false
       }
       this.resetFailed()
+      // in its own window (the desktop app): Close closes that window
+      if (this.$windows && this.$windows.role === 'tool') {
+        this.$windows.closeSelf()
+        return
+      }
       // back to the lobby's home screen (the online lobby, like the boot redirect and
       // networking's homeRoute) — not the legacy landing page at '/'; a game window keeps '/'
       const gameWindow = this.$windows && this.$windows.isGameWindow && this.$windows.isGameWindow()

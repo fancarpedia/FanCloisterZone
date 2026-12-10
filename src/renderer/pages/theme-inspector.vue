@@ -181,6 +181,11 @@ export default {
   methods: {
     // back home: the online lobby in the lobby window (not the old landing page, index.vue)
     close () {
+      // in its own window (the desktop app): Close closes that window
+      if (this.$windows && this.$windows.role === 'tool') {
+        this.$windows.closeSelf()
+        return
+      }
       this.$router.push(homeRoute(this.$windows))
     },
 

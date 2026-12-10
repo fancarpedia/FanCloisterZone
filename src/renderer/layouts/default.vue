@@ -498,13 +498,13 @@ export default {
       this.$store.commit('game/nextTilePicker', !this.$store.state.game.nextTilePicker)
     })
     ipcRenderer.on('menu.test-runner', () => {
-      this.$router.push('/test-runner')
+      if (!this.$windows.openTool('/test-runner')) this.$router.push('/test-runner')
     })
     ipcRenderer.on('menu.reload-addons', () => {
       this.loadAddons()
     })
     ipcRenderer.on('menu.theme-inspector', () => {
-      this.$router.push('/theme-inspector')
+      if (!this.$windows.openTool('/theme-inspector')) this.$router.push('/theme-inspector')
     })
   },
 
@@ -860,7 +860,6 @@ export default {
         'game-potential-score': gameRunning && !this.tournament,
         'game-setup': gameRunning,
         'dump-server': this.$server.isRunning(),
-        'theme-inspector': !gameOpen,
         'save-for-test-runner': gameRunning,
         'save-for-test-runner-end-game': gameRunning,
         // any running game (an online one is reloaded as a local copy)
