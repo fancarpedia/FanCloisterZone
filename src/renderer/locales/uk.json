@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25-ai",
+  "@version": "0.15.26-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -371,7 +371,7 @@
       "ransom-paid": "Викуп сплачено",
       "royal-privilege-place": "Розмістіть жетон королівського привілею з поділки {place} шкали очок сорочкою догори поруч із плитками",
       "royal-privilege-player-must-place": "Гравець мусить розмістити жетон королівського привілею",
-      "royal-privilege-reveal": "Ця плитка перевертає жетон королівського привілею.",
+      "royal-privilege-reveal": "Перевернути жетон королівського привілею",
       "royal-privilege-turn-horizontal": "Горизонтально",
       "royal-privilege-turn-vertical": "Вертикально",
       "score-first-choose": "Виберіть, який об’єкт підрахувати першим",

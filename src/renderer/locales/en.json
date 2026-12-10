@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25",
+  "@version": "0.15.26",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -371,7 +371,7 @@
       "ransom-paid": "Ransom paid",
       "royal-privilege-place": "Place the Royal Privilege token from score {place} face down next to the tiles",
       "royal-privilege-player-must-place": "Player must place a Royal Privilege token",
-      "royal-privilege-reveal": "This tile turns over a Royal Privilege token.",
+      "royal-privilege-reveal": "Flip Royal Privilege Token",
       "royal-privilege-turn-horizontal": "Horizontally",
       "royal-privilege-turn-vertical": "Vertically",
       "score-first-choose": "Choose which feature to score first",

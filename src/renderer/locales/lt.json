@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25-ai",
+  "@version": "0.15.26-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -371,7 +371,7 @@
       "ransom-paid": "Išpirka sumokėta",
       "royal-privilege-place": "Padėkite Karališkosios privilegijos žetoną iš taškų langelio {place} užverstą šalia kortelių",
       "royal-privilege-player-must-place": "Žaidėjas turi padėti Karališkosios privilegijos žetoną",
-      "royal-privilege-reveal": "Ši kortelė atverčia Karališkosios privilegijos žetoną.",
+      "royal-privilege-reveal": "Atverskite Karališkosios privilegijos žetoną",
       "royal-privilege-turn-horizontal": "Horizontaliai",
       "royal-privilege-turn-vertical": "Vertikaliai",
       "score-first-choose": "Pasirink, kuris objektas skaičiuojamas pirmas",

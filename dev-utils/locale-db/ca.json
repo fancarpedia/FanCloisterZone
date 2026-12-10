@@ -825,9 +825,9 @@
     "source": "manual"
   },
   "game.action.royal-privilege-reveal": {
-    "en": "This tile turns over a Royal Privilege token.",
-    "value": "Aquesta peça gira una fitxa de Privilegi Reial.",
-    "source": "manual"
+    "en": "Flip Royal Privilege Token",
+    "value": "Gira la fitxa de Privilegi Reial",
+    "source": "ai-claude"
   },
   "game.action.royal-privilege-turn-horizontal": {
     "en": "Horizontally",

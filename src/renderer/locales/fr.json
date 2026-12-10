@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25-ai",
+  "@version": "0.15.26-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -371,7 +371,7 @@
       "ransom-paid": "Rançon versée",
       "royal-privilege-place": "Posez le jeton de Privilège royal de la case {place} du score face cachée à côté des tuiles",
       "royal-privilege-player-must-place": "Le joueur doit poser un jeton de Privilège royal",
-      "royal-privilege-reveal": "Cette tuile retourne un jeton de Privilège royal.",
+      "royal-privilege-reveal": "Retourner le jeton de Privilège royal",
       "royal-privilege-turn-horizontal": "Horizontalement",
       "royal-privilege-turn-vertical": "Verticalement",
       "score-first-choose": "Choisissez la zone que vous souhaitez évaluer en premier",

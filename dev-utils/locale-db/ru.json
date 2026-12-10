@@ -935,9 +935,9 @@
     "source": "manual"
   },
   "game.action.royal-privilege-reveal": {
-    "en": "This tile turns over a Royal Privilege token.",
-    "value": "Этот тайл переворачивает жетон королевской привилегии.",
-    "source": "manual"
+    "en": "Flip Royal Privilege Token",
+    "value": "Перевернуть жетон королевской привилегии",
+    "source": "ai-claude"
   },
   "game.action.royal-privilege-turn-horizontal": {
     "en": "Horizontally",

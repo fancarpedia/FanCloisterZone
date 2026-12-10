@@ -1085,9 +1085,9 @@
     "source": "manual"
   },
   "game.action.royal-privilege-reveal": {
-    "en": "This tile turns over a Royal Privilege token.",
-    "value": "Ši kortelė atverčia Karališkosios privilegijos žetoną.",
-    "source": "manual"
+    "en": "Flip Royal Privilege Token",
+    "value": "Atverskite Karališkosios privilegijos žetoną",
+    "source": "ai-claude"
   },
   "game.action.royal-privilege-turn-horizontal": {
     "en": "Horizontally",

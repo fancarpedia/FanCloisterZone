@@ -935,9 +935,9 @@
     "source": "manual"
   },
   "game.action.royal-privilege-reveal": {
-    "en": "This tile turns over a Royal Privilege token.",
-    "value": "Deze tegel draait een Koninklijk-privilegefiche om.",
-    "source": "manual"
+    "en": "Flip Royal Privilege Token",
+    "value": "Draai Koninklijk-privilegefiche om",
+    "source": "ai-claude"
   },
   "game.action.royal-privilege-turn-horizontal": {
     "en": "Horizontally",

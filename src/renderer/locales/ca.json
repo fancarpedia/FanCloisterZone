@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25-ai",
+  "@version": "0.15.26-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -371,7 +371,7 @@
       "ransom-paid": "Rescat pagat",
       "royal-privilege-place": "Col·loca la fitxa de Privilegi Reial de la casella {place} del marcador cap per avall al costat de les peces",
       "royal-privilege-player-must-place": "El jugador ha de col·locar una fitxa de Privilegi Reial",
-      "royal-privilege-reveal": "Aquesta peça gira una fitxa de Privilegi Reial.",
+      "royal-privilege-reveal": "Gira la fitxa de Privilegi Reial",
       "royal-privilege-turn-horizontal": "Horitzontalment",
       "royal-privilege-turn-vertical": "Verticalment",
       "score-first-choose": "Trieu quin element es puntua primer",

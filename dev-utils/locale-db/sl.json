@@ -935,9 +935,9 @@
     "source": "manual"
   },
   "game.action.royal-privilege-reveal": {
-    "en": "This tile turns over a Royal Privilege token.",
-    "value": "Ta ploščica obrne žeton kraljevega privilegija.",
-    "source": "manual"
+    "en": "Flip Royal Privilege Token",
+    "value": "Obrni žeton kraljevega privilegija",
+    "source": "ai-claude"
   },
   "game.action.royal-privilege-turn-horizontal": {
     "en": "Horizontally",

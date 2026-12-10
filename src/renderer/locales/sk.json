@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25-ai",
+  "@version": "0.15.26-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -371,7 +371,7 @@
       "ransom-paid": "Zaplatené výkupné",
       "royal-privilege-place": "Položte žetón kráľovského privilégia z políčka {place} bodovacej stupnice lícom nadol vedľa kartičiek",
       "royal-privilege-player-must-place": "Hráč musí umiestniť žetón kráľovského privilégia",
-      "royal-privilege-reveal": "Táto kartička otočí žetón kráľovského privilégia.",
+      "royal-privilege-reveal": "Otočiť žetón kráľovského privilégia",
       "royal-privilege-turn-horizontal": "Vodorovne",
       "royal-privilege-turn-vertical": "Zvisle",
       "score-first-choose": "Vyberte, ktoré územie sa vyhodnotí ako prvé",

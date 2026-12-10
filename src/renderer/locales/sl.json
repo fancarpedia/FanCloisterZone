@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25-ai",
+  "@version": "0.15.26-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -371,7 +371,7 @@
       "ransom-paid": "Odkupnina plačana",
       "royal-privilege-place": "Postavi žeton kraljevega privilegija s polja {place} točkovne lestvice s hrbtno stranjo navzgor ob ploščice",
       "royal-privilege-player-must-place": "Igralec mora postaviti žeton kraljevega privilegija",
-      "royal-privilege-reveal": "Ta ploščica obrne žeton kraljevega privilegija.",
+      "royal-privilege-reveal": "Obrni žeton kraljevega privilegija",
       "royal-privilege-turn-horizontal": "Vodoravno",
       "royal-privilege-turn-vertical": "Navpično",
       "score-first-choose": "Izberi, katera značilnost se točkuje prva",

@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25-ai",
+  "@version": "0.15.26-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -371,7 +371,7 @@
       "ransom-paid": "Rescate pagado",
       "royal-privilege-place": "Coloque la ficha de Privilegio Real de la casilla {place} del marcador boca abajo junto a las losetas",
       "royal-privilege-player-must-place": "Jugador debe colocar una ficha de Privilegio Real",
-      "royal-privilege-reveal": "Esta loseta da la vuelta a una ficha de Privilegio Real.",
+      "royal-privilege-reveal": "Voltear ficha de Privilegio Real",
       "royal-privilege-turn-horizontal": "Horizontalmente",
       "royal-privilege-turn-vertical": "Verticalmente",
       "score-first-choose": "Elige qué zona se puntúa primero",

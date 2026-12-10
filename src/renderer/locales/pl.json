@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25-ai",
+  "@version": "0.15.26-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -371,7 +371,7 @@
       "ransom-paid": "Okup zapłacony",
       "royal-privilege-place": "Umieść żeton Królewskiego przywileju z pola {place} toru punktacji rewersem do góry obok płytek",
       "royal-privilege-player-must-place": "Gracz musi umieścić żeton Królewskiego przywileju",
-      "royal-privilege-reveal": "Ta płytka odwraca żeton Królewskiego przywileju.",
+      "royal-privilege-reveal": "Odwróć żeton Królewskiego przywileju",
       "royal-privilege-turn-horizontal": "Poziomo",
       "royal-privilege-turn-vertical": "Pionowo",
       "score-first-choose": "Wybierz, który obszar zostanie podliczony jako pierwszy",

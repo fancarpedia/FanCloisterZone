@@ -935,9 +935,9 @@
     "source": "manual"
   },
   "game.action.royal-privilege-reveal": {
-    "en": "This tile turns over a Royal Privilege token.",
-    "value": "Esta loseta da la vuelta a una ficha de Privilegio Real.",
-    "source": "manual"
+    "en": "Flip Royal Privilege Token",
+    "value": "Voltear ficha de Privilegio Real",
+    "source": "ai-claude"
   },
   "game.action.royal-privilege-turn-horizontal": {
     "en": "Horizontally",

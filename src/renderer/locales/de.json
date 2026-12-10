@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25-ai",
+  "@version": "0.15.26-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -371,7 +371,7 @@
       "ransom-paid": "Lösegeld bezahlt",
       "royal-privilege-place": "Lege den Königsprivileg-Marker vom Wertungsfeld {place} verdeckt neben die Plättchen",
       "royal-privilege-player-must-place": "Der Spieler muss einen Königsprivileg-Marker legen",
-      "royal-privilege-reveal": "Dieses Plättchen deckt einen Königsprivileg-Marker auf.",
+      "royal-privilege-reveal": "Königsprivileg-Marker aufdecken",
       "royal-privilege-turn-horizontal": "Waagerecht",
       "royal-privilege-turn-vertical": "Senkrecht",
       "score-first-choose": "Wähle, welches Gebiet zuerst gewertet wird",

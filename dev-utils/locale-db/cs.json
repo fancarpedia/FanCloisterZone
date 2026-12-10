@@ -910,9 +910,9 @@
     "source": "manual"
   },
   "game.action.royal-privilege-reveal": {
-    "en": "This tile turns over a Royal Privilege token.",
-    "value": "Tato kartička otočí žeton královského privilegia.",
-    "source": "manual"
+    "en": "Flip Royal Privilege Token",
+    "value": "Otočit žeton královského privilegia",
+    "source": "ai-claude"
   },
   "game.action.royal-privilege-turn-horizontal": {
     "en": "Horizontally",

@@ -630,9 +630,9 @@
     "source": "manual"
   },
   "game.action.royal-privilege-reveal": {
-    "en": "This tile turns over a Royal Privilege token.",
-    "value": "Cette tuile retourne un jeton de Privilège royal.",
-    "source": "manual"
+    "en": "Flip Royal Privilege Token",
+    "value": "Retourner le jeton de Privilège royal",
+    "source": "ai-claude"
   },
   "game.action.royal-privilege-turn-horizontal": {
     "en": "Horizontally",

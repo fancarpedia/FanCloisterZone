@@ -935,9 +935,9 @@
     "source": "manual"
   },
   "game.action.royal-privilege-reveal": {
-    "en": "This tile turns over a Royal Privilege token.",
-    "value": "Ta płytka odwraca żeton Królewskiego przywileju.",
-    "source": "manual"
+    "en": "Flip Royal Privilege Token",
+    "value": "Odwróć żeton Królewskiego przywileju",
+    "source": "ai-claude"
   },
   "game.action.royal-privilege-turn-horizontal": {
     "en": "Horizontally",

@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25-ai",
+  "@version": "0.15.26-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -371,7 +371,7 @@
       "ransom-paid": "Losgeld betaald",
       "royal-privilege-place": "Leg de Koninklijk-privilegefiche van scorevak {place} gedekt naast de tegels",
       "royal-privilege-player-must-place": "Speler moet een Koninklijk-privilegefiche leggen",
-      "royal-privilege-reveal": "Deze tegel draait een Koninklijk-privilegefiche om.",
+      "royal-privilege-reveal": "Draai Koninklijk-privilegefiche om",
       "royal-privilege-turn-horizontal": "Horizontaal",
       "royal-privilege-turn-vertical": "Verticaal",
       "score-first-choose": "Kies welk project als eerste wordt gewaardeerd",

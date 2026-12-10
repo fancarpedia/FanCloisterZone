@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.25",
+  "@version": "0.15.26",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -371,7 +371,7 @@
       "ransom-paid": "Răscumpărare plătită",
       "royal-privilege-place": "Plasează jetonul privilegiului regal de la {place} de scor cu fața în jos în dreptul cartonașelor",
       "royal-privilege-player-must-place": "Jucătorul trebuie să plaseze jetonul privilegiului regal",
-      "royal-privilege-reveal": "Acesta cartonaș întoarce pe cealaltă parte un jeton cu privilegiu regal.",
+      "royal-privilege-reveal": "Întoarce pe cealaltă parte jetonul cu privilegiu regal",
       "royal-privilege-turn-horizontal": "Orizontal",
       "royal-privilege-turn-vertical": "Vertical",
       "score-first-choose": "Alege pe care teritoriu să îl evaluezi primul",
