@@ -26,6 +26,10 @@ import { dragonMoveOf, hideDragonMove, isEatenByDragon, showDragonMove } from '@
 
 // meeple return sources that are a figure printed on the placed tile
 const TILE_SOURCES = ['PRINCESS', 'ROBBERS_SON', 'FESTIVAL']
+// a barn placed on the meeple's field, or the meeple's field joined to a field with a barn
+const BARN_SOURCES = ['BARN_PLACEMENT', 'BARN_FIELD_JOIN']
+// the score of that field the same turn ('field.barn-placed' / 'field.barn-connected')
+const BARN_SCORE = /barn-(placed|connected)/
 
 export default {
   components: {
@@ -44,6 +48,7 @@ export default {
   computed: {
     ...mapGetters({
       tileOn: 'game/tileOn',
+      featureOn: 'game/featureOn',
       colorCssClass: 'game/colorCssClass'
     }),
 
@@ -105,6 +110,8 @@ export default {
       }
       // eaten by the dragon: the whole flight — its path, the tiles it flew over and every meeple it
       // ate on the way (this one included), drawn back with a red cross
+      // removed by a barn: the field, the cities it counted and the barn
+      if (BARN_SOURCES.includes(this.ev.source) && this.showBarnRemoval()) return
       const dragonMove = isEatenByDragon(this.ev) ? dragonMoveOf(this.ev, this.siblings) : null
       if (dragonMove) {
         showDragonMove(this.$store, dragonMove, this.siblings, withCause({ type: 'meeple', ...this.ev.from }, this.ev.cause))
@@ -142,6 +149,56 @@ export default {
           }
         })
       }
+    },
+
+    // A meeple a barn took off its field: the field lit, the completed cities its barn score counted
+    // tinted amber (counted, not scored: docs/HIGHLIGHTING.md), and the barn and the removed meeple
+    // drawn where they stand / stood. The field and cities come from the field's barn score of the
+    // same turn (the entry naming this meeple); without one, the field the meeple stood on.
+    // False when the field is not found: the caller shows the plain meeple highlight.
+    showBarnRemoval () {
+      const from = this.ev.from && (this.ev.from.featurePointer || this.ev.from)
+      if (!from || !from.position) return false
+      const samePlace = m => m && m.position && m.position[0] === from.position[0] &&
+        m.position[1] === from.position[1] && m.location === from.location
+      const scores = this.siblings
+        .filter(e => e.type === 'points')
+        .flatMap(e => e.points || [])
+        .filter(p => BARN_SCORE.test(p.name || ''))
+      const score = scores.find(p => (p.meeples || []).some(samePlace)) || null
+      const fieldPtr = score && score.ptr && !Array.isArray(score.ptr) ? (score.ptr.featurePointer || score.ptr) : from
+      const field = fieldPtr && fieldPtr.position ? this.featureOn(fieldPtr) : null
+      if (!field) return false
+      const cities = ((score && score.cities) || []).map(fp => this.featureOn(fp)).filter(Boolean)
+      const shapes = features => features.flatMap(f => f.places.map(p => ({ tile: this.tileOn(p), feature: f.type, location: p[2] })))
+      this.$store.dispatch('board/showLayer', {
+        layer: 'EmphasizeLayer',
+        props: {
+          emphasis: {
+            type: 'feature',
+            places: shapes([field]),
+            involved: shapes(cities).filter(p => p.tile)
+          }
+        }
+      })
+      // the barn on that field: the one placed this turn, else one standing on the field's tiles
+      const onField = m => m.type === 'Barn' && m.position &&
+        field.places.some(p => p[0] === m.position[0] && p[1] === m.position[1])
+      const deployed = this.siblings.find(e => e.type === 'meeple-deployed' && e.meeple === 'Barn' && e.to && e.to.position)
+      const barn = deployed
+        ? { type: 'Barn', player: deployed.player, position: deployed.to.position, location: deployed.to.location }
+        : (this.$store.state.game.deployedMeeples || []).find(onField)
+      this.$store.dispatch('board/showLayer', {
+        layer: 'EventMeeplesLayer',
+        props: {
+          meeples: [
+            ...(from.location ? [{ type: this.ev.meeple, player: this.ev.player, position: from.position, feature: from.feature, location: from.location }] : []),
+            ...(barn ? [{ type: 'Barn', player: barn.player, position: barn.position, location: barn.location, involved: true }] : [])
+          ],
+          winners: []
+        }
+      })
+      return true
     },
 
     onMouseLeave () {
