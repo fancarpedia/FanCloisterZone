@@ -43,7 +43,7 @@
     "node": ">=16.0.0"
   },
   "resolutions": {
-    "@types/node": "16.11.26"
+    "@types/node": "22.20.7"
   },
   "devDependencies": {
     "@babel/core": "7.15.0",
