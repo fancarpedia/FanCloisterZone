@@ -911,7 +911,7 @@
   },
   "game.action.royal-privilege-reveal": {
     "en": "Flip Royal Privilege Token",
-    "value": "Otočiť žetón kráľovského privilégia",
+    "value": "Prevrátiť žetón kráľovského privilégia",
     "source": "ai-claude"
   },
   "game.action.royal-privilege-turn-horizontal": {

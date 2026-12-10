@@ -826,7 +826,7 @@
   },
   "game.action.royal-privilege-reveal": {
     "en": "Flip Royal Privilege Token",
-    "value": "Gira la fitxa de Privilegi Reial",
+    "value": "Capgira la fitxa de Privilegi Reial",
     "source": "ai-claude"
   },
   "game.action.royal-privilege-turn-horizontal": {
