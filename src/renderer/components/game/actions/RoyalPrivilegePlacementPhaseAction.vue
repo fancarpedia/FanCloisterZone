@@ -49,7 +49,7 @@ export default {
           layer: 'TileSelectLayer',
           props: {
             options: this.actionItem.options,
-            color: 'gold'
+            player: this.action.player
           }
         })
       }

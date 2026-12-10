@@ -1,5 +1,5 @@
 <template>
-  <g id="tile-select-layer">
+  <g id="tile-select-layer" :class="player !== null ? colorCssClass(player) : null">
     <g
       v-for="pos in options"
       :key="positionAsKey(pos)"
@@ -10,7 +10,8 @@
         :cy="BASE_SIZE / 2"
         :r="BASE_SIZE * 0.42"
         fill="none"
-        :stroke="color"
+        :class="{ 'color-stroke': player !== null }"
+        :stroke="player !== null ? null : color"
         :stroke-width="BASE_SIZE * 0.07"
         :stroke-opacity="mouseOver === pos ? 1 : 0.5"
       />
@@ -28,6 +29,8 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex'
+
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import { BASE_SIZE } from '@/constants/ui'
 
@@ -39,7 +42,15 @@ export default {
 
   props: {
     options: { type: Array, required: true },
-    color: { type: String, required: true }
+    // the ring colour, or the player's own colour when `player` (an index) is given
+    color: { type: String, default: null },
+    player: { type: Number, default: null }
+  },
+
+  computed: {
+    ...mapGetters({
+      colorCssClass: 'game/colorCssClass'
+    })
   },
 
   data () {
