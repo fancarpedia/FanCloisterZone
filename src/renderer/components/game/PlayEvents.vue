@@ -226,6 +226,17 @@ export default {
   },
 
   watch: {
+    // The scoring board shown / hidden changes the room under the history. A history scrolled all
+    // the way down follows it (its end stays just above the board, or at the bottom); one scrolled
+    // part way stays where it is (only kept within the new end). The heights come from the shown
+    // flag, not the page: the game page redraws first, so the page already has the new board.
+    '$store.getters.scoringBoardShown' (shown, wasShown) {
+      const before = this.maxOffset(this.boardHeightWhen(wasShown))
+      const atEnd = this.offset > 0 && this.offset >= before - 1
+      const after = this.maxOffset(this.boardHeightWhen(shown))
+      this.offset = atEnd ? after : Math.min(this.offset, after)
+    },
+
     // when the mouse left the history (null while it is over it) — new events read it (viewHeld)
     '$store.state.board.historyHover' (hover) {
       this._awaySince = hover ? null : Date.now()
@@ -314,12 +325,22 @@ export default {
       return board && board.offsetParent !== null ? document.documentElement.clientWidth * 99 / 1920 : 0
     },
 
+    // the scoring board's height when it is shown or not: the same as scoringBoardHeight, without
+    // reading the page (no board on a small screen)
+    boardHeightWhen (shown) {
+      return shown && !this.smallScreen ? document.documentElement.clientWidth * 99 / 1920 : 0
+    },
+
     // moves the history by delta px, kept within the events' height — its end (the first placed
     // tile) can be scrolled up to the top of the scoring board, not hidden below it
     scrollBy (delta) {
-      const availableHeight = document.documentElement.clientHeight - this.baseY - this.scoringBoardHeight()
-      const maxOffset = this.eventsHeight - availableHeight + this.finalOffset
-      this.offset = Math.min(Math.max(0, this.offset + delta), Math.max(0, maxOffset))
+      this.offset = Math.min(Math.max(0, this.offset + delta), this.maxOffset(this.scoringBoardHeight()))
+    },
+
+    // how far the history can be scrolled: its end at the top of a scoring board `boardHeight` high
+    maxOffset (boardHeight) {
+      const availableHeight = document.documentElement.clientHeight - this.baseY - boardHeight
+      return Math.max(0, this.eventsHeight - availableHeight + this.finalOffset)
     },
 
     onWheel (ev) {
