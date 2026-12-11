@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg">
-  <symbol id="missing-image" viewBox="0 0 900 900">
-    <rect width="900" height="900" fill="transparent" stroke="#ff0000" />
-    <text x="225" y="432" style="font-size: 115px; fill: red">Missing</text>
-    <text x="225" y="558" style="font-size: 115px; fill: red">artwork</text>
-  </symbol>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <rect width="900" height="900" fill="transparent" stroke="#ff0000" />
+  <text x="225" y="432" style="font-size: 115px; fill: red">Missing</text>
+  <text x="225" y="558" style="font-size: 115px; fill: red">artwork</text>
 </svg>

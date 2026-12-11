@@ -296,7 +296,9 @@ class Theme extends EventsBase {
     if (!tile) {
       return {
         artwork: NULL_ARTWORK,
-        layers: [{ tag: 'use', props: { 'data-tile-id': id, 'href': `${MISC_SVG}#missing-image` }, zindex: 1 }]
+        // an <image>, not a <use>: the bundler inlines the small svg as a data: URL, and Chromium
+        // refuses to load a data: URL through <use> ("Unsafe attempt to load URL")
+        layers: [{ tag: 'image', props: { 'data-tile-id': id, href: MISC_SVG, x: 0, y: 0, width: BASE_SIZE, height: BASE_SIZE }, zindex: 1 }]
       }
     }
 
