@@ -6,8 +6,10 @@ import { getters } from '@/store/game'
 // the placement: it used to track the position, the legal angles and the undo depth itself, and
 // that state was lost on every reload, reconnect and game opened from a save, so the button
 // silently disappeared. Reading it off engine state is what makes it survive all three.
+const show = (state, isActionLocal = true) =>
+  getters.showRotatePlacedTile(state, { isUndoAllowed: !!(state.undo?.allowed && isActionLocal) })
 const can = (state, isActionLocal = true) =>
-  getters.canRotatePlacedTile(state, { isUndoAllowed: !!(state.undo?.allowed && isActionLocal) })
+  getters.canRotatePlacedTile(state, { showRotatePlacedTile: show(state, isActionLocal) })
 
 const rotation = (over = {}) => ({
   position: [0, 1],
@@ -43,5 +45,11 @@ describe('canRotatePlacedTile', () => {
     // in-session history at all: the button must still be offered
     const fromEngineAlone = { tileRotation: rotation({ rotation: 180 }), undo: { allowed: true, depth: 4 } }
     expect(can(fromEngineAlone)).toBe(true)
+  })
+
+  it('shows it disabled when the square admits only the one angle', () => {
+    const single = { tileRotation: rotation({ rotations: [90] }), undo: { allowed: true } }
+    expect(show(single)).toBe(true)
+    expect(can(single)).toBe(false)
   })
 })

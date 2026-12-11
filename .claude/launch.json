@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "fcz-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["web-build/serve.js"],
+      "port": 8080
+    }
+  ]
+}

@@ -41,9 +41,10 @@
          with no R key the alternative is undo, re-rotate, re-place. Offered in every phase that
          can still be reached with the tile uncommitted (ActionPhase, TilePlacementConfirmPhase,
          GoldPiecePhase, MageAndWitchPhase) and withdrawn as soon as the engine raises
-         TILE_ROTATION_DISALLOWED (see canRotatePlacedTile). -->
+         TILE_ROTATION_DISALLOWED (see showRotatePlacedTile). Disabled when the square admits only
+         the one angle (canRotatePlacedTile). -->
     <div
-      v-if="action && local && !ai && canRotatePlacedTile && !resignation"
+      v-if="action && local && !ai && showRotatePlacedTile && !resignation"
       v-show="!stepBackPicker && !pointsExpression && !notifyConnectionClosed && !returnedMeeplePanel && !awardedMeeplePanel && !returnedTokenPanel && !diceRollPanel && !placementPanel"
       class="pass-item rotate-placed rotate-first"
     >
@@ -51,6 +52,7 @@
         :large="$vuetify.breakpoint.height > 768"
         icon="fa-sync-alt"
         :label="$t('menu.rotate')"
+        :disabled="!canRotatePlacedTile"
         @click="rotatePlacedTile"
       />
     </div>
@@ -241,6 +243,7 @@ export default {
       local: 'game/isActionLocal',
       ai: 'game/isActionAi',
       undoAllowed: 'game/isUndoAllowed',
+      showRotatePlacedTile: 'game/showRotatePlacedTile',
       canRotatePlacedTile: 'game/canRotatePlacedTile'
     }),
 

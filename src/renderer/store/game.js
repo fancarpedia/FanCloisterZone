@@ -728,8 +728,13 @@ export const getters = {
    * memory of the placement, so the action survives a reload, a reconnect and a game opened from
    * a save, none of which can restore in-session state.
    */
-  canRotatePlacedTile: (state, getters) => {
+  showRotatePlacedTile: (state, getters) => {
     return !!state.tileRotation && getters.isUndoAllowed
+  },
+
+  // shown but disabled when the square admits only the one angle (the engine still publishes it)
+  canRotatePlacedTile: (state, getters) => {
+    return getters.showRotatePlacedTile && (state.tileRotation.rotations || []).length > 1
   },
 
   // ranks by points; in tournament mode the player who ran out of time first is not ranked by
