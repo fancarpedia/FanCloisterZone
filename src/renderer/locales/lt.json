@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.26-ai",
+  "@version": "0.15.27-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -848,6 +848,9 @@
       "siege-disabled": "Žaidime nėra kortelių Apgultimi.",
       "starting-tiles-configuration": "Pradžios kortelės(ių) pasirinkimas",
       "starting-tiles-different-configuration": "Kai kurie papildymai suteikia alternatyvias pradžios konfigūracijas",
+      "starting-tiles-spring": "Upės šaltinis",
+      "starting-tiles-turn-spring": "Pasukti arba perkelti šaltinį",
+      "starting-tiles-turn-wind-rose": "Pasukti arba perkelti vėjo rožę",
       "vineyard-description": "Papildomi taškai už šalia esančius Vienuolynus.",
       "vineyard-disabled": "Žaidime nėra kortelių su Vynuogynu.",
       "watchtower-description": "Miplas ant kortelės su sargybos bokštu gauna premiją, kai vertinama jo vietovė: taškus už kiekvieną atitinkamą dalyką (skydo žymeklį, vienuolyną, miestą, kelią ar miplą) kortelėse aplink sargybos bokštą.",
@@ -878,6 +881,7 @@
       "supply-tiles": "Žaidėjų atsargose, ne traukiamų kortelių krūvoje",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "Nėra kortelių, prieinamų tik su {expansions} | {count} kortelė prieinama tik su {expansions} | {count} kortelės prieinamos tik su {expansions} | {count} kortelių prieinama tik su {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "Žaidimo pradžioje nustatyti laikmatį",
       "disable-limits": "išjungti limitą",

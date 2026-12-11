@@ -789,6 +789,21 @@
     "value": "Šventovė vertinama kaip vienuolynas.",
     "source": "manual"
   },
+  "game-setup.rules.starting-tiles-spring": {
+    "en": "River spring",
+    "value": "Upės šaltinis",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-spring": {
+    "en": "Turn or move the spring",
+    "value": "Pasukti arba perkelti šaltinį",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-wind-rose": {
+    "en": "Turn or move the wind rose",
+    "value": "Pasukti arba perkelti vėjo rožę",
+    "source": "ai-claude"
+  },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
     "value": "Miplas ant kortelės su sargybos bokštu gauna premiją, kai vertinama jo vietovė: taškus už kiekvieną atitinkamą dalyką (skydo žymeklį, vienuolyną, miestą, kelią ar miplą) kortelėse aplink sargybos bokštą.",
@@ -808,6 +823,11 @@
     "en": "No tile with a waterfall (a river with flow direction) is in the game.",
     "value": "Žaidime nėra plytelės su kriokliu (upe su tėkmės kryptimi).",
     "source": "manual"
+  },
+  "game-setup.tiles-available-only-with-plural": {
+    "en": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
+    "value": "Nėra kortelių, prieinamų tik su {expansions} | {count} kortelė prieinama tik su {expansions} | {count} kortelės prieinamos tik su {expansions} | {count} kortelių prieinama tik su {expansions}",
+    "source": "ai-claude"
   },
   "game-setup.tiles.custom-pack": {
     "en": "Custom tile pack (counts changed)",

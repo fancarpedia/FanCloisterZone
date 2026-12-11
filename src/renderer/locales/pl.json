@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.26-ai",
+  "@version": "0.15.27-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -848,6 +848,9 @@
       "siege-disabled": "Nie wybrano płytek z oblężeniem.",
       "starting-tiles-configuration": "Konfiguracja startowa",
       "starting-tiles-different-configuration": "Niektóre z roszerzeń pozwalają na alternatywną konfiguracje startową.",
+      "starting-tiles-spring": "Źródło rzeki",
+      "starting-tiles-turn-spring": "Obróć lub przesuń źródło",
+      "starting-tiles-turn-wind-rose": "Obróć lub przesuń różę wiatrów",
       "vineyard-description": "Dodatkowe punkty do klasztorów.",
       "vineyard-disabled": "Nie wybrano płytek z winiarnią.",
       "watchtower-description": "Podwładny na kafelku ze strażnicą otrzymuje premię, gdy jego obszar jest punktowany: punkty za każdy pasujący element (proporzec, klasztor, miasto, drogę lub podwładnego) na kafelkach wokół strażnicy.",
@@ -878,6 +881,7 @@
       "supply-tiles": "W zasobie graczy, nie w stosie do losowania",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "Żadne płytki nie są dostępne tylko z {expansions} | {count} płytka jest dostępna tylko z {expansions} | {count} płytki są dostępne tylko z {expansions} | {count} płytek jest dostępnych tylko z {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "Stan początkowy licznika:",
       "disable-limits": "wyłącz limity",

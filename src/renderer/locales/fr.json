@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.26-ai",
+  "@version": "0.15.27-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -848,6 +848,9 @@
       "siege-disabled": "Aucune tuile Siège n’est en jeu.",
       "starting-tiles-configuration": "Configuration de la ou les tuiles de départ",
       "starting-tiles-different-configuration": "Certaines extensions fournissent des configurations de départ alternatives.",
+      "starting-tiles-spring": "Source de la rivière",
+      "starting-tiles-turn-spring": "Tourner ou déplacer la source",
+      "starting-tiles-turn-wind-rose": "Tourner ou déplacer la rose des vents",
       "vineyard-description": "Points supplémentaires pour les abbayes situées autour.",
       "vineyard-disabled": "Aucune tuile Vignoble n’est en jeu.",
       "watchtower-description": "Un meeple sur une tuile avec une tour de guet gagne un bonus quand sa zone est évaluée : des points pour chaque élément correspondant (blason, abbaye, ville, route ou meeple) sur les tuiles autour de la tour de guet.",
@@ -878,6 +881,7 @@
       "supply-tiles": "Dans la réserve des joueurs, pas dans la pioche",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "Aucune tuile n’est disponible uniquement avec {expansions} | {count} tuile est disponible uniquement avec {expansions} | {count} tuiles sont disponibles uniquement avec {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "Au début de la partie, réglez le minuteur sur",
       "disable-limits": "désactiver les limites de temps",

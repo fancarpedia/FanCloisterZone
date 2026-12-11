@@ -639,6 +639,21 @@
     "value": "Капище подсчитывается как монастырь.",
     "source": "manual"
   },
+  "game-setup.rules.starting-tiles-spring": {
+    "en": "River spring",
+    "value": "Исток реки",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-spring": {
+    "en": "Turn or move the spring",
+    "value": "Повернуть или переместить исток",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-wind-rose": {
+    "en": "Turn or move the wind rose",
+    "value": "Повернуть или переместить розу ветров",
+    "source": "ai-claude"
+  },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
     "value": "Мипл на тайле со смотровой башней получает бонус при подсчёте своей области: очки за каждый подходящий объект (герб, монастырь, город, дорогу или мипла) на тайлах вокруг башни.",
@@ -658,6 +673,11 @@
     "en": "No tile with a waterfall (a river with flow direction) is in the game.",
     "value": "В игре нет тайлов с водопадом (рекой с направлением течения).",
     "source": "manual"
+  },
+  "game-setup.tiles-available-only-with-plural": {
+    "en": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
+    "value": "Нет тайлов, доступных только с {expansions} | {count} тайл доступен только с {expansions} | {count} тайла доступны только с {expansions} | {count} тайлов доступны только с {expansions}",
+    "source": "ai-claude"
   },
   "game-setup.tiles.custom-pack": {
     "en": "Custom tile pack (counts changed)",

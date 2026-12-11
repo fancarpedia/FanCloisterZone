@@ -2024,6 +2024,21 @@
     "value": "Деякі доповнення пропонують інші початкові конфігурації.",
     "source": "manual"
   },
+  "game-setup.rules.starting-tiles-spring": {
+    "en": "River spring",
+    "value": "Витік річки",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-spring": {
+    "en": "Turn or move the spring",
+    "value": "Поверніть або перемістіть витік",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-wind-rose": {
+    "en": "Turn or move the wind rose",
+    "value": "Поверніть або перемістіть розу вітрів",
+    "source": "ai-claude"
+  },
   "game-setup.rules.vineyard-description": {
     "en": "Additional points for nearby Monastery.",
     "value": "Додаткові очки за монастир поблизу.",
@@ -2068,6 +2083,11 @@
     "en": "Selected tiles",
     "value": "Вибрані плитки",
     "source": "manual"
+  },
+  "game-setup.tiles-available-only-with-plural": {
+    "en": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
+    "value": "Немає плиток, доступних лише з {expansions} | {count} плитка доступна лише з {expansions} | {count} плитки доступні лише з {expansions} | {count} плиток доступно лише з {expansions}",
+    "source": "ai-claude"
   },
   "game-setup.tiles.core-sets": {
     "en": "Core sets",

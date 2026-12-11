@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.26-ai",
+  "@version": "0.15.27-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -848,6 +848,9 @@
       "siege-disabled": "В игре нет тайлов с осадой.",
       "starting-tiles-configuration": "Конфигурация начальных тайлов",
       "starting-tiles-different-configuration": "Некоторые дополнения предлагают альтернативные конфигурации начальных тайлов.",
+      "starting-tiles-spring": "Исток реки",
+      "starting-tiles-turn-spring": "Повернуть или переместить исток",
+      "starting-tiles-turn-wind-rose": "Повернуть или переместить розу ветров",
       "vineyard-description": "Дополнительные очки за близлежащий монастырь.",
       "vineyard-disabled": "В игре нет тайлов с виноградником.",
       "watchtower-description": "Мипл на тайле со смотровой башней получает бонус при подсчёте своей области: очки за каждый подходящий объект (герб, монастырь, город, дорогу или мипла) на тайлах вокруг башни.",
@@ -878,6 +881,7 @@
       "supply-tiles": "В запасе игроков, а не в стопке тайлов",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "Нет тайлов, доступных только с {expansions} | {count} тайл доступен только с {expansions} | {count} тайла доступны только с {expansions} | {count} тайлов доступны только с {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "При начале игры установить таймер на",
       "disable-limits": "отключить ограничения",

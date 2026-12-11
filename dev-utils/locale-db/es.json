@@ -639,6 +639,21 @@
     "value": "Un santuario puntúa como un monasterio.",
     "source": "manual"
   },
+  "game-setup.rules.starting-tiles-spring": {
+    "en": "River spring",
+    "value": "Manantial del río",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-spring": {
+    "en": "Turn or move the spring",
+    "value": "Rotar o mover el manantial",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-wind-rose": {
+    "en": "Turn or move the wind rose",
+    "value": "Rotar o mover la rosa de los vientos",
+    "source": "ai-claude"
+  },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
     "value": "Un seguidor en una loseta con atalaya obtiene un bonus cuando se puntúa su construcción: puntos por cada elemento correspondiente (escudo, monasterio, ciudad, camino o seguidor) en las losetas alrededor de la atalaya.",
@@ -658,6 +673,11 @@
     "en": "No tile with a waterfall (a river with flow direction) is in the game.",
     "value": "No hay losetas con cascada (un río con dirección de corriente) en la partida.",
     "source": "manual"
+  },
+  "game-setup.tiles-available-only-with-plural": {
+    "en": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
+    "value": "Ninguna loseta está disponible solo con {expansions} | {count} loseta está disponible solo con {expansions} | {count} losetas están disponibles solo con {expansions}",
+    "source": "ai-claude"
   },
   "game-setup.tiles.custom-pack": {
     "en": "Custom tile pack (counts changed)",

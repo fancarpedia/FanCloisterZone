@@ -639,6 +639,21 @@
     "value": "Siedziba Kultu jest punktowana jak klasztor.",
     "source": "manual"
   },
+  "game-setup.rules.starting-tiles-spring": {
+    "en": "River spring",
+    "value": "Źródło rzeki",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-spring": {
+    "en": "Turn or move the spring",
+    "value": "Obróć lub przesuń źródło",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-wind-rose": {
+    "en": "Turn or move the wind rose",
+    "value": "Obróć lub przesuń różę wiatrów",
+    "source": "ai-claude"
+  },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
     "value": "Podwładny na kafelku ze strażnicą otrzymuje premię, gdy jego obszar jest punktowany: punkty za każdy pasujący element (proporzec, klasztor, miasto, drogę lub podwładnego) na kafelkach wokół strażnicy.",
@@ -658,6 +673,11 @@
     "en": "No tile with a waterfall (a river with flow direction) is in the game.",
     "value": "Nie wybrano płytek z wodospadem (rzeką z kierunkiem nurtu).",
     "source": "manual"
+  },
+  "game-setup.tiles-available-only-with-plural": {
+    "en": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
+    "value": "Żadne płytki nie są dostępne tylko z {expansions} | {count} płytka jest dostępna tylko z {expansions} | {count} płytki są dostępne tylko z {expansions} | {count} płytek jest dostępnych tylko z {expansions}",
+    "source": "ai-claude"
   },
   "game-setup.tiles.custom-pack": {
     "en": "Custom tile pack (counts changed)",

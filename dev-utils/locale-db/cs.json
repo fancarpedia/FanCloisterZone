@@ -619,6 +619,21 @@
     "value": "Svatyně se hodnotí jako klášter.",
     "source": "manual"
   },
+  "game-setup.rules.starting-tiles-spring": {
+    "en": "River spring",
+    "value": "Pramen řeky",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-spring": {
+    "en": "Turn or move the spring",
+    "value": "Otočit nebo přesunout pramen",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-wind-rose": {
+    "en": "Turn or move the wind rose",
+    "value": "Otočit nebo přesunout větrnou růžici",
+    "source": "ai-claude"
+  },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
     "value": "Družiník na kartičce se strážní věží získá při vyhodnocení svého území bonus: body za každou odpovídající věc (erb, klášter, město, cestu nebo družiníka) na kartičkách kolem strážní věže.",
@@ -638,6 +653,11 @@
     "en": "No tile with a waterfall (a river with flow direction) is in the game.",
     "value": "Ve hře není žádná kartička s vodopádem (řekou se směrem toku).",
     "source": "manual"
+  },
+  "game-setup.tiles-available-only-with-plural": {
+    "en": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
+    "value": "Žádná kartička není dostupná pouze s {expansions} | {count} kartička je dostupná pouze s {expansions} | {count} kartičky jsou dostupné pouze s {expansions} | {count} kartiček je dostupných pouze s {expansions}",
+    "source": "ai-claude"
   },
   "game-setup.tiles.custom-pack": {
     "en": "Custom tile pack (counts changed)",

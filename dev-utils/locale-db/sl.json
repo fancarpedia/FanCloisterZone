@@ -639,6 +639,21 @@
     "value": "Svetišče se točkuje kot samostan.",
     "source": "manual"
   },
+  "game-setup.rules.starting-tiles-spring": {
+    "en": "River spring",
+    "value": "Izvir reke",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-spring": {
+    "en": "Turn or move the spring",
+    "value": "Obrni ali premakni izvir",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-wind-rose": {
+    "en": "Turn or move the wind rose",
+    "value": "Obrni ali premakni vetrno rožo",
+    "source": "ai-claude"
+  },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
     "value": "Človeček na ploščici s stražnim stolpom ob točkovanju svojega območja dobi bonus: točke za vsak ustrezen element (grb, samostan, mesto, cesto ali človečka) na ploščicah okoli stražnega stolpa.",
@@ -658,6 +673,11 @@
     "en": "No tile with a waterfall (a river with flow direction) is in the game.",
     "value": "V igri ni nobene ploščice s slapom (reke s smerjo toka).",
     "source": "manual"
+  },
+  "game-setup.tiles-available-only-with-plural": {
+    "en": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
+    "value": "Nobena ploščica ni na voljo samo z {expansions} | {count} ploščica je na voljo samo z {expansions} | {count} ploščici sta na voljo samo z {expansions} | {count} ploščice so na voljo samo z {expansions} | {count} ploščic je na voljo samo z {expansions}",
+    "source": "ai-claude"
   },
   "game-setup.tiles.custom-pack": {
     "en": "Custom tile pack (counts changed)",

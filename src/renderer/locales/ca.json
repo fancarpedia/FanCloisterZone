@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.26-ai",
+  "@version": "0.15.27-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -848,6 +848,9 @@
       "siege-disabled": "A la partida no hi ha peces amb setges.",
       "starting-tiles-configuration": "Configuració de les peces inicials",
       "starting-tiles-different-configuration": "Algunes expansions proporcionen configuracions inicials alternatives.",
+      "starting-tiles-spring": "Font del riu",
+      "starting-tiles-turn-spring": "Gira o mou la font",
+      "starting-tiles-turn-wind-rose": "Gira o mou la rosa dels vents",
       "vineyard-description": "Punts addicionals per monestir proper.",
       "vineyard-disabled": "A la partida no hi ha cap peça amb vinyes.",
       "watchtower-description": "Un seguidor en una casella amb talaia obté un bonus quan es puntua la seva construcció: punts per cada element corresponent (escut, monestir, ciutat, camí o seguidor) a les caselles del voltant de la talaia.",
@@ -878,6 +881,7 @@
       "supply-tiles": "Al subministrament dels jugadors, no a la pila de peces",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "No hi ha cap peça disponible només amb {expansions} | {count} peça només està disponible amb {expansions} | {count} peces només estan disponibles amb {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "A l'inici de la partida, posa el cronòmetre a",
       "disable-limits": "desactiva el límit de temps",

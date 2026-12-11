@@ -574,6 +574,21 @@
     "value": "Un santuari es puntua com un monestir.",
     "source": "manual"
   },
+  "game-setup.rules.starting-tiles-spring": {
+    "en": "River spring",
+    "value": "Font del riu",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-spring": {
+    "en": "Turn or move the spring",
+    "value": "Gira o mou la font",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-wind-rose": {
+    "en": "Turn or move the wind rose",
+    "value": "Gira o mou la rosa dels vents",
+    "source": "ai-claude"
+  },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
     "value": "Un seguidor en una casella amb talaia obté un bonus quan es puntua la seva construcció: punts per cada element corresponent (escut, monestir, ciutat, camí o seguidor) a les caselles del voltant de la talaia.",
@@ -593,6 +608,11 @@
     "en": "No tile with a waterfall (a river with flow direction) is in the game.",
     "value": "A la partida no hi ha peces amb cascada (un riu amb direcció de corrent).",
     "source": "manual"
+  },
+  "game-setup.tiles-available-only-with-plural": {
+    "en": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
+    "value": "No hi ha cap peça disponible només amb {expansions} | {count} peça només està disponible amb {expansions} | {count} peces només estan disponibles amb {expansions}",
+    "source": "ai-claude"
   },
   "game-setup.tiles.custom-pack": {
     "en": "Custom tile pack (counts changed)",

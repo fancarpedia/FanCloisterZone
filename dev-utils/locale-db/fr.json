@@ -499,6 +499,21 @@
     "value": "Un lieu de culte est décompté comme une abbaye.",
     "source": "manual"
   },
+  "game-setup.rules.starting-tiles-spring": {
+    "en": "River spring",
+    "value": "Source de la rivière",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-spring": {
+    "en": "Turn or move the spring",
+    "value": "Tourner ou déplacer la source",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-wind-rose": {
+    "en": "Turn or move the wind rose",
+    "value": "Tourner ou déplacer la rose des vents",
+    "source": "ai-claude"
+  },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
     "value": "Un meeple sur une tuile avec une tour de guet gagne un bonus quand sa zone est évaluée : des points pour chaque élément correspondant (blason, abbaye, ville, route ou meeple) sur les tuiles autour de la tour de guet.",
@@ -518,6 +533,11 @@
     "en": "No tile with a waterfall (a river with flow direction) is in the game.",
     "value": "Aucune tuile avec cascade (une rivière avec un sens du courant) n'est en jeu.",
     "source": "manual"
+  },
+  "game-setup.tiles-available-only-with-plural": {
+    "en": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
+    "value": "Aucune tuile n’est disponible uniquement avec {expansions} | {count} tuile est disponible uniquement avec {expansions} | {count} tuiles sont disponibles uniquement avec {expansions}",
+    "source": "ai-claude"
   },
   "game-setup.tiles.draw-order-left": {
     "en": "Not yet in the draw order: {count}",

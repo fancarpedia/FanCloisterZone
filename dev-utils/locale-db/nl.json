@@ -639,6 +639,21 @@
     "value": "Een cultusplaats wordt gewaardeerd als een klooster.",
     "source": "manual"
   },
+  "game-setup.rules.starting-tiles-spring": {
+    "en": "River spring",
+    "value": "Rivierbron",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-spring": {
+    "en": "Turn or move the spring",
+    "value": "Bron draaien of verplaatsen",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-wind-rose": {
+    "en": "Turn or move the wind rose",
+    "value": "Windroos draaien of verplaatsen",
+    "source": "ai-claude"
+  },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
     "value": "Een meeple op een tegel met een wachttoren krijgt een bonus wanneer zijn gebied wordt gewaardeerd: punten voor elk passend element (wapen, klooster, stad, weg of meeple) op de tegels rond de wachttoren.",
@@ -658,6 +673,11 @@
     "en": "No tile with a waterfall (a river with flow direction) is in the game.",
     "value": "Er zijn geen tegels met een waterval (een rivier met stroomrichting) in het spel.",
     "source": "manual"
+  },
+  "game-setup.tiles-available-only-with-plural": {
+    "en": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
+    "value": "Geen tegels zijn alleen beschikbaar met {expansions} | {count} tegel is alleen beschikbaar met {expansions} | {count} tegels zijn alleen beschikbaar met {expansions}",
+    "source": "ai-claude"
   },
   "game-setup.tiles.custom-pack": {
     "en": "Custom tile pack (counts changed)",

@@ -324,10 +324,30 @@
     "value": "Modificatori",
     "source": "ai-claude"
   },
+  "game-setup.rules.starting-tiles-spring": {
+    "en": "River spring",
+    "value": "Izvorul râului",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-spring": {
+    "en": "Turn or move the spring",
+    "value": "Rotește sau mută izvorul",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.starting-tiles-turn-wind-rose": {
+    "en": "Turn or move the wind rose",
+    "value": "Rotește sau mută roza vânturilor",
+    "source": "ai-claude"
+  },
   "game-setup.rules.watchtower-description": {
     "en": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
     "value": "Un meeple pe un cartonaș cu turn de veghe primește un bonus când zona sa este punctată: puncte pentru fiecare element potrivit (blazon, mănăstire, oraș, drum sau meeple) de pe cartonașele din jurul turnului.",
     "source": "manual"
+  },
+  "game-setup.tiles-available-only-with-plural": {
+    "en": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
+    "value": "Niciun cartonaș nu este disponibil doar cu {expansions} | {count} cartonaș este disponibil doar cu {expansions} | {count} cartonașe sunt disponibile doar cu {expansions} | {count} de cartonașe sunt disponibile doar cu {expansions}",
+    "source": "ai-claude"
   },
   "game-setup.tiles.draw-order-left": {
     "en": "Not yet in the draw order: {count}",

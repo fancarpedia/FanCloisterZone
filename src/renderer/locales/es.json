@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.26-ai",
+  "@version": "0.15.27-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -848,6 +848,9 @@
       "siege-disabled": "No hay ninguna loseta con Asedio en la partida.",
       "starting-tiles-configuration": "Configuración de loseta(s) de inicio",
       "starting-tiles-different-configuration": "Algunas expansiones ofrecen configuraciones de inicio alternativas.",
+      "starting-tiles-spring": "Manantial del río",
+      "starting-tiles-turn-spring": "Rotar o mover el manantial",
+      "starting-tiles-turn-wind-rose": "Rotar o mover la rosa de los vientos",
       "vineyard-description": "Puntos adicionales por monasterio cercano.",
       "vineyard-disabled": "No hay ninguna loseta con Viñedo en la partida.",
       "watchtower-description": "Un seguidor en una loseta con atalaya obtiene un bonus cuando se puntúa su construcción: puntos por cada elemento correspondiente (escudo, monasterio, ciudad, camino o seguidor) en las losetas alrededor de la atalaya.",
@@ -878,6 +881,7 @@
       "supply-tiles": "En la reserva de los jugadores, no en la pila de robo",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "Ninguna loseta está disponible solo con {expansions} | {count} loseta está disponible solo con {expansions} | {count} losetas están disponibles solo con {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "Al inicio de la partida, poner el temporizador en",
       "disable-limits": "desactivar límites",

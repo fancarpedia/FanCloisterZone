@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.26-ai",
+  "@version": "0.15.27-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -848,6 +848,9 @@
       "siege-disabled": "V hre nie je žiadna kartička s obliehaním.",
       "starting-tiles-configuration": "Štartovacia konfigurácia",
       "starting-tiles-different-configuration": "Niektoré rozšírenia poskytujú alternatívne štartovacie konfigurácie.",
+      "starting-tiles-spring": "Prameň rieky",
+      "starting-tiles-turn-spring": "Otočiť alebo presunúť prameň",
+      "starting-tiles-turn-wind-rose": "Otočiť alebo presunúť veternú ružicu",
       "vineyard-description": "Bonusové body pre ukončený kláštor.",
       "vineyard-disabled": "V hre nie je žiadna kartička s vinicami.",
       "watchtower-description": "Spoločník na kartičke so strážnou vežou získa pri vyhodnotení svojho územia bonus: body za každú zodpovedajúcu vec (erb, kláštor, mesto, cestu alebo spoločníka) na kartičkách okolo strážnej veže.",
@@ -878,6 +881,7 @@
       "supply-tiles": "V zásobe hráčov, nie medzi kartičkami na ťahanie",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "Žiadne kartičky nie sú dostupné len s {expansions} | {count} kartička je dostupná len s {expansions} | {count} kartičky sú dostupné len s {expansions} | {count} kartičiek je dostupných len s {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "Na začiatku hry nastavte časovač na",
       "disable-limits": "zakázať limity",

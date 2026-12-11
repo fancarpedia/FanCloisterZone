@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.26-ai",
+  "@version": "0.15.27-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -848,6 +848,9 @@
       "siege-disabled": "Kein Plättchen mit Belagerung ist im Spiel.",
       "starting-tiles-configuration": "Startplättchen-Konfiguration",
       "starting-tiles-different-configuration": "Einige Erweiterungen bieten alternative Startkonfigurationen.",
+      "starting-tiles-spring": "Flussquelle",
+      "starting-tiles-turn-spring": "Quelle drehen oder verschieben",
+      "starting-tiles-turn-wind-rose": "Windrose drehen oder verschieben",
       "vineyard-description": "Zusätzliche Punkte für nahe gelegenes Kloster.",
       "vineyard-disabled": "Kein Plättchen mit Weinberg ist im Spiel.",
       "watchtower-description": "Ein Meeple auf einem Plättchen mit Wachturm erhält bei der Wertung seines Gebiets einen Bonus: Punkte für jedes passende Element (Wappen, Kloster, Stadt, Straße oder Meeple) auf den Plättchen rund um den Wachturm.",
@@ -878,6 +881,7 @@
       "supply-tiles": "Im Vorrat der Spieler, nicht im Nachziehstapel",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "Kein Plättchen ist nur mit {expansions} verfügbar | {count} Plättchen ist nur mit {expansions} verfügbar | {count} Plättchen sind nur mit {expansions} verfügbar",
     "timer": {
       "at-game-start-set-timer-to": "Bei Spielstart den Timer stellen auf",
       "disable-limits": "Zeitlimit deaktivieren",

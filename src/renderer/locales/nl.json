@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.26-ai",
+  "@version": "0.15.27-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -848,6 +848,9 @@
       "siege-disabled": "Er zijn geen tegels met belegeringen in het spel.",
       "starting-tiles-configuration": "Configuratie van de starttegel(s)",
       "starting-tiles-different-configuration": "Sommige uitbreidingen voorzien in alternatieve startconfiguraties.",
+      "starting-tiles-spring": "Rivierbron",
+      "starting-tiles-turn-spring": "Bron draaien of verplaatsen",
+      "starting-tiles-turn-wind-rose": "Windroos draaien of verplaatsen",
       "vineyard-description": "Geeft extra punten voor naastgelegen klooster.",
       "vineyard-disabled": "Er zijn geen tegels met wijngaarden in het spel.",
       "watchtower-description": "Een meeple op een tegel met een wachttoren krijgt een bonus wanneer zijn gebied wordt gewaardeerd: punten voor elk passend element (wapen, klooster, stad, weg of meeple) op de tegels rond de wachttoren.",
@@ -878,6 +881,7 @@
       "supply-tiles": "In de voorraad van de spelers, niet in de trekstapel",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "Geen tegels zijn alleen beschikbaar met {expansions} | {count} tegel is alleen beschikbaar met {expansions} | {count} tegels zijn alleen beschikbaar met {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "Stel de timer aan het begin van het spel in op",
       "disable-limits": "limiet uitschakelen",

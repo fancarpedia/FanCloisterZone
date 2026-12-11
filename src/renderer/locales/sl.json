@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.26-ai",
+  "@version": "0.15.27-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -848,6 +848,9 @@
       "siege-disabled": "Nobena ploščica z obleganjem ni v igri.",
       "starting-tiles-configuration": "Konfiguracija začetnih ploščic",
       "starting-tiles-different-configuration": "Nekatere razširitve ponujajo alternativne začetne konfiguracije.",
+      "starting-tiles-spring": "Izvir reke",
+      "starting-tiles-turn-spring": "Obrni ali premakni izvir",
+      "starting-tiles-turn-wind-rose": "Obrni ali premakni vetrno rožo",
       "vineyard-description": "Dodatne točke za bližnji samostan.",
       "vineyard-disabled": "Nobena ploščica z vinogradom ni v igri.",
       "watchtower-description": "Človeček na ploščici s stražnim stolpom ob točkovanju svojega območja dobi bonus: točke za vsak ustrezen element (grb, samostan, mesto, cesto ali človečka) na ploščicah okoli stražnega stolpa.",
@@ -878,6 +881,7 @@
       "supply-tiles": "V zalogi igralcev, ne na kupu za vlečenje",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "Nobena ploščica ni na voljo samo z {expansions} | {count} ploščica je na voljo samo z {expansions} | {count} ploščici sta na voljo samo z {expansions} | {count} ploščice so na voljo samo z {expansions} | {count} ploščic je na voljo samo z {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "Ob začetku igre nastavi časovnik na",
       "disable-limits": "onemogoči omejitve",

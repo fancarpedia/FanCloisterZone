@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.26-ai",
+  "@version": "0.15.27-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -848,6 +848,9 @@
       "siege-disabled": "У грі немає плиток з облогою.",
       "starting-tiles-configuration": "Налаштування початкової плитки (плиток)",
       "starting-tiles-different-configuration": "Деякі доповнення пропонують інші початкові конфігурації.",
+      "starting-tiles-spring": "Витік річки",
+      "starting-tiles-turn-spring": "Поверніть або перемістіть витік",
+      "starting-tiles-turn-wind-rose": "Поверніть або перемістіть розу вітрів",
       "vineyard-description": "Додаткові очки за монастир поблизу.",
       "vineyard-disabled": "У грі немає плиток із виноградником.",
       "watchtower-description": "Підданець на тайлі з вартовою вежею отримує бонус під час підрахунку своєї області: очки за кожен відповідний об’єкт (герб, монастир, місто, дорогу чи підданця) на тайлах навколо вежі.",
@@ -878,6 +881,7 @@
       "supply-tiles": "У запасі гравців, а не в стосі для витягування",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "Немає плиток, доступних лише з {expansions} | {count} плитка доступна лише з {expansions} | {count} плитки доступні лише з {expansions} | {count} плиток доступно лише з {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "На початку гри задати таймер на",
       "disable-limits": "вимкнути обмеження",
