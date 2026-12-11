@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32-ai",
+  "@version": "0.15.33-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "Postavljene ploščice ni mogoče zasukati",
     "setup-owner-only": "Nastavitve lahko spremeni samo lastnik igre",
     "start-after-first-move": "Začetnih ploščic po prvi potezi ni mogoče spremeniti",
+    "undo-player-changed": "Razveljavitev ni na voljo, od zadnjega naključnega dogodka je potezo naredil drug igralec",
     "undo-previous-turn": "Razveljavitev ni na voljo, to je prva poteza igralčevega kroga",
     "undo-refused": "Razveljavitev ni na voljo"
   },

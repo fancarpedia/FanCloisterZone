@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32",
+  "@version": "0.15.33",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "The placed tile cannot be rotated",
     "setup-owner-only": "Only the game owner may change the setup",
     "start-after-first-move": "The starting tiles cannot change after the first move",
+    "undo-player-changed": "Undo is not available, another player moved since the last random",
     "undo-previous-turn": "Undo is not available, it is the first move of the player's turn",
     "undo-refused": "Undo is not available"
   },

@@ -369,6 +369,11 @@
     "value": "Začetnih ploščic po prvi potezi ni mogoče spremeniti",
     "source": "ai-claude"
   },
+  "errors.undo-player-changed": {
+    "en": "Undo is not available, another player moved since the last random",
+    "value": "Razveljavitev ni na voljo, od zadnjega naključnega dogodka je potezo naredil drug igralec",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Razveljavitev ni na voljo, to je prva poteza igralčevega kroga",

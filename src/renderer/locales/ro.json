@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32-ai",
+  "@version": "0.15.33",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "Cartonașul plasat nu poate fi rotit",
     "setup-owner-only": "Numai proprietarul partidei poate schimba configurația",
     "start-after-first-move": "Cartonașele de pornire nu se pot schimba după prima mutare",
+    "undo-player-changed": "Anularea nu este disponibilă; alt jucător a mutat de la ultimul lucru aleatoriu",
     "undo-previous-turn": "Anularea nu este disponibilă; este prima mutare a turei jucătorului",
     "undo-refused": "Anularea nu este disponibilă"
   },
@@ -958,7 +959,7 @@
         "meeple": "pioni de jucător"
       },
       "gamblers-luck-mayor-table": {
-        "description": "Norocul pariorului cu primarul: aruncă zarul pe tabelul primarului (un 3 este un X)."
+        "description": "Norocul pariorului cu primarul: aruncă pe masa primarului (un 3 este un X)."
       },
       "gq11-pig-herd": {
         "description": "Cartonașul cu câmp din extensia Games Quarterly 11 {}.",

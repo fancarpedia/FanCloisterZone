@@ -369,6 +369,11 @@
     "value": "De starttegels kunnen na de eerste zet niet meer worden gewijzigd",
     "source": "ai-claude"
   },
+  "errors.undo-player-changed": {
+    "en": "Undo is not available, another player moved since the last random",
+    "value": "Ongedaan maken is niet mogelijk, een andere speler heeft gezet sinds de laatste willekeurige gebeurtenis",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Ongedaan maken is niet mogelijk, dit is de eerste zet van de beurt van de speler",

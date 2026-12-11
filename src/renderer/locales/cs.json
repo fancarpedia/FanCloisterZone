@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32-ai",
+  "@version": "0.15.33-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "Položenou kartičku nelze otočit",
     "setup-owner-only": "Nastavení hry může měnit pouze zakladatel hry",
     "start-after-first-move": "Po prvním tahu již nelze startovní kartičky měnit",
+    "undo-player-changed": "Krok zpět není k dispozici, od posledního náhodného jevu táhl jiný hráč",
     "undo-previous-turn": "Krok zpět není možný, jde o první akci hráče v tahu",
     "undo-refused": "Krok zpět není k dispozici"
   },

@@ -369,6 +369,11 @@
     "value": "Стартовые тайлы нельзя изменить после первого хода",
     "source": "ai-claude"
   },
+  "errors.undo-player-changed": {
+    "en": "Undo is not available, another player moved since the last random",
+    "value": "Отмена недоступна: после последнего случайного события ходил другой игрок",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Отмена недоступна: это первое действие игрока в этом ходу",

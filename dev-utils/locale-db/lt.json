@@ -409,6 +409,11 @@
     "value": "Po pirmojo ėjimo pradžios kortelių keisti negalima",
     "source": "ai-claude"
   },
+  "errors.undo-player-changed": {
+    "en": "Undo is not available, another player moved since the last random",
+    "value": "Atšaukti negalima, nuo paskutinio atsitiktinio įvykio ėjo kitas žaidėjas",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Atšaukti negalima, tai pirmasis žaidėjo ėjimo veiksmas",

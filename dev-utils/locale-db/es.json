@@ -369,6 +369,11 @@
     "value": "Las losetas iniciales no se pueden cambiar después de la primera jugada",
     "source": "ai-claude"
   },
+  "errors.undo-player-changed": {
+    "en": "Undo is not available, another player moved since the last random",
+    "value": "No se puede deshacer: otro jugador ha movido desde la última acción aleatoria",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "No se puede deshacer: es la primera jugada del turno del jugador",

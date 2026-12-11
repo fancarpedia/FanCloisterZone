@@ -354,6 +354,11 @@
     "value": "Po prvním tahu již nelze startovní kartičky měnit",
     "source": "ai-claude"
   },
+  "errors.undo-player-changed": {
+    "en": "Undo is not available, another player moved since the last random",
+    "value": "Krok zpět není k dispozici, od posledního náhodného jevu táhl jiný hráč",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Krok zpět není možný, jde o první akci hráče v tahu",

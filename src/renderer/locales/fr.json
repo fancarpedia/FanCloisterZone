@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32-ai",
+  "@version": "0.15.33-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "La tuile posée ne peut pas être pivotée",
     "setup-owner-only": "Seul l’hôte de la partie peut modifier la configuration",
     "start-after-first-move": "Les tuiles de départ ne peuvent plus changer après le premier coup",
+    "undo-player-changed": "Annulation impossible, un autre joueur a joué depuis le dernier tirage aléatoire",
     "undo-previous-turn": "Annulation impossible, c’est le premier coup du tour du joueur",
     "undo-refused": "Annulation impossible"
   },

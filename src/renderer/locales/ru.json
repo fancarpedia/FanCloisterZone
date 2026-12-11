@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32-ai",
+  "@version": "0.15.33-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "Выложенный тайл нельзя повернуть",
     "setup-owner-only": "Только владелец игры может изменять настройки",
     "start-after-first-move": "Стартовые тайлы нельзя изменить после первого хода",
+    "undo-player-changed": "Отмена недоступна: после последнего случайного события ходил другой игрок",
     "undo-previous-turn": "Отмена недоступна: это первое действие игрока в этом ходу",
     "undo-refused": "Отмена недоступна"
   },

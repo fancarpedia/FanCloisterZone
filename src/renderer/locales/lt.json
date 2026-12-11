@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32-ai",
+  "@version": "0.15.33-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "Padėtos kortelės pasukti negalima",
     "setup-owner-only": "Sąranką gali keisti tik žaidimo savininkas",
     "start-after-first-move": "Po pirmojo ėjimo pradžios kortelių keisti negalima",
+    "undo-player-changed": "Atšaukti negalima, nuo paskutinio atsitiktinio įvykio ėjo kitas žaidėjas",
     "undo-previous-turn": "Atšaukti negalima, tai pirmasis žaidėjo ėjimo veiksmas",
     "undo-refused": "Atšaukti negalima"
   },

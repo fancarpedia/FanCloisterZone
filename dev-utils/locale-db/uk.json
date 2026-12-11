@@ -909,6 +909,11 @@
     "value": "Після першого ходу початкові плитки змінити не можна",
     "source": "ai-claude"
   },
+  "errors.undo-player-changed": {
+    "en": "Undo is not available, another player moved since the last random",
+    "value": "Скасування недоступне: інший гравець зробив хід після останньої випадкової події",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Скасування недоступне: це перша дія в ході гравця",

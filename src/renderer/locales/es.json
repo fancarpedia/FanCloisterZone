@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32-ai",
+  "@version": "0.15.33-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "La loseta colocada no se puede rotar",
     "setup-owner-only": "Solo el propietario de la partida puede cambiar la configuración",
     "start-after-first-move": "Las losetas iniciales no se pueden cambiar después de la primera jugada",
+    "undo-player-changed": "No se puede deshacer: otro jugador ha movido desde la última acción aleatoria",
     "undo-previous-turn": "No se puede deshacer: es la primera jugada del turno del jugador",
     "undo-refused": "No se puede deshacer"
   },

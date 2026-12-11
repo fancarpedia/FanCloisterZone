@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32-ai",
+  "@version": "0.15.33-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "Položenú kartičku nemožno otočiť",
     "setup-owner-only": "Nastavenie môže meniť iba zakladateľ hry",
     "start-after-first-move": "Po prvom ťahu nie je možné meniť počiatočné kartičky",
+    "undo-player-changed": "Krok späť nie je k dispozícii, od poslednej náhodnej udalosti už ťahal iný hráč",
     "undo-previous-turn": "Krok späť nie je možný, je to prvá akcia hráča v jeho ťahu",
     "undo-refused": "Krok späť nie je k dispozícii"
   },

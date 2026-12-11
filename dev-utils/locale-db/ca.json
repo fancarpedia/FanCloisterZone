@@ -274,6 +274,11 @@
     "value": "Les peces inicials no poden canviar després del primer moviment",
     "source": "ai-claude"
   },
+  "errors.undo-player-changed": {
+    "en": "Undo is not available, another player moved since the last random",
+    "value": "No es pot desfer, un altre jugador ha mogut des de l'últim esdeveniment a l'atzar",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "No es pot desfer, és el primer moviment del torn del jugador",

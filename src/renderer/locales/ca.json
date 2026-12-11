@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32-ai",
+  "@version": "0.15.33-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "La peça col·locada no es pot girar",
     "setup-owner-only": "Només el propietari de la partida pot canviar la configuració",
     "start-after-first-move": "Les peces inicials no poden canviar després del primer moviment",
+    "undo-player-changed": "No es pot desfer, un altre jugador ha mogut des de l'últim esdeveniment a l'atzar",
     "undo-previous-turn": "No es pot desfer, és el primer moviment del torn del jugador",
     "undo-refused": "No es pot desfer"
   },

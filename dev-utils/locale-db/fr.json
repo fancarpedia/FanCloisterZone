@@ -274,6 +274,11 @@
     "value": "Les tuiles de départ ne peuvent plus changer après le premier coup",
     "source": "ai-claude"
   },
+  "errors.undo-player-changed": {
+    "en": "Undo is not available, another player moved since the last random",
+    "value": "Annulation impossible, un autre joueur a joué depuis le dernier tirage aléatoire",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Annulation impossible, c’est le premier coup du tour du joueur",

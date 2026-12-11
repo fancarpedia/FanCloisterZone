@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32-ai",
+  "@version": "0.15.33-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "Położonej płytki nie można obrócić",
     "setup-owner-only": "Tylko gospodarz gry może zmieniać ustawienia",
     "start-after-first-move": "Po pierwszym ruchu nie można zmienić płytek startowych",
+    "undo-player-changed": "Cofanie jest niedostępne, inny gracz wykonał ruch od ostatniego losowania",
     "undo-previous-turn": "Nie można cofnąć, to pierwszy ruch w turze gracza",
     "undo-refused": "Cofanie jest niedostępne"
   },

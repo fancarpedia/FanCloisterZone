@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.32-ai",
+  "@version": "0.15.33-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -213,6 +213,7 @@
     "rotate-tile-not-possible": "Das gelegte Plättchen kann nicht gedreht werden",
     "setup-owner-only": "Nur der Ersteller des Spiels darf die Spieleinrichtung ändern",
     "start-after-first-move": "Die Startplättchen können nach dem ersten Zug nicht mehr geändert werden",
+    "undo-player-changed": "Rückgängig machen ist nicht verfügbar, seit dem letzten Zufallsereignis ist ein anderer Spieler gezogen",
     "undo-previous-turn": "Rückgängig machen ist nicht möglich, es ist der erste Zug im Spielzug des Spielers",
     "undo-refused": "Rückgängig machen ist nicht verfügbar"
   },
