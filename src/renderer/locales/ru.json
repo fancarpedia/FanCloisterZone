@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.31-ai",
+  "@version": "0.15.32-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -598,7 +598,7 @@
       "received-by": "Получил {player}",
       "removed-with": "{source}, игрок {player}",
       "robber-for-road-plural": "За самую длинную завершённую дорогу: 0 тайлов | За самую длинную завершённую дорогу: {count} тайл | За самую длинную завершённую дорогу: {count} тайла | За самую длинную завершённую дорогу: {count} тайлов",
-      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
+      "royal-privilege-earned": "Получен при прохождении деления {field} шкалы очков",
       "source-barn-field-join": "Его поле соединилось с полем с амбаром",
       "source-barn-placement": "Амбар выставлен на его поле",
       "taken-from": "Взят у {player}",
@@ -956,6 +956,9 @@
         "description": "Игрок может вернуть одного из своих {}.",
         "follower": "миплов",
         "meeple": "фигур игрока"
+      },
+      "gamblers-luck-mayor-table": {
+        "description": "«Удача игрока» с мэром: бросок по таблице мэра (3 считается как X)."
       },
       "gq11-pig-herd": {
         "description": "Поле из дополнения Games Quarterly 11 {}.",

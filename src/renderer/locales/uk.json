@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.31-ai",
+  "@version": "0.15.32-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -598,7 +598,7 @@
       "received-by": "Отримав {player}",
       "removed-with": "{source}, гравець {player}",
       "robber-for-road-plural": "За найдовшу завершену дорогу: 0 плиток | За найдовшу завершену дорогу: {count} плитка | За найдовшу завершену дорогу: {count} плитки | За найдовшу завершену дорогу: {count} плиток",
-      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
+      "royal-privilege-earned": "Отримано за проходження поділки {field} на полі підрахунку очок",
       "source-barn-field-join": "Його поле з'єднано з полем із клунею",
       "source-barn-placement": "Клуню розміщено на його полі",
       "taken-from": "Забрано в {player}",
@@ -956,6 +956,9 @@
         "description": "Гравець може повернути одного зі своїх {}.",
         "follower": "підданців",
         "meeple": "фігурок гравця"
+      },
+      "gamblers-luck-mayor-table": {
+        "description": "«Щастя гравця» з мером: кидайте кубик за таблицею мера (3 — це X)."
       },
       "gq11-pig-herd": {
         "description": "Плитка поля з доповнення Games Quarterly 11 {}.",

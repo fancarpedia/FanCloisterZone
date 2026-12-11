@@ -814,6 +814,11 @@
     "value": "Vyberte variantu hry",
     "source": "manual"
   },
+  "game-setup.variant.gamblers-luck-mayor-table.description": {
+    "en": "Gambler's Luck with the Mayor: roll on the Mayor table (a 3 is an X).",
+    "value": "Hráčské štěstí se starostou: házejte podle tabulky starosty (3 znamená X).",
+    "source": "ai-claude"
+  },
   "game-setup.variant.leaderboard-empty": {
     "en": "No finished co-op games yet — set up your own game and be the first on the board!",
     "value": "Zatím žádné dokončené kooperativní hry — připravte si vlastní hru a buďte první v tabulce!",

@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.31-ai",
+  "@version": "0.15.32-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -598,7 +598,7 @@
       "received-by": "Gavo {player}",
       "removed-with": "{source}, žaidėjas {player}",
       "robber-for-road-plural": "Už ilgiausią užbaigtą kelią: 0 plytelių | Už ilgiausią užbaigtą kelią: {count} plytelė | Už ilgiausią užbaigtą kelią: {count} plytelės | Už ilgiausią užbaigtą kelią: {count} plytelių",
-      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
+      "royal-privilege-earned": "Gautas peržengus taškų lentos langelį {field}",
       "source-barn-field-join": "Jo laukas sujungtas su lauku, kuriame yra tvartas",
       "source-barn-placement": "Tvartas pastatytas jo lauke",
       "taken-from": "Paimta iš žaidėjo {player}",
@@ -956,6 +956,9 @@
         "description": "Žaidėjas gali gražinti vieną iš savo {}.",
         "follower": "miplai",
         "meeple": "Figūrėlių"
+      },
+      "gamblers-luck-mayor-table": {
+        "description": "Lošėjo sėkmė su Meru: ridenkite kauliuką pagal Mero lentelę (3 reiškia X)."
       },
       "gq11-pig-herd": {
         "description": "Pievos kortelė iš Games Quarterly 11 papildymo {}",

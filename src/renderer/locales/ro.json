@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.31",
+  "@version": "0.15.32-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -598,7 +598,7 @@
       "received-by": "Primit de {player}",
       "removed-with": "{source}, de {player}",
       "robber-for-road-plural": "Pentru cel mai lung drum finalizat: 0 cartonașe | Pentru cel mai lung drum finalizat: 1 cartonaș | Pentru cel mai lung drum finalizat: {count} cartonașe",
-      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
+      "royal-privilege-earned": "Câștigat prin traversarea câmpului {field} de pe tabla de punctaj",
       "source-barn-field-join": "Câmpul său s-a alipit de unul cu o moșie",
       "source-barn-placement": "Moșie plasată pe câmpul său",
       "taken-from": "Luat de la {player}",
@@ -956,6 +956,9 @@
         "description": "Jucătorul are posibilitatea de a înapoia unul dintre proprii săi {}.",
         "follower": "meepleși",
         "meeple": "pioni de jucător"
+      },
+      "gamblers-luck-mayor-table": {
+        "description": "Norocul pariorului cu primarul: aruncă zarul pe tabelul primarului (un 3 este un X)."
       },
       "gq11-pig-herd": {
         "description": "Cartonașul cu câmp din extensia Games Quarterly 11 {}.",

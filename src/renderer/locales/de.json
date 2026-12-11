@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.31-ai",
+  "@version": "0.15.32-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -598,7 +598,7 @@
       "received-by": "Erhalten von {player}",
       "removed-with": "{source}, von {player}",
       "robber-for-road-plural": "Für die längste fertige Straße: 0 Plättchen | Für die längste fertige Straße: 1 Plättchen | Für die längste fertige Straße: {count} Plättchen",
-      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
+      "royal-privilege-earned": "Erhalten durch Überschreiten von Feld {field} auf der Wertungstafel",
       "source-barn-field-join": "Seine Wiese mit einer Wiese mit Gutshof verbunden",
       "source-barn-placement": "Gutshof auf seine Wiese gesetzt",
       "taken-from": "Genommen von {player}",
@@ -956,6 +956,9 @@
         "description": "Der Spieler kann 1 seiner eigenen {} zurücknehmen.",
         "follower": "Meeple",
         "meeple": "Figuren"
+      },
+      "gamblers-luck-mayor-table": {
+        "description": "Spielerglück mit Bürgermeister: auf der Bürgermeister-Tabelle würfeln (eine 3 zählt als X)."
       },
       "gq11-pig-herd": {
         "description": "Das Wiesenplättchen aus der Game Quarterly 11-Erweiterung {}.",

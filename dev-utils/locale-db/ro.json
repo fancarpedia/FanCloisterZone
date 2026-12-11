@@ -419,6 +419,11 @@
     "value": "Fiecare tură",
     "source": "manual"
   },
+  "game-setup.variant.gamblers-luck-mayor-table.description": {
+    "en": "Gambler's Luck with the Mayor: roll on the Mayor table (a 3 is an X).",
+    "value": "Norocul pariorului cu primarul: aruncă zarul pe tabelul primarului (un 3 este un X).",
+    "source": "ai-claude"
+  },
   "game-setup.web.locked": {
     "en": "Not with the web players of this game",
     "value": "Nu cu jucătorii web ai acestei partide",

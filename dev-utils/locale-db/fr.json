@@ -639,6 +639,11 @@
     "value": "est déplacée sur une tuile",
     "source": "manual"
   },
+  "game-setup.variant.gamblers-luck-mayor-table.description": {
+    "en": "Gambler's Luck with the Mayor: roll on the Mayor table (a 3 is an X).",
+    "value": "La Chance du Joueur avec le Maire : lancez sur la table du Maire (un 3 compte comme un X).",
+    "source": "ai-claude"
+  },
   "game-setup.web.locked": {
     "en": "Not with the web players of this game",
     "value": "Pas avec les joueurs web de cette partie",

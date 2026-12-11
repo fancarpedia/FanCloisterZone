@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.31-ai",
+  "@version": "0.15.32-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -598,7 +598,7 @@
       "received-by": "Obtingut per {player}",
       "removed-with": "{source}, per {player}",
       "robber-for-road-plural": "Pel camí completat més llarg: 0 peces | Pel camí completat més llarg: 1 peça | Pel camí completat més llarg: {count} peces",
-      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
+      "royal-privilege-earned": "Obtinguda en creuar la casella {field} del tauler de puntuació",
       "source-barn-field-join": "El seu camp s'ha unit a un amb graner",
       "source-barn-placement": "Graner col·locat al seu camp",
       "taken-from": "Pres a {player}",
@@ -956,6 +956,9 @@
         "description": "El jugador pot tornar {}.",
         "follower": "un dels seus seguidors",
         "meeple": "una de les seves pròpies figures"
+      },
+      "gamblers-luck-mayor-table": {
+        "description": "La sort de l'apostador amb l'alcalde: llança el dau a la taula de l'alcalde (un 3 és una X)."
       },
       "gq11-pig-herd": {
         "description": "La peça de camp de l'11a expansió de Games Quarterly {}.",

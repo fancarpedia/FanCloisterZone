@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.31",
+  "@version": "0.15.32",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -956,6 +956,9 @@
         "description": "Player may return one of their own {}.",
         "follower": "meeples",
         "meeple": "player figures"
+      },
+      "gamblers-luck-mayor-table": {
+        "description": "Gambler's Luck with the Mayor: roll on the Mayor table (a 3 is an X)."
       },
       "gq11-pig-herd": {
         "description": "Field tile from Games Quarterly 11 expansion {}.",

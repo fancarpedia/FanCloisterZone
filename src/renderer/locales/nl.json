@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.31-ai",
+  "@version": "0.15.32-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -598,7 +598,7 @@
       "received-by": "Ontvangen door {player}",
       "removed-with": "{source}, door {player}",
       "robber-for-road-plural": "Voor de langste voltooide weg: 0 tegels | Voor de langste voltooide weg: 1 tegel | Voor de langste voltooide weg: {count} tegels",
-      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
+      "royal-privilege-earned": "Verdiend door scorevak {field} op het scorebord te passeren",
       "source-barn-field-join": "Zijn weide verbonden met een weide met een herenboerderij",
       "source-barn-placement": "Herenboerderij op zijn weide gezet",
       "taken-from": "Afgepakt van {player}",
@@ -956,6 +956,9 @@
         "description": "De speler mag een eigen {} terugnemen.",
         "follower": "meeple",
         "meeple": "speelstuk"
+      },
+      "gamblers-luck-mayor-table": {
+        "description": "Gokkersgeluk met de Burgemeester: gooi op de Burgemeestertabel (een 3 is een X)."
       },
       "gq11-pig-herd": {
         "description": "De weidetegel van de Game Quarterly 11 uitbreiding {}.",

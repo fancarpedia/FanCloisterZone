@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.31-ai",
+  "@version": "0.15.32-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -598,7 +598,7 @@
       "received-by": "Získal {player}",
       "removed-with": "{source}, hráč {player}",
       "robber-for-road-plural": "Za nejdelší dokončenou cestu: 0 kartiček | Za nejdelší dokončenou cestu: 1 kartička | Za nejdelší dokončenou cestu: {count} kartičky | Za nejdelší dokončenou cestu: {count} kartiček",
-      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
+      "royal-privilege-earned": "Získáno přejitím políčka {field} na bodovací stupnici",
       "source-barn-field-join": "Jeho louka se spojila s loukou se statkem",
       "source-barn-placement": "Statek umístěn na jeho louku",
       "taken-from": "Odebráno hráči {player}",
@@ -956,6 +956,9 @@
         "description": "Hráč může vrátit jednu svoji vlastní {}.",
         "follower": "jakoukoli figurku",
         "meeple": "figurku družiníka"
+      },
+      "gamblers-luck-mayor-table": {
+        "description": "Hráčské štěstí se starostou: házejte podle tabulky starosty (3 znamená X)."
       },
       "gq11-pig-herd": {
         "description": "Kartička s loukou z rozšíření Game Quarterly 11 {}.",

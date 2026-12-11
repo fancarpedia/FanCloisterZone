@@ -2429,6 +2429,11 @@
     "value": "фігурок гравця",
     "source": "manual"
   },
+  "game-setup.variant.gamblers-luck-mayor-table.description": {
+    "en": "Gambler's Luck with the Mayor: roll on the Mayor table (a 3 is an X).",
+    "value": "«Щастя гравця» з мером: кидайте кубик за таблицею мера (3 — це X).",
+    "source": "ai-claude"
+  },
   "game-setup.variant.gq11-pig-herd.description": {
     "en": "Field tile from Games Quarterly 11 expansion {}.",
     "value": "Плитка поля з доповнення Games Quarterly 11 {}.",
@@ -4042,6 +4047,11 @@
   "game.placement.robber-for-road-plural": {
     "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
     "value": "За найдовшу завершену дорогу: 0 плиток | За найдовшу завершену дорогу: {count} плитка | За найдовшу завершену дорогу: {count} плитки | За найдовшу завершену дорогу: {count} плиток",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privilege-earned": {
+    "en": "Earned by crossing field {field} on the scoring board",
+    "value": "Отримано за проходження поділки {field} на полі підрахунку очок",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {

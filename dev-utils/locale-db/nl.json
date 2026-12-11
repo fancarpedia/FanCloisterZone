@@ -834,6 +834,11 @@
     "value": "Kies de spelvariant",
     "source": "manual"
   },
+  "game-setup.variant.gamblers-luck-mayor-table.description": {
+    "en": "Gambler's Luck with the Mayor: roll on the Mayor table (a 3 is an X).",
+    "value": "Gokkersgeluk met de Burgemeester: gooi op de Burgemeestertabel (een 3 is een X).",
+    "source": "ai-claude"
+  },
   "game-setup.variant.leaderboard-empty": {
     "en": "No finished co-op games yet — set up your own game and be the first on the board!",
     "value": "Nog geen afgeronde coöp-spellen — zet je eigen spel op en wees de eerste op de ranglijst!",

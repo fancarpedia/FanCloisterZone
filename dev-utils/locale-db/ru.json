@@ -834,6 +834,11 @@
     "value": "Выберите вариант игры",
     "source": "manual"
   },
+  "game-setup.variant.gamblers-luck-mayor-table.description": {
+    "en": "Gambler's Luck with the Mayor: roll on the Mayor table (a 3 is an X).",
+    "value": "«Удача игрока» с мэром: бросок по таблице мэра (3 считается как X).",
+    "source": "ai-claude"
+  },
   "game-setup.variant.leaderboard-empty": {
     "en": "No finished co-op games yet — set up your own game and be the first on the board!",
     "value": "Завершённых кооперативных игр пока нет — создайте свою игру и станьте первым в таблице!",

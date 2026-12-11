@@ -834,6 +834,11 @@
     "value": "Izberi različico igre",
     "source": "manual"
   },
+  "game-setup.variant.gamblers-luck-mayor-table.description": {
+    "en": "Gambler's Luck with the Mayor: roll on the Mayor table (a 3 is an X).",
+    "value": "Sreča hazarderja z Županom: meči kocko po tabeli za Župana (3 šteje kot X).",
+    "source": "ai-claude"
+  },
   "game-setup.variant.leaderboard-empty": {
     "en": "No finished co-op games yet — set up your own game and be the first on the board!",
     "value": "Še ni zaključenih sodelovalnih iger — pripravi svojo igro in bodi prvi na lestvici!",
@@ -1407,6 +1412,11 @@
   "game.placement.robber-for-road-plural": {
     "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
     "value": "Za najdaljšo dokončano cesto: 0 ploščic | Za najdaljšo dokončano cesto: 1 ploščica | Za najdaljšo dokončano cesto: {count} ploščici | Za najdaljšo dokončano cesto: {count} ploščice | Za najdaljšo dokončano cesto: {count} ploščic",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privilege-earned": {
+    "en": "Earned by crossing field {field} on the scoring board",
+    "value": "Pridobljen s prečkanjem polja {field} točkovne lestvice",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {

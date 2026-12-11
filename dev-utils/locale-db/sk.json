@@ -814,6 +814,11 @@
     "value": "Vyberte variant hry",
     "source": "manual"
   },
+  "game-setup.variant.gamblers-luck-mayor-table.description": {
+    "en": "Gambler's Luck with the Mayor: roll on the Mayor table (a 3 is an X).",
+    "value": "Hráčske štastie so starostom: hádžte podľa tabuľky starostu (3 znamená X).",
+    "source": "ai-claude"
+  },
   "game-setup.variant.leaderboard-empty": {
     "en": "No finished co-op games yet — set up your own game and be the first on the board!",
     "value": "Zatiaľ žiadne dokončené kooperatívne hry — pripravte si vlastnú hru a buďte prvý v tabuli!",
@@ -1377,6 +1382,11 @@
   "game.placement.robber-for-road-plural": {
     "en": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
     "value": "Za najdlhšiu dokončenú cestu: 0 kartičiek | Za najdlhšiu dokončenú cestu: 1 kartička | Za najdlhšiu dokončenú cestu: {count} kartičky | Za najdlhšiu dokončenú cestu: {count} kartičiek",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privilege-earned": {
+    "en": "Earned by crossing field {field} on the scoring board",
+    "value": "Získané prechodom cez políčko {field} bodovacej stupnice",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {

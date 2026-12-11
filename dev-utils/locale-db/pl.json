@@ -834,6 +834,11 @@
     "value": "Wybierz wariant gry",
     "source": "manual"
   },
+  "game-setup.variant.gamblers-luck-mayor-table.description": {
+    "en": "Gambler's Luck with the Mayor: roll on the Mayor table (a 3 is an X).",
+    "value": "Szczęście hazardzisty z burmistrzem: rzucaj według tabeli burmistrza (3 oznacza X).",
+    "source": "ai-claude"
+  },
   "game-setup.variant.leaderboard-empty": {
     "en": "No finished co-op games yet — set up your own game and be the first on the board!",
     "value": "Jeszcze nie ma ukończonych gier kooperacyjnych — przygotuj własną grę i bądź pierwszy w tabeli!",

@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.31-ai",
+  "@version": "0.15.32-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -598,7 +598,7 @@
       "received-by": "Reçu par {player}",
       "removed-with": "{source}, par {player}",
       "robber-for-road-plural": "Pour la plus longue route terminée : 0 tuile | Pour la plus longue route terminée : 1 tuile | Pour la plus longue route terminée : {count} tuiles",
-      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
+      "royal-privilege-earned": "Obtenu en franchissant la case {field} de la piste de score",
       "source-barn-field-join": "Son pré relié à un pré avec une grange",
       "source-barn-placement": "Grange posée sur son pré",
       "taken-from": "Pris à {player}",
@@ -956,6 +956,9 @@
         "description": "Le joueur peut retirer l’un de ses propres {}.",
         "follower": "meeples",
         "meeple": "pions"
+      },
+      "gamblers-luck-mayor-table": {
+        "description": "La Chance du Joueur avec le Maire : lancez sur la table du Maire (un 3 compte comme un X)."
       },
       "gq11-pig-herd": {
         "description": "La tuile Terrain de l’extension Game Quarterly 11 {}.",

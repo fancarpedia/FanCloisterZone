@@ -754,6 +754,11 @@
     "value": "en una peça",
     "source": "manual"
   },
+  "game-setup.variant.gamblers-luck-mayor-table.description": {
+    "en": "Gambler's Luck with the Mayor: roll on the Mayor table (a 3 is an X).",
+    "value": "La sort de l'apostador amb l'alcalde: llança el dau a la taula de l'alcalde (un 3 és una X).",
+    "source": "ai-claude"
+  },
   "game-setup.variant.leaderboard-empty": {
     "en": "No finished co-op games yet — set up your own game and be the first on the board!",
     "value": "Encara no hi ha partides cooperatives acabades — prepareu la vostra partida i sigueu els primers a la taula!",

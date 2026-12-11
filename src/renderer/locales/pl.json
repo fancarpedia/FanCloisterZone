@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.31-ai",
+  "@version": "0.15.32-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -598,7 +598,7 @@
       "received-by": "Otrzymał gracz {player}",
       "removed-with": "{source}, gracz {player}",
       "robber-for-road-plural": "Za najdłuższą ukończoną drogę: 0 płytek | Za najdłuższą ukończoną drogę: 1 płytka | Za najdłuższą ukończoną drogę: {count} płytki | Za najdłuższą ukończoną drogę: {count} płytek",
-      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
+      "royal-privilege-earned": "Zdobyty po przekroczeniu pola {field} toru punktacji",
       "source-barn-field-join": "Jego pole połączone z polem ze stodołą",
       "source-barn-placement": "Stodoła położona na jego polu",
       "taken-from": "Odebrano graczowi {player}",
@@ -956,6 +956,9 @@
         "description": "Gracz może zdjąć z planszy {}.",
         "follower": "wyłącznie swoich podwładnych",
         "meeple": "swoje dowolne pionki"
+      },
+      "gamblers-luck-mayor-table": {
+        "description": "Szczęście hazardzisty z burmistrzem: rzucaj według tabeli burmistrza (3 oznacza X)."
       },
       "gq11-pig-herd": {
         "description": "Płytka z polem z rozszerzenia Game Quarterly {}.",
