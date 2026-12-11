@@ -80,6 +80,13 @@ export default {
       } else {
         Object.assign(panel, { player: this.player, byPlayer: true, byKey: 'game.placement.placed-by' })
       }
+      // a Royal Privilege: why the player had it — the scoring-board field its marker crossed (the
+      // pile it took the token from), and that score move on the scoring board: where the meeple
+      // stood when the turn part began, where it got to, the pile tinted
+      if (this.ev.scoreTrack) {
+        panel.noteText = this.$t('game.placement.royal-privilege-earned', { field: this.ev.scoreTrack.pile })
+        this.$store.commit('board/scoreTrack', { player: this.player, ...this.ev.scoreTrack })
+      }
       this.$store.commit('board/placementPanel', panel)
       // a tunnel token: its whole road as it was when the token was placed (solid outline in the
       // token's colour) and as it is now (the rest, dashed) — and a circle around the token itself
@@ -196,6 +203,7 @@ export default {
     onMouseLeave () {
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
       this.$store.commit('board/placementPanel', null)
+      this.$store.commit('board/scoreTrack', null)
     }
   }
 }

@@ -45,10 +45,12 @@ export function placeX (place) {
   return FIRST_EDGE + PITCH * (place + 0.5)
 }
 
-/** { place: [{ player, slot, points }] } for every player, kept in turn order. */
+/** { place: [{ player, slot, points }] } for every player, kept in turn order. A null entry (a
+ * player drawn elsewhere, e.g. by a history track) is skipped, the others keep their index. */
 export function meeplesByPlace (players) {
   const out = {}
   ;(players || []).forEach((p, player) => {
+    if (!p) return
     const place = boardPlace(p.points)
     ;(out[place] = out[place] || []).push({ player, slot: p.slot, points: p.points })
   })

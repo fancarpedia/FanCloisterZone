@@ -12,6 +12,9 @@ export const state = () => ({
   // a hovered history event that placed / moved / removed a figure or piece: by the player's own
   // choice, or by the game itself with what caused it (PlacementPanel)
   placementPanel: null,
+  // a hovered Royal Privilege placement in the history: the score move that earned the token,
+  // { player, from, to, pile }, drawn on the scoring board (ScoringBoard `track`)
+  scoreTrack: null,
   // the action bar's real height in px (it grows to two lines with many actions); null = the
   // default --action-bar-height. Set by ActionPanel.
   actionPanelHeight: null,
@@ -52,6 +55,10 @@ export const mutations = {
 
   returnedTokenPanel (state, value) {
     state.returnedTokenPanel = value
+  },
+
+  scoreTrack (state, value) {
+    state.scoreTrack = value
   },
 
   placementPanel (state, value) {
@@ -118,6 +125,7 @@ export const mutations = {
     state.returnedMeeplePanel = null
     state.returnedTokenPanel = null
     state.placementPanel = null
+    state.scoreTrack = null
     state.layers = {}
     state.tilePlacementMouseOver = null
     state.zoom = DEFAULT_ZOOM

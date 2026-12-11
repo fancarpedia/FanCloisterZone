@@ -100,7 +100,8 @@
       <PreDrawHand />
       <PlayEvents />
       <!-- bottom scoring board: each player's meeple on place points mod 50 (Settings toggle) -->
-      <ScoringBoard v-if="showScoringBoard && !showGameStats" :markers="scoringBoardMarkers" />
+      <!-- shown also while a Royal Privilege placement in the history is hovered (its score move) -->
+      <ScoringBoard v-if="(showScoringBoard || scoreTrack) && !showGameStats" :markers="scoringBoardMarkers" :track="scoreTrack" />
       <!-- a drawn tile that fits nowhere was discarded: tell the players -->
       <DiscardedTileNotice />
       <!-- a player who left proposed to drop the time limit: accept / decline, or its outcome -->
@@ -256,7 +257,9 @@ export default {
       showScoringBoard: (state, getters) => getters.scoringBoardShown,
       setup: state => state.game.setup,
       // Royal Privileges: the face-down token piles on the scoring board (place -> count)
-      royalPrivilegePiles: state => state.game.tokens?.ROYAL_PRIVILEGE_PILES
+      royalPrivilegePiles: state => state.game.tokens?.ROYAL_PRIVILEGE_PILES,
+      // a hovered Royal Privilege placement in the history: its score move (ScoringBoard track)
+      scoreTrack: state => state.board.scoreTrack
     }),
 
     scoringBoardMarkers () {

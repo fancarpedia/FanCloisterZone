@@ -41,7 +41,52 @@
         </g>
       </g>
 
-      <g class="meeples">
+      <!-- a hovered Royal Privilege placement in the history (track): the pile the token came from
+           tinted amber (it took part), the player's meeple where the turn part began (a grey ghost
+           in a thin grey dashed ring: where it WAS) and where it got to -->
+      <g v-if="trackItems" class="track">
+        <rect
+          class="pile-cell"
+          :x="trackItems.pile.x"
+          :y="trackItems.pile.y"
+          :width="trackItems.pile.width"
+          :height="trackItems.pile.height"
+        />
+        <!-- the move: a curved arrow from where the meeple was to where it got to, arching over the
+             meeple row; past 49 it leaves over the right end and comes back in from the left to the
+             end place -->
+        <path
+          v-for="(d, i) in trackArrow.paths"
+          :key="'seg' + i"
+          class="track-arrow"
+          :d="d"
+        />
+        <polygon class="track-arrow-head" :points="trackArrow.head" />
+        <circle
+          class="origin-ring"
+          :cx="trackItems.from.x + trackItems.from.size / 2"
+          :cy="trackItems.from.y + trackItems.from.size / 2"
+          :r="trackItems.from.size * 0.62"
+        />
+        <Meeple
+          type="SmallFollower"
+          :class="['ghost', colorCssClass(track.player)]"
+          :x="trackItems.from.x"
+          :y="trackItems.from.y"
+          :width="trackItems.from.size"
+          :height="trackItems.from.size"
+        />
+        <Meeple
+          type="SmallFollower"
+          :class="colorCssClass(track.player)"
+          :x="trackItems.to.x"
+          :y="trackItems.to.y"
+          :width="trackItems.to.size"
+          :height="trackItems.to.size"
+        />
+      </g>
+
+      <g class="meeples" :class="{ dimmed: !!trackItems }">
         <Meeple
           v-for="m in meepleItems"
           :key="'p' + m.player"
@@ -75,10 +120,18 @@ import { mapGetters, mapState } from 'vuex'
 import Meeple from '@/components/game/Meeple'
 import {
   BOARD_WIDTH, BOARD_HEIGHT, NUMBERS_BOTTOM, COLLAPSED_BAND, COLLAPSED_MARKER_TOP, MARKER_TOP,
-  meeplesByPlace, stackLayout, collapsedLayout, markerLayout
+  FIRST_EDGE, PITCH, PLACES, boardPlace, meeplesByPlace, stackLayout, collapsedLayout, markerLayout
 } from '@/utils/scoring-board'
 
 const BOARD_SRC = require('~/assets/scoring-board.webp')
+// the track arrow's head: length (and width), in image pixels
+const ARROW_HEAD = 10
+// how high the track arrow arches over the meeple row: grows with the move, within these bounds
+const ARC_MIN = 10
+const ARC_MAX = 24
+// a move past 49: each lap this much higher than the one before, all of them within LAPS_MAX_LIFT
+const LAP_STEP = 10
+const LAPS_MAX_LIFT = 44
 
 let uid = 0
 
@@ -87,7 +140,10 @@ export default {
 
   props: {
     // [{ place, src, title }] — drawn above the place; several per place allowed
-    markers: { type: Array, default: () => [] }
+    markers: { type: Array, default: () => [] },
+    // a Royal Privilege's score move { player, from, to, pile } (a hovered history event): the
+    // player's own meeple is drawn there instead of at today's score, the others dimmed
+    track: { type: Object, default: null }
   },
 
   data () {
@@ -121,13 +177,76 @@ export default {
     meepleItems () {
       const layoutFn = this.expanded ? stackLayout : collapsedLayout
       const items = []
-      for (const [place, list] of Object.entries(meeplesByPlace(this.players))) {
+      // with a track, the track's player is drawn by the track (as they stood then)
+      const players = this.track
+        ? (this.players || []).map((p, i) => i === this.track.player ? null : p)
+        : this.players
+      for (const [place, list] of Object.entries(meeplesByPlace(players))) {
         const layout = layoutFn(Number(place), list.length)
         list.forEach((m, i) => {
           items.push({ ...m, ...layout[i], name: this.players[m.player].name })
         })
       }
       return items
+    },
+
+    // the track's pieces: the pile's place cell (the number row), the meeple's start and end
+    trackItems () {
+      if (!this.track) return null
+      const layoutFn = this.expanded ? stackLayout : collapsedLayout
+      return {
+        pile: { x: FIRST_EDGE + PITCH * boardPlace(this.track.pile), y: 0, width: PITCH, height: NUMBERS_BOTTOM },
+        from: layoutFn(boardPlace(this.track.from), 1)[0],
+        to: layoutFn(boardPlace(this.track.to), 1)[0]
+      }
+    },
+
+    // the arrow of the track: curved paths arching over the meeples' centre line, and the arrowhead
+    // at the end meeple's edge, turned along the curve's last direction. A move past 49 wraps: up
+    // from the start and off the board's right end, in again from its left end — once per lap, each
+    // lap a step higher, so a move of 50 or more points reads as laps — and at the last lap it runs
+    // high until just before the end place and falls down into it.
+    trackArrow () {
+      const { from, to } = this.trackItems
+      const y = from.y + from.size / 2
+      const start = from.x + from.size
+      const tip = to.x
+      const right = FIRST_EDGE + PITCH * PLACES
+      const delta = this.track.to - this.track.from
+      // how many times the marker passed from 49 to 0
+      const laps = Math.floor((boardPlace(this.track.from) + delta) / PLACES)
+      let paths, control
+      if (laps > 0) {
+        // the height of each lap: the first at ARC_MIN, each next one LAP_STEP higher (the steps
+        // shrink when there are many laps, so the arrow stays within LAPS_MAX_LIFT)
+        const step = Math.min(LAP_STEP, (LAPS_MAX_LIFT - ARC_MIN) / Math.max(laps - 1, 1))
+        const level = i => y - ARC_MIN - step * (i - 1)
+        paths = [`M ${start} ${y} Q ${start} ${level(1)} ${right} ${level(1)}`]
+        // the full laps across the whole board, each rising to the next height
+        for (let i = 1; i < laps; i++) {
+          paths.push(`M ${FIRST_EDGE} ${level(i)} Q ${right} ${level(i)} ${right} ${level(i + 1)}`)
+        }
+        // the last lap: high until just before the end place, then down into it
+        const last = level(laps)
+        control = [tip, last]
+        paths.push(`M ${FIRST_EDGE} ${last} C ${tip - PITCH} ${last} ${tip} ${last} ${tip} ${y}`)
+      } else {
+        const lift = Math.min(ARC_MAX, Math.max(ARC_MIN, (tip - start) * 0.12))
+        // the control point twice as high as the arch's top
+        control = [(start + tip) / 2, y - 2 * lift]
+        paths = [`M ${start} ${y} Q ${control[0]} ${control[1]} ${tip} ${y}`]
+      }
+      // the head along the curve's end direction (from the control point to the tip)
+      const dx = tip - control[0]
+      const dy = y - control[1]
+      const len = Math.hypot(dx, dy) || 1
+      const ux = dx / len
+      const uy = dy / len
+      const bx = tip - ux * ARROW_HEAD
+      const by = y - uy * ARROW_HEAD
+      const w = ARROW_HEAD / 2
+      const head = `${tip},${y} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`
+      return { paths, head }
     },
 
     markerItems () {
@@ -152,4 +271,39 @@ export default {
   // a pile of tokens: each one's edge shows under the next
   .markers .stacked image
     filter: drop-shadow(0 1.5px 0.8px rgba(0, 0, 0, 0.6))
+
+  // the track (docs/HIGHLIGHTING.md): the pile took part — amber tint; where the meeple was — a
+  // thin grey dashed ring around a ghost; the other players' meeples step back
+  .track
+    .pile-cell
+      fill: rgba(255, 179, 0, 0.42)
+      stroke: rgba(255, 143, 0, 0.9)
+      stroke-width: 2
+
+    .origin-ring
+      fill: none
+      stroke-width: 2
+      stroke-dasharray: 4 3
+
+      +theme using ($theme)
+        stroke: map-get($theme, 'past-outline-stroke')
+
+    .ghost
+      opacity: 0.4
+
+    // the move arrow, in the theme's text colour
+    .track-arrow
+      fill: none
+      stroke-width: 3
+      stroke-linecap: round
+
+      +theme using ($theme)
+        stroke: map-get($theme, 'text-color')
+
+    .track-arrow-head
+      +theme using ($theme)
+        fill: map-get($theme, 'text-color')
+
+  .meeples.dimmed
+    opacity: 0.3
 </style>
