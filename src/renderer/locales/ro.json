@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29-ai",
+  "@version": "0.15.30-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -203,15 +203,16 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "Doar jucătorii partidei pot scrie în chatul acesteia",
     "game-error-title": "Eroare a partidei",
     "game-setup": "Configurația partidei a eșuat: {error}",
     "invalid-action-title": "Acțiune nevalabilă",
-    "options-game-started": "Opțiunile unei partide începute nu pot fi modificate",
-    "options-owner-only": "Doar proprietarul partidei poate modifica opțiunile partidei",
+    "options-game-started": "Opțiunile unei partide începute nu pot fi schimbate",
+    "options-owner-only": "Numai proprietarul partidei poate schimba opțiunile partidei",
     "rotate-tile-illegal": "Această rotație nu este legală aici",
     "rotate-tile-not-possible": "Cartonașul plasat nu poate fi rotit",
-    "setup-owner-only": "Doar proprietarul partidei poate modifica configurația",
-    "start-after-first-move": "Cartonașele de pornire nu se mai pot schimba după prima mutare",
+    "setup-owner-only": "Numai proprietarul partidei poate schimba configurația",
+    "start-after-first-move": "Cartonașele de pornire nu se pot schimba după prima mutare",
     "undo-previous-turn": "Anularea nu este disponibilă; este prima mutare a turei jucătorului",
     "undo-refused": "Anularea nu este disponibilă"
   },

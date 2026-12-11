@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29",
+  "@version": "0.15.30",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -203,6 +203,7 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "Only the players of the game may write to its chat",
     "game-error-title": "Game Error",
     "game-setup": "Game setup failed: {error}",
     "invalid-action-title": "Invalid Action",

@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29-ai",
+  "@version": "0.15.30-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -203,6 +203,7 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "Į žaidimo pokalbį gali rašyti tik jo žaidėjai",
     "game-error-title": "Žaidimo klaida",
     "game-setup": "Nepavyko paruošti žaidimo: {error}",
     "invalid-action-title": "Neleistinas veiksmas",

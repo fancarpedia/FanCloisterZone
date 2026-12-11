@@ -304,6 +304,11 @@
     "value": "Jsou otevřená okna her. Zavřením hlavního okna se všechna zavřou a aplikace se ukončí.",
     "source": "manual"
   },
+  "errors.chat-not-in-game": {
+    "en": "Only the players of the game may write to its chat",
+    "value": "Do chatu hry mohou psát pouze její hráči",
+    "source": "ai-claude"
+  },
   "errors.game-error-title": {
     "en": "Game Error",
     "value": "Chyba hry",

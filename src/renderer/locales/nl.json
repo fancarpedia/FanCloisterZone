@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29-ai",
+  "@version": "0.15.30-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -203,6 +203,7 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "Alleen de spelers van het spel mogen in de spelchat schrijven",
     "game-error-title": "Spelfout",
     "game-setup": "Spel instellen mislukt: {error}",
     "invalid-action-title": "Ongeldige actie",

@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29-ai",
+  "@version": "0.15.30-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -203,6 +203,7 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "Tylko gracze tej gry mogą pisać na jej czacie",
     "game-error-title": "Błąd gry",
     "game-setup": "Nie udało się przygotować gry: {error}",
     "invalid-action-title": "Niedozwolona akcja",

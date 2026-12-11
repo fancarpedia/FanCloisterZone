@@ -224,6 +224,11 @@
     "value": "Revenir à la pose de tuile dans la partie sauvegardée",
     "source": "manual"
   },
+  "errors.chat-not-in-game": {
+    "en": "Only the players of the game may write to its chat",
+    "value": "Seuls les joueurs de la partie peuvent écrire dans sa discussion",
+    "source": "ai-claude"
+  },
   "errors.game-error-title": {
     "en": "Game Error",
     "value": "Erreur de partie",

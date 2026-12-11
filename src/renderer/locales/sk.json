@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29-ai",
+  "@version": "0.15.30-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -203,6 +203,7 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "Do chatu hry môžu písať iba jej hráči",
     "game-error-title": "Chyba hry",
     "game-setup": "Príprava hry zlyhala: {error}",
     "invalid-action-title": "Neplatná akcia",

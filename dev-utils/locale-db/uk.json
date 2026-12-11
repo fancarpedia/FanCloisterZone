@@ -859,6 +859,11 @@
     "value": "У вас є незавершена локальна гра. Якщо ви закриєте вікно застосунку, то здастеся й втратите свій поступ у цій грі.",
     "source": "manual"
   },
+  "errors.chat-not-in-game": {
+    "en": "Only the players of the game may write to its chat",
+    "value": "Лише гравці цієї гри можуть писати в її чат",
+    "source": "ai-claude"
+  },
   "errors.game-error-title": {
     "en": "Game Error",
     "value": "Помилка гри",

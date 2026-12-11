@@ -319,6 +319,11 @@
     "value": "Es sind Spielfenster offen. Wenn du das Hauptfenster schließt, werden alle geschlossen und die App beendet.",
     "source": "manual"
   },
+  "errors.chat-not-in-game": {
+    "en": "Only the players of the game may write to its chat",
+    "value": "Nur die Spieler dieses Spiels dürfen in seinen Chat schreiben",
+    "source": "ai-claude"
+  },
   "errors.game-error-title": {
     "en": "Game Error",
     "value": "Spielfehler",

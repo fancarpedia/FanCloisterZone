@@ -224,6 +224,11 @@
     "value": "Tornar a la col·locació de peça a la partida desada",
     "source": "manual"
   },
+  "errors.chat-not-in-game": {
+    "en": "Only the players of the game may write to its chat",
+    "value": "Només els jugadors de la partida poden escriure al seu xat",
+    "source": "ai-claude"
+  },
   "errors.game-error-title": {
     "en": "Game Error",
     "value": "Error de la partida",

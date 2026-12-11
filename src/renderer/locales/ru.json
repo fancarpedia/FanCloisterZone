@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29-ai",
+  "@version": "0.15.30-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -203,6 +203,7 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "Только игроки этой игры могут писать в её чат",
     "game-error-title": "Ошибка игры",
     "game-setup": "Не удалось подготовить игру: {error}",
     "invalid-action-title": "Недопустимое действие",

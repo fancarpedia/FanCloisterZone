@@ -319,6 +319,11 @@
     "value": "Odprta so okna iger. Če zapreš glavno okno, se bodo vsa zaprla in aplikacija se bo končala.",
     "source": "manual"
   },
+  "errors.chat-not-in-game": {
+    "en": "Only the players of the game may write to its chat",
+    "value": "V klepet igre lahko pišejo samo igralci te igre",
+    "source": "ai-claude"
+  },
   "errors.game-error-title": {
     "en": "Game Error",
     "value": "Napaka igre",

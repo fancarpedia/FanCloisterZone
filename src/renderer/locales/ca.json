@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29-ai",
+  "@version": "0.15.30-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -203,6 +203,7 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "Només els jugadors de la partida poden escriure al seu xat",
     "game-error-title": "Error de la partida",
     "game-setup": "No s'ha pogut configurar la partida: {error}",
     "invalid-action-title": "Acció no vàlida",

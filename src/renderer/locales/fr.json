@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29-ai",
+  "@version": "0.15.30-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -203,6 +203,7 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "Seuls les joueurs de la partie peuvent écrire dans sa discussion",
     "game-error-title": "Erreur de partie",
     "game-setup": "Échec de la préparation de la partie : {error}",
     "invalid-action-title": "Action invalide",

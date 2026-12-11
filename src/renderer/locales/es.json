@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29-ai",
+  "@version": "0.15.30-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -203,6 +203,7 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "Solo los jugadores de la partida pueden escribir en su chat",
     "game-error-title": "Error de partida",
     "game-setup": "Error al preparar la partida: {error}",
     "invalid-action-title": "Acción no válida",

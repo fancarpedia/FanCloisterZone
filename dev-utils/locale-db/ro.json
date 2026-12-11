@@ -169,6 +169,11 @@
     "value": "Un pas înapoi în partida salvată",
     "source": "manual"
   },
+  "errors.chat-not-in-game": {
+    "en": "Only the players of the game may write to its chat",
+    "value": "Doar jucătorii partidei pot scrie în chatul acesteia",
+    "source": "ai-claude"
+  },
   "errors.options-game-started": {
     "en": "The options of a started game cannot be changed",
     "value": "Opțiunile unei partide începute nu pot fi modificate",

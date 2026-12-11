@@ -319,6 +319,11 @@
     "value": "Hay ventanas de partida abiertas. Al cerrar la ventana principal se cerrarán todas y la aplicación se cerrará.",
     "source": "manual"
   },
+  "errors.chat-not-in-game": {
+    "en": "Only the players of the game may write to its chat",
+    "value": "Solo los jugadores de la partida pueden escribir en su chat",
+    "source": "ai-claude"
+  },
   "errors.game-error-title": {
     "en": "Game Error",
     "value": "Error de partida",

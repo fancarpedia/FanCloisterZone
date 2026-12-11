@@ -319,6 +319,11 @@
     "value": "Er staan spelvensters open. Als je het hoofdvenster sluit, worden ze allemaal gesloten en wordt de app afgesloten.",
     "source": "manual"
   },
+  "errors.chat-not-in-game": {
+    "en": "Only the players of the game may write to its chat",
+    "value": "Alleen de spelers van het spel mogen in de spelchat schrijven",
+    "source": "ai-claude"
+  },
   "errors.game-error-title": {
     "en": "Game Error",
     "value": "Spelfout",

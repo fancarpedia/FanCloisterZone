@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29-ai",
+  "@version": "0.15.30-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -203,6 +203,7 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "Nur die Spieler dieses Spiels dürfen in seinen Chat schreiben",
     "game-error-title": "Spielfehler",
     "game-setup": "Spieleinrichtung fehlgeschlagen: {error}",
     "invalid-action-title": "Ungültige Aktion",

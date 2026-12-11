@@ -319,6 +319,11 @@
     "value": "Есть открытые окна игр. Если закрыть главное окно, все они закроются и приложение завершится.",
     "source": "manual"
   },
+  "errors.chat-not-in-game": {
+    "en": "Only the players of the game may write to its chat",
+    "value": "Только игроки этой игры могут писать в её чат",
+    "source": "ai-claude"
+  },
   "errors.game-error-title": {
     "en": "Game Error",
     "value": "Ошибка игры",

@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.29-ai",
+  "@version": "0.15.30-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -203,6 +203,7 @@
     }
   },
   "errors": {
+    "chat-not-in-game": "V klepet igre lahko pišejo samo igralci te igre",
     "game-error-title": "Napaka igre",
     "game-setup": "Nastavitev igre ni uspela: {error}",
     "invalid-action-title": "Neveljavno dejanje",
