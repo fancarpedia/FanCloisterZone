@@ -102,14 +102,18 @@
     >
       <image href="~/assets/figures/royal_privilege.png" x="240" y="240" width="420" height="420" />
     </g>
-    <!-- a token just revealed (its rotation confirmed): its face stays on the tile laid over it for
-         a moment, then fades out. Turned with the board, not upright: the face points at its area. -->
+    <!-- a token just revealed (its rotation confirmed): it flies up from its tile to the middle of
+         the window, turns over there and flies back (revealOnScreen, drawn above the board in HTML).
+         Here it is only the anchor the flight starts and ends at; once it has landed, its face
+         stays on the tile laid over it for a moment, then fades out. The face is turned with the
+         board, not upright: it points at its area. -->
     <g
       v-for="r in revealing"
       :key="'royal-privilege-revealed-' + r.key"
       :transform="transformPosition(r.position)"
-      class="royal-privilege revealed"
+      :class="['royal-privilege', 'revealed', { landed: r.landed }]"
     >
+      <rect :data-reveal="r.key" x="240" y="240" width="420" height="420" fill="none" />
       <RoyalPrivilegeFace :type="r.type" :rotation="r.rotation" x="240" y="240" width="420" height="420" />
     </g>
     <g
@@ -151,13 +155,23 @@
 </template>
 
 <script>
+import Vue from 'vue'
 import { mapGetters, mapState } from 'vuex'
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
-// how long a revealed Royal Privilege stays on the board (the fade is the last part of it)
-const REVEALED_VISIBLE_MS = 3000
+const TOKEN_BACK_SRC = require('~/assets/figures/royal_privilege.png')
+// a revealed Royal Privilege: it grows from its tile to half the window, turns over (the back folds
+// to an edge, the face unfolds from it), is shown, then shoots back down onto its tile
+const GROW_MS = 650
+const FOLD_MS = 280
+const SHOWN_MS = 3000
+const RETURN_MS = 380
+// how long its face then stays on the tile (the fade is the last part of it)
+const LANDED_MS = 1500
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
 export default {
   components: {
@@ -167,8 +181,18 @@ export default {
   mixins: [LayerMixin],
 
   data () {
-    // revealing: the tokens revealed just now, shown for REVEALED_VISIBLE_MS
+    // revealing: the tokens revealed just now, until LANDED_MS after their flight
     return { TOKENS_SVG, revealing: [] }
+  },
+
+  created () {
+    // reveals fly one after another; the overlays still in flight, removed if the board goes
+    this.revealQueue = Promise.resolve()
+    this.revealOverlays = []
+  },
+
+  beforeDestroy () {
+    for (const o of this.revealOverlays) this.removeOverlay(o)
   },
 
   watch: {
@@ -177,11 +201,19 @@ export default {
     'tokens.ROYAL_PRIVILEGE_REVEALED' (now, before) {
       if (!Array.isArray(before) || !Array.isArray(now) || now.length <= before.length) return
       for (const r of now.slice(before.length)) {
-        const shown = { ...r, key: r.position.join(',') + '@' + Date.now() }
+        // turned over sideways or end over end, at random: a token picked up and flipped by hand
+        const axis = Math.random() < 0.5 ? 'horizontal' : 'vertical'
+        const shown = { ...r, axis, landed: false, key: r.position.join(',') + '@' + Date.now() }
         this.revealing.push(shown)
-        setTimeout(() => {
-          this.revealing = this.revealing.filter(x => x !== shown)
-        }, REVEALED_VISIBLE_MS)
+        this.revealQueue = this.revealQueue
+          .then(() => this.revealOnScreen(shown))
+          .catch(() => {})
+          .then(() => {
+            shown.landed = true
+            setTimeout(() => {
+              this.revealing = this.revealing.filter(x => x !== shown)
+            }, LANDED_MS)
+          })
       }
     }
   },
@@ -210,6 +242,106 @@ export default {
   },
 
   methods: {
+    /**
+     * The flight of a revealed token, in an HTML overlay over the window (the board is an svg, and
+     * the flight leaves it): from its tile up to a square of half the window's smaller side in the
+     * middle, a turn over around the horizontal or vertical axis (shown.axis), SHOWN_MS to look at
+     * it, and a fast dive back onto the tile. Resolves once it has landed; skipped when motion is
+     * reduced or the tile is not on screen.
+     */
+    async revealOnScreen (shown) {
+      await this.$nextTick()
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const tileBox = () => {
+        const anchor = this.$el && this.$el.querySelector(`[data-reveal="${shown.key}"]`)
+        if (!anchor) return null
+        const rect = anchor.getBoundingClientRect()
+        // a turned board turns the token's square: its screen box is wider than the square
+        const rad = (this.boardRotation || 0) * Math.PI / 180
+        const side = rect.width / (Math.abs(Math.cos(rad)) + Math.abs(Math.sin(rad)))
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, side }
+      }
+      const start = tileBox()
+      if (!start || start.side <= 0) return
+
+      const size = Math.round(Math.min(window.innerWidth, window.innerHeight) / 2)
+      const deg = this.boardRotation || 0
+      const overlay = this.createOverlay(shown, size, deg)
+      const atTile = box => `translate(${box.x - window.innerWidth / 2}px, ${box.y - window.innerHeight / 2}px) scale(${box.side / size})`
+      const glow = 'drop-shadow(0 0 28px rgba(255, 210, 90, 0.85)) blur(0px)'
+      const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0)) blur(0px)'
+
+      // up, with a little overshoot
+      await overlay.box.animate([
+        { transform: atTile(start), filter: noGlow },
+        { transform: 'translate(0px, 0px) scale(1)', filter: glow }
+      ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
+      if (this._isDestroyed) return
+
+      // turned over: on the screen's axis, whatever the board's turn
+      const flip = shown.axis === 'horizontal' ? 'scaleX' : 'scaleY'
+      await overlay.back.animate([
+        { transform: `rotate(${-deg}deg) ${flip}(1)` },
+        { transform: `rotate(${-deg}deg) ${flip}(0)` }
+      ], { duration: FOLD_MS, easing: 'ease-in', fill: 'forwards' }).finished
+      await overlay.face.animate([
+        { transform: `rotate(${-deg}deg) ${flip}(0) rotate(${deg}deg)` },
+        { transform: `rotate(${-deg}deg) ${flip}(1) rotate(${deg}deg)` }
+      ], { duration: FOLD_MS, easing: 'ease-out', fill: 'forwards' }).finished
+      await sleep(SHOWN_MS)
+      if (this._isDestroyed) return
+
+      // vzuuum: back down onto the tile, wherever the board has been moved to meanwhile
+      const end = tileBox() || start
+      await overlay.box.animate([
+        { transform: 'translate(0px, 0px) scale(1)', filter: glow },
+        { transform: atTile(end), filter: 'drop-shadow(0 0 0 rgba(255, 210, 90, 0)) blur(1.5px)' }
+      ], { duration: RETURN_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
+      this.removeOverlay(overlay)
+    },
+
+    // the flying token: a square in the middle of the window, the back over the face (RoyalPrivilegeFace)
+    createOverlay (shown, size, deg) {
+      const box = document.createElement('div')
+      Object.assign(box.style, {
+        position: 'fixed',
+        left: `${(window.innerWidth - size) / 2}px`,
+        top: `${(window.innerHeight - size) / 2}px`,
+        width: `${size}px`,
+        height: `${size}px`,
+        zIndex: 1000,
+        pointerEvents: 'none',
+        willChange: 'transform, filter'
+      })
+      // the face is turned with the board, as on the tile
+      const card = document.createElement('div')
+      Object.assign(card.style, { position: 'relative', width: '100%', height: '100%', transform: `rotate(${deg}deg)` })
+      const faceHost = document.createElement('div')
+      Object.assign(faceHost.style, { position: 'absolute', inset: '0', transform: 'scaleX(0)' })
+      const faceMount = document.createElement('div')
+      faceHost.appendChild(faceMount)
+      // the back stays upright, as the face-down token on the board
+      const back = document.createElement('img')
+      back.src = TOKEN_BACK_SRC
+      Object.assign(back.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', transform: `rotate(${-deg}deg)` })
+      card.appendChild(faceHost)
+      card.appendChild(back)
+      box.appendChild(card)
+      document.body.appendChild(box)
+      const vm = new Vue({
+        render: h => h(RoyalPrivilegeFace, { props: { type: shown.type, rotation: shown.rotation, width: '100%', height: '100%' } })
+      }).$mount(faceMount)
+      const overlay = { box, back, face: faceHost, vm }
+      this.revealOverlays.push(overlay)
+      return overlay
+    },
+
+    removeOverlay (overlay) {
+      overlay.vm.$destroy()
+      overlay.box.remove()
+      this.revealOverlays = this.revealOverlays.filter(o => o !== overlay)
+    },
+
     // a tile is being placed (hovered) on this token's cell
     isUnderPlacement (position) {
       const over = this.placementMouseOver && this.placementMouseOver[0]
@@ -236,12 +368,16 @@ export default {
   &.under-placement
     opacity: 0.65
 
-  // held, then faded out over the last half second of REVEALED_VISIBLE_MS
+  // hidden while it flies (revealOnScreen); once landed, held, then faded out over the last half
+  // second of LANDED_MS
   &.revealed
-    animation: royal-privilege-revealed 3s linear forwards
+    opacity: 0
+
+    &.landed
+      animation: royal-privilege-revealed 1.5s linear forwards
 
 @keyframes royal-privilege-revealed
-  0%, 83%
+  0%, 67%
     opacity: 1
   100%
     opacity: 0
