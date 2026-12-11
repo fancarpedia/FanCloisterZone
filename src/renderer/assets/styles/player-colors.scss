@@ -166,6 +166,39 @@ $colors: (
   .color-8 div.points, div.color-8.points {
     box-shadow: 0 0 0 1px rgba(225, 225, 225, 0.55);
   }
+
+  // the history's score bullets only: there a ring OUTSIDE the pill is cut off at the pill's box
+  // (only the round ends kept it), and the box includes a 1px hover strip below the painted pill
+  // (background-clip: content-box, PointsEvent.vue). So the ring is drawn INSIDE, on a layer over
+  // the painted pill, the strip left out (bottom: 1px).
+  .points-source .color-8.points {
+    position: relative;
+    box-shadow: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 1px;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(225, 225, 225, 0.55);
+      pointer-events: none;
+    }
+  }
+
+  // the Royal Privilege spots (TileSelectLayer) in the black player's colour: a light backing
+  // under the black ring, the same width. The ring stays half transparent on hover too (an opaque
+  // black would hide the backing again); the brighter backing shows the hover instead.
+  #tile-select-layer.color-8 .tile-select-halo {
+    display: inline;
+    stroke: rgb(225, 225, 225);
+  }
+
+  #tile-select-layer.color-8 circle.color-stroke {
+    stroke-opacity: 0.5;
+  }
 }
 
 // A browser's automatic dark mode (html.auto-dark) repaints colours itself, so CSS colours alone
@@ -240,6 +273,24 @@ html.auto-dark {
 
 .color-7 div.points, div.color-7.points {
   border: 1px solid rgba(0,0,0,0.15);
+}
+
+.tile-select-halo {
+  display: none;
+}
+
+// the placement spots (TileSelectLayer) in the white player's colour on the light theme: a dark
+// backing under the white ring, the same width — the counterpart of the black player's light
+// backing on the dark theme (above); the ring stays half transparent on hover the same way
+#app.theme--light {
+  #tile-select-layer.color-7 .tile-select-halo {
+    display: inline;
+    stroke: rgb(60, 60, 60);
+  }
+
+  #tile-select-layer.color-7 circle.color-stroke {
+    stroke-opacity: 0.5;
+  }
 }
 
 #tile-layer {

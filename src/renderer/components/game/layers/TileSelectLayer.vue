@@ -5,6 +5,20 @@
       :key="positionAsKey(pos)"
       :transform="transformPosition(pos)"
     >
+      <!-- a light backing under the ring, the ring's own width (so every colour's ring is the
+           same size): shown only for the black player in the dark theme and the white player in
+           the light theme (player-colors.scss), where their ring vanishes on the board
+           background — the half-transparent ring over it reads as a grey ring -->
+      <circle
+        v-if="player !== null"
+        class="tile-select-halo"
+        :cx="BASE_SIZE / 2"
+        :cy="BASE_SIZE / 2"
+        :r="BASE_SIZE * 0.42"
+        fill="none"
+        :stroke-width="BASE_SIZE * 0.07"
+        :stroke-opacity="mouseOver === pos ? 0.8 : 0.5"
+      />
       <circle
         :cx="BASE_SIZE / 2"
         :cy="BASE_SIZE / 2"
