@@ -148,8 +148,10 @@ export default {
       beepEnabled: state => state.settings.beep
     }),
 
+    // an observer (no seat of its own at this client) has no game chat: it is the players' only,
+    // the server neither sends it to observers nor takes their lines (1.83)
     chatEnabled() {
-      return isArray(this.chat)
+      return isArray(this.chat) && this.localPlayers.length > 0
     },
 
     messages() {
