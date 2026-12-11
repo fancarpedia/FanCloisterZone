@@ -214,6 +214,17 @@ export const ESCAPE_VARIANT = Rule.ESCAPE_VARIANT = new Rule('espace-variant', G
   }
 )
 
+// Gambler's Luck with the Mayor: the wiki only suggests the Mayor die table (3 = X)
+export const GAMBLERS_LUCK_MAYOR_TABLE = Rule.GAMBLERS_LUCK_MAYOR_TABLE = new Rule('gamblers-luck-mayor-table', GAMEPLAY,
+  'Gambler\'s Luck with the Mayor: roll on the Mayor table (a 3 is an X).',
+  [['gamblers-luck', GameElement.MAYOR]],
+  Boolean,
+  {
+    default: true,
+    link: 'https://wikicarpedia.com/car/Special:MyLanguage/Gambler%27s_Luck_(Fan_Expansion)'
+  }
+)
+
 export const TUNNELIZE_OTHER_EXPANSIONS = Rule.TUNNELIZE_OTHER_EXPANSIONS = new Rule('tunnelize-other-expansions', GAMEPLAY,
   'Apply tunnel rule on tiles from other expansions with depicted tunnels.',
   [GameElement.TUNNEL],

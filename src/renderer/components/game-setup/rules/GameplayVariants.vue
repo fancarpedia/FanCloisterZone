@@ -208,6 +208,17 @@
       </template>
     </RuleBox>
 
+    <RuleBox
+      v-if="!setup.ai"
+      :setup="setup"
+      :rules="[Rule.GAMBLERS_LUCK_MAYOR_TABLE]"
+      :read-only="readOnly"
+    >
+      <template #icon>
+        <img src="~/assets/features/C1/gamblers-luck-shield-X.png" height="35">
+      </template>
+    </RuleBox>
+
   </div>
 </template>
 
