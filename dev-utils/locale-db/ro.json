@@ -654,6 +654,11 @@
     "value": "Pentru cel mai lung drum finalizat: 0 cartonașe | Pentru cel mai lung drum finalizat: 1 cartonaș | Pentru cel mai lung drum finalizat: {count} cartonașe | Pentru cel mai lung drum finalizat: {count} de cartonașe",
     "source": "ai-claude"
   },
+  "game.placement.royal-privilege-earned": {
+    "en": "Earned by crossing field {field} on the scoring board",
+    "value": "Obținut prin trecerea de căsuța {field} de pe tabla de scor",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Luat de la {player}",

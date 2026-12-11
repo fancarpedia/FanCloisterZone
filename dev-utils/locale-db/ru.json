@@ -1409,6 +1409,11 @@
     "value": "За самую длинную завершённую дорогу: 0 тайлов | За самую длинную завершённую дорогу: {count} тайл | За самую длинную завершённую дорогу: {count} тайла | За самую длинную завершённую дорогу: {count} тайлов",
     "source": "ai-claude"
   },
+  "game.placement.royal-privilege-earned": {
+    "en": "Earned by crossing field {field} on the scoring board",
+    "value": "Получен при прохождении деления {field} шкалы очков",
+    "source": "ai-claude"
+  },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
     "value": "Его поле соединилось с полем с амбаром",
