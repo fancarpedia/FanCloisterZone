@@ -1034,6 +1034,11 @@
     "value": "Pour la plus longue route terminée : 0 tuile | Pour la plus longue route terminée : 1 tuile | Pour la plus longue route terminée : {count} tuiles",
     "source": "ai-claude"
   },
+  "game.placement.royal-privilege-earned": {
+    "en": "Earned by crossing field {field} on the scoring board",
+    "value": "Obtenu en franchissant la case {field} de la piste de score",
+    "source": "ai-claude"
+  },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
     "value": "Son pré relié à un pré avec une grange",

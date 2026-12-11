@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.30-ai",
+  "@version": "0.15.31-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -598,6 +598,7 @@
       "received-by": "Erhalten von {player}",
       "removed-with": "{source}, von {player}",
       "robber-for-road-plural": "Für die längste fertige Straße: 0 Plättchen | Für die längste fertige Straße: 1 Plättchen | Für die längste fertige Straße: {count} Plättchen",
+      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
       "source-barn-field-join": "Seine Wiese mit einer Wiese mit Gutshof verbunden",
       "source-barn-placement": "Gutshof auf seine Wiese gesetzt",
       "taken-from": "Genommen von {player}",

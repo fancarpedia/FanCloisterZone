@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.30-ai",
+  "@version": "0.15.31-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -598,6 +598,7 @@
       "received-by": "Prejel {player}",
       "removed-with": "{source}, igralec {player}",
       "robber-for-road-plural": "Za najdaljšo dokončano cesto: 0 ploščic | Za najdaljšo dokončano cesto: 1 ploščica | Za najdaljšo dokončano cesto: {count} ploščici | Za najdaljšo dokončano cesto: {count} ploščice | Za najdaljšo dokončano cesto: {count} ploščic",
+      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
       "source-barn-field-join": "Njegovo polje združeno s poljem s skednjem",
       "source-barn-placement": "Skedenj postavljen na njegovo polje",
       "taken-from": "Vzeto igralcu {player}",

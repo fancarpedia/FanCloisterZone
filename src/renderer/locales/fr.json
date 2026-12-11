@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.30-ai",
+  "@version": "0.15.31-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -598,6 +598,7 @@
       "received-by": "Reçu par {player}",
       "removed-with": "{source}, par {player}",
       "robber-for-road-plural": "Pour la plus longue route terminée : 0 tuile | Pour la plus longue route terminée : 1 tuile | Pour la plus longue route terminée : {count} tuiles",
+      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
       "source-barn-field-join": "Son pré relié à un pré avec une grange",
       "source-barn-placement": "Grange posée sur son pré",
       "taken-from": "Pris à {player}",

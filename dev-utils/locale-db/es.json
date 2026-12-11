@@ -1409,6 +1409,11 @@
     "value": "Por el camino completado más largo: 0 losetas | Por el camino completado más largo: 1 loseta | Por el camino completado más largo: {count} losetas",
     "source": "ai-claude"
   },
+  "game.placement.royal-privilege-earned": {
+    "en": "Earned by crossing field {field} on the scoring board",
+    "value": "Obtenida al cruzar la casilla {field} del marcador",
+    "source": "ai-claude"
+  },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
     "value": "Su campo se unió a uno con granero",

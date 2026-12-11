@@ -1384,6 +1384,11 @@
     "value": "Za nejdelší dokončenou cestu: 0 kartiček | Za nejdelší dokončenou cestu: 1 kartička | Za nejdelší dokončenou cestu: {count} kartičky | Za nejdelší dokončenou cestu: {count} kartiček",
     "source": "ai-claude"
   },
+  "game.placement.royal-privilege-earned": {
+    "en": "Earned by crossing field {field} on the scoring board",
+    "value": "Získáno přejitím políčka {field} na bodovací stupnici",
+    "source": "ai-claude"
+  },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
     "value": "Jeho louka se spojila s loukou se statkem",

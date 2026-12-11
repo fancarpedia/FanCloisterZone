@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.30-ai",
+  "@version": "0.15.31-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -598,6 +598,7 @@
       "received-by": "Získal hráč {player}",
       "removed-with": "{source}, hráč {player}",
       "robber-for-road-plural": "Za najdlhšiu dokončenú cestu: 0 kartičiek | Za najdlhšiu dokončenú cestu: 1 kartička | Za najdlhšiu dokončenú cestu: {count} kartičky | Za najdlhšiu dokončenú cestu: {count} kartičiek",
+      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
       "source-barn-field-join": "Jeho lúka sa spojila s lúkou so stodolou",
       "source-barn-placement": "Stodola umiestnená na jeho lúku",
       "taken-from": "Odobraté hráčovi {player}",

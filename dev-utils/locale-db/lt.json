@@ -1579,6 +1579,11 @@
     "value": "Už ilgiausią užbaigtą kelią: 0 plytelių | Už ilgiausią užbaigtą kelią: {count} plytelė | Už ilgiausią užbaigtą kelią: {count} plytelės | Už ilgiausią užbaigtą kelią: {count} plytelių",
     "source": "ai-claude"
   },
+  "game.placement.royal-privilege-earned": {
+    "en": "Earned by crossing field {field} on the scoring board",
+    "value": "Gautas peržengus taškų lentos langelį {field}",
+    "source": "ai-claude"
+  },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
     "value": "Jo laukas sujungtas su lauku, kuriame yra tvartas",

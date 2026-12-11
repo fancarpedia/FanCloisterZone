@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.30-ai",
+  "@version": "0.15.31-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -598,6 +598,7 @@
       "received-by": "Obtenido por {player}",
       "removed-with": "{source}, por {player}",
       "robber-for-road-plural": "Por el camino completado más largo: 0 losetas | Por el camino completado más largo: 1 loseta | Por el camino completado más largo: {count} losetas",
+      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
       "source-barn-field-join": "Su campo se unió a uno con granero",
       "source-barn-placement": "Granero colocado en su campo",
       "taken-from": "Arrebatado a {player}",

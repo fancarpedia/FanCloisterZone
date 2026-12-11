@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.30-ai",
+  "@version": "0.15.31",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -203,7 +203,7 @@
     }
   },
   "errors": {
-    "chat-not-in-game": "Doar jucătorii partidei pot scrie în chatul acesteia",
+    "chat-not-in-game": "Numai jucătorii partidei pot scrie pe chatul acesteia",
     "game-error-title": "Eroare a partidei",
     "game-setup": "Configurația partidei a eșuat: {error}",
     "invalid-action-title": "Acțiune nevalabilă",
@@ -598,6 +598,7 @@
       "received-by": "Primit de {player}",
       "removed-with": "{source}, de {player}",
       "robber-for-road-plural": "Pentru cel mai lung drum finalizat: 0 cartonașe | Pentru cel mai lung drum finalizat: 1 cartonaș | Pentru cel mai lung drum finalizat: {count} cartonașe",
+      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
       "source-barn-field-join": "Câmpul său s-a alipit de unul cu o moșie",
       "source-barn-placement": "Moșie plasată pe câmpul său",
       "taken-from": "Luat de la {player}",

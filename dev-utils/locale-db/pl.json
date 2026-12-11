@@ -1409,6 +1409,11 @@
     "value": "Za najdłuższą ukończoną drogę: 0 płytek | Za najdłuższą ukończoną drogę: 1 płytka | Za najdłuższą ukończoną drogę: {count} płytki | Za najdłuższą ukończoną drogę: {count} płytek",
     "source": "ai-claude"
   },
+  "game.placement.royal-privilege-earned": {
+    "en": "Earned by crossing field {field} on the scoring board",
+    "value": "Zdobyty po przekroczeniu pola {field} toru punktacji",
+    "source": "ai-claude"
+  },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
     "value": "Jego pole połączone z polem ze stodołą",

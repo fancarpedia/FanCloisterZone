@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.30-ai",
+  "@version": "0.15.31-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -598,6 +598,7 @@
       "received-by": "Отримав {player}",
       "removed-with": "{source}, гравець {player}",
       "robber-for-road-plural": "За найдовшу завершену дорогу: 0 плиток | За найдовшу завершену дорогу: {count} плитка | За найдовшу завершену дорогу: {count} плитки | За найдовшу завершену дорогу: {count} плиток",
+      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
       "source-barn-field-join": "Його поле з'єднано з полем із клунею",
       "source-barn-placement": "Клуню розміщено на його полі",
       "taken-from": "Забрано в {player}",

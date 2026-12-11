@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.30",
+  "@version": "0.15.31",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -598,6 +598,7 @@
       "received-by": "Received by {player}",
       "removed-with": "{source}, by {player}",
       "robber-for-road-plural": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
+      "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
       "source-barn-field-join": "Its field joined to one with a barn",
       "source-barn-placement": "Barn placed on its field",
       "taken-from": "Taken from {player}",

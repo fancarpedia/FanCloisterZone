@@ -1299,6 +1299,11 @@
     "value": "Pel camí completat més llarg: 0 peces | Pel camí completat més llarg: 1 peça | Pel camí completat més llarg: {count} peces",
     "source": "ai-claude"
   },
+  "game.placement.royal-privilege-earned": {
+    "en": "Earned by crossing field {field} on the scoring board",
+    "value": "Obtinguda en creuar la casella {field} del tauler de puntuació",
+    "source": "ai-claude"
+  },
   "game.placement.source-barn-field-join": {
     "en": "Its field joined to one with a barn",
     "value": "El seu camp s'ha unit a un amb graner",
