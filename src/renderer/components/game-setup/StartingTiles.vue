@@ -9,7 +9,8 @@
         />
         <div class="checked">
           <v-btn
-            v-if="canTurnWindRose"
+            v-if="showTurnWindRose"
+            :disabled="!canTurnWindRose"
             small
             text
             :title="$t('game-setup.rules.starting-tiles-turn-wind-rose')"
@@ -18,7 +19,8 @@
             <ExpansionSymbol :expansion="Expansion.WIND_ROSES" />
           </v-btn>
           <v-btn
-            v-if="canTurnSpring"
+            v-if="showTurnSpring"
+            :disabled="!canTurnSpring"
             small
             text
             :title="$t('game-setup.rules.starting-tiles-turn-spring')"
@@ -82,9 +84,13 @@ export default {
       selected: 'gameSetup/selectedStartingTiles'
     }),
 
-    // the spring joins other tiles and fits there more ways than one
+    // the spring joins other tiles: its button shows, enabled only when it fits more ways than one
+    showTurnSpring () {
+      return !!this.selected.spring && this.selected.value.length > 1
+    },
+
     canTurnSpring () {
-      return !!this.selected.spring && this.selected.value.length > 1 && this.selected.springPlacements.length > 1
+      return this.showTurnSpring && this.selected.springPlacements.length > 1
     },
 
     // the preview's tile size: as big as fits a 480 × 360 px area, at most 120 px a tile — the
@@ -97,7 +103,11 @@ export default {
       return Math.min(120, Math.floor(480 / columns), Math.floor(360 / rows))
     },
 
-    // the wind rose next to the Count's city fits more ways than one
+    // the wind rose next to the Count's city: its button shows, enabled only when it fits more ways than one
+    showTurnWindRose () {
+      return (this.selected.windRosePlacements || []).length > 0
+    },
+
     canTurnWindRose () {
       return (this.selected.windRosePlacements || []).length > 1
     }
