@@ -1,7 +1,7 @@
 const https = require('https')
 const fs = require('fs')
 
-const ENGINE_VERSION = 'v7.4.0-alpha.8'
+const ENGINE_VERSION = 'v7.4.0-alpha.9'
 const ENGINE_FILE = 'jcz-engine.js'
 const VERSION_MARKER = '.engine-version'
 const ENGINE_URL =
