@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.28-ai",
+  "@version": "0.15.29-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -206,9 +206,14 @@
     "game-error-title": "Ошибка игры",
     "game-setup": "Не удалось подготовить игру: {error}",
     "invalid-action-title": "Недопустимое действие",
+    "options-game-started": "Опции начатой игры нельзя изменить",
+    "options-owner-only": "Только владелец игры может изменять опции игры",
     "rotate-tile-illegal": "Такой поворот здесь недопустим",
     "rotate-tile-not-possible": "Выложенный тайл нельзя повернуть",
-    "undo-previous-turn": "Отмена недоступна: это первое действие игрока в этом ходу"
+    "setup-owner-only": "Только владелец игры может изменять настройки",
+    "start-after-first-move": "Стартовые тайлы нельзя изменить после первого хода",
+    "undo-previous-turn": "Отмена недоступна: это первое действие игрока в этом ходу",
+    "undo-refused": "Отмена недоступна"
   },
   "expansion": {
     "-unknown": "Отсутствующее дополнение",

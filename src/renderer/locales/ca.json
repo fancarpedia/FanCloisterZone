@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.28-ai",
+  "@version": "0.15.29-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -206,9 +206,14 @@
     "game-error-title": "Error de la partida",
     "game-setup": "No s'ha pogut configurar la partida: {error}",
     "invalid-action-title": "Acció no vàlida",
+    "options-game-started": "No es poden canviar les opcions d'una partida començada",
+    "options-owner-only": "Només el propietari de la partida pot canviar les opcions de la partida",
     "rotate-tile-illegal": "Aquesta rotació no és vàlida aquí",
     "rotate-tile-not-possible": "La peça col·locada no es pot girar",
-    "undo-previous-turn": "No es pot desfer, és el primer moviment del torn del jugador"
+    "setup-owner-only": "Només el propietari de la partida pot canviar la configuració",
+    "start-after-first-move": "Les peces inicials no poden canviar després del primer moviment",
+    "undo-previous-turn": "No es pot desfer, és el primer moviment del torn del jugador",
+    "undo-refused": "No es pot desfer"
   },
   "expansion": {
     "-unknown": "Expansió desconeguda",

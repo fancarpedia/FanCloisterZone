@@ -334,6 +334,16 @@
     "value": "Недопустимое действие",
     "source": "ai-claude"
   },
+  "errors.options-game-started": {
+    "en": "The options of a started game cannot be changed",
+    "value": "Опции начатой игры нельзя изменить",
+    "source": "ai-claude"
+  },
+  "errors.options-owner-only": {
+    "en": "Only the game owner may change the game options",
+    "value": "Только владелец игры может изменять опции игры",
+    "source": "ai-claude"
+  },
   "errors.rotate-tile-illegal": {
     "en": "That rotation is not legal here",
     "value": "Такой поворот здесь недопустим",
@@ -344,9 +354,24 @@
     "value": "Выложенный тайл нельзя повернуть",
     "source": "ai-claude"
   },
+  "errors.setup-owner-only": {
+    "en": "Only the game owner may change the setup",
+    "value": "Только владелец игры может изменять настройки",
+    "source": "ai-claude"
+  },
+  "errors.start-after-first-move": {
+    "en": "The starting tiles cannot change after the first move",
+    "value": "Стартовые тайлы нельзя изменить после первого хода",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Отмена недоступна: это первое действие игрока в этом ходу",
+    "source": "ai-claude"
+  },
+  "errors.undo-refused": {
+    "en": "Undo is not available",
+    "value": "Отмена недоступна",
     "source": "ai-claude"
   },
   "expansion.action-tiles": {

@@ -874,6 +874,16 @@
     "value": "Недопустима дія",
     "source": "ai-claude"
   },
+  "errors.options-game-started": {
+    "en": "The options of a started game cannot be changed",
+    "value": "Налаштування вже розпочатої гри змінити не можна",
+    "source": "ai-claude"
+  },
+  "errors.options-owner-only": {
+    "en": "Only the game owner may change the game options",
+    "value": "Лише господар гри може змінювати налаштування гри",
+    "source": "ai-claude"
+  },
   "errors.rotate-tile-illegal": {
     "en": "That rotation is not legal here",
     "value": "Такий поворот тут недопустимий",
@@ -884,9 +894,24 @@
     "value": "Розміщену плитку не можна повернути",
     "source": "ai-claude"
   },
+  "errors.setup-owner-only": {
+    "en": "Only the game owner may change the setup",
+    "value": "Лише господар гри може змінювати налаштування",
+    "source": "ai-claude"
+  },
+  "errors.start-after-first-move": {
+    "en": "The starting tiles cannot change after the first move",
+    "value": "Після першого ходу початкові плитки змінити не можна",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Скасування недоступне: це перша дія в ході гравця",
+    "source": "ai-claude"
+  },
+  "errors.undo-refused": {
+    "en": "Undo is not available",
+    "value": "Скасування недоступне",
     "source": "ai-claude"
   },
   "expansion.-unknown": {

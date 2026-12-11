@@ -334,6 +334,16 @@
     "value": "Niedozwolona akcja",
     "source": "ai-claude"
   },
+  "errors.options-game-started": {
+    "en": "The options of a started game cannot be changed",
+    "value": "Nie można zmienić opcji rozpoczętej gry",
+    "source": "ai-claude"
+  },
+  "errors.options-owner-only": {
+    "en": "Only the game owner may change the game options",
+    "value": "Tylko gospodarz gry może zmieniać opcje gry",
+    "source": "ai-claude"
+  },
   "errors.rotate-tile-illegal": {
     "en": "That rotation is not legal here",
     "value": "Tego obrotu nie można tu wykonać",
@@ -344,9 +354,24 @@
     "value": "Położonej płytki nie można obrócić",
     "source": "ai-claude"
   },
+  "errors.setup-owner-only": {
+    "en": "Only the game owner may change the setup",
+    "value": "Tylko gospodarz gry może zmieniać ustawienia",
+    "source": "ai-claude"
+  },
+  "errors.start-after-first-move": {
+    "en": "The starting tiles cannot change after the first move",
+    "value": "Po pierwszym ruchu nie można zmienić płytek startowych",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Nie można cofnąć, to pierwszy ruch w turze gracza",
+    "source": "ai-claude"
+  },
+  "errors.undo-refused": {
+    "en": "Undo is not available",
+    "value": "Cofanie jest niedostępne",
     "source": "ai-claude"
   },
   "expansion.action-tiles": {

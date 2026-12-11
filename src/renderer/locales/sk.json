@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.28-ai",
+  "@version": "0.15.29-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -206,9 +206,14 @@
     "game-error-title": "Chyba hry",
     "game-setup": "Príprava hry zlyhala: {error}",
     "invalid-action-title": "Neplatná akcia",
+    "options-game-started": "Možnosti spustenej hry nie je možné meniť",
+    "options-owner-only": "Možnosti hry môže meniť iba jej zakladateľ",
     "rotate-tile-illegal": "Toto otočenie tu nie je povolené",
     "rotate-tile-not-possible": "Položenú kartičku nemožno otočiť",
-    "undo-previous-turn": "Krok späť nie je možný, je to prvá akcia hráča v jeho ťahu"
+    "setup-owner-only": "Nastavenie môže meniť iba zakladateľ hry",
+    "start-after-first-move": "Po prvom ťahu nie je možné meniť počiatočné kartičky",
+    "undo-previous-turn": "Krok späť nie je možný, je to prvá akcia hráča v jeho ťahu",
+    "undo-refused": "Krok späť nie je k dispozícii"
   },
   "expansion": {
     "-unknown": "Chýbajúce rozšírenie",

@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.28-ai",
+  "@version": "0.15.29-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -206,9 +206,14 @@
     "game-error-title": "Помилка гри",
     "game-setup": "Не вдалося налаштувати гру: {error}",
     "invalid-action-title": "Недопустима дія",
+    "options-game-started": "Налаштування вже розпочатої гри змінити не можна",
+    "options-owner-only": "Лише господар гри може змінювати налаштування гри",
     "rotate-tile-illegal": "Такий поворот тут недопустимий",
     "rotate-tile-not-possible": "Розміщену плитку не можна повернути",
-    "undo-previous-turn": "Скасування недоступне: це перша дія в ході гравця"
+    "setup-owner-only": "Лише господар гри може змінювати налаштування",
+    "start-after-first-move": "Після першого ходу початкові плитки змінити не можна",
+    "undo-previous-turn": "Скасування недоступне: це перша дія в ході гравця",
+    "undo-refused": "Скасування недоступне"
   },
   "expansion": {
     "-unknown": "Відсутнє доповнення",

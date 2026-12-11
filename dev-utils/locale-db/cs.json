@@ -319,6 +319,16 @@
     "value": "Neplatná akce",
     "source": "ai-claude"
   },
+  "errors.options-game-started": {
+    "en": "The options of a started game cannot be changed",
+    "value": "Možnosti již zahájené hry nelze měnit",
+    "source": "ai-claude"
+  },
+  "errors.options-owner-only": {
+    "en": "Only the game owner may change the game options",
+    "value": "Možnosti hry může měnit pouze zakladatel hry",
+    "source": "ai-claude"
+  },
   "errors.rotate-tile-illegal": {
     "en": "That rotation is not legal here",
     "value": "Toto otočení zde není povoleno",
@@ -329,9 +339,24 @@
     "value": "Položenou kartičku nelze otočit",
     "source": "ai-claude"
   },
+  "errors.setup-owner-only": {
+    "en": "Only the game owner may change the setup",
+    "value": "Nastavení hry může měnit pouze zakladatel hry",
+    "source": "ai-claude"
+  },
+  "errors.start-after-first-move": {
+    "en": "The starting tiles cannot change after the first move",
+    "value": "Po prvním tahu již nelze startovní kartičky měnit",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Krok zpět není možný, jde o první akci hráče v tahu",
+    "source": "ai-claude"
+  },
+  "errors.undo-refused": {
+    "en": "Undo is not available",
+    "value": "Krok zpět není k dispozici",
     "source": "ai-claude"
   },
   "expansion.action-tiles": {

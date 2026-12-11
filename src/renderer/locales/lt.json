@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.28-ai",
+  "@version": "0.15.29-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -206,9 +206,14 @@
     "game-error-title": "Žaidimo klaida",
     "game-setup": "Nepavyko paruošti žaidimo: {error}",
     "invalid-action-title": "Neleistinas veiksmas",
+    "options-game-started": "Pradėto žaidimo nustatymų keisti negalima",
+    "options-owner-only": "Žaidimo nustatymus gali keisti tik žaidimo savininkas",
     "rotate-tile-illegal": "Toks pasukimas čia neleistinas",
     "rotate-tile-not-possible": "Padėtos kortelės pasukti negalima",
-    "undo-previous-turn": "Atšaukti negalima, tai pirmasis žaidėjo ėjimo veiksmas"
+    "setup-owner-only": "Sąranką gali keisti tik žaidimo savininkas",
+    "start-after-first-move": "Po pirmojo ėjimo pradžios kortelių keisti negalima",
+    "undo-previous-turn": "Atšaukti negalima, tai pirmasis žaidėjo ėjimo veiksmas",
+    "undo-refused": "Atšaukti negalima"
   },
   "expansion": {
     "-unknown": "Trūkstamas išplėtimas",

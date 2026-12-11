@@ -169,6 +169,31 @@
     "value": "Un pas înapoi în partida salvată",
     "source": "manual"
   },
+  "errors.options-game-started": {
+    "en": "The options of a started game cannot be changed",
+    "value": "Opțiunile unei partide începute nu pot fi modificate",
+    "source": "ai-claude"
+  },
+  "errors.options-owner-only": {
+    "en": "Only the game owner may change the game options",
+    "value": "Doar proprietarul partidei poate modifica opțiunile partidei",
+    "source": "ai-claude"
+  },
+  "errors.setup-owner-only": {
+    "en": "Only the game owner may change the setup",
+    "value": "Doar proprietarul partidei poate modifica configurația",
+    "source": "ai-claude"
+  },
+  "errors.start-after-first-move": {
+    "en": "The starting tiles cannot change after the first move",
+    "value": "Cartonașele de pornire nu se mai pot schimba după prima mutare",
+    "source": "ai-claude"
+  },
+  "errors.undo-refused": {
+    "en": "Undo is not available",
+    "value": "Anularea nu este disponibilă",
+    "source": "ai-claude"
+  },
   "expansion.action-tiles": {
     "en": "Action tiles",
     "value": "Cartonașe de acțiune",

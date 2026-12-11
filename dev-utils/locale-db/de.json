@@ -334,6 +334,16 @@
     "value": "Ungültige Aktion",
     "source": "ai-claude"
   },
+  "errors.options-game-started": {
+    "en": "The options of a started game cannot be changed",
+    "value": "Die Optionen eines gestarteten Spiels können nicht geändert werden",
+    "source": "ai-claude"
+  },
+  "errors.options-owner-only": {
+    "en": "Only the game owner may change the game options",
+    "value": "Nur der Ersteller des Spiels darf die Spieloptionen ändern",
+    "source": "ai-claude"
+  },
   "errors.rotate-tile-illegal": {
     "en": "That rotation is not legal here",
     "value": "Diese Drehung ist hier nicht erlaubt",
@@ -344,9 +354,24 @@
     "value": "Das gelegte Plättchen kann nicht gedreht werden",
     "source": "ai-claude"
   },
+  "errors.setup-owner-only": {
+    "en": "Only the game owner may change the setup",
+    "value": "Nur der Ersteller des Spiels darf die Spieleinrichtung ändern",
+    "source": "ai-claude"
+  },
+  "errors.start-after-first-move": {
+    "en": "The starting tiles cannot change after the first move",
+    "value": "Die Startplättchen können nach dem ersten Zug nicht mehr geändert werden",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Rückgängig machen ist nicht möglich, es ist der erste Zug im Spielzug des Spielers",
+    "source": "ai-claude"
+  },
+  "errors.undo-refused": {
+    "en": "Undo is not available",
+    "value": "Rückgängig machen ist nicht verfügbar",
     "source": "ai-claude"
   },
   "expansion.action-tiles": {

@@ -374,6 +374,16 @@
     "value": "Neleistinas veiksmas",
     "source": "ai-claude"
   },
+  "errors.options-game-started": {
+    "en": "The options of a started game cannot be changed",
+    "value": "Pradėto žaidimo nustatymų keisti negalima",
+    "source": "ai-claude"
+  },
+  "errors.options-owner-only": {
+    "en": "Only the game owner may change the game options",
+    "value": "Žaidimo nustatymus gali keisti tik žaidimo savininkas",
+    "source": "ai-claude"
+  },
   "errors.rotate-tile-illegal": {
     "en": "That rotation is not legal here",
     "value": "Toks pasukimas čia neleistinas",
@@ -384,9 +394,24 @@
     "value": "Padėtos kortelės pasukti negalima",
     "source": "ai-claude"
   },
+  "errors.setup-owner-only": {
+    "en": "Only the game owner may change the setup",
+    "value": "Sąranką gali keisti tik žaidimo savininkas",
+    "source": "ai-claude"
+  },
+  "errors.start-after-first-move": {
+    "en": "The starting tiles cannot change after the first move",
+    "value": "Po pirmojo ėjimo pradžios kortelių keisti negalima",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Atšaukti negalima, tai pirmasis žaidėjo ėjimo veiksmas",
+    "source": "ai-claude"
+  },
+  "errors.undo-refused": {
+    "en": "Undo is not available",
+    "value": "Atšaukti negalima",
     "source": "ai-claude"
   },
   "expansion.action-tiles": {

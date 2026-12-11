@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.28-ai",
+  "@version": "0.15.29-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -206,9 +206,14 @@
     "game-error-title": "Spielfehler",
     "game-setup": "Spieleinrichtung fehlgeschlagen: {error}",
     "invalid-action-title": "Ungültige Aktion",
+    "options-game-started": "Die Optionen eines gestarteten Spiels können nicht geändert werden",
+    "options-owner-only": "Nur der Ersteller des Spiels darf die Spieloptionen ändern",
     "rotate-tile-illegal": "Diese Drehung ist hier nicht erlaubt",
     "rotate-tile-not-possible": "Das gelegte Plättchen kann nicht gedreht werden",
-    "undo-previous-turn": "Rückgängig machen ist nicht möglich, es ist der erste Zug im Spielzug des Spielers"
+    "setup-owner-only": "Nur der Ersteller des Spiels darf die Spieleinrichtung ändern",
+    "start-after-first-move": "Die Startplättchen können nach dem ersten Zug nicht mehr geändert werden",
+    "undo-previous-turn": "Rückgängig machen ist nicht möglich, es ist der erste Zug im Spielzug des Spielers",
+    "undo-refused": "Rückgängig machen ist nicht verfügbar"
   },
   "expansion": {
     "-unknown": "Fehlende Erweiterung",

@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.28-ai",
+  "@version": "0.15.29-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -206,9 +206,14 @@
     "game-error-title": "Erreur de partie",
     "game-setup": "Échec de la préparation de la partie : {error}",
     "invalid-action-title": "Action invalide",
+    "options-game-started": "Les options d’une partie commencée ne peuvent pas être modifiées",
+    "options-owner-only": "Seul l’hôte de la partie peut modifier les options de la partie",
     "rotate-tile-illegal": "Cette rotation n’est pas autorisée ici",
     "rotate-tile-not-possible": "La tuile posée ne peut pas être pivotée",
-    "undo-previous-turn": "Annulation impossible, c’est le premier coup du tour du joueur"
+    "setup-owner-only": "Seul l’hôte de la partie peut modifier la configuration",
+    "start-after-first-move": "Les tuiles de départ ne peuvent plus changer après le premier coup",
+    "undo-previous-turn": "Annulation impossible, c’est le premier coup du tour du joueur",
+    "undo-refused": "Annulation impossible"
   },
   "expansion": {
     "-unknown": "Extension manquante",

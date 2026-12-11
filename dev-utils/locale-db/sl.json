@@ -334,6 +334,16 @@
     "value": "Neveljavno dejanje",
     "source": "ai-claude"
   },
+  "errors.options-game-started": {
+    "en": "The options of a started game cannot be changed",
+    "value": "Možnosti začete igre ni mogoče spremeniti",
+    "source": "ai-claude"
+  },
+  "errors.options-owner-only": {
+    "en": "Only the game owner may change the game options",
+    "value": "Možnosti igre lahko spremeni samo lastnik igre",
+    "source": "ai-claude"
+  },
   "errors.rotate-tile-illegal": {
     "en": "That rotation is not legal here",
     "value": "Ta zasuk tukaj ni dovoljen",
@@ -344,9 +354,24 @@
     "value": "Postavljene ploščice ni mogoče zasukati",
     "source": "ai-claude"
   },
+  "errors.setup-owner-only": {
+    "en": "Only the game owner may change the setup",
+    "value": "Nastavitve lahko spremeni samo lastnik igre",
+    "source": "ai-claude"
+  },
+  "errors.start-after-first-move": {
+    "en": "The starting tiles cannot change after the first move",
+    "value": "Začetnih ploščic po prvi potezi ni mogoče spremeniti",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Razveljavitev ni na voljo, to je prva poteza igralčevega kroga",
+    "source": "ai-claude"
+  },
+  "errors.undo-refused": {
+    "en": "Undo is not available",
+    "value": "Razveljavitev ni na voljo",
     "source": "ai-claude"
   },
   "expansion.action-tiles": {

@@ -334,6 +334,16 @@
     "value": "Acción no válida",
     "source": "ai-claude"
   },
+  "errors.options-game-started": {
+    "en": "The options of a started game cannot be changed",
+    "value": "No se pueden cambiar las opciones de una partida ya iniciada",
+    "source": "ai-claude"
+  },
+  "errors.options-owner-only": {
+    "en": "Only the game owner may change the game options",
+    "value": "Solo el propietario de la partida puede cambiar las opciones de la partida",
+    "source": "ai-claude"
+  },
   "errors.rotate-tile-illegal": {
     "en": "That rotation is not legal here",
     "value": "Esa rotación no está permitida aquí",
@@ -344,9 +354,24 @@
     "value": "La loseta colocada no se puede rotar",
     "source": "ai-claude"
   },
+  "errors.setup-owner-only": {
+    "en": "Only the game owner may change the setup",
+    "value": "Solo el propietario de la partida puede cambiar la configuración",
+    "source": "ai-claude"
+  },
+  "errors.start-after-first-move": {
+    "en": "The starting tiles cannot change after the first move",
+    "value": "Las losetas iniciales no se pueden cambiar después de la primera jugada",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "No se puede deshacer: es la primera jugada del turno del jugador",
+    "source": "ai-claude"
+  },
+  "errors.undo-refused": {
+    "en": "Undo is not available",
+    "value": "No se puede deshacer",
     "source": "ai-claude"
   },
   "expansion.action-tiles": {

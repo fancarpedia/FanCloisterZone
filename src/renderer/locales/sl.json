@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.28-ai",
+  "@version": "0.15.29-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -206,9 +206,14 @@
     "game-error-title": "Napaka igre",
     "game-setup": "Nastavitev igre ni uspela: {error}",
     "invalid-action-title": "Neveljavno dejanje",
+    "options-game-started": "Možnosti začete igre ni mogoče spremeniti",
+    "options-owner-only": "Možnosti igre lahko spremeni samo lastnik igre",
     "rotate-tile-illegal": "Ta zasuk tukaj ni dovoljen",
     "rotate-tile-not-possible": "Postavljene ploščice ni mogoče zasukati",
-    "undo-previous-turn": "Razveljavitev ni na voljo, to je prva poteza igralčevega kroga"
+    "setup-owner-only": "Nastavitve lahko spremeni samo lastnik igre",
+    "start-after-first-move": "Začetnih ploščic po prvi potezi ni mogoče spremeniti",
+    "undo-previous-turn": "Razveljavitev ni na voljo, to je prva poteza igralčevega kroga",
+    "undo-refused": "Razveljavitev ni na voljo"
   },
   "expansion": {
     "-unknown": "Manjkajoča razširitev",

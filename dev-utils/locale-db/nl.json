@@ -334,6 +334,16 @@
     "value": "Ongeldige actie",
     "source": "ai-claude"
   },
+  "errors.options-game-started": {
+    "en": "The options of a started game cannot be changed",
+    "value": "De opties van een gestart spel kunnen niet worden gewijzigd",
+    "source": "ai-claude"
+  },
+  "errors.options-owner-only": {
+    "en": "Only the game owner may change the game options",
+    "value": "Alleen de eigenaar van het spel mag de spelopties wijzigen",
+    "source": "ai-claude"
+  },
   "errors.rotate-tile-illegal": {
     "en": "That rotation is not legal here",
     "value": "Deze draaiing is hier niet toegestaan",
@@ -344,9 +354,24 @@
     "value": "De gelegde tegel kan niet gedraaid worden",
     "source": "ai-claude"
   },
+  "errors.setup-owner-only": {
+    "en": "Only the game owner may change the setup",
+    "value": "Alleen de eigenaar van het spel mag de spelopzet wijzigen",
+    "source": "ai-claude"
+  },
+  "errors.start-after-first-move": {
+    "en": "The starting tiles cannot change after the first move",
+    "value": "De starttegels kunnen na de eerste zet niet meer worden gewijzigd",
+    "source": "ai-claude"
+  },
   "errors.undo-previous-turn": {
     "en": "Undo is not available, it is the first move of the player's turn",
     "value": "Ongedaan maken is niet mogelijk, dit is de eerste zet van de beurt van de speler",
+    "source": "ai-claude"
+  },
+  "errors.undo-refused": {
+    "en": "Undo is not available",
+    "value": "Ongedaan maken is niet mogelijk",
     "source": "ai-claude"
   },
   "expansion.action-tiles": {

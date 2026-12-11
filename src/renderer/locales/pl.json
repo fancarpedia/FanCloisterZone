@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.28-ai",
+  "@version": "0.15.29-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -206,9 +206,14 @@
     "game-error-title": "Błąd gry",
     "game-setup": "Nie udało się przygotować gry: {error}",
     "invalid-action-title": "Niedozwolona akcja",
+    "options-game-started": "Nie można zmienić opcji rozpoczętej gry",
+    "options-owner-only": "Tylko gospodarz gry może zmieniać opcje gry",
     "rotate-tile-illegal": "Tego obrotu nie można tu wykonać",
     "rotate-tile-not-possible": "Położonej płytki nie można obrócić",
-    "undo-previous-turn": "Nie można cofnąć, to pierwszy ruch w turze gracza"
+    "setup-owner-only": "Tylko gospodarz gry może zmieniać ustawienia",
+    "start-after-first-move": "Po pierwszym ruchu nie można zmienić płytek startowych",
+    "undo-previous-turn": "Nie można cofnąć, to pierwszy ruch w turze gracza",
+    "undo-refused": "Cofanie jest niedostępne"
   },
   "expansion": {
     "-unknown": "Brakujące rozszerzenie",

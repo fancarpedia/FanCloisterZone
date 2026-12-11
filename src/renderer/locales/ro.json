@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.28-ai",
+  "@version": "0.15.29-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -153,7 +153,7 @@
     "filter-tests-by-name": "Filtrează testele după nume",
     "game-created-in-development-mode": "Partidă în modul de dezvoltare",
     "known-disagreement": "Dezacord cunoscut de-al motorului: motorul nu urmează regula de aici încă",
-    "mark-current-tile-as-last": "Marchează cartonașul curent ca ultimul cartonaș",
+    "mark-current-tile-as-last": "Marchează cartonașul curent drept ultimul cartonaș",
     "meeples": "Meepleși",
     "mode": "Mod",
     "no-placed-tiles": "Nu a fost plasat încă niciun cartonaș",
@@ -206,9 +206,14 @@
     "game-error-title": "Eroare a partidei",
     "game-setup": "Configurația partidei a eșuat: {error}",
     "invalid-action-title": "Acțiune nevalabilă",
+    "options-game-started": "Opțiunile unei partide începute nu pot fi modificate",
+    "options-owner-only": "Doar proprietarul partidei poate modifica opțiunile partidei",
     "rotate-tile-illegal": "Această rotație nu este legală aici",
     "rotate-tile-not-possible": "Cartonașul plasat nu poate fi rotit",
-    "undo-previous-turn": "Anularea nu este disponibilă; este prima mutare a turei jucătorului"
+    "setup-owner-only": "Doar proprietarul partidei poate modifica configurația",
+    "start-after-first-move": "Cartonașele de pornire nu se mai pot schimba după prima mutare",
+    "undo-previous-turn": "Anularea nu este disponibilă; este prima mutare a turei jucătorului",
+    "undo-refused": "Anularea nu este disponibilă"
   },
   "expansion": {
     "-unknown": "Extensie lipsă",
