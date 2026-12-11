@@ -144,14 +144,12 @@ export class Tiles extends EventsBase {
     })
     Object.keys(remove).forEach(id => { delete counts[id] })
     
-    if (start) {
-      if (counts['GQ/RFI']) {
-        if (start.id === 'spring-alt') {
-          delete counts['RI/s']
-        } else {
-          delete counts['GQ/RFI']
-        }
-      }
+    // a river started from a spring: the other springs are not played (the engine drops the
+    // unused river-spring group)
+    if (start && start.spring) {
+      Object.keys(counts).forEach(id => {
+        if (id !== start.spring && this.tiles[id] && this.tiles[id].riverSpring) delete counts[id]
+      })
     }
 
     if (specialMonasteries && rules && rules['keep-monasteries'] === 'replace') {
@@ -168,6 +166,25 @@ export class Tiles extends EventsBase {
    * hold, `expansion` the name of the expansion it comes from (a tile shared by several sets, e.g.
    * base and Winter, goes to the first one that lists it).
    */
+  /**
+   * The river springs (tiles of group="river-spring") the chosen sets hold, in set order:
+   * [{ id, expansion }] — the starting tiles a river game can begin with.
+   */
+  getSpringTiles (sets, edition) {
+    const out = []
+    Object.entries(sets || {}).forEach(([id, setCount]) => {
+      if (!setCount) return
+      const set = this.sets[id] || this.sets[id + ':' + edition]
+      if (!set || !set.tiles) return
+      Object.keys(set.tiles).forEach(tileId => {
+        if (this.tiles[tileId] && this.tiles[tileId].riverSpring && !out.some(s => s.id === tileId)) {
+          out.push({ id: tileId, expansion: set.expansion || null })
+        }
+      })
+    })
+    return out
+  }
+
   getFeatureTiles (featureId, sets, tileOverrides, edition = '2') {
     const allSets = {}
     Object.keys(this.sets).forEach(key => {
@@ -493,6 +510,11 @@ export class Tiles extends EventsBase {
 		if (mn) {
 		  tile.min = parseInt(mn)
 		}
+
+        // a river spring: a tile a river game can start with
+        if (t.getAttribute('group') === 'river-spring') {
+          tile.riverSpring = true
+        }
 
         const palaceColor = t.getAttribute('kingdom-palace')
         if (palaceColor) {

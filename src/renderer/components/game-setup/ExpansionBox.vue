@@ -25,7 +25,7 @@
     </a>
 
     <template v-if="expansion.releases.length === 1">
-      <div @click.capture="onSingleSetClick">
+      <div>
         <ReleaseButtons :release="expansion.releases[0]">
           <div class="exp-title">
             <ExpansionSymbol :expansion="expansion" />
@@ -50,13 +50,25 @@
       </div>
     </template>
 
-    <div v-if="showWarning && hasMissingRequirements" class="requirement-warning">
+    <!-- What it needs from expansions not chosen (requirements are per tile set, <requires> in the
+         XML — built-in expansions and add-ons alike):
+           nothing                  → no note
+           every tile set (Fish Huts: river tiles only) → it cannot be played: "Requires …"
+           some tile sets (Games Quarterly: 2 river tiles) → played without them: "N tiles are
+                                      available only with …" -->
+    <div v-if="hasMissingRequirements" class="requirement-note requires">
       <v-icon small>fas fa-exclamation-triangle</v-icon>
       <span v-if="missingRequirements.named.length">
         {{ $t('game-setup.requires-expansion', { expansions: missingRequirements.named.map(expansionTitle).join(', ') }) }}
       </span>
       <span v-for="group in missingRequirements.groups" :key="group">
         {{ $t('game-setup.requires-one-from-group', { groups: groupMemberTitles(group).join(', ') }) }}
+      </span>
+    </div>
+    <div v-else-if="missingRequirements.partial" class="requirement-note">
+      <v-icon small>fas fa-info-circle</v-icon>
+      <span>
+        {{ $tc('game-setup.tiles-available-only-with-plural', missingRequirements.tiles, { count: missingRequirements.tiles, expansions: requirementTitles.join(', ') }) }}
       </span>
     </div>
   </div>
@@ -77,22 +89,6 @@ export default {
 
   props: {
     expansion: { type: Object, required: true }
-  },
-
-  data () {
-    return {
-      showWarning: false
-    }
-  },
-
-  watch: {
-    selected (val, oldVal) {
-      if (val) {
-        this.showWarning = false
-      } else if (oldVal && this.hasMissingRequirements) {
-        this.showWarning = true
-      }
-    }
   },
 
   computed: {
@@ -131,36 +127,62 @@ export default {
       return false
     },
 
+    // What the expansion's tile sets need from other expansions not chosen: { named, groups,
+    // tiles (how many tiles wait for them), partial (some of its sets need nothing — it is played
+    // without the waiting ones, e.g. Games Quarterly without its 2 river tiles) }. Requirements are
+    // per tile set (<requires> in the XML), for the built-in expansions and add-ons alike.
     missingRequirements () {
       const edition = this.$store.state.gameSetup.rules?.edition || '2'
       const currentExpansions = this.$tiles.getExpansions(this.sets, edition)
       const missingNamed = new Set()
       const missingGroups = new Set()
+      let tiles = 0
+      let playable = false
 
       for (const release of this.expansion.releases) {
         for (const id of release.sets) {
           const set = this.$tiles.sets[id] || this.$tiles.sets[id + ':1'] || this.$tiles.sets[id + ':2']
-          const deps = set?.dependencies
+          if (!set) continue
+          const deps = set.dependencies
+          let waits = false
 
           for (const dep of deps?.expansion || []) {
-            if (!(dep in currentExpansions)) missingNamed.add(dep)
+            if (!(dep in currentExpansions)) { missingNamed.add(dep); waits = true }
           }
 
           for (const group of deps?.groups || []) {
             const members = this.$tiles.expansionGroups?.[group] || []
-            if (!members.some(m => m in currentExpansions)) missingGroups.add(group)
+            if (!members.some(m => m in currentExpansions)) { missingGroups.add(group); waits = true }
+          }
+
+          const count = Object.values(set.tiles || {}).reduce((sum, n) => sum + n, 0)
+          if (waits) {
+            tiles += count
+          } else if (count || Object.keys(set.supplyTiles || {}).length) {
+            playable = true
           }
         }
       }
 
+      const waiting = missingNamed.size > 0 || missingGroups.size > 0
       return {
         named: Array.from(missingNamed),
-        groups: Array.from(missingGroups)
+        groups: Array.from(missingGroups),
+        tiles,
+        partial: waiting && playable
       }
     },
 
+    // nothing of it can be played without another expansion
     hasMissingRequirements () {
-      return this.missingRequirements.named.length > 0 || this.missingRequirements.groups.length > 0
+      const m = this.missingRequirements
+      return (m.named.length > 0 || m.groups.length > 0) && !m.partial
+    },
+
+    // the expansions the waiting tiles need: the named ones and each group's members
+    requirementTitles () {
+      const m = this.missingRequirements
+      return [...m.named.map(this.expansionTitle), ...m.groups.flatMap(g => this.groupMemberTitles(g))]
     }
   },
 
@@ -169,20 +191,13 @@ export default {
       this.$emit('open-detail', this.expansion)
     },
 
-    onSingleSetClick () {
-      if (this.selected) { this.showWarning = false; return }
-      this.$nextTick(() => { if (!this.selected) this.showWarning = true })
-    },
-
     onMultisetTitleClick () {
       if (this.selected) {
-        this.showWarning = false
         for (const release of this.expansion.releases) {
           this.$store.dispatch('gameSetup/setReleaseQuantity', { release, quantity: 0 })
         }
       } else {
         this.$store.dispatch('gameSetup/setReleaseQuantity', { release: this.expansion.releases[0], quantity: 1 })
-        this.$nextTick(() => { if (!this.selected) this.showWarning = true })
       }
     },
 
@@ -345,29 +360,26 @@ export default {
   .ai-excl
     background: #ff8f00
 
-.requirement-warning
-  position: absolute
-  bottom: 0
-  left: 0
-  right: 0
-  font-size: 0.8em
+.requirement-note
+  font-size: 0.75em
   font-weight: 400
   text-align: center
-  padding: 6px 10px 8px
+  padding: 4px 10px 6px
   display: flex
   align-items: center
   justify-content: center
   gap: 5px
-  z-index: 1
 
   +theme using ($theme)
-    color: map-get($theme, 'cards-text')
-    background-color: rgba(map-get($theme, 'cards-bg'), 0.92)
-    border-top: 1px solid #{map-get($theme, 'line-color-light')}
+    color: map-get($theme, 'gray-text-color')
 
   .v-icon
     font-size: 0.9em
+    color: inherit
 
+  &.requires
+    +theme using ($theme)
+      color: map-get($theme, 'cards-text')
 
 // a game with AI players: the AI cannot play this tile set — it cannot be added
 .exp-box.ai-locked

@@ -1484,7 +1484,7 @@ export const actions = {
 
     // engine reads per-tile count overrides from `tiles` (GameSetupMessage.tiles). The per-set
     // breakdown (tileOverridesBySet) is a client-only detail — strip it from the engine payload.
-    const { tileOverrides, tileOverridesBySet, ...fullSetup } = $tiles.getFullSetup(state.setup)
+    const { tileOverrides, tileOverridesBySet, startConfig, ...fullSetup } = $tiles.getFullSetup(state.setup)
     const setupMessage = {
       type: 'GAME_SETUP',
       payload: {

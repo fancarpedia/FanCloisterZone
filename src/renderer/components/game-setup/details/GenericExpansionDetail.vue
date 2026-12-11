@@ -27,21 +27,21 @@
       class="mt-2"
     >
       <h5 v-if="expansion.releases.length > 1">{{ release.title }}</h5>
-      <TileDistribution :sets="setsToDict(release.sets)" />
+      <RequirementTileDistribution :sets="setsToDict(release.sets)" />
     </div>
   </div>
 </template>
 
 <script>
 import AiExpansionInfo from '@/components/game-setup/AiExpansionInfo'
+import RequirementTileDistribution from '@/components/game-setup/RequirementTileDistribution'
 import RulesLink from '@/components/RulesLink'
-import TileDistribution from '@/components/TileDistribution'
 
 export default {
   components: {
     AiExpansionInfo,
-    RulesLink,
-    TileDistribution
+    RequirementTileDistribution,
+    RulesLink
   },
 
   props: {

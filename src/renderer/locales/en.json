@@ -848,6 +848,9 @@
       "siege-disabled": "No tile with Siege is in the game.",
       "starting-tiles-configuration": "Starting tile(s) configuration",
       "starting-tiles-different-configuration": "Some expansions provides alternative starting configurations.",
+      "starting-tiles-spring": "River spring",
+      "starting-tiles-turn-spring": "Turn or move the spring",
+      "starting-tiles-turn-wind-rose": "Turn or move the wind rose",
       "vineyard-description": "Additional points for nearby Monastery.",
       "vineyard-disabled": "No tile with Vineyard is in the game.",
       "watchtower-description": "A meeple on a watchtower tile scores a bonus when its feature is scored: points for each matching thing (coat of arms, monastery, city, road or meeple) on the tiles around the watchtower.",
@@ -878,6 +881,7 @@
       "supply-tiles": "In the players' supply, not in the draw pile",
       "custom-pack-move": 1
     },
+    "tiles-available-only-with-plural": "No tiles are available only with {expansions} | {count} tile is available only with {expansions} | {count} tiles are available only with {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "At game start, set timer to",
       "disable-limits": "disable limits",

@@ -20,7 +20,7 @@
       <TileImage
         v-for="pt in tiles"
         :key="`${pt.x},${pt.y})`"
-        :transform="`scale(${BASE_SIZE / tileSize}) translate(${(pt.x + x) * BASE_SIZE} ${(pt.y + y) * BASE_SIZE})`"
+        :transform="tileTransform(pt)"
         :tile-id="pt.tile"
         :rotation="pt.rotation"
       />
@@ -81,6 +81,18 @@ export default {
     rows () {
       const ys = this.tiles.map(t => t.y)
       return Math.max(...ys) - Math.min(...ys) + 1
+    },
+
+    // each tile at its board spot, scaled by ITS OWN artwork (as the board's TileLayer does): tiles
+    // of artworks with other tile sizes (the Count's city with a Fishermen spring) meet edge to edge
+    tileTransform () {
+      return pt => {
+        const artwork = this.$theme.getTileArtwork(pt.tile)
+        const scale = artwork && artwork.scaleTransform !== undefined
+          ? artwork.scaleTransform
+          : `scale(${BASE_SIZE / this.tileSize})`
+        return `translate(${(pt.x + this.x) * BASE_SIZE} ${(pt.y + this.y) * BASE_SIZE}) ${scale}`
+      }
     },
 
     sizeAttrs () {

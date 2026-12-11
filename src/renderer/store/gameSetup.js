@@ -5,7 +5,8 @@ import mapKeys from 'lodash/mapKeys'
 import { GameElement, isConfigValueEnabled, PRE_DRAW_INCOMPATIBLE } from '@/models/elements'
 import { Rule, getDefaultRules } from '@/models/rules'
 import { Expansion } from '@/models/expansions'
-import { getSelectedEdition, getSelectedStartingTiles, getStartingTilesOptions } from '@/utils/gameSetupUtils'
+import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupUtils'
+import { springChoices, startChoiceOf } from '@/utils/starting-tiles'
 import { isAiElement, isAiExpansion, isAiRule, isSwitchable } from '@/utils/ai-support'
 
 // an element the web app does not offer (models/elements.js notOnWeb)
@@ -78,6 +79,8 @@ function buildSetupFromState (vm, state, getters) {
     rules: state.rules,
     timer: state.timer,
     start: getters.selectedStartingTiles.value,
+    // the choice behind it (which spring, turned how), to edit it again — the engine ignores it
+    ...(getters.selectedStartingTiles.choice ? { startConfig: getters.selectedStartingTiles.choice } : {}),
     ai: state.ai,
     // seating is randomized by default (owner can still turn it off on the slot page);
     // Keep Building always hides the remaining-tiles cheat sheet (locked on the slot page)
@@ -199,7 +202,7 @@ export const mutations = {
     state.excludedSets = setup.excludedSets
     state.elements = setup.elements
     state.rules = setup.rules
-    state.start = setup.start
+    state.start = startChoiceOf(setup)
     state.timer = setup.timer
     state.gameAnnotations = {}
     state.ai = setup.ai
@@ -276,8 +279,9 @@ export const mutations = {
     state.timer = value
   },
 
-  startingTiles (state, id) {
-    state.start = id
+  // the starting configuration's choice: { spring, springPlacement: { x, y, rotation } }
+  startingTiles (state, choice) {
+    state.start = choice
   },
 
   tileOverride (state, { tileId, count }) {
@@ -782,6 +786,7 @@ export const getters = {
   webLocked: (state, getters, rootState) => !!state.editingGameId &&
     (rootState.game?.slots || []).some(s => s && s.clientId && s.web),
   getSelectedEdition: state => getSelectedEdition(state.elements),
-  startingTilesOptions: state => getStartingTilesOptions(state.elements, state.sets),
+  // the springs a river game can start from (StartingTiles)
+  springChoices: state => springChoices(state.elements, state.sets),
   selectedStartingTiles: state => getSelectedStartingTiles(state.elements, state.sets, state.start)
 }

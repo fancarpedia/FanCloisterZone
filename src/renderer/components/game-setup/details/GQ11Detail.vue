@@ -11,20 +11,20 @@
       {{ $t('tile-set.gq11-release') }}
     </p>
 
-    <TileDistribution :sets="{'gq11': 1, 'gq11/river': 1}" />
+    <RequirementTileDistribution :sets="{'gq11': 1, 'gq11/river': 1}" />
   </div>
 </template>
 
 <script>
 import AiExpansionInfo from '@/components/game-setup/AiExpansionInfo'
+import RequirementTileDistribution from '@/components/game-setup/RequirementTileDistribution'
 import RulesLink from '@/components/RulesLink'
-import TileDistribution from '@/components/TileDistribution'
 
 export default {
   components: {
     AiExpansionInfo,
-    RulesLink,
-    TileDistribution
+    RequirementTileDistribution,
+    RulesLink
   }
 }
 </script>
