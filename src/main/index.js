@@ -457,6 +457,14 @@ ipcMain.handle('open-tool-window', (event, route) => {
   }
   const win = buildWindow({ role: 'tool', route })
   toolWindows.set(route, win)
+  // Ctrl+W (Cmd+W on a Mac) closes the tool window, as in a browser tab
+  win.webContents.on('before-input-event', (ev, input) => {
+    if (input.type === 'keyDown' && (input.control || input.meta) && !input.alt && !input.shift &&
+        (input.key || '').toLowerCase() === 'w') {
+      ev.preventDefault()
+      win.close()
+    }
+  })
   win.on('closed', () => {
     if (toolWindows.get(route) === win) toolWindows.delete(route)
   })
