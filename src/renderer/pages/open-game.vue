@@ -253,7 +253,9 @@ export default {
     // Rematch: the game reuses a fixed setup + roster. Locks the setup, the seats (no
     // add/remove players), seating randomization, and the public-game / hide-tiles options.
     isRematch () {
-      return !!(this.options && this.options.rematch)
+      // a rematch is a new game; an opened save of one (readOnly: it has a history) keeps
+      // options.rematch, but its free seats must still be takeable
+      return !this.readOnly && !!(this.options && this.options.rematch)
     },
 
     // Keep Building (coop): the "hide remaining tiles" cheat sheet is always ON and locked —
@@ -270,6 +272,9 @@ export default {
 
     // max-players cap reached → open seats lock (no new joins), mirroring the server gate
     capReached () {
+      // an opened (saved) game: its seats are fixed and each keeps the client it was saved with, so
+      // counting those would lock every free seat — the cap only limits joins into a new game
+      if (this.readOnly) return false
       const max = this.options && this.options.maxPlayers ? this.options.maxPlayers : 0
       if (!max) return false
       return (this.slots || []).filter(s => s.clientId).length >= max
