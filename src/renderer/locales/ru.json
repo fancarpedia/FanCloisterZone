@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Фильтр тестов по названию",
     "game-created-in-development-mode": "Игра в режиме разработки",
     "known-disagreement": "Известное расхождение движка: движок пока не следует здесь правилу",
+    "mark-current-tile-as-last": "Сделать текущий тайл последним",
     "meeples": "Миплы",
     "mode": "Режим",
     "no-placed-tiles": "Ещё не выложено ни одного тайла",

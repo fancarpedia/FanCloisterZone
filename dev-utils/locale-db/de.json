@@ -219,6 +219,11 @@
     "value": "Bekannte Abweichung der Engine: Die Engine folgt hier der Regel noch nicht",
     "source": "manual"
   },
+  "dev.mark-current-tile-as-last": {
+    "en": "Mark Current Tile as Last Tile",
+    "value": "Aktuelles Plättchen als letztes Plättchen markieren",
+    "source": "ai-claude"
+  },
   "dev.no-placed-tiles": {
     "en": "No tile has been placed yet",
     "value": "Es wurde noch kein Plättchen gelegt",

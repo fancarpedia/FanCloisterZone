@@ -45,6 +45,13 @@ export function orderWithNextTile (drawOrder, history, action, tileId) {
   return [...drawnTiles(history), tileId, ...queue]
 }
 
+// The new order ending the game with the current tile: the tiles drawn so far, the one waiting to
+// be placed (if any), then the end — no tile is drawn after this turn.
+export function orderEndingNow (history, action) {
+  const pending = pendingTile(action)
+  return [...drawnTiles(history), ...(pending ? [pending] : []), END]
+}
+
 // The new order without the queued tile at `index` (of queuedTiles): the tiles drawn so far, the
 // one waiting to be placed kept, then the rest of the queue.
 export function orderWithoutQueued (drawOrder, history, action, index) {

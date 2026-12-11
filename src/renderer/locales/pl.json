@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Filtruj testy według nazwy",
     "game-created-in-development-mode": "Gra w trybie deweloperskim",
     "known-disagreement": "Znana niezgodność silnika: silnik nie stosuje tu jeszcze zasady",
+    "mark-current-tile-as-last": "Oznacz bieżący kafelek jako ostatni",
     "meeples": "Podwładni",
     "mode": "Tryb",
     "no-placed-tiles": "Nie położono jeszcze żadnego kafelka",

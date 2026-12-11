@@ -483,10 +483,10 @@ export default {
       this.dumpServer()
     })
     ipcRenderer.on('menu.save-for-test-runner', () => {
-      this.saveScenario(false)
+      this.saveScenario()
     })
-    ipcRenderer.on('menu.save-for-test-runner-end-game', () => {
-      this.saveScenario(true)
+    ipcRenderer.on('menu.dev-last-tile', () => {
+      this.$store.dispatch('game/endWithCurrentTile')
     })
     ipcRenderer.on('menu.dev-step-back', () => {
       this.$store.dispatch('game/stepBack')
@@ -658,9 +658,9 @@ export default {
     },
 
     // Save the current game as a test scenario, then offer to open it for verification.
-    async saveScenario (endGame) {
+    async saveScenario () {
       try {
-        const filePath = await this.$store.dispatch('game/savescenario', { endGame })
+        const filePath = await this.$store.dispatch('game/savescenario')
         if (filePath) {
           this.savedScenarioPath = filePath
           this.savedScenarioDialog = true
@@ -861,7 +861,7 @@ export default {
         'game-setup': gameRunning,
         'dump-server': this.$server.isRunning(),
         'save-for-test-runner': gameRunning,
-        'save-for-test-runner-end-game': gameRunning,
+        'dev-last-tile': gameRunning,
         // any running game (an online one is reloaded as a local copy)
         'dev-step-back-tile': gameRunning,
         'dev-step-back': gameRunning,

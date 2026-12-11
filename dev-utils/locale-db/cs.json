@@ -204,6 +204,11 @@
     "value": "Známý nesoulad enginu: engine se zde zatím neřídí pravidlem",
     "source": "manual"
   },
+  "dev.mark-current-tile-as-last": {
+    "en": "Mark Current Tile as Last Tile",
+    "value": "Označit aktuální kartičku jako poslední",
+    "source": "ai-claude"
+  },
   "dev.no-placed-tiles": {
     "en": "No tile has been placed yet",
     "value": "Zatím nebyla položena žádná kartička",

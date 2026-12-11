@@ -219,6 +219,11 @@
     "value": "Znana niezgodność silnika: silnik nie stosuje tu jeszcze zasady",
     "source": "manual"
   },
+  "dev.mark-current-tile-as-last": {
+    "en": "Mark Current Tile as Last Tile",
+    "value": "Oznacz bieżący kafelek jako ostatni",
+    "source": "ai-claude"
+  },
   "dev.no-placed-tiles": {
     "en": "No tile has been placed yet",
     "value": "Nie położono jeszcze żadnego kafelka",

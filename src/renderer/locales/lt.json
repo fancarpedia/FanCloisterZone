@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Filtruoti testus pagal pavadinimą",
     "game-created-in-development-mode": "Žaidimas kūrimo režimu",
     "known-disagreement": "Žinomas variklio nesutapimas: variklis čia dar nesilaiko taisyklės",
+    "mark-current-tile-as-last": "Pažymėti dabartinę kortelę kaip paskutinę",
     "meeples": "Miplai",
     "mode": "Režimas",
     "no-placed-tiles": "Dar nepadėta nė viena kortelė",

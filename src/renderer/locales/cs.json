@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Filtrovat testy podle názvu",
     "game-created-in-development-mode": "Hra je v Development módu",
     "known-disagreement": "Známý nesoulad enginu: engine se zde zatím neřídí pravidlem",
+    "mark-current-tile-as-last": "Označit aktuální kartičku jako poslední",
     "meeples": "Figurky hráče",
     "mode": "Mód",
     "no-placed-tiles": "Zatím nebyla položena žádná kartička",

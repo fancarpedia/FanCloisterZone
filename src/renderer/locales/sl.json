@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Filtriraj teste po imenu",
     "game-created-in-development-mode": "Igra v načinu razvoja",
     "known-disagreement": "Znano neujemanje pogona: pogon tu še ne upošteva pravila",
+    "mark-current-tile-as-last": "Označi trenutno ploščico kot zadnjo",
     "meeples": "Meepli",
     "mode": "Način",
     "no-placed-tiles": "Položena ni bila še nobena ploščica",

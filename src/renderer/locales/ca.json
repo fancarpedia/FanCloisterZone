@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Filtra les proves pel nom",
     "game-created-in-development-mode": "Joc en mode de desenvolupament",
     "known-disagreement": "Desacord conegut del motor: el motor encara no segueix aquesta regla aquí",
+    "mark-current-tile-as-last": "Marcar la peça actual com a última peça",
     "meeples": "Seguidors",
     "mode": "Mode",
     "no-placed-tiles": "Encara no s'ha col·locat cap peça",

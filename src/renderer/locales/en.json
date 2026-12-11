@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27",
+  "@version": "0.15.28",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Filter tests by name",
     "game-created-in-development-mode": "Game in Development mode",
     "known-disagreement": "Known engine disagreement: the engine does not follow the rule here yet",
+    "mark-current-tile-as-last": "Mark Current Tile as Last Tile",
     "meeples": "Meeples",
     "mode": "Mode",
     "no-placed-tiles": "No tile has been placed yet",

@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Tests nach Namen filtern",
     "game-created-in-development-mode": "Spiel in Entwicklungs-Modus",
     "known-disagreement": "Bekannte Abweichung der Engine: Die Engine folgt hier der Regel noch nicht",
+    "mark-current-tile-as-last": "Aktuelles Plättchen als letztes Plättchen markieren",
     "meeples": "Meeple",
     "mode": "Modus",
     "no-placed-tiles": "Es wurde noch kein Plättchen gelegt",

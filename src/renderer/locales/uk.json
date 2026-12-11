@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Фільтр тестів за назвою",
     "game-created-in-development-mode": "Гра в режимі розробки",
     "known-disagreement": "Відома розбіжність рушія: рушій тут ще не дотримується правила",
+    "mark-current-tile-as-last": "Позначити поточну плитку як останню",
     "meeples": "Підданці",
     "mode": "Режим",
     "no-placed-tiles": "Ще не викладено жодного тайла",

@@ -654,6 +654,11 @@
     "value": "Відома розбіжність рушія: рушій тут ще не дотримується правила",
     "source": "manual"
   },
+  "dev.mark-current-tile-as-last": {
+    "en": "Mark Current Tile as Last Tile",
+    "value": "Позначити поточну плитку як останню",
+    "source": "ai-claude"
+  },
   "dev.meeples": {
     "en": "Meeples",
     "value": "Підданці",

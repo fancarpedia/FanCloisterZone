@@ -219,6 +219,11 @@
     "value": "Известное расхождение движка: движок пока не следует здесь правилу",
     "source": "manual"
   },
+  "dev.mark-current-tile-as-last": {
+    "en": "Mark Current Tile as Last Tile",
+    "value": "Сделать текущий тайл последним",
+    "source": "ai-claude"
+  },
   "dev.no-placed-tiles": {
     "en": "No tile has been placed yet",
     "value": "Ещё не выложено ни одного тайла",

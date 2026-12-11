@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Filtrovať testy podľa názvu",
     "game-created-in-development-mode": "Hra je v Development móde",
     "known-disagreement": "Známy nesúlad enginu: engine sa tu zatiaľ neriadi pravidlom",
+    "mark-current-tile-as-last": "Označiť aktuálnu kartičku ako poslednú",
     "meeples": "Figúrky",
     "mode": "Mód",
     "no-placed-tiles": "Zatiaľ nebola položená žiadna kartička",

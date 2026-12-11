@@ -16,7 +16,7 @@ import Location from '@/models/Location'
 import { randomId } from '@/utils/random'
 import { getAppVersion } from '@/utils/version'
 import { isSameFeature, generateSaveContent } from '@/utils/gameUtils'
-import { orderWithNextTile, orderWithoutQueued } from '@/utils/draw-order'
+import { orderWithNextTile, orderWithoutQueued, orderEndingNow } from '@/utils/draw-order'
 import { verifyScenario, describeActionItem, rejectionText, describePrisoners, describeMeeplePointers } from '@/utils/testing'
 import { ransomStatusOf, capturedOf } from '@/utils/ransom'
 import { getDefaultRules } from '@/models/rules'
@@ -867,13 +867,19 @@ export const actions = {
     return dispatch('reopenWithDrawOrder', orderWithNextTile(drawOrder, state.history, state.action, tileId))
   },
 
+  // Dev "Mark Current Tile as Last Tile": the game reopens as it stands with a draw order ending
+  // after the tile on turn now (the #END sentinel), so the game ends with this turn
+  endWithCurrentTile ({ state, dispatch }) {
+    return dispatch('reopenWithDrawOrder', orderEndingNow(state.history, state.action))
+  },
+
   // Dev: the predefined order box's "x": the queued tile at `index` taken out of the order
   removeQueuedTile ({ state, dispatch }, index) {
     const { drawOrder } = state.gameAnnotations
     return dispatch('reopenWithDrawOrder', orderWithoutQueued(drawOrder, state.history, state.action, index))
   },
 
-  async savescenario ({ state, commit, dispatch }, { endGame = false } = {}) {
+  async savescenario ({ state, commit, dispatch }) {
     return new Promise(async (resolve, reject) => { /* eslint no-async-promise-executor: 0 */
       let { filePath } = await ipcRenderer.invoke('dialog.showSaveDialog', {
         title: $nuxt.$t('file.save-test-runner-scenario'),
@@ -917,7 +923,6 @@ export const actions = {
           }
           for (const p of gameState.players) {
             content.test.assertions.push(`${playerNameBySlot[p.slot]} has ${p.points} point${p.points !== 1 ? "s" : ""}.`)
-			if (!endGame) {
               if (p.tokens.KING) {
                 content.test.assertions.push(`${playerNameBySlot[p.slot]} has KING token with size ${p.tokens.KING.size}.`)
               }
@@ -936,12 +941,8 @@ export const actions = {
               if (Array.isArray(p.captured)) {
                 content.test.assertions.push(`${playerNameBySlot[p.slot]} holds prisoners: ${describePrisoners(p.captured)}`)
               }
-			}
           }
-		  let gamePhase = gameState.phase
-		  if (endGame) {
-			gamePhase = 'GameOverPhase'
-		  }
+          const gamePhase = gameState.phase
           content.test.assertions.push(`Phase is ${gamePhase}`)
           // moves the engine refused are part of the scenario: record them, so the strict Test
           // Runner expects exactly these refusals on a replay
@@ -950,14 +951,14 @@ export const actions = {
           }
           // the game is over → nobody is on turn any more (the engine's leftover turnPlayer is
           // meaningless), so no turn-player assertion
-          const gameOver = endGame || gamePhase === 'GameOverPhase'
+          const gameOver = gamePhase === 'GameOverPhase'
           if (!gameOver && gameState.turnPlayer != null && content.players[gameState.turnPlayer]) {
             content.test.assertions.push(`Turn player is ${content.players[gameState.turnPlayer].name}`)
           }
-          if (!endGame && !!gameState.action && gameState.action.player != null && content.players[gameState.action.player]) {
+          if (!!gameState.action && gameState.action.player != null && content.players[gameState.action.player]) {
             content.test.assertions.push(`Active player is ${content.players[gameState.action.player].name}`)
           }
-          if (!endGame && !!gameState.action) {
+          if (gameState.action) {
             content.test.assertions.push(`Player ${gameState.action.canPass ? 'can' : 'can\'t'} pass`)
             // One exhaustive assertion for everything on offer, so a replay also fails when an
             // action is present that should NOT be (see AvailableActionsAssert). The per-action
@@ -1029,20 +1030,8 @@ export const actions = {
           	  }
           	}
           }
-		  if (!endGame) {
-            content.test.assertions.push(`Undo ${gameState.undo.allowed ? 'is' : 'is not'} allowed`)
-		  }
+          content.test.assertions.push(`Undo ${gameState.undo.allowed ? 'is' : 'is not'} allowed`)
           content.gameId = '1'
-		  if (endGame) {
-			if (!content.gameAnnotations) {
-				content.gameAnnotations = {}
-			}
-			let endTurn = gameState.history.length;
-			if (endTurn>0) {
-				endTurn--;
-			}
-			content.gameAnnotations.endTurn = endTurn
-		  }
           fs.writeFile(filePath, JSON.stringify(content, null, 2), err => {
             if (err) {
               reject(err)

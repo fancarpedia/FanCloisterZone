@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Filtrar pruebas por nombre",
     "game-created-in-development-mode": "Partida en modo Desarrollo",
     "known-disagreement": "Desacuerdo conocido del motor: el motor todavía no sigue la regla aquí",
+    "mark-current-tile-as-last": "Marcar la loseta actual como última loseta",
     "meeples": "Seguidores",
     "mode": "Modo",
     "no-placed-tiles": "Todavía no se ha colocado ninguna loseta",

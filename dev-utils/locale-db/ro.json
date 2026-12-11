@@ -139,6 +139,11 @@
     "value": "Filtrează testele după nume",
     "source": "manual"
   },
+  "dev.mark-current-tile-as-last": {
+    "en": "Mark Current Tile as Last Tile",
+    "value": "Marchează cartonașul curent ca ultimul cartonaș",
+    "source": "ai-claude"
+  },
   "dev.pick-next-tile": {
     "en": "Pick Next Tile",
     "value": "Alege următorul cartonaș",

@@ -219,6 +219,11 @@
     "value": "Znano neujemanje pogona: pogon tu še ne upošteva pravila",
     "source": "manual"
   },
+  "dev.mark-current-tile-as-last": {
+    "en": "Mark Current Tile as Last Tile",
+    "value": "Označi trenutno ploščico kot zadnjo",
+    "source": "ai-claude"
+  },
   "dev.no-placed-tiles": {
     "en": "No tile has been placed yet",
     "value": "Položena ni bila še nobena ploščica",

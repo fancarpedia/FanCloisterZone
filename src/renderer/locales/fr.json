@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Filtrer les tests par nom",
     "game-created-in-development-mode": "Partie en mode développement",
     "known-disagreement": "Désaccord connu du moteur : le moteur ne suit pas encore la règle ici",
+    "mark-current-tile-as-last": "Marquer la tuile actuelle comme dernière tuile",
     "meeples": "Meeples",
     "mode": "Mode",
     "no-placed-tiles": "Aucune tuile n'a encore été posée",

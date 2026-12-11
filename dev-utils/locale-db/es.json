@@ -219,6 +219,11 @@
     "value": "Desacuerdo conocido del motor: el motor todavía no sigue la regla aquí",
     "source": "manual"
   },
+  "dev.mark-current-tile-as-last": {
+    "en": "Mark Current Tile as Last Tile",
+    "value": "Marcar la loseta actual como última loseta",
+    "source": "ai-claude"
+  },
   "dev.no-placed-tiles": {
     "en": "No tile has been placed yet",
     "value": "Todavía no se ha colocado ninguna loseta",

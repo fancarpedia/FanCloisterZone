@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Filtrează testele după nume",
     "game-created-in-development-mode": "Partidă în modul de dezvoltare",
     "known-disagreement": "Dezacord cunoscut de-al motorului: motorul nu urmează regula de aici încă",
+    "mark-current-tile-as-last": "Marchează cartonașul curent ca ultimul cartonaș",
     "meeples": "Meepleși",
     "mode": "Mod",
     "no-placed-tiles": "Nu a fost plasat încă niciun cartonaș",
@@ -848,9 +849,9 @@
       "siege-disabled": "Nu există niciun cartonaș cu asediu în joc.",
       "starting-tiles-configuration": "Configurația cartonașului/cartonașelor de pornire",
       "starting-tiles-different-configuration": "Unele extensii oferă configurații de pornire alternative.",
-      "starting-tiles-spring": "Izvorul râului",
-      "starting-tiles-turn-spring": "Rotește sau mută izvorul",
-      "starting-tiles-turn-wind-rose": "Rotește sau mută roza vânturilor",
+      "starting-tiles-spring": "Izvor de râu",
+      "starting-tiles-turn-spring": "Întoarce sau mută izvorul",
+      "starting-tiles-turn-wind-rose": "Întoarce sau mută roza vântului",
       "vineyard-description": "Puncte adiționale pentru mănăstire învecinată.",
       "vineyard-disabled": "Nu există niciun cartonaș cu vie în joc.",
       "watchtower-description": "Un meeple pe un cartonaș cu turn de veghe încasează un bonus atunci când teritoriul său este evaluat: puncte pentru fiecare lucru care se potrivește (blazon, mănăstire, oraș, drum sau meeple) de pe cartonașele din jurul turnului de veghe.",
@@ -881,7 +882,7 @@
       "supply-tiles": "În rezerva jucătorilor, nu în teancul de tragere",
       "custom-pack-move": 1
     },
-    "tiles-available-only-with-plural": "Niciun cartonaș nu este disponibil doar cu {expansions} | {count} cartonaș este disponibil doar cu {expansions} | {count} cartonașe sunt disponibile doar cu {expansions} | {count} de cartonașe sunt disponibile doar cu {expansions}",
+    "tiles-available-only-with-plural": "Niciun cartonaș nu este disponibil numai cu {expansions} | {count} cartonaș este disponibil numai cu {expansions} | {count} cartonașe sunt disponibile numai cu {expansions}",
     "timer": {
       "at-game-start-set-timer-to": "La începutul jocului, setează cronometrul la",
       "disable-limits": "dezactivează limitele",

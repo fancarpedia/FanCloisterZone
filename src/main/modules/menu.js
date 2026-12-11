@@ -38,7 +38,7 @@ const DEFAULT_ENABLED = {
   'game-setup': false,
   'dump-server': false,
   'save-for-test-runner': false,
-  'save-for-test-runner-end-game': false,
+  'dev-last-tile': false,
   'dev-step-back': false,
   'dev-step-back-tile': false,
   'dev-pick-next-tile': false
@@ -204,7 +204,10 @@ async function createMenu(win, messages) {
         { type: 'separator' },
         { id: 'test-runner', label: $t('dev.test-runner') || 'Test Runner', click() { targetWin().webContents.send('menu.test-runner') } },
         { id: 'save-for-test-runner', label: $t('dev.save-test-scenario') || 'Save Test Scenario', click() { targetWin().webContents.send('menu.save-for-test-runner') } },
-		{ id: 'save-for-test-runner-end-game', label: $t('dev.save-test-scenario-end-game') || 'Save Test Scenario End Game', click() { targetWin().webContents.send('menu.save-for-test-runner-end-game') } },
+        { type: 'separator' },
+        // the tile on turn now is the game's last: the game reopens as it stands with a predefined
+        // draw order ending after it, so the game ends with this turn
+        { id: 'dev-last-tile', label: $t('dev.mark-current-tile-as-last') || 'Mark Current Tile as Last Tile', click() { targetWin().webContents.send('menu.dev-last-tile') } },
         // drop the last message from the game history and reload the game from that shorter history
         { id: 'dev-step-back', label: $t('dev.step-back-in-save') || 'Step Back in Save', click() { targetWin().webContents.send('menu.dev-step-back') } },
         // pick a placed tile in the action panel; the game is reloaded with that placement as its last move

@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.27-ai",
+  "@version": "0.15.28-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -153,6 +153,7 @@
     "filter-tests-by-name": "Tests filteren op naam",
     "game-created-in-development-mode": "Spel in ontwikkelstand",
     "known-disagreement": "Bekende afwijking van de engine: de engine volgt de regel hier nog niet",
+    "mark-current-tile-as-last": "Huidige tegel als laatste tegel markeren",
     "meeples": "Meeples",
     "mode": "Modus",
     "no-placed-tiles": "Er is nog geen tegel gelegd",

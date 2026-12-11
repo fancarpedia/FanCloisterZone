@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { drawnTiles, pendingTile, queuedTiles, orderWithNextTile, orderWithoutQueued } from './draw-order'
+import { drawnTiles, pendingTile, queuedTiles, orderWithNextTile, orderWithoutQueued, orderEndingNow } from './draw-order'
 
 const history = [
   { events: [{ type: 'tile-placed', tile: 'BA/RCr' }, { type: 'meeple-deployed' }] },
@@ -44,5 +44,11 @@ describe('dev draw order', () => {
     const order = ['BA/RCr', 'BA/C', 'BA/R', 'X', 'Y', 'Z', '#END']
     expect(orderWithoutQueued(order, history, waiting('X'), 1)).toEqual(['BA/RCr', 'BA/C', 'BA/R', 'X', 'Y', '#END'])
     expect(orderWithoutQueued(order, history, waiting('X'), 2)).toEqual(['BA/RCr', 'BA/C', 'BA/R', 'X', 'Y', 'Z', '#END'])
+  })
+
+  it('end now: drawn so far, the waiting tile, then the end mark', () => {
+    expect(orderEndingNow(history, waiting('X'))).toEqual(['BA/RCr', 'BA/C', 'BA/R', 'X', '#END'])
+    // the tile is already placed (meeple step): it is in the history, so the end follows it
+    expect(orderEndingNow(history, { items: [{ type: 'Meeple' }] })).toEqual(['BA/RCr', 'BA/C', 'BA/R', '#END'])
   })
 })
