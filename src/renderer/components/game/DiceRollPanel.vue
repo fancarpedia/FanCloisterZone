@@ -23,6 +23,7 @@ import Dice from '@/components/game/tokens/Dice'
 import TokenImage from '@/components/game/TokenImage'
 
 const TITLE_MAPPING = {
+  'flier-roll': 'game.action.flier-roll',
   'gamblers-luck-dice': 'game.action.gamblers-luck-outcome',
   'meteorite-impact': 'game.action.meteorite-impact'
 }
@@ -48,6 +49,8 @@ export default {
     subtitle () {
       const action = this.expr.action.split('.')
       switch (action[0]) {
+        // the Flying Machines: how far the follower flies
+        case 'flier-roll': return this.$tc('game.action.flier-roll-distance-plural', this.expr.value, { count: this.expr.value })
         case 'meteorite-impact': return this.$t('game-setup.variant.meteorite-impact.'+action[1])
         case 'gamblers-luck-dice': return ''
       }

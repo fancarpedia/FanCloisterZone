@@ -14,7 +14,7 @@
 import { mapGetters } from 'vuex'
 
 import TokenImage from '@/components/game/TokenImage'
-import { awardInvolvedPlaces, barnAwardLayers, placesAsThen, previousHolder } from '@/utils/award-holder'
+import { awardInvolvedPlaces, awardPanel, barnAwardLayers, placesAsThen } from '@/utils/award-holder'
 
 export default {
   components: {
@@ -34,6 +34,11 @@ export default {
   },
 
   methods: {
+    awardPanel () {
+      const { history, players } = this.$store.state.game
+      return awardPanel(this.ev, { history, players, featureOn: this.featureOn, t: (...a) => this.$t(...a), tc: (...a) => this.$tc(...a) })
+    },
+
     onMouseEnter () {
       // Olomouc Curd Cheese: the action panel tells who got it (the owner of the follower it drove
       // out); the lit tile below is where that follower stood
@@ -73,52 +78,15 @@ export default {
       }
       // King / Robber Baron: who got it, for which feature (the biggest city / longest road completed
       // so far, its size) and from whom it was taken
+      // (the panel shared with the token in the supply: utils/award-holder awardPanel)
       if (this.ev.token === 'KING' || this.ev.token === 'ROBBER') {
-        const feature = this.ev.feature ? this.featureOn(this.ev.feature) : null
-        const tiles = feature ? new Set(feature.places.map(p => `${p[0]},${p[1]}`)).size : 0
-        const lines = []
-        if (tiles) {
-          const key = this.ev.token === 'KING' ? 'game.placement.king-for-city-plural' : 'game.placement.robber-for-road-plural'
-          lines.push(this.$tc(key, tiles, { count: tiles }))
-        }
-        const previous = previousHolder(this.$store.state.game.history, this.ev)
-        if (previous !== null && previous !== this.ev.player) {
-          const p = (this.$store.state.game.players || [])[previous]
-          if (p) lines.push(this.$t('game.placement.taken-from', { player: p.name }))
-        }
-        this.$store.commit('board/placementPanel', {
-          kind: 'received',
-          token: this.ev.token,
-          player: this.ev.player,
-          byPlayer: true,
-          byKey: 'game.placement.received-by',
-          ...(lines.length ? { noteText: lines.join(' · ') } : {})
-        })
+        this.$store.commit('board/placementPanel', this.awardPanel())
       }
       // Cleric and Serf: who got it, what it was won with (cloisters scored, the farmers a barn
-      // removed, the farm size; 0 for the Serf's first farmer), and from whom the Cleric / Serf tile
+      // removed, the completed cities of the farm established), and from whom the Cleric / Serf tile
       // was taken (a cloister token comes from the supply, from the tiles lit below)
       if (['CLERIC', 'SERF', 'CLOISTER_TOKEN'].includes(this.ev.token)) {
-        const lines = []
-        const wonWith = this.ev.wonWith
-        if (this.ev.token === 'CLERIC' && wonWith) {
-          lines.push(this.$tc('game.placement.cleric-for-cloisters-plural', wonWith, { count: wonWith }))
-        } else if (this.ev.token === 'SERF' && wonWith != null) {
-          if (this.ev.barn) lines.push(this.$tc('game.placement.serf-for-barn-plural', wonWith, { count: wonWith }))
-          else if (wonWith === 0) lines.push(this.$t('game.placement.serf-first-farmer'))
-          else lines.push(this.$tc('game.placement.serf-for-farm-plural', wonWith, { count: wonWith }))
-        }
-        const previous = this.ev.token === 'CLOISTER_TOKEN' ? null : previousHolder(this.$store.state.game.history, this.ev)
-        const p = previous !== null && previous !== this.ev.player ? (this.$store.state.game.players || [])[previous] : null
-        if (p) lines.push(this.$t('game.placement.taken-from', { player: p.name }))
-        this.$store.commit('board/placementPanel', {
-          kind: 'received',
-          token: this.ev.token,
-          player: this.ev.player,
-          byPlayer: true,
-          byKey: 'game.placement.received-by',
-          ...(lines.length ? { noteText: lines.join(' · ') } : {})
-        })
+        this.$store.commit('board/placementPanel', this.awardPanel())
         // the Serf won by a barn: the barn and the farmers it removed
         const layers = barnAwardLayers(this.ev)
         if (layers.length) {

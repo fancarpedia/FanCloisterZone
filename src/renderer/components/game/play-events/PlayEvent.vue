@@ -108,7 +108,8 @@ export default {
       // (a dragon move / a meeple it ate show the whole flight: its path and everything it ate)
       // (a bazaar tile tells whether it was the last one, handed out without an auction)
       // (a City of Carcassonne deployment draws the meeples of the scores that allowed it)
-      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, DragonBlockedEvent, MeepleReturnedEvent, TileAuctionedEvent, MeepleDeployedEvent].includes(this.component)
+      // (a co-op loss shows the tile placed in the turn that lost it)
+      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, DragonBlockedEvent, MeepleReturnedEvent, TileAuctionedEvent, MeepleDeployedEvent, CoopGameLostEvent].includes(this.component)
         ? { siblings: this.siblings }
         : {}
     }

@@ -53,6 +53,43 @@ export const latestAward = (history, player, token) => {
   return last
 }
 
+// The action panel of an award (King, Robber Baron, Cleric, Serf, cloister token): who got it, what
+// it was won with and from whom it was taken — the same in History and on the token in the supply.
+// `ctx`: { history, players, featureOn, t, tc } (t / tc: the component's $t / $tc).
+export const awardPanel = (ev, { history, players, featureOn, t, tc }) => {
+  const lines = []
+  const wonWith = ev.wonWith
+  // King / Robber Baron: the biggest city / longest road completed so far, its size in tiles
+  if (ev.token === 'KING' || ev.token === 'ROBBER') {
+    const feature = ev.feature ? featureOn(ev.feature) : null
+    const tiles = feature ? new Set(feature.places.map(p => `${p[0]},${p[1]}`)).size : 0
+    if (tiles) {
+      const key = ev.token === 'KING' ? 'game.placement.king-for-city-plural' : 'game.placement.robber-for-road-plural'
+      lines.push(tc(key, tiles, { count: tiles }))
+    }
+  }
+  // Cleric: cloisters scored; Serf: the farmers a barn removed, or the completed cities of the farm
+  // established
+  if (ev.token === 'CLERIC' && wonWith) {
+    lines.push(tc('game.placement.cleric-for-cloisters-plural', wonWith, { count: wonWith }))
+  } else if (ev.token === 'SERF' && wonWith != null) {
+    if (ev.barn) lines.push(tc('game.placement.serf-for-barn-plural', wonWith, { count: wonWith }))
+    else lines.push(tc('game.placement.serf-for-farm-plural', wonWith, { count: wonWith }))
+  }
+  // (a cloister token comes from the supply, not from another player)
+  const previous = ev.token === 'CLOISTER_TOKEN' ? null : previousHolder(history, ev)
+  const p = previous !== null && previous !== ev.player ? (players || [])[previous] : null
+  if (p) lines.push(t('game.placement.taken-from', { player: p.name }))
+  return {
+    kind: 'received',
+    token: ev.token,
+    player: ev.player,
+    byPlayer: true,
+    byKey: 'game.placement.received-by',
+    ...(lines.length ? { noteText: lines.join(' · ') } : {})
+  }
+}
+
 // A Serf won by a barn, on the board: the barn pointed at, and the farmers its placement removed
 // drawn back where they stood (they have left the board) — they are what was counted, so they are
 // ringed as involved; the barn is only lit.

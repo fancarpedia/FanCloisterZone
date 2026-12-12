@@ -146,7 +146,7 @@ import PlayerClock from '@/components/game/PlayerClock'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 
 import { FOLLOWER_ORDERING, TOKEN_ORDERING } from '@/constants/ordering'
-import { barnAwardLayers, cloisterTokenPositions, latestAward, placesAsThen, placesOfFeatures } from '@/utils/award-holder'
+import { AWARD_TOKENS, awardPanel, barnAwardLayers, cloisterTokenPositions, latestAward, placesAsThen, placesOfFeatures } from '@/utils/award-holder'
 import { flightKey, landedCount } from '@/utils/award-flight'
 
 export default {
@@ -267,6 +267,14 @@ export default {
     },
     
     onMouseEnterToken (token, fp) {
+      // the panel: who got it, what it was won with, from whom (as its History entry says)
+      const award = AWARD_TOKENS.includes(token) && latestAward(this.$store.state.game.history, this.index, token)
+      if (award) {
+        const { history, players } = this.$store.state.game
+        this.$store.commit('board/placementPanel', awardPanel(award, {
+          history, players, featureOn: this.$store.getters['game/featureOn'], t: (...a) => this.$t(...a), tc: (...a) => this.$tc(...a)
+        }))
+      }
       let emphasis
       let involved = []
       // the feature as it was then (the Serf's farm as established), instead of as it is now
@@ -330,6 +338,7 @@ export default {
     },
 
     onMouseLeaveToken (token) {
+      if (AWARD_TOKENS.includes(token)) this.$store.commit('board/placementPanel', null)
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
       if (token === 'SERF') this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
     }

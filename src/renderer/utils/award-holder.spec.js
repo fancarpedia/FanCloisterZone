@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { awardInvolvedPlaces, awardSnapshot, barnAwardLayers, placesAsThen, cloisterTokenPositions, latestAward, newAwards, previousHolder } from './award-holder'
+import { awardInvolvedPlaces, awardPanel, awardSnapshot, barnAwardLayers, placesAsThen, cloisterTokenPositions, latestAward, newAwards, previousHolder } from './award-holder'
 
 describe('previousHolder (King / Robber Baron)', () => {
   const k0 = { type: 'token-received', token: 'KING', player: 0 }
@@ -120,5 +120,35 @@ describe('a farm as it was established', () => {
       { tile: { position: [1, 0] }, feature: 'Field', location: 'SL' }
     ])
     expect(placesAsThen(null, 'Field', tileOn)).toEqual([])
+  })
+})
+
+describe('awardPanel (History entry and supply token alike)', () => {
+  const t = (k, p) => `${k}${p ? ':' + JSON.stringify(p) : ''}`
+  const tc = (k, n) => `${k}#${n}`
+  const players = [{ name: 'Alice' }, { name: 'Bob' }]
+
+  it('says what the Serf was won with, and from whom it was taken', () => {
+    const first = { type: 'token-received', token: 'SERF', player: 0, wonWith: 1 }
+    const taken = { type: 'token-received', token: 'SERF', player: 1, wonWith: 3 }
+    const history = [{ events: [first] }, { events: [taken] }]
+    const ctx = { history, players, featureOn: () => null, t, tc }
+    expect(awardPanel(first, ctx)).toEqual({
+      kind: 'received', token: 'SERF', player: 0, byPlayer: true, byKey: 'game.placement.received-by',
+      noteText: 'game.placement.serf-for-farm-plural#1'
+    })
+    expect(awardPanel(taken, ctx).noteText).toBe('game.placement.serf-for-farm-plural#3 · game.placement.taken-from:{"player":"Alice"}')
+  })
+
+  it('a barn Serf counts the farmers removed; a cloister token is from no one', () => {
+    const ctx = { history: [], players, featureOn: () => null, t, tc }
+    expect(awardPanel({ token: 'SERF', player: 0, wonWith: 2, barn: {} }, ctx).noteText).toBe('game.placement.serf-for-barn-plural#2')
+    expect(awardPanel({ token: 'CLOISTER_TOKEN', player: 1 }, ctx).noteText).toBeUndefined()
+  })
+
+  it('the King counts the tiles of the city it was won for', () => {
+    const city = { places: [[0, 0, 'N'], [0, 0, 'S'], [1, 0, 'W']] }
+    const ctx = { history: [], players, featureOn: () => city, t, tc }
+    expect(awardPanel({ token: 'KING', player: 0, feature: {} }, ctx).noteText).toBe('game.placement.king-for-city-plural#2')
   })
 })

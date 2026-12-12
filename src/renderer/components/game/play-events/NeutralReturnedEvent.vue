@@ -34,12 +34,19 @@ export default {
   methods: {
     onMouseEnter () {
       const { from } = this.ev
-      console.log(3,from)		
       if (!from) {
         return
       }
-      console.log(2,this.ev)		
       this.$store.commit('board/returnedMeeplePanel', this.ev)
+      // the figure has left: drawn back where it stood (docs/HIGHLIGHTING.md, rules 4 and 9)
+      // (as NeutralMovedEvent draws where a figure came from: the same symbol and spot rules)
+      const ptr = Array.isArray(from) ? (from.length === 2 ? from : null) : ((from.featurePointer || from).position ? (from.featurePointer || from) : null)
+      if (ptr) {
+        this.$store.dispatch('board/showLayer', {
+          layer: 'NeutralFigureGhostLayer',
+          props: { ghosts: [{ figure: this.figure === 'bigtop' ? 'big-top' : this.figure, ptr, nextToMeeple: !!from.meepleId }] }
+        })
+      }
 
       let fp = null
       if (from.featurePointer) {
@@ -74,6 +81,7 @@ export default {
     onMouseLeave () {
       this.$store.commit('board/returnedMeeplePanel', null)
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
+      this.$store.dispatch('board/hideLayerDebounced', { layer: 'NeutralFigureGhostLayer' })
     }
   }
 }

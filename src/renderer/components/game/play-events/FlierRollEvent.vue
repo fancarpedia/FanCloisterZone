@@ -22,6 +22,8 @@ export default {
 
   methods: {
     onMouseEnter () {
+      // the panel: the die as rolled, and how far the follower flies (DiceRollPanel)
+      this.$store.commit('board/diceRollPanel', { type: 'flier', value: this.ev.distance, action: 'flier-roll' })
       this.$store.dispatch('board/showLayer', {
         layer: 'EmphasizeLayer',
         props: {
@@ -34,6 +36,7 @@ export default {
     },
 
     onMouseLeave () {
+      this.$store.commit('board/diceRollPanel', null)
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
     }
   }
