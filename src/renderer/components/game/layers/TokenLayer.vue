@@ -162,14 +162,22 @@ import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
 const TOKEN_BACK_SRC = require('~/assets/figures/royal_privilege.png')
-// a revealed Royal Privilege: it grows from its tile to half the window, turns over (the back folds
+// a revealed Royal Privilege: it grows from its tile to a third of the window (REVEAL_SIZE), turns over (the back folds
 // to an edge, the face unfolds from it), is shown, then shoots back down onto its tile
+// the shown token's side, as a share of the window's smaller side: small enough to leave the
+// highlighted area on the board in view
+const REVEAL_SIZE = 0.33
 const GROW_MS = 650
 const FOLD_MS = 280
-const SHOWN_MS = 3000
+const SHOWN_MS = 1000
 const RETURN_MS = 380
+// the area and the followers it counted, highlighted on the board from the dive on: through the
+// dive and this long after the landing
+const HIGHLIGHT_AFTER_LANDING_MS = 2000
 // how long its face then stays on the tile (the fade is the last part of it)
 const LANDED_MS = 1500
+// a token just laid: how long the cells and followers its placement scored stay highlighted
+const PLACED_HIGHLIGHT_MS = 2000
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
@@ -183,39 +191,6 @@ export default {
   data () {
     // revealing: the tokens revealed just now, until LANDED_MS after their flight
     return { TOKENS_SVG, revealing: [] }
-  },
-
-  created () {
-    // reveals fly one after another; the overlays still in flight, removed if the board goes
-    this.revealQueue = Promise.resolve()
-    this.revealOverlays = []
-  },
-
-  beforeDestroy () {
-    for (const o of this.revealOverlays) this.removeOverlay(o)
-  },
-
-  watch: {
-    // A reveal appends to the revealed list. Only a growing list that existed before counts: a game
-    // loaded or replayed sets the whole list at once and shows nothing.
-    'tokens.ROYAL_PRIVILEGE_REVEALED' (now, before) {
-      if (!Array.isArray(before) || !Array.isArray(now) || now.length <= before.length) return
-      for (const r of now.slice(before.length)) {
-        // turned over sideways or end over end, at random: a token picked up and flipped by hand
-        const axis = Math.random() < 0.5 ? 'horizontal' : 'vertical'
-        const shown = { ...r, axis, landed: false, key: r.position.join(',') + '@' + Date.now() }
-        this.revealing.push(shown)
-        this.revealQueue = this.revealQueue
-          .then(() => this.revealOnScreen(shown))
-          .catch(() => {})
-          .then(() => {
-            shown.landed = true
-            setTimeout(() => {
-              this.revealing = this.revealing.filter(x => x !== shown)
-            }, LANDED_MS)
-          })
-      }
-    }
   },
 
   computed: {
@@ -241,10 +216,54 @@ export default {
     }
   },
 
+  watch: {
+    // A token just laid (the list grows by one): the cells and followers its placement scored are
+    // highlighted for PLACED_HIGHLIGHT_MS. A game loaded or replayed sets the list at once and
+    // shows nothing, as for a reveal.
+    'tokens.ROYAL_PRIVILEGE' (now, before) {
+      if (!Array.isArray(before) || !Array.isArray(now) || now.length <= before.length) return
+      const isNew = p => !before.some(b => b[0] === p[0] && b[1] === p[1])
+      for (const position of now.filter(isNew)) this.highlightPlaced(position)
+    },
+
+    // A reveal appends to the revealed list. Only a growing list that existed before counts: a game
+    // loaded or replayed sets the whole list at once and shows nothing.
+    'tokens.ROYAL_PRIVILEGE_REVEALED' (now, before) {
+      if (!Array.isArray(before) || !Array.isArray(now) || now.length <= before.length) return
+      for (const r of now.slice(before.length)) {
+        // turned over sideways or end over end, at random: a token picked up and flipped by hand
+        const axis = Math.random() < 0.5 ? 'horizontal' : 'vertical'
+        const shown = { ...r, axis, landed: false, key: r.position.join(',') + '@' + Date.now() }
+        this.revealing.push(shown)
+        this.revealQueue = this.revealQueue
+          .then(() => this.revealOnScreen(shown))
+          .catch(() => {})
+          .then(() => {
+            shown.landed = true
+            setTimeout(() => {
+              this.revealing = this.revealing.filter(x => x !== shown)
+            }, LANDED_MS)
+          })
+      }
+    }
+  },
+
+  created () {
+    // reveals fly one after another; the overlays still in flight, removed if the board goes
+    this.revealQueue = Promise.resolve()
+    this.revealOverlays = []
+  },
+
+  beforeDestroy () {
+    // a reveal still in flight: its token and its highlight on the board go with it
+    if (this.revealOverlays.length) this.hideHighlight()
+    for (const o of this.revealOverlays) this.removeOverlay(o)
+  },
+
   methods: {
     /**
      * The flight of a revealed token, in an HTML overlay over the window (the board is an svg, and
-     * the flight leaves it): from its tile up to a square of half the window's smaller side in the
+     * the flight leaves it): from its tile up to a square of REVEAL_SIZE of the window's smaller side in the
      * middle, a turn over around the horizontal or vertical axis (shown.axis), SHOWN_MS to look at
      * it, and a fast dive back onto the tile. Resolves once it has landed; skipped when motion is
      * reduced or the tile is not on screen.
@@ -264,7 +283,7 @@ export default {
       const start = tileBox()
       if (!start || start.side <= 0) return
 
-      const size = Math.round(Math.min(window.innerWidth, window.innerHeight) / 2)
+      const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * REVEAL_SIZE)
       const deg = this.boardRotation || 0
       const overlay = this.createOverlay(shown, size, deg)
       const atTile = box => `translate(${box.x - window.innerWidth / 2}px, ${box.y - window.innerHeight / 2}px) scale(${box.side / size})`
@@ -291,6 +310,14 @@ export default {
       await sleep(SHOWN_MS)
       if (this._isDestroyed) return
 
+      // from the dive on: its area on the board, as a hovered history score shows it, and the
+      // followers it counted swelling
+      const highlight = this.showHighlight({
+        kind: shown.type,
+        position: shown.position,
+        meeples: this.revealedMeeples(shown)
+      })
+
       // vzuuum: back down onto the tile, wherever the board has been moved to meanwhile
       const end = tileBox() || start
       await overlay.box.animate([
@@ -298,6 +325,62 @@ export default {
         { transform: atTile(end), filter: 'drop-shadow(0 0 0 rgba(255, 210, 90, 0)) blur(1.5px)' }
       ], { duration: RETURN_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
       this.removeOverlay(overlay)
+      // the highlight stays HIGHLIGHT_AFTER_LANDING_MS after the landing (the face lies on the tile)
+      setTimeout(() => this.hideHighlight(highlight), HIGHLIGHT_AFTER_LANDING_MS)
+    },
+
+    // a token just laid: what its placement scored, on the board for PLACED_HIGHLIGHT_MS (nothing
+    // when it scored nothing)
+    async highlightPlaced (position) {
+      await this.$nextTick()
+      const meeples = this.scoredMeeples('royal-privilege.placed', position)
+      if (meeples === null) return
+      const highlight = this.showHighlight({ kind: 'placed', position, meeples })
+      await sleep(PLACED_HIGHLIGHT_MS)
+      this.hideHighlight(highlight)
+    },
+
+    // a Royal Privilege score on the board (board/showRoyalPrivilege), its followers swelling;
+    // returns its id for hideHighlight
+    showHighlight ({ kind, position, meeples }) {
+      this.highlightId = (this.highlightId || 0) + 1
+      this.$store.dispatch('board/showRoyalPrivilege', { kind, position, meeples, pulse: true })
+      return this.highlightId
+    },
+
+    // the highlight gone - only the one shown last (`id`; any when none is given): a later one,
+    // already showing, keeps its time
+    hideHighlight (id = null) {
+      if (id !== null && id !== this.highlightId) return
+      for (const layer of ['EmphasizeLayer', 'EventMeeplesLayer', 'RoyalPrivilegeRangeLayer']) {
+        this.$store.dispatch('board/hideLayer', { layer })
+      }
+    },
+
+    // the followers the revealed token counted
+    revealedMeeples (shown) {
+      return this.scoredMeeples(`royal-privilege.${shown.type}`, shown.position) || []
+    },
+
+    // the followers a Royal Privilege score at `position` counted: its score entries (one per
+    // player, `name`) in the latest turns' history; null when there is no such score
+    scoredMeeples (name, position) {
+      const history = this.$store.state.game.history || []
+      const at = p => Array.isArray(p.ptr) && p.ptr[0] === position[0] && p.ptr[1] === position[1]
+      let found = false
+      const meeples = []
+      for (const turn of history.slice(-2)) {
+        for (const ev of turn.events || []) {
+          if (ev.type !== 'points') continue
+          for (const p of ev.points || []) {
+            if (p.name === name && at(p)) {
+              found = true
+              meeples.push(...(p.meeples || []))
+            }
+          }
+        }
+      }
+      return found ? meeples : null
     },
 
     // the flying token: a square in the middle of the window, the back over the face (RoyalPrivilegeFace)

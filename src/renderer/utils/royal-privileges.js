@@ -63,12 +63,15 @@ export function coveredToken (tokens, placedTiles) {
 }
 
 /**
- * The token rotation (quarter turns clockwise, board directions) that puts the token's top towards
- * `screen` (0 up, 1 right, 2 down, 3 left as seen) on a board turned `boardDegrees` clockwise.
+ * The token rotation for the axis the player chose as seen (`screen`: 0 or 2 vertical, 1 or 3
+ * horizontal) on a board turned `boardDegrees` clockwise: 0 when that is the board's vertical, 1
+ * when it is the board's horizontal (a quarter-turned board swaps them). Only the axis is chosen
+ * (owner ruling 2026-12-12): along it the token points the way its artwork is drawn (north, or
+ * east), so how the player has turned their view never changes the result.
  */
 export function screenToTokenRotation (screen, boardDegrees = 0) {
   const board = Math.round((boardDegrees || 0) / 90)
-  return ((((screen - board) % 4) + 4) % 4)
+  return ((((screen - board) % 2) + 2) % 2)
 }
 
 // how far an area's outline runs, in cells — the areas are unbounded, this is "off the board"

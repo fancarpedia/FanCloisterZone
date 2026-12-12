@@ -1,9 +1,9 @@
 <template>
   <section>
-    <!-- Royal Privileges: the tile covers a face-down token. No Confirm: the player lays the token
-         vertically (↕, as its artwork is drawn) or horizontally (↔, a quarter turn right), as seen
-         on screen — buttons or the arrow keys; that turns it over and is the confirmation. Undo
-         stays until then. -->
+    <!-- Royal Privileges: the tile covers a face-down token. No Confirm: the player chooses the
+         token's axis as seen on screen, vertical (↕) or horizontal (↔) — buttons or the arrow keys;
+         that turns it over and is the confirmation. Only the axis: along it the token points the
+         way its artwork is drawn on the board (screenToTokenRotation). Undo stays until then. -->
     <span v-if="privilegeCovered" class="text privilege">
       <img src="~/assets/figures/royal_privilege.png" height="24">
       {{ $t('game.action.royal-privilege-reveal') }}
@@ -99,8 +99,8 @@ export default {
       }
     },
 
-    // turn the token so its top points to `screen` (as seen now, the board maybe turned) — the
-    // confirmation of the tile
+    // lay the token along the axis chosen on screen (the board maybe turned): rotation 0 or 1 —
+    // the confirmation of the tile
     async turn (screen) {
       if (!this.local) return
       await this.$store.dispatch('game/apply', {

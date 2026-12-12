@@ -39,7 +39,7 @@ import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 
 import { isMeepleOffSpot } from '@/utils/meeple-spot'
 import { playerGoldSources } from '@/utils/gold-history'
-import { privilegeCells, revealedAt, ROYAL_PRIVILEGE_TYPES } from '@/utils/royal-privileges'
+import { revealedAt, ROYAL_PRIVILEGE_TYPES } from '@/utils/royal-privileges'
 
 export default {
   components: {
@@ -373,39 +373,9 @@ export default {
       return null
     },
 
+    // the token's cells, range and counted followers (board/showRoyalPrivilege, shared with the reveal)
     showPrivilege (kind, position, meeples) {
-      const { placedTiles, tokens } = this.$store.state.game
-      const tiles = placedTiles || []
-      const has = ([x, y]) => tiles.some(({ position: p }) => p[0] === x && p[1] === y)
-      let cells
-      let revealed = null
-      if (kind === 'placed') {
-        cells = privilegeCells('placed', 0, position)
-      } else {
-        revealed = revealedAt(tokens?.ROYAL_PRIVILEGE_REVEALED, position)
-        const xs = tiles.map(t => t.position[0])
-        const ys = tiles.map(t => t.position[1])
-        const bounds = tiles.length
-          ? { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) }
-          : null
-        cells = privilegeCells(kind, revealed ? revealed.rotation : 0, position, bounds)
-      }
-      this.showTiles([position, ...cells.filter(has)])
-      // the whole range, empty spots included, outlined in red as the Wagon's move range
-      this.$store.dispatch('board/showLayer', {
-        layer: 'RoyalPrivilegeRangeLayer',
-        props: {
-          cells: [position, ...cells],
-          // a revealed token: its area endless, and its face at tile size
-          area: kind === 'placed' ? null : { position, type: kind, rotation: revealed ? revealed.rotation : 0 }
-        }
-      })
-      if (meeples && meeples.length) {
-        this.$store.dispatch('board/showLayer', {
-          layer: 'EventMeeplesLayer',
-          props: { meeples: meeples.map(m => ({ ...m, involved: true })), winners: [] }
-        })
-      }
+      this.$store.dispatch('board/showRoyalPrivilege', { kind, position, meeples, littleBuildings: this.littleBuildings })
     },
 
     showTile (position) {

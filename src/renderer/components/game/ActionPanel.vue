@@ -299,7 +299,8 @@ export default {
 
     actionComponent () {
       const itemType = this.action.items.length ? this.action.items[0].type : null
-      if (itemType === 'Confirm') {
+      // a plain confirmation (COMMIT), or of a token just laid (PLACE_TOKEN_CONFIRM)
+      if (itemType === 'Confirm' || itemType === 'PlaceTokenConfirm') {
         return CommitActionPhaseAction
       }
       // Royal Privileges: a tile laid on a token waits, in the phase that laid it, for the token's

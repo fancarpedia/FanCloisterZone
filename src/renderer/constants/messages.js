@@ -21,5 +21,6 @@ export const ENGINE_MESSAGES = new Set([
   'UNDO',
   'TILE_CONFIRM',
   'SHEPHERD_CONFIRM',
+  'PLACE_TOKEN_CONFIRM',
   'ERROR'
 ])

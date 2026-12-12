@@ -105,15 +105,17 @@ describe('areaOutline', () => {
 })
 
 describe('screenToTokenRotation', () => {
-  it('is the arrow itself on an unturned board', () => {
-    expect([0, 1, 2, 3].map(d => screenToTokenRotation(d, 0))).toEqual([0, 1, 2, 3])
+  it('is the axis only: 0 vertical, 1 horizontal, on an unturned board', () => {
+    expect([0, 1, 2, 3].map(d => screenToTokenRotation(d, 0))).toEqual([0, 1, 0, 1])
   })
 
-  it('takes the board turn off, so the token points where the arrow does on screen', () => {
-    expect(screenToTokenRotation(0, 90)).toBe(3) // up on a board turned right = west on the board
-    expect(screenToTokenRotation(1, 180)).toBe(3)
-    expect(screenToTokenRotation(3, 270)).toBe(0)
-    expect(screenToTokenRotation(2, 360)).toBe(2)
+  it('a quarter-turned board swaps the axes; the view never gives 2 or 3', () => {
+    expect(screenToTokenRotation(0, 90)).toBe(1) // vertical on a board turned right = horizontal on the board
+    expect(screenToTokenRotation(1, 90)).toBe(0)
+    expect(screenToTokenRotation(0, 180)).toBe(0) // upside down: still vertical, still the artwork's way
+    expect(screenToTokenRotation(1, 180)).toBe(1)
+    expect(screenToTokenRotation(1, 270)).toBe(0)
+    expect(screenToTokenRotation(0, 360)).toBe(0)
   })
 })
 

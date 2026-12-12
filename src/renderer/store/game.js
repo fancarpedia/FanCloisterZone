@@ -1693,9 +1693,12 @@ export const actions = {
     const local = rootState.networking.sessionId === state.players[response.action?.player]?.sessionId
     const aiPlayer = state.players[response.action?.player]?.ai && rootState.networking.sessionId === state.players[response.action?.player]?.sessionId
     let autoCommit = false
+    // a token just laid has its own confirmation (PLACE_TOKEN_CONFIRM), auto-confirmed as a COMMIT is
+    let autoCommitType = 'COMMIT'
     if (local && !aiPlayer && allowAutoCommit) {
       const itemType = response.action.items.length ? response.action.items[0].type : null
-      if (itemType === 'Confirm') {
+      if (itemType === 'PlaceTokenConfirm') autoCommitType = 'PLACE_TOKEN_CONFIRM'
+      if (itemType === 'Confirm' || itemType === 'PlaceTokenConfirm') {
         let confirm = response.undo.allowed && message?.type !== 'PASS' && message?.type !== 'EXCHANGE_FOLLOWER'
         if (confirm) {
           confirm = rootState.settings['confirm.always']
@@ -1708,7 +1711,7 @@ export const actions = {
       }
     }
     if (autoCommit) {
-      dispatch('apply', { type: 'COMMIT', payload: { gameId: state.id }, force: true })
+      dispatch('apply', { type: autoCommitType, payload: { gameId: state.id }, force: true })
     } else {
       const gameFinished = state.phase !== response.phase && response.phase === 'GameOverPhase'
       commit('update', response)

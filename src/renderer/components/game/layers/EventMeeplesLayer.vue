@@ -45,31 +45,34 @@
           :stroke-width="BASE_SIZE * 0.025"
           :stroke-dasharray="BASE_SIZE * 0.05 + ' ' + BASE_SIZE * 0.04"
         />
-        <!-- counted for a score without scoring itself (watchtower / Big Top / courier): an amber ring -->
-        <circle
-          v-if="meeple.involved"
-          class="involved-ring"
-          cx="0" cy="0"
-          :r="MEEPLE_SIZE * meeple.size * 0.62"
-        />
-        <use
-          :class="{ meeple: true, 'event-meeple': true, 'rot-90': meeple.rotate90 }"
-          :x="-MEEPLE_SIZE * meeple.size / 2"
-          :y="-MEEPLE_SIZE * meeple.size / 2"
-          :width="MEEPLE_SIZE * meeple.size"
-          :height="MEEPLE_SIZE * meeple.size"
-          :href="`${MEEPLES_SVG}#${svgMeepleId(meeple)}`"
-        />
-        <!-- eaten by the dragon: a red cross over it -->
-        <g v-if="meeple.eaten" class="eaten-mark">
-          <line
-            :x1="-MEEPLE_SIZE * meeple.size * 0.45" :y1="-MEEPLE_SIZE * meeple.size * 0.45"
-            :x2="MEEPLE_SIZE * meeple.size * 0.45" :y2="MEEPLE_SIZE * meeple.size * 0.45"
+        <!-- pulse: the meeple and its ring swell and shrink (a Royal Privilege's reveal) -->
+        <g :class="{ swell: pulse }">
+          <!-- counted for a score without scoring itself (watchtower / Big Top / courier): an amber ring -->
+          <circle
+            v-if="meeple.involved"
+            class="involved-ring"
+            cx="0" cy="0"
+            :r="MEEPLE_SIZE * meeple.size * 0.62"
           />
-          <line
-            :x1="MEEPLE_SIZE * meeple.size * 0.45" :y1="-MEEPLE_SIZE * meeple.size * 0.45"
-            :x2="-MEEPLE_SIZE * meeple.size * 0.45" :y2="MEEPLE_SIZE * meeple.size * 0.45"
+          <use
+            :class="{ meeple: true, 'event-meeple': true, 'rot-90': meeple.rotate90 }"
+            :x="-MEEPLE_SIZE * meeple.size / 2"
+            :y="-MEEPLE_SIZE * meeple.size / 2"
+            :width="MEEPLE_SIZE * meeple.size"
+            :height="MEEPLE_SIZE * meeple.size"
+            :href="`${MEEPLES_SVG}#${svgMeepleId(meeple)}`"
           />
+          <!-- eaten by the dragon: a red cross over it -->
+          <g v-if="meeple.eaten" class="eaten-mark">
+            <line
+              :x1="-MEEPLE_SIZE * meeple.size * 0.45" :y1="-MEEPLE_SIZE * meeple.size * 0.45"
+              :x2="MEEPLE_SIZE * meeple.size * 0.45" :y2="MEEPLE_SIZE * meeple.size * 0.45"
+            />
+            <line
+              :x1="MEEPLE_SIZE * meeple.size * 0.45" :y1="-MEEPLE_SIZE * meeple.size * 0.45"
+              :x2="-MEEPLE_SIZE * meeple.size * 0.45" :y2="MEEPLE_SIZE * meeple.size * 0.45"
+            />
+          </g>
         </g>
         <!-- the winner's crown: drawn by the crowns-only pass, on top of everything -->
       </g>
@@ -103,7 +106,9 @@ export default {
     // player indices that hold the majority (winners) — their meeples get a crown
     winners: { type: Array, default: () => [] },
     // draw only the winners' crowns (the top-level pass, Board.vue)
-    crownsOnly: { type: Boolean, default: false }
+    crownsOnly: { type: Boolean, default: false },
+    // the meeples swell and shrink, to catch the eye (a Royal Privilege's reveal)
+    pulse: { type: Boolean, default: false }
   },
 
   data () {
@@ -187,6 +192,18 @@ export default {
     transform: rotate(0deg)
   to
     transform: rotate(360deg)
+
+// swelling around the meeple's own centre (its group stands on it); the ring swells with it
+.swell
+  transform-box: fill-box
+  transform-origin: center
+  animation: event-meeple-swell 0.8s ease-in-out infinite alternate
+
+@keyframes event-meeple-swell
+  from
+    transform: scale(1)
+  to
+    transform: scale(1.45)
 
 @keyframes event-meeple-pulse
   0%

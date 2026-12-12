@@ -1,4 +1,5 @@
 import Vue from 'vue'
+import { privilegeCells, revealedAt } from '@/utils/royal-privileges'
 
 const DEFAULT_ZOOM = 0.18
 
@@ -178,6 +179,50 @@ export const actions = {
       delete delayedHideTimeout[layer]
     }
     commit('hideLayer', { layer })
+  },
+
+  // Royal Privileges: what a token's score shows on the board, for a hovered history score
+  // (PointsEvent) and while a token is being revealed (TokenLayer). The cells it counted are lit: the
+  // 4 neighbours of a laid token (kind 'placed'), the area of a revealed one cut to the placed tiles,
+  // with the token's own cell. The whole range is outlined in red as the Wagon's move range, and every
+  // follower it counted is ringed where it stood (it may have left the board since). `pulse`: the
+  // followers also swell, to catch the eye at the reveal.
+  showRoyalPrivilege ({ dispatch, rootState }, { kind, position, meeples, littleBuildings = false, pulse = false }) {
+    const { placedTiles, tokens } = rootState.game
+    const tiles = placedTiles || []
+    const has = ([x, y]) => tiles.some(({ position: p }) => p[0] === x && p[1] === y)
+    let cells
+    let revealed = null
+    if (kind === 'placed') {
+      cells = privilegeCells('placed', 0, position)
+    } else {
+      revealed = revealedAt(tokens?.ROYAL_PRIVILEGE_REVEALED, position)
+      const xs = tiles.map(t => t.position[0])
+      const ys = tiles.map(t => t.position[1])
+      const bounds = tiles.length
+        ? { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) }
+        : null
+      cells = privilegeCells(kind, revealed ? revealed.rotation : 0, position, bounds)
+    }
+    dispatch('showLayer', {
+      layer: 'EmphasizeLayer',
+      props: { emphasis: { type: 'tiles', positions: [position, ...cells.filter(has)], extraPoints: [], involved: [], littleBuildings } }
+    })
+    // the whole range, empty spots included
+    dispatch('showLayer', {
+      layer: 'RoyalPrivilegeRangeLayer',
+      props: {
+        cells: [position, ...cells],
+        // a revealed token: its area endless, and its face at tile size
+        area: kind === 'placed' ? null : { position, type: kind, rotation: revealed ? revealed.rotation : 0 }
+      }
+    })
+    if (meeples && meeples.length) {
+      dispatch('showLayer', {
+        layer: 'EventMeeplesLayer',
+        props: { meeples: meeples.map(m => ({ ...m, involved: true })), winners: [], pulse }
+      })
+    }
   },
 
   // Everything a hovered history event shows, gone at once: the board dim / highlight, its

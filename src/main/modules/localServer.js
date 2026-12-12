@@ -604,7 +604,7 @@ class GameServer {
   }
 
   handleEngineMessage (ws, { id, type, payload, player, seq }) {
-    const randomChanging = ['COMMIT', 'FLOCK_EXPAND_OR_SCORE', 'TILE_CONFIRM', 'SHEPHERD_CONFIRM' ].includes(type) || (type === 'DEPLOY_MEEPLE' && payload.pointer.feature === 'FlyingMachine')
+    const randomChanging = ['COMMIT', 'FLOCK_EXPAND_OR_SCORE', 'TILE_CONFIRM', 'SHEPHERD_CONFIRM', 'PLACE_TOKEN_CONFIRM'].includes(type) || (type === 'DEPLOY_MEEPLE' && payload.pointer.feature === 'FlyingMachine')
     if (randomChanging) {
       payload = {
         ...payload,
