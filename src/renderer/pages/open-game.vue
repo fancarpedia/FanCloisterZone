@@ -185,6 +185,8 @@
     </template>
   </GameSetupGrid>
   <!-- bottom-left so the bullet clears the chat send button (chat lives in the right column) -->
+    <!-- the host's beep: every other player is ready (allReadyForHost) -->
+    <audio ref="beep" :src="BEEP_URL" />
   </div>
 </template>
 
@@ -219,8 +221,11 @@ export default {
   },
 
   data () {
+    const beep = require('~/assets/beep.wav')
     return {
       LOCAL_PLAYERS_LIMIT,
+      // Nuxt may hand the asset over as a module (at least in dev mode)
+      BEEP_URL: beep?.default ? beep.default : beep,
       isRenameDialogOpen: false,
       editName: null,
       // do not update it after start when gameMessages are set to empty array
@@ -324,6 +329,15 @@ export default {
       if (!this.readyUsed || !this.slots) return []
       const owner = this.$store.state.game.owner
       return this.slots.filter(s => s.clientId && !s.ai && s.clientId !== owner && s.canReady && !s.ready)
+    },
+
+    // for the host: there are other players seated (human, with the Ready button), and all of
+    // them are ready
+    allReadyForHost () {
+      if (!this.isOwner || !this.readyUsed || !this.slots) return false
+      const owner = this.$store.state.game.owner
+      const others = this.slots.filter(s => s.clientId && !s.ai && s.clientId !== owner && s.canReady)
+      return others.length > 0 && this.notReadySlots.length === 0
     },
 
     // my human seats (a player who is not the host)
@@ -496,6 +510,12 @@ export default {
   },
 
   watch: {
+    // the host hears a beep when the last other player turns Ready: everyone seated is ready now
+    // (sounds on: the beep setting)
+    allReadyForHost (now, before) {
+      if (now && !before) this.beep()
+    },
+
     // the owner made the game public or turned AI players off: the AI seats become open seats
     forbiddenAiSlots: {
       immediate: true,
@@ -547,6 +567,15 @@ export default {
   },
 
   methods: {
+    beep () {
+      if (!this.$store.state.settings.beep || !this.$refs.beep) return
+      try {
+        this.$refs.beep.currentTime = 0
+        const p = this.$refs.beep.play()
+        if (p && p.catch) p.catch(() => {})
+      } catch (e) { /* ignore playback errors */ }
+    },
+
     startGame () {
       this.$store.dispatch('game/start')
     },
