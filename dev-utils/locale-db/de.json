@@ -404,6 +404,16 @@
     "value": "Wer ein Lautenplättchen legt, darf eine Note auf eine Straße, Stadt oder Wiese legen. Ein fertiges Gebiet bringt den Bonus seiner Note; ein unfertiges Gebiet mit Note bringt keine Punkte.",
     "source": "ai-claude"
   },
+  "expansion.cleric-and-serf": {
+    "en": "Cleric and Serf",
+    "value": "Kleriker und Leibeigener",
+    "source": "ai-claude"
+  },
+  "expansion.cleric-and-serf-description": {
+    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
+    "value": "Der Kleriker geht an den Spieler mit den meisten gewerteten Klöstern, der Leibeigene an den besten Gutshof oder die beste Wiese; wer fremde Klöster fertigstellt, sammelt Klostermarker.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Fischerhütten",
@@ -914,6 +924,21 @@
     "value": "Letztes Jahr",
     "source": "manual"
   },
+  "game-setup.variant.serf-variant.barn": {
+    "en": "to the barn that removes the most farmers",
+    "value": "an den Gutshof, der die meisten Bauern entfernt",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.description": {
+    "en": "With barns, the Serf goes {}.",
+    "value": "Mit Gutshöfen geht der Leibeigene {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.farmers": {
+    "en": "to the first farmer, then to the largest farm",
+    "value": "an den ersten Bauern, dann an die größte Wiese",
+    "source": "ai-claude"
+  },
   "game-setup.variant.share-of-games": {
     "en": "{percent}% of finished games",
     "value": "{percent} % der beendeten Spiele",
@@ -1174,6 +1199,21 @@
     "value": "Stadtpalast",
     "source": "manual"
   },
+  "game.element.cleric": {
+    "en": "Cleric",
+    "value": "Kleriker",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-token": {
+    "en": "Cloister token",
+    "value": "Klostermarker",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-tokens": {
+    "en": "Cloister tokens",
+    "value": "Klostermarker",
+    "source": "ai-claude"
+  },
   "game.element.curd-cheese": {
     "en": "Olomouc Curd Cheese",
     "value": "Olmützer Quargel",
@@ -1208,6 +1248,11 @@
     "en": "Royal Privileges",
     "value": "Königliche Privilegien",
     "source": "manual"
+  },
+  "game.element.serf": {
+    "en": "Serf",
+    "value": "Leibeigener",
+    "source": "ai-claude"
   },
   "game.element.small-follower": {
     "en": "Standard Meeple",
@@ -1302,6 +1347,11 @@
   "game.placement.city-of-carcassonne": {
     "en": "Placed meeple to City of Carcassonne – {district}",
     "value": "Meeple in die Stadt Carcassonne gestellt – {district}",
+    "source": "ai-claude"
+  },
+  "game.placement.cleric-for-cloisters-plural": {
+    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "value": "Für 0 gewertete Klöster | Für 1 gewertetes Kloster | Für {count} gewertete Klöster",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -1417,6 +1467,16 @@
   "game.placement.royal-privilege-earned": {
     "en": "Earned by crossing field {field} on the scoring board",
     "value": "Erhalten durch Überschreiten von Feld {field} auf der Wertungstafel",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-barn-plural": {
+    "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
+    "value": "Für einen Gutshof, der 0 Bauern entfernte | Für einen Gutshof, der 1 Bauern entfernte | Für einen Gutshof, der {count} Bauern entfernte",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-farm-plural": {
+    "en": "Established a farm of 0 completed cities | Established a farm of 1 completed city | Established a farm of {count} completed cities",
+    "value": "Wiese mit 0 fertigen Städten gegründet | Wiese mit 1 fertigen Stadt gegründet | Wiese mit {count} fertigen Städten gegründet",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
@@ -1608,6 +1668,11 @@
     "en": "Darmstadtium",
     "value": "Darmstadtium",
     "source": "manual"
+  },
+  "game.scoring.item-farmers": {
+    "en": "Farmers",
+    "value": "Bauern",
+    "source": "ai-claude"
   },
   "game.scoring.item-grain": {
     "en": "Grain",

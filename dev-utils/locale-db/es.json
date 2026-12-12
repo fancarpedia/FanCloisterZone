@@ -404,6 +404,16 @@
     "value": "Colocar una loseta con laúd te permite poner una nota en un camino, ciudad o campo. Un elemento completado puntúa una bonificación por su nota; uno sin completar con nota no puntúa nada.",
     "source": "ai-claude"
   },
+  "expansion.cleric-and-serf": {
+    "en": "Cleric and Serf",
+    "value": "Cleric and Serf",
+    "source": "ai-claude"
+  },
+  "expansion.cleric-and-serf-description": {
+    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
+    "value": "El Clérigo va al jugador con más monasterios puntuados y el Siervo al mejor granero o campo; completa monasterios ajenos para conseguir fichas de monasterio.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Fish Huts",
@@ -914,6 +924,21 @@
     "value": "Último año",
     "source": "manual"
   },
+  "game-setup.variant.serf-variant.barn": {
+    "en": "to the barn that removes the most farmers",
+    "value": "al granero que retire más campesinos",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.description": {
+    "en": "With barns, the Serf goes {}.",
+    "value": "Con graneros, el Siervo va {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.farmers": {
+    "en": "to the first farmer, then to the largest farm",
+    "value": "al primer campesino y luego al campo más grande",
+    "source": "ai-claude"
+  },
   "game-setup.variant.share-of-games": {
     "en": "{percent}% of finished games",
     "value": "{percent} % de las partidas terminadas",
@@ -1179,6 +1204,21 @@
     "value": "Palacio",
     "source": "manual"
   },
+  "game.element.cleric": {
+    "en": "Cleric",
+    "value": "Clérigo",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-token": {
+    "en": "Cloister token",
+    "value": "Ficha de monasterio",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-tokens": {
+    "en": "Cloister tokens",
+    "value": "Fichas de monasterio",
+    "source": "ai-claude"
+  },
   "game.element.curd-cheese": {
     "en": "Olomouc Curd Cheese",
     "value": "Queso de Olomouc",
@@ -1213,6 +1253,11 @@
     "en": "Royal Privileges",
     "value": "Privilegios Reales",
     "source": "manual"
+  },
+  "game.element.serf": {
+    "en": "Serf",
+    "value": "Siervo",
+    "source": "ai-claude"
   },
   "game.element.small-follower": {
     "en": "Standard Meeple",
@@ -1307,6 +1352,11 @@
   "game.placement.city-of-carcassonne": {
     "en": "Placed meeple to City of Carcassonne – {district}",
     "value": "Seguidor colocado en la Ciudad de Carcassonne – {district}",
+    "source": "ai-claude"
+  },
+  "game.placement.cleric-for-cloisters-plural": {
+    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "value": "Por 0 monasterios puntuados | Por 1 monasterio puntuado | Por {count} monasterios puntuados",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -1422,6 +1472,16 @@
   "game.placement.royal-privilege-earned": {
     "en": "Earned by crossing field {field} on the scoring board",
     "value": "Obtenida al cruzar la casilla {field} del marcador",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-barn-plural": {
+    "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
+    "value": "Por un granero que retiró 0 campesinos | Por un granero que retiró 1 campesino | Por un granero que retiró {count} campesinos",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-farm-plural": {
+    "en": "Established a farm of 0 completed cities | Established a farm of 1 completed city | Established a farm of {count} completed cities",
+    "value": "Estableció un campo de 0 ciudades completadas | Estableció un campo de 1 ciudad completada | Estableció un campo de {count} ciudades completadas",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
@@ -1613,6 +1673,11 @@
     "en": "Darmstadtium",
     "value": "Darmstadtium",
     "source": "manual"
+  },
+  "game.scoring.item-farmers": {
+    "en": "Farmers",
+    "value": "Campesinos",
+    "source": "ai-claude"
   },
   "game.scoring.item-grain": {
     "en": "Grain",

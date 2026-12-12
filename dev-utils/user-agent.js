@@ -1,6 +1,6 @@
 // The User-Agent the locale scripts send when downloading from wikicarpedia.com.
 //
-// Scope is deliberately just update-locales.js and update-locales-download.js — the app's own
+// Scope is deliberately just the locale download (update-locales-download.js) — the app's own
 // requests (updater, addon downloads, engine download) are untouched and keep their defaults.
 //
 // Kept OUT of git: the value lives in `.env` at the repo root (already gitignored) as

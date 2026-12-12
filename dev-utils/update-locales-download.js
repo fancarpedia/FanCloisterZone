@@ -2,11 +2,9 @@
 
 // Download the locale pages and keep them EXACTLY as the wiki stores them.
 //
-// This is the sibling of update-locales.js and deliberately does less: it never writes into
-// src/renderer/locales. It produces the *raw* locale blocks, with the <span> wrappers that mark
-// untranslated / outdated strings still in place — update-locales.js strips those, which is
-// right for producing valid JSON but throws away exactly the information you want when
-// reviewing a translation.
+// It never writes into src/renderer/locales. It produces the *raw* locale blocks, with the <span>
+// wrappers that mark untranslated / outdated strings still in place — exactly the information you
+// want when reviewing a translation (sync-locales.js merges them into the app locales).
 //
 // Because the markup is kept, the output is NOT valid JSON. That is the point, and it is why it
 // lands outside src/renderer/locales (anything matching *.json in there is a live app locale).
@@ -30,11 +28,11 @@ const https = require('https')
 const fs = require('fs')
 const path = require('path')
 
-// Configuration — kept identical to update-locales.js on purpose.
+// Configuration
 const BASE_URL = 'https://wikicarpedia.com'
 const WIKI_PATH = 'car'
 const PAGE_TITLE = 'User:Bumsakalaka/JCloisterZoneLocale'
-// Matches update-locales.js. Node sends no User-Agent of its own, so an anonymous request is
+// Node sends no User-Agent of its own, so an anonymous request is
 // exactly what Anubis is built to block; a named agent is something the wiki operator can
 // allowlist. The name comes from FCZ_USER_AGENT in .env and is deliberately not in git.
 const USER_AGENT = require('./user-agent').userAgent()

@@ -994,6 +994,16 @@
     "value": "Катари",
     "source": "manual"
   },
+  "expansion.cleric-and-serf": {
+    "en": "Cleric and Serf",
+    "value": "Клірик і кріпак",
+    "source": "ai-claude"
+  },
+  "expansion.cleric-and-serf-description": {
+    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
+    "value": "Клірик дістається гравцеві з найбільшою кількістю порахованих монастирів, Кріпак — за найкращу клуню чи поле; завершуйте чужі монастирі, щоб збирати жетони монастирів.",
+    "source": "ai-claude"
+  },
   "expansion.cliffs-and-waterfalls": {
     "en": "Cliffs and Waterfalls",
     "value": "Скелі та водоспади",
@@ -2694,6 +2704,21 @@
     "value": "мусить",
     "source": "manual"
   },
+  "game-setup.variant.serf-variant.barn": {
+    "en": "to the barn that removes the most farmers",
+    "value": "до клуні, що прибирає найбільше фермерів",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.description": {
+    "en": "With barns, the Serf goes {}.",
+    "value": "З клунями Кріпак переходить {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.farmers": {
+    "en": "to the first farmer, then to the largest farm",
+    "value": "до першого фермера, потім до найбільшого поля",
+    "source": "ai-claude"
+  },
   "game-setup.variant.share-of-games": {
     "en": "{percent}% of finished games",
     "value": "{percent}% завершених ігор",
@@ -3359,6 +3384,21 @@
     "value": "Палац",
     "source": "manual"
   },
+  "game.element.cleric": {
+    "en": "Cleric",
+    "value": "Клірик",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-token": {
+    "en": "Cloister token",
+    "value": "Жетон монастиря",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-tokens": {
+    "en": "Cloister tokens",
+    "value": "Жетони монастирів",
+    "source": "ai-claude"
+  },
   "game.element.count": {
     "en": "Count",
     "value": "Граф",
@@ -3483,6 +3523,11 @@
     "en": "Royal Privileges",
     "value": "Королівські привілеї",
     "source": "manual"
+  },
+  "game.element.serf": {
+    "en": "Serf",
+    "value": "Кріпак",
+    "source": "ai-claude"
   },
   "game.element.shepherd": {
     "en": "Shepherd",
@@ -3944,6 +3989,11 @@
     "value": "Підданця розміщено в Місті Каркасона – {district}",
     "source": "ai-claude"
   },
+  "game.placement.cleric-for-cloisters-plural": {
+    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "value": "За 0 порахованих монастирів | За {count} порахований монастир | За {count} пораховані монастирі | За {count} порахованих монастирів",
+    "source": "ai-claude"
+  },
   "game.placement.converted-by": {
     "en": "Converted by {player}",
     "value": "Перетворив {player}",
@@ -4057,6 +4107,16 @@
   "game.placement.royal-privilege-earned": {
     "en": "Earned by crossing field {field} on the scoring board",
     "value": "Отримано за проходження поділки {field} на полі підрахунку очок",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-barn-plural": {
+    "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
+    "value": "За клуню, що прибрала 0 фермерів | За клуню, що прибрала {count} фермера | За клуню, що прибрала {count} фермерів | За клуню, що прибрала {count} фермерів",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-farm-plural": {
+    "en": "Established a farm of 0 completed cities | Established a farm of 1 completed city | Established a farm of {count} completed cities",
+    "value": "Утворено поле з 0 завершених міст | Утворено поле з {count} завершеного міста | Утворено поле з {count} завершених міст | Утворено поле з {count} завершених міст",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
@@ -4278,6 +4338,11 @@
     "en": "Darmstadtium",
     "value": "Дармштадтій",
     "source": "manual"
+  },
+  "game.scoring.item-farmers": {
+    "en": "Farmers",
+    "value": "Фермери",
+    "source": "ai-claude"
   },
   "game.scoring.item-grain": {
     "en": "Grain",

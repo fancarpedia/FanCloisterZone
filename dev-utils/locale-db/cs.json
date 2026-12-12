@@ -389,6 +389,16 @@
     "value": "Umístění kartičky s loutnou vám umožní položit notu na cestu, město nebo louku. Dokončený prvek získá za svou notu bonus; nedokončený prvek s notou nezíská nic.",
     "source": "ai-claude"
   },
+  "expansion.cleric-and-serf": {
+    "en": "Cleric and Serf",
+    "value": "Cleric and Serf",
+    "source": "ai-claude"
+  },
+  "expansion.cleric-and-serf-description": {
+    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
+    "value": "Klerik připadne hráči s nejvíce bodovanými kláštery, Nevolník za nejlepší statek nebo louku; dokončujte kláštery ostatních a získávejte žetony klášterů.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Fish Huts",
@@ -894,6 +904,21 @@
     "value": "Poslední rok",
     "source": "manual"
   },
+  "game-setup.variant.serf-variant.barn": {
+    "en": "to the barn that removes the most farmers",
+    "value": "ke statku, který odstraní nejvíce sedláků",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.description": {
+    "en": "With barns, the Serf goes {}.",
+    "value": "Se statky jde Nevolník {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.farmers": {
+    "en": "to the first farmer, then to the largest farm",
+    "value": "k prvnímu sedlákovi, pak k největší louce",
+    "source": "ai-claude"
+  },
   "game-setup.variant.share-of-games": {
     "en": "{percent}% of finished games",
     "value": "{percent} % dokončených her",
@@ -1154,6 +1179,21 @@
     "value": "Palác",
     "source": "manual"
   },
+  "game.element.cleric": {
+    "en": "Cleric",
+    "value": "Klerik",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-token": {
+    "en": "Cloister token",
+    "value": "Žeton kláštera",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-tokens": {
+    "en": "Cloister tokens",
+    "value": "Žetony klášterů",
+    "source": "ai-claude"
+  },
   "game.element.curd-cheese": {
     "en": "Olomouc Curd Cheese",
     "value": "Olomoucké tvarůžky",
@@ -1188,6 +1228,11 @@
     "en": "Royal Privileges",
     "value": "Královská privilegia",
     "source": "manual"
+  },
+  "game.element.serf": {
+    "en": "Serf",
+    "value": "Nevolník",
+    "source": "ai-claude"
   },
   "game.element.small-follower": {
     "en": "Standard Meeple",
@@ -1282,6 +1327,11 @@
   "game.placement.city-of-carcassonne": {
     "en": "Placed meeple to City of Carcassonne – {district}",
     "value": "Družiník umístěn do Města Carcassonne – {district}",
+    "source": "ai-claude"
+  },
+  "game.placement.cleric-for-cloisters-plural": {
+    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "value": "Za 0 bodovaných klášterů | Za 1 bodovaný klášter | Za {count} bodované kláštery | Za {count} bodovaných klášterů",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -1397,6 +1447,16 @@
   "game.placement.royal-privilege-earned": {
     "en": "Earned by crossing field {field} on the scoring board",
     "value": "Získáno přejitím políčka {field} na bodovací stupnici",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-barn-plural": {
+    "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
+    "value": "Za statek, který odstranil 0 sedláků | Za statek, který odstranil 1 sedláka | Za statek, který odstranil {count} sedláky | Za statek, který odstranil {count} sedláků",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-farm-plural": {
+    "en": "Established a farm of 0 completed cities | Established a farm of 1 completed city | Established a farm of {count} completed cities",
+    "value": "Založil louku s 0 dokončenými městy | Založil louku s 1 dokončeným městem | Založil louku s {count} dokončenými městy | Založil louku s {count} dokončenými městy",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
@@ -1583,6 +1643,11 @@
     "en": "Darmstadtium",
     "value": "Darmstadtium",
     "source": "manual"
+  },
+  "game.scoring.item-farmers": {
+    "en": "Farmers",
+    "value": "Sedláci",
+    "source": "ai-claude"
   },
   "game.scoring.item-grain": {
     "en": "Grain",

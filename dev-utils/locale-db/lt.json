@@ -444,6 +444,16 @@
     "value": "Padėjus kortelę su liutnia, galite padėti natą ant kelio, miesto ar lauko. Užbaigtas objektas gauna premiją už savo natą; neužbaigtas objektas su nata negauna taškų.",
     "source": "ai-claude"
   },
+  "expansion.cleric-and-serf": {
+    "en": "Cleric and Serf",
+    "value": "Cleric and Serf",
+    "source": "ai-claude"
+  },
+  "expansion.cleric-and-serf-description": {
+    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
+    "value": "Dvasininkas atitenka žaidėjui, įvertinusiam daugiausia vienuolynų, Baudžiauninkas – už geriausią tvartą ar lauką; užbaikite kitų vienuolynus ir rinkite vienuolyno žymeklius.",
+    "source": "ai-claude"
+  },
   "expansion.fish-huts": {
     "en": "Fish Huts",
     "value": "Žvejų trobelės",
@@ -1064,6 +1074,21 @@
     "value": "Paskutiniai metai",
     "source": "manual"
   },
+  "game-setup.variant.serf-variant.barn": {
+    "en": "to the barn that removes the most farmers",
+    "value": "tvartui, pašalinusiam daugiausia ūkininkų",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.description": {
+    "en": "With barns, the Serf goes {}.",
+    "value": "Su tvartais Baudžiauninkas atitenka {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.farmers": {
+    "en": "to the first farmer, then to the largest farm",
+    "value": "pirmam ūkininkui, po to didžiausiam laukui",
+    "source": "ai-claude"
+  },
   "game-setup.variant.share-of-games": {
     "en": "{percent}% of finished games",
     "value": "{percent}% baigtų žaidimų",
@@ -1334,6 +1359,21 @@
     "value": "Rūmai",
     "source": "manual"
   },
+  "game.element.cleric": {
+    "en": "Cleric",
+    "value": "Dvasininkas",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-token": {
+    "en": "Cloister token",
+    "value": "Vienuolyno žymeklis",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-tokens": {
+    "en": "Cloister tokens",
+    "value": "Vienuolyno žymekliai",
+    "source": "ai-claude"
+  },
   "game.element.courier": {
     "en": "Courier",
     "value": "Kurjeris",
@@ -1373,6 +1413,11 @@
     "en": "Royal Privileges",
     "value": "Karališkosios privilegijos",
     "source": "manual"
+  },
+  "game.element.serf": {
+    "en": "Serf",
+    "value": "Baudžiauninkas",
+    "source": "ai-claude"
   },
   "game.element.small-follower": {
     "en": "Standard Meeple",
@@ -1477,6 +1522,11 @@
   "game.placement.city-of-carcassonne": {
     "en": "Placed meeple to City of Carcassonne – {district}",
     "value": "Miplas padėtas į Karkasonės miestą – {district}",
+    "source": "ai-claude"
+  },
+  "game.placement.cleric-for-cloisters-plural": {
+    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "value": "Už 0 įvertintų vienuolynų | Už {count} įvertintą vienuolyną | Už {count} įvertintus vienuolynus | Už {count} įvertintų vienuolynų",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -1592,6 +1642,16 @@
   "game.placement.royal-privilege-earned": {
     "en": "Earned by crossing field {field} on the scoring board",
     "value": "Gautas peržengus taškų lentos langelį {field}",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-barn-plural": {
+    "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
+    "value": "Už tvartą, pašalinusį 0 ūkininkų | Už tvartą, pašalinusį {count} ūkininką | Už tvartą, pašalinusį {count} ūkininkus | Už tvartą, pašalinusį {count} ūkininkų",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-farm-plural": {
+    "en": "Established a farm of 0 completed cities | Established a farm of 1 completed city | Established a farm of {count} completed cities",
+    "value": "Sukūrė lauką su 0 užbaigtų miestų | Sukūrė lauką su {count} užbaigtu miestu | Sukūrė lauką su {count} užbaigtais miestais | Sukūrė lauką su {count} užbaigtų miestų",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
@@ -1783,6 +1843,11 @@
     "en": "Darmstadtium",
     "value": "Darmstadtium",
     "source": "manual"
+  },
+  "game.scoring.item-farmers": {
+    "en": "Farmers",
+    "value": "Ūkininkai",
+    "source": "ai-claude"
   },
   "game.scoring.item-grain": {
     "en": "Grain",

@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.33",
+  "@version": "0.15.35",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -404,7 +404,9 @@
       "you-may-place-a-meeple-next-to-already-present-one": "You may place a meeple next to one already present.",
       "you-may-place-a-tile-from-supply": "You may place a tile from supply",
       "you-may-place-an-abbey": "You may place an abbey",
-      "your-action": "your action"
+      "your-action": "your action",
+      "flier-roll": "Flying machine roll",
+      "flier-roll-distance-plural": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles"
     },
     "cause": {
       "caused-by": "Caused by: {cause}",
@@ -607,9 +609,8 @@
       "removed-with": "{source}, by {player}",
       "robber-for-road-plural": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
       "royal-privilege-earned": "Earned by crossing field {field} on the scoring board",
-      "serf-first-farmer": "For the first farmer placed",
       "serf-for-barn-plural": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
-      "serf-for-farm-plural": "For a farm of 0 cities | For a farm of 1 city | For a farm of {count} cities",
+      "serf-for-farm-plural": "Established a farm of 0 completed cities | Established a farm of 1 completed city | Established a farm of {count} completed cities",
       "source-barn-field-join": "Its field joined to one with a barn",
       "source-barn-placement": "Barn placed on its field",
       "taken-from": "Taken from {player}",
@@ -632,8 +633,10 @@
         "revealed": "{figure} revealed and scored",
         "scoring-abbot": "Scoring Abbot",
         "tile-placed": "Tile placed",
-        "tile-placed-from-bazaar": "Bazaar tile placed"
-      }
+        "tile-placed-from-bazaar": "Bazaar tile placed",
+        "ransom-paid": "Ransom paid"
+      },
+      "ransom-paid-to": "{prisoner} paid 3 points to {jailer}"
     },
     "ransom": {
       "already-paid": "A meeple was already bought back this turn — one per turn",

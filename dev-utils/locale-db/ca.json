@@ -309,6 +309,16 @@
     "value": "Col·locar una peça de llaüt us permet posar una nota en un camí, una ciutat o un camp. Un element completat puntua una bonificació per la seva nota; un d'incomplet amb nota no puntua res.",
     "source": "ai-claude"
   },
+  "expansion.cleric-and-serf": {
+    "en": "Cleric and Serf",
+    "value": "Clergue i Serf",
+    "source": "ai-claude"
+  },
+  "expansion.cleric-and-serf-description": {
+    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
+    "value": "El Clergue va al jugador amb més monestirs puntuats, el Serf al millor graner o granja; completeu monestirs d'altres per obtenir fitxes de monestir.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Cabanes de peixaters",
@@ -814,6 +824,21 @@
     "value": "Configuracions més populars",
     "source": "manual"
   },
+  "game-setup.variant.serf-variant.barn": {
+    "en": "to the barn that removes the most farmers",
+    "value": "al graner que retira més grangers",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.description": {
+    "en": "With barns, the Serf goes {}.",
+    "value": "Amb graners, el Serf va {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.farmers": {
+    "en": "to the first farmer, then to the largest farm",
+    "value": "al primer granger i després a la granja més gran",
+    "source": "ai-claude"
+  },
   "game-setup.variant.share-of-games": {
     "en": "{percent}% of finished games",
     "value": "{percent}% de les partides acabades",
@@ -1064,6 +1089,21 @@
     "value": "Palau",
     "source": "manual"
   },
+  "game.element.cleric": {
+    "en": "Cleric",
+    "value": "Clergue",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-token": {
+    "en": "Cloister token",
+    "value": "Fitxa de monestir",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-tokens": {
+    "en": "Cloister tokens",
+    "value": "Fitxes de monestir",
+    "source": "ai-claude"
+  },
   "game.element.curd-cheese": {
     "en": "Olomouc Curd Cheese",
     "value": "Formatge d'Olomouc",
@@ -1098,6 +1138,11 @@
     "en": "Royal Privileges",
     "value": "Privilegis Reials",
     "source": "manual"
+  },
+  "game.element.serf": {
+    "en": "Serf",
+    "value": "Serf",
+    "source": "ai-claude"
   },
   "game.element.small-follower": {
     "en": "Standard Meeple",
@@ -1197,6 +1242,11 @@
   "game.placement.city-of-carcassonne": {
     "en": "Placed meeple to City of Carcassonne – {district}",
     "value": "Seguidor col·locat a la Ciutat de Carcassona – {district}",
+    "source": "ai-claude"
+  },
+  "game.placement.cleric-for-cloisters-plural": {
+    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "value": "Per 0 monestirs puntuats | Per 1 monestir puntuat | Per {count} monestirs puntuats",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -1312,6 +1362,16 @@
   "game.placement.royal-privilege-earned": {
     "en": "Earned by crossing field {field} on the scoring board",
     "value": "Obtinguda en creuar la casella {field} del tauler de puntuació",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-barn-plural": {
+    "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
+    "value": "Per un graner que ha retirat 0 grangers | Per un graner que ha retirat 1 granger | Per un graner que ha retirat {count} grangers",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-farm-plural": {
+    "en": "Established a farm of 0 completed cities | Established a farm of 1 completed city | Established a farm of {count} completed cities",
+    "value": "Ha establert una granja de 0 ciutats completades | Ha establert una granja d'1 ciutat completada | Ha establert una granja de {count} ciutats completades",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
@@ -1503,6 +1563,11 @@
     "en": "Darmstadtium",
     "value": "Darmstadtium",
     "source": "manual"
+  },
+  "game.scoring.item-farmers": {
+    "en": "Farmers",
+    "value": "Grangers",
+    "source": "ai-claude"
   },
   "game.scoring.item-grain": {
     "en": "Grain",

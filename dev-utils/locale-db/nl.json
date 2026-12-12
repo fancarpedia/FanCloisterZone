@@ -404,6 +404,16 @@
     "value": "Met een luittegel zet je een noot op een weg, stad of weide. Een voltooid gebied scoort een bonus voor zijn noot; een onvoltooid gebied met een noot scoort niets.",
     "source": "ai-claude"
   },
+  "expansion.cleric-and-serf": {
+    "en": "Cleric and Serf",
+    "value": "Geestelijke en Lijfeigene",
+    "source": "ai-claude"
+  },
+  "expansion.cleric-and-serf-description": {
+    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
+    "value": "De Geestelijke gaat naar de speler met de meeste getelde kloosters, de Lijfeigene naar de beste herenboerderij of weide; voltooi kloosters van anderen om kloosterfiches te verzamelen.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Vissershutten",
@@ -914,6 +924,21 @@
     "value": "Afgelopen jaar",
     "source": "manual"
   },
+  "game-setup.variant.serf-variant.barn": {
+    "en": "to the barn that removes the most farmers",
+    "value": "naar de herenboerderij die de meeste boeren verwijdert",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.description": {
+    "en": "With barns, the Serf goes {}.",
+    "value": "Met herenboerderijen gaat de Lijfeigene {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.farmers": {
+    "en": "to the first farmer, then to the largest farm",
+    "value": "naar de eerste boer, daarna naar de grootste weide",
+    "source": "ai-claude"
+  },
   "game-setup.variant.share-of-games": {
     "en": "{percent}% of finished games",
     "value": "{percent}% van de afgeronde spellen",
@@ -1179,6 +1204,21 @@
     "value": "Paleis",
     "source": "manual"
   },
+  "game.element.cleric": {
+    "en": "Cleric",
+    "value": "Geestelijke",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-token": {
+    "en": "Cloister token",
+    "value": "Kloosterfiche",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-tokens": {
+    "en": "Cloister tokens",
+    "value": "Kloosterfiches",
+    "source": "ai-claude"
+  },
   "game.element.curd-cheese": {
     "en": "Olomouc Curd Cheese",
     "value": "Olomoucse kaas",
@@ -1213,6 +1253,11 @@
     "en": "Royal Privileges",
     "value": "Koninklijke privileges",
     "source": "manual"
+  },
+  "game.element.serf": {
+    "en": "Serf",
+    "value": "Lijfeigene",
+    "source": "ai-claude"
   },
   "game.element.small-follower": {
     "en": "Standard Meeple",
@@ -1307,6 +1352,11 @@
   "game.placement.city-of-carcassonne": {
     "en": "Placed meeple to City of Carcassonne – {district}",
     "value": "Meeple geplaatst in de stad Carcassonne – {district}",
+    "source": "ai-claude"
+  },
+  "game.placement.cleric-for-cloisters-plural": {
+    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "value": "Voor 0 getelde kloosters | Voor 1 geteld klooster | Voor {count} getelde kloosters",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -1422,6 +1472,16 @@
   "game.placement.royal-privilege-earned": {
     "en": "Earned by crossing field {field} on the scoring board",
     "value": "Verdiend door scorevak {field} op het scorebord te passeren",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-barn-plural": {
+    "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
+    "value": "Voor een herenboerderij die 0 boeren verwijderde | Voor een herenboerderij die 1 boer verwijderde | Voor een herenboerderij die {count} boeren verwijderde",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-farm-plural": {
+    "en": "Established a farm of 0 completed cities | Established a farm of 1 completed city | Established a farm of {count} completed cities",
+    "value": "Weide gevormd met 0 voltooide steden | Weide gevormd met 1 voltooide stad | Weide gevormd met {count} voltooide steden",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
@@ -1613,6 +1673,11 @@
     "en": "Darmstadtium",
     "value": "Darmstadtium",
     "source": "manual"
+  },
+  "game.scoring.item-farmers": {
+    "en": "Farmers",
+    "value": "Boeren",
+    "source": "ai-claude"
   },
   "game.scoring.item-grain": {
     "en": "Grain",

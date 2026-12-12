@@ -404,6 +404,16 @@
     "value": "Położenie płytki z lutnią pozwala położyć nutę na drodze, w mieście lub na polu. Ukończony obszar otrzymuje premię za swoją nutę; nieukończony z nutą nie daje punktów.",
     "source": "ai-claude"
   },
+  "expansion.cleric-and-serf": {
+    "en": "Cleric and Serf",
+    "value": "Kleryk i Poddany",
+    "source": "ai-claude"
+  },
+  "expansion.cleric-and-serf-description": {
+    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
+    "value": "Kleryk trafia do gracza z największą liczbą punktowanych klasztorów, Poddany do najlepszej stodoły lub pola; ukończ cudze klasztory, aby zbierać żetony klasztorów.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Haty Rybackie",
@@ -914,6 +924,21 @@
     "value": "Ostatni rok",
     "source": "manual"
   },
+  "game-setup.variant.serf-variant.barn": {
+    "en": "to the barn that removes the most farmers",
+    "value": "do stodoły, która usuwa najwięcej chłopów",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.description": {
+    "en": "With barns, the Serf goes {}.",
+    "value": "Ze stodołami Poddany trafia {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.farmers": {
+    "en": "to the first farmer, then to the largest farm",
+    "value": "do pierwszego chłopa, potem do największego pola",
+    "source": "ai-claude"
+  },
   "game-setup.variant.share-of-games": {
     "en": "{percent}% of finished games",
     "value": "{percent}% ukończonych gier",
@@ -1179,6 +1204,21 @@
     "value": "Pałac",
     "source": "manual"
   },
+  "game.element.cleric": {
+    "en": "Cleric",
+    "value": "Kleryk",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-token": {
+    "en": "Cloister token",
+    "value": "Żeton klasztoru",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-tokens": {
+    "en": "Cloister tokens",
+    "value": "Żetony klasztorów",
+    "source": "ai-claude"
+  },
   "game.element.curd-cheese": {
     "en": "Olomouc Curd Cheese",
     "value": "Serki ołomunieckie",
@@ -1213,6 +1253,11 @@
     "en": "Royal Privileges",
     "value": "Królewskie przywileje",
     "source": "manual"
+  },
+  "game.element.serf": {
+    "en": "Serf",
+    "value": "Poddany",
+    "source": "ai-claude"
   },
   "game.element.small-follower": {
     "en": "Standard Meeple",
@@ -1307,6 +1352,11 @@
   "game.placement.city-of-carcassonne": {
     "en": "Placed meeple to City of Carcassonne – {district}",
     "value": "Umieszczono podwładnego w Mieście Carcassonne – {district}",
+    "source": "ai-claude"
+  },
+  "game.placement.cleric-for-cloisters-plural": {
+    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "value": "Za 0 punktowanych klasztorów | Za 1 punktowany klasztor | Za {count} punktowane klasztory | Za {count} punktowanych klasztorów",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -1422,6 +1472,16 @@
   "game.placement.royal-privilege-earned": {
     "en": "Earned by crossing field {field} on the scoring board",
     "value": "Zdobyty po przekroczeniu pola {field} toru punktacji",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-barn-plural": {
+    "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
+    "value": "Za stodołę, która usunęła 0 chłopów | Za stodołę, która usunęła 1 chłopa | Za stodołę, która usunęła {count} chłopów | Za stodołę, która usunęła {count} chłopów",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-farm-plural": {
+    "en": "Established a farm of 0 completed cities | Established a farm of 1 completed city | Established a farm of {count} completed cities",
+    "value": "Utworzono pole z 0 ukończonymi miastami | Utworzono pole z 1 ukończonym miastem | Utworzono pole z {count} ukończonymi miastami | Utworzono pole z {count} ukończonymi miastami",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
@@ -1613,6 +1673,11 @@
     "en": "Darmstadtium",
     "value": "Darmstadtium",
     "source": "manual"
+  },
+  "game.scoring.item-farmers": {
+    "en": "Farmers",
+    "value": "Chłopi",
+    "source": "ai-claude"
   },
   "game.scoring.item-grain": {
     "en": "Grain",

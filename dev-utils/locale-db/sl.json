@@ -404,6 +404,16 @@
     "value": "Postavitev ploščice z lutnjo ti omogoča, da postaviš noto na cesto, mesto ali polje. Dokončano območje prinese bonus za svojo noto; nedokončano z noto ne prinese točk.",
     "source": "ai-claude"
   },
+  "expansion.cleric-and-serf": {
+    "en": "Cleric and Serf",
+    "value": "Klerik in Tlačan",
+    "source": "ai-claude"
+  },
+  "expansion.cleric-and-serf-description": {
+    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
+    "value": "Klerik pripade igralcu z največ točkovanimi samostani, Tlačan najboljšemu skednju ali polju; dokončajte samostane drugih igralcev in zbirajte žetone samostanov.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Ribje koče",
@@ -914,6 +924,21 @@
     "value": "Zadnje leto",
     "source": "manual"
   },
+  "game-setup.variant.serf-variant.barn": {
+    "en": "to the barn that removes the most farmers",
+    "value": "k skednju, ki odstrani največ kmetov",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.description": {
+    "en": "With barns, the Serf goes {}.",
+    "value": "S skednji gre Tlačan {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.farmers": {
+    "en": "to the first farmer, then to the largest farm",
+    "value": "k prvemu kmetu, nato k največjemu polju",
+    "source": "ai-claude"
+  },
   "game-setup.variant.share-of-games": {
     "en": "{percent}% of finished games",
     "value": "{percent} % zaključenih iger",
@@ -1179,6 +1204,21 @@
     "value": "Palača",
     "source": "manual"
   },
+  "game.element.cleric": {
+    "en": "Cleric",
+    "value": "Klerik",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-token": {
+    "en": "Cloister token",
+    "value": "Žeton samostana",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-tokens": {
+    "en": "Cloister tokens",
+    "value": "Žetoni samostanov",
+    "source": "ai-claude"
+  },
   "game.element.curd-cheese": {
     "en": "Olomouc Curd Cheese",
     "value": "Olomuški sir",
@@ -1213,6 +1253,11 @@
     "en": "Royal Privileges",
     "value": "Kraljevi privilegiji",
     "source": "manual"
+  },
+  "game.element.serf": {
+    "en": "Serf",
+    "value": "Tlačan",
+    "source": "ai-claude"
   },
   "game.element.small-follower": {
     "en": "Standard Meeple",
@@ -1307,6 +1352,11 @@
   "game.placement.city-of-carcassonne": {
     "en": "Placed meeple to City of Carcassonne – {district}",
     "value": "Človeček postavljen v mesto Carcassonne – {district}",
+    "source": "ai-claude"
+  },
+  "game.placement.cleric-for-cloisters-plural": {
+    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "value": "Za 0 točkovanih samostanov | Za 1 točkovan samostan | Za {count} točkovana samostana | Za {count} točkovane samostane | Za {count} točkovanih samostanov",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -1422,6 +1472,16 @@
   "game.placement.royal-privilege-earned": {
     "en": "Earned by crossing field {field} on the scoring board",
     "value": "Pridobljen s prečkanjem polja {field} točkovne lestvice",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-barn-plural": {
+    "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
+    "value": "Za skedenj, ki je odstranil 0 kmetov | Za skedenj, ki je odstranil 1 kmeta | Za skedenj, ki je odstranil {count} kmeta | Za skedenj, ki je odstranil {count} kmete | Za skedenj, ki je odstranil {count} kmetov",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-farm-plural": {
+    "en": "Established a farm of 0 completed cities | Established a farm of 1 completed city | Established a farm of {count} completed cities",
+    "value": "Ustanovil polje z 0 dokončanimi mesti | Ustanovil polje z 1 dokončanim mestom | Ustanovil polje z {count} dokončanima mestoma | Ustanovil polje z {count} dokončanimi mesti | Ustanovil polje z {count} dokončanimi mesti",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
@@ -1613,6 +1673,11 @@
     "en": "Darmstadtium",
     "value": "Darmstadtij",
     "source": "manual"
+  },
+  "game.scoring.item-farmers": {
+    "en": "Farmers",
+    "value": "Kmetje",
+    "source": "ai-claude"
   },
   "game.scoring.item-grain": {
     "en": "Grain",

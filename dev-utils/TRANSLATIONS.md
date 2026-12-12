@@ -47,9 +47,9 @@ written file against the previous version and assert each changed key was marked
 ## Why pages are saved by hand
 
 `wikicarpedia.com` is behind an Anubis proof-of-work bot gate: every URL (`?action=raw`, `api.php`,
-`Special:Export`, the REST API) answers HTTP 200 with an HTML challenge page, so `yarn update-locales`
+`Special:Export`, the REST API) answers HTTP 200 with an HTML challenge page, so `yarn sync-locales`
 cannot download anything. A browser passes it transparently. The durable fix is to ask the wiki operator
-for an Anubis allowlist on `?action=raw` for this page; then `update-locales` works untouched.
+for an Anubis allowlist on `?action=raw` for this page; then `sync-locales` works untouched.
 
 ## Commands
 

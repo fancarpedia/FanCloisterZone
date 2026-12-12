@@ -404,6 +404,16 @@
     "value": "Выложив тайл с лютней, можно разместить ноту на дороге, в городе или на поле. Завершённый объект приносит бонус за ноту, а незавершённый объект с нотой не приносит очков.",
     "source": "ai-claude"
   },
+  "expansion.cleric-and-serf": {
+    "en": "Cleric and Serf",
+    "value": "Клирик и Крепостной",
+    "source": "ai-claude"
+  },
+  "expansion.cleric-and-serf-description": {
+    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
+    "value": "Клирик достаётся игроку с наибольшим числом подсчитанных монастырей, Крепостной — за лучший амбар или ферму; завершайте чужие монастыри, чтобы получать жетоны монастырей.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Хижины рыбака",
@@ -914,6 +924,21 @@
     "value": "Последний год",
     "source": "manual"
   },
+  "game-setup.variant.serf-variant.barn": {
+    "en": "to the barn that removes the most farmers",
+    "value": "амбару, убравшему больше всего фермеров",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.description": {
+    "en": "With barns, the Serf goes {}.",
+    "value": "С амбарами Крепостной достаётся {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.serf-variant.farmers": {
+    "en": "to the first farmer, then to the largest farm",
+    "value": "первому фермеру, затем самой большой ферме",
+    "source": "ai-claude"
+  },
   "game-setup.variant.share-of-games": {
     "en": "{percent}% of finished games",
     "value": "{percent} % завершённых игр",
@@ -1179,6 +1204,21 @@
     "value": "Дворец",
     "source": "manual"
   },
+  "game.element.cleric": {
+    "en": "Cleric",
+    "value": "Клирик",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-token": {
+    "en": "Cloister token",
+    "value": "Жетон монастыря",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-tokens": {
+    "en": "Cloister tokens",
+    "value": "Жетоны монастырей",
+    "source": "ai-claude"
+  },
   "game.element.curd-cheese": {
     "en": "Olomouc Curd Cheese",
     "value": "Оломоуцкий сыр",
@@ -1213,6 +1253,11 @@
     "en": "Royal Privileges",
     "value": "Королевские привилегии",
     "source": "manual"
+  },
+  "game.element.serf": {
+    "en": "Serf",
+    "value": "Крепостной",
+    "source": "ai-claude"
   },
   "game.element.small-follower": {
     "en": "Standard Meeple",
@@ -1307,6 +1352,11 @@
   "game.placement.city-of-carcassonne": {
     "en": "Placed meeple to City of Carcassonne – {district}",
     "value": "Мипл размещён в Городе Каркассон – {district}",
+    "source": "ai-claude"
+  },
+  "game.placement.cleric-for-cloisters-plural": {
+    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "value": "За 0 подсчитанных монастырей | За {count} подсчитанный монастырь | За {count} подсчитанных монастыря | За {count} подсчитанных монастырей",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -1422,6 +1472,16 @@
   "game.placement.royal-privilege-earned": {
     "en": "Earned by crossing field {field} on the scoring board",
     "value": "Получен при прохождении деления {field} шкалы очков",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-barn-plural": {
+    "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
+    "value": "За амбар, убравший 0 фермеров | За амбар, убравший {count} фермера | За амбар, убравший {count} фермеров | За амбар, убравший {count} фермеров",
+    "source": "ai-claude"
+  },
+  "game.placement.serf-for-farm-plural": {
+    "en": "Established a farm of 0 completed cities | Established a farm of 1 completed city | Established a farm of {count} completed cities",
+    "value": "Основал ферму из 0 завершённых городов | Основал ферму из {count} завершённого города | Основал ферму из {count} завершённых городов | Основал ферму из {count} завершённых городов",
     "source": "ai-claude"
   },
   "game.placement.source-barn-field-join": {
@@ -1613,6 +1673,11 @@
     "en": "Darmstadtium",
     "value": "Дармштадтий",
     "source": "manual"
+  },
+  "game.scoring.item-farmers": {
+    "en": "Farmers",
+    "value": "Фермеры",
+    "source": "ai-claude"
   },
   "game.scoring.item-grain": {
     "en": "Grain",
