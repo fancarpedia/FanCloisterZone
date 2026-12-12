@@ -16,7 +16,7 @@ describe('the history scrolls by touch (web build on phones)', () => {
 
   it('drag and wheel share the same clamped scroll', () => {
     const methods = src.slice(src.indexOf('scrollBy (delta)'))
-    expect(methods).toContain('this.offset = Math.min(Math.max(0, this.offset + delta), Math.max(0, maxOffset))')
+    expect(methods).toContain('this.offset = Math.min(Math.max(0, this.offset + delta), this.maxOffset(this.scoringBoardHeight()))')
     expect(methods).toContain('this.scrollBy(ev.deltaY / 3)')
     expect(methods).toContain('this.scrollBy(this._touchY - y)')
     expect(methods).toContain('if (ev.cancelable) ev.preventDefault()')

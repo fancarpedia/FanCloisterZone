@@ -14,7 +14,7 @@
 import { mapGetters } from 'vuex'
 
 import TokenImage from '@/components/game/TokenImage'
-import { previousHolder } from '@/utils/award-holder'
+import { awardInvolvedPlaces, barnAwardLayers, placesAsThen, previousHolder } from '@/utils/award-holder'
 
 export default {
   components: {
@@ -95,21 +95,58 @@ export default {
           ...(lines.length ? { noteText: lines.join(' · ') } : {})
         })
       }
+      // Cleric and Serf: who got it, what it was won with (cloisters scored, the farmers a barn
+      // removed, the farm size; 0 for the Serf's first farmer), and from whom the Cleric / Serf tile
+      // was taken (a cloister token comes from the supply, from the tiles lit below)
+      if (['CLERIC', 'SERF', 'CLOISTER_TOKEN'].includes(this.ev.token)) {
+        const lines = []
+        const wonWith = this.ev.wonWith
+        if (this.ev.token === 'CLERIC' && wonWith) {
+          lines.push(this.$tc('game.placement.cleric-for-cloisters-plural', wonWith, { count: wonWith }))
+        } else if (this.ev.token === 'SERF' && wonWith != null) {
+          if (this.ev.barn) lines.push(this.$tc('game.placement.serf-for-barn-plural', wonWith, { count: wonWith }))
+          else if (wonWith === 0) lines.push(this.$t('game.placement.serf-first-farmer'))
+          else lines.push(this.$tc('game.placement.serf-for-farm-plural', wonWith, { count: wonWith }))
+        }
+        const previous = this.ev.token === 'CLOISTER_TOKEN' ? null : previousHolder(this.$store.state.game.history, this.ev)
+        const p = previous !== null && previous !== this.ev.player ? (this.$store.state.game.players || [])[previous] : null
+        if (p) lines.push(this.$t('game.placement.taken-from', { player: p.name }))
+        this.$store.commit('board/placementPanel', {
+          kind: 'received',
+          token: this.ev.token,
+          player: this.ev.player,
+          byPlayer: true,
+          byKey: 'game.placement.received-by',
+          ...(lines.length ? { noteText: lines.join(' · ') } : {})
+        })
+        // the Serf won by a barn: the barn and the farmers it removed
+        const layers = barnAwardLayers(this.ev)
+        if (layers.length) {
+          for (const l of layers) this.$store.dispatch('board/showLayer', l)
+          return
+        }
+      }
       if (this.ev.feature) {
         const feature = this.featureOn(this.ev.feature)
-        const places = feature.places.map(p => {
-          return {
-            tile: this.tileOn(p),
-            feature: feature.type,
-            location: p[2]
-          }
-        })
+        // the feature as it was then when the event says so (the Serf's farm as established), else
+        // as it is now
+        const places = this.ev.places
+          ? placesAsThen(this.ev.places, this.ev.feature.feature, this.tileOn)
+          : feature.places.map(p => {
+            return {
+              tile: this.tileOn(p),
+              feature: feature.type,
+              location: p[2]
+            }
+          })
         this.$store.dispatch('board/showLayer', {
           layer: 'EmphasizeLayer',
           props: {
             emphasis: {
               type: 'feature',
-              places
+              places,
+              // what was counted for it (the Serf's farm: its cities), tinted
+              involved: awardInvolvedPlaces(this.ev, this.featureOn, this.tileOn)
             }
           }
         })
@@ -128,7 +165,8 @@ export default {
 
     onMouseLeave () {
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
-      if (['CURD_CHEESE', 'GOLD', 'KING', 'ROBBER'].includes(this.ev.token)) {
+      if (this.ev.barn) this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
+      if (['CURD_CHEESE', 'GOLD', 'KING', 'ROBBER', 'CLERIC', 'SERF', 'CLOISTER_TOKEN'].includes(this.ev.token)) {
         this.$store.commit('board/placementPanel', null)
       }
     }

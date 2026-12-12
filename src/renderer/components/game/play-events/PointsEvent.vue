@@ -41,6 +41,7 @@ import { isMeepleOffSpot } from '@/utils/meeple-spot'
 import { scoreMoves } from '@/utils/score-moves'
 import { playerGoldSources } from '@/utils/gold-history'
 import { revealedAt, ROYAL_PRIVILEGE_TYPES } from '@/utils/royal-privileges'
+import { placesOfFeatures } from '@/utils/award-holder'
 
 export default {
   components: {
@@ -307,6 +308,17 @@ export default {
         return
       }
 
+      // A score with no place of its own but the pieces it counted (the Serf's final score: every
+      // farmer and barn on the board): those marked as counted where they stand
+      if (!ptr && (points.involvedMeeples || []).length) {
+        this.$store.dispatch('board/showLayer', {
+          layer: 'EventMeeplesLayer',
+          props: { meeples: points.involvedMeeples.map(m => ({ ...m, involved: true })), winners: [] }
+        })
+        this.$store.commit('board/pointsExpression', points)
+        return
+      }
+
       // A score with no place of its own but what it was for (final King / Robber Baron: every
       // completed city / road counted, or the King's city / the Robber Baron's road): those, lit
       if (!ptr && (points.involved || []).length) {
@@ -333,10 +345,11 @@ export default {
         } else if (ptr.fields) {
           // Kingdoms: the capital, the shapes of every field touching it, and every city those
           // fields touch — the ones counted (3 points each)
-          this.showFeatures(
-            this.featureOn(ptr.featurePointer),
-            ...ptr.fields.map(fp => this.featureOn(fp)),
-            ...(ptr.cities || []).map(fp => this.featureOn(fp))
+          // (the cities tinted amber as counted, docs/HIGHLIGHTING.md)
+          this.emphasizeFeatures(
+            [this.featureOn(ptr.featurePointer), ...ptr.fields.map(fp => this.featureOn(fp))],
+            [],
+            placesOfFeatures(ptr.cities, this.featureOn, this.tileOn)
           )
         } else if (ptr.source) {
           // A castle takes the points of the best completed feature beside it, so highlight that
@@ -345,9 +358,9 @@ export default {
         } else if (ptr.position && !ptr.location) {
           this.showTile(ptr.position)
         } else if (points.cities && points.cities.length) {
-          // a field (or barn) score: the field and every completed city / castle it counted — lit
-          // together, as a Kingdoms score lights its cities
-          this.showFeatures(this.featureOn(ptr), ...points.cities.map(fp => this.featureOn(fp)))
+          // a field (or barn) score: the field lit, and every completed city / castle it counted
+          // tinted amber as counted (docs/HIGHLIGHTING.md), as the Watchtower's counted cities
+          this.emphasizeFeatures([this.featureOn(ptr)], [], placesOfFeatures(points.cities, this.featureOn, this.tileOn))
         } else {
           const feature = this.featureOn(ptr)
           if (feature) {

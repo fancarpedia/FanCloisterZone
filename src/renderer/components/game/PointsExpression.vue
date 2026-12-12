@@ -87,6 +87,10 @@ const TITLE_MAPPING = {
   'ringmaster': 'game.feature.ringmaster',
   'robber': 'game.feature.robber',
   'king+robber': 'game.feature.king-and-robber',
+  // Cleric and Serf (fan expansion)
+  'cleric': 'game.element.cleric',
+  'serf': 'game.element.serf',
+  'cloister-tokens': 'game.element.cloister-tokens',
   'special-monastery': 'game.feature.special-monastery',
   'gold': 'game.feature.gold-ingots',
   'vodyanoy': 'game.feature.vodyanoy',

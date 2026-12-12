@@ -191,7 +191,8 @@ describe('a regular deployment in the placement panel', () => {
 describe('player-chosen placements in the placement panel', () => {
   it('a placed tile: the tile, placed by the turn player', () => {
     const src = read('TilePlacedEvent.vue')
-    expect(src).toContain("titleKey: 'game.placement.title.tile-placed'")
+    // a tile placed from the Bazaar supply has its own title
+    expect(src).toContain("titleKey: fromBazaar ? 'game.placement.title.tile-placed-from-bazaar' : 'game.placement.title.tile-placed'")
     expect(src).toContain("byKey: 'game.placement.placed-by'")
     expect(src).toContain('player: { type: Number, default: null }')
     expect(src).toContain("this.$store.commit('board/placementPanel', null)")
@@ -273,6 +274,9 @@ describe('every neutral figure move shows where it came from', () => {
 
   it('is used for every non-courier move and for removals', () => {
     expect(moved).toContain('// removed from the board: show where it stood\n        this.showMoveGhosts()')
-    expect(moved).toContain('      this.showMoveGhosts()\n\n      // For the fairy / black fairy')
+    // after the courier branch: every other move draws its ghosts too
+    const courierBranch = moved.indexOf('this.showCourierMove()')
+    expect(courierBranch).toBeGreaterThan(0)
+    expect(moved.indexOf('      this.showMoveGhosts()\n', courierBranch)).toBeGreaterThan(courierBranch)
   })
 })

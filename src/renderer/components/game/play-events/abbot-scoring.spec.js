@@ -16,15 +16,15 @@ const en = JSON.parse(read('../../../locales/en.json'))
 const start = src.indexOf('    onMouseEnter () {')
 const body = src.slice(src.indexOf('{', start) + 1, src.indexOf('\n    },', start))
 // eslint-disable-next-line no-new-func
-const run = new Function('withCause', 'isEatenByDragon', 'dragonMoveOf', 'showDragonMove', body)
+const run = new Function('withCause', 'isEatenByDragon', 'dragonMoveOf', 'showDragonMove', 'BARN_SOURCES', body)
 const onMouseEnter = function () {
-  return run.call(this, e => e, () => false, () => null, () => {})
+  return run.call(this, e => e, () => false, () => null, () => {}, ['BARN_PLACEMENT', 'BARN_FIELD_JOIN'])
 }
 
 const hover = ev => {
   const commit = vi.fn()
   const dispatch = vi.fn()
-  onMouseEnter.call({ captured: false, sourceTile: null, ev, player: 0, $store: { commit, dispatch } })
+  onMouseEnter.call({ captured: false, sourceTile: null, ev, player: 0, showBarnRemoval: () => false, $store: { commit, dispatch } })
   const panel = commit.mock.calls.find(c => c[0] === 'board/placementPanel')
   return { panel: panel ? panel[1] : null, dispatch }
 }

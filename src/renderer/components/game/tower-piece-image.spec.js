@@ -14,7 +14,10 @@ describe('a placed tower piece in the placement panel', () => {
     expect(panel).toContain("TOWER_PIECE: require('~/assets/figures/tower.png')")
     expect(panel).toContain("BLACK_TOWER_PIECE: require('~/assets/figures/black_tower.png')")
     expect(panel).toContain("WHITE_TOWER_PIECE: require('~/assets/figures/white_tower.png')")
-    expect(panel).toMatch(/<img v-else-if="towerPieceImage" :src="towerPieceImage" class="tower-piece-image">\n\s+<TokenImage v-else-if="expr.token"/)
+    // the tower artwork is tried before the generic token image (a Royal Privilege face may sit between)
+    const tower = panel.indexOf('<img v-else-if="towerPieceImage" :src="towerPieceImage" class="tower-piece-image">')
+    expect(tower).toBeGreaterThan(0)
+    expect(panel.indexOf('<TokenImage v-else-if="expr.token"')).toBeGreaterThan(tower)
   })
 
   it('everywhere else (history, supply) keeps the tower icon', () => {

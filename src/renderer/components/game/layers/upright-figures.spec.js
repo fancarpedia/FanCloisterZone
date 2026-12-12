@@ -37,7 +37,9 @@ describe('pieces and neutral figures stay upright on a turned board', () => {
     expect(tokens).toContain('upright(-40, -40)') // tunnel
     expect(tokens).toContain('upright(750, 92.5)') // gold
     expect(tokens).toContain('upright(132, 270)') // little building tower
-    expect(tokens.split('upright(135, 135)')).toHaveLength(6) // the five gambler's luck shields
+    // the Gambler's Luck shields, drawn by one loop
+    expect(tokens).toContain('v-for="shield in gamblersShields"')
+    expect(tokens).toContain("transformPoint(shield.pointer) + ' ' + upright(135, 135)")
     expect(read('NeutralFigureGhostLayer.vue')).toContain("if (transform) transform += ' ' + this.upright()")
   })
 })

@@ -15,9 +15,15 @@ describe('GameElement scoringBoard option', () => {
     expect(elementsNeedScoringBoard({ 'small-follower': 7, 'farmers': true }, GameElement.get)).toBe(false)
     expect(elementsNeedScoringBoard({ 'small-follower': 7, 'royal-privileges': false }, GameElement.get)).toBe(false)
     expect(elementsNeedScoringBoard({ 'small-follower': 7, 'royal-privileges': true }, GameElement.get)).toBe(true)
-// The GameElement option `scoringBoard: true` makes a game using that element show the scoring
+  })
 
-// board. No real element sets it at present, so the mechanism is checked with stand-in elements.
+  it('is set on no other real element', () => {
+    expect(GameElement.all().filter(e => e.scoringBoard).map(e => e.id)).toEqual(['royal-privileges'])
+  })
+})
+
+// The GameElement option `scoringBoard: true` makes a game using that element show the scoring
+// board; the mechanism itself, checked with stand-in elements.
 const ELEMENTS = {
   'with-board': { scoringBoard: true },
   'without-board': {}
@@ -40,10 +46,5 @@ describe('elementsNeedScoringBoard', () => {
   it('ignores unknown elements and a missing setup', () => {
     expect(elementsNeedScoringBoard({ 'no-such-element': true }, getElement)).toBe(false)
     expect(elementsNeedScoringBoard(null, getElement)).toBe(false)
-  })
-
-  it('no real element asks for the board: it shows only when set to always visible', () => {
-    expect(GameElement.all().filter(e => e.scoringBoard).map(e => e.id)).toEqual([])
-    expect(elementsNeedScoringBoard({ 'small-follower': 7, 'inn': true, 'mini-follower': 3 }, GameElement.get)).toBe(false)
   })
 })

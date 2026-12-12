@@ -51,7 +51,14 @@ export const ITEM_LABEL_KEYS = {
   'trade-goods.WINE': 'game.scoring.item-wine',
   'trade-goods.CLOTH': 'game.scoring.item-cloth',
   'trade-goods.GRAIN': 'game.scoring.item-grain',
-  'flowers': 'game.feature.flowers'
+  'flowers': 'game.feature.flowers',
+  // Cleric and Serf
+  'cleric': 'game.element.cleric',
+  'cloister-tokens': 'game.element.cloister-tokens',
+  'abbeys': 'game.element.abbey',
+  'cathedrals': 'game.feature.cathedral',
+  'farmers': 'game.scoring.item-farmers',
+  'barns': 'game.element.barn'
 }
 
 // The label for one item name; `vm` is any component (for $t / $te). Falls back to the raw

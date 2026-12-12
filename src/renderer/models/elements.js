@@ -119,6 +119,12 @@ export const PRE_DRAW_INCOMPATIBLE = [
 export const TRADERS = GameElement.TRADERS = new GameElement('traders', 'Trade goods', Boolean, { selector: 'city[resource]' })
 export const KING = GameElement.KING = new GameElement('king', 'King', Boolean, { default: false })
 export const ROBBER = GameElement.ROBBER = new GameElement('robber', 'Robber', Boolean, { default: false })
+// Cleric and Serf (fan expansion), two components, both switched on by its tiles (implies) or picked
+// alone: $t('game.element.cleric') — the Cleric tile for the most scored cloisters, and cloister
+// tokens for completing others' cloisters; $t('game.element.serf') — the Serf tile for the best barn
+// (or, without barns / with the serf-variant rule, the first farmer and the largest farm)
+export const CLERIC = GameElement.CLERIC = new GameElement('cleric', 'Cleric', Boolean, { default: false })
+export const SERF = GameElement.SERF = new GameElement('serf', 'Serf', Boolean, { default: false })
 export const GOLD = GameElement.GOLD = new GameElement('gold', 'Gold pieces', Boolean, { selector: 'goldmine', notOnWeb: true })
 
 // Game mechanics
@@ -287,6 +293,8 @@ export const ELEMENT_ICONS = {
   'traders': { fig: 'trade.png', h: 45 },
   'king': { fig: 'king.png' },
   'robber': { fig: 'robber.png' },
+  'cleric': { fig: 'cleric.png', h: 45 },
+  'serf': { fig: 'serf.png', h: 45 },
   'gold': { fig: 'gold.png', h: 40 },
   // tile features — artwork in assets/features/<edition>/
   'garden': { feature: 'C1/garden.png', w: 80, h: 55 },

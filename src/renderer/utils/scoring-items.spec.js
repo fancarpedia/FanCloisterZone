@@ -24,7 +24,9 @@ describe('scoring item labels', () => {
       'little-buildings.LB_SHED', 'little-buildings.LB_HOUSE', 'little-buildings.LB_TOWER',
       'sheep.SHEEP_1X', 'sheep.SHEEP_4X', 'sheep.WOLF',
       'trade-goods.WINE', 'trade-goods.CLOTH', 'trade-goods.GRAIN',
-      'flowers.FLOWERS_BLUE', 'marketplace.0', 'marketplace.3'
+      'flowers.FLOWERS_BLUE', 'marketplace.0', 'marketplace.3',
+      // Cleric and Serf (fan expansion)
+      'cleric', 'abbeys', 'cathedrals', 'farmers', 'barns', 'cloister-tokens'
     ]
     const raw = engineItems.filter(name => scoringItemLabel(name, vm) === name)
     expect(raw).toEqual([])
@@ -41,6 +43,14 @@ describe('scoring item labels', () => {
     expect(scoringItemLabel('sheep.SHEEP_3X', vm)).toBe('Sheep ×3')
     expect(scoringItemLabel('sheep.WOLF', vm)).toBe('Wolf')
     expect(scoringItemLabel('flowers.FLOWERS_WHITE', vm)).toBe('Flowers')
+  })
+
+  it('names the Cleric and Serf final-scoring items', () => {
+    expect(scoringItemLabel('cleric', vm)).toBe('Cleric')
+    expect(scoringItemLabel('abbeys', vm)).toBe('Abbey')
+    expect(scoringItemLabel('farmers', vm)).toBe('Farmers')
+    expect(scoringItemLabel('barns', vm)).toBe('Barn')
+    expect(scoringItemLabel('cloister-tokens', vm)).toBe('Cloister tokens')
   })
 
   it('falls back to the raw name for something unmapped', () => {

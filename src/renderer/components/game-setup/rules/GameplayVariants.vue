@@ -219,6 +219,17 @@
       </template>
     </RuleBox>
 
+    <RuleBox
+      v-if="!setup.ai"
+      :setup="setup"
+      :rules="[Rule.SERF_VARIANT]"
+      :read-only="readOnly"
+    >
+      <template #icon>
+        <img src="~/assets/figures/serf.png" height="35">
+      </template>
+    </RuleBox>
+
   </div>
 </template>
 

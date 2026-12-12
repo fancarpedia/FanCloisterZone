@@ -11,3 +11,104 @@ export const previousHolder = (history, ev) => {
   }
   return null
 }
+
+// Cleric and Serf: the tiles of the cloisters a player's cloister tokens came from (each
+// token-received CLOISTER_TOKEN event names the cloisters completed for it), for the player panel
+export const cloisterTokenPositions = (history, player) => {
+  const positions = []
+  for (const h of history || []) {
+    for (const e of (h && h.events) || []) {
+      if (e && e.type === 'token-received' && e.token === 'CLOISTER_TOKEN' && e.player === player) {
+        positions.push(...(e.positions || []))
+      }
+    }
+  }
+  return positions
+}
+
+// the tokens whose award is played as a flight into the player's supply (AwardTokenFlight)
+export const AWARD_TOKENS = ['KING', 'ROBBER', 'CLERIC', 'SERF', 'CLOISTER_TOKEN']
+
+// how many turns one live update may bring at most (AI players answering at once); more is a
+// game loaded or replaced
+const LIVE_TURNS = 3
+
+// The award events a history update brought in live, to animate: none when the history was
+// loaded or replaced at once (from an empty history, a jump of more than LIVE_TURNS turns) or
+// shrank (an undo). `before` / `after`: { turns, awards } — the history's turn count and the award
+// events in it.
+export const newAwards = (before, after) => {
+  if (!before || before.turns === 0 || after.turns < before.turns || after.turns > before.turns + LIVE_TURNS) return []
+  return after.awards.slice(before.awards.length)
+}
+
+// the last award of `token` to `player` in the history (the one their panel shows), or null
+export const latestAward = (history, player, token) => {
+  let last = null
+  for (const h of history || []) {
+    for (const e of (h && h.events) || []) {
+      if (e && e.type === 'token-received' && e.token === token && e.player === player) last = e
+    }
+  }
+  return last
+}
+
+// A Serf won by a barn, on the board: the barn pointed at, and the farmers its placement removed
+// drawn back where they stood (they have left the board) — they are what was counted, so they are
+// ringed as involved; the barn is only lit.
+// The board/showLayer payloads; none for any other award.
+export const barnAwardLayers = ev => {
+  if (!ev || !ev.barn) return []
+  return [
+    // (barn: it stands on the tile corner, not on the field's spot — EmphasizeLayer)
+    { layer: 'EmphasizeLayer', props: { emphasis: { type: 'meeple', barn: true, ...ev.barn } } },
+    {
+      layer: 'EventMeeplesLayer',
+      props: {
+        meeples: [
+          ...(ev.meeples || []).map(m => ({ type: m.type, player: m.player, position: m.position, feature: m.feature, location: m.location, involved: true })),
+          { type: 'Barn', player: ev.player, position: ev.barn.position, location: ev.barn.location }
+        ],
+        winners: []
+      }
+    }
+  ]
+}
+
+// { turns, awards } of a history, for newAwards
+export const awardSnapshot = history => {
+  const awards = []
+  for (const h of history || []) {
+    for (const e of (h && h.events) || []) {
+      if (e && e.type === 'token-received' && AWARD_TOKENS.includes(e.token)) awards.push(e)
+    }
+  }
+  return { turns: (history || []).length, awards }
+}
+
+// Features given one pointer each (a farm's cities and castles), as the places EmphasizeLayer tints
+// amber as counted (`involved`, one joined shape per feature): every place of each feature.
+// featureOn / tileOn: the game store getters.
+export const placesOfFeatures = (pointers, featureOn, tileOn) => {
+  const places = []
+  for (const fp of pointers || []) {
+    const feature = featureOn(fp)
+    if (!feature) continue
+    for (const p of feature.places) {
+      const tile = tileOn(p)
+      if (tile) places.push({ tile, feature: feature.type, location: p[2] })
+    }
+  }
+  return places
+}
+
+// What an award counted without winning it (ev.involved: the Serf's farm — the completed cities and
+// castles it supplied), tinted amber
+export const awardInvolvedPlaces = (ev, featureOn, tileOn) => placesOfFeatures(ev && ev.involved, featureOn, tileOn)
+
+// A feature as it was when something happened (the Serf's farm as it was established: `places`,
+// [x, y, location] each — it may have grown since), as EmphasizeLayer's feature places. `type`: the
+// feature type (Field). tileOn: the game store getter.
+export const placesAsThen = (places, type, tileOn) => (places || [])
+  .map(p => ({ tile: tileOn(p), feature: type, location: p[2] }))
+  .filter(p => p.tile)

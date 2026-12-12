@@ -22,6 +22,8 @@ import { ransomStatusOf, capturedOf } from '@/utils/ransom'
 import { getDefaultRules } from '@/models/rules'
 import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupUtils'
 import { errorText } from '@/utils/error-text'
+import { awardSnapshot, newAwards } from '@/utils/award-holder'
+import { awardFlights, HOLD_MAX_MS } from '@/utils/award-flight'
 
 const getSavedGameFilters = () => {
   return [{ name: $nuxt.$t('index.local.saved-game'), extensions: ['jcz'] }]
@@ -1714,7 +1716,22 @@ export const actions = {
       dispatch('apply', { type: autoCommitType, payload: { gameId: state.id }, force: true })
     } else {
       const gameFinished = state.phase !== response.phase && response.phase === 'GameOverPhase'
-      commit('update', response)
+      // An award token received in a move played now (King, Robber Baron, Cleric, Serf, a cloister
+      // token) flies into its player's supply (AwardTokenFlight) before the next turn shows: the
+      // new state is applied at once, but the turn stays with the player who scored, with no action
+      // (nothing to play, no AI asked), until the tokens have landed. A loaded game flies nothing.
+      const awards = allowAutoCommit && awardFlights.fly ? newAwards(awardSnapshot(state.history), awardSnapshot(response.history)) : []
+      if (awards.length) {
+        commit('update', { ...response, action: null, turnPlayer: state.turnPlayer })
+        const held = state.history
+        await Promise.race([awardFlights.fly(awards), new Promise(resolve => setTimeout(resolve, HOLD_MAX_MS))])
+        // a newer state applied meanwhile (another player's move) is not taken back
+        if (state.history === held) {
+          commit('update', { action: response.action, turnPlayer: response.turnPlayer, rejected: response.rejected })
+        }
+      } else {
+        commit('update', response)
+      }
       if (state.testScenario) {
         commit('testScenarioResult', verifyScenario(state, state.testScenario))
       }

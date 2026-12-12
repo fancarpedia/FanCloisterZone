@@ -48,6 +48,22 @@
       <template v-else-if="item.name === 'king'"><TokenImage token="KING" :height="40" /></template>
       <template v-else-if="item.name === 'robber'"><TokenImage token="ROBBER" :height="40" /></template>
       <template v-else-if="item.name === 'king+robber'"><img src="~/assets/figures/king_robber.png" width="40" height="40"></template>
+      <!-- Cleric and Serf: the Cleric's 10 + abbeys + cathedrals, the Serf's farmers + barns, the
+           cloister-token majority -->
+      <template v-else-if="item.name === 'cleric'"><TokenImage token="CLERIC" :height="40" /></template>
+      <template v-else-if="item.name === 'cloister-tokens'"><TokenImage token="CLOISTER_TOKEN" :height="40" /></template>
+      <template v-else-if="item.name === 'abbeys'"><ScoringIcon name="abbey" :size="40" /></template>
+      <template v-else-if="item.name === 'cathedrals'"><img src="~/assets/features/C1/cathedral.png" height="40"></template>
+      <template v-else-if="item.name === 'farmers'">
+        <svg class="meeple" :width="40" :height="40">
+          <use :href="`${MEEPLES_SVG}#small-follower`" />
+        </svg>
+      </template>
+      <template v-else-if="item.name === 'barns'">
+        <svg class="meeple" :width="40" :height="40">
+          <use :href="`${MEEPLES_SVG}#barn`" />
+        </svg>
+      </template>
       <template v-else-if="item.name === 'wind-rose'"><ExpansionSymbol :expansion="Expansion.WIND_ROSES" :style="{ width: 40, height: 40 }" /></template>
       <template v-else-if="item.name === 'yaga'"><ExpansionSymbol :expansion="Expansion.RUSSIAN_PROMOS" :style="{ width: 40, height: 40 }" /></template>
       <template v-else-if="item.name.startsWith('sheep.')"><TokenImage :token="item.name.replace('sheep.', '')" :height="40" /></template>

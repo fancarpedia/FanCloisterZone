@@ -205,6 +205,10 @@ const CATEGORIES = [
   { name: 'robber', title: 'core-messages.the-longest-road' },
   // King and Robber Baron held together score under one combined name
   { name: 'king+robber', title: 'game.feature.king-and-robber' },
+  // Cleric and Serf (fan expansion)
+  { name: 'cleric', title: 'game.element.cleric' },
+  { name: 'serf', title: 'game.element.serf' },
+  { name: 'cloister-tokens', title: 'game.element.cloister-tokens' },
   { name: 'gold', title: 'game.feature.gold' },
   { name: 'fairy', title: 'game.feature.fairy', explode: true },
   { name: 'black-fairy', title: 'game.feature.black-fairy', explode: true },
@@ -410,6 +414,9 @@ export default {
           'robber': (new Array(this.players.length)).fill(0),
           'king': (new Array(this.players.length)).fill(0),
           'king+robber': (new Array(this.players.length)).fill(0),
+          'cleric': (new Array(this.players.length)).fill(0),
+          'serf': (new Array(this.players.length)).fill(0),
+          'cloister-tokens': (new Array(this.players.length)).fill(0),
           'gold': (new Array(this.players.length)).fill(0),
           'fairy': (new Array(this.players.length)).fill(0),
           'black-fairy': (new Array(this.players.length)).fill(0),

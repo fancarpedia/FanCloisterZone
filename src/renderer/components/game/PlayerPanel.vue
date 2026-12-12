@@ -2,8 +2,10 @@
   <!-- use bg-color-N on whole section to not interact with capturd meeples-->
   <!-- `player-panel` is a stable hook, not a style: game.vue needs to tell a click on a panel
        apart from a click on the aside's empty space around it. -->
+  <!-- data-player-panel / data-token-anchor: where an award token flies to (AwardTokenFlight) -->
   <section
     class="player-panel"
+    :data-player-panel="index"
     :class="{
       'active-turn': index === turnPlayer,
       'active-action': index === actionPlayer,
@@ -69,7 +71,8 @@
       <div
         v-for="({ token, count, size, fp }) in tokens"
         :key="token"
-        class="item item-token"
+        :class="['item', 'item-token', { 'in-flight': count === 0 }]"
+        :data-token-anchor="index + '-' + token"
       >
         <TokenImage
           :token="token" :player="index"
@@ -143,6 +146,8 @@ import PlayerClock from '@/components/game/PlayerClock'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 
 import { FOLLOWER_ORDERING, TOKEN_ORDERING } from '@/constants/ordering'
+import { barnAwardLayers, cloisterTokenPositions, latestAward, placesAsThen, placesOfFeatures } from '@/utils/award-holder'
+import { flightKey, landedCount } from '@/utils/award-flight'
 
 export default {
   components: {
@@ -212,7 +217,9 @@ export default {
         .filter(([token, settings]) => !(token === 'FLOWERS_YELLOW' || token === 'FLOWERS_BLUE' || token === 'FLOWERS_VIOLET' || token === 'FLOWERS_WHITE'))
       	.map(([token, settings]) => 
       {
-        return { token, count: settings.count, size: settings.size ?? null, fp: settings.fp ?? null, ordering: TOKEN_ORDERING[token] }
+        // without those still flying in (AwardTokenFlight): 0 keeps the place they land on, unseen
+        const count = landedCount(flightKey(this.index, token), settings.count)
+        return { token, count, size: settings.size ?? null, fp: settings.fp ?? null, ordering: TOKEN_ORDERING[token] }
       })
       tokens.sort((a, b) => a.ordering - b.ordering)
       return tokens
@@ -261,10 +268,45 @@ export default {
     
     onMouseEnterToken (token, fp) {
       let emphasis
-      if (fp != null) {
-        const places = this.features.find(({ places, type }) => {
-          return type == fp.feature && !!places.find(p => p[0] === fp.position[0] && p[1] === fp.position[1] && p[2] === fp.location)
-        }).places.map(p => {
+      let involved = []
+      // the feature as it was then (the Serf's farm as established), instead of as it is now
+      let placesThen = null
+      // Cleric and Serf: the cloisters this player's tokens came from
+      if (token === 'CLOISTER_TOKEN') {
+        const positions = cloisterTokenPositions(this.$store.state.game.history, this.index)
+        if (positions.length) emphasis = { type: 'tiles', positions }
+      }
+      // the Cleric: the cloisters its holder scored during the game (what its count is from)
+      if (token === 'CLERIC') {
+        const positions = (this.player.tokens.CLERIC || {}).positions || []
+        if (positions.length) emphasis = { type: 'tiles', positions }
+      }
+      // the Serf: the farmers variant — the farm its size is from (fp: the largest farm established,
+      // which may be one the holder made after winning it) with the cities it counted, tinted; the
+      // barn variant — the barn its count is from, and the farmers that barn removed
+      if (token === 'SERF') {
+        if (fp != null) {
+          const serf = this.player.tokens.SERF || {}
+          involved = placesOfFeatures(serf.involved, this.$store.getters['game/featureOn'], this.tileOn)
+          if (serf.places) placesThen = placesAsThen(serf.places, fp.feature, this.tileOn)
+        } else {
+          // the barn the token is held for (the record barn, the holder's own included); a game
+          // saved before tokens carried it: the latest award's
+          const serf = this.player.tokens.SERF || {}
+          const award = serf.barn ? { player: this.index, barn: serf.barn, meeples: serf.meeples } : latestAward(this.$store.state.game.history, this.index, token)
+          const layers = barnAwardLayers(award)
+          for (const l of layers) this.$store.dispatch('board/showLayer', l)
+          if (layers.length) return
+        }
+      }
+      // (the feature found by its place, so a farm joined since lights whole; not found: nothing lit)
+      const feature = fp != null && this.features.find(({ places, type }) => {
+        return type === fp.feature && !!places.find(p => p[0] === fp.position[0] && p[1] === fp.position[1] && p[2] === fp.location)
+      })
+      if (placesThen) {
+        emphasis = { type: 'feature', places: placesThen, involved }
+      } else if (feature) {
+        const places = feature.places.map(p => {
           return {
             tile: this.tileOn(p),
             feature: fp.feature,
@@ -273,7 +315,8 @@ export default {
         });
         emphasis = {
           type: 'feature',
-          places: places
+          places: places,
+          involved
         }
       }
       if (emphasis) {
@@ -288,12 +331,17 @@ export default {
 
     onMouseLeaveToken (token) {
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
+      if (token === 'SERF') this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
     }
   }
 }
 </script>
 
 <style lang="sass" scoped>
+// an award token still flying in (AwardTokenFlight): its place kept for the landing, unseen
+.item-token.in-flight
+  visibility: hidden
+
 section
   margin-bottom: $panel-gap
   // min-height: 100px
@@ -482,7 +530,9 @@ aside.shrink-3 .player-clock.row-clock
       position: relative
       z-index: 2
       
-      &.token-KING,&.token-ROBBER
+      // the tokens shown with a size beside them (the Cleric: its cloisters; the Serf: its farm's
+      // cities or its barn's farmers)
+      &.token-KING,&.token-ROBBER,&.token-CLERIC,&.token-SERF
         vertical-align: top
 
     .stacked

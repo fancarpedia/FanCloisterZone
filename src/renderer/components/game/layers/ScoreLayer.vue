@@ -6,7 +6,7 @@
     <g
       v-for="(scores, key) in scoreSources"
       :key="key"
-      :transform="transformPointer(scores[0].ptr) + ' ' + counterBoardRotation() + (onRoyalPrivilege(scores[0].ptr) ? ` translate(0 ${-ABOVE_TOKEN})` : '')"
+      :transform="transformPointer(scores[0].ptr) + ' ' + counterBoardRotation() + liftOff(scores[0].ptr)"
     >
       <g
         v-for="(s, idx) in scores"
@@ -44,12 +44,18 @@ import { BASE_SIZE } from '@/constants/ui'
 // round the cell's centre), on screen however the board is turned, so the token stays visible
 const ABOVE_TOKEN = 335
 
+// a Barn / an Obelisk stands on a tile corner, its score on that corner too: the score sits above
+// the figure (drawn MEEPLE_SIZE high round the corner, as MeepleLayer cornerMeeples draws it, the
+// Obelisk 1.5 times), on screen however the board is turned, so the figure stays visible
+const CORNER_FIGURE_SIZE = { barn: BASE_SIZE * 0.32, obelisk: BASE_SIZE * 0.32 * 1.5 }
+const BULLET_HALF_HEIGHT = 120 // the score's rect below: 240 high
+const GAP = 20
+
 export default {
   mixins: [LayerMixin],
 
   data () {
     return {
-      ABOVE_TOKEN,
       selected: null
     }
   },
@@ -113,6 +119,14 @@ export default {
     // the score's pointer is a cell where a face-down Royal Privilege token lies
     onRoyalPrivilege (ptr) {
       return Array.isArray(ptr) && this.royalPrivileges.some(([x, y]) => x === ptr[0] && y === ptr[1])
+    },
+
+    // where the score is lifted to, on screen, off what it would cover: '' when nothing
+    liftOff (ptr) {
+      if (this.onRoyalPrivilege(ptr)) return ` translate(0 ${-ABOVE_TOKEN})`
+      const figure = ptr && ptr.featurePointer && typeof ptr.meepleId === 'string' && (ptr.meepleId.match(/\.(obelisk|barn)\./) || [])[1]
+      if (!figure) return ''
+      return ` translate(0 ${-(CORNER_FIGURE_SIZE[figure] / 2 + BULLET_HALF_HEIGHT + GAP)})`
     },
 
     transformPointer (ptr) {

@@ -1,0 +1,129 @@
+<template>
+  <!-- renderless: the flights are HTML overlays over the window (see flyToSupply) -->
+  <span v-if="false" />
+</template>
+
+<script>
+import { playVictory } from '@/utils/victory-sound'
+import { addInFlight, awardFlights, flightKey } from '@/utils/award-flight'
+
+// An award token received live (King, Robber Baron, Cleric, Serf, a cloister token): it grows to
+// the middle of the window with a glow (as a revealed token does, TokenLayer flyReveal), stays
+// there a moment with a victory fanfare (sounds on: the beep setting), then flies straight into
+// the player's supply in their player panel, where it is shown from then on. The store asks for
+// the flights (awardFlights.fly, store game applyEngineResponse) and holds the next turn till
+// they have landed.
+
+const IMAGES = {
+  KING: require('~/assets/figures/king.png'),
+  ROBBER: require('~/assets/figures/robber.png'),
+  CLERIC: require('~/assets/figures/cleric.png'),
+  SERF: require('~/assets/figures/serf.png'),
+  CLOISTER_TOKEN: require('~/assets/figures/cloister_token.png')
+}
+
+// the token's size in the middle: this part of the window's smaller side
+const SIZE = 0.3
+const GROW_MS = 650
+const SHOWN_MS = 1100
+const FLY_MS = 550
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+const src = img => (img && img.default ? img.default : img)
+
+export default {
+  created () {
+    this.queue = Promise.resolve()
+    this.overlays = []
+    // the tokens this component holds back from the panels, by flightKey
+    this.pending = {}
+    // the flights, one after another: resolved once the last has landed
+    this.fly = awards => {
+      for (const ev of awards) this.enqueue(ev)
+      return this.queue
+    }
+    awardFlights.fly = this.fly
+  },
+
+  beforeDestroy () {
+    if (awardFlights.fly === this.fly) awardFlights.fly = null
+    this.destroyed = true
+    for (const o of this.overlays) o.remove()
+    // the awards queued or flying land at once
+    for (const key of Object.keys(this.pending)) addInFlight(key, -this.pending[key])
+    this.pending = {}
+  },
+
+  methods: {
+    // one flight after another; the panel shows the token only once it has landed
+    enqueue (ev) {
+      if (!IMAGES[ev.token]) return
+      const key = flightKey(ev.player, ev.token)
+      const count = ev.count || 1
+      addInFlight(key, count)
+      this.pending[key] = (this.pending[key] || 0) + count
+      const landed = () => {
+        if (!this.pending[key]) return // already let go (destroyed)
+        this.pending[key] -= count
+        if (!this.pending[key]) delete this.pending[key]
+        addInFlight(key, -count)
+      }
+      // a failed flight is reported, and the next one still flies
+      this.queue = this.queue.then(() => this.flyToSupply(ev)).catch(e => console.error('Award flight failed', e)).then(landed)
+    },
+
+    // the token in the receiver's player panel (PlayerPanel data-token-anchor), else their panel
+    target (ev) {
+      return document.querySelector(`[data-token-anchor="${ev.player}-${ev.token}"]`) ||
+        document.querySelector(`[data-player-panel="${ev.player}"]`)
+    },
+
+    async flyToSupply (ev) {
+      if (this.destroyed || !IMAGES[ev.token]) return
+      if (this.$store.state.settings.beep) playVictory()
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
+      const box = document.createElement('img')
+      box.src = src(IMAGES[ev.token])
+      Object.assign(box.style, {
+        position: 'fixed',
+        left: `${(window.innerWidth - size) / 2}px`,
+        top: `${(window.innerHeight - size) / 2}px`,
+        width: `${size}px`,
+        height: `${size}px`,
+        objectFit: 'contain',
+        zIndex: 1000,
+        pointerEvents: 'none',
+        borderRadius: '6px',
+        willChange: 'transform, filter, opacity'
+      })
+      document.body.appendChild(box)
+      this.overlays.push(box)
+      const glow = 'drop-shadow(0 0 28px rgba(255, 210, 90, 0.85))'
+      const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0))'
+      try {
+        // up from nothing, with a little overshoot
+        await box.animate([
+          { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
+          { transform: 'scale(1)', filter: glow, opacity: 1 }
+        ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
+        await sleep(SHOWN_MS)
+        if (this.destroyed) return
+        // into the supply: wherever the panel is now (it may have scrolled meanwhile)
+        const el = this.target(ev)
+        const rect = el ? el.getBoundingClientRect() : null
+        const to = rect && rect.width
+          ? `translate(${rect.left + rect.width / 2 - window.innerWidth / 2}px, ${rect.top + rect.height / 2 - window.innerHeight / 2}px) scale(${Math.max(rect.width, rect.height) / size})`
+          : 'scale(0.05)'
+        await box.animate([
+          { transform: 'scale(1)', filter: glow, opacity: 1 },
+          { transform: to, filter: noGlow, opacity: rect && rect.width ? 1 : 0 }
+        ], { duration: FLY_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
+      } finally {
+        box.remove()
+        this.overlays = this.overlays.filter(o => o !== box)
+      }
+    }
+  }
+}
+</script>

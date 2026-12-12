@@ -61,6 +61,7 @@ export default {
         tradeGoods: { title: this.$t('game.feature.trade-goods'), events: [] },
         gold: { title: this.$t('game.feature.gold-ingots'), events: [] },
         kingAndRobber: { title: this.$t('game.feature.king-and-robber'), events: [] },
+        clericAndSerf: { title: this.$t('expansion.cleric-and-serf'), events: [] },
         penalties: { title: this.$t('core-messages.penalties'), events: [] },
         bonuses: { title: this.$t('core-messages.bonuses'), events: [] },
         figures: { title: this.$t('core-messages.figures'), events: [] }
@@ -85,6 +86,8 @@ export default {
           rows.kingdoms.events.push(ev)
         } else if (type === 'king' || type === 'robber') {
           rows.kingAndRobber.events.push(ev)
+        } else if (type === 'cleric' || type === 'serf' || type === 'cloister-tokens') {
+          rows.clericAndSerf.events.push(ev)
         } else if (type === 'special-monastery') {
           rows.monasteries.events.push(ev)
         } else if (type === 'vodyanoy') {

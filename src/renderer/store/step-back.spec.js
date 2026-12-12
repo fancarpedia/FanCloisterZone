@@ -54,7 +54,7 @@ describe('dev Step Back in Save', () => {
   it('is in the Dev menu, enabled for any running game', () => {
     expect(menu).toContain("{ id: 'dev-step-back', label: $t('dev.step-back-in-save') || 'Step Back in Save'")
     expect(menu).toContain("'dev-step-back': false")
-    expect(layout).toMatch(/'dev-step-back': gameRunning\n/)
+    expect(layout).toMatch(/'dev-step-back': gameRunning[,\n]/)
     expect(layout).toContain("this.$store.dispatch('game/stepBack')")
   })
 })

@@ -214,6 +214,20 @@ export const ESCAPE_VARIANT = Rule.ESCAPE_VARIANT = new Rule('espace-variant', G
   }
 )
 
+// Cleric and Serf with Abbey & Mayor's barns: who takes the Serf — the barn variant (default) or the
+// No Barn variant (first farmer, then the largest farm) played with barns too
+export const SERF_VARIANT = Rule.SERF_VARIANT = new Rule('serf-variant', GAMEPLAY,
+  'With barns, the Serf goes {}.',
+  [[GameElement.SERF, GameElement.BARN]],
+  [
+    { value: 'barn', text: 'to the barn that removes the most farmers' },
+    { value: 'farmers', text: 'to the first farmer, then to the largest farm' }
+  ],
+  {
+    link: 'https://wikicarpedia.com/car/Special:MyLanguage/Cleric_and_Serf_(Fan_Expansion)'
+  }
+)
+
 // Gambler's Luck with the Mayor: the wiki only suggests the Mayor die table (3 = X)
 export const GAMBLERS_LUCK_MAYOR_TABLE = Rule.GAMBLERS_LUCK_MAYOR_TABLE = new Rule('gamblers-luck-mayor-table', GAMEPLAY,
   'Gambler\'s Luck with the Mayor: roll on the Mayor table (a 3 is an X).',

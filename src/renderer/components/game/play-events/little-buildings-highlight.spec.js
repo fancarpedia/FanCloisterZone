@@ -11,8 +11,8 @@ describe('a score that counted little buildings, hovered in the history', () => 
   it('tells the highlight when the points counted little buildings', () => {
     const ev = read('PointsEvent.vue')
     expect(ev).toContain("this.littleBuildings = (points.items || []).some(it => (it.name || '').startsWith('little-buildings'))")
-    // every highlight shape a score uses passes it on
-    expect(ev.match(/littleBuildings: this\.littleBuildings/g)).toHaveLength(3)
+    // every highlight shape a score uses passes it on (the Royal Privilege highlight too)
+    expect(ev.match(/littleBuildings: this\.littleBuildings/g)).toHaveLength(4)
   })
 
   it('opens each counted building in its own silhouette, with the margin a Bards note gets', () => {

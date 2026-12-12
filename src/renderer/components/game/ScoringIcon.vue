@@ -59,6 +59,11 @@ const MAPPING = {
   'king': { kind: 'img', value: require('~/assets/figures/king.png') },
   'robber': { kind: 'img', value: require('~/assets/figures/robber.png') },
   'king+robber': { kind: 'img', value: require('~/assets/figures/king_robber.png') },
+  // Cleric and Serf (fan expansion)
+  'cleric': { kind: 'img', value: require('~/assets/figures/cleric.png') },
+  'serf': { kind: 'img', value: require('~/assets/figures/serf.png') },
+  'cloister-tokens': { kind: 'img', value: require('~/assets/figures/cloister_token.png') },
+  'abbey': { kind: 'tile', value: 'AM/A' },
   'gold': { kind: 'img', value: require('~/assets/figures/gold.png') },
   'fairy': { kind: 'figure', value: 'fairy' },
   'black-fairy': { kind: 'figure', value: 'black-fairy' },

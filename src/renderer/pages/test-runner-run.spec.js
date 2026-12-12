@@ -88,7 +88,13 @@ describe('test runner runTest', () => {
     vi.useFakeTimers()
     const vm = makeVm({ load: () => new Promise(() => {}) })
     const pending = vm.runTest('a.jcz')
-    await vi.advanceTimersByTimeAsync(1200)
+    // vitest 0.25 has no advanceTimersByTimeAsync: let runTest reach its watchdog, run it, then let
+    // finish() close the game and run its 100 ms resolve timer
+    const flush = async () => { for (let i = 0; i < 10; i++) await Promise.resolve() }
+    await flush()
+    vi.advanceTimersByTime(1200)
+    await flush()
+    vi.advanceTimersByTime(200)
     const result = await pending
     expect(result.ok).toBe(false)
     expect(result.error).toMatch(/No result within/)

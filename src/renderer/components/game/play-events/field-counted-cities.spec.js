@@ -8,16 +8,17 @@ import { getters } from '@/store/game'
 
 // A field (or barn) score names the completed cities and castles its points counted: `cities` on
 // the score entry, one pointer each (engine Field.getCountedCities). Hovering the bullet lights the
-// field AND those cities / castles together — as a Kingdoms score lights the cities it counted
+// field and tints those cities / castles amber as counted (docs/HIGHLIGHTING.md, as the Watchtower's
+// counted cities: one joined shape per city) — as a Kingdoms score shows the cities it counted
 // (ptr.cities, castles included). No component-test harness here: the branch is pinned at source
 // level and the lookup it relies on is exercised directly.
 const DIR = path.dirname(fileURLToPath(import.meta.url))
 const src = fs.readFileSync(path.join(DIR, 'PointsEvent.vue'), 'utf8').split(String.fromCharCode(13)).join('')
 
 describe('the PointsEvent hover of a field score', () => {
-  it('lights the field together with every counted city / castle', () => {
+  it('lights the field and tints every counted city / castle as counted', () => {
     expect(src).toContain('} else if (points.cities && points.cities.length) {')
-    expect(src).toContain('this.showFeatures(this.featureOn(ptr), ...points.cities.map(fp => this.featureOn(fp)))')
+    expect(src).toContain('this.emphasizeFeatures([this.featureOn(ptr)], [], placesOfFeatures(points.cities, this.featureOn, this.tileOn))')
   })
 
   it('comes after the Kingdoms branch (its cities sit inside ptr) and before the single-feature one', () => {
@@ -29,8 +30,8 @@ describe('the PointsEvent hover of a field score', () => {
     expect(single).toBeGreaterThan(field)
   })
 
-  it('Kingdoms lights the cities it counted the same way (the engine includes castles there)', () => {
-    expect(src).toContain('...(ptr.cities || []).map(fp => this.featureOn(fp))')
+  it('Kingdoms tints the cities it counted the same way (the engine includes castles there)', () => {
+    expect(src).toContain('placesOfFeatures(ptr.cities, this.featureOn, this.tileOn)')
   })
 })
 

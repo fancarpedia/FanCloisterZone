@@ -34,6 +34,10 @@ const TOKENS = {
   GRAIN: { tag: 'img', src: require('~/assets/figures/grain.png') },
   KING: { tag: 'img', src: require('~/assets/figures/king.png') },
   ROBBER: { tag: 'img', src: require('~/assets/figures/robber.png') },
+  // Cleric and Serf (fan expansion): the two reward tiles and a cloister token
+  CLERIC: { tag: 'img', src: require('~/assets/figures/cleric.png') },
+  SERF: { tag: 'img', src: require('~/assets/figures/serf.png') },
+  CLOISTER_TOKEN: { tag: 'img', src: require('~/assets/figures/cloister_token.png') },
   SHEEP_1X: { tag: 'img', src: require('~/assets/figures/sheep_1x.png') },
   SHEEP_2X: { tag: 'img', src: require('~/assets/figures/sheep_2x.png') },
   SHEEP_3X: { tag: 'img', src: require('~/assets/figures/sheep_3x.png') },
@@ -76,11 +80,11 @@ export default {
       tunnelTokenColorCssClass: 'game/tunnelTokenColorCssClass'
     }),
 
-    getStyles() {
-      if (this.$vuetify.theme.dark === true && TOKENS[this.token].darkThemeFill ) return { fill: TOKENS[this.token].darkThemeFill } 
+    getStyles () {
+      if (this.$vuetify.theme.dark === true && TOKENS[this.token].darkThemeFill) return { fill: TOKENS[this.token].darkThemeFill }
       return TOKENS[this.token].fill ? { fill: TOKENS[this.token].fill } : {}
     },
-    
+
     tag () {
       if (this.token === 'ABBEY_TILE' || this.token === 'KINGDOM_PALACE') {
         return StandaloneTileImage

@@ -58,6 +58,8 @@
         <GameElementBox v-if="!ai" :item="GameElement.KING" />
         <GameElementBox v-if="!ai" :item="GameElement.ROBBER" />
         <GameElementBox v-if="!ai" :item="GameElement.GOLD" />
+        <GameElementBox v-if="!ai" :item="GameElement.CLERIC" />
+        <GameElementBox v-if="!ai" :item="GameElement.SERF" />
       </div>
     </ConfigSection>
   </div>

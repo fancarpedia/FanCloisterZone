@@ -107,6 +107,8 @@
       <!-- a player who left proposed to drop the time limit: accept / decline, or its outcome -->
       <TurnBasedProposal />
       <GameChat />
+      <!-- an award token received (King, Robber Baron, Cleric, Serf, cloister token): to the screen, into the supply -->
+      <AwardTokenFlight />
       <!-- Single-window web replaces the online lobby when a game starts, so surface the lobby-wide
            global chat here too (floating bullet). Self-hides when not connected online. Web only —
            on desktop the lobby lives in its own window. Offset left of the red GameChat button
@@ -156,6 +158,7 @@ import { ipcRenderer } from 'electron'
 
 import { isWeb } from '@/utils/version'
 import ActionPanel from '@/components/game/ActionPanel.vue'
+import AwardTokenFlight from '@/components/game/AwardTokenFlight.vue'
 import Board from '@/components/game/Board.vue'
 import FinalStats from '@/components/game/FinalStats.vue'
 import GameChat from '@/components/game/GameChat.vue'
@@ -186,6 +189,7 @@ const MAX_SHRINK = SHRINK_LEVELS[SHRINK_LEVELS.length - 1]
 
 export default {
   components: {
+    AwardTokenFlight,
     StandaloneTileImage,
     ObserversPanel,
     DiscardedTileNotice,
