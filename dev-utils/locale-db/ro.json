@@ -434,6 +434,16 @@
     "value": "Alege un cartonaș din mână",
     "source": "manual"
   },
+  "game.action.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Aruncare pentru aparatul de zbor",
+    "source": "ai-claude"
+  },
+  "game.action.flier-roll-distance-plural": {
+    "en": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles",
+    "value": "Zboară 0 cartonașe | Zboară 1 cartonaș | Zboară {count} cartonașe | Zboară {count} de cartonașe",
+    "source": "ai-claude"
+  },
   "game.action.host-terminated-the-game": {
     "en": "Host terminated the game. Connection was closed.",
     "value": "Gazda a încheiat partida. Conexiunea a fost închisă.",
@@ -644,6 +654,11 @@
     "value": "Pus de {player}",
     "source": "manual"
   },
+  "game.placement.ransom-paid-to": {
+    "en": "{prisoner} paid 3 points to {jailer}",
+    "value": "{prisoner} a plătit 3 puncte lui {jailer}",
+    "source": "ai-claude"
+  },
   "game.placement.received-by": {
     "en": "Received by {player}",
     "value": "Primit de {player}",
@@ -708,6 +723,11 @@
     "en": "{figure} placed on the Letter",
     "value": "Plasare pe Scrisoare: {figure}",
     "source": "manual"
+  },
+  "game.placement.title.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Răscumpărare plătită",
+    "source": "ai-claude"
   },
   "game.placement.title.removed": {
     "en": "{figure} removed",

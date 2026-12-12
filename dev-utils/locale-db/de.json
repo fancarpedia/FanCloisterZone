@@ -984,6 +984,16 @@
     "value": "Wähle ein Plättchen aus deiner Hand",
     "source": "manual"
   },
+  "game.action.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Wurf der Flugmaschine",
+    "source": "ai-claude"
+  },
+  "game.action.flier-roll-distance-plural": {
+    "en": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles",
+    "value": "Fliegt 0 Plättchen | Fliegt 1 Plättchen | Fliegt {count} Plättchen",
+    "source": "ai-claude"
+  },
   "game.action.host-terminated-the-game": {
     "en": "Host terminated the game. Connection was closed.",
     "value": "Der Host hat das Spiel beendet. Die Verbindung wurde getrennt.",
@@ -1449,6 +1459,11 @@
     "value": "Gelegt von {player}",
     "source": "manual"
   },
+  "game.placement.ransom-paid-to": {
+    "en": "{prisoner} paid 3 points to {jailer}",
+    "value": "{prisoner} zahlte {jailer} 3 Punkte",
+    "source": "ai-claude"
+  },
   "game.placement.received-by": {
     "en": "Received by {player}",
     "value": "Erhalten von {player}",
@@ -1558,6 +1573,11 @@
     "en": "{figure} placed on the Letter",
     "value": "{figure} auf den Brief gesetzt",
     "source": "manual"
+  },
+  "game.placement.title.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Lösegeld bezahlt",
+    "source": "ai-claude"
   },
   "game.placement.title.received": {
     "en": "{figure} received",

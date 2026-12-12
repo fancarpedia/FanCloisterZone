@@ -964,6 +964,16 @@
     "value": "Vyberte si kartičku z ruky",
     "source": "manual"
   },
+  "game.action.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Hod lietacieho stroja",
+    "source": "ai-claude"
+  },
+  "game.action.flier-roll-distance-plural": {
+    "en": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles",
+    "value": "Letí o 0 kartičiek | Letí o 1 kartičku | Letí o {count} kartičky | Letí o {count} kartičiek",
+    "source": "ai-claude"
+  },
   "game.action.host-terminated-the-game": {
     "en": "Host terminated the game. Connection was closed.",
     "value": "Hostiteľ ukončil hru. Spojenie bolo ukončené.",
@@ -1424,6 +1434,11 @@
     "value": "Položil hráč {player}",
     "source": "manual"
   },
+  "game.placement.ransom-paid-to": {
+    "en": "{prisoner} paid 3 points to {jailer}",
+    "value": "{prisoner} zaplatil 3 body hráčovi {jailer}",
+    "source": "ai-claude"
+  },
   "game.placement.received-by": {
     "en": "Received by {player}",
     "value": "Získal hráč {player}",
@@ -1533,6 +1548,11 @@
     "en": "{figure} placed on the Letter",
     "value": "Umiestnenie na List: {figure}",
     "source": "manual"
+  },
+  "game.placement.title.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Zaplatené výkupné",
+    "source": "ai-claude"
   },
   "game.placement.title.received": {
     "en": "{figure} received",

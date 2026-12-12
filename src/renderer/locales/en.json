@@ -352,6 +352,8 @@
       "ferries-player-can-move-ferries": "Player can move ferries",
       "ferries-player-must-place-a-ferry": "Player must place a ferry",
       "ferries-you-can-move-ferries": "You can move ferries",
+      "flier-roll": "Flying machine roll",
+      "flier-roll-distance-plural": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles",
       "gamblers-luck-outcome": "Gambler’s Luck outcome",
       "goldmines-place-a-gold-ingot": "Place a gold ingot",
       "goldmines-player-must-place-a-gold-ingot": "Player must place a gold ingot",
@@ -404,9 +406,7 @@
       "you-may-place-a-meeple-next-to-already-present-one": "You may place a meeple next to one already present.",
       "you-may-place-a-tile-from-supply": "You may place a tile from supply",
       "you-may-place-an-abbey": "You may place an abbey",
-      "your-action": "your action",
-      "flier-roll": "Flying machine roll",
-      "flier-roll-distance-plural": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles"
+      "your-action": "your action"
     },
     "cause": {
       "caused-by": "Caused by: {cause}",
@@ -605,6 +605,7 @@
       "moved-by": "Moved by {player}",
       "moved-from-city-of-carcassonne": "Moved from City of Carcassonne – {district}",
       "placed-by": "Placed by {player}",
+      "ransom-paid-to": "{prisoner} paid 3 points to {jailer}",
       "received-by": "Received by {player}",
       "removed-with": "{source}, by {player}",
       "robber-for-road-plural": "For the longest completed road: 0 tiles | For the longest completed road: 1 tile | For the longest completed road: {count} tiles",
@@ -628,15 +629,14 @@
         "moved": "{figure} moved",
         "placed": "{figure} placed",
         "placed-on-letter": "{figure} placed on the Letter",
+        "ransom-paid": "Ransom paid",
         "received": "{figure} received",
         "removed": "{figure} removed",
         "revealed": "{figure} revealed and scored",
         "scoring-abbot": "Scoring Abbot",
         "tile-placed": "Tile placed",
-        "tile-placed-from-bazaar": "Bazaar tile placed",
-        "ransom-paid": "Ransom paid"
-      },
-      "ransom-paid-to": "{prisoner} paid 3 points to {jailer}"
+        "tile-placed-from-bazaar": "Bazaar tile placed"
+      }
     },
     "ransom": {
       "already-paid": "A meeple was already bought back this turn — one per turn",

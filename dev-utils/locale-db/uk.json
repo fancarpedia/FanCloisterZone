@@ -2924,6 +2924,16 @@
     "value": "Ви можете переміщувати пороми",
     "source": "manual"
   },
+  "game.action.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Кидок літальної машини",
+    "source": "ai-claude"
+  },
+  "game.action.flier-roll-distance-plural": {
+    "en": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles",
+    "value": "Летить на 0 плиток | Летить на {count} плитку | Летить на {count} плитки | Летить на {count} плиток",
+    "source": "ai-claude"
+  },
   "game.action.gamblers-luck-outcome": {
     "en": "Gambler’s Luck outcome",
     "value": "Результат «Щастя гравця»",
@@ -4089,6 +4099,11 @@
     "value": "Виклав {player}",
     "source": "manual"
   },
+  "game.placement.ransom-paid-to": {
+    "en": "{prisoner} paid 3 points to {jailer}",
+    "value": "{prisoner} сплачує 3 очки гравцю {jailer}",
+    "source": "ai-claude"
+  },
   "game.placement.received-by": {
     "en": "Received by {player}",
     "value": "Отримав {player}",
@@ -4198,6 +4213,11 @@
     "en": "{figure} placed on the Letter",
     "value": "Розміщення на Листі: {figure}",
     "source": "manual"
+  },
+  "game.placement.title.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Викуп сплачено",
+    "source": "ai-claude"
   },
   "game.placement.title.received": {
     "en": "{figure} received",

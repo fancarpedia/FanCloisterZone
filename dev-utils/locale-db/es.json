@@ -984,6 +984,16 @@
     "value": "Elige una loseta de tu mano",
     "source": "manual"
   },
+  "game.action.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Tirada de la máquina voladora",
+    "source": "ai-claude"
+  },
+  "game.action.flier-roll-distance-plural": {
+    "en": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles",
+    "value": "Vuela 0 losetas | Vuela 1 loseta | Vuela {count} losetas",
+    "source": "ai-claude"
+  },
   "game.action.host-terminated-the-game": {
     "en": "Host terminated the game. Connection was closed.",
     "value": "El anfitrión ha terminado la partida. Se ha cerrado la conexión.",
@@ -1454,6 +1464,11 @@
     "value": "Puesto por {player}",
     "source": "manual"
   },
+  "game.placement.ransom-paid-to": {
+    "en": "{prisoner} paid 3 points to {jailer}",
+    "value": "{prisoner} pagó 3 puntos a {jailer}",
+    "source": "ai-claude"
+  },
   "game.placement.received-by": {
     "en": "Received by {player}",
     "value": "Obtenido por {player}",
@@ -1563,6 +1578,11 @@
     "en": "{figure} placed on the Letter",
     "value": "Colocación en la Carta: {figure}",
     "source": "manual"
+  },
+  "game.placement.title.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Rescate pagado",
+    "source": "ai-claude"
   },
   "game.placement.title.received": {
     "en": "{figure} received",

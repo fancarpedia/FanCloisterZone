@@ -984,6 +984,16 @@
     "value": "Izberi ploščico iz roke",
     "source": "manual"
   },
+  "game.action.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Met letečega stroja",
+    "source": "ai-claude"
+  },
+  "game.action.flier-roll-distance-plural": {
+    "en": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles",
+    "value": "Preleti 0 ploščic | Preleti {count} ploščico | Preleti {count} ploščici | Preleti {count} ploščice | Preleti {count} ploščic",
+    "source": "ai-claude"
+  },
   "game.action.host-terminated-the-game": {
     "en": "Host terminated the game. Connection was closed.",
     "value": "Gostitelj je končal igro. Povezava je bila prekinjena.",
@@ -1454,6 +1464,11 @@
     "value": "Položil {player}",
     "source": "manual"
   },
+  "game.placement.ransom-paid-to": {
+    "en": "{prisoner} paid 3 points to {jailer}",
+    "value": "{prisoner} je plačal 3 točke igralcu {jailer}",
+    "source": "ai-claude"
+  },
   "game.placement.received-by": {
     "en": "Received by {player}",
     "value": "Prejel {player}",
@@ -1563,6 +1578,11 @@
     "en": "{figure} placed on the Letter",
     "value": "Postavitev na Pismo: {figure}",
     "source": "manual"
+  },
+  "game.placement.title.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Odkupnina plačana",
+    "source": "ai-claude"
   },
   "game.placement.title.received": {
     "en": "{figure} received",

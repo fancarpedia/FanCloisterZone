@@ -694,6 +694,16 @@
     "value": "Choisissez une tuile de votre main",
     "source": "manual"
   },
+  "game.action.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Lancer de l'ornithoptère",
+    "source": "ai-claude"
+  },
+  "game.action.flier-roll-distance-plural": {
+    "en": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles",
+    "value": "Vole de 0 tuile | Vole de 1 tuile | Vole de {count} tuiles",
+    "source": "ai-claude"
+  },
   "game.action.host-terminated-the-game": {
     "en": "Host terminated the game. Connection was closed.",
     "value": "L’hôte a mis fin à la partie. La connexion a été fermée.",
@@ -1079,6 +1089,11 @@
     "value": "Placé par {player}",
     "source": "manual"
   },
+  "game.placement.ransom-paid-to": {
+    "en": "{prisoner} paid 3 points to {jailer}",
+    "value": "{prisoner} a payé 3 points à {jailer}",
+    "source": "ai-claude"
+  },
   "game.placement.received-by": {
     "en": "Received by {player}",
     "value": "Reçu par {player}",
@@ -1188,6 +1203,11 @@
     "en": "{figure} placed on the Letter",
     "value": "Pose sur la Lettre : {figure}",
     "source": "manual"
+  },
+  "game.placement.title.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Rançon payée",
+    "source": "ai-claude"
   },
   "game.placement.title.received": {
     "en": "{figure} received",

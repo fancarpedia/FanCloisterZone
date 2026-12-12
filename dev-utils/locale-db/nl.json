@@ -984,6 +984,16 @@
     "value": "Kies een tegel uit je hand",
     "source": "manual"
   },
+  "game.action.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Vliegtuigworp",
+    "source": "ai-claude"
+  },
+  "game.action.flier-roll-distance-plural": {
+    "en": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles",
+    "value": "Vliegt 0 tegels | Vliegt 1 tegel | Vliegt {count} tegels",
+    "source": "ai-claude"
+  },
   "game.action.host-terminated-the-game": {
     "en": "Host terminated the game. Connection was closed.",
     "value": "De host heeft het spel beëindigd. De verbinding is verbroken.",
@@ -1454,6 +1464,11 @@
     "value": "Gelegd door {player}",
     "source": "manual"
   },
+  "game.placement.ransom-paid-to": {
+    "en": "{prisoner} paid 3 points to {jailer}",
+    "value": "{prisoner} betaalde 3 punten aan {jailer}",
+    "source": "ai-claude"
+  },
   "game.placement.received-by": {
     "en": "Received by {player}",
     "value": "Ontvangen door {player}",
@@ -1563,6 +1578,11 @@
     "en": "{figure} placed on the Letter",
     "value": "{figure} op de Brief geplaatst",
     "source": "manual"
+  },
+  "game.placement.title.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Losgeld betaald",
+    "source": "ai-claude"
   },
   "game.placement.title.received": {
     "en": "{figure} received",

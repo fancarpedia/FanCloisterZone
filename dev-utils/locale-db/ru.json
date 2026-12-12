@@ -984,6 +984,16 @@
     "value": "Выберите тайл из руки",
     "source": "manual"
   },
+  "game.action.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Бросок для летательного аппарата",
+    "source": "ai-claude"
+  },
+  "game.action.flier-roll-distance-plural": {
+    "en": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles",
+    "value": "Пролетает 0 тайлов | Пролетает {count} тайл | Пролетает {count} тайла | Пролетает {count} тайлов",
+    "source": "ai-claude"
+  },
   "game.action.host-terminated-the-game": {
     "en": "Host terminated the game. Connection was closed.",
     "value": "Хост завершил игру. Соединение закрыто.",
@@ -1454,6 +1464,11 @@
     "value": "Выложил {player}",
     "source": "manual"
   },
+  "game.placement.ransom-paid-to": {
+    "en": "{prisoner} paid 3 points to {jailer}",
+    "value": "{prisoner} заплатил 3 очка игроку {jailer}",
+    "source": "ai-claude"
+  },
   "game.placement.received-by": {
     "en": "Received by {player}",
     "value": "Получил {player}",
@@ -1563,6 +1578,11 @@
     "en": "{figure} placed on the Letter",
     "value": "Размещение на Письме: {figure}",
     "source": "manual"
+  },
+  "game.placement.title.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Выкуп уплачен",
+    "source": "ai-claude"
   },
   "game.placement.title.received": {
     "en": "{figure} received",

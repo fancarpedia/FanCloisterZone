@@ -984,6 +984,16 @@
     "value": "Wybierz płytkę z ręki",
     "source": "manual"
   },
+  "game.action.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Rzut maszyny latającej",
+    "source": "ai-claude"
+  },
+  "game.action.flier-roll-distance-plural": {
+    "en": "Flies 0 tiles | Flies 1 tile | Flies {count} tiles",
+    "value": "Leci 0 płytek | Leci 1 płytkę | Leci {count} płytki | Leci {count} płytek",
+    "source": "ai-claude"
+  },
   "game.action.host-terminated-the-game": {
     "en": "Host terminated the game. Connection was closed.",
     "value": "Gospodarz zakończył grę. Połączenie zostało zamknięte.",
@@ -1454,6 +1464,11 @@
     "value": "Położył gracz {player}",
     "source": "manual"
   },
+  "game.placement.ransom-paid-to": {
+    "en": "{prisoner} paid 3 points to {jailer}",
+    "value": "{prisoner} zapłacił 3 punkty graczowi {jailer}",
+    "source": "ai-claude"
+  },
   "game.placement.received-by": {
     "en": "Received by {player}",
     "value": "Otrzymał gracz {player}",
@@ -1563,6 +1578,11 @@
     "en": "{figure} placed on the Letter",
     "value": "Umieszczenie na Liście: {figure}",
     "source": "manual"
+  },
+  "game.placement.title.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Okup zapłacony",
+    "source": "ai-claude"
   },
   "game.placement.title.received": {
     "en": "{figure} received",
