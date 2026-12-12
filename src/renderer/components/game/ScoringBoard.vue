@@ -129,9 +129,10 @@ const ARROW_HEAD = 10
 // how high the track arrow arches over the meeple row: grows with the move, within these bounds
 const ARC_MIN = 10
 const ARC_MAX = 24
-// a move past 49: each lap this much higher than the one before, all of them within LAPS_MAX_LIFT
-const LAP_STEP = 10
-const LAPS_MAX_LIFT = 44
+// a move past 49: the arrow climbs at this angle (degrees) along its laps — flatter when there
+// are many laps, so it never climbs more than RISE_MAX in all
+const RISE_DEG = 0.5
+const RISE_MAX = 90
 
 let uid = 0
 
@@ -203,9 +204,9 @@ export default {
 
     // the arrow of the track: curved paths arching over the meeples' centre line, and the arrowhead
     // at the end meeple's edge, turned along the curve's last direction. A move past 49 wraps: up
-    // from the start and off the board's right end, in again from its left end — once per lap, each
-    // lap a step higher, so a move of 50 or more points reads as laps — and at the last lap it runs
-    // high until just before the end place and falls down into it.
+    // from the start and off the board's right end, in again from its left end — once per lap —
+    // climbing at RISE_DEG all the way, so a move of 50 or more points reads as laps; at the last
+    // lap it climbs until just before the end place (90% of that run) and falls down into it.
     trackArrow () {
       const { from, to } = this.trackItems
       const y = from.y + from.size / 2
@@ -217,19 +218,27 @@ export default {
       const laps = Math.floor((boardPlace(this.track.from) + delta) / PLACES)
       let paths, control
       if (laps > 0) {
-        // the height of each lap: the first at ARC_MIN, each next one LAP_STEP higher (the steps
-        // shrink when there are many laps, so the arrow stays within LAPS_MAX_LIFT)
-        const step = Math.min(LAP_STEP, (LAPS_MAX_LIFT - ARC_MIN) / Math.max(laps - 1, 1))
-        const level = i => y - ARC_MIN - step * (i - 1)
-        paths = [`M ${start} ${y} Q ${start} ${level(1)} ${right} ${level(1)}`]
-        // the full laps across the whole board, each rising to the next height
+        // the run it climbs along: off the start (after a quick turn up), the full laps, and 90% of
+        // the last lap; the climb (per unit of run) at RISE_DEG, or flatter to stay within RISE_MAX
+        const firstX = start + PITCH
+        const lastRun = (tip - FIRST_EDGE) * 0.9
+        const run = (right - firstX) + (laps - 1) * (right - FIRST_EDGE) + lastRun
+        const climb = Math.min(Math.tan(RISE_DEG * Math.PI / 180), RISE_MAX / Math.max(run, 1))
+        // up from the start to ARC_MIN above the meeples, then climbing off the right end
+        let h = y - ARC_MIN
+        paths = [`M ${start} ${y} Q ${start} ${h} ${firstX} ${h} L ${right} ${h - climb * (right - firstX)}`]
+        h -= climb * (right - firstX)
+        // the full laps across the whole board, climbing on
         for (let i = 1; i < laps; i++) {
-          paths.push(`M ${FIRST_EDGE} ${level(i)} Q ${right} ${level(i)} ${right} ${level(i + 1)}`)
+          const top = h - climb * (right - FIRST_EDGE)
+          paths.push(`M ${FIRST_EDGE} ${h} L ${right} ${top}`)
+          h = top
         }
-        // the last lap: high until just before the end place, then down into it
-        const last = level(laps)
-        control = [tip, last]
-        paths.push(`M ${FIRST_EDGE} ${last} C ${tip - PITCH} ${last} ${tip} ${last} ${tip} ${y}`)
+        // the last lap: climbing for 90% of the way to the end place, then down into it
+        const peakX = FIRST_EDGE + lastRun
+        const peak = h - climb * lastRun
+        control = [tip, peak]
+        paths.push(`M ${FIRST_EDGE} ${h} L ${peakX} ${peak} C ${tip} ${peak - climb * (tip - peakX)} ${tip} ${peak} ${tip} ${y}`)
       } else {
         const lift = Math.min(ARC_MAX, Math.max(ARC_MIN, (tip - start) * 0.12))
         // the control point twice as high as the arch's top

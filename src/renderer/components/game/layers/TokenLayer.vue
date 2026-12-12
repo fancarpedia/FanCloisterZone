@@ -116,40 +116,35 @@
       <rect :data-reveal="r.key" x="240" y="240" width="420" height="420" fill="none" />
       <RoyalPrivilegeFace :type="r.type" :rotation="r.rotation" x="240" y="240" width="420" height="420" />
     </g>
+    <!-- a die just rolled (not a Gambler's Luck one, which turns into its shield): only the anchor
+         its flight starts and ends at (revealDice), upright in the middle of the rolled tile -->
     <g
-      v-for="pointer in tokens.GAMBLERSLUCKSHIELD_0"
-      :key="'gamblers-luck-shield-' + pointerAsKey(pointer)"
-      :transform="'translate(-140 -140) ' + transformPoint(pointer) + ' ' + upright(135, 135)"
+      v-for="d in flyingDice"
+      :key="'dice-' + d.key"
+      :transform="transformPosition(d.position) + ' ' + upright(450, 450)"
     >
-      <image href="~/assets/features/C1/gamblers-luck-shield-0.png" transform="scale(2.35)" />
+      <rect :data-reveal="'dice-' + d.key" x="240" y="240" width="420" height="420" fill="none" />
     </g>
+    <!-- a sheep token just drawn for a flock (Hills & Sheep): the anchor its flight starts and ends
+         at (revealSheep), upright on the shepherd's field -->
     <g
-      v-for="pointer in tokens.GAMBLERSLUCKSHIELD_1"
-      :key="'gamblers-luck-shield-' + pointerAsKey(pointer)"
-      :transform="'translate(-140 -140) ' + transformPoint(pointer) + ' ' + upright(135, 135)"
+      v-for="d in flyingSheep"
+      :key="'sheep-' + d.key"
+      :transform="transformPoint(d.pointer) + ' ' + upright()"
     >
-      <image href="~/assets/features/C1/gamblers-luck-shield-1.png" transform="scale(2.35)" />
+      <rect :data-reveal="'sheep-' + d.key" x="-150" y="-150" width="300" height="300" fill="none" />
     </g>
+    <!-- Gambler's Luck: the shields rolled on cities. One just rolled flies first (revealShield:
+         the die grows to the middle of the window and turns over into its shield) and shows here
+         once it has landed. -->
     <g
-      v-for="pointer in tokens.GAMBLERSLUCKSHIELD_2"
-      :key="'gamblers-luck-shield-' + pointerAsKey(pointer)"
-      :transform="'translate(-140 -140) ' + transformPoint(pointer) + ' ' + upright(135, 135)"
+      v-for="shield in gamblersShields"
+      :key="'gamblers-luck-shield-' + shield.key"
+      :transform="'translate(-140 -140) ' + transformPoint(shield.pointer) + ' ' + upright(135, 135)"
+      :class="['gamblers-luck-shield', { flying: flyingShields.includes(shield.key) }]"
     >
-      <image href="~/assets/features/C1/gamblers-luck-shield-2.png" transform="scale(2.35)" />
-    </g>
-    <g
-      v-for="pointer in tokens.GAMBLERSLUCKSHIELD_3"
-      :key="'gamblers-luck-shield-' + pointerAsKey(pointer)"
-      :transform="'translate(-140 -140) ' + transformPoint(pointer) + ' ' + upright(135, 135)"
-    >
-      <image href="~/assets/features/C1/gamblers-luck-shield-3.png" transform="scale(2.35)" />
-    </g>
-    <g
-      v-for="pointer in tokens.GAMBLERSLUCKSHIELD_X"
-      :key="'gamblers-luck-shield-' + pointerAsKey(pointer)"
-      :transform="'translate(-140 -140) ' + transformPoint(pointer) + ' ' + upright(135, 135)"
-    >
-      <image href="~/assets/features/C1/gamblers-luck-shield-X.png" transform="scale(2.35)" />
+      <rect :data-reveal="'shield-' + shield.key" width="270" height="270" fill="none" />
+      <image :href="SHIELD_SRC[shield.token]" transform="scale(2.35)" />
     </g>
   </g>
 </template>
@@ -159,9 +154,19 @@ import Vue from 'vue'
 import { mapGetters, mapState } from 'vuex'
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
+import Dice from '@/components/game/tokens/Dice'
+import { playBleat, playHowl } from '@/utils/sheep-sound'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
 const TOKEN_BACK_SRC = require('~/assets/figures/royal_privilege.png')
+// Gambler's Luck: the shield token per die result
+const SHIELD_SRC = {
+  GAMBLERSLUCKSHIELD_0: require('~/assets/features/C1/gamblers-luck-shield-0.png'),
+  GAMBLERSLUCKSHIELD_1: require('~/assets/features/C1/gamblers-luck-shield-1.png'),
+  GAMBLERSLUCKSHIELD_2: require('~/assets/features/C1/gamblers-luck-shield-2.png'),
+  GAMBLERSLUCKSHIELD_3: require('~/assets/features/C1/gamblers-luck-shield-3.png'),
+  GAMBLERSLUCKSHIELD_X: require('~/assets/features/C1/gamblers-luck-shield-X.png')
+}
 // a revealed Royal Privilege: it grows from its tile to a third of the window (REVEAL_SIZE), turns over (the back folds
 // to an edge, the face unfolds from it), is shown, then shoots back down onto its tile
 // the shown token's side, as a share of the window's smaller side: small enough to leave the
@@ -178,6 +183,18 @@ const HIGHLIGHT_AFTER_LANDING_MS = 2000
 const LANDED_MS = 1500
 // a token just laid: how long the cells and followers its placement scored stay highlighted
 const PLACED_HIGHLIGHT_MS = 2000
+// the wolf drawn: how long the shepherds it took take to leave once it has landed (the
+// taken-by-wolf animation in MeepleLayer)
+const WOLF_TAKEN_MS = 800
+
+// Hills & Sheep: the token drawn from the bag
+const SHEEP_SRC = {
+  SHEEP_1X: require('~/assets/figures/sheep_1x.png'),
+  SHEEP_2X: require('~/assets/figures/sheep_2x.png'),
+  SHEEP_3X: require('~/assets/figures/sheep_3x.png'),
+  SHEEP_4X: require('~/assets/figures/sheep_4x.png'),
+  WOLF: require('~/assets/figures/wolf.png')
+}
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
@@ -189,8 +206,11 @@ export default {
   mixins: [LayerMixin],
 
   data () {
-    // revealing: the tokens revealed just now, until LANDED_MS after their flight
-    return { TOKENS_SVG, revealing: [] }
+    // revealing: the tokens revealed just now, until LANDED_MS after their flight; flyingShields:
+    // the keys of the Gambler's Luck shields still in flight (hidden on the board till they land)
+    // flyingDice: the dice rolls in flight ({ key, position, value })
+    // flyingSheep: the sheep draws in flight ({ key, pointer, token })
+    return { TOKENS_SVG, SHIELD_SRC, revealing: [], flyingShields: [], flyingDice: [], flyingSheep: [] }
   },
 
   computed: {
@@ -203,6 +223,58 @@ export default {
       // [position, rotation] of the hovered tile placement, or null
       placementMouseOver: state => state.board.tilePlacementMouseOver
     }),
+
+    // the history's turns (inPlay)
+    historyTurns () {
+      return (this.$store.state.game.history || []).length
+    },
+
+    // every dice roll of the game but Gambler's Luck's (shown by its shield's flight):
+    // { key: turn:event, position, value }
+    diceRolls () {
+      const rolls = []
+      const history = this.$store.state.game.history || []
+      history.forEach((turn, t) => {
+        (turn.events || []).forEach((ev, e) => {
+          if (ev.type !== 'dicesix-roll') return
+          if (String(ev.action || '').startsWith('gamblers-luck-dice.')) return
+          const position = (ev.positions || [])[0]
+          if (position) rolls.push({ key: `${t}:${e}`, position, value: ev.value })
+        })
+      })
+      return rolls
+    },
+
+    // every sheep token drawn for a flock (Hills & Sheep), the wolf too: { key: turn:event,
+    // pointer, token }
+    sheepDraws () {
+      const draws = []
+      const history = this.$store.state.game.history || []
+      history.forEach((turn, t) => {
+        (turn.events || []).forEach((ev, e) => {
+          if (ev.type !== 'token-placed' || !SHEEP_SRC[ev.token] || !ev.to) return
+          draws.push({ key: `${t}:${e}`, pointer: ev.to, token: ev.token })
+        })
+      })
+      return draws
+    },
+
+    // every rolled Gambler's Luck shield: { key, token, pointer }
+    gamblersShields () {
+      const out = []
+      for (const token of Object.keys(SHIELD_SRC)) {
+        for (const pointer of (this.tokens[token] || [])) {
+          out.push({ key: this.pointerAsKey(pointer), token, pointer })
+        }
+      }
+      return out
+    },
+
+    // Hills & Sheep: the flocks in the game (none without Hills & Sheep)
+    flocks () {
+      const sheep = this.$store.state.game.sheep
+      return (sheep && sheep.flocks) || []
+    },
 
     tunnels () {
       return Object.keys(this.tokens).filter(k => k.startsWith('TUNNEL_')).map(k => {
@@ -217,6 +289,12 @@ export default {
   },
 
   watch: {
+    // first of the watchers, so the others in the same update see it: how much the history grew
+    // last time it changed — 1 (or 0) in play, many turns when a game is loaded or replayed
+    historyTurns (now, before) {
+      this.historyGrowth = now - (before || 0)
+    },
+
     // A token just laid (the list grows by one): the cells and followers its placement scored are
     // highlighted for PLACED_HIGHLIGHT_MS. A game loaded or replayed sets the list at once and
     // shows nothing, as for a reveal.
@@ -224,6 +302,76 @@ export default {
       if (!Array.isArray(before) || !Array.isArray(now) || now.length <= before.length) return
       const isNew = p => !before.some(b => b[0] === p[0] && b[1] === p[1])
       for (const position of now.filter(isNew)) this.highlightPlaced(position)
+    },
+
+    // A shield just rolled (a new one in the list): it flies as a Royal Privilege reveal does, the
+    // die turning into it. Only in play (see inPlay): a game loaded or replayed shows nothing. The
+    // first shield of a game flies too (the list was empty before).
+    gamblersShields (now, before) {
+      if (!this.inPlay() || !before || now.length <= before.length) return
+      const known = new Set(before.map(sh => sh.key))
+      const rolls = this.shieldRolls()
+      for (const shield of now.filter(sh => !known.has(sh.key))) {
+        const i = rolls.findIndex(r => r.token === shield.token)
+        if (i < 0) continue
+        const value = rolls.splice(i, 1)[0].value
+        this.flyingShields.push(shield.key)
+        this.revealQueue = this.revealQueue
+          .then(() => this.revealShield(shield, value))
+          .catch(() => {})
+          .then(() => {
+            this.flyingShields = this.flyingShields.filter(k => k !== shield.key)
+          })
+      }
+    },
+
+    // the flocks as they were before the latest change: a wolf drawn removes its flock at once, but
+    // its shepherds keep showing it until the wolf has landed (wolfGhostsOf). First of the
+    // watchers reading it, so the sheep draws in the same update see it.
+    flocks (now, before) {
+      this.flocksBefore = before || []
+    },
+
+    // A die just rolled (a new roll in the history): a blank die flies up from the rolled tile and
+    // turns over to its value. Only in play, where the history grows by a turn at most: a game
+    // loaded or replayed sets many turns at once and shows nothing.
+    diceRolls (now, before) {
+      if (!this.inPlay() || !before) return
+      const known = new Set(before.map(r => r.key))
+      for (const roll of now.filter(r => !known.has(r.key))) {
+        this.flyingDice.push(roll)
+        this.revealQueue = this.revealQueue
+          .then(() => this.revealDice(roll))
+          .catch(() => {})
+          .then(() => {
+            this.flyingDice = this.flyingDice.filter(d => d !== roll)
+          })
+      }
+    },
+
+    // A sheep token just drawn (a new draw in the history): the drawn sheep, or the wolf, flies up
+    // from the shepherd, face up, and back. Only in play (see inPlay).
+    sheepDraws (now, before) {
+      if (!this.inPlay() || !before) return
+      const known = new Set(before.map(d => d.key))
+      for (const draw of now.filter(d => !known.has(d.key))) {
+        this.flyingSheep.push(draw)
+        // the wolf: the shepherds it sent home stay, with their flock, until it has landed
+        const ghosts = draw.token === 'WOLF' ? { key: draw.key, leaving: false, meeples: this.wolfGhostsOf(draw) } : null
+        if (ghosts && ghosts.meeples.length) {
+          this.$store.commit('board/wolfGhosts', [...(this.$store.state.board.wolfGhosts || []), ghosts])
+        }
+        // the flock's badge waits for it (FlockDetail)
+        this.$store.commit('board/sheepInFlight', [...this.sheepInFlight(), draw])
+        this.revealQueue = this.revealQueue
+          .then(() => this.revealSheep(draw))
+          .catch(() => {})
+          .then(() => {
+            this.flyingSheep = this.flyingSheep.filter(d => d !== draw)
+            this.$store.commit('board/sheepInFlight', this.sheepInFlight().filter(d => d.key !== draw.key))
+            if (ghosts && ghosts.meeples.length) this.wolfTakes(ghosts)
+          })
+      }
     },
 
     // A reveal appends to the revealed list. Only a growing list that existed before counts: a game
@@ -252,9 +400,14 @@ export default {
     // reveals fly one after another; the overlays still in flight, removed if the board goes
     this.revealQueue = Promise.resolve()
     this.revealOverlays = []
+    // how much the history grew last time it changed (the historyTurns watcher)
+    this.historyGrowth = 0
   },
 
   beforeDestroy () {
+    // sheep still in flight: their flocks show them at once; shepherds the wolf took go now
+    this.$store.commit('board/sheepInFlight', [])
+    this.$store.commit('board/wolfGhosts', [])
     // a reveal still in flight: its token and its highlight on the board go with it
     if (this.revealOverlays.length) this.hideHighlight()
     for (const o of this.revealOverlays) this.removeOverlay(o)
@@ -262,71 +415,201 @@ export default {
 
   methods: {
     /**
-     * The flight of a revealed token, in an HTML overlay over the window (the board is an svg, and
-     * the flight leaves it): from its tile up to a square of REVEAL_SIZE of the window's smaller side in the
-     * middle, a turn over around the horizontal or vertical axis (shown.axis), SHOWN_MS to look at
-     * it, and a fast dive back onto the tile. Resolves once it has landed; skipped when motion is
-     * reduced or the tile is not on screen.
+     * The flight of a revealed Royal Privilege token: from its tile up to the middle of the window,
+     * turned over (shown.axis), SHOWN_MS to look at it, then a fast dive back onto the tile. From
+     * the dive on, its area and the followers it counted are highlighted on the board, until
+     * HIGHLIGHT_AFTER_LANDING_MS after the landing. The face is turned with the board, as on the
+     * tile; the back stays upright, as the face-down token.
      */
     async revealOnScreen (shown) {
+      let highlight = null
+      const landed = await this.flyReveal({
+        anchor: shown.key,
+        axis: shown.axis,
+        deg: this.boardRotation || 0,
+        back: { src: TOKEN_BACK_SRC },
+        face: { component: RoyalPrivilegeFace, props: { type: shown.type, rotation: shown.rotation } },
+        beforeDive: () => {
+          highlight = this.showHighlight({
+            kind: shown.type,
+            position: shown.position,
+            meeples: this.revealedMeeples(shown)
+          })
+        }
+      })
+      if (landed && highlight !== null) setTimeout(() => this.hideHighlight(highlight), HIGHLIGHT_AFTER_LANDING_MS)
+    },
+
+    // A Gambler's Luck shield just rolled: the die (its value) flies up, turns over into the
+    // shield and dives back onto its city. Both stay upright, as the shield on the board.
+    revealShield (shield, value) {
+      return this.flyReveal({
+        anchor: 'shield-' + shield.key,
+        axis: Math.random() < 0.5 ? 'horizontal' : 'vertical',
+        deg: 0,
+        back: { component: Dice, props: { value } },
+        face: { src: SHIELD_SRC[shield.token] }
+      })
+    },
+
+    // A change comes from play: the history last grew by one turn at most (a game loaded or
+    // replayed sets many turns at once; within a turn it does not grow at all)
+    inPlay () {
+      return this.historyGrowth >= 0 && this.historyGrowth <= 1
+    },
+
+    // A die just rolled (revealDice): a blank die flies up from the rolled tile, turns over to
+    // the rolled value and dives back
+    revealDice (roll) {
+      return this.flyReveal({
+        anchor: 'dice-' + roll.key,
+        axis: Math.random() < 0.5 ? 'horizontal' : 'vertical',
+        deg: 0,
+        back: { component: Dice, props: { value: 0 } },
+        face: { component: Dice, props: { value: roll.value } }
+      })
+    },
+
+    // the shepherds a drawn wolf sent home (the history's forced returns of shepherds right after
+    // that draw), as deployed meeples, each with its flock's tokens as they were
+    wolfGhostsOf (draw) {
+      const [t, e] = draw.key.split(':').map(Number)
+      const events = ((this.$store.state.game.history || [])[t] || {}).events || []
+      const ghosts = []
+      for (const ev of events.slice(e + 1)) {
+        if (ev.type === 'token-placed') break
+        if (ev.type !== 'meeple-returned' || ev.meeple !== 'Shepherd' || !ev.forced) continue
+        const fp = ev.from && (ev.from.featurePointer || ev.from)
+        if (!fp || !fp.position) continue
+        const sameSpot = f => f.position[0] === fp.position[0] && f.position[1] === fp.position[1] && f.location === fp.location
+        const flock = (this.flocksBefore || []).find(sameSpot)
+        ghosts.push({
+          id: (ev.from && ev.from.meepleId) || `wolf-ghost-${draw.key}-${ghosts.length}`,
+          type: 'Shepherd',
+          player: ev.player,
+          position: fp.position,
+          location: fp.location,
+          feature: fp.feature || 'Field',
+          ghostTokens: flock ? flock.tokens : []
+        })
+      }
+      return ghosts
+    },
+
+    // the wolf has landed: its shepherds leave (taken-by-wolf), then are gone
+    wolfTakes (ghosts) {
+      const list = () => this.$store.state.board.wolfGhosts || []
+      this.$store.commit('board/wolfGhosts', list().map(g => g.key === ghosts.key ? { ...g, leaving: true } : g))
+      setTimeout(() => {
+        this.$store.commit('board/wolfGhosts', list().filter(g => g.key !== ghosts.key))
+      }, WOLF_TAKEN_MS)
+    },
+
+    // the sheep tokens still flying (board/sheepInFlight; missing in a store older than this
+    // list, e.g. kept by a hot reload)
+    sheepInFlight () {
+      return this.$store.state.board.sheepInFlight || []
+    },
+
+    // A sheep token just drawn (revealSheep): the result itself, face up from the shepherd (no
+    // back, no turn over), and back. As soon as it shows, the sheep bleats or the wolf howls
+    // (sounds on: the beep setting) — at once when there is no flight.
+    async revealSheep (draw) {
+      let sounded = !this.$store.state.settings.beep
+      const sound = () => {
+        if (sounded) return
+        sounded = true
+        if (draw.token === 'WOLF') playHowl()
+        else playBleat()
+      }
+      await this.flyReveal({
+        anchor: 'sheep-' + draw.key,
+        deg: 0,
+        back: null,
+        face: { src: SHEEP_SRC[draw.token] },
+        onShown: sound
+      })
+      sound()
+    },
+
+    // the dice rolls of the latest turns that gave a Gambler's Luck shield: [{ token, value }]
+    shieldRolls () {
+      const rolls = []
+      for (const turn of (this.$store.state.game.history || []).slice(-2)) {
+        for (const ev of turn.events || []) {
+          if (ev.type !== 'dicesix-roll' || typeof ev.action !== 'string') continue
+          const [kind, token] = ev.action.split('.')
+          if (kind === 'gamblers-luck-dice' && SHIELD_SRC[token]) rolls.push({ token, value: ev.value })
+        }
+      }
+      return rolls
+    },
+
+    /**
+     * A token's flight, in an HTML overlay over the window (the board is an svg, and the flight
+     * leaves it): from the board element `[data-reveal=anchor]` up to a square of REVEAL_SIZE of
+     * the window's smaller side in the middle, the back turned over around the horizontal or
+     * vertical axis into the face, SHOWN_MS to look at it, then beforeDive() and a fast dive back
+     * onto the anchor. `deg`: how much the anchor is turned on screen (the board's turn; 0 when
+     * kept upright). `back` / `face`: { src } an image or { component, props }; with no back
+     * (null) the face flies up as it is, not turned over. onShown(): as the token shows and starts
+     * to grow; beforeDive(): just before the dive back. Resolves true once
+     * landed, false when skipped (motion reduced, the anchor not on screen, the board gone).
+     */
+    async flyReveal ({ anchor, axis = 'horizontal', deg, back, face, onShown = null, beforeDive = null }) {
       await this.$nextTick()
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      const tileBox = () => {
-        const anchor = this.$el && this.$el.querySelector(`[data-reveal="${shown.key}"]`)
-        if (!anchor) return null
-        const rect = anchor.getBoundingClientRect()
-        // a turned board turns the token's square: its screen box is wider than the square
-        const rad = (this.boardRotation || 0) * Math.PI / 180
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+      const anchorBox = () => {
+        const el = this.$el && this.$el.querySelector(`[data-reveal="${anchor}"]`)
+        if (!el) return null
+        const rect = el.getBoundingClientRect()
+        // a turned square: its screen box is wider than the square
+        const rad = deg * Math.PI / 180
         const side = rect.width / (Math.abs(Math.cos(rad)) + Math.abs(Math.sin(rad)))
         return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, side }
       }
-      const start = tileBox()
-      if (!start || start.side <= 0) return
+      const start = anchorBox()
+      if (!start || start.side <= 0) return false
 
       const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * REVEAL_SIZE)
-      const deg = this.boardRotation || 0
-      const overlay = this.createOverlay(shown, size, deg)
-      const atTile = box => `translate(${box.x - window.innerWidth / 2}px, ${box.y - window.innerHeight / 2}px) scale(${box.side / size})`
+      const overlay = this.createOverlay(size, deg, back, face)
+      const atAnchor = box => `translate(${box.x - window.innerWidth / 2}px, ${box.y - window.innerHeight / 2}px) scale(${box.side / size})`
       const glow = 'drop-shadow(0 0 28px rgba(255, 210, 90, 0.85)) blur(0px)'
       const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0)) blur(0px)'
 
-      // up, with a little overshoot
+      // up, with a little overshoot (onShown as it starts: the token is in view at once)
+      if (onShown) onShown()
       await overlay.box.animate([
-        { transform: atTile(start), filter: noGlow },
+        { transform: atAnchor(start), filter: noGlow },
         { transform: 'translate(0px, 0px) scale(1)', filter: glow }
       ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
-      if (this._isDestroyed) return
+      if (this._isDestroyed) return false
 
       // turned over: on the screen's axis, whatever the board's turn
-      const flip = shown.axis === 'horizontal' ? 'scaleX' : 'scaleY'
-      await overlay.back.animate([
-        { transform: `rotate(${-deg}deg) ${flip}(1)` },
-        { transform: `rotate(${-deg}deg) ${flip}(0)` }
-      ], { duration: FOLD_MS, easing: 'ease-in', fill: 'forwards' }).finished
-      await overlay.face.animate([
-        { transform: `rotate(${-deg}deg) ${flip}(0) rotate(${deg}deg)` },
-        { transform: `rotate(${-deg}deg) ${flip}(1) rotate(${deg}deg)` }
-      ], { duration: FOLD_MS, easing: 'ease-out', fill: 'forwards' }).finished
+      if (overlay.back) {
+        const flip = axis === 'horizontal' ? 'scaleX' : 'scaleY'
+        await overlay.back.animate([
+          { transform: `rotate(${-deg}deg) ${flip}(1)` },
+          { transform: `rotate(${-deg}deg) ${flip}(0)` }
+        ], { duration: FOLD_MS, easing: 'ease-in', fill: 'forwards' }).finished
+        await overlay.face.animate([
+          { transform: `rotate(${-deg}deg) ${flip}(0) rotate(${deg}deg)` },
+          { transform: `rotate(${-deg}deg) ${flip}(1) rotate(${deg}deg)` }
+        ], { duration: FOLD_MS, easing: 'ease-out', fill: 'forwards' }).finished
+      }
       await sleep(SHOWN_MS)
-      if (this._isDestroyed) return
+      if (this._isDestroyed) return false
 
-      // from the dive on: its area on the board, as a hovered history score shows it, and the
-      // followers it counted swelling
-      const highlight = this.showHighlight({
-        kind: shown.type,
-        position: shown.position,
-        meeples: this.revealedMeeples(shown)
-      })
+      if (beforeDive) beforeDive()
 
-      // vzuuum: back down onto the tile, wherever the board has been moved to meanwhile
-      const end = tileBox() || start
+      // vzuuum: back down onto the anchor, wherever the board has been moved to meanwhile
+      const end = anchorBox() || start
       await overlay.box.animate([
         { transform: 'translate(0px, 0px) scale(1)', filter: glow },
-        { transform: atTile(end), filter: 'drop-shadow(0 0 0 rgba(255, 210, 90, 0)) blur(1.5px)' }
+        { transform: atAnchor(end), filter: 'drop-shadow(0 0 0 rgba(255, 210, 90, 0)) blur(1.5px)' }
       ], { duration: RETURN_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
       this.removeOverlay(overlay)
-      // the highlight stays HIGHLIGHT_AFTER_LANDING_MS after the landing (the face lies on the tile)
-      setTimeout(() => this.hideHighlight(highlight), HIGHLIGHT_AFTER_LANDING_MS)
+      return true
     },
 
     // a token just laid: what its placement scored, on the board for PLACED_HIGHLIGHT_MS (nothing
@@ -383,8 +666,9 @@ export default {
       return found ? meeples : null
     },
 
-    // the flying token: a square in the middle of the window, the back over the face (RoyalPrivilegeFace)
-    createOverlay (shown, size, deg) {
+    // the flying token: a square in the middle of the window, the back over the face; the face
+    // is turned `deg` (with the board), the back kept upright
+    createOverlay (size, deg, back, face) {
       const box = document.createElement('div')
       Object.assign(box.style, {
         position: 'fixed',
@@ -396,31 +680,43 @@ export default {
         pointerEvents: 'none',
         willChange: 'transform, filter'
       })
-      // the face is turned with the board, as on the tile
       const card = document.createElement('div')
       Object.assign(card.style, { position: 'relative', width: '100%', height: '100%', transform: `rotate(${deg}deg)` })
-      const faceHost = document.createElement('div')
-      Object.assign(faceHost.style, { position: 'absolute', inset: '0', transform: 'scaleX(0)' })
-      const faceMount = document.createElement('div')
-      faceHost.appendChild(faceMount)
-      // the back stays upright, as the face-down token on the board
-      const back = document.createElement('img')
-      back.src = TOKEN_BACK_SRC
-      Object.assign(back.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', transform: `rotate(${-deg}deg)` })
+      const vms = []
+      // one side: an image, or a component mounted into it
+      const side = (spec, transform) => {
+        const host = document.createElement('div')
+        Object.assign(host.style, { position: 'absolute', inset: '0', transform })
+        if (spec.src) {
+          const img = document.createElement('img')
+          img.src = spec.src
+          Object.assign(img.style, { width: '100%', height: '100%', display: 'block' })
+          host.appendChild(img)
+        } else {
+          const mount = document.createElement('div')
+          host.appendChild(mount)
+          const vm = new Vue({
+            render: h => h(spec.component, { props: { ...spec.props, width: '100%', height: '100%' } })
+          }).$mount(mount)
+          Object.assign(vm.$el.style, { width: '100%', height: '100%', display: 'block' })
+          vms.push(vm)
+        }
+        return host
+      }
+      // with a back, the face waits folded under it; without one it shows from the start
+      const faceHost = side(face, back ? 'scaleX(0)' : 'none')
+      const backHost = back ? side(back, `rotate(${-deg}deg)`) : null
       card.appendChild(faceHost)
-      card.appendChild(back)
+      if (backHost) card.appendChild(backHost)
       box.appendChild(card)
       document.body.appendChild(box)
-      const vm = new Vue({
-        render: h => h(RoyalPrivilegeFace, { props: { type: shown.type, rotation: shown.rotation, width: '100%', height: '100%' } })
-      }).$mount(faceMount)
-      const overlay = { box, back, face: faceHost, vm }
+      const overlay = { box, back: backHost, face: faceHost, vms }
       this.revealOverlays.push(overlay)
       return overlay
     },
 
     removeOverlay (overlay) {
-      overlay.vm.$destroy()
+      for (const vm of overlay.vms) vm.$destroy()
       overlay.box.remove()
       this.revealOverlays = this.revealOverlays.filter(o => o !== overlay)
     },
@@ -458,6 +754,10 @@ export default {
 
     &.landed
       animation: royal-privilege-revealed 1.5s linear forwards
+
+// Gambler's Luck: a shield still flying (revealShield) shows on the board once it has landed
+.gamblers-luck-shield.flying
+  opacity: 0
 
 @keyframes royal-privilege-revealed
   0%, 67%

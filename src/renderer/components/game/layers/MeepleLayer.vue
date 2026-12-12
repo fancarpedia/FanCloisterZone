@@ -60,22 +60,26 @@
         :transform="`translate(${meeple.x} ${meeple.y})`"
         :class="colorCssClass(meeple.player)"
       >
-        <FlockDetail
-          v-if="meeple.type === 'Shepherd'"
-          :meeple="meeple"
-          :transform="`translate(${BASE_SIZE * 0.13} -${BASE_SIZE * 0.13})`"
-        />
-        <use
-          :class="{meeple: true, 'rot-90': meeple.rotate90}"
-          :x="-MEEPLE_SIZE / 2"
-          :y="-MEEPLE_SIZE / 2"
-          :width="MEEPLE_SIZE"
-          :height="MEEPLE_SIZE"
-          :href="`${MEEPLES_SVG}#${svgMeepleId(meeple)}`"
-          @mouseenter="onMouseOver(meeple.selectable)"
-          @mouseleave="onMouseLeave()"
-          @click="ev => onSelect(ev, meeple.selectable)"
-        />
+        <!-- a shepherd taken by the wolf (board/wolfGhosts): shaken, then shrinks and fades -->
+        <g :class="{ 'taken-by-wolf': meeple.leaving }">
+          <FlockDetail
+            v-if="meeple.type === 'Shepherd'"
+            :meeple="meeple"
+            :ghost-tokens="meeple.ghostTokens || null"
+            :transform="`translate(${BASE_SIZE * 0.13} -${BASE_SIZE * 0.13})`"
+          />
+          <use
+            :class="{meeple: true, 'rot-90': meeple.rotate90}"
+            :x="-MEEPLE_SIZE / 2"
+            :y="-MEEPLE_SIZE / 2"
+            :width="MEEPLE_SIZE"
+            :height="MEEPLE_SIZE"
+            :href="`${MEEPLES_SVG}#${svgMeepleId(meeple)}`"
+            @mouseenter="onMouseOver(meeple.selectable)"
+            @mouseleave="onMouseLeave()"
+            @click="ev => onSelect(ev, meeple.selectable)"
+          />
+        </g>
         <g
           v-if="meeple.selectable"
           :class="meepleSelect.css || 'meeple-select'"
@@ -350,6 +354,13 @@ export default {
 
       const selectable = this.meepleSelect ? keyBy(this.meepleSelect.options, 'meepleId') : null
       const filtered = this.$store.state.game.deployedMeeples.filter(m => m.type !== 'Barn' && m.type !== 'Obelisk' && !this.isDeployedOnBridge(m) ^ this.deployedOnBridge)
+      // Hills & Sheep: shepherds the wolf already sent home, kept on the board until its flight
+      // has landed (board/wolfGhosts, TokenLayer), then leaving with an animation
+      if (!this.deployedOnBridge) {
+        for (const g of (this.$store.state.board.wolfGhosts || [])) {
+          for (const m of g.meeples) filtered.push({ ...m, leaving: g.leaving })
+        }
+      }
       const groupped = groupBy(filtered, getGroupKey)
       const neutralInGroup = {}
       const groups = Object.entries(groupped).map(([key, meeples]) => {
@@ -571,6 +582,30 @@ export default {
 <style lang="sass" scoped>
 .fairy, .courier
   opacity: 0.9
+
+// a shepherd taken by the wolf, its flock with it: shaken, then shrinks away and fades
+// (WOLF_TAKEN_MS in TokenLayer)
+.taken-by-wolf
+  transform-box: fill-box
+  transform-origin: center
+  animation: taken-by-wolf 0.8s ease-in forwards
+
+@keyframes taken-by-wolf
+  0%
+    transform: translateX(0) scale(1)
+    opacity: 1
+  10%
+    transform: translateX(-30px) rotate(-6deg) scale(1)
+  20%
+    transform: translateX(30px) rotate(6deg) scale(1)
+  30%
+    transform: translateX(-20px) rotate(-4deg) scale(1)
+  40%
+    transform: translateX(0) rotate(0) scale(1)
+    opacity: 1
+  100%
+    transform: translateX(0) scale(0.2)
+    opacity: 0
 
 .dragon
   opacity: 0.9

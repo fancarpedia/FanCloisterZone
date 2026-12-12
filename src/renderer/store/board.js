@@ -5,6 +5,12 @@ const DEFAULT_ZOOM = 0.18
 
 export const state = () => ({
   dragging: null,
+  // Hills & Sheep: the sheep tokens drawn but still flying to their flock (TokenLayer's reveal):
+  // [{ key, pointer }]. The flock's badge shows them only once they have landed.
+  sheepInFlight: [],
+  // Hills & Sheep: the shepherds a drawn wolf sent home, still shown (with their flock) until the
+  // wolf's flight has landed: [{ key, leaving, meeples: [deployed-meeple-like, with ghostTokens] }]
+  wolfGhosts: [],
   diceRollPanel: null,
   pointsExpression: null,
   awardedMeeplePanel: null,
@@ -40,6 +46,15 @@ export const mutations = {
 
   diceRollPanel (state, value) {
     state.diceRollPanel = value
+  },
+
+  sheepInFlight (state, value) {
+    // Vue.set: reactive even in a store kept from before this list existed (a hot reload)
+    Vue.set(state, 'sheepInFlight', value)
+  },
+
+  wolfGhosts (state, value) {
+    Vue.set(state, 'wolfGhosts', value)
   },
 
   pointsExpression (state, value) {

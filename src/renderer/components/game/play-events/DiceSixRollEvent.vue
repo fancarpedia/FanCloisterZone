@@ -1,5 +1,6 @@
 <template>
   <div
+    class="dice-roll"
     @mouseenter="onMouseEnter"
     @mouseleave="onMouseLeave"
   >
@@ -15,13 +16,29 @@
       <circle v-if="ev.value === 2" cx="40" cy="80" r="12" />
       <circle v-if="ev.value === 2" cx="80" cy="40" r="12" />
     </svg>
+    <!-- what the roll gave, when it is a token (Gambler's Luck: the city's shield) -->
+    <TokenImage v-if="resultToken" :token="resultToken" :height="40" class="result" />
   </div>
 </template>
 
 <script>
+import TokenImage from '@/components/game/TokenImage'
+
 export default {
+  components: {
+    TokenImage
+  },
+
   props: {
     ev: { type: Object, required: true }
+  },
+
+  computed: {
+    // the token the roll gave: Gambler's Luck's action is `gamblers-luck-dice.<shield token>`
+    resultToken () {
+      const [kind, token] = String(this.ev.action || '').split('.')
+      return kind === 'gamblers-luck-dice' && token ? token : null
+    }
   },
 
   methods: {
@@ -35,7 +52,7 @@ export default {
             positions: this.ev.positions
           }
         }
-      });
+      })
     },
 
     onMouseLeave () {
@@ -47,8 +64,15 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+.dice-roll
+  display: flex
+  align-items: center
+
 svg
   display: block
   width: 40px
   height: 40px
+
+.result
+  margin-left: 4px
 </style>

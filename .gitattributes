@@ -19,6 +19,10 @@
 *.icns binary
 *.webp binary
 *.jar binary
+# sounds: never converted as text (a CR LF inside the audio would lose a byte)
+*.mp3 binary
+*.wav binary
+*.ogg binary
 *.vue text
 
 # git objects as text for diff
