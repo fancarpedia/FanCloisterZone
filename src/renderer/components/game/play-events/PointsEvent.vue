@@ -38,6 +38,7 @@ import { mapGetters } from 'vuex'
 import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 
 import { isMeepleOffSpot } from '@/utils/meeple-spot'
+import { scoreMoves } from '@/utils/score-moves'
 import { playerGoldSources } from '@/utils/gold-history'
 import { revealedAt, ROYAL_PRIVILEGE_TYPES } from '@/utils/royal-privileges'
 
@@ -110,6 +111,7 @@ export default {
 
     onMouseEnter (points) {
       this.persistBreakdown = false
+      this.showScoreMove(points)
       points = this.withRansom(points)
       const { ptr, meeples, majority } = points
       this.littleBuildings = (points.items || []).some(it => (it.name || '').startsWith('little-buildings'))
@@ -451,7 +453,22 @@ export default {
       })
     },
 
+    // the scoring board shown: the move of the player's meeple this score made, as an arrow from
+    // where it stood to where it jumped (board/scoreTrack, drawn by ScoringBoard)
+    showScoreMove (points) {
+      this.trackShown = false
+      if (!this.$store.getters.scoringBoardShown) return
+      const move = scoreMoves(this.$store.state.game.history).get(points)
+      if (!move || move.from === move.to) return
+      this.$store.commit('board/scoreTrack', { player: points.player, from: move.from, to: move.to })
+      this.trackShown = true
+    },
+
     onMouseLeave () {
+      if (this.trackShown) {
+        this.$store.commit('board/scoreTrack', null)
+        this.trackShown = false
+      }
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'NeutralFigureGhostLayer' })

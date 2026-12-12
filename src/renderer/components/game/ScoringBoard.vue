@@ -41,11 +41,12 @@
         </g>
       </g>
 
-      <!-- a hovered Royal Privilege placement in the history (track): the pile the token came from
-           tinted amber (it took part), the player's meeple where the turn part began (a grey ghost
-           in a thin grey dashed ring: where it WAS) and where it got to -->
+      <!-- a hovered score in the history (track): the player's meeple where it stood (a grey ghost
+           in a thin grey dashed ring: where it WAS) and where it jumped to; for a Royal Privilege
+           placement also the pile the token came from, tinted amber (it took part) -->
       <g v-if="trackItems" class="track">
         <rect
+          v-if="trackItems.pile"
           class="pile-cell"
           :x="trackItems.pile.x"
           :y="trackItems.pile.y"
@@ -196,7 +197,10 @@ export default {
       if (!this.track) return null
       const layoutFn = this.expanded ? stackLayout : collapsedLayout
       return {
-        pile: { x: FIRST_EDGE + PITCH * boardPlace(this.track.pile), y: 0, width: PITCH, height: NUMBERS_BOTTOM },
+        // only a Royal Privilege placement has a pile
+        pile: this.track.pile === undefined || this.track.pile === null
+          ? null
+          : { x: FIRST_EDGE + PITCH * boardPlace(this.track.pile), y: 0, width: PITCH, height: NUMBERS_BOTTOM },
         from: layoutFn(boardPlace(this.track.from), 1)[0],
         to: layoutFn(boardPlace(this.track.to), 1)[0]
       }
@@ -210,10 +214,13 @@ export default {
     trackArrow () {
       const { from, to } = this.trackItems
       const y = from.y + from.size / 2
-      const start = from.x + from.size
-      const tip = to.x
-      const right = FIRST_EDGE + PITCH * PLACES
       const delta = this.track.to - this.track.from
+      // a lost score (a penalty) moves back: from the meeple's left edge to the right edge of
+      // the place it fell to
+      const back = delta < 0
+      const start = back ? from.x : from.x + from.size
+      const tip = back ? to.x + to.size : to.x
+      const right = FIRST_EDGE + PITCH * PLACES
       // how many times the marker passed from 49 to 0
       const laps = Math.floor((boardPlace(this.track.from) + delta) / PLACES)
       let paths, control
@@ -240,7 +247,7 @@ export default {
         control = [tip, peak]
         paths.push(`M ${FIRST_EDGE} ${h} L ${peakX} ${peak} C ${tip} ${peak - climb * (tip - peakX)} ${tip} ${peak} ${tip} ${y}`)
       } else {
-        const lift = Math.min(ARC_MAX, Math.max(ARC_MIN, (tip - start) * 0.12))
+        const lift = Math.min(ARC_MAX, Math.max(ARC_MIN, Math.abs(tip - start) * 0.12))
         // the control point twice as high as the arch's top
         control = [(start + tip) / 2, y - 2 * lift]
         paths = [`M ${start} ${y} Q ${control[0]} ${control[1]} ${tip} ${y}`]
