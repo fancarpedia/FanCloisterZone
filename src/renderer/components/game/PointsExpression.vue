@@ -103,6 +103,8 @@ const TITLE_MAPPING = {
 
 const SUBTITLE_MAPPING = {
   'incomplete': 'game.scoring.incomplete',
+  // the Abbot returned with its points (monastery.abbot, shrine.abbot, garden.abbot)
+  'abbot': 'game.element.abbot',
   'challenged': 'game.scoring.challenged',
   'empty': 'game.scoring.empty',
   'no-majority': 'game.scoring.no-majority',
