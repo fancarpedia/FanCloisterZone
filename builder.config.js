@@ -138,6 +138,10 @@ module.exports = {
   },
   files: [
     'package.json',
+    // The app runs only bundled code (dist/main, dist/renderer, jcz-engine.js need nothing but
+    // Node built-ins and electron), so the production node_modules electron-builder would copy
+    // is never loaded: about 9,300 small files that made the install very slow. Leave it out.
+    '!node_modules/**',
     { from: 'dist/main/', to: 'dist/main/' },
     { from: 'dist/renderer', to: 'dist/renderer/' },
     { from: 'src/resources/', to: 'dist/resources/' }
