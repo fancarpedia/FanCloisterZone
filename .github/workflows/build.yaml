@@ -76,6 +76,9 @@ jobs:
           args: "-c builder.config.js --universal"
           github_token: ${{ secrets.github_token }}
           release: ${{ true }}
+          # making the DMG on the macOS runners sometimes fails at random ("hdiutil: couldn't
+          # eject disk - Resource busy"): try again instead of failing the release
+          max_attempts: 3
 
       - name: Build/release Electron app (non-macOS)
         if: runner.os != 'macOS'
