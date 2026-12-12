@@ -87,8 +87,9 @@ jobs:
  
 
   # An alpha build's GitHub release is titled "Development release vVERSION" (the tag, e.g.
-  # "Development release v7.4.0-alpha.14"), and its notes start with a warning that the upgrade is
-  # required (the app's updater shows the notes too). electron-builder 23 titles it with the version
+  # "Development release v7.4.0-alpha.14"), and its notes start with a warning for players: a test
+  # version, everyone online needs the same version, older saves may not open (the app's updater
+  # shows the notes too). electron-builder 23 titles it with the version
   # only and ignores releaseInfo.releaseName, so it is done here once the builds have uploaded.
   # Also when one of the platforms failed: the release exists with the others' files.
   name-release:
@@ -98,23 +99,23 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Title the release "Development release ${{ github.ref_name }}" and add the warning
+      - name: Title the release "Development release ${{ github.ref_name }}" and add the test-version warning
         env:
           GH_TOKEN: ${{ secrets.github_token }}
           TAG: ${{ github.ref_name }}
           REPO: ${{ github.repository }}
         run: |
           cat > warning.md <<'WARNING'
-          > ⚠️ **Development release: upgrade required.** This alpha changes how games are played and stored.
-          > - Every player must upgrade to this same version: older alphas cannot connect to the server or play online with it.
-          > - Games saved with an earlier version may not load or replay correctly.
-          > - Server and chat commands from earlier versions may not work.
+          > ⚠️ **This is a test version.** It may contain bugs and things may change before the final release.
           >
-          > For regular play, use the stable release.
+          > - **Playing online:** everyone in the game needs this same version. If someone has an older version, ask them to update first.
+          > - **Saved games:** games saved in older versions may not open, or may not continue the same way.
+          >
+          > If you just want to play, use the normal (stable) version.
           WARNING
           gh release view "$TAG" --repo "$REPO" --json body --jq .body > notes.md
           # once only (a rerun of the workflow keeps a single warning)
-          if ! grep -q "Development release: upgrade required" notes.md; then
+          if ! grep -q "This is a test version" notes.md; then
             { cat warning.md; echo; cat notes.md; } > body.md
           else
             cp notes.md body.md
