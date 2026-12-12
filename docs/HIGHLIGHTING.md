@@ -182,6 +182,48 @@ Rules:
 A new mark in a player's colour (badge, bullet, marker) adds its selector to the same
 `#app.theme--dark` block in `player-colors.scss`, with the same values.
 
+## 9. Every history event: a panel and the board as it happened
+
+Every event the history shows explains itself when hovered, in two parts, never one without the
+other:
+
+- **The panel**: the placement panel (`board/placementPanel`, `PlacementPanel.vue`) says what
+  happened, who did it (`byKey`, e.g. `game.placement.received-by`) and why (`noteText`: the
+  numbers behind it, e.g. "for a farm of 3 cities", "taken from Bob").
+- **The board as it was then**: the situation when the event happened, not the board as it is now.
+  A feature that has grown since is shown at its size then (the places saved with the event, e.g. a
+  Serf's farm as it was established); a figure that has left since is drawn back where it stood
+  (`EventMeeplesLayer`, pulsing, rule 4); what the event counted is tinted amber (rule 2).
+
+- **All the meeples of that situation**: every meeple and figure related to the event, as it stood
+  then, not only the one the event is about. For example: all the followers on a scored feature
+  (the majority crowned, rule 3b, the others too); the farmers a barn removed; the followers a
+  dragon, tower or wolf took; the figures whose presence decided the outcome (a tie, a blocked move).
+  If one has left the board since, draw it back (`EventMeeplesLayer`, rule 4). If one counted
+  without being the subject, ring it as involved (rule 2).
+
+If the engine does not record what the situation was, record it on the event (TS-only fields,
+serialized in `StateGsonBuilder`). Never rebuild it from today's board.
+
+## 10. Something received: what it came from
+
+An award, piece or figure a player receives (King, Robber Baron, Cleric, Serf, a cloister token,
+gold, a curd cheese…) shows, with its panel (rule 9), **what generated it**: the city that won the
+King, the cloisters that won the Cleric, the barn and the farmers it removed that won the Serf, the
+tiles the gold came from.
+
+- **In the history**: the award event, hovered (rule 9).
+- **In the player's supply** (`PlayerPanel`, token hovered): what the player holds it for now. This
+  can be later than the award. The holder may have beaten their own record since (the Serf's larger
+  farm), so take it from the token's own data (`fp`, `size`, `positions`, `places`, `involved`,
+  `barn`, `meeples`), not from the last award in the history.
+- A number beside the token in the supply (the King's city size, the Cleric's cloisters, the Serf's
+  farm or barn) is what another player must beat. Its hover shows where that number comes from.
+
+The subject (the feature or figure that generated it) is lit (rule 1). What it counted is tinted
+amber (rule 2), and figures it counted are ringed as involved. A figure that only marks the place
+(the barn beside the farmers it removed) is lit or drawn plainly, not ringed.
+
 ## Checklist for a new highlight
 
 0. Does a line or border go around a feature? Join it into one shape (rule 0).
@@ -195,3 +237,6 @@ A new mark in a player's colour (badge, bullet, marker) adds its selector to the
 6. Never reuse the choice style (5) outside the action itself.
 7. A mark in a player's colour? Check black on the dark theme and white on the light theme. Give
    the one that vanishes the subtle outline (8).
+8. A history event? Give it a panel and show the board as it was then, with every meeple related
+   to it (9).
+9. Something received? Show what generated it, in the history and in the player's supply (10).
