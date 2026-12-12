@@ -71,13 +71,13 @@
           </div>
         </template>
 
-        <!-- every player has three columns: the total, points scored during the game, and in the
-             final scoring -->
+        <!-- every player has three columns: points scored during the game, in the final scoring,
+             and the total -->
         <div />
         <template v-for="p in players">
-          <div :key="'total-h-'+p.index" class="part-header total">{{ $t('game.scoring.total') }}</div>
           <div :key="'during-h-'+p.index" class="part-header during">{{ $t('game.scoring.during-game') }}</div>
           <div :key="'final-h-'+p.index" class="part-header final">{{ $t('game.scoring.final-scoring') }}</div>
+          <div :key="'total-h-'+p.index" class="part-header total">{{ $t('game.scoring.total') }}</div>
         </template>
       </div>
 
@@ -307,8 +307,8 @@ export default {
     },
 
     cols () {
-      // three columns per player: total, during the game, final scoring — the middle one only as
-      // wide as it needs, the others pushed close to it (see .total / .final)
+      // three columns per player: during the game, final scoring, total — the middle one only as
+      // wide as it needs, the others pushed close to it (see .during / .total)
       return `grid-template-columns: 60px repeat(${this.players.length}, minmax(0, 1fr) auto minmax(0, 1fr))`
     },
 
@@ -523,10 +523,10 @@ export default {
       ;(points || []).forEach((val, idx) => {
         const fin = final ? final[idx] : 0
         const during = val - fin
-        // the total as it always was: the number, 0 included
-        cells.push({ text: val, cls: 'total' })
+        // during the game, the final scoring, then the total: the number, 0 included
         cells.push({ text: during || '–', cls: during ? 'during' : 'during none' })
         cells.push({ text: fin || '–', cls: fin ? 'final' : 'final none' })
+        cells.push({ text: val, cls: 'total' })
       })
       return cells
     },
@@ -690,20 +690,20 @@ export default {
     +theme using ($theme)
       color: map-get($theme, 'gray-text-color')
 
-  // the total first, the main number; the two parts after it smaller
+  // the two parts first, smaller; the total last, the main number
   .value.during, .value.final
     font-size: 0.6em
 
-  // kept close together: the total right-aligned, during the game in the middle, final scoring
+  // kept close together: during the game right-aligned, final scoring in the middle, the total
   // left-aligned
-  .value.total, .part-header.total
+  .value.during, .part-header.during
     justify-self: end
     text-align: right
 
-  .value.during, .part-header.during
+  .value.final, .part-header.final
     padding: 0 14px
 
-  .value.final, .part-header.final
+  .value.total, .part-header.total
     justify-self: start
     text-align: left
 
