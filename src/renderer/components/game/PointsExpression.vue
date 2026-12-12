@@ -169,10 +169,26 @@ export default {
     // earned the 13; this becomes the subtitle, e.g. Castle / Road.
     // Absent for an unfinished castle at final scoring, which takes from nothing and scores zero.
     sourceTitle () {
+      if (this.expr.name === 'flowers') return this.flowersSource
       const feature = this.expr.ptr?.source?.feature
       if (!feature) return null
       const key = TITLE_MAPPING[feature.toLowerCase()]
       return key ? this.$t(key) : feature
+    },
+
+    // Flowers are a bonus on another score: what they were counted for — the figure (windmill,
+    // obelisk, Decinsky Sneznik: its meeple id), else the feature the follower stands on; an
+    // Abbot on a special monastery (AS_ABBOT) counted it as the Special Monastery
+    flowersSource () {
+      const ptr = this.expr.ptr || {}
+      const fp = ptr.featurePointer || {}
+      const figure = String(ptr.meepleId || '').split('.')[1]
+      const FIGURES = { windmill: 'windmill', obelisk: 'obelisk', decinskysneznik: 'decinsky-sneznik' }
+      if (FIGURES[figure]) return this.$t(TITLE_MAPPING[FIGURES[figure]])
+      if (fp.location === 'AS_ABBOT') return this.$t(TITLE_MAPPING['special-monastery'])
+      if (!fp.feature) return null
+      const key = TITLE_MAPPING[fp.feature.toLowerCase()]
+      return key ? this.$t(key) : fp.feature
     },
 
     subtitle () {
