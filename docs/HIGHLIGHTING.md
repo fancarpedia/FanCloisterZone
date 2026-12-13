@@ -224,6 +224,33 @@ The subject (the feature or figure that generated it) is lit (rule 1). What it c
 amber (rule 2), and figures it counted are ringed as involved. A figure that only marks the place
 (the barn beside the farmers it removed) is lit or drawn plainly, not ringed.
 
+## 11. Received live: it flies to where it is kept
+
+Animations are not highlights, but they follow one rule too. A token, piece or figure that appears
+**during play** flies from **where it came from** to **where it is kept**, so the player sees both
+ends:
+
+- **Up**: it grows from its source to the middle of the window (a third of the smaller side), with
+  a warm glow and a little overshoot (`GROW_MS` 650). The source is the spot on the board it comes
+  from (a sheep token: its shepherd; a revealed Royal Privilege: its tile; a die: the rolled tile;
+  a La Porxada token: the receiver's follower in the completed city). With no spot on the board
+  (King, Robber Baron, Cleric, Serf, a cloister token), it grows out of nothing in the middle.
+- **Shown**: about a second (`SHOWN_MS`) to look at it, with its sound when sounds are on (the
+  `beep` setting: the fanfare for awards, the bleat or howl for sheep).
+- **Down**: a fast dive (`FLY_MS` / `RETURN_MS`) to where it stays: back onto the board (a sheep in
+  its flock, a token on its tile), or **into the player's supply** in their player panel
+  (`data-token-anchor`) for anything the player now holds. The supply's count goes up only when it
+  lands (`award-flight` `inFlight`), and the next turn waits for the flight (at most `HOLD_MAX_MS`).
+
+One flight at a time, queued. **Only in live play**: a game loaded, replayed or stepped through
+shows none (`inPlay`, `newAwards`). Reduced motion (`prefers-reduced-motion`) shows none either.
+The flight is not the explanation: the token's history event and its hover in the supply still
+show what it came from (rules 9, 10).
+
+Reuse the existing flights: `TokenLayer` `flyReveal` for things that land back on the board,
+`AwardTokenFlight` for things that land in the supply. A board spot a supply flight starts from is
+an invisible anchor (`data-award-from`) drawn in `TokenLayer`.
+
 ## Checklist for a new highlight
 
 0. Does a line or border go around a feature? Join it into one shape (rule 0).
@@ -240,3 +267,4 @@ amber (rule 2), and figures it counted are ringed as involved. A figure that onl
 8. A history event? Give it a panel and show the board as it was then, with every meeple related
    to it (9).
 9. Something received? Show what generated it, in the history and in the player's supply (10).
+10. Received live? Fly it from its source to where it is kept, the board or the supply (11).
