@@ -1,4 +1,19 @@
 {
+  "button.la-porxada-bonus": {
+    "en": "Bonus",
+    "value": "Bonificació",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-refuse": {
+    "en": "Refuse (lose a follower)",
+    "value": "Rebutja (perds un seguidor)",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-swap": {
+    "en": "Swap",
+    "value": "Intercanvia",
+    "source": "ai-claude"
+  },
   "button.no": {
     "en": "No",
     "value": "No",
@@ -339,6 +354,16 @@
     "value": "Poseu el vostre Palau del Regne en una ciutat amb el vostre seguidor. Completada, és la capital del vostre regne: 3 punts per ciutat completada que toca els seus camps.",
     "source": "manual"
   },
+  "expansion.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "expansion.la-porxada-description": {
+    "en": "A city with a covered gallery: its player may swap followers with another player, or earn tokens that score the city as completed at the end.",
+    "value": "Una ciutat amb una galeria coberta: el seu jugador pot intercanviar seguidors amb un altre jugador, o obtenir fitxes que puntuen la ciutat com a completada al final.",
+    "source": "ai-claude"
+  },
   "expansion.the-courier": {
     "en": "The Courier",
     "value": "El missatger",
@@ -583,6 +608,16 @@
     "en": "Tiles with this feature",
     "value": "Peces amb aquest element",
     "source": "manual"
+  },
+  "game-setup.rules.la-porxada-description": {
+    "en": "Swap a follower with another player's, or take a token that scores the city as completed at the end.",
+    "value": "Intercanvieu un seguidor amb el d'un altre jugador, o preneu una fitxa que puntua la ciutat com a completada al final.",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.la-porxada-disabled": {
+    "en": "No La Porxada tile is in the game.",
+    "value": "A la partida no hi ha cap peça de La Porxada.",
+    "source": "ai-claude"
   },
   "game-setup.rules.mechanics": {
     "en": "Mechanics",
@@ -894,6 +929,36 @@
     "value": "L'amfitrió ha finalitzat la partida. S'ha tancat la connexió.",
     "source": "manual"
   },
+  "game.action.la-porxada-answer": {
+    "en": "Swap with {player}?",
+    "value": "Intercanviar amb {player}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-answer": {
+    "en": "{player}: accept {asker}'s swap?",
+    "value": "{player}: acceptes l'intercanvi de {asker}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-choose": {
+    "en": "{player}: swap or bonus?",
+    "value": "{player}: intercanvi o bonificació?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-swap": {
+    "en": "{player} picks followers to swap",
+    "value": "{player} tria els seguidors per intercanviar",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-other": {
+    "en": "Pick the follower to swap with",
+    "value": "Trieu el seguidor amb qui intercanviar",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-own": {
+    "en": "Pick your follower",
+    "value": "Trieu el vostre seguidor",
+    "source": "ai-claude"
+  },
   "game.action.place-this-tile-instead": {
     "en": "Place this tile instead",
     "value": "Col·loqueu aquesta peça en canvi",
@@ -1023,6 +1088,11 @@
     "en": "the start of the game",
     "value": "l'inici de la partida",
     "source": "manual"
+  },
+  "game.cause.rule.la-porxada-swap": {
+    "en": "a La Porxada swap",
+    "value": "un intercanvi de La Porxada",
+    "source": "ai-claude"
   },
   "game.cause.rule.mage-witch-joined": {
     "en": "the mage's and the witch's features joined",
@@ -1204,6 +1274,11 @@
     "value": "Regnes",
     "source": "manual"
   },
+  "game.feature.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
   "game.feature.placed-tiles": {
     "en": "Placed tiles",
     "value": "Peces col·locades",
@@ -1339,6 +1414,31 @@
     "value": "Per la ciutat completada més gran: 0 peces | Per la ciutat completada més gran: 1 peça | Per la ciutat completada més gran: {count} peces",
     "source": "ai-claude"
   },
+  "game.placement.la-porxada-chose-bonus": {
+    "en": "Chose the bonus: a token for each player with a follower in the city when it is completed",
+    "value": "Ha triat la bonificació: una fitxa per a cada jugador amb un seguidor a la ciutat quan es completi",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-none": {
+    "en": "Chose neither option",
+    "value": "No ha triat cap opció",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-swap": {
+    "en": "Chose to swap followers",
+    "value": "Ha triat intercanviar seguidors",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-refused-by": {
+    "en": "{player} refused to swap followers with {asker}",
+    "value": "{player} ha rebutjat intercanviar seguidors amb {asker}",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-token": {
+    "en": "For a follower in the completed La Porxada city",
+    "value": "Per un seguidor a la ciutat completada de La Porxada",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Mogut per {player}",
@@ -1399,6 +1499,11 @@
     "value": "Graner col·locat al seu camp",
     "source": "manual"
   },
+  "game.placement.source-la-porxada": {
+    "en": "Removed from the game (La Porxada swap refused)",
+    "value": "Retirat de la partida (intercanvi de La Porxada rebutjat)",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Pres a {player}",
@@ -1453,6 +1558,16 @@
     "en": "Prisoners exchanged",
     "value": "Intercanvi de presoners",
     "source": "manual"
+  },
+  "game.placement.title.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "game.placement.title.la-porxada-refused": {
+    "en": "Swap refused",
+    "value": "Intercanvi rebutjat",
+    "source": "ai-claude"
   },
   "game.placement.title.moved": {
     "en": "{figure} moved",

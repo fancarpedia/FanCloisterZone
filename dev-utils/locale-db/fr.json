@@ -1,4 +1,19 @@
 {
+  "button.la-porxada-bonus": {
+    "en": "Bonus",
+    "value": "Bonus",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-refuse": {
+    "en": "Refuse (lose a follower)",
+    "value": "Refuser (perdre un meeple)",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-swap": {
+    "en": "Swap",
+    "value": "Échanger",
+    "source": "ai-claude"
+  },
   "button.no": {
     "en": "No",
     "value": "Non",
@@ -339,6 +354,16 @@
     "value": "Placez votre Palais du Royaume dans une ville avec votre meeple. Achevée, elle devient la capitale de votre royaume : 3 points par ville achevée touchant ses prés.",
     "source": "manual"
   },
+  "expansion.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "expansion.la-porxada-description": {
+    "en": "A city with a covered gallery: its player may swap followers with another player, or earn tokens that score the city as completed at the end.",
+    "value": "Une ville avec une galerie couverte : son joueur peut échanger des meeples avec un autre joueur, ou gagner des jetons qui évaluent la ville comme achevée en fin de partie.",
+    "source": "ai-claude"
+  },
   "expansion.the-courier": {
     "en": "The Courier",
     "value": "Le Messager",
@@ -508,6 +533,16 @@
     "en": "Tiles with this feature",
     "value": "Tuiles avec cet élément",
     "source": "manual"
+  },
+  "game-setup.rules.la-porxada-description": {
+    "en": "Swap a follower with another player's, or take a token that scores the city as completed at the end.",
+    "value": "Échangez un meeple contre celui d’un autre joueur, ou prenez un jeton qui évalue la ville comme achevée en fin de partie.",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.la-porxada-disabled": {
+    "en": "No La Porxada tile is in the game.",
+    "value": "Aucune tuile La Porxada n’est en jeu.",
+    "source": "ai-claude"
   },
   "game-setup.rules.mechanics": {
     "en": "Mechanics",
@@ -709,6 +744,36 @@
     "value": "L’hôte a mis fin à la partie. La connexion a été fermée.",
     "source": "manual"
   },
+  "game.action.la-porxada-answer": {
+    "en": "Swap with {player}?",
+    "value": "Échanger avec {player} ?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-answer": {
+    "en": "{player}: accept {asker}'s swap?",
+    "value": "{player} : accepter l’échange de {asker} ?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-choose": {
+    "en": "{player}: swap or bonus?",
+    "value": "{player} : échange ou bonus ?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-swap": {
+    "en": "{player} picks followers to swap",
+    "value": "{player} choisit les meeples à échanger",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-other": {
+    "en": "Pick the follower to swap with",
+    "value": "Choisissez le meeple contre lequel échanger",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-own": {
+    "en": "Pick your follower",
+    "value": "Choisissez votre meeple",
+    "source": "ai-claude"
+  },
   "game.action.place-this-tile-instead": {
     "en": "Place this tile instead",
     "value": "Placer plutôt cette tuile",
@@ -813,6 +878,11 @@
     "en": "the start of the game",
     "value": "le début de la partie",
     "source": "manual"
+  },
+  "game.cause.rule.la-porxada-swap": {
+    "en": "a La Porxada swap",
+    "value": "un échange de La Porxada",
+    "source": "ai-claude"
   },
   "game.cause.rule.mage-witch-joined": {
     "en": "the mage's and the witch's features joined",
@@ -949,6 +1019,11 @@
     "value": "Royaumes",
     "source": "manual"
   },
+  "game.feature.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
   "game.feature.waterfall": {
     "en": "River flow",
     "value": "Sens du courant",
@@ -1074,6 +1149,31 @@
     "value": "Pour la plus grande ville terminée : 0 tuile | Pour la plus grande ville terminée : 1 tuile | Pour la plus grande ville terminée : {count} tuiles",
     "source": "ai-claude"
   },
+  "game.placement.la-porxada-chose-bonus": {
+    "en": "Chose the bonus: a token for each player with a follower in the city when it is completed",
+    "value": "A choisi le bonus : un jeton pour chaque joueur ayant un meeple dans la ville lorsqu’elle est achevée",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-none": {
+    "en": "Chose neither option",
+    "value": "N’a choisi aucune option",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-swap": {
+    "en": "Chose to swap followers",
+    "value": "A choisi d’échanger des meeples",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-refused-by": {
+    "en": "{player} refused to swap followers with {asker}",
+    "value": "{player} a refusé d’échanger des meeples avec {asker}",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-token": {
+    "en": "For a follower in the completed La Porxada city",
+    "value": "Pour un meeple dans la ville de La Porxada achevée",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Déplacé par {player}",
@@ -1134,6 +1234,11 @@
     "value": "Grange posée sur son pré",
     "source": "manual"
   },
+  "game.placement.source-la-porxada": {
+    "en": "Removed from the game (La Porxada swap refused)",
+    "value": "Retiré de la partie (échange de La Porxada refusé)",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Pris à {player}",
@@ -1188,6 +1293,16 @@
     "en": "Prisoners exchanged",
     "value": "Échange de prisonniers",
     "source": "manual"
+  },
+  "game.placement.title.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "game.placement.title.la-porxada-refused": {
+    "en": "Swap refused",
+    "value": "Échange refusé",
+    "source": "ai-claude"
   },
   "game.placement.title.moved": {
     "en": "{figure} moved",

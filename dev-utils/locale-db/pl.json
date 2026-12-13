@@ -1,4 +1,19 @@
 {
+  "button.la-porxada-bonus": {
+    "en": "Bonus",
+    "value": "Premia",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-refuse": {
+    "en": "Refuse (lose a follower)",
+    "value": "Odmów (strać podwładnego)",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-swap": {
+    "en": "Swap",
+    "value": "Zamień",
+    "source": "ai-claude"
+  },
   "button.next": {
     "en": "Next",
     "value": "Dalej",
@@ -434,6 +449,16 @@
     "value": "Dołóż swój Pałac Królestwa do miasta ze swoim podwładnym. Ukończone staje się stolicą twojego królestwa: 3 punkty za każde ukończone miasto stykające się z jego polami.",
     "source": "manual"
   },
+  "expansion.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "expansion.la-porxada-description": {
+    "en": "A city with a covered gallery: its player may swap followers with another player, or earn tokens that score the city as completed at the end.",
+    "value": "Miasto z krytą galerią: jego gracz może zamienić podwładnych z innym graczem albo zdobyć żetony, dzięki którym na koniec gry miasto liczy się jak ukończone.",
+    "source": "ai-claude"
+  },
   "expansion.start": {
     "en": "Start tile",
     "value": "Płytka początkowa",
@@ -648,6 +673,16 @@
     "en": "Tiles with this feature",
     "value": "Kafelki z tym elementem",
     "source": "manual"
+  },
+  "game-setup.rules.la-porxada-description": {
+    "en": "Swap a follower with another player's, or take a token that scores the city as completed at the end.",
+    "value": "Zamień podwładnego z podwładnym innego gracza albo weź żeton, dzięki któremu na koniec gry miasto liczy się jak ukończone.",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.la-porxada-disabled": {
+    "en": "No La Porxada tile is in the game.",
+    "value": "W grze nie ma płytki La Porxada.",
+    "source": "ai-claude"
   },
   "game-setup.rules.mechanics": {
     "en": "Mechanics",
@@ -999,6 +1034,36 @@
     "value": "Gospodarz zakończył grę. Połączenie zostało zamknięte.",
     "source": "manual"
   },
+  "game.action.la-porxada-answer": {
+    "en": "Swap with {player}?",
+    "value": "Zamienić się z {player}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-answer": {
+    "en": "{player}: accept {asker}'s swap?",
+    "value": "{player}: przyjąć zamianę od {asker}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-choose": {
+    "en": "{player}: swap or bonus?",
+    "value": "{player}: zamiana czy premia?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-swap": {
+    "en": "{player} picks followers to swap",
+    "value": "{player} wybiera podwładnych do zamiany",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-other": {
+    "en": "Pick the follower to swap with",
+    "value": "Wybierz podwładnego do zamiany",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-own": {
+    "en": "Pick your follower",
+    "value": "Wybierz swojego podwładnego",
+    "source": "ai-claude"
+  },
   "game.action.place-this-tile-instead": {
     "en": "Place this tile instead",
     "value": "Zamiast tego umieść tę płytkę",
@@ -1128,6 +1193,11 @@
     "en": "the start of the game",
     "value": "początek gry",
     "source": "manual"
+  },
+  "game.cause.rule.la-porxada-swap": {
+    "en": "a La Porxada swap",
+    "value": "zamiana La Porxada",
+    "source": "ai-claude"
   },
   "game.cause.rule.mage-witch-joined": {
     "en": "the mage's and the witch's features joined",
@@ -1319,6 +1389,11 @@
     "value": "Królestwa",
     "source": "manual"
   },
+  "game.feature.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
   "game.feature.placed-tiles": {
     "en": "Placed tiles",
     "value": "Ułożone płytki",
@@ -1449,6 +1524,31 @@
     "value": "Za największe ukończone miasto: 0 płytek | Za największe ukończone miasto: 1 płytka | Za największe ukończone miasto: {count} płytki | Za największe ukończone miasto: {count} płytek",
     "source": "ai-claude"
   },
+  "game.placement.la-porxada-chose-bonus": {
+    "en": "Chose the bonus: a token for each player with a follower in the city when it is completed",
+    "value": "Wybrano premię: żeton dla każdego gracza z podwładnym w mieście w chwili jego ukończenia",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-none": {
+    "en": "Chose neither option",
+    "value": "Nie wybrano żadnej opcji",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-swap": {
+    "en": "Chose to swap followers",
+    "value": "Wybrano zamianę podwładnych",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-refused-by": {
+    "en": "{player} refused to swap followers with {asker}",
+    "value": "{player} odmówił zamiany podwładnych z {asker}",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-token": {
+    "en": "For a follower in the completed La Porxada city",
+    "value": "Za podwładnego w ukończonym mieście La Porxada",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Przesunął gracz {player}",
@@ -1509,6 +1609,11 @@
     "value": "Stodoła położona na jego polu",
     "source": "manual"
   },
+  "game.placement.source-la-porxada": {
+    "en": "Removed from the game (La Porxada swap refused)",
+    "value": "Usunięty z gry (odmowa zamiany La Porxada)",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Odebrano graczowi {player}",
@@ -1563,6 +1668,16 @@
     "en": "Prisoners exchanged",
     "value": "Wymiana zakładników",
     "source": "manual"
+  },
+  "game.placement.title.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "game.placement.title.la-porxada-refused": {
+    "en": "Swap refused",
+    "value": "Odmowa zamiany",
+    "source": "ai-claude"
   },
   "game.placement.title.moved": {
     "en": "{figure} moved",

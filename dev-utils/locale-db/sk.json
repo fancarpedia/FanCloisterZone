@@ -1,4 +1,19 @@
 {
+  "button.la-porxada-bonus": {
+    "en": "Bonus",
+    "value": "Bonus",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-refuse": {
+    "en": "Refuse (lose a follower)",
+    "value": "Odmietnuť (prísť o spoločníka)",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-swap": {
+    "en": "Swap",
+    "value": "Vymeniť",
+    "source": "ai-claude"
+  },
   "button.next": {
     "en": "Next",
     "value": "Ďalej",
@@ -419,6 +434,16 @@
     "value": "Priložte svoj Palác kráľovstva k mestu so svojím spoločníkom. Dokončené sa stane hlavným mestom vášho kráľovstva: 3 body za dokončené mesto susediace s jeho lúkami.",
     "source": "manual"
   },
+  "expansion.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "expansion.la-porxada-description": {
+    "en": "A city with a covered gallery: its player may swap followers with another player, or earn tokens that score the city as completed at the end.",
+    "value": "Mesto s krytou galériou: jeho hráč môže vymeniť spoločníkov s iným hráčom alebo získať žetóny, vďaka ktorým sa mesto na konci vyhodnotí ako dokončené.",
+    "source": "ai-claude"
+  },
   "expansion.the-courier": {
     "en": "The Courier",
     "value": "Kuriér",
@@ -628,6 +653,16 @@
     "en": "Tiles with this feature",
     "value": "Kartičky s týmto prvkom",
     "source": "manual"
+  },
+  "game-setup.rules.la-porxada-description": {
+    "en": "Swap a follower with another player's, or take a token that scores the city as completed at the end.",
+    "value": "Vymeňte spoločníka za spoločníka iného hráča alebo si vezmite žetón, vďaka ktorému sa mesto na konci vyhodnotí ako dokončené.",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.la-porxada-disabled": {
+    "en": "No La Porxada tile is in the game.",
+    "value": "V hre nie je žiadna kartička La Porxada.",
+    "source": "ai-claude"
   },
   "game-setup.rules.mechanics": {
     "en": "Mechanics",
@@ -979,6 +1014,36 @@
     "value": "Hostiteľ ukončil hru. Spojenie bolo ukončené.",
     "source": "manual"
   },
+  "game.action.la-porxada-answer": {
+    "en": "Swap with {player}?",
+    "value": "Vymeniť s hráčom {player}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-answer": {
+    "en": "{player}: accept {asker}'s swap?",
+    "value": "{player}: prijať výmenu od hráča {asker}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-choose": {
+    "en": "{player}: swap or bonus?",
+    "value": "{player}: výmena alebo bonus?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-swap": {
+    "en": "{player} picks followers to swap",
+    "value": "{player} vyberá spoločníkov na výmenu",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-other": {
+    "en": "Pick the follower to swap with",
+    "value": "Vyberte spoločníka, s ktorým sa vymení",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-own": {
+    "en": "Pick your follower",
+    "value": "Vyberte svojho spoločníka",
+    "source": "ai-claude"
+  },
   "game.action.place-this-tile-instead": {
     "en": "Place this tile instead",
     "value": "Priložiť namiesto toho túto kartičku",
@@ -1103,6 +1168,11 @@
     "en": "the start of the game",
     "value": "začiatok hry",
     "source": "manual"
+  },
+  "game.cause.rule.la-porxada-swap": {
+    "en": "a La Porxada swap",
+    "value": "výmena La Porxada",
+    "source": "ai-claude"
   },
   "game.cause.rule.mage-witch-joined": {
     "en": "the mage's and the witch's features joined",
@@ -1289,6 +1359,11 @@
     "value": "Kráľovstvá",
     "source": "manual"
   },
+  "game.feature.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
   "game.feature.placed-tiles": {
     "en": "Placed tiles",
     "value": "Položené kartičky",
@@ -1419,6 +1494,31 @@
     "value": "Za najväčšie dokončené mesto: 0 kartičiek | Za najväčšie dokončené mesto: 1 kartička | Za najväčšie dokončené mesto: {count} kartičky | Za najväčšie dokončené mesto: {count} kartičiek",
     "source": "ai-claude"
   },
+  "game.placement.la-porxada-chose-bonus": {
+    "en": "Chose the bonus: a token for each player with a follower in the city when it is completed",
+    "value": "Zvolil bonus: žetón pre každého hráča so spoločníkom v meste, keď sa dokončí",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-none": {
+    "en": "Chose neither option",
+    "value": "Nezvolil ani jednu možnosť",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-swap": {
+    "en": "Chose to swap followers",
+    "value": "Zvolil výmenu spoločníkov",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-refused-by": {
+    "en": "{player} refused to swap followers with {asker}",
+    "value": "{player} odmietol vymeniť spoločníkov s hráčom {asker}",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-token": {
+    "en": "For a follower in the completed La Porxada city",
+    "value": "Za spoločníka v dokončenom meste La Porxada",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Presunul hráč {player}",
@@ -1479,6 +1579,11 @@
     "value": "Stodola umiestnená na jeho lúku",
     "source": "manual"
   },
+  "game.placement.source-la-porxada": {
+    "en": "Removed from the game (La Porxada swap refused)",
+    "value": "Odstránený z hry (odmietnutá výmena La Porxada)",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Odobraté hráčovi {player}",
@@ -1533,6 +1638,16 @@
     "en": "Prisoners exchanged",
     "value": "Výmena zajatcov",
     "source": "manual"
+  },
+  "game.placement.title.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "game.placement.title.la-porxada-refused": {
+    "en": "Swap refused",
+    "value": "Výmena odmietnutá",
+    "source": "ai-claude"
   },
   "game.placement.title.moved": {
     "en": "{figure} moved",

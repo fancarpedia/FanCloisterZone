@@ -1,4 +1,19 @@
 {
+  "button.la-porxada-bonus": {
+    "en": "Bonus",
+    "value": "Бонус",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-refuse": {
+    "en": "Refuse (lose a follower)",
+    "value": "Отказаться (потерять мипла)",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-swap": {
+    "en": "Swap",
+    "value": "Обменять",
+    "source": "ai-claude"
+  },
   "button.next": {
     "en": "Next",
     "value": "Далее",
@@ -434,6 +449,16 @@
     "value": "Выложите свой Дворец королевства в город со своим миплом. Завершённый, он становится столицей вашего королевства: 3 очка за каждый завершённый город у его полей.",
     "source": "manual"
   },
+  "expansion.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "expansion.la-porxada-description": {
+    "en": "A city with a covered gallery: its player may swap followers with another player, or earn tokens that score the city as completed at the end.",
+    "value": "Город с крытой галереей: его игрок может обменяться миплами с другим игроком или получить жетоны, по которым город в конце засчитывается как завершённый.",
+    "source": "ai-claude"
+  },
   "expansion.start": {
     "en": "Start tile",
     "value": "Начальный тайл",
@@ -648,6 +673,16 @@
     "en": "Tiles with this feature",
     "value": "Тайлы с этим элементом",
     "source": "manual"
+  },
+  "game-setup.rules.la-porxada-description": {
+    "en": "Swap a follower with another player's, or take a token that scores the city as completed at the end.",
+    "value": "Обменяйте своего мипла на мипла другого игрока или возьмите жетон, по которому город в конце засчитывается как завершённый.",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.la-porxada-disabled": {
+    "en": "No La Porxada tile is in the game.",
+    "value": "В игре нет тайла La Porxada.",
+    "source": "ai-claude"
   },
   "game-setup.rules.mechanics": {
     "en": "Mechanics",
@@ -999,6 +1034,36 @@
     "value": "Хост завершил игру. Соединение закрыто.",
     "source": "manual"
   },
+  "game.action.la-porxada-answer": {
+    "en": "Swap with {player}?",
+    "value": "Обменяться с {player}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-answer": {
+    "en": "{player}: accept {asker}'s swap?",
+    "value": "{player}: принять обмен от {asker}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-choose": {
+    "en": "{player}: swap or bonus?",
+    "value": "{player}: обмен или бонус?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-swap": {
+    "en": "{player} picks followers to swap",
+    "value": "{player} выбирает миплов для обмена",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-other": {
+    "en": "Pick the follower to swap with",
+    "value": "Выберите мипла, с которым обменяться",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-own": {
+    "en": "Pick your follower",
+    "value": "Выберите своего мипла",
+    "source": "ai-claude"
+  },
   "game.action.place-this-tile-instead": {
     "en": "Place this tile instead",
     "value": "Выложить этот тайл вместо другого",
@@ -1128,6 +1193,11 @@
     "en": "the start of the game",
     "value": "начало игры",
     "source": "manual"
+  },
+  "game.cause.rule.la-porxada-swap": {
+    "en": "a La Porxada swap",
+    "value": "обмен La Porxada",
+    "source": "ai-claude"
   },
   "game.cause.rule.mage-witch-joined": {
     "en": "the mage's and the witch's features joined",
@@ -1319,6 +1389,11 @@
     "value": "Королевства",
     "source": "manual"
   },
+  "game.feature.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
   "game.feature.placed-tiles": {
     "en": "Placed tiles",
     "value": "Выложенные тайлы",
@@ -1449,6 +1524,31 @@
     "value": "За самый большой завершённый город: 0 тайлов | За самый большой завершённый город: {count} тайл | За самый большой завершённый город: {count} тайла | За самый большой завершённый город: {count} тайлов",
     "source": "ai-claude"
   },
+  "game.placement.la-porxada-chose-bonus": {
+    "en": "Chose the bonus: a token for each player with a follower in the city when it is completed",
+    "value": "Выбран бонус: жетон каждому игроку, чей мипл в городе на момент его завершения",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-none": {
+    "en": "Chose neither option",
+    "value": "Не выбран ни один вариант",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-swap": {
+    "en": "Chose to swap followers",
+    "value": "Выбран обмен миплами",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-refused-by": {
+    "en": "{player} refused to swap followers with {asker}",
+    "value": "{player} отказался обменяться миплами с {asker}",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-token": {
+    "en": "For a follower in the completed La Porxada city",
+    "value": "За мипла в завершённом городе La Porxada",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Переместил {player}",
@@ -1509,6 +1609,11 @@
     "value": "Амбар выставлен на его поле",
     "source": "manual"
   },
+  "game.placement.source-la-porxada": {
+    "en": "Removed from the game (La Porxada swap refused)",
+    "value": "Убран из игры (отказ от обмена La Porxada)",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Взят у {player}",
@@ -1563,6 +1668,16 @@
     "en": "Prisoners exchanged",
     "value": "Обмен пленными",
     "source": "manual"
+  },
+  "game.placement.title.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "game.placement.title.la-porxada-refused": {
+    "en": "Swap refused",
+    "value": "Обмен отклонён",
+    "source": "ai-claude"
   },
   "game.placement.title.moved": {
     "en": "{figure} moved",

@@ -1,4 +1,19 @@
 {
+  "button.la-porxada-bonus": {
+    "en": "Bonus",
+    "value": "Bonificación",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-refuse": {
+    "en": "Refuse (lose a follower)",
+    "value": "Rechazar (perder un seguidor)",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-swap": {
+    "en": "Swap",
+    "value": "Intercambiar",
+    "source": "ai-claude"
+  },
   "button.next": {
     "en": "Next",
     "value": "Siguiente",
@@ -434,6 +449,16 @@
     "value": "Coloca tu Palacio del Reino en una ciudad con tu seguidor. Completada, se convierte en la capital de tu reino: 3 puntos por cada ciudad completada que toque sus campos.",
     "source": "manual"
   },
+  "expansion.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "expansion.la-porxada-description": {
+    "en": "A city with a covered gallery: its player may swap followers with another player, or earn tokens that score the city as completed at the end.",
+    "value": "Una ciudad con una galería cubierta: su jugador puede intercambiar seguidores con otro jugador, u obtener fichas que puntúan la ciudad como completada al final.",
+    "source": "ai-claude"
+  },
   "expansion.start": {
     "en": "Start tile",
     "value": "Loseta inicial",
@@ -648,6 +673,16 @@
     "en": "Tiles with this feature",
     "value": "Losetas con este elemento",
     "source": "manual"
+  },
+  "game-setup.rules.la-porxada-description": {
+    "en": "Swap a follower with another player's, or take a token that scores the city as completed at the end.",
+    "value": "Intercambia un seguidor con el de otro jugador, o toma una ficha que puntúa la ciudad como completada al final.",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.la-porxada-disabled": {
+    "en": "No La Porxada tile is in the game.",
+    "value": "No hay ninguna loseta de La Porxada en la partida.",
+    "source": "ai-claude"
   },
   "game-setup.rules.mechanics": {
     "en": "Mechanics",
@@ -999,6 +1034,36 @@
     "value": "El anfitrión ha terminado la partida. Se ha cerrado la conexión.",
     "source": "manual"
   },
+  "game.action.la-porxada-answer": {
+    "en": "Swap with {player}?",
+    "value": "¿Intercambiar con {player}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-answer": {
+    "en": "{player}: accept {asker}'s swap?",
+    "value": "{player}: ¿aceptar el intercambio de {asker}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-choose": {
+    "en": "{player}: swap or bonus?",
+    "value": "{player}: ¿intercambio o bonificación?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-swap": {
+    "en": "{player} picks followers to swap",
+    "value": "{player} elige seguidores para intercambiar",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-other": {
+    "en": "Pick the follower to swap with",
+    "value": "Elige el seguidor con el que intercambiar",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-own": {
+    "en": "Pick your follower",
+    "value": "Elige tu seguidor",
+    "source": "ai-claude"
+  },
   "game.action.place-this-tile-instead": {
     "en": "Place this tile instead",
     "value": "Colocar esta loseta en su lugar",
@@ -1128,6 +1193,11 @@
     "en": "the start of the game",
     "value": "el inicio de la partida",
     "source": "manual"
+  },
+  "game.cause.rule.la-porxada-swap": {
+    "en": "a La Porxada swap",
+    "value": "un intercambio de La Porxada",
+    "source": "ai-claude"
   },
   "game.cause.rule.mage-witch-joined": {
     "en": "the mage's and the witch's features joined",
@@ -1319,6 +1389,11 @@
     "value": "Reinos",
     "source": "manual"
   },
+  "game.feature.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
   "game.feature.placed-tiles": {
     "en": "Placed tiles",
     "value": "Losetas colocadas",
@@ -1449,6 +1524,31 @@
     "value": "Por la mayor ciudad completada: 0 losetas | Por la mayor ciudad completada: 1 loseta | Por la mayor ciudad completada: {count} losetas",
     "source": "ai-claude"
   },
+  "game.placement.la-porxada-chose-bonus": {
+    "en": "Chose the bonus: a token for each player with a follower in the city when it is completed",
+    "value": "Eligió la bonificación: una ficha para cada jugador con un seguidor en la ciudad cuando se complete",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-none": {
+    "en": "Chose neither option",
+    "value": "No eligió ninguna opción",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-swap": {
+    "en": "Chose to swap followers",
+    "value": "Eligió intercambiar seguidores",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-refused-by": {
+    "en": "{player} refused to swap followers with {asker}",
+    "value": "{player} rechazó intercambiar seguidores con {asker}",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-token": {
+    "en": "For a follower in the completed La Porxada city",
+    "value": "Por un seguidor en la ciudad de La Porxada completada",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Movido por {player}",
@@ -1509,6 +1609,11 @@
     "value": "Granero colocado en su campo",
     "source": "manual"
   },
+  "game.placement.source-la-porxada": {
+    "en": "Removed from the game (La Porxada swap refused)",
+    "value": "Retirado de la partida (intercambio de La Porxada rechazado)",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Arrebatado a {player}",
@@ -1563,6 +1668,16 @@
     "en": "Prisoners exchanged",
     "value": "Intercambio de prisioneros",
     "source": "manual"
+  },
+  "game.placement.title.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "game.placement.title.la-porxada-refused": {
+    "en": "Swap refused",
+    "value": "Intercambio rechazado",
+    "source": "ai-claude"
   },
   "game.placement.title.moved": {
     "en": "{figure} moved",

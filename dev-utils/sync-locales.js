@@ -12,7 +12,14 @@
 //   5. write src/renderer/locales/<lang>.json, never touching a key the wiki did not mark
 //
 // The report of what is still untranslated lands in dev-utils/locale-raw/PENDING.json and is
-// printed at the end. That file is the input for step 2 (machine-translating the new strings).
+// printed at the end.
+//
+// Update batches: the wiki's Translate extension regenerates the language pages offline, a few at
+// a time, so one run may see 5 languages updated and the next one the others. The languages
+// updated from the wiki are remembered in locale-raw/SYNC-BATCH.json while runs keep finding
+// updates, and every run lists the whole batch (this run's and the earlier ones). A run that finds
+// no update closes the batch: everything is "same" again. (--lang and --offline runs only add to
+// a batch, they never close it.) That file is the input for step 2 (machine-translating the new strings).
 //
 // Nothing here translates anything by itself — it only moves text that already exists.
 //
@@ -39,6 +46,18 @@ const RAW_DIR = path.join(HERE, 'locale-raw')
 const DB_DIR = path.join(HERE, 'locale-db')
 const APP_LOCALES_DIR = path.resolve(HERE, '../src/renderer/locales')
 const PENDING_FILE = path.join(RAW_DIR, 'PENDING.json')
+const BATCH_FILE = path.join(RAW_DIR, 'SYNC-BATCH.json')
+
+// the current update batch: { started, runs, langs: { <lang>: <time of the run that updated it> } }
+function readBatch () {
+  try {
+    const batch = JSON.parse(fs.readFileSync(BATCH_FILE, 'utf8'))
+    if (batch && batch.langs) return batch
+  } catch (e) {}
+  return null
+}
+
+const clock = iso => new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
 
 function parseArgs (argv) {
   const args = { langs: null, dryRun: false, offline: false, ai: false, claude: null, model: null }
@@ -335,11 +354,34 @@ async function main () {
     fs.unlinkSync(PENDING_FILE)
   }
 
+  // --- the update batch: this run's wiki updates added to the earlier runs' ---------------------
+  const okRows = rows.filter(r => !r.error && r.page)
+  const updatedNow = okRows.filter(r => r.page.fromWiki && r.page.changed).map(r => r.lang)
+  const now = new Date().toISOString()
+  let batch = readBatch()
+  // a full run from the wiki that found nothing: the batch is over
+  const closesBatch = !updatedNow.length && !args.langs && !args.offline
+  if (updatedNow.length) {
+    if (!batch) batch = { started: now, runs: 0, langs: {} }
+    batch.runs++
+    for (const lang of updatedNow) batch.langs[lang] = now
+    if (!fs.existsSync(RAW_DIR)) fs.mkdirSync(RAW_DIR, { recursive: true })
+    fs.writeFileSync(BATCH_FILE, JSON.stringify(batch, null, 2) + '\n', 'utf8')
+  } else if (closesBatch && batch) {
+    fs.unlinkSync(BATCH_FILE)
+    batch = null
+  }
+  // per language: 'UPDATED' this run, 'earlier' in an earlier run of the batch, else 'same'
+  const batchState = lang => updatedNow.includes(lang)
+    ? 'UPDATED'
+    : (!closesBatch && batch && batch.langs[lang] ? 'earlier' : 'same')
+
   // --- statistics: always the very last output ------------------------------------------------
   console.log('')
   console.log('[3/3] summary')
   console.log('')
-  // source: where the page came from this run; page: whether it differs from the last run's copy
+  // source: where the page came from this run; page: UPDATED from the wiki this run, 'earlier' in
+  // an earlier run of the same update batch, else 'same'
   // wiki @version: the version on the wiki page itself (what the translators worked against), not
   // the one written to the installed file (which gets the -ai suffix)
   console.log('  lang  source       page     from memory  still new  human text  changed  wiki @version')
@@ -349,7 +391,7 @@ async function main () {
       continue
     }
     const source = r.page ? (r.page.fromWiki ? 'wiki' : r.page.origin) : '?'
-    const page = r.page ? (r.page.changed ? 'UPDATED' : 'same') : '?'
+    const page = r.page ? (r.page.fromWiki ? batchState(r.lang) : (r.page.changed ? 'UPDATED' : 'same')) : '?'
     console.log('  ' + r.lang.padEnd(6) +
       source.padEnd(13) +
       page.padEnd(9) +
@@ -361,13 +403,23 @@ async function main () {
       (brandNew.includes(r.lang) ? '   <- NEW' : ''))
   }
 
-  const ok = rows.filter(r => !r.error && r.page)
-  const updatedFromWiki = ok.filter(r => r.page.fromWiki && r.page.changed).map(r => r.lang)
+  const ok = okRows
   const updatedFromSaved = ok.filter(r => !r.page.fromWiki && r.page.changed).map(r => r.lang)
   const fromSavedPage = ok.filter(r => !r.page.fromWiki).map(r => r.lang)
   const localeChanged = rows.filter(r => !r.error && r.changed > 0).map(r => r.lang)
   console.log('')
-  console.log('Updated from the wiki      : ' + (updatedFromWiki.join(', ') || 'none'))
+  console.log('Updated from the wiki      : ' + (updatedNow.join(', ') || 'none'))
+  if (batch && !closesBatch) {
+    const earlier = Object.keys(batch.langs).filter(l => !updatedNow.includes(l)).sort()
+    const all = Object.keys(batch.langs).sort()
+    console.log('Updated in this batch      : ' + all.join(', ') + '  (' + all.length + ' language(s), ' +
+      batch.runs + ' run(s) since ' + clock(batch.started) + ')')
+    if (earlier.length) {
+      console.log('  in earlier runs          : ' + earlier.map(l => l + ' ' + clock(batch.langs[l])).join(', '))
+    }
+  } else if (closesBatch) {
+    console.log('Update batch               : none open — nothing new on the wiki since the last run')
+  }
   if (updatedFromSaved.length) console.log('Updated from a saved page  : ' + updatedFromSaved.join(', '))
   if (fromSavedPage.length) console.log('Not downloaded (saved page): ' + fromSavedPage.join(', '))
   // a dry run never installs, so translate-locales reports no changed values to count

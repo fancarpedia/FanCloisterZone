@@ -144,6 +144,21 @@
     "value": "Приєднатися до гри",
     "source": "manual"
   },
+  "button.la-porxada-bonus": {
+    "en": "Bonus",
+    "value": "Бонус",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-refuse": {
+    "en": "Refuse (lose a follower)",
+    "value": "Відмовитися (втратити підданця)",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-swap": {
+    "en": "Swap",
+    "value": "Обміняти",
+    "source": "ai-claude"
+  },
   "button.load": {
     "en": "Load",
     "value": "Завантажити",
@@ -1179,6 +1194,16 @@
     "value": "Викладіть свій Палац королівства до міста зі своїм підданцем. Завершене, воно стає столицею вашого королівства: 3 очки за кожне завершене місто біля його полів.",
     "source": "manual"
   },
+  "expansion.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "expansion.la-porxada-description": {
+    "en": "A city with a covered gallery: its player may swap followers with another player, or earn tokens that score the city as completed at the end.",
+    "value": "Місто з критою галереєю: його гравець може обмінятися підданцями з іншим гравцем або отримати жетони, що наприкінці гри рахують місто як завершене.",
+    "source": "ai-claude"
+  },
   "expansion.labyrinth": {
     "en": "The Labyrinth",
     "value": "Лабіринт",
@@ -1938,6 +1963,16 @@
     "en": "No tile with Inn is in the game.",
     "value": "У грі немає плиток із таверною.",
     "source": "manual"
+  },
+  "game-setup.rules.la-porxada-description": {
+    "en": "Swap a follower with another player's, or take a token that scores the city as completed at the end.",
+    "value": "Обміняйте підданця на підданця іншого гравця або візьміть жетон, що наприкінці гри рахує місто як завершене.",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.la-porxada-disabled": {
+    "en": "No La Porxada tile is in the game.",
+    "value": "У грі немає плитки La Porxada.",
+    "source": "ai-claude"
   },
   "game-setup.rules.marketplace-description": {
     "en": "Marketplaces connect several roads into a shared network that only completes when all linked roads are closed. When scored, bonus points equal to the length of the other completed roads in that network are given.",
@@ -2974,6 +3009,36 @@
     "value": "Господар завершив гру. З’єднання закрито.",
     "source": "manual"
   },
+  "game.action.la-porxada-answer": {
+    "en": "Swap with {player}?",
+    "value": "Обмінятися з гравцем {player}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-answer": {
+    "en": "{player}: accept {asker}'s swap?",
+    "value": "{player}: прийняти обмін від гравця {asker}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-choose": {
+    "en": "{player}: swap or bonus?",
+    "value": "{player}: обмін чи бонус?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-swap": {
+    "en": "{player} picks followers to swap",
+    "value": "{player} вибирає підданців для обміну",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-other": {
+    "en": "Pick the follower to swap with",
+    "value": "Виберіть підданця, з яким обмінятися",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-own": {
+    "en": "Pick your follower",
+    "value": "Виберіть свого підданця",
+    "source": "ai-claude"
+  },
   "game.action.mage-and-witch-player-must-remove-mage-or-witch": {
     "en": "Player must remove mage or witch.",
     "value": "Гравець мусить забрати чарівника або чаклунку.",
@@ -3263,6 +3328,11 @@
     "en": "the start of the game",
     "value": "початок гри",
     "source": "manual"
+  },
+  "game.cause.rule.la-porxada-swap": {
+    "en": "a La Porxada swap",
+    "value": "обмін La Porxada",
+    "source": "ai-claude"
   },
   "game.cause.rule.mage-witch-joined": {
     "en": "the mage's and the witch's features joined",
@@ -3789,6 +3859,11 @@
     "value": "Королівства",
     "source": "manual"
   },
+  "game.feature.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
   "game.feature.marketplace": {
     "en": "Marketplace",
     "value": "Ринок",
@@ -4084,6 +4159,31 @@
     "value": "За найбільше завершене місто: 0 плиток | За найбільше завершене місто: {count} плитка | За найбільше завершене місто: {count} плитки | За найбільше завершене місто: {count} плиток",
     "source": "ai-claude"
   },
+  "game.placement.la-porxada-chose-bonus": {
+    "en": "Chose the bonus: a token for each player with a follower in the city when it is completed",
+    "value": "Вибрав бонус: жетон кожному гравцеві, що має підданця в місті, коли його завершено",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-none": {
+    "en": "Chose neither option",
+    "value": "Не вибрав жодного варіанта",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-swap": {
+    "en": "Chose to swap followers",
+    "value": "Вибрав обмін підданцями",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-refused-by": {
+    "en": "{player} refused to swap followers with {asker}",
+    "value": "{player} відмовився обмінятися підданцями з гравцем {asker}",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-token": {
+    "en": "For a follower in the completed La Porxada city",
+    "value": "За підданця в завершеному місті La Porxada",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Перемістив {player}",
@@ -4144,6 +4244,11 @@
     "value": "Клуню розміщено на його полі",
     "source": "manual"
   },
+  "game.placement.source-la-porxada": {
+    "en": "Removed from the game (La Porxada swap refused)",
+    "value": "Вилучено з гри (відмова від обміну La Porxada)",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Забрано в {player}",
@@ -4198,6 +4303,16 @@
     "en": "Prisoners exchanged",
     "value": "Обмін полоненими",
     "source": "manual"
+  },
+  "game.placement.title.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "game.placement.title.la-porxada-refused": {
+    "en": "Swap refused",
+    "value": "Обмін відхилено",
+    "source": "ai-claude"
   },
   "game.placement.title.moved": {
     "en": "{figure} moved",

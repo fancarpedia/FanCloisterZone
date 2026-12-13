@@ -1,4 +1,19 @@
 {
+  "button.la-porxada-bonus": {
+    "en": "Bonus",
+    "value": "Bonus",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-refuse": {
+    "en": "Refuse (lose a follower)",
+    "value": "Weigeren (verlies een meeple)",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-swap": {
+    "en": "Swap",
+    "value": "Ruilen",
+    "source": "ai-claude"
+  },
   "button.next": {
     "en": "Next",
     "value": "Volgende",
@@ -434,6 +449,16 @@
     "value": "Leg je Koninkrijkspaleis in een stad met je meeple. Voltooid wordt ze de hoofdstad van je koninkrijk: 3 punten per voltooide stad die aan haar weiden grenst.",
     "source": "manual"
   },
+  "expansion.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "expansion.la-porxada-description": {
+    "en": "A city with a covered gallery: its player may swap followers with another player, or earn tokens that score the city as completed at the end.",
+    "value": "Een stad met een overdekte galerij: haar speler mag meeples ruilen met een andere speler, of fiches verdienen die de stad aan het eind als voltooid laten tellen.",
+    "source": "ai-claude"
+  },
   "expansion.start": {
     "en": "Start tile",
     "value": "Starttegel",
@@ -648,6 +673,16 @@
     "en": "Tiles with this feature",
     "value": "Tegels met dit element",
     "source": "manual"
+  },
+  "game-setup.rules.la-porxada-description": {
+    "en": "Swap a follower with another player's, or take a token that scores the city as completed at the end.",
+    "value": "Ruil een meeple met die van een andere speler, of neem een fiche waarmee de stad aan het eind als voltooid telt.",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.la-porxada-disabled": {
+    "en": "No La Porxada tile is in the game.",
+    "value": "Er zijn geen La Porxada-tegels in het spel.",
+    "source": "ai-claude"
   },
   "game-setup.rules.mechanics": {
     "en": "Mechanics",
@@ -999,6 +1034,36 @@
     "value": "De host heeft het spel beëindigd. De verbinding is verbroken.",
     "source": "manual"
   },
+  "game.action.la-porxada-answer": {
+    "en": "Swap with {player}?",
+    "value": "Ruilen met {player}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-answer": {
+    "en": "{player}: accept {asker}'s swap?",
+    "value": "{player}: ruil van {asker} accepteren?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-choose": {
+    "en": "{player}: swap or bonus?",
+    "value": "{player}: ruilen of bonus?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-swap": {
+    "en": "{player} picks followers to swap",
+    "value": "{player} kiest te ruilen meeples",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-other": {
+    "en": "Pick the follower to swap with",
+    "value": "Kies de meeple om mee te ruilen",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-own": {
+    "en": "Pick your follower",
+    "value": "Kies je meeple",
+    "source": "ai-claude"
+  },
   "game.action.place-this-tile-instead": {
     "en": "Place this tile instead",
     "value": "Leg in plaats daarvan deze tegel",
@@ -1128,6 +1193,11 @@
     "en": "the start of the game",
     "value": "het begin van het spel",
     "source": "manual"
+  },
+  "game.cause.rule.la-porxada-swap": {
+    "en": "a La Porxada swap",
+    "value": "een La Porxada-ruil",
+    "source": "ai-claude"
   },
   "game.cause.rule.mage-witch-joined": {
     "en": "the mage's and the witch's features joined",
@@ -1319,6 +1389,11 @@
     "value": "Koninkrijken",
     "source": "manual"
   },
+  "game.feature.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
   "game.feature.placed-tiles": {
     "en": "Placed tiles",
     "value": "Geplaatste tegels",
@@ -1449,6 +1524,31 @@
     "value": "Voor de grootste voltooide stad: 0 tegels | Voor de grootste voltooide stad: 1 tegel | Voor de grootste voltooide stad: {count} tegels",
     "source": "ai-claude"
   },
+  "game.placement.la-porxada-chose-bonus": {
+    "en": "Chose the bonus: a token for each player with a follower in the city when it is completed",
+    "value": "Koos de bonus: een fiche voor elke speler met een meeple in de stad wanneer die voltooid is",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-none": {
+    "en": "Chose neither option",
+    "value": "Koos geen van beide opties",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-swap": {
+    "en": "Chose to swap followers",
+    "value": "Koos ervoor meeples te ruilen",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-refused-by": {
+    "en": "{player} refused to swap followers with {asker}",
+    "value": "{player} weigerde meeples te ruilen met {asker}",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-token": {
+    "en": "For a follower in the completed La Porxada city",
+    "value": "Voor een meeple in de voltooide La Porxada-stad",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Verplaatst door {player}",
@@ -1509,6 +1609,11 @@
     "value": "Herenboerderij op zijn weide gezet",
     "source": "manual"
   },
+  "game.placement.source-la-porxada": {
+    "en": "Removed from the game (La Porxada swap refused)",
+    "value": "Uit het spel verwijderd (La Porxada-ruil geweigerd)",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Afgepakt van {player}",
@@ -1563,6 +1668,16 @@
     "en": "Prisoners exchanged",
     "value": "Gevangenen geruild",
     "source": "manual"
+  },
+  "game.placement.title.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "game.placement.title.la-porxada-refused": {
+    "en": "Swap refused",
+    "value": "Ruil geweigerd",
+    "source": "ai-claude"
   },
   "game.placement.title.moved": {
     "en": "{figure} moved",

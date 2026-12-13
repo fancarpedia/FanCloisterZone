@@ -1,4 +1,19 @@
 {
+  "button.la-porxada-bonus": {
+    "en": "Bonus",
+    "value": "Bonus",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-refuse": {
+    "en": "Refuse (lose a follower)",
+    "value": "Zavrni (izgubiš človeščka)",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-swap": {
+    "en": "Swap",
+    "value": "Zamenjaj",
+    "source": "ai-claude"
+  },
   "button.next": {
     "en": "Next",
     "value": "Naprej",
@@ -434,6 +449,16 @@
     "value": "Postavi svojo Palačo kraljestva v mesto s svojim človečkom. Dokončano postane prestolnica tvojega kraljestva: 3 točke za vsako dokončano mesto ob njegovih poljih.",
     "source": "manual"
   },
+  "expansion.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "expansion.la-porxada-description": {
+    "en": "A city with a covered gallery: its player may swap followers with another player, or earn tokens that score the city as completed at the end.",
+    "value": "Mesto s pokrito galerijo: njegov igralec lahko zamenja človeščka z drugim igralcem ali pridobi žetone, ki ob koncu točkujejo mesto kot dokončano.",
+    "source": "ai-claude"
+  },
   "expansion.start": {
     "en": "Start tile",
     "value": "Začetna ploščica",
@@ -648,6 +673,16 @@
     "en": "Tiles with this feature",
     "value": "Ploščice s tem elementom",
     "source": "manual"
+  },
+  "game-setup.rules.la-porxada-description": {
+    "en": "Swap a follower with another player's, or take a token that scores the city as completed at the end.",
+    "value": "Zamenjaj človeščka s človeščkom drugega igralca ali vzemi žeton, ki ob koncu točkuje mesto kot dokončano.",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.la-porxada-disabled": {
+    "en": "No La Porxada tile is in the game.",
+    "value": "Nobena ploščica La Porxada ni v igri.",
+    "source": "ai-claude"
   },
   "game-setup.rules.mechanics": {
     "en": "Mechanics",
@@ -999,6 +1034,36 @@
     "value": "Gostitelj je končal igro. Povezava je bila prekinjena.",
     "source": "manual"
   },
+  "game.action.la-porxada-answer": {
+    "en": "Swap with {player}?",
+    "value": "Zamenjava z igralcem {player}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-answer": {
+    "en": "{player}: accept {asker}'s swap?",
+    "value": "{player}: sprejmeš menjavo igralca {asker}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-choose": {
+    "en": "{player}: swap or bonus?",
+    "value": "{player}: menjava ali bonus?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-swap": {
+    "en": "{player} picks followers to swap",
+    "value": "{player} izbira človeščke za menjavo",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-other": {
+    "en": "Pick the follower to swap with",
+    "value": "Izberi človeščka, s katerim zamenjaš",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-own": {
+    "en": "Pick your follower",
+    "value": "Izberi svojega človeščka",
+    "source": "ai-claude"
+  },
   "game.action.place-this-tile-instead": {
     "en": "Place this tile instead",
     "value": "Namesto tega postavi to ploščico",
@@ -1128,6 +1193,11 @@
     "en": "the start of the game",
     "value": "začetek igre",
     "source": "manual"
+  },
+  "game.cause.rule.la-porxada-swap": {
+    "en": "a La Porxada swap",
+    "value": "menjava La Porxada",
+    "source": "ai-claude"
   },
   "game.cause.rule.mage-witch-joined": {
     "en": "the mage's and the witch's features joined",
@@ -1319,6 +1389,11 @@
     "value": "Kraljestva",
     "source": "manual"
   },
+  "game.feature.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
   "game.feature.placed-tiles": {
     "en": "Placed tiles",
     "value": "Položene ploščice",
@@ -1449,6 +1524,31 @@
     "value": "Za največje dokončano mesto: 0 ploščic | Za največje dokončano mesto: 1 ploščica | Za največje dokončano mesto: {count} ploščici | Za največje dokončano mesto: {count} ploščice | Za največje dokončano mesto: {count} ploščic",
     "source": "ai-claude"
   },
+  "game.placement.la-porxada-chose-bonus": {
+    "en": "Chose the bonus: a token for each player with a follower in the city when it is completed",
+    "value": "Izbran bonus: žeton za vsakega igralca s človeščkom v mestu, ko je dokončano",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-none": {
+    "en": "Chose neither option",
+    "value": "Ni izbrana nobena možnost",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-swap": {
+    "en": "Chose to swap followers",
+    "value": "Izbrana menjava človeščkov",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-refused-by": {
+    "en": "{player} refused to swap followers with {asker}",
+    "value": "{player} je zavrnil menjavo človeščkov z igralcem {asker}",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-token": {
+    "en": "For a follower in the completed La Porxada city",
+    "value": "Za človeščka v dokončanem mestu La Porxada",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Premaknil {player}",
@@ -1509,6 +1609,11 @@
     "value": "Skedenj postavljen na njegovo polje",
     "source": "manual"
   },
+  "game.placement.source-la-porxada": {
+    "en": "Removed from the game (La Porxada swap refused)",
+    "value": "Odstranjen iz igre (zavrnjena menjava La Porxada)",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Vzeto igralcu {player}",
@@ -1563,6 +1668,16 @@
     "en": "Prisoners exchanged",
     "value": "Izmenjava ujetnikov",
     "source": "manual"
+  },
+  "game.placement.title.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "game.placement.title.la-porxada-refused": {
+    "en": "Swap refused",
+    "value": "Menjava zavrnjena",
+    "source": "ai-claude"
   },
   "game.placement.title.moved": {
     "en": "{figure} moved",

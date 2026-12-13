@@ -1,4 +1,19 @@
 {
+  "button.la-porxada-bonus": {
+    "en": "Bonus",
+    "value": "Bonus",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-refuse": {
+    "en": "Refuse (lose a follower)",
+    "value": "Refuz (pierzi un meeple)",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-swap": {
+    "en": "Swap",
+    "value": "Schimb",
+    "source": "ai-claude"
+  },
   "button.no": {
     "en": "No",
     "value": "Nu",
@@ -239,6 +254,16 @@
     "value": "Plasează palatul de regat într-un oraș cu meeple-ul tău. Finalizat, devine capitala regatului tău: 3 puncte pentru fiecare oraș finalizat ce atinge câmpurile sale.",
     "source": "manual"
   },
+  "expansion.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "expansion.la-porxada-description": {
+    "en": "A city with a covered gallery: its player may swap followers with another player, or earn tokens that score the city as completed at the end.",
+    "value": "Un oraș cu o galerie acoperită: jucătorul său poate schimba meepleși cu alt jucător sau poate primi jetoane care evaluează orașul ca finalizat la final.",
+    "source": "ai-claude"
+  },
   "expansion.the-courier": {
     "en": "The Courier",
     "value": "Curierul",
@@ -349,6 +374,16 @@
     "value": "Teritorii",
     "source": "ai-claude"
   },
+  "game-setup.rules.la-porxada-description": {
+    "en": "Swap a follower with another player's, or take a token that scores the city as completed at the end.",
+    "value": "Schimbă un meeple cu al altui jucător sau ia un jeton care evaluează orașul ca finalizat la final.",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.la-porxada-disabled": {
+    "en": "No La Porxada tile is in the game.",
+    "value": "Nu există niciun cartonaș La Porxada în joc.",
+    "source": "ai-claude"
+  },
   "game-setup.rules.mechanics": {
     "en": "Mechanics",
     "value": "Mecanisme",
@@ -449,6 +484,36 @@
     "value": "Gazda a încheiat partida. Conexiunea a fost închisă.",
     "source": "manual"
   },
+  "game.action.la-porxada-answer": {
+    "en": "Swap with {player}?",
+    "value": "Schimbi cu {player}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-answer": {
+    "en": "{player}: accept {asker}'s swap?",
+    "value": "{player}: accepți schimbul propus de {asker}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-choose": {
+    "en": "{player}: swap or bonus?",
+    "value": "{player}: schimb sau bonus?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-swap": {
+    "en": "{player} picks followers to swap",
+    "value": "{player} alege meeplești pentru schimb",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-other": {
+    "en": "Pick the follower to swap with",
+    "value": "Alege meeple-ul cu care faci schimbul",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-own": {
+    "en": "Pick your follower",
+    "value": "Alege meeple-ul tău",
+    "source": "ai-claude"
+  },
   "game.action.place-this-tile-instead": {
     "en": "Place this tile instead",
     "value": "Plasează în schimb acest cartonaș",
@@ -508,6 +573,11 @@
     "en": "the start of the game",
     "value": "începutul jocului",
     "source": "manual"
+  },
+  "game.cause.rule.la-porxada-swap": {
+    "en": "a La Porxada swap",
+    "value": "un schimb La Porxada",
+    "source": "ai-claude"
   },
   "game.cause.rule.mage-witch-joined": {
     "en": "the mage's and the witch's features joined",
@@ -579,6 +649,11 @@
     "value": "Regate",
     "source": "manual"
   },
+  "game.feature.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
   "game.placement.bazaar-bought-from-plural": {
     "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
     "value": "Cumpărat de {player}, care i-a plătit lui {bidder} 0 puncte | Cumpărat de {player}, care i-a plătit lui {bidder} 1 punct | Cumpărat de {player}, care i-a plătit lui {bidder} {points} puncte | Cumpărat de {player}, care i-a plătit lui {bidder} {points} de puncte",
@@ -639,6 +714,31 @@
     "value": "Pentru cel mai mare oraș finalizat: 0 cartonașe | Pentru cel mai mare oraș finalizat: 1 cartonaș | Pentru cel mai mare oraș finalizat: {count} cartonașe | Pentru cel mai mare oraș finalizat: {count} de cartonașe",
     "source": "ai-claude"
   },
+  "game.placement.la-porxada-chose-bonus": {
+    "en": "Chose the bonus: a token for each player with a follower in the city when it is completed",
+    "value": "A ales bonusul: un jeton pentru fiecare jucător cu un meeple în oraș când acesta este finalizat",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-none": {
+    "en": "Chose neither option",
+    "value": "Nu a ales nicio opțiune",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-swap": {
+    "en": "Chose to swap followers",
+    "value": "A ales să schimbe meepleși",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-refused-by": {
+    "en": "{player} refused to swap followers with {asker}",
+    "value": "{player} a refuzat să schimbe meepleși cu {asker}",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-token": {
+    "en": "For a follower in the completed La Porxada city",
+    "value": "Pentru un meeple în orașul La Porxada finalizat",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Mutat de {player}",
@@ -679,6 +779,11 @@
     "value": "Obținut prin trecerea de căsuța {field} de pe tabla de scor",
     "source": "ai-claude"
   },
+  "game.placement.source-la-porxada": {
+    "en": "Removed from the game (La Porxada swap refused)",
+    "value": "Scos din joc (schimb La Porxada refuzat)",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Luat de la {player}",
@@ -708,6 +813,16 @@
     "en": "Prisoners exchanged",
     "value": "Schimb de prizonieri",
     "source": "manual"
+  },
+  "game.placement.title.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "game.placement.title.la-porxada-refused": {
+    "en": "Swap refused",
+    "value": "Schimb refuzat",
+    "source": "ai-claude"
   },
   "game.placement.title.moved": {
     "en": "{figure} moved",

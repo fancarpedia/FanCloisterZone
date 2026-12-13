@@ -4,6 +4,21 @@
     "value": "Tęsti",
     "source": "manual"
   },
+  "button.la-porxada-bonus": {
+    "en": "Bonus",
+    "value": "Premija",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-refuse": {
+    "en": "Refuse (lose a follower)",
+    "value": "Atsisakyti (prarasti miplą)",
+    "source": "ai-claude"
+  },
+  "button.la-porxada-swap": {
+    "en": "Swap",
+    "value": "Apsikeisti",
+    "source": "ai-claude"
+  },
   "button.next": {
     "en": "Next",
     "value": "Toliau",
@@ -489,6 +504,16 @@
     "value": "Padėkite Karalystės rūmus į miestą su savo miplu. Užbaigtas jis tampa jūsų karalystės sostine: 3 taškai už kiekvieną užbaigtą miestą, besiliečiantį su jo laukais.",
     "source": "manual"
   },
+  "expansion.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "expansion.la-porxada-description": {
+    "en": "A city with a covered gallery: its player may swap followers with another player, or earn tokens that score the city as completed at the end.",
+    "value": "Miestas su dengta galerija: jo žaidėjas gali apsikeisti miplais su kitu žaidėju arba gauti žymeklių, kurie žaidimo pabaigoje įvertina miestą kaip užbaigtą.",
+    "source": "ai-claude"
+  },
   "expansion.start": {
     "en": "Start tile",
     "value": "Pradinė kortelė",
@@ -798,6 +823,16 @@
     "en": "Tiles with this feature",
     "value": "Kortelės su šiuo elementu",
     "source": "manual"
+  },
+  "game-setup.rules.la-porxada-description": {
+    "en": "Swap a follower with another player's, or take a token that scores the city as completed at the end.",
+    "value": "Apsikeiskite miplu su kito žaidėjo miplu arba paimkite žymeklį, kuris žaidimo pabaigoje įvertina miestą kaip užbaigtą.",
+    "source": "ai-claude"
+  },
+  "game-setup.rules.la-porxada-disabled": {
+    "en": "No La Porxada tile is in the game.",
+    "value": "Žaidime nėra La Porxada kortelės.",
+    "source": "ai-claude"
   },
   "game-setup.rules.mechanics": {
     "en": "Mechanics",
@@ -1149,6 +1184,36 @@
     "value": "Šeimininkas užbaigė žaidimą. Ryšys nutrauktas.",
     "source": "manual"
   },
+  "game.action.la-porxada-answer": {
+    "en": "Swap with {player}?",
+    "value": "Apsikeisti su {player}?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-answer": {
+    "en": "{player}: accept {asker}'s swap?",
+    "value": "{player}: priimti žaidėjo {asker} apsikeitimą?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-choose": {
+    "en": "{player}: swap or bonus?",
+    "value": "{player}: apsikeitimas ar premija?",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-player-must-swap": {
+    "en": "{player} picks followers to swap",
+    "value": "{player} renkasi miplus apsikeitimui",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-other": {
+    "en": "Pick the follower to swap with",
+    "value": "Pasirinkite miplą, su kuriuo apsikeisite",
+    "source": "ai-claude"
+  },
+  "game.action.la-porxada-swap-own": {
+    "en": "Pick your follower",
+    "value": "Pasirinkite savo miplą",
+    "source": "ai-claude"
+  },
   "game.action.place-this-tile-instead": {
     "en": "Place this tile instead",
     "value": "Vietoj to padėti šią kortelę",
@@ -1283,6 +1348,11 @@
     "en": "the start of the game",
     "value": "žaidimo pradžia",
     "source": "manual"
+  },
+  "game.cause.rule.la-porxada-swap": {
+    "en": "a La Porxada swap",
+    "value": "La Porxada apsikeitimas",
+    "source": "ai-claude"
   },
   "game.cause.rule.mage-witch-joined": {
     "en": "the mage's and the witch's features joined",
@@ -1484,6 +1554,11 @@
     "value": "Karalystės",
     "source": "manual"
   },
+  "game.feature.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
   "game.feature.placed-tiles": {
     "en": "Placed tiles",
     "value": "Padėtos kortelės",
@@ -1619,6 +1694,31 @@
     "value": "Už didžiausią užbaigtą miestą: 0 plytelių | Už didžiausią užbaigtą miestą: {count} plytelė | Už didžiausią užbaigtą miestą: {count} plytelės | Už didžiausią užbaigtą miestą: {count} plytelių",
     "source": "ai-claude"
   },
+  "game.placement.la-porxada-chose-bonus": {
+    "en": "Chose the bonus: a token for each player with a follower in the city when it is completed",
+    "value": "Pasirinko premiją: žymeklį kiekvienam žaidėjui, turinčiam miplą mieste, kai jis užbaigiamas",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-none": {
+    "en": "Chose neither option",
+    "value": "Nepasirinko nė vieno varianto",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-chose-swap": {
+    "en": "Chose to swap followers",
+    "value": "Pasirinko apsikeisti miplais",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-refused-by": {
+    "en": "{player} refused to swap followers with {asker}",
+    "value": "{player} atsisakė apsikeisti miplais su žaidėju {asker}",
+    "source": "ai-claude"
+  },
+  "game.placement.la-porxada-token": {
+    "en": "For a follower in the completed La Porxada city",
+    "value": "Už miplą užbaigtame La Porxada mieste",
+    "source": "ai-claude"
+  },
   "game.placement.moved-by": {
     "en": "Moved by {player}",
     "value": "Perkėlė {player}",
@@ -1679,6 +1779,11 @@
     "value": "Tvartas pastatytas jo lauke",
     "source": "manual"
   },
+  "game.placement.source-la-porxada": {
+    "en": "Removed from the game (La Porxada swap refused)",
+    "value": "Pašalintas iš žaidimo (atsisakyta La Porxada apsikeitimo)",
+    "source": "ai-claude"
+  },
   "game.placement.taken-from": {
     "en": "Taken from {player}",
     "value": "Paimta iš žaidėjo {player}",
@@ -1733,6 +1838,16 @@
     "en": "Prisoners exchanged",
     "value": "Belaisvių mainai",
     "source": "manual"
+  },
+  "game.placement.title.la-porxada": {
+    "en": "La Porxada",
+    "value": "La Porxada",
+    "source": "ai-claude"
+  },
+  "game.placement.title.la-porxada-refused": {
+    "en": "Swap refused",
+    "value": "Apsikeitimo atsisakyta",
+    "source": "ai-claude"
   },
   "game.placement.title.moved": {
     "en": "{figure} moved",
