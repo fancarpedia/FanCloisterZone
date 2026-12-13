@@ -14,7 +14,7 @@
 import { mapGetters } from 'vuex'
 
 import TokenImage from '@/components/game/TokenImage'
-import { awardInvolvedPlaces, awardPanel, barnAwardLayers, placesAsThen } from '@/utils/award-holder'
+import { awardInvolvedPlaces, awardPanel, barnAwardLayers, laPorxadaLayers, laPorxadaPanel, placesAsThen } from '@/utils/award-holder'
 
 export default {
   components: {
@@ -94,6 +94,15 @@ export default {
           return
         }
       }
+      // La Porxada: received for a follower in the completed La Porxada city — the city below,
+      // and every follower that stood in it
+      // (shared with the token in the supply: utils/award-holder laPorxadaPanel / laPorxadaLayers)
+      if (this.ev.token === 'LA_PORXADA') {
+        this.$store.commit('board/placementPanel', laPorxadaPanel(this.ev, (...a) => this.$t(...a)))
+        const layers = laPorxadaLayers(this.ev, this.tileOn)
+        for (const l of layers) this.$store.dispatch('board/showLayer', l)
+        if (layers.length) return
+      }
       if (this.ev.feature) {
         const feature = this.featureOn(this.ev.feature)
         // the feature as it was then when the event says so (the Serf's farm as established), else
@@ -133,8 +142,8 @@ export default {
 
     onMouseLeave () {
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
-      if (this.ev.barn) this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
-      if (['CURD_CHEESE', 'GOLD', 'KING', 'ROBBER', 'CLERIC', 'SERF', 'CLOISTER_TOKEN'].includes(this.ev.token)) {
+      if (this.ev.barn || this.ev.token === 'LA_PORXADA') this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
+      if (['LA_PORXADA', 'CURD_CHEESE', 'GOLD', 'KING', 'ROBBER', 'CLERIC', 'SERF', 'CLOISTER_TOKEN'].includes(this.ev.token)) {
         this.$store.commit('board/placementPanel', null)
       }
     }

@@ -154,6 +154,14 @@
           <template #disabled>{{ $t('game-setup.rules.robbers-son-disabled') }}</template>
         </GameMechanicsBox>
 
+        <GameMechanicsBox v-if="!ai" :item="GameElement.LA_PORXADA">
+          <template #icon>
+            <StandaloneTileImage tile-id="la-porxada/Cccc+" :size="55" />
+          </template>
+          <template #description>{{ $t('game-setup.rules.la-porxada-description') }}</template>
+          <template #disabled>{{ $t('game-setup.rules.la-porxada-disabled') }}</template>
+        </GameMechanicsBox>
+
         <GameMechanicsBox v-if="!ai" :item="GameElement.MARKETPLACE">
           <template #icon>
             <img src="~/assets/features/C1/marketplace.png" height="55">

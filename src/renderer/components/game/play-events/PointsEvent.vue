@@ -41,7 +41,7 @@ import { isMeepleOffSpot } from '@/utils/meeple-spot'
 import { scoreMoves } from '@/utils/score-moves'
 import { playerGoldSources } from '@/utils/gold-history'
 import { revealedAt, ROYAL_PRIVILEGE_TYPES } from '@/utils/royal-privileges'
-import { placesOfFeatures } from '@/utils/award-holder'
+import { latestAward, placesAsThen, placesOfFeatures } from '@/utils/award-holder'
 
 export default {
   components: {
@@ -434,11 +434,22 @@ export default {
     // EmphasizeLayer takes a flat list of places, so several features are highlighted together by
     // concatenating theirs - one dispatch, no layer change. Missing features are skipped rather
     // than throwing: a pointer can outlive the feature it names.
+    // La Porxada: an unfinished city scored as completed (city.porxada) — the La Porxada city its
+    // scorer received the token from, as it was when completed, tinted amber as what allowed it
+    // (docs/HIGHLIGHTING.md); [] for any other score
+    porxadaPlaces (points) {
+      if (points.name !== 'city.porxada') return []
+      const received = latestAward(this.$store.state.game.history, points.player, 'LA_PORXADA')
+      return received ? placesAsThen(received.places, 'City', this.tileOn) : []
+    },
+
     // points.involved ({ position, feature, location }) → shapes for EmphasizeLayer's `involved`
+    // (and a La Porxada score's token city, porxadaPlaces)
     involvedPlaces (points) {
       return (points.involved || [])
         .map(p => ({ tile: this.tileOn(p.position), feature: p.feature, location: p.location }))
         .filter(p => p.tile)
+        .concat(this.porxadaPlaces(points))
     },
 
     emphasizeFeatures (features, extraPoints = [], involved = []) {

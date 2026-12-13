@@ -126,6 +126,7 @@ const TOKEN_KEYS = {
   WOLF: 'game.scoring.item-wolf',
   BARDS_NOTE: 'game.element.bards-note',
   CURD_CHEESE: 'game.element.curd-cheese',
+  LA_PORXADA: 'game.feature.la-porxada',
   ROYAL_PRIVILEGE: 'game.element.royal-privileges'
 }
 
@@ -145,7 +146,9 @@ const SOURCE_KEYS = {
   BARN_PLACEMENT: 'game.placement.source-barn-placement',
   BARN_FIELD_JOIN: 'game.placement.source-barn-field-join',
   TRAP: 'game.cause.rule.trap',
-  TOWER: 'game.element.tower'
+  TOWER: 'game.element.tower',
+  // a refused La Porxada swap: the refusing player's follower removed from the game
+  LA_PORXADA: 'game.placement.source-la-porxada'
 }
 const SOURCE_IMAGES = {
   PRINCESS: require('~/assets/features/C1/princess.png'),

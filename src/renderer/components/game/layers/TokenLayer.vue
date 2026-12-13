@@ -134,6 +134,15 @@
     >
       <rect :data-reveal="'sheep-' + d.key" x="-150" y="-150" width="300" height="300" fill="none" />
     </g>
+    <!-- a La Porxada token received: the anchor its flight to the supply starts at (AwardTokenFlight),
+         upright on the receiver's follower in the completed city -->
+    <g
+      v-for="r in laPorxadaReceipts"
+      :key="'award-from-' + r.key"
+      :transform="transformPoint(r.pointer) + ' ' + upright()"
+    >
+      <rect :data-award-from="r.key" x="-150" y="-150" width="300" height="300" fill="none" />
+    </g>
     <!-- Gambler's Luck: the shields rolled on cities. One just rolled flies first (revealShield:
          the die grows to the middle of the window and turns over into its shield) and shows here
          once it has landed. -->
@@ -156,6 +165,7 @@ import LayerMixin from '@/components/game/layers/LayerMixin'
 import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 import Dice from '@/components/game/tokens/Dice'
 import { playBleat, playHowl } from '@/utils/sheep-sound'
+import { awardFromKey, laPorxadaSource } from '@/utils/award-holder'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
 const TOKEN_BACK_SRC = require('~/assets/figures/royal_privilege.png')
@@ -257,6 +267,19 @@ export default {
         })
       })
       return draws
+    },
+
+    // every La Porxada token received: { key (awardFromKey), pointer }
+    laPorxadaReceipts () {
+      const out = []
+      for (const turn of this.$store.state.game.history || []) {
+        for (const ev of turn.events || []) {
+          if (ev.type !== 'token-received' || ev.token !== 'LA_PORXADA') continue
+          const pointer = laPorxadaSource(ev)
+          if (pointer) out.push({ key: awardFromKey(ev), pointer })
+        }
+      }
+      return out
     },
 
     // every rolled Gambler's Luck shield: { key, token, pointer }

@@ -169,6 +169,12 @@ export default {
             // it; it did not move (the engine reports it as a deploy "from" the city)
             return
           }
+          if (ev.type === 'meeple-returned' && ev.source === 'LA_PORXADA') {
+            // the follower removed from the game after a refused La Porxada swap: the refusal's
+            // row shows it, crossed out (LaPorxadaRefusedEvent) — kept for the turn only
+            turnEvents.push(ev)
+            return
+          }
           if (ev.type === 'ransom-paid') {
             // A ransom is already in the history as the two scoring bullets it made (the payer's
             // -3, the jailer's +3); its own -3 / +3 event would show it twice. Kept for the turn

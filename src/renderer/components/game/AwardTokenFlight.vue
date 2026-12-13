@@ -6,11 +6,14 @@
 <script>
 import { playVictory } from '@/utils/victory-sound'
 import { addInFlight, awardFlights, flightKey } from '@/utils/award-flight'
+import { awardFromKey } from '@/utils/award-holder'
 
 // An award token received live (King, Robber Baron, Cleric, Serf, a cloister token): it grows to
 // the middle of the window with a glow (as a revealed token does, TokenLayer flyReveal), stays
 // there a moment with a victory fanfare (sounds on: the beep setting), then flies straight into
-// the player's supply in their player panel, where it is shown from then on. The store asks for
+// the player's supply in their player panel, where it is shown from then on. A La Porxada token
+// rises from the receiver's follower in the completed city instead (as a sheep token from its
+// shepherd, TokenLayer's data-award-from anchor). The store asks for
 // the flights (awardFlights.fly, store game applyEngineResponse) and holds the next turn till
 // they have landed.
 
@@ -19,7 +22,8 @@ const IMAGES = {
   ROBBER: require('~/assets/figures/robber.png'),
   CLERIC: require('~/assets/figures/cleric.png'),
   SERF: require('~/assets/figures/serf.png'),
-  CLOISTER_TOKEN: require('~/assets/figures/cloister_token.png')
+  CLOISTER_TOKEN: require('~/assets/figures/cloister_token.png'),
+  LA_PORXADA: require('~/assets/figures/la_porxada.svg')
 }
 
 // the token's size in the middle: this part of the window's smaller side
@@ -78,6 +82,16 @@ export default {
         document.querySelector(`[data-player-panel="${ev.player}"]`)
     },
 
+    // where the token rises from on the board (data-award-from, TokenLayer), as a transform of the
+    // box in the middle of the window; null: it grows out of nothing there
+    fromBoard (ev, size) {
+      const key = awardFromKey(ev)
+      const el = key && document.querySelector(`[data-award-from="${key}"]`)
+      const rect = el ? el.getBoundingClientRect() : null
+      if (!rect || !rect.width) return null
+      return `translate(${rect.left + rect.width / 2 - window.innerWidth / 2}px, ${rect.top + rect.height / 2 - window.innerHeight / 2}px) scale(${rect.width / size})`
+    },
+
     async flyToSupply (ev) {
       if (this.destroyed || !IMAGES[ev.token]) return
       if (this.$store.state.settings.beep) playVictory()
@@ -102,9 +116,10 @@ export default {
       const glow = 'drop-shadow(0 0 28px rgba(255, 210, 90, 0.85))'
       const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0))'
       try {
-        // up from nothing, with a little overshoot
+        // up from nothing (or from the board), with a little overshoot
+        const from = this.fromBoard(ev, size)
         await box.animate([
-          { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
+          from ? { transform: from, filter: noGlow, opacity: 1 } : { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
           { transform: 'scale(1)', filter: glow, opacity: 1 }
         ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
         await sleep(SHOWN_MS)

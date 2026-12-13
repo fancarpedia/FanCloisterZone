@@ -60,7 +60,7 @@
       <template v-else>
         <div
           v-for="tile in tiles"
-          :key="tile.id"
+          :key="tile.id + '@' + reloads"
           class="tile-row"
         >
           <div class="tile-id">{{ tile.id }}</div>
@@ -99,6 +99,19 @@ import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 import CountMiniboard from '@/components/game-setup/details/CountMiniboard'
 import ThemeInspectorFeatures from '@/components/dev/ThemeInspectorFeatures'
 import { homeRoute } from '@/store/networking'
+import AddonsReloadObserverMixin from '@/components/AddonsReloadObserverMixin'
+
+// every release of every expansion — add-on (fan) ones included once they are registered
+const allReleases = vm => {
+  const releases = []
+  for (const expansion of Expansion.all()) {
+    for (const release of expansion.releases) {
+      release.title = vm.expansionTitle(release.title, !isNil(release.id) ? release.id : release.expansion.name.toLowerCase())
+      releases.push(release)
+    }
+  }
+  return releases
+}
 
 export default {
   components: {
@@ -108,19 +121,12 @@ export default {
     ThemeInspectorFeatures
   },
 
+  mixins: [AddonsReloadObserverMixin],
+
   data () {
-    const releases = []
+    const releases = allReleases(this)
     const r = localStorage.getItem('themeInspector.r')
-    let selected = null
-    for (const expansion of Expansion.all()) {
-      for (const release of expansion.releases) {
-        release.title = this.expansionTitle(release.title, !isNil(release.id) ? release.id : release.expansion.name.toLowerCase())
-        releases.push(release)
-        if (release.title === r) {
-          selected = release
-        }
-      }
-    }
+    const selected = releases.find(release => release.title === r)
 
     const editionIdx = localStorage.getItem('themeInspector.edition')
     const modeIdx = localStorage.getItem('themeInspector.mode')
@@ -133,6 +139,8 @@ export default {
       modeIdx: modeIdx === null ? 2 : ~~modeIdx,
       sizes: [40, 100, 140, 180, 240, 300],
       releases,
+      // bumped when add-ons, their expansions or artworks (re)load: the tile rows are drawn again
+      reloads: 0,
       location: null
     }
   },
@@ -151,6 +159,8 @@ export default {
     },
 
     tiles () {
+      // $tiles / $theme are not reactive: re-read once they (re)load
+      void this.reloads // eslint-disable-line no-void
       const sets = {}
       this.selected.sets.forEach(set => {
         sets[set] = 1
@@ -171,6 +181,12 @@ export default {
   },
 
   watch: {
+    // add-on expansions register after this page was created (its own window opens before they
+    // load) and again after an add-on install: list them, and pick the stored one again
+    '$store.state.tilesVersion' () {
+      this.refreshReleases()
+    },
+
     artworksLoaded (val) {
       if (val && !this.selected) {
         this.selected = Expansion.BASIC.releases[0]
@@ -203,6 +219,23 @@ export default {
         return this.$t(langId_)
       }
       return originalTitle
+    },
+
+    // add-ons, expansions or artworks (re)loaded (AddonsReloadObserverMixin)
+    afterAddonsReloaded () {
+      this.refreshReleases()
+      this.reloads++
+    },
+
+    // the releases again (add-on expansions are new objects after a reload); the selection is
+    // kept by its title, as stored
+    refreshReleases () {
+      this.releases = allReleases(this)
+      if (this.selected === 'count') return
+      const title = (this.selected && this.selected.title) || localStorage.getItem('themeInspector.r')
+      this.selected = this.releases.find(r => r.title === title) ||
+        this.releases.find(r => r.title === localStorage.getItem('themeInspector.r')) ||
+        Expansion.BASIC.releases[0]
     },
 
     select (release) {

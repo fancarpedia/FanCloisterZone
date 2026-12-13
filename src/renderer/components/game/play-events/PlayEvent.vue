@@ -23,6 +23,8 @@ import DiceSixRollEvent from '@/components/game/play-events/DiceSixRollEvent'
 import DoubleTurnEvent from '@/components/game/play-events/DoubleTurnEvent'
 import FlierDiceRollEvent from '@/components/game/play-events/FlierDiceRollEvent'
 import FlierRollEvent from '@/components/game/play-events/FlierRollEvent'
+import LaPorxadaOptionEvent from '@/components/game/play-events/LaPorxadaOptionEvent'
+import LaPorxadaRefusedEvent from '@/components/game/play-events/LaPorxadaRefusedEvent'
 import MeepleAwardedEvent from '@/components/game/play-events/MeepleAwardedEvent'
 import MeepleDeployedEvent from '@/components/game/play-events/MeepleDeployedEvent'
 import MeepleReturnedEvent from '@/components/game/play-events/MeepleReturnedEvent'
@@ -47,6 +49,8 @@ const MAPPING = {
   'double-turn': DoubleTurnEvent,
   'flier-roll': FlierRollEvent,
   'flierdice-roll': FlierDiceRollEvent,
+  'la-porxada-option': LaPorxadaOptionEvent,
+  'la-porxada-refused': LaPorxadaRefusedEvent,
   'meeple-awarded': MeepleAwardedEvent,
   'meeple-captured': MeepleReturnedEvent, // reuse returned component
   'meeple-deployed': MeepleDeployedEvent,
@@ -75,6 +79,8 @@ export default {
     DragonMovedEvent,
     FlierDiceRollEvent,
     FlierRollEvent,
+    LaPorxadaOptionEvent,
+    LaPorxadaRefusedEvent,
     MeepleDeployedEvent,
     MeepleReturnedEvent,
     NeutralMovedEvent,
@@ -109,7 +115,8 @@ export default {
       // (a bazaar tile tells whether it was the last one, handed out without an auction)
       // (a City of Carcassonne deployment draws the meeples of the scores that allowed it)
       // (a co-op loss shows the tile placed in the turn that lost it)
-      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, DragonBlockedEvent, MeepleReturnedEvent, TileAuctionedEvent, MeepleDeployedEvent, CoopGameLostEvent].includes(this.component)
+      // (a refused La Porxada swap shows the follower removed for it)
+      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, DragonBlockedEvent, MeepleReturnedEvent, TileAuctionedEvent, MeepleDeployedEvent, CoopGameLostEvent, LaPorxadaRefusedEvent].includes(this.component)
         ? { siblings: this.siblings }
         : {}
     }

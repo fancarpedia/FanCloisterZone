@@ -28,6 +28,9 @@ export const cloisterTokenPositions = (history, player) => {
 
 // the tokens whose award is played as a flight into the player's supply (AwardTokenFlight)
 export const AWARD_TOKENS = ['KING', 'ROBBER', 'CLERIC', 'SERF', 'CLOISTER_TOKEN']
+// the tokens that fly into the supply when received live (AwardTokenFlight): the awards, and the
+// La Porxada token (from the follower it was given for, as a sheep token flies)
+export const FLYING_TOKENS = [...AWARD_TOKENS, 'LA_PORXADA']
 
 // how many turns one live update may bring at most (AI players answering at once); more is a
 // game loaded or replaced
@@ -117,7 +120,7 @@ export const awardSnapshot = history => {
   const awards = []
   for (const h of history || []) {
     for (const e of (h && h.events) || []) {
-      if (e && e.type === 'token-received' && AWARD_TOKENS.includes(e.token)) awards.push(e)
+      if (e && e.type === 'token-received' && FLYING_TOKENS.includes(e.token)) awards.push(e)
     }
   }
   return { turns: (history || []).length, awards }
@@ -149,3 +152,45 @@ export const awardInvolvedPlaces = (ev, featureOn, tileOn) => placesOfFeatures(e
 export const placesAsThen = (places, type, tileOn) => (places || [])
   .map(p => ({ tile: tileOn(p), feature: type, location: p[2] }))
   .filter(p => p.tile)
+
+// La Porxada: the receiver's follower in the completed city its token was given for (the meeple of
+// the event's `meeples` that is theirs), else the city: where its flight starts (TokenLayer anchor)
+export const laPorxadaSource = ev => {
+  const own = (ev.meeples || []).find(m => m.player === ev.player)
+  const at = own || ev.feature
+  return at && at.position ? { position: at.position, location: at.location, feature: at.feature || 'City' } : null
+}
+
+// the key of that anchor (data-award-from), one per receipt
+export const awardFromKey = ev => {
+  const at = laPorxadaSource(ev)
+  return at ? `${ev.player}-${ev.token}-${at.position.join(',')}-${at.location}` : null
+}
+
+// La Porxada: the panel of a token received — the same in History and on the token in the supply
+export const laPorxadaPanel = (ev, t) => ({
+  kind: 'received',
+  token: ev.token,
+  player: ev.player,
+  byPlayer: true,
+  byKey: 'game.placement.received-by',
+  noteText: t('game.placement.la-porxada-token')
+})
+
+// La Porxada: the board of a token received — the completed city as it was then, and the followers
+// that stood in it (board/showLayer payloads)
+export const laPorxadaLayers = (ev, tileOn) => {
+  const layers = []
+  const places = placesAsThen(ev.places, 'City', tileOn)
+  if (places.length) layers.push({ layer: 'EmphasizeLayer', props: { emphasis: { type: 'feature', places } } })
+  if ((ev.meeples || []).length) {
+    layers.push({
+      layer: 'EventMeeplesLayer',
+      props: {
+        meeples: ev.meeples.map(m => ({ type: m.type, player: m.player, position: m.position, feature: m.feature, location: m.location })),
+        winners: []
+      }
+    })
+  }
+  return layers
+}

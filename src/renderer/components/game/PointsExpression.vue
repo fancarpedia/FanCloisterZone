@@ -107,6 +107,8 @@ const TITLE_MAPPING = {
 
 const SUBTITLE_MAPPING = {
   'incomplete': 'game.scoring.incomplete',
+  // La Porxada: an incomplete city scored as completed for the holder of a La Porxada token
+  'porxada': 'game.feature.la-porxada',
   // the Abbot returned with its points (monastery.abbot, shrine.abbot, garden.abbot)
   'abbot': 'game.element.abbot',
   'challenged': 'game.scoring.challenged',

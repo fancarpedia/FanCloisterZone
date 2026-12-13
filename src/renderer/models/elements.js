@@ -178,6 +178,11 @@ export const FAMILIES = GameElement.FAMILIES = new GameElement('families', 'Fami
 export const ROBBERS_SON = GameElement.ROBBERS_SON = new GameElement('robbers-son', 'Robber\'s son', Boolean, {
   selector: 'road[robbers-son]', notOnWeb: true
 })
+// $t('game.feature.la-porxada') — La Porxada (fan expansion): a city tile whose player may swap
+// followers with another player, or take a token that scores the city as completed at the end
+export const LA_PORXADA = GameElement.LA_PORXADA = new GameElement('la-porxada', 'La Porxada', Boolean, {
+  selector: 'city[la-porxada]', notOnWeb: true
+})
 export const WELL = GameElement.WELL = new GameElement('well', 'Well', Boolean, {
   selector: 'road[wells]'
 })
@@ -310,6 +315,8 @@ export const ELEMENT_ICONS = {
   'festival': { feature: 'C1/festival.png', h: 55 },
   'escape': { feature: 'C1/escape.png', h: 55 },
   'robbers-son': { feature: 'C1/robbers-son.png', h: 55 },
+  // the La Porxada tile itself (the add-on's only tile)
+  'la-porxada': { tile: 'la-porxada/Cccc+' },
   'well': { feature: 'C2/well.png', h: 55 },
   'marketplace': { feature: 'C1/marketplace.png', h: 55 },
   'meteorite': { feature: 'C1/crater.png', h: 55 },

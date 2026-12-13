@@ -146,7 +146,7 @@ import PlayerClock from '@/components/game/PlayerClock'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 
 import { FOLLOWER_ORDERING, TOKEN_ORDERING } from '@/constants/ordering'
-import { AWARD_TOKENS, awardPanel, barnAwardLayers, cloisterTokenPositions, latestAward, placesAsThen, placesOfFeatures } from '@/utils/award-holder'
+import { AWARD_TOKENS, awardPanel, barnAwardLayers, cloisterTokenPositions, laPorxadaLayers, laPorxadaPanel, latestAward, placesAsThen, placesOfFeatures } from '@/utils/award-holder'
 import { flightKey, landedCount } from '@/utils/award-flight'
 
 export default {
@@ -275,6 +275,16 @@ export default {
           history, players, featureOn: this.$store.getters['game/featureOn'], t: (...a) => this.$t(...a), tc: (...a) => this.$tc(...a)
         }))
       }
+      // La Porxada: the city the token was received from (as it was when completed) and the
+      // followers that stood in it — the latest one, as for the awards
+      if (token === 'LA_PORXADA') {
+        const received = latestAward(this.$store.state.game.history, this.index, token)
+        if (received) {
+          this.$store.commit('board/placementPanel', laPorxadaPanel(received, (...a) => this.$t(...a)))
+          for (const l of laPorxadaLayers(received, this.tileOn)) this.$store.dispatch('board/showLayer', l)
+        }
+        return
+      }
       let emphasis
       let involved = []
       // the feature as it was then (the Serf's farm as established), instead of as it is now
@@ -338,9 +348,9 @@ export default {
     },
 
     onMouseLeaveToken (token) {
-      if (AWARD_TOKENS.includes(token)) this.$store.commit('board/placementPanel', null)
+      if (AWARD_TOKENS.includes(token) || token === 'LA_PORXADA') this.$store.commit('board/placementPanel', null)
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
-      if (token === 'SERF') this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
+      if (token === 'SERF' || token === 'LA_PORXADA') this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
     }
   }
 }

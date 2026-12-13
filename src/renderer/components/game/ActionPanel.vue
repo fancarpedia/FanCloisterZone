@@ -147,6 +147,7 @@ import CocCountPhaseAction from '@/components/game/actions/CocCountPhaseAction.v
 import CornCircleChoice from '@/components/game/actions/CornCircleChoice.vue'
 import CornCircleReturn from '@/components/game/actions/CornCircleReturn.vue'
 import CommitActionPhaseAction from '@/components/game/actions/CommitActionPhaseAction.vue'
+import LaPorxadaPhaseAction from '@/components/game/actions/LaPorxadaPhaseAction.vue'
 import PlacementPanel from '@/components/game/PlacementPanel.vue'
 import DiceRollPanel from '@/components/game/DiceRollPanel.vue'
 import DragonMovePhaseAction from '@/components/game/actions/DragonMovePhaseAction.vue'
@@ -189,6 +190,7 @@ export default {
   components: {
     ActionButton,
     ActionPhaseAction,
+    LaPorxadaPhaseAction,
     BardsLutePhaseAction,
     BazaarPhaseAction,
     CastlePhaseAction,
@@ -320,6 +322,10 @@ export default {
         } else {
           return itemType === 'ReturnMeeple' ? CornCircleReturn : ActionPhaseAction
         }
+      }
+      // La Porxada: the follower removed after a refused swap is chosen as any other return
+      if (this.phase === 'LaPorxadaPhase' && itemType === 'ReturnMeeple') {
+        return ActionPhaseAction
       }
       if (this.phase === 'TowerCapturePhase' && itemType === 'SelectPrisonerToExchange') {
         return SelectPrisonerToExchangeAction

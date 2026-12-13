@@ -25,7 +25,7 @@ import { causeTitle, withCause } from '@/utils/placement-cause'
 import { dragonMoveOf, hideDragonMove, isEatenByDragon, showDragonMove } from '@/utils/dragon-history'
 
 // meeple return sources that are a figure printed on the placed tile
-const TILE_SOURCES = ['PRINCESS', 'ROBBERS_SON', 'FESTIVAL']
+const TILE_SOURCES = ['PRINCESS', 'ROBBERS_SON', 'FESTIVAL', 'LA_PORXADA']
 // a barn placed on the meeple's field, or the meeple's field joined to a field with a barn
 const BARN_SOURCES = ['BARN_PLACEMENT', 'BARN_FIELD_JOIN']
 // the score of that field the same turn ('field.barn-placed' / 'field.barn-connected')

@@ -12,7 +12,7 @@ const findPlayerIndex = (state, name) => {
 // fairy/dragon/donkey actions a `figureId`, and the rest (Confirm, BazaarBid, ...) none at all.
 // MUST match ACTION_QUALIFIERS in the engine harness
 // (JCloisterZoneEngine src/main/ts/com/jcloisterzone/engine/jcz.test.ts).
-const ACTION_QUALIFIERS = ['meeple', 'tileId', 'token', 'source', 'figureId']
+const ACTION_QUALIFIERS = ['meeple', 'tileId', 'token', 'source', 'figureId', 'option']
 
 // `Meeple,SmallFollower` / `TilePlacement,BA/L` / `Confirm` — one descriptor per action item.
 export const describeActionItem = item => {
