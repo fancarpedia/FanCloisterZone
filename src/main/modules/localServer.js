@@ -604,7 +604,8 @@ class GameServer {
   }
 
   handleEngineMessage (ws, { id, type, payload, player, seq }) {
-    const randomChanging = ['COMMIT', 'FLOCK_EXPAND_OR_SCORE', 'TILE_CONFIRM', 'SHEPHERD_CONFIRM', 'PLACE_TOKEN_CONFIRM'].includes(type) || (type === 'DEPLOY_MEEPLE' && payload.pointer.feature === 'FlyingMachine')
+    // (the La Porxada decisions are final too: a random ends what can be undone)
+    const randomChanging = ['COMMIT', 'FLOCK_EXPAND_OR_SCORE', 'TILE_CONFIRM', 'SHEPHERD_CONFIRM', 'PLACE_TOKEN_CONFIRM', 'LA_PORXADA_OPTION', 'LA_PORXADA_SWAP', 'LA_PORXADA_ANSWER'].includes(type) || (type === 'DEPLOY_MEEPLE' && payload.pointer.feature === 'FlyingMachine')
     if (randomChanging) {
       payload = {
         ...payload,
