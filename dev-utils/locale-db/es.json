@@ -1174,6 +1174,11 @@
     "value": "el seguidor colocado",
     "source": "manual"
   },
+  "game.cause.rule.castles-before-final-scoring": {
+    "en": "the castles emptied before the final scoring",
+    "value": "los castillos vaciados antes de la puntuación final",
+    "source": "ai-claude"
+  },
   "game.cause.rule.count-clockwise": {
     "en": "the Count moving on clockwise",
     "value": "el Conde avanza en el sentido de las agujas del reloj",

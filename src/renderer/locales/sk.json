@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.37-ai",
+  "@version": "0.15.38-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -427,6 +427,7 @@
       "figure-moved-bigtop": "presun cirkusu na novo položenú kartičku",
       "meeple-deployed": "umiestnený spoločník",
       "rule": {
+        "castles-before-final-scoring": "hrady vyprázdnené pred záverečným vyhodnotením",
         "count-clockwise": "Gróf sa posunul v smere hodinových ručičiek",
         "crop-circle": "kruh v obilí",
         "decinsky-sneznik-scored": "vyhodnotený Děčínský Sněžník",

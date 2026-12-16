@@ -559,6 +559,11 @@
     "value": "meepleul plasat",
     "source": "manual"
   },
+  "game.cause.rule.castles-before-final-scoring": {
+    "en": "the castles emptied before the final scoring",
+    "value": "cetățile golite înaintea evaluării finale",
+    "source": "ai-claude"
+  },
   "game.cause.rule.count-clockwise": {
     "en": "the Count moving on clockwise",
     "value": "Contele avansează în sensul acelor de ceasornic",

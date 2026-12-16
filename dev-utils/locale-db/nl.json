@@ -1174,6 +1174,11 @@
     "value": "de geplaatste meeple",
     "source": "manual"
   },
+  "game.cause.rule.castles-before-final-scoring": {
+    "en": "the castles emptied before the final scoring",
+    "value": "de burchten die vóór de eindtelling zijn geleegd",
+    "source": "ai-claude"
+  },
   "game.cause.rule.count-clockwise": {
     "en": "the Count moving on clockwise",
     "value": "de Graaf schuift met de klok mee",

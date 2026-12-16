@@ -1169,6 +1169,11 @@
     "value": "der eingesetzte Meeple",
     "source": "manual"
   },
+  "game.cause.rule.castles-before-final-scoring": {
+    "en": "the castles emptied before the final scoring",
+    "value": "die vor der Schlusswertung geräumten Burgen",
+    "source": "ai-claude"
+  },
   "game.cause.rule.count-clockwise": {
     "en": "the Count moving on clockwise",
     "value": "der Graf zieht im Uhrzeigersinn weiter",

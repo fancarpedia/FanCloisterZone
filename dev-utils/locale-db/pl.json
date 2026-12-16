@@ -1174,6 +1174,11 @@
     "value": "umieszczony podwładny",
     "source": "manual"
   },
+  "game.cause.rule.castles-before-final-scoring": {
+    "en": "the castles emptied before the final scoring",
+    "value": "zamki opróżnione przed końcowym podliczaniem",
+    "source": "ai-claude"
+  },
   "game.cause.rule.count-clockwise": {
     "en": "the Count moving on clockwise",
     "value": "Hrabia przesuwa się zgodnie z ruchem wskazówek zegara",

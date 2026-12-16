@@ -1149,6 +1149,11 @@
     "value": "umístěný družiník",
     "source": "manual"
   },
+  "game.cause.rule.castles-before-final-scoring": {
+    "en": "the castles emptied before the final scoring",
+    "value": "hrady vyprázdněné před závěrečným vyhodnocením",
+    "source": "ai-claude"
+  },
   "game.cause.rule.count-clockwise": {
     "en": "the Count moving on clockwise",
     "value": "Hrabě se posunul po směru hodinových ručiček",

@@ -64,11 +64,14 @@ describe('causeTitle', () => {
     expect(causeTitle({ type: 'tile-placed', position: [0, 0] }, vm)).toBe('Caused by: the placed tile')
     expect(causeTitle({ type: 'meeple-deployed', pointer: meeplePtr, meeple: {} }, vm)).toBe('Caused by: the deployed meeple')
     expect(causeTitle({ type: 'rule', name: 'meteorite' }, vm)).toBe('Caused by: a meteorite impact')
+    // the castle rules: the knights of unfinished castles go home before the final scoring
+    expect(causeTitle({ type: 'rule', name: 'castles-before-final-scoring' }, vm))
+      .toBe('Caused by: the castles emptied before the final scoring')
   })
 
   it('has an English text for every rule the engine names', () => {
-    const rules = ['count-clockwise', 'decinsky-sneznik-scored', 'final-scoring', 'flock-expanded', 'flock-scored',
-      'game-start', 'mage-witch-joined', 'mage-witch-no-target', 'meteorite', 'obelisk-scored', 'trap', 'windmill-scored', 'wolf']
+    const rules = ['castles-before-final-scoring', 'count-clockwise', 'decinsky-sneznik-scored', 'final-scoring', 'flock-expanded', 'flock-scored',
+      'game-start', 'la-porxada-swap', 'mage-witch-joined', 'mage-witch-no-target', 'meteorite', 'obelisk-scored', 'trap', 'windmill-scored', 'wolf']
     expect(rules.filter(r => typeof get('game.cause.rule.' + r) !== 'string')).toEqual([])
   })
 

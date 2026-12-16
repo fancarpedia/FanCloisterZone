@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.37-ai",
+  "@version": "0.15.38-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -427,6 +427,7 @@
       "figure-moved-bigtop": "Šapito, perkeltas ant ką tik padėtos kortelės",
       "meeple-deployed": "padėtas Miplas",
       "rule": {
+        "castles-before-final-scoring": "pilys ištuštintos prieš galutinį taškų skaičiavimą",
         "count-clockwise": "Grafas pasislenka pagal laikrodžio rodyklę",
         "crop-circle": "ratas pasėliuose",
         "decinsky-sneznik-scored": "įvertintas Decinsky Sneznik",

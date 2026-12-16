@@ -1149,6 +1149,11 @@
     "value": "umiestnený spoločník",
     "source": "manual"
   },
+  "game.cause.rule.castles-before-final-scoring": {
+    "en": "the castles emptied before the final scoring",
+    "value": "hrady vyprázdnené pred záverečným vyhodnotením",
+    "source": "ai-claude"
+  },
   "game.cause.rule.count-clockwise": {
     "en": "the Count moving on clockwise",
     "value": "Gróf sa posunul v smere hodinových ručičiek",

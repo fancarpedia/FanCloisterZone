@@ -16,7 +16,7 @@
 import { mapGetters, mapState } from 'vuex'
 
 import EventsRow from '@/components/game/play-events/EventsRow'
-import { splitIntoLines } from '@/utils/final-scoring-lines'
+import { laPorxadaEvents, splitIntoLines } from '@/utils/final-scoring-lines'
 
 // final scores earned by a figure rather than a feature — shown together under "Figures"
 const FIGURE_TYPES = new Set(['fairy', 'black-fairy', 'ringmaster', 'bigtop', 'obelisk', 'windmill', 'decinsky-sneznik'])
@@ -53,7 +53,9 @@ export default {
         return null
       }
 
+      // La Porxada first: with Watchtowers its cities are scored before any meeple is removed
       const rows = {
+        laPorxada: { title: this.$t('expansion.la-porxada'), events: [] },
         features: { title: this.$t('core-messages.incomplete-features'), events: [] },
         farms: { title: this.$t('game.feature.fields'), events: [] },
         kingdoms: { title: this.$t('game.feature.kingdoms'), events: [] },
@@ -66,7 +68,12 @@ export default {
         bonuses: { title: this.$t('core-messages.bonuses'), events: [] },
         figures: { title: this.$t('core-messages.figures'), events: [] }
       }
+      const porxada = laPorxadaEvents(item.events)
       item.events.forEach(ev => {
+        if (porxada.has(ev)) {
+          rows.laPorxada.events.push(ev)
+          return
+        }
         if (!ev.points?.length) {
           // the Big Top's animal token, revealed for its final scoring: shown with the figures,
           // right before the Big Top score it makes (the engine emits it just before)

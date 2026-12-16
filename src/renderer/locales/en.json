@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.37",
+  "@version": "0.15.38",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -427,6 +427,7 @@
       "figure-moved-bigtop": "the Big Top moved to the newly placed tile",
       "meeple-deployed": "the deployed meeple",
       "rule": {
+        "castles-before-final-scoring": "the castles emptied before the final scoring",
         "count-clockwise": "the Count moving on clockwise",
         "crop-circle": "a crop circle",
         "decinsky-sneznik-scored": "Děčínský Sněžník scored",

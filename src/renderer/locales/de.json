@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.37-ai",
+  "@version": "0.15.38-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -427,6 +427,7 @@
       "figure-moved-bigtop": "das auf das neu gelegte Plättchen umgezogene Zirkuszelt",
       "meeple-deployed": "der eingesetzte Meeple",
       "rule": {
+        "castles-before-final-scoring": "die vor der Schlusswertung geräumten Burgen",
         "count-clockwise": "der Graf zieht im Uhrzeigersinn weiter",
         "crop-circle": "ein Kornkreis",
         "decinsky-sneznik-scored": "Hoher Schneeberg gewertet",

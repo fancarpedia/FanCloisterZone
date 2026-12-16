@@ -1069,6 +1069,11 @@
     "value": "el seguidor col·locat",
     "source": "manual"
   },
+  "game.cause.rule.castles-before-final-scoring": {
+    "en": "the castles emptied before the final scoring",
+    "value": "els castells buidats abans de la puntuació final",
+    "source": "ai-claude"
+  },
   "game.cause.rule.count-clockwise": {
     "en": "the Count moving on clockwise",
     "value": "el Comte avança en sentit horari",

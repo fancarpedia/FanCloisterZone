@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.37-ai",
+  "@version": "0.15.38-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -427,6 +427,7 @@
       "figure-moved-bigtop": "Цирковой купол, перенесённый на только что выложенный тайл",
       "meeple-deployed": "размещённый мипл",
       "rule": {
+        "castles-before-final-scoring": "замки освобождены перед финальным подсчётом",
         "count-clockwise": "Граф сдвигается по часовой стрелке",
         "crop-circle": "круг на поле",
         "decinsky-sneznik-scored": "подсчёт Дечинского Снежника",

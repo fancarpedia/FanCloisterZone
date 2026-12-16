@@ -78,7 +78,8 @@ export default {
       const len = this.history.length
       let visibleTurns = this.playersCount
       if (this.gameEnd) {
-        visibleTurns += 1
+        // the final scoring, and the step before it (castle knights sent home) when there is one
+        visibleTurns += this.history.some(h => h.beforeFinalScoring) ? 2 : 1
       }
       let selectedIsInSources = false
       for (let i = Math.max(0, len - visibleTurns); i < len; i++) {

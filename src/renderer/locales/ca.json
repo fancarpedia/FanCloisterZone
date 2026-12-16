@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.37-ai",
+  "@version": "0.15.38-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -427,6 +427,7 @@
       "figure-moved-bigtop": "la Carpa traslladada a la peça acabada de col·locar",
       "meeple-deployed": "el seguidor col·locat",
       "rule": {
+        "castles-before-final-scoring": "els castells buidats abans de la puntuació final",
         "count-clockwise": "el Comte avança en sentit horari",
         "crop-circle": "un cercle de cultiu",
         "decinsky-sneznik-scored": "Děčínský Sněžník puntuat",

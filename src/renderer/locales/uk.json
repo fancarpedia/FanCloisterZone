@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.37-ai",
+  "@version": "0.15.38-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -427,6 +427,7 @@
       "figure-moved-bigtop": "Шапіто, перенесене на щойно викладений тайл",
       "meeple-deployed": "розміщений підданець",
       "rule": {
+        "castles-before-final-scoring": "замки, спорожнілі перед фінальним підрахунком",
         "count-clockwise": "Граф пересувається за годинниковою стрілкою",
         "crop-circle": "коло на полі",
         "decinsky-sneznik-scored": "підрахунок Дечинського Снєжника",

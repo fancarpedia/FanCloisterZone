@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { pillCount, splitIntoLines } from './final-scoring-lines'
+import { laPorxadaEvents, pillCount, splitIntoLines } from './final-scoring-lines'
 
 const pts = n => ({ type: 'points', points: new Array(n).fill({ points: 1 }) })
 
@@ -26,5 +26,28 @@ describe('final scoring lines', () => {
 
   it('no events, no lines', () => {
     expect(splitIntoLines([])).toEqual([])
+  })
+})
+
+describe('laPorxadaEvents', () => {
+  const ev = (...names) => ({ type: 'points', points: names.map((name, player) => ({ name, player, points: 1 })) })
+
+  it('takes the La Porxada bonus scores, also when shared with an incomplete score', () => {
+    const bonus = ev('city.porxada')
+    const shared = ev('city.porxada', 'city.incomplete')
+    const plain = ev('city.incomplete')
+    expect([...laPorxadaEvents([plain, bonus, shared])]).toEqual([bonus, shared])
+  })
+
+  it('takes the watchtowers and the city scored right after them, even without the bonus', () => {
+    const tower1 = ev('watchtower')
+    const tower2 = ev('watchtower')
+    const city = ev('city.incomplete', 'city.no-majority') // the token holder is in the minority
+    const road = ev('road.incomplete')
+    expect([...laPorxadaEvents([tower1, tower2, city, road])]).toEqual([tower1, tower2, city])
+  })
+
+  it('takes nothing else', () => {
+    expect(laPorxadaEvents([ev('road.incomplete'), ev('field'), { type: 'token-placed' }]).size).toBe(0)
   })
 })

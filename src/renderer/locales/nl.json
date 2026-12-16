@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.37-ai",
+  "@version": "0.15.38-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -427,6 +427,7 @@
       "figure-moved-bigtop": "de Circustent die naar de zojuist gelegde tegel is verplaatst",
       "meeple-deployed": "de geplaatste meeple",
       "rule": {
+        "castles-before-final-scoring": "de burchten die vóór de eindtelling zijn geleegd",
         "count-clockwise": "de Graaf schuift met de klok mee",
         "crop-circle": "een graancirkel",
         "decinsky-sneznik-scored": "Decinsky Sneznik gewaardeerd",

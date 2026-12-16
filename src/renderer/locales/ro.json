@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.37-ai",
+  "@version": "0.15.38-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -427,6 +427,7 @@
       "figure-moved-bigtop": "cortul de circ s-a mutat pe cartonașul tocmai plasat",
       "meeple-deployed": "meepleul depus",
       "rule": {
+        "castles-before-final-scoring": "cetățile golite înaintea evaluării finale",
         "count-clockwise": "contul mutându-se mai departe în sensul acelor de ceasornic",
         "crop-circle": "un cerc în lan",
         "decinsky-sneznik-scored": "Děčínský Sněžník s-evaluat",
@@ -628,10 +629,10 @@
       "removed-with": "{source}, de {player}",
       "robber-for-road-plural": "Pentru cel mai lung drum finalizat: 0 cartonașe | Pentru cel mai lung drum finalizat: 1 cartonaș | Pentru cel mai lung drum finalizat: {count} cartonașe",
       "royal-privilege-earned": "Câștigat prin traversarea câmpului {field} de pe tabla de punctaj",
-      "royal-privileges-redealt-all-revealed": "{player} a întors pe cealaltă parte ultimul jeton de pe tablă",
-      "royal-privileges-redealt-piles-plural": "Niciun jeton | 1 jeton: {piles} | {count} jetoane: {piles} | {count} de jetoane: {piles}",
-      "royal-privileges-redealt-revealed-while-empty": "{player} a întors un jeton pe cealaltă parte când tabla de punctaj era goală",
-      "royal-privileges-redealt-scoreboard-empty": "{player} a plasat ultimul jeton de pe tabla de punctaj",
+      "royal-privileges-redealt-all-revealed": "{player} a întors pe partea cealaltă ultimul jeton de pe tablă",
+      "royal-privileges-redealt-piles-plural": "Niciun jeton | 1 jeton: {piles} | {count} jetoane: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} a întors unul pe partea cealaltă în timp ce tabla de punctaj era goală",
+      "royal-privileges-redealt-scoreboard-empty": "{player} a depus ultimul de pe tabla de punctaj",
       "serf-for-barn-plural": "Pentru o moșie care a îndepărtat 0 țărani | Pentru o moșie care a îndepărtat 1 țăran | Pentru o moșie care a îndepărtat {count} țărani",
       "serf-for-farm-plural": "A întemeiat o fermă de 0 orașe finalizate | A întemeiat o fermă de 1 oraș finalizat | A întemeiat o fermă de {count} orașe finalizate",
       "source-barn-field-join": "Câmpul său s-a alipit de unul cu o moșie",
@@ -658,7 +659,7 @@
         "received": "{figure} s-a primit",
         "removed": "{figure} s-a înlăturat",
         "revealed": "{figure}, dezvăluit și evaluat",
-        "royal-privileges-redealt": "Jetoanele de privilegiu revin pe tabla de punctaj",
+        "royal-privileges-redealt": "Jetoane cu privilegiu înapoiate pe tabla de punctaj",
         "scoring-abbot": "Se evaluează abatele",
         "tile-placed": "Cartonaș plasat",
         "tile-placed-from-bazaar": "Cartonașul de la bazar a fost plasat"
@@ -1077,8 +1078,8 @@
         "must": "trebuie"
       },
       "royal-privileges-redeal": {
-        "all-revealed": "doar când toate jetoanele de pe tablă au fost întoarse pe cealaltă parte (partide cu peste 150 de cartonașe)",
-        "description": "Jetoanele de privilegiu întoarse pe cealaltă parte revin pe tabla de punctaj {}.",
+        "all-revealed": "numai atunci când fiecare jeton de pe tablă a fost întors pe cealaltă parte (partidele cu mai mult de 150 de cartonașe)",
+        "description": "Jetoanele cu privilegiu întoarse pe cealaltă parte se duc înapoi pe tabla de punctaj {}.",
         "scoreboard-empty": "de îndată ce tabla de punctaj este goală"
       },
       "serf-variant": {

@@ -859,6 +859,11 @@
     "value": "le meeple posé",
     "source": "manual"
   },
+  "game.cause.rule.castles-before-final-scoring": {
+    "en": "the castles emptied before the final scoring",
+    "value": "les forteresses vidées avant le décompte final",
+    "source": "ai-claude"
+  },
   "game.cause.rule.count-clockwise": {
     "en": "the Count moving on clockwise",
     "value": "le Comte avance dans le sens horaire",

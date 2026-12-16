@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.37-ai",
+  "@version": "0.15.38-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -427,6 +427,7 @@
       "figure-moved-bigtop": "le Chapiteau déplacé sur la tuile qui vient d'être posée",
       "meeple-deployed": "le meeple posé",
       "rule": {
+        "castles-before-final-scoring": "les forteresses vidées avant le décompte final",
         "count-clockwise": "le Comte avance dans le sens horaire",
         "crop-circle": "un agroglyphe",
         "decinsky-sneznik-scored": "Decinsky Sneznik évalué",

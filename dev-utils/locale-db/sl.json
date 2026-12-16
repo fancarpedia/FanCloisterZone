@@ -1174,6 +1174,11 @@
     "value": "postavljeni človeček",
     "source": "manual"
   },
+  "game.cause.rule.castles-before-final-scoring": {
+    "en": "the castles emptied before the final scoring",
+    "value": "gradovi, izpraznjeni pred končnim točkovanjem",
+    "source": "ai-claude"
+  },
   "game.cause.rule.count-clockwise": {
     "en": "the Count moving on clockwise",
     "value": "Grof se premakne v smeri urinega kazalca",

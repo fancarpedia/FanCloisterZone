@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.37-ai",
+  "@version": "0.15.38-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -427,6 +427,7 @@
       "figure-moved-bigtop": "Veliki Šotor, premaknjen na pravkar položeno ploščico",
       "meeple-deployed": "postavljeni človeček",
       "rule": {
+        "castles-before-final-scoring": "gradovi, izpraznjeni pred končnim točkovanjem",
         "count-clockwise": "Grof se premakne v smeri urinega kazalca",
         "crop-circle": "žitni krog",
         "decinsky-sneznik-scored": "točkovan Decinsky Sneznik",

@@ -1329,6 +1329,11 @@
     "value": "padėtas Miplas",
     "source": "manual"
   },
+  "game.cause.rule.castles-before-final-scoring": {
+    "en": "the castles emptied before the final scoring",
+    "value": "pilys ištuštintos prieš galutinį taškų skaičiavimą",
+    "source": "ai-claude"
+  },
   "game.cause.rule.count-clockwise": {
     "en": "the Count moving on clockwise",
     "value": "Grafas pasislenka pagal laikrodžio rodyklę",

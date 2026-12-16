@@ -24,3 +24,23 @@ export function splitIntoLines (events, max = PILLS_PER_LINE) {
   if (line.length) lines.push(line)
   return lines
 }
+
+/**
+ * The final-scoring events of the La Porxada bonus (shown as their own row): every score with a city
+ * scored as completed for a token holder (`city.porxada`, also when shared with an incomplete score),
+ * and with Watchtowers the cities the engine scores first — their watchtower scores (watchtowers
+ * score after the game only there) and the city each belongs to, the score right after them, even
+ * when the token holder does not own it. Returns the set of those events.
+ */
+export function laPorxadaEvents (events) {
+  const out = new Set()
+  let afterTower = false
+  for (const ev of events) {
+    const points = ev.points || []
+    if (!points.length) continue
+    const tower = points.some(p => p.name.split('.')[0] === 'watchtower')
+    if (tower || afterTower || points.some(p => p.name === 'city.porxada')) out.add(ev)
+    afterTower = tower
+  }
+  return out
+}

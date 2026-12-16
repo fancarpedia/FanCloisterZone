@@ -31,7 +31,7 @@
       </template>
       <div
         v-for="h in reversed"
-        :key="h.turn"
+        :key="h.beforeFinalScoring ? 'before-final-scoring' : h.turn"
         class="turn"
         :style="{ display: -offset + finalOffset + h.top + h.height < baseY ? 'none' : 'block' }"
         @wheel.passive="onWheel"
@@ -40,9 +40,11 @@
         @touchend.passive.stop="onTouchEnd"
         @touchcancel.passive.stop="onTouchEnd"
       >
+        <!-- the step before the final scoring (castle knights sent home) belongs to no player: the
+             final scoring's neutral grey -->
         <div
           v-if="!h.finalScoring"
-          :class="`number ${colorCssClass(h.player)} color-bg`"
+          :class="h.beforeFinalScoring ? 'number final-number' : `number ${colorCssClass(h.player)} color-bg`"
           :style="{ top: `${finalOffset + h.top}px`, height: `${h.height}px`, 'clip-path': getClipPath(-offset + finalOffset + h.top, h.height) }"
           @click="toggleGameHistory"
         />
