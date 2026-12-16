@@ -234,11 +234,6 @@ export default {
       placementMouseOver: state => state.board.tilePlacementMouseOver
     }),
 
-    // the history's turns (inPlay)
-    historyTurns () {
-      return (this.$store.state.game.history || []).length
-    },
-
     // every dice roll of the game but Gambler's Luck's (shown by its shield's flight):
     // { key: turn:event, position, value }
     diceRolls () {
@@ -312,10 +307,14 @@ export default {
   },
 
   watch: {
-    // first of the watchers, so the others in the same update see it: how much the history grew
-    // last time it changed — 1 (or 0) in play, many turns when a game is loaded or replayed
-    historyTurns (now, before) {
-      this.historyGrowth = now - (before || 0)
+    // first of the watchers, so the others in the same update see it: how many turns the history
+    // grew by in THIS update — 1 (or 0) in play, many when a game is loaded or replayed, negative
+    // after an undo. Every engine response brings a new history, so a move within a turn (a
+    // shepherd placed, a flock expanded) counts 0. (Watching only the number of turns kept the
+    // growth of the last turn change: after a game was loaded, rejoined or opened in a window,
+    // every reveal and sheep sound of the rest of that turn was skipped.)
+    '$store.state.game.history' (now, before) {
+      this.historyGrowth = (now || []).length - (before || []).length
     },
 
     // A token just laid (the list grows by one): the cells and followers its placement scored are
@@ -423,7 +422,7 @@ export default {
     // reveals fly one after another; the overlays still in flight, removed if the board goes
     this.revealQueue = Promise.resolve()
     this.revealOverlays = []
-    // how much the history grew last time it changed (the historyTurns watcher)
+    // how many turns the latest update added to the history (the history watcher)
     this.historyGrowth = 0
   },
 
@@ -475,8 +474,8 @@ export default {
       })
     },
 
-    // A change comes from play: the history last grew by one turn at most (a game loaded or
-    // replayed sets many turns at once; within a turn it does not grow at all)
+    // A change comes from play: this update added one turn at most (a game loaded or replayed
+    // sets many turns at once; within a turn it does not grow at all)
     inPlay () {
       return this.historyGrowth >= 0 && this.historyGrowth <= 1
     },
