@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.36-ai",
+  "@version": "0.15.37-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -628,6 +628,10 @@
       "removed-with": "{source}, žaidėjas {player}",
       "robber-for-road-plural": "Už ilgiausią užbaigtą kelią: 0 plytelių | Už ilgiausią užbaigtą kelią: {count} plytelė | Už ilgiausią užbaigtą kelią: {count} plytelės | Už ilgiausią užbaigtą kelią: {count} plytelių",
       "royal-privilege-earned": "Gautas peržengus taškų lentos langelį {field}",
+      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
+      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
+      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
       "serf-for-barn-plural": "Už tvartą, pašalinusį 0 ūkininkų | Už tvartą, pašalinusį {count} ūkininką | Už tvartą, pašalinusį {count} ūkininkus | Už tvartą, pašalinusį {count} ūkininkų",
       "serf-for-farm-plural": "Sukūrė lauką su 0 užbaigtų miestų | Sukūrė lauką su {count} užbaigtu miestu | Sukūrė lauką su {count} užbaigtais miestais | Sukūrė lauką su {count} užbaigtų miestų",
       "source-barn-field-join": "Jo laukas sujungtas su lauku, kuriame yra tvartas",
@@ -654,6 +658,7 @@
         "received": "Gavimas: {figure}",
         "removed": "Pašalinimas: {figure}",
         "revealed": "{figure} atskleistas ir įvertintas",
+        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
         "scoring-abbot": "Abato įvertinimas",
         "tile-placed": "Padėta kortelė",
         "tile-placed-from-bazaar": "Padėta turgaus kortelė"
@@ -1070,6 +1075,11 @@
         "description": "Plėšiko sūnus {} pašalinti vagį nuo kelio.",
         "may": "gali",
         "must": "turi"
+      },
+      "royal-privileges-redeal": {
+        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
+        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
+        "scoreboard-empty": "as soon as the scoreboard is empty"
       },
       "serf-variant": {
         "barn": "tvartui, pašalinusiam daugiausia ūkininkų",

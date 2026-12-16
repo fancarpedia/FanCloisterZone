@@ -18,6 +18,7 @@
 import CastleCreatedEvent from '@/components/game/play-events/CastleCreatedEvent'
 import CoopGameLostEvent from '@/components/game/play-events/CoopGameLostEvent'
 import DragonBlockedEvent from '@/components/game/play-events/DragonBlockedEvent'
+import RoyalPrivilegesRedealtEvent from '@/components/game/play-events/RoyalPrivilegesRedealtEvent'
 import DragonMovedEvent from '@/components/game/play-events/DragonMovedEvent'
 import DiceSixRollEvent from '@/components/game/play-events/DiceSixRollEvent'
 import DoubleTurnEvent from '@/components/game/play-events/DoubleTurnEvent'
@@ -44,6 +45,7 @@ const MAPPING = {
   'castle-created': CastleCreatedEvent,
   'coop-lost': CoopGameLostEvent,
   'dragon-blocked': DragonBlockedEvent,
+  'royal-privileges-redealt': RoyalPrivilegesRedealtEvent,
   'dragon-moved': DragonMovedEvent,
   'dicesix-roll': DiceSixRollEvent,
   'double-turn': DoubleTurnEvent,
@@ -76,6 +78,7 @@ export default {
     DiceSixRollEvent,
     DoubleTurnEvent,
     DragonBlockedEvent,
+    RoyalPrivilegesRedealtEvent,
     DragonMovedEvent,
     FlierDiceRollEvent,
     FlierRollEvent,

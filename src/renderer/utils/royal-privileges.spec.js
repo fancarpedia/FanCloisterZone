@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { inArea, areaGrid, pileMarkers, coveredToken, revealedAt, privilegeCells, cellsOutline, areaOutline, AREA_REACH, screenToTokenRotation, ROYAL_PRIVILEGE_TYPES } from './royal-privileges'
+import { inArea, areaGrid, pileMarkers, coveredToken, revealedAt, privilegeCells, cellsOutline, areaOutline, AREA_REACH, screenToTokenRotation, revealAxis, ROYAL_PRIVILEGE_TYPES } from './royal-privileges'
 
 // the area's cells within 3 of the token, as "dx,dy" (board coordinates, y grows southward)
 const cells = (type, rotation) => {
@@ -161,5 +161,29 @@ describe('cellsOutline', () => {
   it('draws nothing for no cells, and counts a cell once', () => {
     expect(cellsOutline([])).toEqual([])
     expect(cellsOutline([[1, 1], [1, 1]])).toHaveLength(4)
+  })
+})
+
+describe('revealAxis', () => {
+  it('turns the token over along the axis chosen: vertical end over end, horizontal sideways', () => {
+    expect(revealAxis(0, 0)).toBe('vertical')
+    expect(revealAxis(1, 0)).toBe('horizontal')
+    // older replays: 2 / 3 are the same axes
+    expect(revealAxis(2, 0)).toBe('vertical')
+    expect(revealAxis(3, 0)).toBe('horizontal')
+  })
+
+  it('as seen on this screen: a quarter-turned board swaps the axes', () => {
+    expect(revealAxis(0, 90)).toBe('horizontal')
+    expect(revealAxis(1, 90)).toBe('vertical')
+    expect(revealAxis(0, 180)).toBe('vertical')
+    expect(revealAxis(1, 270)).toBe('vertical')
+  })
+
+  it('matches the choice: the rotation sent for a screen axis is revealed along that axis', () => {
+    for (const deg of [0, 90, 180, 270]) {
+      expect(revealAxis(screenToTokenRotation(0, deg), deg)).toBe('vertical')
+      expect(revealAxis(screenToTokenRotation(1, deg), deg)).toBe('horizontal')
+    }
   })
 })

@@ -41,53 +41,69 @@
         </g>
       </g>
 
+      <!-- where re-dealt Royal Privilege tokens land, one per pile (utils/royal-privileges-flight) -->
+      <rect
+        v-for="a in pileAnchorItems"
+        :key="'a' + a.place"
+        class="pile-anchor"
+        :data-award-to="'rp-pile-' + a.place"
+        :x="a.x"
+        :y="a.y"
+        :width="a.size"
+        :height="a.size"
+      />
+
       <!-- a hovered score in the history (track): the player's meeple where it stood (a grey ghost
            in a thin grey dashed ring: where it WAS) and where it jumped to; for a Royal Privilege
-           placement also the pile the token came from, tinted amber (it took part) -->
+           placement also the pile the token came from, tinted amber (it took part). A re-deal
+           (track.piles, no move) tints only the piles that received tokens. -->
       <g v-if="trackItems" class="track">
         <rect
-          v-if="trackItems.pile"
+          v-for="p in trackItems.piles"
+          :key="'pile' + p.x"
           class="pile-cell"
-          :x="trackItems.pile.x"
-          :y="trackItems.pile.y"
-          :width="trackItems.pile.width"
-          :height="trackItems.pile.height"
+          :x="p.x"
+          :y="p.y"
+          :width="p.width"
+          :height="p.height"
         />
         <!-- the move: a curved arrow from where the meeple was to where it got to, arching over the
              meeple row; past 49 it leaves over the right end and comes back in from the left to the
              end place -->
-        <path
-          v-for="(d, i) in trackArrow.paths"
-          :key="'seg' + i"
-          class="track-arrow"
-          :d="d"
-        />
-        <polygon class="track-arrow-head" :points="trackArrow.head" />
-        <circle
-          class="origin-ring"
-          :cx="trackItems.from.x + trackItems.from.size / 2"
-          :cy="trackItems.from.y + trackItems.from.size / 2"
-          :r="trackItems.from.size * 0.62"
-        />
-        <Meeple
-          type="SmallFollower"
-          :class="['ghost', colorCssClass(track.player)]"
-          :x="trackItems.from.x"
-          :y="trackItems.from.y"
-          :width="trackItems.from.size"
-          :height="trackItems.from.size"
-        />
-        <Meeple
-          type="SmallFollower"
-          :class="colorCssClass(track.player)"
-          :x="trackItems.to.x"
-          :y="trackItems.to.y"
-          :width="trackItems.to.size"
-          :height="trackItems.to.size"
-        />
+        <template v-if="trackItems.from">
+          <path
+            v-for="(d, i) in trackArrow.paths"
+            :key="'seg' + i"
+            class="track-arrow"
+            :d="d"
+          />
+          <polygon class="track-arrow-head" :points="trackArrow.head" />
+          <circle
+            class="origin-ring"
+            :cx="trackItems.from.x + trackItems.from.size / 2"
+            :cy="trackItems.from.y + trackItems.from.size / 2"
+            :r="trackItems.from.size * 0.62"
+          />
+          <Meeple
+            type="SmallFollower"
+            :class="['ghost', colorCssClass(track.player)]"
+            :x="trackItems.from.x"
+            :y="trackItems.from.y"
+            :width="trackItems.from.size"
+            :height="trackItems.from.size"
+          />
+          <Meeple
+            type="SmallFollower"
+            :class="colorCssClass(track.player)"
+            :x="trackItems.to.x"
+            :y="trackItems.to.y"
+            :width="trackItems.to.size"
+            :height="trackItems.to.size"
+          />
+        </template>
       </g>
 
-      <g class="meeples" :class="{ dimmed: !!trackItems }">
+      <g class="meeples" :class="{ dimmed: !!(trackItems && trackItems.from) }">
         <Meeple
           v-for="m in meepleItems"
           :key="'p' + m.player"
@@ -121,7 +137,7 @@ import { mapGetters, mapState } from 'vuex'
 import Meeple from '@/components/game/Meeple'
 import {
   BOARD_WIDTH, BOARD_HEIGHT, NUMBERS_BOTTOM, COLLAPSED_BAND, COLLAPSED_MARKER_TOP, MARKER_TOP,
-  FIRST_EDGE, PITCH, PLACES, boardPlace, meeplesByPlace, stackLayout, collapsedLayout, markerLayout
+  FIRST_EDGE, PITCH, PLACES, MARKER_SIZE, boardPlace, placeX, meeplesByPlace, stackLayout, collapsedLayout, markerLayout
 } from '@/utils/scoring-board'
 
 const BOARD_SRC = require('~/assets/scoring-board.webp')
@@ -144,8 +160,11 @@ export default {
     // [{ place, src, title }] — drawn above the place; several per place allowed
     markers: { type: Array, default: () => [] },
     // a Royal Privilege's score move { player, from, to, pile } (a hovered history event): the
-    // player's own meeple is drawn there instead of at today's score, the others dimmed
-    track: { type: Object, default: null }
+    // player's own meeple is drawn there instead of at today's score, the others dimmed; a re-deal
+    // { piles: [place, …] } has no move, only its piles tinted
+    track: { type: Object, default: null },
+    // the Royal Privilege pile places: an invisible landing anchor on each (a re-deal's flight)
+    pileAnchors: { type: Array, default: () => [] }
   },
 
   data () {
@@ -192,18 +211,27 @@ export default {
       return items
     },
 
-    // the track's pieces: the pile's place cell (the number row), the meeple's start and end
+    // the track's pieces: the piles' place cells (the number row), the meeple's start and end
+    // (none for a re-deal, which moves no meeple)
     trackItems () {
       if (!this.track) return null
       const layoutFn = this.expanded ? stackLayout : collapsedLayout
+      // a Royal Privilege placement has one pile, a re-deal several
+      const places = Array.isArray(this.track.piles)
+        ? this.track.piles
+        : (this.track.pile === undefined || this.track.pile === null ? [] : [this.track.pile])
+      const moved = this.track.from !== undefined && this.track.from !== null
       return {
-        // only a Royal Privilege placement has a pile
-        pile: this.track.pile === undefined || this.track.pile === null
-          ? null
-          : { x: FIRST_EDGE + PITCH * boardPlace(this.track.pile), y: 0, width: PITCH, height: NUMBERS_BOTTOM },
-        from: layoutFn(boardPlace(this.track.from), 1)[0],
-        to: layoutFn(boardPlace(this.track.to), 1)[0]
+        piles: places.map(p => ({ x: FIRST_EDGE + PITCH * boardPlace(p), y: 0, width: PITCH, height: NUMBERS_BOTTOM })),
+        from: moved ? layoutFn(boardPlace(this.track.from), 1)[0] : null,
+        to: moved ? layoutFn(boardPlace(this.track.to), 1)[0] : null
       }
+    },
+
+    // the landing anchors of the piles: where a pile's top marker stands
+    pileAnchorItems () {
+      const top = this.expanded ? MARKER_TOP : COLLAPSED_MARKER_TOP
+      return this.pileAnchors.map(place => ({ place, x: placeX(boardPlace(place)) - MARKER_SIZE / 2, y: top, size: MARKER_SIZE }))
     },
 
     // the arrow of the track: curved paths arching over the meeples' centre line, and the arrowhead
@@ -212,6 +240,7 @@ export default {
     // climbing at RISE_DEG all the way, so a move of 50 or more points reads as laps; at the last
     // lap it climbs until just before the end place (90% of that run) and falls down into it.
     trackArrow () {
+      if (!this.trackItems || !this.trackItems.from) return { paths: [], head: '' }
       const { from, to } = this.trackItems
       const y = from.y + from.size / 2
       const delta = this.track.to - this.track.from
@@ -283,6 +312,11 @@ export default {
 
   .hit
     fill: transparent
+
+  // a landing anchor: never seen, never in the way of the markers' tooltips
+  .pile-anchor
+    fill: none
+    pointer-events: none
 
   // a pile of tokens: each one's edge shows under the next
   .markers .stacked image

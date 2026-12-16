@@ -101,7 +101,7 @@
       <PlayEvents />
       <!-- bottom scoring board: each player's meeple on place points mod 50 (Settings toggle) -->
       <!-- shown also while a Royal Privilege placement in the history is hovered (its score move) -->
-      <ScoringBoard v-if="(showScoringBoard || scoreTrack) && !showGameStats" :markers="scoringBoardMarkers" :track="scoreTrack" />
+      <ScoringBoard v-if="(showScoringBoard || scoreTrack) && !showGameStats" :markers="scoringBoardMarkers" :track="scoreTrack" :pile-anchors="royalPrivilegePiles ? PILE_PLACES : []" />
       <!-- a drawn tile that fits nowhere was discarded: tell the players -->
       <DiscardedTileNotice />
       <!-- a player who left proposed to drop the time limit: accept / decline, or its outcome -->
@@ -179,6 +179,7 @@ import Meeple from '@/components/game/Meeple'
 import PreDrawHand from '@/components/game/PreDrawHand.vue'
 import ScoringBoard from '@/components/game/ScoringBoard.vue'
 import { pileMarkers } from '@/utils/royal-privileges'
+import { PILE_PLACES, shownPiles } from '@/utils/royal-privileges-flight'
 
 const ROYAL_PRIVILEGE_SRC = require('~/assets/figures/royal_privilege.png')
 
@@ -215,7 +216,8 @@ export default {
     return {
       shrink: 0,
       showFinalStats: true,
-      isWeb: isWeb()
+      isWeb: isWeb(),
+      PILE_PLACES
     }
   },
 
@@ -267,7 +269,8 @@ export default {
     }),
 
     scoringBoardMarkers () {
-      return pileMarkers(this.royalPrivilegePiles, ROYAL_PRIVILEGE_SRC, this.$t('game.element.royal-privileges'))
+      // re-dealt tokens still flying in are not on their piles yet (utils/royal-privileges-flight)
+      return pileMarkers(shownPiles(this.royalPrivilegePiles), ROYAL_PRIVILEGE_SRC, this.$t('game.element.royal-privileges'))
     },
 
     ...mapGetters({

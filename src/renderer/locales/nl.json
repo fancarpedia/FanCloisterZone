@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.36-ai",
+  "@version": "0.15.37-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -628,6 +628,10 @@
       "removed-with": "{source}, door {player}",
       "robber-for-road-plural": "Voor de langste voltooide weg: 0 tegels | Voor de langste voltooide weg: 1 tegel | Voor de langste voltooide weg: {count} tegels",
       "royal-privilege-earned": "Verdiend door scorevak {field} op het scorebord te passeren",
+      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
+      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
+      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
       "serf-for-barn-plural": "Voor een herenboerderij die 0 boeren verwijderde | Voor een herenboerderij die 1 boer verwijderde | Voor een herenboerderij die {count} boeren verwijderde",
       "serf-for-farm-plural": "Weide gevormd met 0 voltooide steden | Weide gevormd met 1 voltooide stad | Weide gevormd met {count} voltooide steden",
       "source-barn-field-join": "Zijn weide verbonden met een weide met een herenboerderij",
@@ -654,6 +658,7 @@
         "received": "{figure} ontvangen",
         "removed": "{figure} verwijderd",
         "revealed": "{figure} onthuld en gewaardeerd",
+        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
         "scoring-abbot": "Abt gewaardeerd",
         "tile-placed": "Tegel gelegd",
         "tile-placed-from-bazaar": "Bazaartegel gelegd"
@@ -1070,6 +1075,11 @@
         "description": "De roverszoon {} een dief van een weg verwijderen.",
         "may": "mag",
         "must": "moet"
+      },
+      "royal-privileges-redeal": {
+        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
+        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
+        "scoreboard-empty": "as soon as the scoreboard is empty"
       },
       "serf-variant": {
         "barn": "naar de herenboerderij die de meeste boeren verwijdert",

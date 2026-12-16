@@ -74,6 +74,17 @@ export function screenToTokenRotation (screen, boardDegrees = 0) {
   return ((((screen - board) % 2) + 2) % 2)
 }
 
+/**
+ * How a revealed token is turned over on screen: along the axis the player chose. `rotation`: the
+ * token's quarter turns on the board (0 / 2 = the board's vertical, 1 / 3 = its horizontal);
+ * `boardDegrees`: how far the board is turned clockwise on this screen. 'vertical' = end over end
+ * (the token points up/down on screen), 'horizontal' = sideways (it points left/right).
+ */
+export function revealAxis (rotation, boardDegrees = 0) {
+  const quarters = (rotation || 0) + Math.round((boardDegrees || 0) / 90)
+  return (((quarters % 2) + 2) % 2) === 0 ? 'vertical' : 'horizontal'
+}
+
 // how far an area's outline runs, in cells — the areas are unbounded, this is "off the board"
 export const AREA_REACH = 300
 

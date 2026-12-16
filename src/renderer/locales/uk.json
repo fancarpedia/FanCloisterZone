@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.36-ai",
+  "@version": "0.15.37-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -628,6 +628,10 @@
       "removed-with": "{source}, гравець {player}",
       "robber-for-road-plural": "За найдовшу завершену дорогу: 0 плиток | За найдовшу завершену дорогу: {count} плитка | За найдовшу завершену дорогу: {count} плитки | За найдовшу завершену дорогу: {count} плиток",
       "royal-privilege-earned": "Отримано за проходження поділки {field} на полі підрахунку очок",
+      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
+      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
+      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
       "serf-for-barn-plural": "За клуню, що прибрала 0 фермерів | За клуню, що прибрала {count} фермера | За клуню, що прибрала {count} фермерів | За клуню, що прибрала {count} фермерів",
       "serf-for-farm-plural": "Утворено поле з 0 завершених міст | Утворено поле з {count} завершеного міста | Утворено поле з {count} завершених міст | Утворено поле з {count} завершених міст",
       "source-barn-field-join": "Його поле з'єднано з полем із клунею",
@@ -654,6 +658,7 @@
         "received": "Отримання: {figure}",
         "removed": "Вилучення: {figure}",
         "revealed": "{figure}: розкрито й підраховано",
+        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
         "scoring-abbot": "Підрахунок абата",
         "tile-placed": "Плитку викладено",
         "tile-placed-from-bazaar": "Викладено плитку з базару"
@@ -1070,6 +1075,11 @@
         "description": "Син розбійника {} забрати злодія з дороги.",
         "may": "може",
         "must": "мусить"
+      },
+      "royal-privileges-redeal": {
+        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
+        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
+        "scoreboard-empty": "as soon as the scoreboard is empty"
       },
       "serf-variant": {
         "barn": "до клуні, що прибирає найбільше фермерів",

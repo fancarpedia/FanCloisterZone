@@ -228,6 +228,20 @@ export const SERF_VARIANT = Rule.SERF_VARIANT = new Rule('serf-variant', GAMEPLA
   }
 )
 
+// Royal Privileges: when the turned-over tokens are dealt to the scoreboard again — as soon as it is
+// empty (the rules), or only once every token on the board has been turned over (large games)
+export const ROYAL_PRIVILEGES_REDEAL = Rule.ROYAL_PRIVILEGES_REDEAL = new Rule('royal-privileges-redeal', GAMEPLAY,
+  'Turned-over privilege tokens go back to the scoreboard {}.',
+  [GameElement.ROYAL_PRIVILEGES],
+  [
+    { value: 'scoreboard-empty', text: 'as soon as the scoreboard is empty' },
+    { value: 'all-revealed', text: 'only when every token on the board has been turned over (games with more than 150 tiles)' }
+  ],
+  {
+    link: 'https://wikicarpedia.com/car/Special:MyLanguage/Royal_Privileges_(Fan_Expansion)'
+  }
+)
+
 // Gambler's Luck with the Mayor: the wiki only suggests the Mayor die table (3 = X)
 export const GAMBLERS_LUCK_MAYOR_TABLE = Rule.GAMBLERS_LUCK_MAYOR_TABLE = new Rule('gamblers-luck-mayor-table', GAMEPLAY,
   'Gambler\'s Luck with the Mayor: roll on the Mayor table (a 3 is an X).',

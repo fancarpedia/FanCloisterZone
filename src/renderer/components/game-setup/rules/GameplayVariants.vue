@@ -230,6 +230,16 @@
       </template>
     </RuleBox>
 
+    <RuleBox
+      :setup="setup"
+      :rules="[Rule.ROYAL_PRIVILEGES_REDEAL]"
+      :read-only="readOnly"
+    >
+      <template #icon>
+        <img src="~/assets/figures/royal_privilege.png" height="35">
+      </template>
+    </RuleBox>
+
   </div>
 </template>
 

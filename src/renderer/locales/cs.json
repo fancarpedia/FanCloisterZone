@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.36-ai",
+  "@version": "0.15.37-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -628,6 +628,10 @@
       "removed-with": "{source}, hráč {player}",
       "robber-for-road-plural": "Za nejdelší dokončenou cestu: 0 kartiček | Za nejdelší dokončenou cestu: 1 kartička | Za nejdelší dokončenou cestu: {count} kartičky | Za nejdelší dokončenou cestu: {count} kartiček",
       "royal-privilege-earned": "Získáno přejitím políčka {field} na bodovací stupnici",
+      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
+      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
+      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
       "serf-for-barn-plural": "Za statek, který odstranil 0 sedláků | Za statek, který odstranil 1 sedláka | Za statek, který odstranil {count} sedláky | Za statek, který odstranil {count} sedláků",
       "serf-for-farm-plural": "Založil louku s 0 dokončenými městy | Založil louku s 1 dokončeným městem | Založil louku s {count} dokončenými městy | Založil louku s {count} dokončenými městy",
       "source-barn-field-join": "Jeho louka se spojila s loukou se statkem",
@@ -654,6 +658,7 @@
         "received": "Získání: {figure}",
         "removed": "Odstranění: {figure}",
         "revealed": "{figure} odhalen a vyhodnocen",
+        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
         "scoring-abbot": "Hodnocení opata",
         "tile-placed": "Položená kartička",
         "tile-placed-from-bazaar": "Položená kartička z bazaru"
@@ -1070,6 +1075,11 @@
         "description": "Lupičův syn {} odstranit lupiče z cesty.",
         "may": "může",
         "must": "musí"
+      },
+      "royal-privileges-redeal": {
+        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
+        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
+        "scoreboard-empty": "as soon as the scoreboard is empty"
       },
       "serf-variant": {
         "barn": "ke statku, který odstraní nejvíce sedláků",

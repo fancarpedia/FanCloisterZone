@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.36-ai",
+  "@version": "0.15.37-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -628,6 +628,10 @@
       "removed-with": "{source}, par {player}",
       "robber-for-road-plural": "Pour la plus longue route terminée : 0 tuile | Pour la plus longue route terminée : 1 tuile | Pour la plus longue route terminée : {count} tuiles",
       "royal-privilege-earned": "Obtenu en franchissant la case {field} de la piste de score",
+      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
+      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
+      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
       "serf-for-barn-plural": "Pour une grange ayant retiré 0 paysan | Pour une grange ayant retiré 1 paysan | Pour une grange ayant retiré {count} paysans",
       "serf-for-farm-plural": "A établi un pré de 0 ville achevée | A établi un pré de 1 ville achevée | A établi un pré de {count} villes achevées",
       "source-barn-field-join": "Son pré relié à un pré avec une grange",
@@ -654,6 +658,7 @@
         "received": "Obtention : {figure}",
         "removed": "Retrait : {figure}",
         "revealed": "{figure} révélé et décompté",
+        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
         "scoring-abbot": "Décompte de l’abbé",
         "tile-placed": "Tuile posée",
         "tile-placed-from-bazaar": "Tuile du bazar posée"
@@ -1070,6 +1075,11 @@
         "description": "Le fils du voleur {} retirer un voleur d’une route.",
         "may": "peut",
         "must": "doit"
+      },
+      "royal-privileges-redeal": {
+        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
+        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
+        "scoreboard-empty": "as soon as the scoreboard is empty"
       },
       "serf-variant": {
         "barn": "à la grange qui retire le plus de paysans",

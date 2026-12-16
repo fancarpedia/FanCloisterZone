@@ -24,6 +24,7 @@ import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupU
 import { errorText } from '@/utils/error-text'
 import { awardSnapshot, newAwards } from '@/utils/award-holder'
 import { awardFlights, HOLD_MAX_MS } from '@/utils/award-flight'
+import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
 
 const getSavedGameFilters = () => {
   return [{ name: $nuxt.$t('index.local.saved-game'), extensions: ['jcz'] }]
@@ -1550,6 +1551,12 @@ export const actions = {
       if (response.startRotation) {
         await dispatch('keepRotatedStart', response.startRotation)
       }
+      // Royal Privileges: a new game in play deals its tokens onto the scoring board (not awaited:
+      // the game goes on while they fly; test runs show none)
+      const startPiles = response.tokens?.ROYAL_PRIVILEGE_PILES
+      if (startPiles && !state.testScenario && !rootState.runningTests) {
+        flyStartDeal(startPiles, { sound: !!rootState.settings.beep })
+      }
       await dispatch('applyEngineResponse', { response, hash, message: null, allowAutoCommit: false })
     }
     if (state.gameMessages === null) {
@@ -1721,10 +1728,17 @@ export const actions = {
       // new state is applied at once, but the turn stays with the player who scored, with no action
       // (nothing to play, no AI asked), until the tokens have landed. A loaded game flies nothing.
       const awards = allowAutoCommit && awardFlights.fly ? newAwards(awardSnapshot(state.history), awardSnapshot(response.history)) : []
-      if (awards.length) {
+      // Royal Privilege tokens dealt to the scoring board again in this move fly there from the tile
+      // pack counter (utils/royal-privileges-flight) — the same hold, when the board is on screen
+      const redeals = allowAutoCommit && awardFlights.fly && canFlyRedeal() ? newRedeals(state.history, response.history) : []
+      if (awards.length || redeals.length) {
+        // started before the new state shows: the dealt tokens are held back from their piles at once
+        const redealt = redeals.length ? flyRedeals(redeals, { sound: !!rootState.settings.beep }) : null
         commit('update', { ...response, action: null, turnPlayer: state.turnPlayer })
         const held = state.history
-        await Promise.race([awardFlights.fly(awards), new Promise(resolve => setTimeout(resolve, HOLD_MAX_MS))])
+        const flights = Promise.all([awards.length ? awardFlights.fly(awards) : null, redealt])
+        await Promise.race([flights, new Promise(resolve => setTimeout(resolve, HOLD_MAX_MS))])
+        if (redealt) landAll()
         // a newer state applied meanwhile (another player's move) is not taken back
         if (state.history === held) {
           commit('update', { action: response.action, turnPlayer: response.turnPlayer, rejected: response.rejected })

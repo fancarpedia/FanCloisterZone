@@ -165,6 +165,7 @@ import LayerMixin from '@/components/game/layers/LayerMixin'
 import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 import Dice from '@/components/game/tokens/Dice'
 import { playBleat, playHowl } from '@/utils/sheep-sound'
+import { revealAxis } from '@/utils/royal-privileges'
 import { awardFromKey, laPorxadaSource } from '@/utils/award-holder'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
@@ -401,8 +402,10 @@ export default {
     'tokens.ROYAL_PRIVILEGE_REVEALED' (now, before) {
       if (!Array.isArray(before) || !Array.isArray(now) || now.length <= before.length) return
       for (const r of now.slice(before.length)) {
-        // turned over sideways or end over end, at random: a token picked up and flipped by hand
-        const axis = Math.random() < 0.5 ? 'horizontal' : 'vertical'
+        // turned over along the axis the player chose (TilePlacementConfirmPhaseAction): the token
+        // pointing up/down on this screen (rotation plus the board's quarter turns even) is turned
+        // end over end ('vertical'), pointing left/right it is turned sideways ('horizontal')
+        const axis = revealAxis(r.rotation, this.boardRotation)
         const shown = { ...r, axis, landed: false, key: r.position.join(',') + '@' + Date.now() }
         this.revealing.push(shown)
         this.revealQueue = this.revealQueue

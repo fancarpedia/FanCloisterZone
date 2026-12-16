@@ -1,5 +1,6 @@
 <template>
-  <section class="tile-pack-size">
+  <!-- data-award-from: where re-dealt Royal Privilege tokens fly from (utils/royal-privileges-flight) -->
+  <section class="tile-pack-size" data-award-from="tile-pack">
     <v-icon>fas fa-layer-group</v-icon>
     <span class="size"><span class="cca" v-if="setupPhase">≈</span>{{ size }}</span>
     <div v-if="removedTilesSize" class="removed-tiles">

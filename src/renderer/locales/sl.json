@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.36-ai",
+  "@version": "0.15.37-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -628,6 +628,10 @@
       "removed-with": "{source}, igralec {player}",
       "robber-for-road-plural": "Za najdaljšo dokončano cesto: 0 ploščic | Za najdaljšo dokončano cesto: 1 ploščica | Za najdaljšo dokončano cesto: {count} ploščici | Za najdaljšo dokončano cesto: {count} ploščice | Za najdaljšo dokončano cesto: {count} ploščic",
       "royal-privilege-earned": "Pridobljen s prečkanjem polja {field} točkovne lestvice",
+      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
+      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
+      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
       "serf-for-barn-plural": "Za skedenj, ki je odstranil 0 kmetov | Za skedenj, ki je odstranil 1 kmeta | Za skedenj, ki je odstranil {count} kmeta | Za skedenj, ki je odstranil {count} kmete | Za skedenj, ki je odstranil {count} kmetov",
       "serf-for-farm-plural": "Ustanovil polje z 0 dokončanimi mesti | Ustanovil polje z 1 dokončanim mestom | Ustanovil polje z {count} dokončanima mestoma | Ustanovil polje z {count} dokončanimi mesti | Ustanovil polje z {count} dokončanimi mesti",
       "source-barn-field-join": "Njegovo polje združeno s poljem s skednjem",
@@ -654,6 +658,7 @@
         "received": "Pridobitev: {figure}",
         "removed": "Odstranitev: {figure}",
         "revealed": "{figure} razkrit in točkovan",
+        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
         "scoring-abbot": "Točkovanje opata",
         "tile-placed": "Ploščica položena",
         "tile-placed-from-bazaar": "Ploščica z bazarja položena"
@@ -1070,6 +1075,11 @@
         "description": "Razbojnikov sin {} odstrani tatu s ceste.",
         "may": "lahko",
         "must": "mora"
+      },
+      "royal-privileges-redeal": {
+        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
+        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
+        "scoreboard-empty": "as soon as the scoreboard is empty"
       },
       "serf-variant": {
         "barn": "k skednju, ki odstrani največ kmetov",
