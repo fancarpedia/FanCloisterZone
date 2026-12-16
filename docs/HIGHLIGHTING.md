@@ -251,6 +251,15 @@ Reuse the existing flights: `TokenLayer` `flyReveal` for things that land back o
 `AwardTokenFlight` for things that land in the supply. A board spot a supply flight starts from is
 an invisible anchor (`data-award-from`) drawn in `TokenLayer`.
 
+Things that go back to a supply shared by everyone fly straight there, with no stop in the middle:
+**re-dealt Royal Privileges** fly face down from the tile pack counter (`data-award-from="tile-pack"`)
+to their piles on the scoring board (`data-award-to="rp-pile-<place>"`), one after another in deal
+order, on a curve, with one whoosh (`utils/royal-privileges-flight`). A pile's count goes up only
+when its token lands; with the scoring board hidden there is no flight.
+
+A revealed Royal Privilege turns over along the axis its player chose: end over end when it points
+up/down on the screen, sideways when it points left/right (`revealAxis`).
+
 ## Checklist for a new highlight
 
 0. Does a line or border go around a feature? Join it into one shape (rule 0).
