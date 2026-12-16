@@ -628,10 +628,10 @@
       "removed-with": "{source}, игрок {player}",
       "robber-for-road-plural": "За самую длинную завершённую дорогу: 0 тайлов | За самую длинную завершённую дорогу: {count} тайл | За самую длинную завершённую дорогу: {count} тайла | За самую длинную завершённую дорогу: {count} тайлов",
       "royal-privilege-earned": "Получен при прохождении деления {field} шкалы очков",
-      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
-      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
-      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
-      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
+      "royal-privileges-redealt-all-revealed": "{player} перевернул последний жетон на поле",
+      "royal-privileges-redealt-piles-plural": "Нет жетонов | {count} жетон: {piles} | {count} жетона: {piles} | {count} жетонов: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} перевернул жетон, когда шкала очков была пуста",
+      "royal-privileges-redealt-scoreboard-empty": "{player} разместил последний жетон со шкалы очков",
       "serf-for-barn-plural": "За амбар, убравший 0 фермеров | За амбар, убравший {count} фермера | За амбар, убравший {count} фермеров | За амбар, убравший {count} фермеров",
       "serf-for-farm-plural": "Основал ферму из 0 завершённых городов | Основал ферму из {count} завершённого города | Основал ферму из {count} завершённых городов | Основал ферму из {count} завершённых городов",
       "source-barn-field-join": "Его поле соединилось с полем с амбаром",
@@ -658,7 +658,7 @@
         "received": "Получение: {figure}",
         "removed": "Удаление: {figure}",
         "revealed": "{figure}: раскрыт и подсчитан",
-        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
+        "royal-privileges-redealt": "Жетоны привилегий снова на шкале очков",
         "scoring-abbot": "Подсчёт аббата",
         "tile-placed": "Тайл выложен",
         "tile-placed-from-bazaar": "Размещён тайл базара"
@@ -1077,9 +1077,9 @@
         "must": "должен"
       },
       "royal-privileges-redeal": {
-        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
-        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
-        "scoreboard-empty": "as soon as the scoreboard is empty"
+        "all-revealed": "только когда все жетоны на поле перевёрнуты (игры более чем со 150 тайлами)",
+        "description": "Перевёрнутые жетоны привилегий возвращаются на шкалу очков {}.",
+        "scoreboard-empty": "как только шкала очков опустеет"
       },
       "serf-variant": {
         "barn": "амбару, убравшему больше всего фермеров",

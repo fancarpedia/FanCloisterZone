@@ -628,10 +628,10 @@
       "removed-with": "{source}, von {player}",
       "robber-for-road-plural": "Für die längste fertige Straße: 0 Plättchen | Für die längste fertige Straße: 1 Plättchen | Für die längste fertige Straße: {count} Plättchen",
       "royal-privilege-earned": "Erhalten durch Überschreiten von Feld {field} auf der Wertungstafel",
-      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
-      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
-      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
-      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
+      "royal-privileges-redealt-all-revealed": "{player} hat den letzten Marker in der Auslage aufgedeckt",
+      "royal-privileges-redealt-piles-plural": "Keine Marker | 1 Marker: {piles} | {count} Marker: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} hat einen aufgedeckt, während die Wertungstafel leer war",
+      "royal-privileges-redealt-scoreboard-empty": "{player} hat den letzten von der Wertungstafel gelegt",
       "serf-for-barn-plural": "Für einen Gutshof, der 0 Bauern entfernte | Für einen Gutshof, der 1 Bauern entfernte | Für einen Gutshof, der {count} Bauern entfernte",
       "serf-for-farm-plural": "Wiese mit 0 fertigen Städten gegründet | Wiese mit 1 fertigen Stadt gegründet | Wiese mit {count} fertigen Städten gegründet",
       "source-barn-field-join": "Seine Wiese mit einer Wiese mit Gutshof verbunden",
@@ -658,7 +658,7 @@
         "received": "{figure} erhalten",
         "removed": "{figure} entfernt",
         "revealed": "{figure} aufgedeckt und gewertet",
-        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
+        "royal-privileges-redealt": "Privileg-Marker zurück auf der Wertungstafel",
         "scoring-abbot": "Abt gewertet",
         "tile-placed": "Plättchen gelegt",
         "tile-placed-from-bazaar": "Basarplättchen gelegt"
@@ -1077,9 +1077,9 @@
         "must": "muss"
       },
       "royal-privileges-redeal": {
-        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
-        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
-        "scoreboard-empty": "as soon as the scoreboard is empty"
+        "all-revealed": "erst wenn alle Marker in der Auslage aufgedeckt sind (Spiele mit mehr als 150 Plättchen)",
+        "description": "Aufgedeckte Privileg-Marker kommen zurück auf die Wertungstafel {}.",
+        "scoreboard-empty": "sobald die Wertungstafel leer ist"
       },
       "serf-variant": {
         "barn": "an den Gutshof, der die meisten Bauern entfernt",

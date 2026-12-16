@@ -628,10 +628,10 @@
       "removed-with": "{source}, igralec {player}",
       "robber-for-road-plural": "Za najdaljšo dokončano cesto: 0 ploščic | Za najdaljšo dokončano cesto: 1 ploščica | Za najdaljšo dokončano cesto: {count} ploščici | Za najdaljšo dokončano cesto: {count} ploščice | Za najdaljšo dokončano cesto: {count} ploščic",
       "royal-privilege-earned": "Pridobljen s prečkanjem polja {field} točkovne lestvice",
-      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
-      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
-      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
-      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
+      "royal-privileges-redealt-all-revealed": "{player} je obrnil zadnji žeton na plošči",
+      "royal-privileges-redealt-piles-plural": "Ni žetonov | {count} žeton: {piles} | {count} žetona: {piles} | {count} žetoni: {piles} | {count} žetonov: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} je obrnil žeton, ko je bila točkovna lestvica prazna",
+      "royal-privileges-redealt-scoreboard-empty": "{player} je postavil zadnjega s točkovne lestvice",
       "serf-for-barn-plural": "Za skedenj, ki je odstranil 0 kmetov | Za skedenj, ki je odstranil 1 kmeta | Za skedenj, ki je odstranil {count} kmeta | Za skedenj, ki je odstranil {count} kmete | Za skedenj, ki je odstranil {count} kmetov",
       "serf-for-farm-plural": "Ustanovil polje z 0 dokončanimi mesti | Ustanovil polje z 1 dokončanim mestom | Ustanovil polje z {count} dokončanima mestoma | Ustanovil polje z {count} dokončanimi mesti | Ustanovil polje z {count} dokončanimi mesti",
       "source-barn-field-join": "Njegovo polje združeno s poljem s skednjem",
@@ -658,7 +658,7 @@
         "received": "Pridobitev: {figure}",
         "removed": "Odstranitev: {figure}",
         "revealed": "{figure} razkrit in točkovan",
-        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
+        "royal-privileges-redealt": "Žetoni privilegijev spet na točkovni lestvici",
         "scoring-abbot": "Točkovanje opata",
         "tile-placed": "Ploščica položena",
         "tile-placed-from-bazaar": "Ploščica z bazarja položena"
@@ -1077,9 +1077,9 @@
         "must": "mora"
       },
       "royal-privileges-redeal": {
-        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
-        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
-        "scoreboard-empty": "as soon as the scoreboard is empty"
+        "all-revealed": "šele ko so obrnjeni vsi žetoni na plošči (igre z več kot 150 ploščicami)",
+        "description": "Obrnjeni žetoni privilegijev se vrnejo na točkovno lestvico {}.",
+        "scoreboard-empty": "takoj ko je točkovna lestvica prazna"
       },
       "serf-variant": {
         "barn": "k skednju, ki odstrani največ kmetov",

@@ -628,10 +628,10 @@
       "removed-with": "{source}, por {player}",
       "robber-for-road-plural": "Por el camino completado más largo: 0 losetas | Por el camino completado más largo: 1 loseta | Por el camino completado más largo: {count} losetas",
       "royal-privilege-earned": "Obtenida al cruzar la casilla {field} del marcador",
-      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
-      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
-      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
-      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
+      "royal-privileges-redealt-all-revealed": "{player} volteó la última ficha del tablero",
+      "royal-privileges-redealt-piles-plural": "Ninguna ficha | 1 ficha: {piles} | {count} fichas: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} volteó una con el marcador vacío",
+      "royal-privileges-redealt-scoreboard-empty": "{player} colocó la última del marcador",
       "serf-for-barn-plural": "Por un granero que retiró 0 campesinos | Por un granero que retiró 1 campesino | Por un granero que retiró {count} campesinos",
       "serf-for-farm-plural": "Estableció un campo de 0 ciudades completadas | Estableció un campo de 1 ciudad completada | Estableció un campo de {count} ciudades completadas",
       "source-barn-field-join": "Su campo se unió a uno con granero",
@@ -658,7 +658,7 @@
         "received": "Obtención: {figure}",
         "removed": "Retirada: {figure}",
         "revealed": "{figure} revelada y puntuada",
-        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
+        "royal-privileges-redealt": "Fichas de Privilegio de vuelta al marcador",
         "scoring-abbot": "Puntuación del abad",
         "tile-placed": "Loseta colocada",
         "tile-placed-from-bazaar": "Loseta del bazar colocada"
@@ -1077,9 +1077,9 @@
         "must": "debe"
       },
       "royal-privileges-redeal": {
-        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
-        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
-        "scoreboard-empty": "as soon as the scoreboard is empty"
+        "all-revealed": "solo cuando se hayan volteado todas las fichas del tablero (partidas con más de 150 losetas)",
+        "description": "Las fichas de Privilegio volteadas vuelven al marcador {}.",
+        "scoreboard-empty": "en cuanto el marcador esté vacío"
       },
       "serf-variant": {
         "barn": "al granero que retire más campesinos",

@@ -939,6 +939,21 @@
     "value": "Posledný rok",
     "source": "manual"
   },
+  "game-setup.variant.royal-privileges-redeal.all-revealed": {
+    "en": "only when every token on the board has been turned over (games with more than 150 tiles)",
+    "value": "až keď sú otočené všetky žetóny na ploche (hry s viac ako 150 kartičkami)",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.royal-privileges-redeal.description": {
+    "en": "Turned-over privilege tokens go back to the scoreboard {}.",
+    "value": "Otočené žetóny privilégií sa vrátia na bodovaciu stupnicu {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.royal-privileges-redeal.scoreboard-empty": {
+    "en": "as soon as the scoreboard is empty",
+    "value": "hneď ako je bodovacia stupnica prázdna",
+    "source": "ai-claude"
+  },
   "game-setup.variant.serf-variant.barn": {
     "en": "to the barn that removes the most farmers",
     "value": "hráč so stodolou, ktorá odstráni najviac farmárov",
@@ -1559,6 +1574,26 @@
     "value": "Získané prechodom cez políčko {field} bodovacej stupnice",
     "source": "ai-claude"
   },
+  "game.placement.royal-privileges-redealt-all-revealed": {
+    "en": "{player} turned over the last token on the board",
+    "value": "{player} otočil posledný žetón na ploche",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-piles-plural": {
+    "en": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
+    "value": "Žiadne žetóny | 1 žetón: {piles} | {count} žetóny: {piles} | {count} žetónov: {piles}",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-revealed-while-empty": {
+    "en": "{player} turned one over while the scoreboard was empty",
+    "value": "{player} otočil žetón, keď bola bodovacia stupnica prázdna",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-scoreboard-empty": {
+    "en": "{player} laid the last one from the scoreboard",
+    "value": "{player} položil posledný žetón z bodovacej stupnice",
+    "source": "ai-claude"
+  },
   "game.placement.serf-for-barn-plural": {
     "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
     "value": "Za stodolu, ktorá odstránila 0 farmárov | Za stodolu, ktorá odstránila 1 farmára | Za stodolu, ktorá odstránila {count} farmárov | Za stodolu, ktorá odstránila {count} farmárov",
@@ -1683,6 +1718,11 @@
     "en": "{figure} revealed and scored",
     "value": "{figure} odhalený a vyhodnotený",
     "source": "manual"
+  },
+  "game.placement.title.royal-privileges-redealt": {
+    "en": "Privilege tokens back on the scoreboard",
+    "value": "Žetóny privilégií späť na bodovacej stupnici",
+    "source": "ai-claude"
   },
   "game.placement.title.scoring-abbot": {
     "en": "Scoring Abbot",

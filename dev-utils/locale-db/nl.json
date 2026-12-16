@@ -959,6 +959,21 @@
     "value": "Afgelopen jaar",
     "source": "manual"
   },
+  "game-setup.variant.royal-privileges-redeal.all-revealed": {
+    "en": "only when every token on the board has been turned over (games with more than 150 tiles)",
+    "value": "pas wanneer elke fiche op het speelveld is omgedraaid (spellen met meer dan 150 tegels)",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.royal-privileges-redeal.description": {
+    "en": "Turned-over privilege tokens go back to the scoreboard {}.",
+    "value": "Omgedraaide privilegefiches gaan terug naar het scorebord {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.royal-privileges-redeal.scoreboard-empty": {
+    "en": "as soon as the scoreboard is empty",
+    "value": "zodra het scorebord leeg is",
+    "source": "ai-claude"
+  },
   "game-setup.variant.serf-variant.barn": {
     "en": "to the barn that removes the most farmers",
     "value": "naar de herenboerderij die de meeste boeren verwijdert",
@@ -1589,6 +1604,26 @@
     "value": "Verdiend door scorevak {field} op het scorebord te passeren",
     "source": "ai-claude"
   },
+  "game.placement.royal-privileges-redealt-all-revealed": {
+    "en": "{player} turned over the last token on the board",
+    "value": "{player} draaide de laatste fiche op het speelveld om",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-piles-plural": {
+    "en": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
+    "value": "Geen fiches | 1 fiche: {piles} | {count} fiches: {piles}",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-revealed-while-empty": {
+    "en": "{player} turned one over while the scoreboard was empty",
+    "value": "{player} draaide er een om terwijl het scorebord leeg was",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-scoreboard-empty": {
+    "en": "{player} laid the last one from the scoreboard",
+    "value": "{player} legde de laatste van het scorebord",
+    "source": "ai-claude"
+  },
   "game.placement.serf-for-barn-plural": {
     "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
     "value": "Voor een herenboerderij die 0 boeren verwijderde | Voor een herenboerderij die 1 boer verwijderde | Voor een herenboerderij die {count} boeren verwijderde",
@@ -1713,6 +1748,11 @@
     "en": "{figure} revealed and scored",
     "value": "{figure} onthuld en gewaardeerd",
     "source": "manual"
+  },
+  "game.placement.title.royal-privileges-redealt": {
+    "en": "Privilege tokens back on the scoreboard",
+    "value": "Privilegefiches terug op het scorebord",
+    "source": "ai-claude"
   },
   "game.placement.title.scoring-abbot": {
     "en": "Scoring Abbot",

@@ -628,10 +628,10 @@
       "removed-with": "{source}, hráč {player}",
       "robber-for-road-plural": "Za nejdelší dokončenou cestu: 0 kartiček | Za nejdelší dokončenou cestu: 1 kartička | Za nejdelší dokončenou cestu: {count} kartičky | Za nejdelší dokončenou cestu: {count} kartiček",
       "royal-privilege-earned": "Získáno přejitím políčka {field} na bodovací stupnici",
-      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
-      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
-      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
-      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
+      "royal-privileges-redealt-all-revealed": "{player} otočil poslední žeton na ploše",
+      "royal-privileges-redealt-piles-plural": "Žádné žetony | 1 žeton: {piles} | {count} žetony: {piles} | {count} žetonů: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} otočil žeton, když byla bodovací stupnice prázdná",
+      "royal-privileges-redealt-scoreboard-empty": "{player} umístil poslední žeton z bodovací stupnice",
       "serf-for-barn-plural": "Za statek, který odstranil 0 sedláků | Za statek, který odstranil 1 sedláka | Za statek, který odstranil {count} sedláky | Za statek, který odstranil {count} sedláků",
       "serf-for-farm-plural": "Založil louku s 0 dokončenými městy | Založil louku s 1 dokončeným městem | Založil louku s {count} dokončenými městy | Založil louku s {count} dokončenými městy",
       "source-barn-field-join": "Jeho louka se spojila s loukou se statkem",
@@ -658,7 +658,7 @@
         "received": "Získání: {figure}",
         "removed": "Odstranění: {figure}",
         "revealed": "{figure} odhalen a vyhodnocen",
-        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
+        "royal-privileges-redealt": "Žetony privilegií zpět na bodovací stupnici",
         "scoring-abbot": "Hodnocení opata",
         "tile-placed": "Položená kartička",
         "tile-placed-from-bazaar": "Položená kartička z bazaru"
@@ -1077,9 +1077,9 @@
         "must": "musí"
       },
       "royal-privileges-redeal": {
-        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
-        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
-        "scoreboard-empty": "as soon as the scoreboard is empty"
+        "all-revealed": "až když jsou otočeny všechny žetony na ploše (hry s více než 150 kartičkami)",
+        "description": "Otočené žetony privilegií se vracejí na bodovací stupnici {}.",
+        "scoreboard-empty": "jakmile je bodovací stupnice prázdná"
       },
       "serf-variant": {
         "barn": "ke statku, který odstraní nejvíce sedláků",

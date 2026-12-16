@@ -628,10 +628,10 @@
       "removed-with": "{source}, gracz {player}",
       "robber-for-road-plural": "Za najdłuższą ukończoną drogę: 0 płytek | Za najdłuższą ukończoną drogę: 1 płytka | Za najdłuższą ukończoną drogę: {count} płytki | Za najdłuższą ukończoną drogę: {count} płytek",
       "royal-privilege-earned": "Zdobyty po przekroczeniu pola {field} toru punktacji",
-      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
-      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
-      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
-      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
+      "royal-privileges-redealt-all-revealed": "{player} odwraca ostatni żeton na planszy",
+      "royal-privileges-redealt-piles-plural": "Brak żetonów | 1 żeton: {piles} | {count} żetony: {piles} | {count} żetonów: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} odwraca żeton, gdy tor punktacji był pusty",
+      "royal-privileges-redealt-scoreboard-empty": "{player} wykłada ostatni żeton z toru punktacji",
       "serf-for-barn-plural": "Za stodołę, która usunęła 0 chłopów | Za stodołę, która usunęła 1 chłopa | Za stodołę, która usunęła {count} chłopów | Za stodołę, która usunęła {count} chłopów",
       "serf-for-farm-plural": "Utworzono pole z 0 ukończonymi miastami | Utworzono pole z 1 ukończonym miastem | Utworzono pole z {count} ukończonymi miastami | Utworzono pole z {count} ukończonymi miastami",
       "source-barn-field-join": "Jego pole połączone z polem ze stodołą",
@@ -658,7 +658,7 @@
         "received": "Otrzymanie: {figure}",
         "removed": "Usunięcie: {figure}",
         "revealed": "{figure} odkryty i podliczony",
-        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
+        "royal-privileges-redealt": "Żetony przywilejów wracają na tor punktacji",
         "scoring-abbot": "Punktowanie Opata",
         "tile-placed": "Płytka położona",
         "tile-placed-from-bazaar": "Płytka z bazaru położona"
@@ -1077,9 +1077,9 @@
         "must": "musi"
       },
       "royal-privileges-redeal": {
-        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
-        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
-        "scoreboard-empty": "as soon as the scoreboard is empty"
+        "all-revealed": "dopiero gdy wszystkie żetony na planszy zostaną odwrócone (gry z ponad 150 płytkami)",
+        "description": "Odwrócone żetony przywilejów wracają na tor punktacji {}.",
+        "scoreboard-empty": "gdy tylko tor punktacji będzie pusty"
       },
       "serf-variant": {
         "barn": "do stodoły, która usuwa najwięcej chłopów",

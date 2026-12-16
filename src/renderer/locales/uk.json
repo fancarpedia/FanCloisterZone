@@ -628,10 +628,10 @@
       "removed-with": "{source}, гравець {player}",
       "robber-for-road-plural": "За найдовшу завершену дорогу: 0 плиток | За найдовшу завершену дорогу: {count} плитка | За найдовшу завершену дорогу: {count} плитки | За найдовшу завершену дорогу: {count} плиток",
       "royal-privilege-earned": "Отримано за проходження поділки {field} на полі підрахунку очок",
-      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
-      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
-      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
-      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
+      "royal-privileges-redealt-all-revealed": "{player} перевернув останній жетон на полі",
+      "royal-privileges-redealt-piles-plural": "Жодного жетона | {count} жетон: {piles} | {count} жетони: {piles} | {count} жетонів: {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} перевернув жетон, коли шкала очок була порожня",
+      "royal-privileges-redealt-scoreboard-empty": "{player} розмістив останній жетон зі шкали очок",
       "serf-for-barn-plural": "За клуню, що прибрала 0 фермерів | За клуню, що прибрала {count} фермера | За клуню, що прибрала {count} фермерів | За клуню, що прибрала {count} фермерів",
       "serf-for-farm-plural": "Утворено поле з 0 завершених міст | Утворено поле з {count} завершеного міста | Утворено поле з {count} завершених міст | Утворено поле з {count} завершених міст",
       "source-barn-field-join": "Його поле з'єднано з полем із клунею",
@@ -658,7 +658,7 @@
         "received": "Отримання: {figure}",
         "removed": "Вилучення: {figure}",
         "revealed": "{figure}: розкрито й підраховано",
-        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
+        "royal-privileges-redealt": "Жетони привілеїв знову на шкалі очок",
         "scoring-abbot": "Підрахунок абата",
         "tile-placed": "Плитку викладено",
         "tile-placed-from-bazaar": "Викладено плитку з базару"
@@ -1077,9 +1077,9 @@
         "must": "мусить"
       },
       "royal-privileges-redeal": {
-        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
-        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
-        "scoreboard-empty": "as soon as the scoreboard is empty"
+        "all-revealed": "лише коли всі жетони на полі перевернуто (ігри з понад 150 плитками)",
+        "description": "Перевернуті жетони привілеїв повертаються на шкалу очок {}.",
+        "scoreboard-empty": "щойно шкала очок спорожніє"
       },
       "serf-variant": {
         "barn": "до клуні, що прибирає найбільше фермерів",

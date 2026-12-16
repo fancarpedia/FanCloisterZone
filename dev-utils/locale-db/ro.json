@@ -459,6 +459,21 @@
     "value": "Norocul pariorului cu primarul: aruncă zarul pe tabelul primarului (un 3 este un X).",
     "source": "ai-claude"
   },
+  "game-setup.variant.royal-privileges-redeal.all-revealed": {
+    "en": "only when every token on the board has been turned over (games with more than 150 tiles)",
+    "value": "doar când toate jetoanele de pe tablă au fost întoarse pe cealaltă parte (partide cu peste 150 de cartonașe)",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.royal-privileges-redeal.description": {
+    "en": "Turned-over privilege tokens go back to the scoreboard {}.",
+    "value": "Jetoanele de privilegiu întoarse pe cealaltă parte revin pe tabla de punctaj {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.royal-privileges-redeal.scoreboard-empty": {
+    "en": "as soon as the scoreboard is empty",
+    "value": "de îndată ce tabla de punctaj este goală",
+    "source": "ai-claude"
+  },
   "game-setup.web.locked": {
     "en": "Not with the web players of this game",
     "value": "Nu cu jucătorii web ai acestei partide",
@@ -779,6 +794,26 @@
     "value": "Obținut prin trecerea de căsuța {field} de pe tabla de scor",
     "source": "ai-claude"
   },
+  "game.placement.royal-privileges-redealt-all-revealed": {
+    "en": "{player} turned over the last token on the board",
+    "value": "{player} a întors pe cealaltă parte ultimul jeton de pe tablă",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-piles-plural": {
+    "en": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
+    "value": "Niciun jeton | 1 jeton: {piles} | {count} jetoane: {piles} | {count} de jetoane: {piles}",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-revealed-while-empty": {
+    "en": "{player} turned one over while the scoreboard was empty",
+    "value": "{player} a întors un jeton pe cealaltă parte când tabla de punctaj era goală",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-scoreboard-empty": {
+    "en": "{player} laid the last one from the scoreboard",
+    "value": "{player} a plasat ultimul jeton de pe tabla de punctaj",
+    "source": "ai-claude"
+  },
   "game.placement.source-la-porxada": {
     "en": "Removed from the game (La Porxada swap refused)",
     "value": "Scos din joc (schimb La Porxada refuzat)",
@@ -848,6 +883,11 @@
     "en": "{figure} removed",
     "value": "Îndepărtare: {figure}",
     "source": "manual"
+  },
+  "game.placement.title.royal-privileges-redealt": {
+    "en": "Privilege tokens back on the scoreboard",
+    "value": "Jetoanele de privilegiu revin pe tabla de punctaj",
+    "source": "ai-claude"
   },
   "game.placement.title.scoring-abbot": {
     "en": "Scoring Abbot",

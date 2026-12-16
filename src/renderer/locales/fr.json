@@ -628,10 +628,10 @@
       "removed-with": "{source}, par {player}",
       "robber-for-road-plural": "Pour la plus longue route terminée : 0 tuile | Pour la plus longue route terminée : 1 tuile | Pour la plus longue route terminée : {count} tuiles",
       "royal-privilege-earned": "Obtenu en franchissant la case {field} de la piste de score",
-      "royal-privileges-redealt-all-revealed": "{player} turned over the last token on the board",
-      "royal-privileges-redealt-piles-plural": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
-      "royal-privileges-redealt-revealed-while-empty": "{player} turned one over while the scoreboard was empty",
-      "royal-privileges-redealt-scoreboard-empty": "{player} laid the last one from the scoreboard",
+      "royal-privileges-redealt-all-revealed": "{player} a retourné le dernier jeton du plateau",
+      "royal-privileges-redealt-piles-plural": "Aucun jeton | 1 jeton : {piles} | {count} jetons : {piles}",
+      "royal-privileges-redealt-revealed-while-empty": "{player} en a retourné un alors que la piste de score était vide",
+      "royal-privileges-redealt-scoreboard-empty": "{player} a posé le dernier de la piste de score",
       "serf-for-barn-plural": "Pour une grange ayant retiré 0 paysan | Pour une grange ayant retiré 1 paysan | Pour une grange ayant retiré {count} paysans",
       "serf-for-farm-plural": "A établi un pré de 0 ville achevée | A établi un pré de 1 ville achevée | A établi un pré de {count} villes achevées",
       "source-barn-field-join": "Son pré relié à un pré avec une grange",
@@ -658,7 +658,7 @@
         "received": "Obtention : {figure}",
         "removed": "Retrait : {figure}",
         "revealed": "{figure} révélé et décompté",
-        "royal-privileges-redealt": "Privilege tokens back on the scoreboard",
+        "royal-privileges-redealt": "Jetons de Privilège de retour sur la piste de score",
         "scoring-abbot": "Décompte de l’abbé",
         "tile-placed": "Tuile posée",
         "tile-placed-from-bazaar": "Tuile du bazar posée"
@@ -1077,9 +1077,9 @@
         "must": "doit"
       },
       "royal-privileges-redeal": {
-        "all-revealed": "only when every token on the board has been turned over (games with more than 150 tiles)",
-        "description": "Turned-over privilege tokens go back to the scoreboard {}.",
-        "scoreboard-empty": "as soon as the scoreboard is empty"
+        "all-revealed": "seulement quand tous les jetons du plateau ont été retournés (parties de plus de 150 tuiles)",
+        "description": "Les jetons de Privilège retournés reviennent sur la piste de score {}.",
+        "scoreboard-empty": "dès que la piste de score est vide"
       },
       "serf-variant": {
         "barn": "à la grange qui retire le plus de paysans",

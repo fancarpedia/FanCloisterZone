@@ -959,6 +959,21 @@
     "value": "Último año",
     "source": "manual"
   },
+  "game-setup.variant.royal-privileges-redeal.all-revealed": {
+    "en": "only when every token on the board has been turned over (games with more than 150 tiles)",
+    "value": "solo cuando se hayan volteado todas las fichas del tablero (partidas con más de 150 losetas)",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.royal-privileges-redeal.description": {
+    "en": "Turned-over privilege tokens go back to the scoreboard {}.",
+    "value": "Las fichas de Privilegio volteadas vuelven al marcador {}.",
+    "source": "ai-claude"
+  },
+  "game-setup.variant.royal-privileges-redeal.scoreboard-empty": {
+    "en": "as soon as the scoreboard is empty",
+    "value": "en cuanto el marcador esté vacío",
+    "source": "ai-claude"
+  },
   "game-setup.variant.serf-variant.barn": {
     "en": "to the barn that removes the most farmers",
     "value": "al granero que retire más campesinos",
@@ -1589,6 +1604,26 @@
     "value": "Obtenida al cruzar la casilla {field} del marcador",
     "source": "ai-claude"
   },
+  "game.placement.royal-privileges-redealt-all-revealed": {
+    "en": "{player} turned over the last token on the board",
+    "value": "{player} volteó la última ficha del tablero",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-piles-plural": {
+    "en": "No tokens | 1 token: {piles} | {count} tokens: {piles}",
+    "value": "Ninguna ficha | 1 ficha: {piles} | {count} fichas: {piles}",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-revealed-while-empty": {
+    "en": "{player} turned one over while the scoreboard was empty",
+    "value": "{player} volteó una con el marcador vacío",
+    "source": "ai-claude"
+  },
+  "game.placement.royal-privileges-redealt-scoreboard-empty": {
+    "en": "{player} laid the last one from the scoreboard",
+    "value": "{player} colocó la última del marcador",
+    "source": "ai-claude"
+  },
   "game.placement.serf-for-barn-plural": {
     "en": "For a barn that removed 0 farmers | For a barn that removed 1 farmer | For a barn that removed {count} farmers",
     "value": "Por un granero que retiró 0 campesinos | Por un granero que retiró 1 campesino | Por un granero que retiró {count} campesinos",
@@ -1713,6 +1748,11 @@
     "en": "{figure} revealed and scored",
     "value": "{figure} revelada y puntuada",
     "source": "manual"
+  },
+  "game.placement.title.royal-privileges-redealt": {
+    "en": "Privilege tokens back on the scoreboard",
+    "value": "Fichas de Privilegio de vuelta al marcador",
+    "source": "ai-claude"
   },
   "game.placement.title.scoring-abbot": {
     "en": "Scoring Abbot",
