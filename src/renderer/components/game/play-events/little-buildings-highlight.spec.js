@@ -26,8 +26,8 @@ describe('a score that counted little buildings, hovered in the history', () => 
   it('places the buildings as the board draws them', () => {
     const tokens = read('../layers/TokenLayer.vue')
     const layer = read('../layers/EmphasizeLayer.vue')
-    expect(tokens).toContain("upright(180, 180)")
-    expect(tokens).toContain("upright(132, 270)")
+    expect(tokens).toContain('upright(180, 180)')
+    expect(tokens).toContain('upright(132, 270)')
     expect(layer).toContain("LB_TOWER: { src: require('~/assets/figures/lb_tower.png'), w: 220, h: 450, cx: 132, cy: 270 }")
     // an <image> without a size opens nothing in the mask
     expect(layer).toContain(':href="b.src" :width="b.w" :height="b.h"')

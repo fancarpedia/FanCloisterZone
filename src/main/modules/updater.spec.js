@@ -1,0 +1,65 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
+// Linux (AppImage) updates through electron-updater: it downloads only a release its own check
+// has found, so do-update checks first, and a failure goes back to the window as a download error.
+const handlers = {}
+const autoUpdater = {
+  setFeedURL: vi.fn(),
+  checkForUpdates: vi.fn(),
+  downloadUpdate: vi.fn(),
+  quitAndInstall: vi.fn()
+}
+
+vi.mock('electron', () => ({
+  app: {},
+  BrowserWindow: { getAllWindows: () => [] },
+  ipcMain: { on: (channel, fn) => { handlers[channel] = fn } }
+}))
+vi.mock('electron-updater', () => ({ autoUpdater }))
+vi.mock('electron-log', () => ({ default: { hooks: [], transports: { console: {} } } }))
+vi.mock('node-fetch', () => ({ default: () => Promise.resolve({ json: () => [] }) }))
+
+const { default: updater } = await import('./updater')
+updater({}, '7.4.0')
+
+const doUpdate = () => {
+  const sender = { isDestroyed: () => false, send: vi.fn() }
+  return handlers['do-update']({ sender }, { id: 'box-1' }).then(() => sender)
+}
+
+describe('updater do-update (Linux)', () => {
+  beforeEach(() => vi.clearAllMocks())
+
+  it('checks for the release before downloading it, then installs', async () => {
+    autoUpdater.checkForUpdates.mockResolvedValue({ isUpdateAvailable: true })
+    autoUpdater.downloadUpdate.mockResolvedValue([])
+    const sender = await doUpdate()
+    expect(autoUpdater.checkForUpdates).toHaveBeenCalled()
+    expect(autoUpdater.checkForUpdates.mock.invocationCallOrder[0])
+      .toBeLessThan(autoUpdater.downloadUpdate.mock.invocationCallOrder[0])
+    expect(autoUpdater.quitAndInstall).toHaveBeenCalled()
+    expect(sender.send).not.toHaveBeenCalled()
+  })
+
+  it('no release found: a download error for the asking box, nothing downloaded', async () => {
+    autoUpdater.checkForUpdates.mockResolvedValue({ isUpdateAvailable: false })
+    const sender = await doUpdate()
+    expect(autoUpdater.downloadUpdate).not.toHaveBeenCalled()
+    expect(autoUpdater.quitAndInstall).not.toHaveBeenCalled()
+    expect(sender.send).toHaveBeenCalledWith('download-error', { id: 'box-1', errorMessage: 'No update found' })
+  })
+
+  it('updater not active (no app-update.yml): the check gives null, a download error', async () => {
+    autoUpdater.checkForUpdates.mockResolvedValue(null)
+    const sender = await doUpdate()
+    expect(sender.send).toHaveBeenCalledWith('download-error', { id: 'box-1', errorMessage: 'No update found' })
+  })
+
+  it('a failing download is reported instead of spinning for ever', async () => {
+    autoUpdater.checkForUpdates.mockResolvedValue({ isUpdateAvailable: true })
+    autoUpdater.downloadUpdate.mockRejectedValue(new Error('net::ERR_FAILED'))
+    const sender = await doUpdate()
+    expect(autoUpdater.quitAndInstall).not.toHaveBeenCalled()
+    expect(sender.send).toHaveBeenCalledWith('download-error', { id: 'box-1', errorMessage: 'net::ERR_FAILED' })
+  })
+})

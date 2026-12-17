@@ -48,7 +48,7 @@ describe('what the AI plays', () => {
 
 describe('aiSupport(setup)', () => {
   it('a base game with Inns & Cathedrals is fine', () => {
-    const r = aiSupport({ sets: { BASIC: 1, INNS_AND_CATHEDRALS: 1 }, elements: { 'small-follower': 7, 'big-follower': 1, farmers: true }, rules: {} }, tiles)
+    const r = aiSupport({ sets: { BASIC: 1, INNS_AND_CATHEDRALS: 1 }, elements: { 'small-follower': 7, 'big-follower': 1, 'farmers': true }, rules: {} }, tiles)
     expect(r).toEqual({ ok: true, expansions: [], elements: [], rules: [] })
   })
 

@@ -26,7 +26,7 @@ describe('getFeatureTiles — the Rules tab info dialog', () => {
   it('an attribute of a road (the inn): its tiles, chosen count of all tile sets\' count', () => {
     const r = tiles.getFeatureTiles('inn', { basic: 1 }, null, 1)
     expect(r).toEqual({ tiles: [{ id: 'IC/RrI', count: 0, total: 2, expansion: 'INNS_AND_CATHEDRALS' }], count: 0, total: 2 })
-    expect(tiles.getFeatureTiles('inn', { basic: 1, 'inns-and-cathedrals': 1 }, null, 1).count).toBe(2)
+    expect(tiles.getFeatureTiles('inn', { 'basic': 1, 'inns-and-cathedrals': 1 }, null, 1).count).toBe(2)
   })
 
   it('a base feature over all expansions, by edition, chosen tiles first', () => {

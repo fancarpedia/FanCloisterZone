@@ -44,8 +44,8 @@
       <div class="gc-input">
         <v-text-field
           ref="chatMessage"
-          v-keep-input-scroll
           v-model="newMessage"
+          v-keep-input-scroll
           dense
           hide-details
           :label="$t('chat.new-message')"

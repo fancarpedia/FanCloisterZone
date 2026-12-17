@@ -27,5 +27,5 @@ export default {
 
   button
     background-color: var(--v-primary-lighten1) !important
-  	
+
 </style>

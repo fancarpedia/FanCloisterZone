@@ -1,190 +1,188 @@
 <template>
   <div class="open-game-view view">
-  <GameSetupGrid v-if="loaded && gameId" :sets="sets" :rules="rules" :setup="setup" tile-pack-dialog>
-    <template #header>
-      <div
-        v-if="gameKey"
-        class="game-name"
-        :class="{ editable: isOwner && !readOnly }"
-        @click.stop="showRenameDialog"
-      >
-        <v-icon v-if="isOwner && !readOnly">fas fa-pencil-alt</v-icon>
-        {{ name }}
-        <span v-if="!name" class="unnamed">{{ $t('game-setup.open-game.untitled-game') }}</span>
-      </div>
-
-      <HeaderMessage
-        :sets="sets"
-        :info="startInfo"
-      />
-
-      <div v-if="gameKey" class="game-key">
-        <v-tooltip bottom :open-delay="200">
-          <template #activator="{ on, attrs }">
-            <span
-              class="key-title"
-              v-bind="attrs"
-              v-on="on"
-            >
-              <v-icon>far fa-question-circle</v-icon>
-            </span>
-          </template>
-          <span>{{ $t('game-setup.open-game.share-the-key') }}</span>
-        </v-tooltip>
-        <strong class="game-key" @click="selectOnClick">{{ gameKey }}</strong>
-      </div>
-
-      <HeaderChangeSetupButton
-        v-if="isOwner && !readOnly && !isRematch"
-        :title="$t('button.change')"
-        @click="changeGameSetup"
-      />
-
-      <template v-if="!isOwner">
-        <!-- a seated player tells the host they are ready. The button shows the player's state —
-             ✗ Not ready / ✓ Ready — and a click switches it -->
-        <div v-if="canSetReady" class="header-ready-button">
-          <v-btn
-            :large="$vuetify.breakpoint.height > 768"
-            :color="iAmReady ? 'success' : 'error'"
-            :outlined="iAmReady"
-            :title="iAmReady ? $t('game-setup.open-game.not-ready-title') : $t('game-setup.open-game.ready-title')"
-            @click="toggleReady"
-          >
-            <v-icon left>{{ iAmReady ? 'fas fa-check-circle' : 'fas fa-times' }}</v-icon>
-            {{ iAmReady ? $t('game-setup.open-game.ready') : $t('game-setup.open-game.not-ready') }}
-          </v-btn>
+    <GameSetupGrid v-if="loaded && gameId" :sets="sets" :rules="rules" :setup="setup" tile-pack-dialog>
+      <template #header>
+        <div
+          v-if="gameKey"
+          class="game-name"
+          :class="{ editable: isOwner && !readOnly }"
+          @click.stop="showRenameDialog"
+        >
+          <v-icon v-if="isOwner && !readOnly">fas fa-pencil-alt</v-icon>
+          {{ name }}
+          <span v-if="!name" class="unnamed">{{ $t('game-setup.open-game.untitled-game') }}</span>
         </div>
-        <span class="text">{{ $t('game-setup.open-game.waiting-for-host-to-start-the-game') }}</span>
+
+        <HeaderMessage
+          :sets="sets"
+          :info="startInfo"
+        />
+
+        <div v-if="gameKey" class="game-key">
+          <v-tooltip bottom :open-delay="200">
+            <template #activator="{ on, attrs }">
+              <span
+                class="key-title"
+                v-bind="attrs"
+                v-on="on"
+              >
+                <v-icon>far fa-question-circle</v-icon>
+              </span>
+            </template>
+            <span>{{ $t('game-setup.open-game.share-the-key') }}</span>
+          </v-tooltip>
+          <strong class="game-key" @click="selectOnClick">{{ gameKey }}</strong>
+        </div>
+
+        <HeaderChangeSetupButton
+          v-if="isOwner && !readOnly && !isRematch"
+          :title="$t('button.change')"
+          @click="changeGameSetup"
+        />
+
+        <template v-if="!isOwner">
+          <!-- a seated player tells the host they are ready. The button shows the player's state —
+             ✗ Not ready / ✓ Ready — and a click switches it -->
+          <div v-if="canSetReady" class="header-ready-button">
+            <v-btn
+              :large="$vuetify.breakpoint.height > 768"
+              :color="iAmReady ? 'success' : 'error'"
+              :outlined="iAmReady"
+              :title="iAmReady ? $t('game-setup.open-game.not-ready-title') : $t('game-setup.open-game.ready-title')"
+              @click="toggleReady"
+            >
+              <v-icon left>{{ iAmReady ? 'fas fa-check-circle' : 'fas fa-times' }}</v-icon>
+              {{ iAmReady ? $t('game-setup.open-game.ready') : $t('game-setup.open-game.not-ready') }}
+            </v-btn>
+          </div>
+          <span class="text">{{ $t('game-setup.open-game.waiting-for-host-to-start-the-game') }}</span>
+        </template>
       </template>
 
-    </template>
-
-    <!-- after the tile count (above the aside), as on the setup page: Start and Leave -->
-    <template #tiles-header-actions>
-      <HeaderGameButton
-        v-if="isOwner"
-        :title="$t('button.start')"
-        :sets="sets"
-        :disabled="!canStart"
-        @click="startGame"
-      />
-      <HeaderLeaveGameButton :title="$t('menu.leave-game')" @click="leaveGame" />
-    </template>
-
-    <template #main>
-
-      <div v-if="preDraw" class="predraw-notice">{{ $t('predraw.one-seat-notice') }}</div>
-      <div class="slots">
-        <PlayerSlot
-          v-for="slot in visibleSlots"
-          :key="slot.number"
-          :number="slot.number"
-          :owner="slot.sessionId"
-          :client="slot.clientId"
-          :name="slot.name"
-          :order="slot.order"
-          :read-only="readOnly || isRematch"
-          :take-only="readOnly && !isRematch && !online"
-          :ai="slot.ai || false"
-          :ready-state="readyStateOf(slot)"
-          :ready-toggle="canSetReady && slot.sessionId === sessionId && !slot.ai"
-          @toggle-ready="toggleReady"
-          :is-owner="isOwner"
-          :limit-reached="!!gameKey && localSlotsCount >= LOCAL_PLAYERS_LIMIT"
-          :local-limit="LOCAL_PLAYERS_LIMIT"
-          :cap-reached="capReached"
-          :color-unavailable="!!allowedColorSlots && !allowedColorSlots.has(slot.number)"
+      <!-- after the tile count (above the aside), as on the setup page: Start and Leave -->
+      <template #tiles-header-actions>
+        <HeaderGameButton
+          v-if="isOwner"
+          :title="$t('button.start')"
+          :sets="sets"
+          :disabled="!canStart"
+          @click="startGame"
         />
-      </div>
+        <HeaderLeaveGameButton :title="$t('menu.leave-game')" @click="leaveGame" />
+      </template>
 
-      <v-dialog v-model="isRenameDialogOpen" max-width="600px">
-        <v-card>
-          <v-card-title>
-            <span class="headline">{{ $t('game-setup.open-game.set-game-title') }}</span>
-          </v-card-title>
-          <v-card-text>
-            <v-container>
-              <v-text-field ref="gameTitleInput" v-model="editName" :label="$t('game-setup.open-game.name')" @keydown.enter="renameGame" />
-            </v-container>
-          </v-card-text>
-          <v-card-actions>
-            <v-spacer />
-            <v-btn text @click="isRenameDialogOpen = false">{{ $t('button.cancel') }}</v-btn>
-            <v-btn text @click="renameGame">{{ $t('button.confirm') }}</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
-    </template>
-
-    <template #detail>
-      <div v-if="!isRematch" class="options">
-        <h2>{{ $t('game-setup.open-game.options') }}</h2>
-        <!-- rematch locks these — reuses the finished game's options as-is -->
-        <v-checkbox
-          class="public-game"
-          v-if="gameKey && !readOnly && !isRematch"
-          v-model="publicGame"
-          dense hide-details
-          :label="$t('game-setup.open-game.public-game')"
-          :disabled="!isOwner"
-          :class="{ 'just-changed': changedOption === 'publicGame' }"
-        />
-        <!-- max players for a public game: once this many seats are taken the game leaves the
-             public list and its remaining empty seats lock. Owner-only, public games only. -->
-        <div
-          v-if="gameKey && publicGame && !readOnly && !isRematch"
-          class="max-players"
-          :class="{ 'just-changed': changedOption === 'maxPlayers' }"
-        >
-          <span class="max-players-label">{{ $t('game-setup.open-game.max-players') }}</span>
-          <v-select
-            v-model="maxPlayers"
-            :items="maxPlayersOptions"
-            dense hide-details
-            class="max-players-select"
-            :disabled="!isOwner"
+      <template #main>
+        <div v-if="preDraw" class="predraw-notice">{{ $t('predraw.one-seat-notice') }}</div>
+        <div class="slots">
+          <PlayerSlot
+            v-for="slot in visibleSlots"
+            :key="slot.number"
+            :number="slot.number"
+            :owner="slot.sessionId"
+            :client="slot.clientId"
+            :name="slot.name"
+            :order="slot.order"
+            :read-only="readOnly || isRematch"
+            :take-only="readOnly && !isRematch && !online"
+            :ai="slot.ai || false"
+            :ready-state="readyStateOf(slot)"
+            :ready-toggle="canSetReady && slot.sessionId === sessionId && !slot.ai"
+            :is-owner="isOwner"
+            :limit-reached="!!gameKey && localSlotsCount >= LOCAL_PLAYERS_LIMIT"
+            :local-limit="LOCAL_PLAYERS_LIMIT"
+            :cap-reached="capReached"
+            :color-unavailable="!!allowedColorSlots && !allowedColorSlots.has(slot.number)"
+            @toggle-ready="toggleReady"
           />
         </div>
-        <!-- a public game: AI players only when the owner allows them (off by default) -->
-        <v-checkbox
-          v-if="gameKey && publicGame && !readOnly && !isRematch"
-          v-model="allowAi"
-          dense hide-details
-          class="allow-ai"
-          :label="$t('game-setup.open-game.allow-ai')"
-          :disabled="!isOwner"
-          :class="{ 'just-changed': changedOption === 'allowAi' }"
-        />
-        <v-checkbox
-          v-if="!readOnly && !isRematch"
-          v-model="randomizeSeating"
-          dense hide-details
-          :label="$t('game-setup.open-game.randomize-seating-order')"
-          :disabled="!isOwner"
-          :class="{ 'just-changed': changedOption === 'randomizeSeating' }"
-        />
-        <v-checkbox
-          v-if="!isRematch"
-          v-model="puristTiles"
-          dense hide-details
-          :label="$t('game-setup.open-game.tournament-mode')"
-          :title="$t('game-setup.open-game.tournament-mode-hint')"
-          :disabled="readOnly || !isOwner || isCoop"
-          :class="{ 'just-changed': changedOption === 'puristTiles' }"
-        />
-      </div>
 
-      <!-- side column: Options, then the game setup, then Chat (flex order below matches) -->
-      <GameSetupOverview :setup="setup" :changed="changedSetup" compact />
+        <v-dialog v-model="isRenameDialogOpen" max-width="600px">
+          <v-card>
+            <v-card-title>
+              <span class="headline">{{ $t('game-setup.open-game.set-game-title') }}</span>
+            </v-card-title>
+            <v-card-text>
+              <v-container>
+                <v-text-field ref="gameTitleInput" v-model="editName" :label="$t('game-setup.open-game.name')" @keydown.enter="renameGame" />
+              </v-container>
+            </v-card-text>
+            <v-card-actions>
+              <v-spacer />
+              <v-btn text @click="isRenameDialogOpen = false">{{ $t('button.cancel') }}</v-btn>
+              <v-btn text @click="renameGame">{{ $t('button.confirm') }}</v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-dialog>
+      </template>
 
-      <div v-if="gameKey" class="chat-section">
-        <h2>{{ $t('chat.chat') }}</h2>
-        <OpenGameChat />
-      </div>
-    </template>
-  </GameSetupGrid>
-  <!-- bottom-left so the bullet clears the chat send button (chat lives in the right column) -->
+      <template #detail>
+        <div v-if="!isRematch" class="options">
+          <h2>{{ $t('game-setup.open-game.options') }}</h2>
+          <!-- rematch locks these — reuses the finished game's options as-is -->
+          <v-checkbox
+            v-if="gameKey && !readOnly && !isRematch"
+            v-model="publicGame"
+            class="public-game"
+            dense hide-details
+            :label="$t('game-setup.open-game.public-game')"
+            :disabled="!isOwner"
+            :class="{ 'just-changed': changedOption === 'publicGame' }"
+          />
+          <!-- max players for a public game: once this many seats are taken the game leaves the
+             public list and its remaining empty seats lock. Owner-only, public games only. -->
+          <div
+            v-if="gameKey && publicGame && !readOnly && !isRematch"
+            class="max-players"
+            :class="{ 'just-changed': changedOption === 'maxPlayers' }"
+          >
+            <span class="max-players-label">{{ $t('game-setup.open-game.max-players') }}</span>
+            <v-select
+              v-model="maxPlayers"
+              :items="maxPlayersOptions"
+              dense hide-details
+              class="max-players-select"
+              :disabled="!isOwner"
+            />
+          </div>
+          <!-- a public game: AI players only when the owner allows them (off by default) -->
+          <v-checkbox
+            v-if="gameKey && publicGame && !readOnly && !isRematch"
+            v-model="allowAi"
+            dense hide-details
+            class="allow-ai"
+            :label="$t('game-setup.open-game.allow-ai')"
+            :disabled="!isOwner"
+            :class="{ 'just-changed': changedOption === 'allowAi' }"
+          />
+          <v-checkbox
+            v-if="!readOnly && !isRematch"
+            v-model="randomizeSeating"
+            dense hide-details
+            :label="$t('game-setup.open-game.randomize-seating-order')"
+            :disabled="!isOwner"
+            :class="{ 'just-changed': changedOption === 'randomizeSeating' }"
+          />
+          <v-checkbox
+            v-if="!isRematch"
+            v-model="puristTiles"
+            dense hide-details
+            :label="$t('game-setup.open-game.tournament-mode')"
+            :title="$t('game-setup.open-game.tournament-mode-hint')"
+            :disabled="readOnly || !isOwner || isCoop"
+            :class="{ 'just-changed': changedOption === 'puristTiles' }"
+          />
+        </div>
+
+        <!-- side column: Options, then the game setup, then Chat (flex order below matches) -->
+        <GameSetupOverview :setup="setup" :changed="changedSetup" compact />
+
+        <div v-if="gameKey" class="chat-section">
+          <h2>{{ $t('chat.chat') }}</h2>
+          <OpenGameChat />
+        </div>
+      </template>
+    </GameSetupGrid>
+    <!-- bottom-left so the bullet clears the chat send button (chat lives in the right column) -->
     <!-- the host's beep: every other player is ready (allReadyForHost) -->
     <audio ref="beep" :src="BEEP_URL" />
   </div>
@@ -728,7 +726,6 @@ export default {
       color: map-get($theme, 'text-color')
       background: map-get($theme, 'cards-selected-bg')
 
-    
 header .v-alert
   position: relative
   top: 8px
@@ -737,7 +734,7 @@ header .v-alert
 main
   dislay: flex
   flex-order: start
-  
+
 .slots
   order: 1
   padding: 0 30px

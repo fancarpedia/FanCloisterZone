@@ -399,7 +399,7 @@ export const mutations = {
     value.options = options
     applySetup(state, value, this._vm)
   },
-  
+
   setup (state, value) {
     applySetup(state, value, this._vm)
   },
@@ -781,7 +781,7 @@ export const actions = {
           filePath += '.jcz'
         }
 
-		const content = generateSaveContent(state, onlySetup)
+        const content = generateSaveContent(state, onlySetup)
 
         fs.writeFile(filePath, JSON.stringify(content, null, 2), err => {
           if (err) {
@@ -897,151 +897,151 @@ export const actions = {
         const gameState = state
         if (gameState.id) {
           try {
-          let content = generateSaveContent( gameState, false)
-          const names = { 0: 'Ariel', 1: 'John', 2: 'Betty', 3: 'Andy', 4: 'Marie', 5: 'Freddy', 6: 'Mustafa', 7: 'Zuna', 8: 'Sigma' }
-          content.players = content.players.map(player => ({
-            ...player,
-            name: names[player.slot] || 'Player-'+player.slot.toString()  // fallback if defined more players
-          }))
-          const playerNameBySlot = {}
-          content.players.forEach(player => {
-            playerNameBySlot[player.slot] = names[player.slot] || `Player-${player.slot}`
-            delete player.clientId
-          })
-          content.test = {
-            description: parse(filePath).name.replace(/[-_]/g, ' ').replace(/\b\w/g, char => char.toUpperCase()),
-            assertions: []
-          }
-          for (const step of gameState.history) {
-            for (const event of step.events) {
-              if (event.points && Array.isArray(event.points)) {
-                for (const p of event.points) {
+            const content = generateSaveContent(gameState, false)
+            const names = { 0: 'Ariel', 1: 'John', 2: 'Betty', 3: 'Andy', 4: 'Marie', 5: 'Freddy', 6: 'Mustafa', 7: 'Zuna', 8: 'Sigma' }
+            content.players = content.players.map(player => ({
+              ...player,
+              name: names[player.slot] || 'Player-' + player.slot.toString() // fallback if defined more players
+            }))
+            const playerNameBySlot = {}
+            content.players.forEach(player => {
+              playerNameBySlot[player.slot] = names[player.slot] || `Player-${player.slot}`
+              delete player.clientId
+            })
+            content.test = {
+              description: parse(filePath).name.replace(/[-_]/g, ' ').replace(/\b\w/g, char => char.toUpperCase()),
+              assertions: []
+            }
+            for (const step of gameState.history) {
+              for (const event of step.events) {
+                if (event.points && Array.isArray(event.points)) {
+                  for (const p of event.points) {
                   // scoring-bullet position: plain FeaturePointer or ScorePositionsFeaturePointer
-                  const pos = p.ptr ? (p.ptr.position || (p.ptr.featurePointer && p.ptr.featurePointer.position)) : null
-                  const at = pos ? ` at [${pos[0]},${pos[1]}]` : ''
-                  content.test.assertions.push(`${content.players[p.player].name} scored ${p.name.split('.')[0]} for ${p.points} point${p.points !== 1 ? "s" : ""}${at}.`)
+                    const pos = p.ptr ? (p.ptr.position || (p.ptr.featurePointer && p.ptr.featurePointer.position)) : null
+                    const at = pos ? ` at [${pos[0]},${pos[1]}]` : ''
+                    content.test.assertions.push(`${content.players[p.player].name} scored ${p.name.split('.')[0]} for ${p.points} point${p.points !== 1 ? 's' : ''}${at}.`)
+                  }
                 }
               }
             }
-          }
-          for (const p of gameState.players) {
-            content.test.assertions.push(`${playerNameBySlot[p.slot]} has ${p.points} point${p.points !== 1 ? "s" : ""}.`)
+            for (const p of gameState.players) {
+              content.test.assertions.push(`${playerNameBySlot[p.slot]} has ${p.points} point${p.points !== 1 ? 's' : ''}.`)
               if (p.tokens.KING) {
                 content.test.assertions.push(`${playerNameBySlot[p.slot]} has KING token with size ${p.tokens.KING.size}.`)
               }
               if (p.tokens.ROBBER) {
                 content.test.assertions.push(`${playerNameBySlot[p.slot]} has ROBBER token with size ${p.tokens.ROBBER.size}.`)
               }
-	  	      if (p.tokens.GOLD) {
-			    content.test.assertions.push(`${playerNameBySlot[p.slot]} has GOLD token with count ${p.tokens.GOLD.count}.`)
-			  }
-		      if (p.tokens.TUNNEL_A || p.tokens.TUNNEL_B || p.tokens.TUNNEL_C) {
-		        content.test.assertions.push(`${playerNameBySlot[p.slot]} has TUNNEL_A token with count ${p.tokens.TUNNEL_A?.count ?? 0}.`)
-			    content.test.assertions.push(`${playerNameBySlot[p.slot]} has TUNNEL_B token with count ${p.tokens.TUNNEL_B?.count ?? 0}.`)
-			    content.test.assertions.push(`${playerNameBySlot[p.slot]} has TUNNEL_C token with count ${p.tokens.TUNNEL_C?.count ?? 0}.`)
-			  }
+              if (p.tokens.GOLD) {
+                content.test.assertions.push(`${playerNameBySlot[p.slot]} has GOLD token with count ${p.tokens.GOLD.count}.`)
+              }
+              if (p.tokens.TUNNEL_A || p.tokens.TUNNEL_B || p.tokens.TUNNEL_C) {
+                content.test.assertions.push(`${playerNameBySlot[p.slot]} has TUNNEL_A token with count ${p.tokens.TUNNEL_A?.count ?? 0}.`)
+                content.test.assertions.push(`${playerNameBySlot[p.slot]} has TUNNEL_B token with count ${p.tokens.TUNNEL_B?.count ?? 0}.`)
+                content.test.assertions.push(`${playerNameBySlot[p.slot]} has TUNNEL_C token with count ${p.tokens.TUNNEL_C?.count ?? 0}.`)
+              }
               // Tower: the prisoners this player holds (shown in their aside panel)
               if (Array.isArray(p.captured)) {
                 content.test.assertions.push(`${playerNameBySlot[p.slot]} holds prisoners: ${describePrisoners(p.captured)}`)
               }
-          }
-          const gamePhase = gameState.phase
-          content.test.assertions.push(`Phase is ${gamePhase}`)
-          // moves the engine refused are part of the scenario: record them, so the strict Test
-          // Runner expects exactly these refusals on a replay
-          for (const r of (gameState.rejected || [])) {
-            content.test.assertions.push(`Rejected: ${rejectionText(r)}`)
-          }
-          // the game is over → nobody is on turn any more (the engine's leftover turnPlayer is
-          // meaningless), so no turn-player assertion
-          const gameOver = gamePhase === 'GameOverPhase'
-          if (!gameOver && gameState.turnPlayer != null && content.players[gameState.turnPlayer]) {
-            content.test.assertions.push(`Turn player is ${content.players[gameState.turnPlayer].name}`)
-          }
-          if (!!gameState.action && gameState.action.player != null && content.players[gameState.action.player]) {
-            content.test.assertions.push(`Active player is ${content.players[gameState.action.player].name}`)
-          }
-          if (gameState.action) {
-            content.test.assertions.push(`Player ${gameState.action.canPass ? 'can' : 'can\'t'} pass`)
-            // One exhaustive assertion for everything on offer, so a replay also fails when an
-            // action is present that should NOT be (see AvailableActionsAssert). The per-action
-            // `... options:` lines below stay — they check WHERE each one may be used.
-            content.test.assertions.push(`Available actions: ${gameState.action.items.map(describeActionItem).join('; ') || 'none'}`)
-            // Tower: may the player on action buy a captured follower back (the aside's ransom
-            // click)? Only written when they have a follower in someone's prison.
-            const actionPlayer = gameState.action.player
-            if (actionPlayer != null && content.players[actionPlayer] && capturedOf(gameState, actionPlayer).length) {
-              const status = ransomStatusOf(gameState, actionPlayer)
-              const name = content.players[actionPlayer].name
-              content.test.assertions.push(status === 'can' ? `Ransom: ${name} can pay` : `Ransom: ${name} cannot pay (${status})`)
             }
-            for (const i of gameState.action.items) {
-              let options = []
-              switch(i.type) {
+            const gamePhase = gameState.phase
+            content.test.assertions.push(`Phase is ${gamePhase}`)
+            // moves the engine refused are part of the scenario: record them, so the strict Test
+            // Runner expects exactly these refusals on a replay
+            for (const r of (gameState.rejected || [])) {
+              content.test.assertions.push(`Rejected: ${rejectionText(r)}`)
+            }
+            // the game is over → nobody is on turn any more (the engine's leftover turnPlayer is
+            // meaningless), so no turn-player assertion
+            const gameOver = gamePhase === 'GameOverPhase'
+            if (!gameOver && gameState.turnPlayer != null && content.players[gameState.turnPlayer]) {
+              content.test.assertions.push(`Turn player is ${content.players[gameState.turnPlayer].name}`)
+            }
+            if (!!gameState.action && gameState.action.player != null && content.players[gameState.action.player]) {
+              content.test.assertions.push(`Active player is ${content.players[gameState.action.player].name}`)
+            }
+            if (gameState.action) {
+              content.test.assertions.push(`Player ${gameState.action.canPass ? 'can' : 'can\'t'} pass`)
+              // One exhaustive assertion for everything on offer, so a replay also fails when an
+              // action is present that should NOT be (see AvailableActionsAssert). The per-action
+              // `... options:` lines below stay — they check WHERE each one may be used.
+              content.test.assertions.push(`Available actions: ${gameState.action.items.map(describeActionItem).join('; ') || 'none'}`)
+              // Tower: may the player on action buy a captured follower back (the aside's ransom
+              // click)? Only written when they have a follower in someone's prison.
+              const actionPlayer = gameState.action.player
+              if (actionPlayer != null && content.players[actionPlayer] && capturedOf(gameState, actionPlayer).length) {
+                const status = ransomStatusOf(gameState, actionPlayer)
+                const name = content.players[actionPlayer].name
+                content.test.assertions.push(status === 'can' ? `Ransom: ${name} can pay` : `Ransom: ${name} cannot pay (${status})`)
+              }
+              for (const i of gameState.action.items) {
+                const options = []
+                switch (i.type) {
                 case 'MoveFairyNextTo':
                   // Fairy / Black Fairy: which meeples it may go next to (followers only)
                   content.test.assertions.push(`MoveFairyNextTo ${i.figureId} options: ${describeMeeplePointers(i.options) || 'none'}`)
-                  break;
+                  break
                 case 'SelectPrisonerToExchange':
                   content.test.assertions.push(`SelectPrisonerToExchange options: ${(i.options || []).map(o => `{${o.id},${o.type}}`).join('; ')}`)
-                  break;
-				case 'BazaarSelectTile':
-				  content.test.assertions.push(`Bazaar noAuction: ${i.noAuction}`)
-				  break;
+                  break
+                case 'BazaarSelectTile':
+                  content.test.assertions.push(`Bazaar noAuction: ${i.noAuction}`)
+                  break
                 case 'CaptureFollower':
-          	  	  for (const o of i.options) {
-          	        options.push(['{',[o.meepleId,o.featurePointer.feature,o.featurePointer.location,['[',o.featurePointer.position.join(','),']'].join('')].join(','),'}'].join(''))
-          	  	  }
-		          content.test.assertions.push(`CaptureFollower options: ${options.join('; ')}`)
-                  break;
-          	  	case 'Ferries':
-          	  	  for (const o of i.options) {
-          	        options.push(['{',[o.feature,o.location,['[',o.position.join(','),']'].join('')].join(','),'}'].join(''))
-          	  	  }
-		          content.test.assertions.push(`Ferries options: ${options.join('; ')}`)
-          	  	  break;
-          	  	case 'Meeple':
                   for (const o of i.options) {
-          	        options.push(['{',[o.feature,o.location,['[',o.position.join(','),']'].join('')].join(','),'}'].join(''))
-          	  	  }
-		          content.test.assertions.push(`Meeple ${i.meeple} options: ${options.join('; ')}`)
-          	  	  break;
-				case 'ReturnMeeple':
-				  for (const o of i.options) {
-					options.push(['{',[o.meepleId,o.featurePointer.feature,o.featurePointer.location,['[',o.featurePointer.position.join(','),']'].join('')].join(','),'}'].join(''))
-			      }
-				  content.test.assertions.push(`ReturnMeeple ${i.source} options: ${options.join('; ')}`)
-			      break;
+                    options.push(['{', [o.meepleId, o.featurePointer.feature, o.featurePointer.location, ['[', o.featurePointer.position.join(','), ']'].join('')].join(','), '}'].join(''))
+                  }
+                  content.test.assertions.push(`CaptureFollower options: ${options.join('; ')}`)
+                  break
+                case 'Ferries':
+                  for (const o of i.options) {
+                    options.push(['{', [o.feature, o.location, ['[', o.position.join(','), ']'].join('')].join(','), '}'].join(''))
+                  }
+                  content.test.assertions.push(`Ferries options: ${options.join('; ')}`)
+                  break
+                case 'Meeple':
+                  for (const o of i.options) {
+                    options.push(['{', [o.feature, o.location, ['[', o.position.join(','), ']'].join('')].join(','), '}'].join(''))
+                  }
+                  content.test.assertions.push(`Meeple ${i.meeple} options: ${options.join('; ')}`)
+                  break
+                case 'ReturnMeeple':
+                  for (const o of i.options) {
+                    options.push(['{', [o.meepleId, o.featurePointer.feature, o.featurePointer.location, ['[', o.featurePointer.position.join(','), ']'].join('')].join(','), '}'].join(''))
+                  }
+                  content.test.assertions.push(`ReturnMeeple ${i.source} options: ${options.join('; ')}`)
+                  break
                 case 'TilePlacement':
-          	      for (const o of i.options) {
-          	        options.push(`[${o.position.join(',')}] - [${o.rotations.join(',')}]`)
-          	  	  }
-		          content.test.assertions.push(`TilePlacement ${i.tileId} options: ${options.join('; ')}`)
-          	  	  break;
-                case 'TowerPiece':
-          	      for (const o of i.options) {
-          	        options.push(`[${o.join(',')}]`)
-          	  	  }
-		          content.test.assertions.push(`Tower piece ${i.token} options: ${options.join('; ')}`)
-          	  	  break;
-          	  	case 'Tunnel':
                   for (const o of i.options) {
-          	        options.push(['{',[o.feature,o.location,['[',o.position.join(','),']'].join('')].join(','),'}'].join(''))
-          	  	  }
-		          content.test.assertions.push(`Tunnel token ${i.token} options: ${options.join('; ')}`)
-          	  	  break;
-          	  }
-          	}
-          }
-          content.test.assertions.push(`Undo ${gameState.undo.allowed ? 'is' : 'is not'} allowed`)
-          content.gameId = '1'
-          fs.writeFile(filePath, JSON.stringify(content, null, 2), err => {
-            if (err) {
-              reject(err)
-            } else {
-              resolve(filePath)
+                    options.push(`[${o.position.join(',')}] - [${o.rotations.join(',')}]`)
+                  }
+                  content.test.assertions.push(`TilePlacement ${i.tileId} options: ${options.join('; ')}`)
+                  break
+                case 'TowerPiece':
+                  for (const o of i.options) {
+                    options.push(`[${o.join(',')}]`)
+                  }
+                  content.test.assertions.push(`Tower piece ${i.token} options: ${options.join('; ')}`)
+                  break
+                case 'Tunnel':
+                  for (const o of i.options) {
+                    options.push(['{', [o.feature, o.location, ['[', o.position.join(','), ']'].join('')].join(','), '}'].join(''))
+                  }
+                  content.test.assertions.push(`Tunnel token ${i.token} options: ${options.join('; ')}`)
+                  break
+                }
+              }
             }
-          })
+            content.test.assertions.push(`Undo ${gameState.undo.allowed ? 'is' : 'is not'} allowed`)
+            content.gameId = '1'
+            fs.writeFile(filePath, JSON.stringify(content, null, 2), err => {
+              if (err) {
+                reject(err)
+              } else {
+                resolve(filePath)
+              }
+            })
           } catch (err) {
             // surface the failure instead of dying silently — the file was NOT written
             commit('errorMessage', {
@@ -1127,12 +1127,12 @@ export const actions = {
           reject(err)
         }
         if (compare(sg.appVersion, SAVED_GAME_COMPATIBILITY, '<')) {
-          const msg = $nuxt.$t('file.save-created-prior-version-is-not-supported', { version: SAVED_GAME_COMPATIBILITY})
-		  commit('errorMessage', { title: $nuxt.$t('file.load-error'), content: msg }, { root: true })
+          const msg = $nuxt.$t('file.save-created-prior-version-is-not-supported', { version: SAVED_GAME_COMPATIBILITY })
+          commit('errorMessage', { title: $nuxt.$t('file.load-error'), content: msg }, { root: true })
           reject(msg)
           return
         }
-        
+
         // Loading a saved game into a live online game is not allowed (server-authoritative), but
         // the Test Runner replays scenarios locally — don't block it there.
         if (rootState.networking.connectionType === 'online' && !rootState.runningTests && !forceLocal) {
@@ -1246,7 +1246,7 @@ export const actions = {
         dispatch('game/start', null, { root: true })
       }
       Vue.nextTick(() => {
-//        dispatch('settings/addRecentSave', { file: filePath, setup: sg.setup }, { root: true })
+        //        dispatch('settings/addRecentSave', { file: filePath, setup: sg.setup }, { root: true })
       })
       resolve(sg)
 
@@ -1398,7 +1398,7 @@ export const actions = {
   async chat ({ state }, payload) {
     const { $connection } = this._vm
     payload.gameId = state.id
-    $connection.send({ type: 'GAME_CHAT', payload: payload })
+    $connection.send({ type: 'GAME_CHAT', payload })
   },
 
   async handleStartMessage ({ state, commit, dispatch, rootState }, message) {
@@ -1446,122 +1446,122 @@ export const actions = {
     //   await engine.write(`%compat ${state.originAppVersion}`)
     // }
 
-    for (const xml of this._vm.$tiles.xmls) {
-      await engine.write(`%load ${xml}`)
-    }
+      for (const xml of this._vm.$tiles.xmls) {
+        await engine.write(`%load ${xml}`)
+      }
 
-    if (state.gameMessages?.length) {
-      await engine.enableBulkMode()
-    }
+      if (state.gameMessages?.length) {
+        await engine.enableBulkMode()
+      }
 
-    let annotations = {}
-    if (Object.keys(state.gameAnnotations).length) {
-      const { drawOrder, endTurn } = state.gameAnnotations
-      if (drawOrder || endTurn) {
-        const params = {
-          drawOrder: drawOrder || []
-        }
-        if (endTurn) {
-          params.drawLimit = endTurn
-        }
-        annotations = {
-          tilePack: {
-            className: 'com.jcloisterzone.debug.ForcedDrawTilePack',
-            params
+      let annotations = {}
+      if (Object.keys(state.gameAnnotations).length) {
+        const { drawOrder, endTurn } = state.gameAnnotations
+        if (drawOrder || endTurn) {
+          const params = {
+            drawOrder: drawOrder || []
+          }
+          if (endTurn) {
+            params.drawLimit = endTurn
+          }
+          annotations = {
+            tilePack: {
+              className: 'com.jcloisterzone.debug.ForcedDrawTilePack',
+              params
+            }
           }
         }
       }
-    }
 
-    // // uncomment for online server game finish debugging
-    // annotations.tilePack = {
-    //   className: 'com.jcloisterzone.debug.ForcedDrawTilePack',
-    //   params: { drawLimit: 3 }
-    // }
+      // // uncomment for online server game finish debugging
+      // annotations.tilePack = {
+      //   className: 'com.jcloisterzone.debug.ForcedDrawTilePack',
+      //   params: { drawLimit: 3 }
+      // }
 
-    // engine reads per-tile count overrides from `tiles` (GameSetupMessage.tiles). The per-set
-    // breakdown (tileOverridesBySet) is a client-only detail — strip it from the engine payload.
-    const { tileOverrides, tileOverridesBySet, startConfig, ...fullSetup } = $tiles.getFullSetup(state.setup)
-    const setupMessage = {
-      type: 'GAME_SETUP',
-      payload: {
-        ...fullSetup,
-        ...(tileOverrides && Object.keys(tileOverrides).length ? { tiles: tileOverrides } : {}),
-        gameId: state.id,
-        players: players.length,
-        // each player's slot (= colour), in turn order: Kingdoms gives everyone the Kingdom Palace
-        // tile of their colour
-        playerSlots: players.map(p => p.slot),
-        initialRandom: state.initialRandom,
-        gameAnnotations: annotations,
-        // a new game: the engine turns the starting configuration by a random quarter turn
-        // (never a Count of Carcassonne one) and answers with the turned start (startRotation).
-        // A game with moves, or whose setup already holds the turned start, plays the start
-        // exactly as the setup has it (old saves included).
-        // Test scenarios keep their start as written (their assertions name positions).
-        randomStartRotation: !state.gameMessages?.length && !state.setup.startRotated &&
+      // engine reads per-tile count overrides from `tiles` (GameSetupMessage.tiles). The per-set
+      // breakdown (tileOverridesBySet) is a client-only detail — strip it from the engine payload.
+      const { tileOverrides, tileOverridesBySet, startConfig, ...fullSetup } = $tiles.getFullSetup(state.setup)
+      const setupMessage = {
+        type: 'GAME_SETUP',
+        payload: {
+          ...fullSetup,
+          ...(tileOverrides && Object.keys(tileOverrides).length ? { tiles: tileOverrides } : {}),
+          gameId: state.id,
+          players: players.length,
+          // each player's slot (= colour), in turn order: Kingdoms gives everyone the Kingdom Palace
+          // tile of their colour
+          playerSlots: players.map(p => p.slot),
+          initialRandom: state.initialRandom,
+          gameAnnotations: annotations,
+          // a new game: the engine turns the starting configuration by a random quarter turn
+          // (never a Count of Carcassonne one) and answers with the turned start (startRotation).
+          // A game with moves, or whose setup already holds the turned start, plays the start
+          // exactly as the setup has it (old saves included).
+          // Test scenarios keep their start as written (their assertions name positions).
+          randomStartRotation: !state.gameMessages?.length && !state.setup.startRotated &&
           !state.testScenario && !rootState.runningTests
+        }
       }
-    }
 
-    if (message.id) {
-      commit('lastMessageId', message.id)
-    }
+      if (message.id) {
+        commit('lastMessageId', message.id)
+      }
 
-    if (state.gameMessages?.length) {
-      const { clocks, timedOut, timedOutSec, timeOuts } = computeClock(players.length, state.gameMessages, activeTimer(state.setup))
-      commit('resetClock', clocks)
-      commit('timedOut', timedOut === null ? null : { player: timedOut, sec: timedOutSec, timeOuts })
-      await engine.writeMessage(setupMessage)
-      for (const msg of state.gameMessages) {
-        await engine.writeMessage(msg)
+      if (state.gameMessages?.length) {
+        const { clocks, timedOut, timedOutSec, timeOuts } = computeClock(players.length, state.gameMessages, activeTimer(state.setup))
+        commit('resetClock', clocks)
+        commit('timedOut', timedOut === null ? null : { player: timedOut, sec: timedOutSec, timeOuts })
+        await engine.writeMessage(setupMessage)
+        for (const msg of state.gameMessages) {
+          await engine.writeMessage(msg)
+        }
+        const lastMessage = state.gameMessages[state.gameMessages.length - 1]
+        // TODO shift local
+        commit('updateClock', { player: null, clock: lastMessage.clock, shiftLocal: lastMessage.clock - message.clock })
+        // bounded like the fresh start below: an engine that never answers must not leave the app
+        // sitting on its take-slot page (a long replay still finishes well within it)
+        const { response, hash } = await Promise.race([
+          engine.disableBulkMode(),
+          new Promise((resolve, reject) => setTimeout(() => reject(new Error('Engine did not respond (is it running?)')), 120000))
+        ])
+        // the engine could not set the game up (or refused the replay): no game to show
+        if (response.type === 'ERROR') {
+          throw new Error(errorText(response.payload, $nuxt))
+        }
+        await dispatch('applyEngineResponse', { response, hash, message: lastMessage, allowAutoCommit: false })
+      } else {
+        commit('updateClock', { player: null, clock: 0 })
+        // Init gameMessages BEFORE applyEngineResponse: a degenerate setup (e.g. only the
+        // "start" tile set) can already be game-over, and applyEngineResponse then dispatches
+        // GAME_FINISHED -> apply(), which reads state.gameMessages.length. If it were still
+        // null the renderer would throw and the game window would close immediately.
+        commit('gameMessages', [])
+        // Bound the initial setup response: a misconfigured engine that accepts the connection but
+        // never replies would otherwise hang "Create" forever. The engine responds in well under a
+        // second normally, so a generous timeout only trips on a genuinely stuck engine.
+        const { response, hash } = await Promise.race([
+          engine.writeMessage(setupMessage),
+          new Promise((resolve, reject) => setTimeout(() => reject(new Error('Engine did not respond (is it running?)')), 30000))
+        ])
+        // the engine could not set the game up (e.g. a draw order naming a tile not in the pack)
+        if (response.type === 'ERROR') {
+          throw new Error(errorText(response.payload, $nuxt))
+        }
+        if (response.startRotation) {
+          await dispatch('keepRotatedStart', response.startRotation)
+        }
+        // Royal Privileges: a new game in play deals its tokens onto the scoring board (not awaited:
+        // the game goes on while they fly; test runs show none)
+        const startPiles = response.tokens?.ROYAL_PRIVILEGE_PILES
+        if (startPiles && !state.testScenario && !rootState.runningTests) {
+          flyStartDeal(startPiles, { sound: !!rootState.settings.beep })
+        }
+        await dispatch('applyEngineResponse', { response, hash, message: null, allowAutoCommit: false })
       }
-      const lastMessage = state.gameMessages[state.gameMessages.length - 1]
-      // TODO shift local
-      commit('updateClock', { player: null, clock: lastMessage.clock, shiftLocal: lastMessage.clock - message.clock })
-      // bounded like the fresh start below: an engine that never answers must not leave the app
-      // sitting on its take-slot page (a long replay still finishes well within it)
-      const { response, hash } = await Promise.race([
-        engine.disableBulkMode(),
-        new Promise((resolve, reject) => setTimeout(() => reject(new Error('Engine did not respond (is it running?)')), 120000))
-      ])
-      // the engine could not set the game up (or refused the replay): no game to show
-      if (response.type === 'ERROR') {
-        throw new Error(errorText(response.payload, $nuxt))
+      if (state.gameMessages === null) {
+        commit('gameMessages', [])
       }
-      await dispatch('applyEngineResponse', { response, hash, message: lastMessage, allowAutoCommit: false })
-    } else {
-      commit('updateClock', { player: null, clock: 0 })
-      // Init gameMessages BEFORE applyEngineResponse: a degenerate setup (e.g. only the
-      // "start" tile set) can already be game-over, and applyEngineResponse then dispatches
-      // GAME_FINISHED -> apply(), which reads state.gameMessages.length. If it were still
-      // null the renderer would throw and the game window would close immediately.
-      commit('gameMessages', [])
-      // Bound the initial setup response: a misconfigured engine that accepts the connection but
-      // never replies would otherwise hang "Create" forever. The engine responds in well under a
-      // second normally, so a generous timeout only trips on a genuinely stuck engine.
-      const { response, hash } = await Promise.race([
-        engine.writeMessage(setupMessage),
-        new Promise((resolve, reject) => setTimeout(() => reject(new Error('Engine did not respond (is it running?)')), 30000))
-      ])
-      // the engine could not set the game up (e.g. a draw order naming a tile not in the pack)
-      if (response.type === 'ERROR') {
-        throw new Error(errorText(response.payload, $nuxt))
-      }
-      if (response.startRotation) {
-        await dispatch('keepRotatedStart', response.startRotation)
-      }
-      // Royal Privileges: a new game in play deals its tokens onto the scoring board (not awaited:
-      // the game goes on while they fly; test runs show none)
-      const startPiles = response.tokens?.ROYAL_PRIVILEGE_PILES
-      if (startPiles && !state.testScenario && !rootState.runningTests) {
-        flyStartDeal(startPiles, { sound: !!rootState.settings.beep })
-      }
-      await dispatch('applyEngineResponse', { response, hash, message: null, allowAutoCommit: false })
-    }
-    if (state.gameMessages === null) {
-      commit('gameMessages', [])
-    }
     } catch (err) {
       // Engine unreachable / crashed during setup (e.g. a remote engine whose port isn't
       // listening). Surface it, unlock the UI and tear the engine down instead of hanging
@@ -1599,9 +1599,9 @@ export const actions = {
 
     commit('lockUi', false)
     const aiPlayer = state.players[state.action?.player]?.ai && rootState.networking.sessionId === state.players[state.action?.player]?.sessionId
-    
+
     if (aiPlayer) {
-          await dispatch('aiEngineRequest', { })
+      await dispatch('aiEngineRequest', { })
     }
   },
 
@@ -1636,12 +1636,12 @@ export const actions = {
   },
 
   async handleEngineMessage ({ state, commit, dispatch, rootState }, message) {
-	if (message.type === 'ERROR') {
-	    commit('errorMessage', {
-	      title: $nuxt.$t('errors.invalid-action-title'),
-	      content: errorText(message.payload, $nuxt)
-	    }, { root: true })
-	    return
+    if (message.type === 'ERROR') {
+      commit('errorMessage', {
+        title: $nuxt.$t('errors.invalid-action-title'),
+        content: errorText(message.payload, $nuxt)
+      }, { root: true })
+      return
     }
     // An AI move request is never a game message. The AI seat's owner asks its own engine
     // (aiEngineRequest) and sends only the move it gets back; a request relayed by a server (from

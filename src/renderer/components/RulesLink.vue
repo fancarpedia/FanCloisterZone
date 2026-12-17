@@ -53,16 +53,16 @@ export default {
       }
       return 'pink lighten-1'
     },
-    
+
     url () {
       if (this.href.startsWith('https://wikicarpedia.com/index.php/') && !this.href.startsWith('https://wikicarpedia.com/index.php/Special:MyLanguage/')) {
-        return this.href.replace('https://wikicarpedia.com/index.php/','https://wikicarpedia.com/index.php/Special:MyLanguage/')
+        return this.href.replace('https://wikicarpedia.com/index.php/', 'https://wikicarpedia.com/index.php/Special:MyLanguage/')
       } else if (this.href.startsWith('https://wikicarpedia.com/car/') && !this.href.startsWith('https://wikicarpedia.com/car/Special:MyLanguage/')) {
-        return this.href.replace('https://wikicarpedia.com/car/','https://wikicarpedia.com/car/Special:MyLanguage/')
+        return this.href.replace('https://wikicarpedia.com/car/', 'https://wikicarpedia.com/car/Special:MyLanguage/')
       }
       return this.href
     },
-    
+
     titlekey () {
       if (this.title == 'Rules') {
         return 'menu.rules'

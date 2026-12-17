@@ -18,7 +18,7 @@ export class Rule {
       this.ai = options.ai
     } else {
       this.ai = false
-    }    
+    }
     this.options = options
   }
 
@@ -192,7 +192,7 @@ export const HILL_TIEBREAKER = Rule.HILL_TIEBREAKER = new Rule('hill-tiebreaker'
 export const VINEYARDS_FOR_GARDEN = Rule.VINEYARDS_FOR_GARDEN = new Rule('vineyards-for-garden', GAMEPLAY,
   'Apply vineyards bonus during scoring of completed garden.',
   [
-  	[GameElement.VINEYARD,GameElement.GARDEN],
+    [GameElement.VINEYARD, GameElement.GARDEN]
   ],
   Boolean,
   {

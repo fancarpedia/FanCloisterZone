@@ -4,7 +4,6 @@
       v-for="{ position, reachPolygon, diagonalPath } in towers"
       :key="positionAsKey(position)"
     >
-    
       <circle
         :transform="transformPoint({ position, feature: 'Tower', location: 'I' })"
         :cx="0" cy="0" :r="BASE_SIZE * 0.38"
@@ -83,49 +82,48 @@ export default {
       }
     }),
 
-	towers () {
-	  return this.options.map(position => {
-	    const h = this.heights[position[0] + ',' + position[1]] + 1
-	    const o = BASE_SIZE * 0.02
-	    const reachPolygon = `-${o},-${o} -${o},${-o - h * BASE_SIZE} ${BASE_SIZE + o},${-o - h * BASE_SIZE} ${BASE_SIZE + o},-${o} ${o + (h + 1) * BASE_SIZE},-${o} ${o + (h + 1) * BASE_SIZE},${BASE_SIZE + o}, ${BASE_SIZE + o},${BASE_SIZE + o} ${BASE_SIZE + o},${o + (h + 1) * BASE_SIZE} -${o},${o + (h + 1) * BASE_SIZE} -${o},${BASE_SIZE + o} ${-o - h * BASE_SIZE},${BASE_SIZE + o} ${-o - h * BASE_SIZE},-${o}`
-	    
-	    function squarePath(x, y) {
-	      const px = (x - position[0]) * BASE_SIZE  // offset relative to position
-	      const py = (y - position[1]) * BASE_SIZE  // offset relative to position
-	  
-	      return `
-	          M ${px} ${py}
-	          L ${px + BASE_SIZE} ${py}
-	          L ${px + BASE_SIZE} ${py + BASE_SIZE}
-	          L ${px} ${py + BASE_SIZE}
-	          Z
-	      `
-	    }
-	    
-	    const paths = []
-	    // include original position
-	    paths.push(squarePath(position[0], position[1]))
-	    
-	    // diagonal squares
-	    for (let i = 1; i <= h; i++) {
-	      paths.push(
-	          squarePath(position[0] + i, position[1] + i),
-	          squarePath(position[0] + i, position[1] - i),
-	          squarePath(position[0] - i, position[1] + i),
-	          squarePath(position[0] - i, position[1] - i)
-	      )
-	    }
-	    
-	    const diagonalPath = paths.join(' ')
-	    return {
-	      position,
-	      reachPolygon,
-	      diagonalPath
-	    }
-	  })
-	}
-  },
+    towers () {
+      return this.options.map(position => {
+        const h = this.heights[position[0] + ',' + position[1]] + 1
+        const o = BASE_SIZE * 0.02
+        const reachPolygon = `-${o},-${o} -${o},${-o - h * BASE_SIZE} ${BASE_SIZE + o},${-o - h * BASE_SIZE} ${BASE_SIZE + o},-${o} ${o + (h + 1) * BASE_SIZE},-${o} ${o + (h + 1) * BASE_SIZE},${BASE_SIZE + o}, ${BASE_SIZE + o},${BASE_SIZE + o} ${BASE_SIZE + o},${o + (h + 1) * BASE_SIZE} -${o},${o + (h + 1) * BASE_SIZE} -${o},${BASE_SIZE + o} ${-o - h * BASE_SIZE},${BASE_SIZE + o} ${-o - h * BASE_SIZE},-${o}`
 
+        function squarePath (x, y) {
+          const px = (x - position[0]) * BASE_SIZE // offset relative to position
+          const py = (y - position[1]) * BASE_SIZE // offset relative to position
+
+          return `
+            M ${px} ${py}
+            L ${px + BASE_SIZE} ${py}
+            L ${px + BASE_SIZE} ${py + BASE_SIZE}
+            L ${px} ${py + BASE_SIZE}
+            Z
+        `
+        }
+
+        const paths = []
+        // include original position
+        paths.push(squarePath(position[0], position[1]))
+
+        // diagonal squares
+        for (let i = 1; i <= h; i++) {
+          paths.push(
+            squarePath(position[0] + i, position[1] + i),
+            squarePath(position[0] + i, position[1] - i),
+            squarePath(position[0] - i, position[1] + i),
+            squarePath(position[0] - i, position[1] - i)
+          )
+        }
+
+        const diagonalPath = paths.join(' ')
+        return {
+          position,
+          reachPolygon,
+          diagonalPath
+        }
+      })
+    }
+  },
 
   methods: {
     onMouseOver (pos) {

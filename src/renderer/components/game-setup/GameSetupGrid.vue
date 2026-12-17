@@ -11,7 +11,7 @@
         v-if="showPackSize"
         :class="{ clickable: tilePackDialog }"
         :size="packSize"
-        :setupPhase="true"
+        :setup-phase="true"
         @click.native="tilePackDialog && (tilePackOpen = true)"
       />
       <!-- the page's actions after the tile count (game-setup: warnings, AI badge, Next / Create) -->

@@ -12,14 +12,14 @@ export default {
 
   computed: {
     minutes () {
-      return parseInt(this.value / 60);
+      return parseInt(this.value / 60)
     },
 
     seconds () {
       const s = this.value % 60
       return `${s < 10 ? '0' : ''}${s}`
     }
-  },
+  }
 }
 </script>
 

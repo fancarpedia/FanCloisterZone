@@ -40,7 +40,7 @@
             v-else-if="emphasis.type === 'meeple'"
             :x="0" :y="0" :r="BASE_SIZE / 2"
             :transform="emphasis.barn || emphasis.obelisk ? transformPosition(emphasis.position) : transformPoint(emphasis)"
-           />
+          />
           <g v-else-if="emphasis.type === 'feature'">
             <g
               v-for="(feature, idx) in featurePlaces"
@@ -201,7 +201,8 @@
     <g v-if="involvedPlaces.length" :transform="globalTransform" class="involved-shapes">
       <defs>
         <mask id="involved-outline-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
-              x="-1000000" y="-1000000" width="2000000" height="2000000">
+              x="-1000000" y="-1000000" width="2000000" height="2000000"
+        >
           <rect x="-1000000" y="-1000000" width="2000000" height="2000000" fill="white" />
           <g
             v-for="(feature, idx) in involvedPlaces"
@@ -260,7 +261,8 @@
     <g v-if="tunnelRoadShapes.then.length" :transform="globalTransform">
       <defs>
         <mask id="past-outline-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
-              x="-1000000" y="-1000000" width="2000000" height="2000000">
+              x="-1000000" y="-1000000" width="2000000" height="2000000"
+        >
           <rect x="-1000000" y="-1000000" width="2000000" height="2000000" fill="white" />
           <g
             v-for="(r, idx) in tunnelRoadShapes.then"
@@ -770,7 +772,7 @@ export default {
         .filter(t => t && t.position && t.location)
       if (!tunnelEnds.length) return out
       for (const place of this.emphasis.places || []) {
-        if (place.feature !== 'Road'|| !place.tile || !place.location) continue
+        if (place.feature !== 'Road' || !place.tile || !place.location) continue
         const [x, y] = place.tile.position
         for (const t of tunnelEnds) {
           if (t.position[0] !== x || t.position[1] !== y) continue

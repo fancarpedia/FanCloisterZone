@@ -1,6 +1,5 @@
 <template>
   <div>
-
     <v-alert
       v-if="gameOpen"
       type="warning"
@@ -43,8 +42,8 @@
             :key="addon.id + '-' + reloadCount"
             :addon="addon"
             :disabled="true"
-            :showArtwork="false"
-            :fullDescription="true"
+            :show-artwork="false"
+            :full-description="true"
           />
         </v-card-text>
         <v-card-actions>
@@ -66,17 +65,18 @@
     <h4>{{ $t('settings.add-ons.available-new-add-ons') }}</h4>
     <div
       v-for="addon in sortedAvailableAddons"
+      :key="addon.id"
       class="available-addon"
       @click="installAddon(addon)"
     >
       <div class="addon-install" @click.stop="installAddon(addon)">
-         <i v-if="addon.installing" class="fas fa-spinner fa-spin"></i>
-         <i v-else-if="addon.installed" class="fas fa-check" style="color:green;"></i>
-         <i v-else class="fas fa-download"></i>
-       </div>
+        <i v-if="addon.installing" class="fas fa-spinner fa-spin" />
+        <i v-else-if="addon.installed" class="fas fa-check" style="color:green;" />
+        <i v-else class="fas fa-download" />
+      </div>
       <div class="addon-row">
         <div class="addon-svg">
-          <img :src="addon.svgUrl" alt="" />
+          <img :src="addon.svgUrl" alt="">
         </div>
         <div class="addon-info">
           <div class="addon-title">
@@ -92,27 +92,27 @@
     <div v-if="!availableAddons">
       {{ $t('settings.add-ons.not-available-new-add-ons') }}
     </div>
-    
-	<i18n path="settings.add-ons.look-at-link-for-add-ons" tag="p" class="info-box">
-	  <template #link>
-	    <a href="https://www.carcassonneforum.cz/thread-4160.html" @click.prevent="openLink">Carcassonne CZ</a><!-- /* Fan Edition */ -->,
 
-	    <a href="https://www.carcassonnecentral.com/community/index.php?action=downloads;cat=30" @click.prevent="openLink">Carcassonne Central Forum</a><!-- /* Fan Edition */ -->
-	  </template>
+    <i18n path="settings.add-ons.look-at-link-for-add-ons" tag="p" class="info-box">
+      <template #link>
+        <a href="https://www.carcassonneforum.cz/thread-4160.html" @click.prevent="openLink">Carcassonne CZ</a><!-- /* Fan Edition */ -->,
+
+        <a href="https://www.carcassonnecentral.com/community/index.php?action=downloads;cat=30" @click.prevent="openLink">Carcassonne Central Forum</a><!-- /* Fan Edition */ -->
+      </template>
     </i18n>
-    
+
     <h4>{{ $t('settings.add-ons.installed-add-ons') }}</h4>
 
     <div v-if="getAddons().length === 0" class="no-add-ons-message">
       {{ $t('settings.add-ons.no-add-ons-installed') }}
     </div>
-    
+
     <AddonBox
       v-for="addon in getAddons()"
       :key="addon.id"
       :addon="addon"
       :disabled="gameOpen"
-      :showArtwork="false"
+      :show-artwork="false"
       @uninstall="uninstall(addon)"
     />
   </div>
@@ -160,8 +160,8 @@ export default {
         this.$addons.addons.find(a => a.id === installed.id) || installed)
     },
 
-    availableAddons() {
-      return this.availableAddonsList.length>0
+    availableAddons () {
+      return this.availableAddonsList.length > 0
     },
 
     // by the (translated) name shown, naturally in the current language
@@ -178,6 +178,14 @@ export default {
       // hide default
       return this.$addons.addons.filter(addon => !addon.hidden)
     }
+  },
+
+  mounted () {
+    this.$addons.on('change', async () => {
+      await this.loadAvailableAddons()
+    })
+
+    this.loadAvailableAddons()
   },
 
   methods: {
@@ -218,7 +226,7 @@ export default {
       this.install(filePaths)
     },
 
-    async installAddon(addon) {
+    async installAddon (addon) {
       if (addon.installing || addon.installed) return
       addon.installing = true
       try {
@@ -274,7 +282,7 @@ export default {
       const list = this.$addons.addons.filter(addon => (!addon.hidden && addon.id != 'classic'))
       return sortByName(list, a => addonTitle(this, a), this.$i18n.locale)
     },
-    
+
     async loadAvailableAddons () {
       const installed = this.$addons.addons.map(a => a.id)
       const downloadable = await this.$addons.getDownloadable()
@@ -296,14 +304,6 @@ export default {
           })
       }
     }
-  },
-  
-  mounted() {
-    this.$addons.on('change', async () => {
-      await this.loadAvailableAddons()
-    })
-
-    this.loadAvailableAddons()
   }
 }
 </script>
@@ -343,12 +343,12 @@ export default {
 
 .install-error
   margin-top: 10px
-  
+
 .available-addon
   margin-top: 10px
   padding: 5px 16px
   cursor: pointer
-  
+
   +theme using ($theme)
     background: map-get($theme, 'board-bg')
 
@@ -369,7 +369,7 @@ export default {
   margin-right: 10px
   flex-shrink: 0
 
-.addon-svg img 
+.addon-svg img
   width: 100%
   height: auto
   display: block
@@ -391,13 +391,13 @@ export default {
   right: 8px
   font-size: 1.2em
   cursor: pointer
-  
+
 .v-application.theme--dark
 
-  .addon-svg img 
+  .addon-svg img
     background: lightgray
     border: 1px solid black
     border-radius: 5px
     padding: 5px
-  
+
 </style>

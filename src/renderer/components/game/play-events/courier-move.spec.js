@@ -231,7 +231,7 @@ describe('a meeple removed with the Princess (or another return source)', () => 
     expect(panel).toContain("this.$t('game.placement.removed-with', { source: what, player: this.playerName })")
     expect(panel).toContain("PRINCESS: 'game.feature.princess',")
     expect(panel).toContain("PRINCESS: require('~/assets/features/C1/princess.png'),")
-    expect(panel).toContain(`<img v-else-if="causeVisual.image" :src="causeVisual.image" :class="causeVisual.towerPiece ? 'tower-piece-image' : 'source-image'">`)
+    expect(panel).toContain('<img v-else-if="causeVisual.image" :src="causeVisual.image" :class="causeVisual.towerPiece ? \'tower-piece-image\' : \'source-image\'">')
   })
 
   it('names the player who used it, not the meeple owner', () => {

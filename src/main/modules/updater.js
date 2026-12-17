@@ -79,25 +79,25 @@ function sampleRelease () {
  * @param {string} channel - 'stable' | 'beta' | 'dev'
  * @param {string} currentVersion - app.getVersion()
  */
-async function getLatestReleaseByChannel(channel, currentVersion) {
+async function getLatestReleaseByChannel (channel, currentVersion) {
   if (SIMULATE_UPDATE === 'sample' || SIMULATE_UPDATE === '1') return sampleRelease()
   if (SIMULATE_VERSION) currentVersion = SIMULATE_VERSION
 
   const isCurrentAlpha = /-alpha/i.test(currentVersion)
   const isCurrentBeta = /-beta/i.test(currentVersion)
   const isCurrentRc = /-rc/i.test(currentVersion)
-  
+
   const res = await fetch('https://api.github.com/repos/fancarpedia/FanCloisterZone/releases') /* Fan Edition */
   const releases = await res.json()
   const parsed = releases
     .filter(r => !r.draft)
     .map(r => {
-      function getAsset(ext) {
-        if (!r.assets || !Array.isArray(r.assets)) return null;
-        let found = r.assets.find(function(a) {
-          return a.name && a.name.endsWith(ext);
-        });
-        return found ? found.browser_download_url : null;
+      function getAsset (ext) {
+        if (!r.assets || !Array.isArray(r.assets)) return null
+        const found = r.assets.find(function (a) {
+          return a.name && a.name.endsWith(ext)
+        })
+        return found ? found.browser_download_url : null
       }
 
       return {
@@ -126,29 +126,29 @@ async function getLatestReleaseByChannel(channel, currentVersion) {
   if ((isCurrentBeta || isCurrentRc) && channel === 'stable') {
     channel = 'beta'
   }
-  
+
   switch (channel) {
-    case 'dev':
-      // Show any version newer than current
-      candidate = parsed.find(v => compareVersions(v.version, currentVersion) > 0) || null
-      break
+  case 'dev':
+    // Show any version newer than current
+    candidate = parsed.find(v => compareVersions(v.version, currentVersion) > 0) || null
+    break
 
-    case 'beta':
-      // Show newest beta or stable (no alpha, no rc)
-      candidate = parsed.find(v => 
-        compareVersions(v.version, currentVersion) > 0 && 
+  case 'beta':
+    // Show newest beta or stable (no alpha, no rc)
+    candidate = parsed.find(v =>
+      compareVersions(v.version, currentVersion) > 0 &&
         (!v.prerelease || v.beta)
-      ) || null
-      break
+    ) || null
+    break
 
-    case 'stable':
-    default:
-      // Show only stable releases (no pre-releases)
-      candidate = parsed.find(v => 
-        compareVersions(v.version, currentVersion) > 0 && 
+  case 'stable':
+  default:
+    // Show only stable releases (no pre-releases)
+    candidate = parsed.find(v =>
+      compareVersions(v.version, currentVersion) > 0 &&
         !v.prerelease
-      ) || null
-      break
+    ) || null
+    break
   }
   return candidate
 }
@@ -203,12 +203,25 @@ export default function (settings, appVersion) {
     return msg
   })
 
-  ipcMain.on('do-update', async () => {
-    await autoUpdater.downloadUpdate()
-    if (win) {
-      win.webContents.send('update-progress', { percent: 100 })
+  // Linux (AppImage): electron-updater downloads and installs the release itself. It downloads
+  // only a release its own check has found (else "Please check update first"), so check first;
+  // a failure goes back to the asking window as a download error instead of a spinner for ever.
+  ipcMain.on('do-update', async (event, payload) => {
+    const id = payload && payload.id
+    try {
+      const result = await autoUpdater.checkForUpdates()
+      if (!result || !result.isUpdateAvailable) throw new Error('No update found')
+      await autoUpdater.downloadUpdate()
+      if (win) {
+        win.webContents.send('update-progress', { percent: 100 })
+      }
+      autoUpdater.quitAndInstall()
+    } catch (err) {
+      console.error('[updater] Update failed:', err)
+      if (!event.sender.isDestroyed()) {
+        event.sender.send('download-error', { id, errorMessage: (err && err.message) || String(err) })
+      }
     }
-    autoUpdater.quitAndInstall()
   })
   // const log = require('electron-log')
   // log.transports.file.level = 'debug'
@@ -220,7 +233,7 @@ export default function (settings, appVersion) {
     repo: 'FanCloisterZone' /* Fan Edition */
   })
   const channel = settings && settings.devChannel ? settings.devChannel : 'stable'
-  
+
   // Hand the found release to one window: now if its page is loaded, else once it has loaded.
   // (Only waiting for did-finish-load lost the release whenever the check finished after the
   // page had already loaded — and always for a check made later on.)

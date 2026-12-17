@@ -256,7 +256,7 @@ export default class ArtworkLoader {
       }
       return
     }
-  
+
     if (this.tiles[tileId]) {
       // tile already registred by prev artwork
       // currently there is time load fixed order

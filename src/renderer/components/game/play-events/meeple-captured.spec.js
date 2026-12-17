@@ -12,8 +12,8 @@ const src = read('MeepleReturnedEvent.vue')
 
 const start = src.indexOf('    onMouseEnter () {')
 const body = src.slice(src.indexOf('{', start) + 1, src.indexOf('\n    },', start))
-// eslint-disable-next-line no-new-func
 // its imports, passed in (the dragon's helpers: never eaten by the dragon here)
+// eslint-disable-next-line no-new-func
 const run = new Function('withCause', 'isEatenByDragon', 'dragonMoveOf', 'showDragonMove', 'BARN_SOURCES', 'towerReachEmphasis', body)
 // not removed by a barn here: showBarnRemoval is never asked
 const onMouseEnter = function () { return run.call(this, e => e, () => false, () => null, () => {}, ['BARN_PLACEMENT', 'BARN_FIELD_JOIN'], towerReachEmphasis) }
@@ -55,7 +55,7 @@ describe('the capturing tower in the panel', () => {
 describe('the captured follower in the panel', () => {
   it('is behind prison bars', () => {
     const panel = read('../PlacementPanel.vue')
-    expect(panel).toContain(`<svg v-if="expr.kind === 'captured' && expr.meeple" class="prison-bars"`)
+    expect(panel).toContain('<svg v-if="expr.kind === \'captured\' && expr.meeple" class="prison-bars"')
     expect(panel).toMatch(/\.subject\n\s+position: relative[\s\S]*?svg\.prison-bars\n\s+position: absolute/)
   })
 })

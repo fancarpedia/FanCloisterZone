@@ -26,10 +26,10 @@
 <script>
 // the artwork of each face, drawn at rotation 0 (the small square is the token's own cell)
 const FACE_SRC = {
-  corner: require('~/assets/figures/royal-privileges/corner.png'),
-  cross: require('~/assets/figures/royal-privileges/cross.png'),
+  'corner': require('~/assets/figures/royal-privileges/corner.png'),
+  'cross': require('~/assets/figures/royal-privileges/cross.png'),
   'band-one-way': require('~/assets/figures/royal-privileges/band-one-way.png'),
-  quadrant: require('~/assets/figures/royal-privileges/quadrant.png'),
+  'quadrant': require('~/assets/figures/royal-privileges/quadrant.png'),
   'band-both-ways': require('~/assets/figures/royal-privileges/band-both-ways.png'),
   'whole-board': require('~/assets/figures/royal-privileges/whole-board.png')
 }

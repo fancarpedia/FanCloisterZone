@@ -1,6 +1,5 @@
 <template>
   <div>
-
     <h4>{{ $t('settings.player.nickname') }}</h4>
     <em>{{ $t('settings.player.nickname-description') }}</em>
     <v-text-field

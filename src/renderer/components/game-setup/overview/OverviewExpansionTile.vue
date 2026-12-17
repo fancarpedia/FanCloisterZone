@@ -36,7 +36,7 @@ export default {
     quantity: { type: Number, default: 1 },
     zIndex: { type: Number, default: 1 }
   },
-  
+
   methods: {
     expansionTitle (originalTitle, id) {
       const langId = ['expansion', id].join('.')

@@ -4,8 +4,8 @@ import { aiExpansionLevel, isAiExpansion, meetsAiVersion } from './ai-support'
 
 // The four AI stages of an expansion (utils/ai-support.js aiExpansionLevel), shown by the expansion
 // box's badge: a robot, + a blue "i" ('allowed'), dimmed + an amber "!" ('implied'), nothing ('none').
-const fan = (opts) => ({ name: 'FAN_X', fan: true, ai: true, enforces: [], implies: [], allowedElements: [], ...opts })
-const core = (opts) => ({ name: 'CORE_X', enforces: [], implies: [], impliesAllowed: [], ...opts })
+const fan = opts => ({ name: 'FAN_X', fan: true, ai: true, enforces: [], implies: [], allowedElements: [], ...opts })
+const core = opts => ({ name: 'CORE_X', enforces: [], implies: [], impliesAllowed: [], ...opts })
 
 describe('AI stages of an expansion', () => {
   it('1 — every element is one the AI plays: AI', () => {

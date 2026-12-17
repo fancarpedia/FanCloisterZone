@@ -47,13 +47,6 @@ const webpackConfig = Webpack.getBaseConfig({
     filename: 'index.js',
     path: path.join(DIST_DIR, 'main')
   },
-  // `ws` (pulled in by discord-rpc) optionally requires these native speedups; they are not
-  // installed (ws falls back to its JS implementations), so tell webpack to leave the
-  // requires alone instead of warning "Module not found" on every build.
-  externals: {
-    bufferutil: 'commonjs bufferutil',
-    'utf-8-validate': 'commonjs utf-8-validate'
-  },
   // markdown-it 15 (release notes, src/main/modules/releaseNotes.js) and its dependencies ship
   // modern ES modules (optional chaining, `??`, ESM-only `entities`) that webpack 4's parser
   // cannot read: run just those packages through Babel, down to the bundled Electron's Node.
@@ -91,6 +84,12 @@ const webpackConfig = Webpack.getBaseConfig({
     ]
   },
   plugins: [
+    // `ws` (the local server's v8 and discord-rpc's v7) optionally requires these native speedups
+    // inside try/catch; they are not installed, so ws falls back to its JS code. Ignored, every
+    // require site throws "Cannot find module" itself. (As externals they were ONE webpack module:
+    // webpack 4 caches a module even when loading it throws, so the second ws copy got an empty
+    // {} instead of an error and crashed with "t.unmask is not a function".)
+    new webpack.IgnorePlugin({ resourceRegExp: /^(bufferutil|utf-8-validate)$/ }),
     new webpack.DefinePlugin({
       'process.resourcesPath': resourcesPath.mainProcess(),
       'process.env.DEV_SERVER_URL': `'${SERVER_HOST}:${SERVER_PORT}'`

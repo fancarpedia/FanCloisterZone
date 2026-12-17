@@ -134,7 +134,11 @@ describe('awardPanel (History entry and supply token alike)', () => {
     const history = [{ events: [first] }, { events: [taken] }]
     const ctx = { history, players, featureOn: () => null, t, tc }
     expect(awardPanel(first, ctx)).toEqual({
-      kind: 'received', token: 'SERF', player: 0, byPlayer: true, byKey: 'game.placement.received-by',
+      kind: 'received',
+      token: 'SERF',
+      player: 0,
+      byPlayer: true,
+      byKey: 'game.placement.received-by',
       noteText: 'game.placement.serf-for-farm-plural#1'
     })
     expect(awardPanel(taken, ctx).noteText).toBe('game.placement.serf-for-farm-plural#3 · game.placement.taken-from:{"player":"Alice"}')

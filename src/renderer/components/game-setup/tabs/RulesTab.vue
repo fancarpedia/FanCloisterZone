@@ -278,7 +278,6 @@
         :show="showValidRulesOnly ? 'available' : 'all'"
       />
     </ConfigSection>
-
   </div>
 </template>
 

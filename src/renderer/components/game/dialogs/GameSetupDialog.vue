@@ -19,7 +19,9 @@
       <v-btn
         text
         @click="$emit('close')"
-      >{{ $t('button.close') }}</v-btn>
+      >
+        {{ $t('button.close') }}
+      </v-btn>
     </v-card-actions>
   </v-card>
 </template>

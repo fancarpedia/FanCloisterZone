@@ -3,7 +3,7 @@ export class Release {
   constructor (title, sets, options = {}) {
     this.title = title
     this.sets = sets
-	this.min = options.min || null
+    this.min = options.min || null
     this.max = options.max || null
     this.note = options.note || null
     this.expansion = null
@@ -31,7 +31,7 @@ export class Expansion {
     // simplified addon is available (no classic), the setup lists ONLY these — the rest would
     // render as missing images. See TileSetsTab.
     this.simplified = options.simplified || false
-	this.groups = options.groups || []
+    this.groups = options.groups || []
   }
 
   static register (expansion) {
@@ -67,7 +67,6 @@ export const WINTER = Expansion.WINTER = new Expansion('WINTER', 'Winter')
 export const START = Expansion.START = new Expansion('START', 'Start', {}, [
   new Release('Start', ['start'], { id: 'start' })
 ])
-
 
 // $t('expansion.inns-and-cathedrals')
 export const INNS_AND_CATHEDRALS = Expansion.INNS_AND_CATHEDRALS = new Expansion('INNS_AND_CATHEDRALS', 'Inns & Cathedrals', {
@@ -115,7 +114,7 @@ export const UNDER_THE_BIG_TOP_C1 = Expansion.UNDER_THE_BIG_TOP_C1 = new Expansi
 export const KING_AND_ROBBER = Expansion.KING_AND_ROBBER = new Expansion('KING_AND_ROBBER', 'King and Robber', { implies: ['king', 'robber'] })
 // $t('expansion.river')
 
-export const RIVER = Expansion.RIVER = new Expansion('RIVER', 'The River', { 
+export const RIVER = Expansion.RIVER = new Expansion('RIVER', 'The River', {
   enforces: ['river'],
   ai: true,
   groups: ['river']

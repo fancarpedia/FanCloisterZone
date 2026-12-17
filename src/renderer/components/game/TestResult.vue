@@ -15,7 +15,7 @@
         v-for="(ar, idx) in result.assertions"
         :key="idx"
         class="d-flex"
-        :class="{ case: true, ok: ar.result, fail: !ar.result  }"
+        :class="{ case: true, ok: ar.result, fail: !ar.result }"
       >
         <span class="flex-grow-1 mr-5">{{ ar.assertion }}</span>
         <span class="pr-1">{{ ar.result ? $nuxt.$t('dev.ok') : ar.error || $nuxt.$t('dev.fail') }}</span>

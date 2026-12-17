@@ -42,7 +42,7 @@ const COUNT_TILES = [
   { tile: 'CO/12', x: 1, y: 1, rotation: 0 }
 ]
 
-const LEGACY_SPRINGS = { spring: 'RI/s', 'spring-alt': 'GQ/RFI' }
+const LEGACY_SPRINGS = { 'spring': 'RI/s', 'spring-alt': 'GQ/RFI' }
 
 const tilesApi = () => (typeof $nuxt !== 'undefined' && $nuxt.$tiles) || null
 const editionOf = elements => (elements && elements.garden ? 2 : 1)

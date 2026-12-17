@@ -2,59 +2,59 @@
   <div class="landing-view view">
     <div class="landing-layout">
       <main class="landing-main">
-    <div>
-      <EngineAlerts />
-      <AppUpdateBox />
-    </div>
+        <div>
+          <EngineAlerts />
+          <AppUpdateBox />
+        </div>
 
-    <section class="splash">
-      <img :src="splashImage()" />
-    </section>
+        <section class="splash">
+          <img :src="splashImage()">
+        </section>
 
-    <section class="online-hosted-fan">
-      <div>
-        <h2>{{ $t(isLocalPlayOnline ? 'index.online.title-local' : 'index.online.title-fan') }}</h2>
-        <v-btn large color="secondary" :disabled="!engine || !engine.ok" @click="playOnlineFan()">
-          {{ $t(isLocalPlayOnline ? 'button.play-online-local' : 'button.play-online-fan') }}
-          <v-icon right>fa-cloud</v-icon>
-        </v-btn>
-        <!-- <div class="subsection">
+        <section class="online-hosted-fan">
+          <div>
+            <h2>{{ $t(isLocalPlayOnline ? 'index.online.title-local' : 'index.online.title-fan') }}</h2>
+            <v-btn large color="secondary" :disabled="!engine || !engine.ok" @click="playOnlineFan()">
+              {{ $t(isLocalPlayOnline ? 'button.play-online-local' : 'button.play-online-fan') }}
+              <v-icon right>fa-cloud</v-icon>
+            </v-btn>
+            <!-- <div class="subsection">
           {{ $t('index.online.some-expansions-are-playable-only-here') }}
           <br />
           {{ $t('expansion.meteorites') }}
           <br />
           {{ $t('index.online.chat-during-game') }}
         </div> -->
-      </div>
-    </section>
+          </div>
+        </section>
 
-    <v-dialog v-model="isNicknameDialogOpen" max-width="500px" persistent>
-      <v-card>
-        <v-card-title>
-          <span class="headline">{{ $t('settings.player.nickname') }}</span>
-        </v-card-title>
-        <v-card-text>
-          <v-container>
-            <em>{{ $t('settings.player.nickname-description') }}</em>
-            <v-text-field
-              ref="nicknameInput"
-              v-model="pendingNickname"
-              :label="$t('settings.player.nickname')"
-              :error-messages="nicknameError"
-              class="mt-3"
-              @keydown.enter="confirmNickname"
-            />
-          </v-container>
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer />
-          <v-btn text @click="isNicknameDialogOpen = false">{{ $t('button.cancel') }}</v-btn>
-          <v-btn text color="secondary" @click="confirmNickname">{{ $t('button.confirm') }}</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+        <v-dialog v-model="isNicknameDialogOpen" max-width="500px" persistent>
+          <v-card>
+            <v-card-title>
+              <span class="headline">{{ $t('settings.player.nickname') }}</span>
+            </v-card-title>
+            <v-card-text>
+              <v-container>
+                <em>{{ $t('settings.player.nickname-description') }}</em>
+                <v-text-field
+                  ref="nicknameInput"
+                  v-model="pendingNickname"
+                  :label="$t('settings.player.nickname')"
+                  :error-messages="nicknameError"
+                  class="mt-3"
+                  @keydown.enter="confirmNickname"
+                />
+              </v-container>
+            </v-card-text>
+            <v-card-actions>
+              <v-spacer />
+              <v-btn text @click="isNicknameDialogOpen = false">{{ $t('button.cancel') }}</v-btn>
+              <v-btn text color="secondary" @click="confirmNickname">{{ $t('button.confirm') }}</v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-dialog>
 
-    <!-- <section class="online-hosted">
+        <!-- <section class="online-hosted">
       <div>
         <h2>{{ $t('index.online.title') }}</h2>
         <v-btn large color="secondary" :disabled="!engine || !engine.ok" @click="playOnline()">
@@ -67,36 +67,36 @@
       </div>
     </section> -->
 
-    <section class="player-hosted">
-      <h2>{{ $t('index.local.local-games') }}</h2>
+        <section class="player-hosted">
+          <h2>{{ $t('index.local.local-games') }}</h2>
 
-      <div class="subsection">
-        <v-btn large color="secondary" @click="newGame()">
-          {{ $t('index.local.new-game') }}
-        </v-btn>
+          <div class="subsection">
+            <v-btn large color="secondary" @click="newGame()">
+              {{ $t('index.local.new-game') }}
+            </v-btn>
 
-        <!-- <v-btn large color="secondary" :disabled="!engine || !engine.ok" @click="joinGame()">
+            <!-- <v-btn large color="secondary" :disabled="!engine || !engine.ok" @click="joinGame()">
           {{ $t('button.join-game') }}
         </v-btn> -->
 
-        <v-btn large color="secondary" :disabled="!engine || !engine.ok" @click="loadGame()">
-          {{ $t('index.local.open-game') }}
-        </v-btn>
-      </div>
+            <v-btn large color="secondary" :disabled="!engine || !engine.ok" @click="loadGame()">
+              {{ $t('index.local.open-game') }}
+            </v-btn>
+          </div>
 
-      <div class="subsection">
-        {{ $t('index.local.create-directly-from') }} <a class="my-list" @click="newGame(0)"><v-icon>far fa-heart</v-icon> {{ $t('index.local.my-favorites') }}</a>
-      </div>
+          <div class="subsection">
+            {{ $t('index.local.create-directly-from') }} <a class="my-list" @click="newGame(0)"><v-icon>far fa-heart</v-icon> {{ $t('index.local.my-favorites') }}</a>
+          </div>
 
-      <div v-if="recentSaves.length" class="subsection">
-        {{ $t('index.local.continue-with-recently-saved-games') }}
+          <div v-if="recentSaves.length" class="subsection">
+            {{ $t('index.local.continue-with-recently-saved-games') }}
 
-        <div class="recent-list">
-          <a v-for="save in recentSaves" :key="save" href="#" @click="loadSavedGame(save)">{{ save }}</a>
-          <a class="clear" href="#" @click="clearRecentSaves"><v-icon>fas fa-times</v-icon> {{ $t('button.clear-list') }}</a>
-        </div>
-      </div>
-    </section>
+            <div class="recent-list">
+              <a v-for="save in recentSaves" :key="save" href="#" @click="loadSavedGame(save)">{{ save }}</a>
+              <a class="clear" href="#" @click="clearRecentSaves"><v-icon>fas fa-times</v-icon> {{ $t('button.clear-list') }}</a>
+            </div>
+          </div>
+        </section>
       </main>
 
       <aside class="open-windows-aside">
@@ -152,7 +152,7 @@ export default {
       connectionStatus: state => state.networking.connectionStatus
     }),
 
-    connectionStatus() {
+    connectionStatus () {
       return this.connectionStatus
     },
 
@@ -161,7 +161,7 @@ export default {
     }
   },
 
-/*  created() {
+  /*  created() {
     if (this.connectionStatus === null) {
       this.$store.dispatch('networking/connectPlayOnlineFan')
     } else if (this.connectionStatus === STATUS_CONNECTED) {
@@ -169,16 +169,16 @@ export default {
       this.$connection.send({ type: 'LIST_GAMES', payload: {} })
       this.$connection.send({ type: 'LIST_PUBLIC_GAMES', payload: {} })
     }
-  },*/
+  }, */
   watch: {
-/*    connectionStatus(newValue) {
+    /*    connectionStatus(newValue) {
       if (newValue === null) {
         this.$store.dispatch('networking/connectPlayOnlineFan')
       } else if (newValue === STATUS_CONNECTED) {
         this.$connection.send({ type: 'LIST_GAMES', payload: {} })
         this.$connection.send({ type: 'LIST_PUBLIC_GAMES', payload: {} })
       }
-    },*/
+    }, */
     settingsLoaded () {
       this.recentSaves = [...this.$store.state.settings.recentSaves]
     }
@@ -341,7 +341,6 @@ h2
   +theme using ($theme)
     background: none
 
-
 .landing-layout
   display: flex
   align-items: flex-start
@@ -429,12 +428,12 @@ h2
   .update-note
     font-style: italic
     margin-bottom: 10px
-    
+
   .update-release-notes
     max-height: 25vh
     overflow: auto
     text-align: left
-    
+
     &::-webkit-scrollbar
       width: 8px
       height: 8px
@@ -449,7 +448,7 @@ h2
 
       &:hover
         background: linear-gradient(180deg, #66b2ff, #007bff)
-  
+
   ::v-deep ul
     list-style: none
 
@@ -470,7 +469,7 @@ h2
   display: flex
   justify-content: center
   align-items: center
-  
+
   img
     max-width: 600px
 

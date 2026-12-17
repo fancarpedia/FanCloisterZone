@@ -2,7 +2,7 @@
   <!-- data-award-from: where re-dealt Royal Privilege tokens fly from (utils/royal-privileges-flight) -->
   <section class="tile-pack-size" data-award-from="tile-pack">
     <v-icon>fas fa-layer-group</v-icon>
-    <span class="size"><span class="cca" v-if="setupPhase">≈</span>{{ size }}</span>
+    <span class="size"><span v-if="setupPhase" class="cca">≈</span>{{ size }}</span>
     <div v-if="removedTilesSize" class="removed-tiles">
       <div class="ico-wrapper">
         <v-icon>fas fa-square</v-icon>
@@ -43,7 +43,7 @@ section
 
   +theme using ($theme)
     color: map-get($theme, 'gray-text-color')
-    
+
 .cca
   font-weight: normal
   padding-right: 0.25ex

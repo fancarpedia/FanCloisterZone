@@ -1,7 +1,7 @@
-import { ipcMain, app } from 'electron'
 import fs from 'fs'
 import path from 'path'
 import { exec } from 'child_process'
+import { ipcMain, app } from 'electron'
 import axios from 'axios'
 
 export default function () {
@@ -9,7 +9,7 @@ export default function () {
 
   ipcMain.on('installer.download-file', async (event, payload) => {
     console.log('[installer] Download request received:', payload)
-    
+
     const { url, id } = payload
     const win = event.sender
     const fileName = path.basename(url.split('?')[0]) // Remove query params from filename
@@ -20,10 +20,10 @@ export default function () {
     try {
       const response = await axios({
         method: 'GET',
-        url: url,
+        url,
         responseType: 'stream',
         maxRedirects: 5, // Follow up to 5 redirects
-        onDownloadProgress: (progressEvent) => {
+        onDownloadProgress: progressEvent => {
           if (progressEvent.total) {
             const percent = (progressEvent.loaded / progressEvent.total) * 100
             console.log('[installer] Progress:', percent.toFixed(1) + '%')
@@ -39,7 +39,7 @@ export default function () {
 
       const writer = fs.createWriteStream(downloadPath)
 
-      response.data.on('data', (chunk) => {
+      response.data.on('data', chunk => {
         receivedBytes += chunk.length
         if (totalBytes) {
           const percent = (receivedBytes / totalBytes) * 100
@@ -55,12 +55,11 @@ export default function () {
         win.send('download-complete', { id, filePath: downloadPath })
       })
 
-      writer.on('error', (err) => {
+      writer.on('error', err => {
         console.error('[installer] Write error:', err)
         fs.unlink(downloadPath, () => {})
         win.send('download-error', { id, errorMessage: err.message })
       })
-
     } catch (err) {
       console.error('[installer] Axios error:', err.message)
       if (err.response) {
@@ -74,17 +73,17 @@ export default function () {
 
   ipcMain.on('installer.run', async (event, filePath) => {
     console.log('[installer] Running installer:', filePath)
-    
+
     // Check if file exists
     if (!fs.existsSync(filePath)) {
       console.error('[installer] File does not exist:', filePath)
       event.sender.send('installer.error', 'File not found: ' + filePath)
       return
     }
-    
+
     console.log('[installer] File exists, executing...')
     event.sender.send('installer.started')
-    
+
     exec(`"${filePath}"`, (error, stdout, stderr) => {
       if (error) {
         console.error('[installer] Exec error:', error)

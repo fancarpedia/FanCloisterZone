@@ -101,7 +101,7 @@ export default {
   computed: {
     ...mapState({
       ai: state => !!state.gameSetup.ai,
-      sets: state => state.gameSetup.sets,
+      sets: state => state.gameSetup.sets
     }),
 
     // Only the bundled `jcz/simplified` artwork is available (the classic addon isn't installed —

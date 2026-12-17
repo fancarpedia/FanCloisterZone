@@ -177,7 +177,7 @@ describe('one robot head across the app (Meeple.vue)', () => {
 
   it('is drawn inside the meeple svg, positioned and sized in % so it scales and stays centred', () => {
     expect(meeple).toMatch(/<svg\n\s+v-if="ai"\n\s+class="ai-head"\n\s+x="27\.5%"\n\s+y="-8\.5%"\n\s+width="45%"/)
-    expect(meeple).toContain("ai: { type: Boolean, default: false }")
+    expect(meeple).toContain('ai: { type: Boolean, default: false }')
   })
 
   it('final scoring and the victory panel use it too', () => {

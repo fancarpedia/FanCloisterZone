@@ -8,7 +8,7 @@ import { describe, it, expect } from 'vitest'
 // boots), not to the legacy landing page at '/'. A game window keeps '/'.
 const DIR = path.dirname(fileURLToPath(import.meta.url))
 const src = fs.readFileSync(path.join(DIR, 'test-runner.vue'), 'utf8').split(String.fromCharCode(13)).join('')
-const close = src.slice(src.indexOf('async close() {'), src.indexOf('resetAll() {'))
+const close = src.slice(src.indexOf('async close () {'), src.indexOf('resetAll () {'))
 
 describe('test runner Close', () => {
   it('routes to /online in the lobby window', () => {

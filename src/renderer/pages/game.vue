@@ -2,7 +2,7 @@
   <div :class="['view', 'game-view', { 'with-scoring-board': phase && showScoringBoard && !showGameStats }]">
     <template v-if="phase">
       <div v-if="forcedDraw" class="forced-draw">
-        {{ $t('dev.game-created-in-development-mode') }}<br />
+        {{ $t('dev.game-created-in-development-mode') }}<br>
         {{ $t('dev.tile-draw-order-is-predefined') }}
         <!-- the tiles still to come, in order; "x" reopens the game without that one -->
         <div v-if="drawQueue.length" class="draw-queue">
@@ -245,9 +245,9 @@ export default {
       removedTilesSize: state => state.game.discardedTiles.length,
       testScenarioResult: state => state.game.testScenarioResult,
       forcedDraw: state => {
-//        if (process.env.NODE_ENV === 'development') {
-//          return false
-//        }
+        //        if (process.env.NODE_ENV === 'development') {
+        //          return false
+        //        }
         const { drawOrder, endTurn } = state.game.gameAnnotations
         return !!(drawOrder || endTurn)
       },
@@ -381,12 +381,12 @@ export default {
     // and page zoom on mobile just breaks the fixed full-screen layout. Blocks ctrl/⌘+wheel, the
     // Safari pinch "gesture" events, ctrl/⌘ +/-/0 keys, and multi-touch pinch. The board's own zoom
     // uses plain wheel + pointer events, so it is unaffected.
-    this._onWheelZoom = (e) => { if (e.ctrlKey) e.preventDefault() }
-    this._onGesture = (e) => e.preventDefault()
-    this._onKeyZoom = (e) => {
+    this._onWheelZoom = e => { if (e.ctrlKey) e.preventDefault() }
+    this._onGesture = e => e.preventDefault()
+    this._onKeyZoom = e => {
       if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault()
     }
-    this._onPinch = (e) => { if (e.touches && e.touches.length > 1) e.preventDefault() }
+    this._onPinch = e => { if (e.touches && e.touches.length > 1) e.preventDefault() }
     window.addEventListener('wheel', this._onWheelZoom, { passive: false })
     window.addEventListener('gesturestart', this._onGesture)
     window.addEventListener('gesturechange', this._onGesture)

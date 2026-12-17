@@ -25,10 +25,10 @@ function getTranslation (dialogKey, key, fallback) {
 // game windows: otherwise once one window closes, the shared reference is gone and every later close
 // short-circuits to "continue playing" and can never close.
 export async function showUnfinishedGameDialog (win) {
-  const resignLabel = getTranslation('close-local-game','resign-and-close', 'Resign and Close')
-  const continueLabel = getTranslation('close-local-game','continue-playing', 'Continue playing')
-  const title = getTranslation('close-local-game','unfinished-local-game', 'Unfinished Local Game')
-  const message = getTranslation('close-local-game','unfinished-local-game-description',
+  const resignLabel = getTranslation('close-local-game', 'resign-and-close', 'Resign and Close')
+  const continueLabel = getTranslation('close-local-game', 'continue-playing', 'Continue playing')
+  const title = getTranslation('close-local-game', 'unfinished-local-game', 'Unfinished Local Game')
+  const message = getTranslation('close-local-game', 'unfinished-local-game-description',
     'You have an unfinished local game. If you close the app window, you will resign and lose your progress in this game.')
 
   const opts = {
@@ -109,7 +109,7 @@ export default function () {
    * Show the "unfinished game" confirmation dialog with translated texts
    * Can be called via IPC from renderer process
    */
-  ipcMain.handle('dialog.showUnfinishedGameDialog', async (ev) => {
+  ipcMain.handle('dialog.showUnfinishedGameDialog', async ev => {
     return await showUnfinishedGameDialog(BrowserWindow.fromWebContents(ev.sender))
   })
 
@@ -191,9 +191,8 @@ ipcMain.handle('confirm-propose-turn-based', async (ev, texts = {}) => {
   }
 })
 
-ipcMain.handle('confirm-leave-game', async (ev) => {
+ipcMain.handle('confirm-leave-game', async ev => {
   const choice = await showUnfinishedGameDialog(BrowserWindow.fromWebContents(ev.sender))
   // choice === 0 → user confirmed leaving
   return choice === 0
 })
-

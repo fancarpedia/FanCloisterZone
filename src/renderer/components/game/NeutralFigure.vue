@@ -13,16 +13,16 @@ export default {
     figure: { type: String, required: true }
   },
 
+  data () {
+    return {
+      NEUTRAL_SVG
+    }
+  },
+
   computed: {
     // the engine's figure id → its symbol in neutral.svg (the Big Top is "bigtop" in the engine)
     symbol () {
       return this.figure === 'bigtop' ? 'big-top' : this.figure
-    }
-  },
-
-  data () {
-    return {
-      NEUTRAL_SVG
     }
   }
 }

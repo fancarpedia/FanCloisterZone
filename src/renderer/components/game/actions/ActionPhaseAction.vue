@@ -9,132 +9,132 @@
     <!-- the items row scrolls sideways on small screens; the arrows over its ends say there is more
          that way (and scroll there when tapped) -->
     <div class="items-row-wrap">
-    <div ref="itemsRow" class="items-row" @scroll.passive="updateScrollHints">
-    <div ref="itemsInner" class="items-inner">
-    <div v-if="phase === 'CocFollowerPhase'" class="text-with-icons text-center">
-      <v-icon>fas fa-arrow-right</v-icon>
-      <v-icon>fab fa-fort-awesome-alt</v-icon>
-      <br>
-      {{ local ? $t('game.action.you-may-place-a-meeple-in-a-city-district') : $t('game.action.player-may-place-a-meeple-in-a-city-district') }}
-    </div>
-    <div v-if="phase === 'CocScoringPhase'" class="text-with-icons text-center">
-      <v-icon>fab fa-fort-awesome-alt</v-icon>
-      <v-icon>fas fa-arrow-right</v-icon>
-      <br>
-      {{ local ? $t('game.action.you-may-move-a-meeple-from-a-city-district') : $t('game.action.player-may-move-a-meeple-from-a-city-district') }}
-    </div>
-    <div v-if="phase === 'CocFinalScoringPhase' && rules['coc-final-scoring'] === 'market-only'" class="text-with-icons text-center">
-      <v-icon>fab fa-fort-awesome-alt</v-icon>
-      <v-icon>fas fa-arrow-right</v-icon>
-      <br>
-      {{ local ? $t('game.action.you-may-move-a-meeple-from-the-market-district-before-final-scoring') : $t('game.action.player-may-move-a-meeple-from-the-market-district-before-final-scoring') }}
-    </div>
-    <div v-if="phase === 'CocFinalScoringPhase' && rules['coc-final-scoring'] !== 'market-only'" class="text-with-icons text-center">
-      <v-icon>fab fa-fort-awesome-alt</v-icon>
-      <v-icon>fas fa-arrow-right</v-icon>
-      <br>
-      {{ local ? $t('game.action.you-may-move-a-meeple-from-a-city-district-before-final-scoring') : $t('game.action.player-may-move-a-meeple-from-a-city-district-before-final-scoring') }}
-    </div>
-    <div v-if="phase === 'CornCirclePhase'" class="text-with-icons text-center">
-      <ExpansionSymbol :expansion="Expansion.CORN_CIRCLES" :style="{ width: 30, height: 30 }" /> {{ $t('game.feature.crop-circle') }}
-      <br>
-      {{ local ? $t('game.action.you-may-place-a-meeple-next-to-already-present-one') : $t('game.action.player-may-place-a-meeple-next-to-already-present-one') }}
-    </div>
+      <div ref="itemsRow" class="items-row" @scroll.passive="updateScrollHints">
+        <div ref="itemsInner" class="items-inner">
+          <div v-if="phase === 'CocFollowerPhase'" class="text-with-icons text-center">
+            <v-icon>fas fa-arrow-right</v-icon>
+            <v-icon>fab fa-fort-awesome-alt</v-icon>
+            <br>
+            {{ local ? $t('game.action.you-may-place-a-meeple-in-a-city-district') : $t('game.action.player-may-place-a-meeple-in-a-city-district') }}
+          </div>
+          <div v-if="phase === 'CocScoringPhase'" class="text-with-icons text-center">
+            <v-icon>fab fa-fort-awesome-alt</v-icon>
+            <v-icon>fas fa-arrow-right</v-icon>
+            <br>
+            {{ local ? $t('game.action.you-may-move-a-meeple-from-a-city-district') : $t('game.action.player-may-move-a-meeple-from-a-city-district') }}
+          </div>
+          <div v-if="phase === 'CocFinalScoringPhase' && rules['coc-final-scoring'] === 'market-only'" class="text-with-icons text-center">
+            <v-icon>fab fa-fort-awesome-alt</v-icon>
+            <v-icon>fas fa-arrow-right</v-icon>
+            <br>
+            {{ local ? $t('game.action.you-may-move-a-meeple-from-the-market-district-before-final-scoring') : $t('game.action.player-may-move-a-meeple-from-the-market-district-before-final-scoring') }}
+          </div>
+          <div v-if="phase === 'CocFinalScoringPhase' && rules['coc-final-scoring'] !== 'market-only'" class="text-with-icons text-center">
+            <v-icon>fab fa-fort-awesome-alt</v-icon>
+            <v-icon>fas fa-arrow-right</v-icon>
+            <br>
+            {{ local ? $t('game.action.you-may-move-a-meeple-from-a-city-district-before-final-scoring') : $t('game.action.player-may-move-a-meeple-from-a-city-district-before-final-scoring') }}
+          </div>
+          <div v-if="phase === 'CornCirclePhase'" class="text-with-icons text-center">
+            <ExpansionSymbol :expansion="Expansion.CORN_CIRCLES" :style="{ width: 30, height: 30 }" /> {{ $t('game.feature.crop-circle') }}
+            <br>
+            {{ local ? $t('game.action.you-may-place-a-meeple-next-to-already-present-one') : $t('game.action.player-may-place-a-meeple-next-to-already-present-one') }}
+          </div>
 
-    <!-- key composed from phase meeples trigers properly mounted when one action follows another
+          <!-- key composed from phase meeples trigers properly mounted when one action follows another
          eg phantom action -->
-    <div
-      v-for="(item, idx) in items"
-      :key="action.phase + item.type + (item.meeple || item.figureId || item.token)"
-      :class="{'action-item': true, active: idx === selected && local }"
-      @click="select(idx)"
-    >
-      <MeeplePlacementItem
-        v-if="item.type == 'Meeple'"
-        :player="action.player"
-        :meeple="item.meeple"
-        :options="item.options"
-        :origin="item.origin"
-        :phase="phase"
-        :active="idx === selected && local"
-        :coc="phase === 'CocScoringPhase' || phase === 'CocFinalScoringPhase'"
-      />
-      <MoveFairyNextToItem
-        v-else-if="item.type == 'MoveFairyNextTo'"
-        :figure-id="item.figureId"
-        :options="item.options"
-        :active="idx === selected && local"
-      />
-      <MoveFairyOnTileItem
-        v-else-if="item.type == 'MoveFairyOnTile'"
-        :figure-id="item.figureId"
-        :options="item.options"
-        :active="idx === selected && local"
-      />
-      <NeutralFigureItem
-        v-else-if="item.type == 'NeutralFigure'"
-        :figure-id="item.figureId"
-        :options="item.options"
-        :active="idx === selected && local"
-      />
-      <ReturnMeepleItem
-        v-else-if="item.type == 'ReturnMeeple'"
-        :player="action.player"
-        :source="item.source"
-        :options="item.options"
-        :active="idx === selected && local"
-      />
-      <TowerPieceItem
-        v-else-if="item.type == 'TowerPiece'"
-        :options="item.options"
-        :token="item.token"
-        :active="idx === selected && local"
-      />
-      <BridgeItem
-        v-else-if="item.type == 'Bridge'"
-        :options="item.options"
-        :active="idx === selected && local"
-      />
-      <CurdCheeseItem
-        v-else-if="item.type == 'CurdCheese'"
-        :options="item.options"
-        :active="idx === selected && local"
-      />
-      <TunnelItem
-        v-else-if="item.type == 'Tunnel'"
-        :player="action.player"
-        :token="item.token"
-        :options="item.options"
-        :active="idx === selected && local"
-      />
-      <LittleBuildingItem
-        v-else-if="item.type == 'LittleBuilding'"
-        :token="item.token"
-        :position="item.position"
-        :active="idx === selected && local"
-      />
-      <ScoreAcrobatsItem
-        v-else-if="item.type == 'ScoreAcrobats'"
-        :player="action.player"
-        :options="item.options"
-        :active="idx === selected && local"
-      />
-      <MoveDonkeyOnTileItem
-        v-else-if="item.type == 'MoveDonkeyOnTile'"
-        :figure-id="item.figureId"
-        :options="item.options"
-        :active="idx === selected && local"
-      />
-      <div v-else>{{ item.type }}</div>
-    </div>
-    </div>
-    </div>
-    <div v-if="hiddenLeft" class="scroll-hint left" @click.stop="scrollItems(-1)">
-      <v-icon small>fas fa-chevron-left</v-icon>
-    </div>
-    <div v-if="hiddenRight" class="scroll-hint right" @click.stop="scrollItems(1)">
-      <v-icon small>fas fa-chevron-right</v-icon>
-    </div>
+          <div
+            v-for="(item, idx) in items"
+            :key="action.phase + item.type + (item.meeple || item.figureId || item.token)"
+            :class="{'action-item': true, active: idx === selected && local }"
+            @click="select(idx)"
+          >
+            <MeeplePlacementItem
+              v-if="item.type == 'Meeple'"
+              :player="action.player"
+              :meeple="item.meeple"
+              :options="item.options"
+              :origin="item.origin"
+              :phase="phase"
+              :active="idx === selected && local"
+              :coc="phase === 'CocScoringPhase' || phase === 'CocFinalScoringPhase'"
+            />
+            <MoveFairyNextToItem
+              v-else-if="item.type == 'MoveFairyNextTo'"
+              :figure-id="item.figureId"
+              :options="item.options"
+              :active="idx === selected && local"
+            />
+            <MoveFairyOnTileItem
+              v-else-if="item.type == 'MoveFairyOnTile'"
+              :figure-id="item.figureId"
+              :options="item.options"
+              :active="idx === selected && local"
+            />
+            <NeutralFigureItem
+              v-else-if="item.type == 'NeutralFigure'"
+              :figure-id="item.figureId"
+              :options="item.options"
+              :active="idx === selected && local"
+            />
+            <ReturnMeepleItem
+              v-else-if="item.type == 'ReturnMeeple'"
+              :player="action.player"
+              :source="item.source"
+              :options="item.options"
+              :active="idx === selected && local"
+            />
+            <TowerPieceItem
+              v-else-if="item.type == 'TowerPiece'"
+              :options="item.options"
+              :token="item.token"
+              :active="idx === selected && local"
+            />
+            <BridgeItem
+              v-else-if="item.type == 'Bridge'"
+              :options="item.options"
+              :active="idx === selected && local"
+            />
+            <CurdCheeseItem
+              v-else-if="item.type == 'CurdCheese'"
+              :options="item.options"
+              :active="idx === selected && local"
+            />
+            <TunnelItem
+              v-else-if="item.type == 'Tunnel'"
+              :player="action.player"
+              :token="item.token"
+              :options="item.options"
+              :active="idx === selected && local"
+            />
+            <LittleBuildingItem
+              v-else-if="item.type == 'LittleBuilding'"
+              :token="item.token"
+              :position="item.position"
+              :active="idx === selected && local"
+            />
+            <ScoreAcrobatsItem
+              v-else-if="item.type == 'ScoreAcrobats'"
+              :player="action.player"
+              :options="item.options"
+              :active="idx === selected && local"
+            />
+            <MoveDonkeyOnTileItem
+              v-else-if="item.type == 'MoveDonkeyOnTile'"
+              :figure-id="item.figureId"
+              :options="item.options"
+              :active="idx === selected && local"
+            />
+            <div v-else>{{ item.type }}</div>
+          </div>
+        </div>
+      </div>
+      <div v-if="hiddenLeft" class="scroll-hint left" @click.stop="scrollItems(-1)">
+        <v-icon small>fas fa-chevron-left</v-icon>
+      </div>
+      <div v-if="hiddenRight" class="scroll-hint right" @click.stop="scrollItems(1)">
+        <v-icon small>fas fa-chevron-right</v-icon>
+      </div>
     </div>
     <div ref="buttonsRow" class="buttons-row">
       <slot />

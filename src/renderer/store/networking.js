@@ -115,17 +115,17 @@ class ConnectionHandler {
   async processMessage (message) {
     const { commit, state, dispatch, rootState } = this.ctx
     const { type, payload } = message
-	if (type === 'ERROR') {
-	  // Handle engine error gracefully
-	  const { commit } = this.ctx
-	  const vm = this.i18nVm()
-	  commit('errorMessage', {
-	    title: vm.$t('errors.game-error-title'),
-	    content: errorText(payload, vm)
-	  }, { root: true })
-	  return
-	}
-	if (ENGINE_MESSAGES.has(type)) {
+    if (type === 'ERROR') {
+    // Handle engine error gracefully
+      const { commit } = this.ctx
+      const vm = this.i18nVm()
+      commit('errorMessage', {
+        title: vm.$t('errors.game-error-title'),
+        content: errorText(payload, vm)
+      }, { root: true })
+      return
+    }
+    if (ENGINE_MESSAGES.has(type)) {
       // the engine places the tile FIRST, then a pre-drawn tile's reveal updates the secret-hand UI:
       // the other way round the hand briefly looked like 'my tile phase, a free slot, nothing picked'
       // and fired its automatic pass (refilling the hand) and auto-pick in the middle of the placement
@@ -338,7 +338,7 @@ class ConnectionHandler {
       commit('gameSetup/standardPopularComponents', payload.components || [], { root: true })
     } else {
       console.error(payload)
-//      throw new Error(`Unhandled message ${type}`)
+      //      throw new Error(`Unhandled message ${type}`)
     }
   }
 
@@ -439,7 +439,7 @@ export const actions = {
           name: '',
           setup: game.setup,
           slots: game.slots.length,
-		  gameAnnotations: game.gameAnnotations || null
+          gameAnnotations: game.gameAnnotations || null
         }
       })
       return { ok: true }
@@ -469,7 +469,8 @@ export const actions = {
       } catch (err) {
         console.error(err)
         // a WebSocket CloseEvent has no message — say what happened instead of "[object CloseEvent]"
-        const error = !err ? 'Unable to start the local game server'
+        const error = !err
+          ? 'Unable to start the local game server'
           : typeof err === 'string' ? err : connectExceptionToMessage(err)
         // the Test Runner records it as the test's result (game/load rejects) — no dialog per test
         if (!rootState.runningTests) {

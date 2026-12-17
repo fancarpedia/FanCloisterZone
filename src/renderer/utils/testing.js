@@ -35,12 +35,12 @@ const parseActionList = body => {
 
 // -------------------- Points Assert --------------------
 class PointsAssert {
-  constructor(state) {
+  constructor (state) {
     this.REGEXP = /(\w+) has (-?\d+) points?/
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (m) {
       const player = this.state.players[findPlayerIndex(this.state, m[1])]
@@ -54,18 +54,18 @@ class PointsAssert {
 // "<player> scored <feature> for <n> points" with an optional scoring-bullet position
 // "... at [x,y]" (the position of the meeple the bullet is shown on).
 class FeatureScoredAssert {
-  constructor(state) {
+  constructor (state) {
     this.REGEXP = /(\w+) scored ([\w-]+) for (-?\d+) points?(?: at \[\s*(-?\d+)\s*,\s*(-?\d+)\s*\])?/
     this.state = state
   }
 
-  bulletPosition(ptr) {
+  bulletPosition (ptr) {
     if (!ptr) return null
     // plain FeaturePointer { position, ... } or ScorePositionsFeaturePointer { featurePointer }
     return ptr.position || (ptr.featurePointer && ptr.featurePointer.position) || null
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (m) {
       const playerIdx = findPlayerIndex(this.state, m[1])
@@ -95,16 +95,16 @@ class FeatureScoredAssert {
 
 // -------------------- Pass Assert --------------------
 class PassAssert {
-  constructor(state) {
+  constructor (state) {
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const isPass = assertion === 'Player can pass'
     const isCant = assertion === "Player can't pass"
     if (!isPass && !isCant) return undefined
     if (this.state.action == null) {
-      return { result: false, error: `PassAssert: state.action is null — no action in current state` }
+      return { result: false, error: 'PassAssert: state.action is null — no action in current state' }
     }
     return { result: isPass ? this.state.action.canPass : !this.state.action.canPass }
   }
@@ -112,12 +112,12 @@ class PassAssert {
 
 // -------------------- Phase Assert --------------------
 class PhaseAssert {
-  constructor(state) {
+  constructor (state) {
     this.REGEXP = /phase is (\w+)/i
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (m) {
       if (this.state.phase === m[1]) return { result: true }
@@ -129,17 +129,17 @@ class PhaseAssert {
 // -------------------- Turn Player Assert --------------------
 // "Turn player is <player>" — the player whose turn it is (state.turnPlayer index).
 class TurnPlayerAssert {
-  constructor(state) {
+  constructor (state) {
     this.REGEXP = /^Turn player is (\w+)$/
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (m) {
       const idx = this.state.turnPlayer
       if (isNil(idx) || !this.state.players[idx]) {
-        return { result: false, error: `TurnPlayerAssert: no turn player in current state` }
+        return { result: false, error: 'TurnPlayerAssert: no turn player in current state' }
       }
       return { result: this.state.players[idx].name === m[1] }
     }
@@ -149,20 +149,20 @@ class TurnPlayerAssert {
 // -------------------- Active Player Assert --------------------
 // "Active player is <player>" — the player who must act now (state.action.player index).
 class ActivePlayerAssert {
-  constructor(state) {
+  constructor (state) {
     this.REGEXP = /^Active player is (\w+)$/
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (m) {
       if (this.state.action == null) {
-        return { result: false, error: `ActivePlayerAssert: state.action is null — no active player` }
+        return { result: false, error: 'ActivePlayerAssert: state.action is null — no active player' }
       }
       const idx = this.state.action.player
       if (isNil(idx) || !this.state.players[idx]) {
-        return { result: false, error: `ActivePlayerAssert: no active player in current action` }
+        return { result: false, error: 'ActivePlayerAssert: no active player in current action' }
       }
       return { result: this.state.players[idx].name === m[1] }
     }
@@ -171,20 +171,20 @@ class ActivePlayerAssert {
 
 // -------------------- Bazaar No Auction Assert --------------------
 class BazaarNoAuctionAssert {
-  constructor(state) {
+  constructor (state) {
     this.REGEXP = /Bazaar noAuction: (\w+)/i
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (m) {
-      const value = (m[1] === 'true' ? true : false)
+      const value = (m[1] === 'true')
       if (this.state.action == null) {
-        return { result: false, error: `BazaarNoAuctionAssert: state.action is null` }
+        return { result: false, error: 'BazaarNoAuctionAssert: state.action is null' }
       }
-	  return { result: this.state.action.items[0].noAuction === value }
-	}
+      return { result: this.state.action.items[0].noAuction === value }
+    }
   }
 }
 
@@ -194,12 +194,12 @@ class BazaarNoAuctionAssert {
 // present) this also fails on an action that should NOT be offered, which is what catches a
 // figure wrongly made deployable. `none` asserts that nothing is offered.
 class AvailableActionsAssert {
-  constructor(state) {
+  constructor (state) {
     this.state = state
     this.REGEXP = /^Available actions:(.*)$/i
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (!m) return
 
@@ -231,12 +231,12 @@ class AvailableActionsAssert {
 
 // -------------------- Available Action Assert --------------------
 class AvailableActionAssert {
-  constructor(state) {
+  constructor (state) {
     this.state = state
     this.REGEXP = /^Available action\s+(\S+)(?:\s+for\s+(\S+))?$/
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (!m) return
 
@@ -250,40 +250,39 @@ class AvailableActionAssert {
     // Find items of this action type
     const items = this.state.action.items.filter(a => a.type === actionType)
     if (!items.length) return { result: false }
-    
+
     if (forId) {
       // Try to match 'tileId', 'token', or 'meeple' properties
       const match = items.find(
         a => (actionType === 'TilePlacement' && a.tileId === forId)
-		 || 
-		 	((actionType === 'TowerPiece' || actionType === 'Tunnel') && a.token === forId)
-		 ||
-		 	(actionType === 'Meeple' && a.meeple === forId)
-		 ||
-		 	(actionType === 'ReturnMeeple' && a.source === forId)
+     ||
+       ((actionType === 'TowerPiece' || actionType === 'Tunnel') && a.token === forId)
+     ||
+       (actionType === 'Meeple' && a.meeple === forId)
+     ||
+       (actionType === 'ReturnMeeple' && a.source === forId)
       )
       return { result: !!match }
     }
 
     // No 'forId' needed, just check if action exists
     return { result: true }
-    
   }
 }
 
 // -------------------- Tile Placement Options Assert --------------------
 class TilePlacementOptionsAssert {
-  constructor(state) {
+  constructor (state) {
     // Capture tileId (\S+ = any non-space) and everything after "options:"
     this.REGEXP = /^TilePlacement (\S+) options: (.*)$/
     this.state = state
   }
 
-  posKey([x, y]) {
+  posKey ([x, y]) {
     return `${x},${y}`
   }
 
-  arraysEqualUnordered(a, b) {
+  arraysEqualUnordered (a, b) {
     if (!a || !b) return false
     if (a.length !== b.length) return false
 
@@ -297,13 +296,13 @@ class TilePlacementOptionsAssert {
     return map.size === 0
   }
 
-  indexByPosition(arr) {
+  indexByPosition (arr) {
     const map = new Map()
     for (const item of arr) map.set(this.posKey(item.position), item)
     return map
   }
 
-  compareOptions(expected, actual) {
+  compareOptions (expected, actual) {
     const errors = []
 
     const expectedMap = this.indexByPosition(expected)
@@ -335,7 +334,7 @@ class TilePlacementOptionsAssert {
     return errors
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (!m) return
 
@@ -354,7 +353,7 @@ class TilePlacementOptionsAssert {
     }
 
     if (this.state.action == null) {
-      return { result: false, error: `TilePlacementOptionsAssert: state.action is null` }
+      return { result: false, error: 'TilePlacementOptionsAssert: state.action is null' }
     }
 
     // Find the TilePlacement item for this tileId
@@ -377,11 +376,11 @@ class TilePlacementOptionsAssert {
 
 // -------------------- Undo Assert --------------------
 class UndoAssert {
-  constructor(state) {
+  constructor (state) {
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     if (assertion === 'Undo is not allowed') return { result: !this.state.undo.allowed }
     if (assertion === 'Undo is allowed') return { result: this.state.undo.allowed }
   }
@@ -389,12 +388,12 @@ class UndoAssert {
 
 // -------------------- Tunnel Token Placement Options --------------------
 class TunnelTokenPlacementOptionsAssert {
-  constructor(state) {
+  constructor (state) {
     this.state = state
     this.REGEXP = /^Tunnel token (\w+) options: (.*)$/
   }
 
-  optionsEqual(a, b) {
+  optionsEqual (a, b) {
     return (
       a.feature === b.feature &&
       a.location === b.location &&
@@ -403,7 +402,7 @@ class TunnelTokenPlacementOptionsAssert {
     )
   }
 
-  arraysEqualUnordered(a, b) {
+  arraysEqualUnordered (a, b) {
     if (a.length !== b.length) return false
     const used = new Array(b.length).fill(false)
     for (const optionA of a) {
@@ -420,7 +419,7 @@ class TunnelTokenPlacementOptionsAssert {
     return true
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (!m) return
 
@@ -439,7 +438,7 @@ class TunnelTokenPlacementOptionsAssert {
     }
 
     if (this.state.action == null) {
-      return { result: false, error: `TunnelTokenPlacementOptionsAssert: state.action is null` }
+      return { result: false, error: 'TunnelTokenPlacementOptionsAssert: state.action is null' }
     }
 
     const actual = this.state.action.items.find(item => item.token === token)
@@ -451,12 +450,12 @@ class TunnelTokenPlacementOptionsAssert {
 
 // -------------------- Ferries Placement Options --------------------
 class FerriesPlacementOptionsAssert {
-  constructor(state) {
+  constructor (state) {
     this.state = state
     this.REGEXP = /^Ferries options:\s*(.*)$/
   }
 
-  optionsEqual(a, b) {
+  optionsEqual (a, b) {
     return (
       a.feature === b.feature &&
       a.location === b.location &&
@@ -465,7 +464,7 @@ class FerriesPlacementOptionsAssert {
     )
   }
 
-  arraysEqualUnordered(a, b) {
+  arraysEqualUnordered (a, b) {
     if (a.length !== b.length) return false
     const used = new Array(b.length).fill(false)
     for (const optionA of a) {
@@ -482,7 +481,7 @@ class FerriesPlacementOptionsAssert {
     return true
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (!m) return
 
@@ -498,7 +497,7 @@ class FerriesPlacementOptionsAssert {
     }
 
     if (this.state.action == null) {
-      return { result: false, error: `FerriesPlacementOptionsAssert: state.action is null` }
+      return { result: false, error: 'FerriesPlacementOptionsAssert: state.action is null' }
     }
 
     const actual = this.state.action.items.find(item => item.type === 'Ferries')
@@ -510,12 +509,12 @@ class FerriesPlacementOptionsAssert {
 
 // -------------------- Meeple Placement Options --------------------
 class MeeplePlacementOptionsAssert {
-  constructor(state) {
+  constructor (state) {
     this.state = state
     this.REGEXP = /^Meeple (\w+) options: (.*)$/
   }
 
-  optionsEqual(a, b) {
+  optionsEqual (a, b) {
     return (
       a.feature === b.feature &&
       a.location === b.location &&
@@ -524,7 +523,7 @@ class MeeplePlacementOptionsAssert {
     )
   }
 
-  arraysEqualUnordered(a, b) {
+  arraysEqualUnordered (a, b) {
     if (a.length !== b.length) return false
     const used = new Array(b.length).fill(false)
     for (const optionA of a) {
@@ -541,7 +540,7 @@ class MeeplePlacementOptionsAssert {
     return true
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (!m) return
 
@@ -572,12 +571,12 @@ class MeeplePlacementOptionsAssert {
 
 // -------------------- ReturnMeeple Options --------------------
 class ReturnMeepleOptionsAssert {
-  constructor(state) {
+  constructor (state) {
     this.state = state
     this.REGEXP = /^ReturnMeeple (\w+) options: (.*)$/
   }
 
-  optionsEqual(a, b) {
+  optionsEqual (a, b) {
     return (
       a.meepleId === b.meepleId &&
       a.featurePointer.feature === b.featurePointer.feature &&
@@ -587,7 +586,7 @@ class ReturnMeepleOptionsAssert {
     )
   }
 
-  arraysEqualUnordered(a, b) {
+  arraysEqualUnordered (a, b) {
     if (a.length !== b.length) return false
     const used = new Array(b.length).fill(false)
     for (const optionA of a) {
@@ -604,7 +603,7 @@ class ReturnMeepleOptionsAssert {
     return true
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (!m) return
 
@@ -616,12 +615,12 @@ class ReturnMeepleOptionsAssert {
 
     for (const match of optionsStr.matchAll(optionRegex)) {
       expectedOptions.push({
-		meepleId: match[1].trim(),
-		featurePointer: {
+        meepleId: match[1].trim(),
+        featurePointer: {
           feature: match[2].trim(),
           location: match[3].trim(),
           position: match[4].split(',').map(v => Number(v.trim()))
-		}
+        }
       })
     }
     if (this.state.action == null) {
@@ -641,41 +640,41 @@ class ReturnMeepleOptionsAssert {
 
 // -------------------- Token Size Assert --------------------
 class TokenSizeAssert {
-  constructor(state) {
+  constructor (state) {
     this.REGEXP = /(\w+) has (\w+) token with (size|count) (\d+)/
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (m) {
       const player = this.state.players[findPlayerIndex(this.state, m[1])]
       const value = parseInt(m[4])
-	  switch(m[3]) {
-		case 'size':
-          return { result: ( player.tokens[m[2]]?.size ?? 0 ) === value }
-		case 'count':
-          return { result: ( player.tokens[m[2]]?.count ?? 0 ) === value }
-		default:
-          return { result: false }
-	  }
+      switch (m[3]) {
+      case 'size':
+        return { result: (player.tokens[m[2]]?.size ?? 0) === value }
+      case 'count':
+        return { result: (player.tokens[m[2]]?.count ?? 0) === value }
+      default:
+        return { result: false }
+      }
     }
   }
 }
 
-// -------------------- Tower Piece Placement Options Assert -------------------- 
+// -------------------- Tower Piece Placement Options Assert --------------------
 class TowerPiecePlacementOptionsAssert {
-  constructor(state) {
+  constructor (state) {
     // Capture piece type (\S+ = any non-space) and everything after "options:"
     this.REGEXP = /^Tower piece (\S+) options: (.*)$/
     this.state = state
   }
 
-  posKey([x, y]) {
+  posKey ([x, y]) {
     return `${x},${y}`
   }
 
-  indexByPosition(arr) {
+  indexByPosition (arr) {
     const map = new Map()
     for (const item of arr) {
       // item is the position itself: [x, y]
@@ -685,7 +684,7 @@ class TowerPiecePlacementOptionsAssert {
     return map
   }
 
-  compareOptions(expected, actual) {
+  compareOptions (expected, actual) {
     const errors = []
 
     const expectedMap = this.indexByPosition(expected)
@@ -707,7 +706,7 @@ class TowerPiecePlacementOptionsAssert {
     return errors
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (!m) return
 
@@ -723,7 +722,7 @@ class TowerPiecePlacementOptionsAssert {
     }
 
     if (this.state.action == null) {
-      return { result: false, error: `TowerPiecePlacementOptionsAssert: state.action is null` }
+      return { result: false, error: 'TowerPiecePlacementOptionsAssert: state.action is null' }
     }
 
     // Find the Tower piece item for this token
@@ -732,7 +731,7 @@ class TowerPiecePlacementOptionsAssert {
     )
 
     if (!towerPiece || !Array.isArray(towerPiece.options)) {
-      console.error(`Tower piece not found or options not an array:`, towerPiece)
+      console.error('Tower piece not found or options not an array:', towerPiece)
       return { result: false }
     }
 
@@ -747,12 +746,12 @@ class TowerPiecePlacementOptionsAssert {
 
 // -------------------- Capture Follower Options --------------------
 class CaptureFollowerOptionsAssert {
-  constructor(state) {
+  constructor (state) {
     this.state = state
     this.REGEXP = /^CaptureFollower options: (.*)$/
   }
 
-  optionsEqual(a, b) {
+  optionsEqual (a, b) {
     return (
       a.meepleId === b.meepleId &&
       a.featurePointer.feature === b.featurePointer.feature &&
@@ -762,7 +761,7 @@ class CaptureFollowerOptionsAssert {
     )
   }
 
-  arraysEqualUnordered(a, b) {
+  arraysEqualUnordered (a, b) {
     if (a.length !== b.length) return false
     const used = new Array(b.length).fill(false)
     for (const optionA of a) {
@@ -779,7 +778,7 @@ class CaptureFollowerOptionsAssert {
     return true
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (!m) return
 
@@ -799,7 +798,7 @@ class CaptureFollowerOptionsAssert {
       })
     }
     if (this.state.action == null) {
-      return { result: false, error: `CaptureFollowerOptionsAssert: state.action is null` }
+      return { result: false, error: 'CaptureFollowerOptionsAssert: state.action is null' }
     }
 
     const actual = this.state.action.items.find(item => item.type === 'CaptureFollower')
@@ -952,12 +951,12 @@ class RansomAssert {
 export const rejectionText = r => (r.tileId ? r.tileId + ' ' : '') + r.message
 
 class RejectedAssert {
-  constructor(state) {
+  constructor (state) {
     this.REGEXP = /^Rejected: (.+)$/
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (m) {
       const rejected = (this.state.rejected || []).map(rejectionText)
@@ -974,12 +973,12 @@ class RejectedAssert {
 // "<player> has <N> <MeepleType> in supply" — how many meeples of a type the player holds (not on
 // the board), e.g. "Alice has 1 MiniFollower in supply" after a Mini Meeple was awarded.
 class MeepleSupplyAssert {
-  constructor(state) {
+  constructor (state) {
     this.REGEXP = /^(\w+) has (\d+) (\w+) in supply$/
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (m) {
       const player = (this.state.players || [])[findPlayerIndex(this.state, m[1])]
@@ -998,12 +997,12 @@ class MeepleSupplyAssert {
 // "Game pack has <N> tiles" — the whole pack of the game as the client counts it (sets + the
 // per-tile overrides, start tile included): what the tile counts / progress are measured against.
 class TilePackAssert {
-  constructor(state) {
+  constructor (state) {
     this.REGEXP = /^(Tile|Game) pack has (\d+) tiles?$/
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (m) {
       const expected = parseInt(m[2], 10)
@@ -1023,12 +1022,12 @@ class TilePackAssert {
 // LAST one counts. "Fairy did not block the dragon" — the history has none. The engine fixture
 // runner (jcz.test.ts) checks the same lines.
 class DragonBlockedAssert {
-  constructor(state) {
+  constructor (state) {
     this.REGEXP = /^Fairy (?:blocked the dragon after (\d+) steps?|did not block the dragon)\.?$/i
     this.state = state
   }
 
-  verify(assertion) {
+  verify (assertion) {
     const m = this.REGEXP.exec(assertion)
     if (m) {
       const events = (this.state.history || []).flatMap(t => t.events || []).filter(e => e.type === 'dragon-blocked')
@@ -1044,7 +1043,7 @@ class DragonBlockedAssert {
   }
 }
 
-export function verifyScenario(state, { description, assertions }) {
+export function verifyScenario (state, { description, assertions }) {
   const result = { description, assertions: [] }
 
   const rules = [
@@ -1054,7 +1053,7 @@ export function verifyScenario(state, { description, assertions }) {
     new PhaseAssert(state),
     new TurnPlayerAssert(state),
     new ActivePlayerAssert(state),
-	new BazaarNoAuctionAssert(state),
+    new BazaarNoAuctionAssert(state),
     new AvailableActionsAssert(state),
     new AvailableActionAssert(state),
     new TilePlacementOptionsAssert(state),
@@ -1062,7 +1061,7 @@ export function verifyScenario(state, { description, assertions }) {
     new TunnelTokenPlacementOptionsAssert(state),
     new FerriesPlacementOptionsAssert(state),
     new MeeplePlacementOptionsAssert(state),
-	new ReturnMeepleOptionsAssert(state),
+    new ReturnMeepleOptionsAssert(state),
     new TokenSizeAssert(state),
     new TowerPiecePlacementOptionsAssert(state),
     new CaptureFollowerOptionsAssert(state),

@@ -19,308 +19,310 @@
          aside (welcome, game windows, players, chat) — whatever shows above the lobby never
          pushes the aside down -->
     <div class="online-columns">
-    <div class="online-main-column">
-    <EngineAlerts />
-    <AppUpdateBox />
-    <!-- the buttons, centred over the lobby (the welcome is at the top of the aside column). The
+      <div class="online-main-column">
+        <EngineAlerts />
+        <AppUpdateBox />
+        <!-- the buttons, centred over the lobby (the welcome is at the top of the aside column). The
          buttons part is a div, not <main>: the lobby below already is the page's one <main>. -->
-    <header :class="{ 'with-menu': isWeb }">
-      <div class="header-main">
-        <section class="button-group">
-          <h3 class="group-title"><OnlineStatus /></h3>
-          <div class="group-buttons">
-            <v-btn :disabled="!connected" large color="primary" @click="createGame()">
-              {{ $t('button.create-game') }}
-            </v-btn>
+        <header :class="{ 'with-menu': isWeb }">
+          <div class="header-main">
+            <section class="button-group">
+              <h3 class="group-title"><OnlineStatus /></h3>
+              <div class="group-buttons">
+                <v-btn :disabled="!connected" large color="primary" @click="createGame()">
+                  {{ $t('button.create-game') }}
+                </v-btn>
 
-            <v-btn :disabled="!connected" large color="primary" @click="openJoinGameDialog()">
-              {{ $t('button.join-game') }}
-            </v-btn>
+                <v-btn :disabled="!connected" large color="primary" @click="openJoinGameDialog()">
+                  {{ $t('button.join-game') }}
+                </v-btn>
 
-            <!-- dev mode only (settings.devMode, the same switch as the Dev menu): a local game
+                <!-- dev mode only (settings.devMode, the same switch as the Dev menu): a local game
                  straight from the lobby, like the menu's New Local Game; needs no connection -->
-            <v-btn
-              v-if="devMode"
-              :disabled="!(engine && engine.ok)"
-              large
-              color="primary"
-              @click="createLocalGame()"
-            >
-              {{ $t('menu.new-local-game') }}
-            </v-btn>
+                <v-btn
+                  v-if="devMode"
+                  :disabled="!(engine && engine.ok)"
+                  large
+                  color="primary"
+                  @click="createLocalGame()"
+                >
+                  {{ $t('menu.new-local-game') }}
+                </v-btn>
 
-            <!-- No Disconnect in the web build: the lobby IS the app there, and web is online-play
+                <!-- No Disconnect in the web build: the lobby IS the app there, and web is online-play
                  only, so going offline leaves nothing to do. Connect still shows when not
                  connected, for the case where the automatic connect did not get through. The
                  template wrapper keeps the v-else paired with "connected" - hiding the button
                  alone would show Connect while already connected. -->
-            <template v-if="connected">
-              <v-btn v-if="!isWeb" large color="secondary" @click="disconnect()">
-                {{ $t('button.disconnect') }}
-              </v-btn>
+                <template v-if="connected">
+                  <v-btn v-if="!isWeb" large color="secondary" @click="disconnect()">
+                    {{ $t('button.disconnect') }}
+                  </v-btn>
+                </template>
+                <v-btn v-else large color="secondary" :loading="connecting" @click="connect()">
+                  {{ $t('button.connect') }}
+                </v-btn>
+              </div>
+            </section>
+          </div>
+        </header>
+        <main>
+          <section class="splash">
+            <img :src="splashImage()">
+            <!-- non-stable builds carry a visible badge next to the splash: α Alpha, Dev, or Web -->
+            <div v-if="buildBadge" class="alpha-badge" :class="buildBadge" :title="appVersion">
+              <span v-if="buildBadge === 'alpha'" class="alpha-symbol">α</span>
+              {{ buildBadge.charAt(0).toUpperCase() + buildBadge.slice(1) }}
+            </div>
+          </section>
+
+          <div v-if="!connected" class="empty-message offline-message">
+            <p>
+              <i>{{ $t('index.online.offline-lobby-hidden') }}</i>
+            </p>
+          </div>
+
+          <div v-if="connected" class="lobby">
+            <h2>{{ $t('index.online.lobby') }}</h2>
+
+            <div v-if="!tilesLoaded" class="empty-message">
+              <p>
+                <i>{{ $t('index.online.loading-game-data') }}</i>
+              </p>
+            </div>
+
+            <template v-else>
+              <div v-if="!verifiedGamePublicList.length" class="empty-message">
+                <p>
+                  <i>{{ $t('index.online.no-public-games') }}</i>
+                </p>
+              </div>
+
+              <div class="game-list public">
+                <div
+                  v-for="{ game, slots, valid, unsupported, isOwner, isStarted, isOpen } in verifiedGamePublicList"
+                  :key="game.gameId + '#' + addonsReloadTick"
+                  class="game"
+                  :class="{ 'open-in-window': isOpen }"
+                >
+                  <div v-if="isOpen" class="open-badge">{{ $t('index.online.opened-in-window') }}</div>
+                  <div v-if="game.name" class="game-name">
+                    {{ game.name }}
+                  </div>
+
+                  <div class="game-header">
+                    <span class="game-key">{{ game.key.substring(0,3) }}-{{ game.key.substring(3) }}</span>
+                    <span class="game-started">
+                      <span v-if="isStarted">
+                        {{ formatDate(game.started) }}
+                      </span>
+                      <span v-if="!isStarted">
+                        {{ $t('index.online.not-yet-started') }}
+                      </span>
+                      <!-- progress = tiles placed / total, sent by the client on each COMMIT -->
+                      <span v-if="game.progress" class="game-progress" :title="$t('game.tiles-progress')">
+                        <ScoringIcon name="tiles" :size="14" /> {{ game.progress }}
+                      </span>
+                      <!-- public-game player cap (taken / max), when the owner set one -->
+                      <span v-if="game.setup.options && game.setup.options.maxPlayers" class="game-maxplayers" :title="$t('index.online.max-players-title')">
+                        <v-icon x-small>fas fa-users</v-icon> {{ slots.length }}/{{ game.setup.options.maxPlayers }}
+                      </span>
+                    </span>
+                  </div>
+
+                  <div
+                    class="game-slots"
+                    :class="{ full: slots.length > 8 }"
+                  >
+                    <div
+                      v-for="s in slots"
+                      :key="s.number"
+                      :class="'game-slot color color-' + s.number + ' ' + ((s.clientId == clientId) ? 'local' : '') + ' ' + ((s.sessionId || s.clientId == clientId) ? '' : 'disconnected')"
+                      :title="s.name"
+                    >
+                      <div class="meeple">
+                        <!-- an AI seat (played by its owner's client): a robot head on the meeple -->
+                        <Meeple type="SmallFollower" :ai="!!s.ai" />
+                        <!-- before the start: ✓ a player who pressed Ready on the slot page, ✗ one who has not
+                       (only players whose app has the Ready button; AI seats have none) -->
+                        <span v-if="!isStarted && readyMark(s, game)" class="ready-mark" :class="readyMark(s, game)" :title="readyMark(s, game) === 'ready' ? $t('game-setup.open-game.ready') : $t('game-setup.open-game.not-ready')">
+                          <v-icon>{{ readyMark(s, game) === 'ready' ? 'fas fa-check' : 'fas fa-times' }}</v-icon>
+                        </span>
+                      </div>
+                      <div class="name">
+                        {{ s.name }}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div :class="{ invalid: !valid }">
+                    <GameSetupOverviewInline :sets="game.setup.sets" :elements="game.setup.elements" :tile-overrides="game.setup.tileOverrides" />
+                  </div>
+                  <!-- this app has no tile images for part of the game (the web build: no Princess & Dragon…) -->
+                  <div v-if="unsupported" class="unsupported-info">
+                    <v-icon small>fas fa-ban</v-icon>
+                    <span>{{ $t('index.online.not-in-this-app', { names: unsupported }) }}</span>
+                  </div>
+
+                  <div class="buttons">
+                    <v-btn color="primary" :disabled="!valid || !connected" @click="resume(game)"><v-icon left>fa-play</v-icon> {{ $t('button.join-game') }}</v-btn>
+                    <!-- only the creator can delete a public game that has not started: nobody else sees the button -->
+                    <v-btn v-if="!isStarted && isOwner" color="secondary" :disabled="!connected" :title="$t('index.online.abandon-game')" @click="del(game)"><v-icon>fa-trash-alt</v-icon></v-btn>
+                  </div>
+                </div>
+              </div>
             </template>
-            <v-btn v-else large color="secondary" :loading="connecting" @click="connect()">
-              {{ $t('button.connect') }}
-            </v-btn>
           </div>
-        </section>
-      </div>
-    </header>
-    <main>
-      <section class="splash">
-        <img :src="splashImage()" />
-        <!-- non-stable builds carry a visible badge next to the splash: α Alpha, Dev, or Web -->
-        <div v-if="buildBadge" class="alpha-badge" :class="buildBadge" :title="appVersion">
-          <span v-if="buildBadge === 'alpha'" class="alpha-symbol">α</span>
-          {{ buildBadge.charAt(0).toUpperCase() + buildBadge.slice(1) }}
-        </div>
-      </section>
 
-      <div v-if="!connected" class="empty-message offline-message">
-        <p>
-          <i>{{ $t('index.online.offline-lobby-hidden') }}</i>
-        </p>
-      </div>
+          <div v-if="connected" class="games-in-progress">
+            <h2>{{ $t('index.online.games-in-progress') }}</h2>
 
-      <div v-if="connected" class="lobby">
-        <h2>{{ $t('index.online.lobby') }}</h2>
-
-        <div v-if="!tilesLoaded" class="empty-message">
-          <p>
-            <i>{{ $t('index.online.loading-game-data') }}</i>
-          </p>
-        </div>
-
-        <template v-else>
-        <div v-if="!verifiedGamePublicList.length" class="empty-message">
-          <p>
-            <i>{{ $t('index.online.no-public-games') }}</i>
-          </p>
-        </div>
-
-        <div class="game-list public">
-          <div
-            v-for="{ game, slots, valid, unsupported, isOwner, isStarted, isOpen } in verifiedGamePublicList"
-            :key="game.gameId + '#' + addonsReloadTick"
-            class="game"
-            :class="{ 'open-in-window': isOpen }"
-          >
-            <div v-if="isOpen" class="open-badge">{{ $t('index.online.opened-in-window') }}</div>
-            <div v-if="game.name" class="game-name">
-              {{ game.name }}
+            <div v-if="!tilesLoaded" class="empty-message">
+              <p>
+                <i>{{ $t('index.online.loading-game-data') }}</i>
+              </p>
             </div>
 
-            <div class="game-header">
-              <span class="game-key">{{ game.key.substring(0,3) }}-{{ game.key.substring(3) }}</span>
-              <span class="game-started">
-                <span v-if="isStarted">
-                  {{ formatDate(game.started) }}
-                </span>
-                <span v-if="!isStarted">
-                  {{ $t('index.online.not-yet-started') }}
-                </span>
-                <!-- progress = tiles placed / total, sent by the client on each COMMIT -->
-                <span v-if="game.progress" class="game-progress" :title="$t('game.tiles-progress')">
-                  <ScoringIcon name="tiles" :size="14" /> {{ game.progress }}
-                </span>
-                <!-- public-game player cap (taken / max), when the owner set one -->
-                <span v-if="game.setup.options && game.setup.options.maxPlayers" class="game-maxplayers" :title="$t('index.online.max-players-title')">
-                  <v-icon x-small>fas fa-users</v-icon> {{ slots.length }}/{{ game.setup.options.maxPlayers }}
-                </span>
-              </span>
-            </div>
-
-            <div
-              class="game-slots"
-              :class="{ full: slots.length > 8 }"
-            >
-              <div
-                v-for="s in slots"
-                :key="s.number"
-                :class="'game-slot color color-' + s.number + ' ' + ((s.clientId == clientId) ? 'local' : '') + ' ' + ((s.sessionId || s.clientId == clientId) ? '' : 'disconnected')"
-                :title="s.name"
-              >
-                <div class="meeple">
-                  <!-- an AI seat (played by its owner's client): a robot head on the meeple -->
-                  <Meeple type="SmallFollower" :ai="!!s.ai" />
-                  <!-- before the start: ✓ a player who pressed Ready on the slot page, ✗ one who has not
-                       (only players whose app has the Ready button; AI seats have none) -->
-                  <span v-if="!isStarted && readyMark(s, game)" class="ready-mark" :class="readyMark(s, game)" :title="readyMark(s, game) === 'ready' ? $t('game-setup.open-game.ready') : $t('game-setup.open-game.not-ready')">
-                    <v-icon>{{ readyMark(s, game) === 'ready' ? 'fas fa-check' : 'fas fa-times' }}</v-icon>
-                  </span>
-                </div>
-                <div class="name">
-                  {{ s.name }}
-                </div>
+            <template v-else>
+              <div v-if="!verifiedGameList.length" class="empty-message">
+                <p>
+                  <i>{{ $t('index.online.you-have-no-game-in-progress') }}</i>
+                </p>
               </div>
-            </div>
 
-            <div :class="{ invalid: !valid }">
-              <GameSetupOverviewInline :sets="game.setup.sets" :elements="game.setup.elements" :tile-overrides="game.setup.tileOverrides" />
-            </div>
-            <!-- this app has no tile images for part of the game (the web build: no Princess & Dragon…) -->
-            <div v-if="unsupported" class="unsupported-info">
-              <v-icon small>fas fa-ban</v-icon>
-              <span>{{ $t('index.online.not-in-this-app', { names: unsupported }) }}</span>
-            </div>
+              <div class="game-list player">
+                <div
+                  v-for="{ game, slots, valid, unsupported, isOwner, isStarted, isOpen, isSeated, resigned } in verifiedGameList"
+                  :key="game.gameId + '#' + addonsReloadTick"
+                  class="game"
+                  :class="{ 'open-in-window': isOpen }"
+                >
+                  <div v-if="isOpen" class="open-badge">{{ $t('index.online.opened-in-window') }}</div>
+                  <div v-if="game.name" class="game-name">
+                    {{ game.name }}
+                  </div>
 
-            <div class="buttons">
-              <v-btn color="primary" :disabled="!valid || !connected" @click="resume(game)"><v-icon left>fa-play</v-icon> {{ $t('button.join-game') }}</v-btn>
-              <!-- only the creator can delete a public game that has not started: nobody else sees the button -->
-              <v-btn v-if="!isStarted && isOwner" color="secondary" :disabled="!connected" :title="$t('index.online.abandon-game')" @click="del(game)"><v-icon>fa-trash-alt</v-icon></v-btn>
-            </div>
-          </div>
-        </div>
-        </template>
-      </div>
+                  <div class="game-header">
+                    <span class="game-key">{{ game.key.substring(0,3) }}-{{ game.key.substring(3) }}</span>
+                    <span class="game-started">
+                      <span v-if="isStarted">
+                        {{ formatDate(game.started) }}
+                      </span>
+                      <span v-if="!isStarted">
+                        {{ $t('index.online.not-yet-started') }}
+                      </span>
+                      <!-- progress = tiles placed / total, sent by the client on each COMMIT -->
+                      <span v-if="game.progress" class="game-progress" :title="$t('game.tiles-progress')">
+                        <ScoringIcon name="tiles" :size="14" /> {{ game.progress }}
+                      </span>
+                      <!-- public-game player cap (taken / max), when the owner set one -->
+                      <span v-if="game.setup.options && game.setup.options.maxPlayers" class="game-maxplayers" :title="$t('index.online.max-players-title')">
+                        <v-icon x-small>fas fa-users</v-icon> {{ slots.length }}/{{ game.setup.options.maxPlayers }}
+                      </span>
+                    </span>
+                  </div>
 
-      <div v-if="connected" class="games-in-progress">
-        <h2>{{ $t('index.online.games-in-progress') }}</h2>
-
-        <div v-if="!tilesLoaded" class="empty-message">
-          <p>
-            <i>{{ $t('index.online.loading-game-data') }}</i>
-          </p>
-        </div>
-
-        <template v-else>
-        <div v-if="!verifiedGameList.length" class="empty-message">
-          <p>
-            <i>{{ $t('index.online.you-have-no-game-in-progress') }}</i>
-          </p>
-        </div>
-
-        <div class="game-list player">
-          <div
-            v-for="{ game, slots, valid, unsupported, isOwner, isStarted, isOpen, isSeated, resigned } in verifiedGameList"
-            :key="game.gameId + '#' + addonsReloadTick"
-            class="game"
-            :class="{ 'open-in-window': isOpen }"
-          >
-            <div v-if="isOpen" class="open-badge">{{ $t('index.online.opened-in-window') }}</div>
-            <div v-if="game.name" class="game-name">
-              {{ game.name }}
-            </div>
-
-            <div class="game-header">
-              <span class="game-key">{{ game.key.substring(0,3) }}-{{ game.key.substring(3) }}</span>
-              <span class="game-started">
-                <span v-if="isStarted">
-                  {{ formatDate(game.started) }}
-                </span>
-                <span v-if="!isStarted">
-                  {{ $t('index.online.not-yet-started') }}
-                </span>
-                <!-- progress = tiles placed / total, sent by the client on each COMMIT -->
-                <span v-if="game.progress" class="game-progress" :title="$t('game.tiles-progress')">
-                  <ScoringIcon name="tiles" :size="14" /> {{ game.progress }}
-                </span>
-                <!-- public-game player cap (taken / max), when the owner set one -->
-                <span v-if="game.setup.options && game.setup.options.maxPlayers" class="game-maxplayers" :title="$t('index.online.max-players-title')">
-                  <v-icon x-small>fas fa-users</v-icon> {{ slots.length }}/{{ game.setup.options.maxPlayers }}
-                </span>
-              </span>
-            </div>
-
-            <div
-              class="game-slots"
-              :class="{ full: slots.length > 8 }"
-            >
-              <div
-                v-for="s in slots"
-                :key="s.number"
-                :class="'game-slot color color-' + s.number + ' ' + ((s.clientId == clientId) ? 'local' : '') + ' ' + ((s.sessionId || s.clientId == clientId) ? '' : 'disconnected')"
-                :title="s.name"
-              >
-                <div class="meeple">
-                  <!-- an AI seat (played by its owner's client): a robot head on the meeple -->
-                  <Meeple type="SmallFollower" :ai="!!s.ai" />
-                  <!-- before the start: ✓ a player who pressed Ready on the slot page, ✗ one who has not
+                  <div
+                    class="game-slots"
+                    :class="{ full: slots.length > 8 }"
+                  >
+                    <div
+                      v-for="s in slots"
+                      :key="s.number"
+                      :class="'game-slot color color-' + s.number + ' ' + ((s.clientId == clientId) ? 'local' : '') + ' ' + ((s.sessionId || s.clientId == clientId) ? '' : 'disconnected')"
+                      :title="s.name"
+                    >
+                      <div class="meeple">
+                        <!-- an AI seat (played by its owner's client): a robot head on the meeple -->
+                        <Meeple type="SmallFollower" :ai="!!s.ai" />
+                        <!-- before the start: ✓ a player who pressed Ready on the slot page, ✗ one who has not
                        (only players whose app has the Ready button; AI seats have none) -->
-                  <span v-if="!isStarted && readyMark(s, game)" class="ready-mark" :class="readyMark(s, game)" :title="readyMark(s, game) === 'ready' ? $t('game-setup.open-game.ready') : $t('game-setup.open-game.not-ready')">
-                    <v-icon>{{ readyMark(s, game) === 'ready' ? 'fas fa-check' : 'fas fa-times' }}</v-icon>
-                  </span>
-                </div>
-                <div class="name">
-                  {{ s.name }}
-                </div>
-              </div>
-            </div>
+                        <span v-if="!isStarted && readyMark(s, game)" class="ready-mark" :class="readyMark(s, game)" :title="readyMark(s, game) === 'ready' ? $t('game-setup.open-game.ready') : $t('game-setup.open-game.not-ready')">
+                          <v-icon>{{ readyMark(s, game) === 'ready' ? 'fas fa-check' : 'fas fa-times' }}</v-icon>
+                        </span>
+                      </div>
+                      <div class="name">
+                        {{ s.name }}
+                      </div>
+                    </div>
+                  </div>
 
-            <div :class="{ invalid: !valid }">
-              <GameSetupOverviewInline :sets="game.setup.sets" :elements="game.setup.elements" :tile-overrides="game.setup.tileOverrides" />
-            </div>
-            <!-- this app has no tile images for part of the game (the web build: no Princess & Dragon…) -->
-            <div v-if="unsupported" class="unsupported-info">
-              <v-icon small>fas fa-ban</v-icon>
-              <span>{{ $t('index.online.not-in-this-app', { names: unsupported }) }}</span>
-            </div>
+                  <div :class="{ invalid: !valid }">
+                    <GameSetupOverviewInline :sets="game.setup.sets" :elements="game.setup.elements" :tile-overrides="game.setup.tileOverrides" />
+                  </div>
+                  <!-- this app has no tile images for part of the game (the web build: no Princess & Dragon…) -->
+                  <div v-if="unsupported" class="unsupported-info">
+                    <v-icon small>fas fa-ban</v-icon>
+                    <span>{{ $t('index.online.not-in-this-app', { names: unsupported }) }}</span>
+                  </div>
 
-            <!-- resigned while this player was away: who resigned and who won, until dismissed -->
-            <div v-if="resigned" class="resigned-info">
-              <v-icon small>fas fa-flag</v-icon>
-              <span>{{ $t('game.resign.player-resigned', { name: resigned.name }) }}</span>
-              <span v-if="resigned.iWon" class="winner">{{ $t('game.resign.you-win') }}</span>
-              <span v-else-if="resigned.winners" class="winner">{{ $t('game.resign.winner', { name: resigned.winners }) }}</span>
-            </div>
+                  <!-- resigned while this player was away: who resigned and who won, until dismissed -->
+                  <div v-if="resigned" class="resigned-info">
+                    <v-icon small>fas fa-flag</v-icon>
+                    <span>{{ $t('game.resign.player-resigned', { name: resigned.name }) }}</span>
+                    <span v-if="resigned.iWon" class="winner">{{ $t('game.resign.you-win') }}</span>
+                    <span v-else-if="resigned.winners" class="winner">{{ $t('game.resign.winner', { name: resigned.winners }) }}</span>
+                  </div>
 
-            <div class="buttons">
-              <v-btn color="primary" :disabled="!valid || !connected" @click="resume(game)"><v-icon left>fa-play</v-icon> {{ $t('button.resume') }}</v-btn>
-              <!-- a resigned game: dismiss it from the list -->
-              <v-btn v-if="resigned" color="secondary" :disabled="!connected" :title="$t('button.close')" @click="dismissResigned(game)"><v-icon>fa-times</v-icon></v-btn>
-              <!-- a started game: resign it (all of this player's human seats; their AI players stay in) -->
-              <v-btn v-else-if="isStarted" color="secondary" :disabled="!isSeated || !connected" :title="$t('menu.resign-game')" @click="resign(game)"><v-icon>fas fa-flag</v-icon></v-btn>
-              <!-- not started, someone else's game this app cannot open (a missing add-on, no tiles):
+                  <div class="buttons">
+                    <v-btn color="primary" :disabled="!valid || !connected" @click="resume(game)"><v-icon left>fa-play</v-icon> {{ $t('button.resume') }}</v-btn>
+                    <!-- a resigned game: dismiss it from the list -->
+                    <v-btn v-if="resigned" color="secondary" :disabled="!connected" :title="$t('button.close')" @click="dismissResigned(game)"><v-icon>fa-times</v-icon></v-btn>
+                    <!-- a started game: resign it (all of this player's human seats; their AI players stay in) -->
+                    <v-btn v-else-if="isStarted" color="secondary" :disabled="!isSeated || !connected" :title="$t('menu.resign-game')" @click="resign(game)"><v-icon>fas fa-flag</v-icon></v-btn>
+                    <!-- not started, someone else's game this app cannot open (a missing add-on, no tiles):
                    give my seats up from here, the slot page is out of reach -->
-              <v-btn v-else-if="!isOwner && !valid && isSeated" color="secondary" :disabled="!connected" :title="$t('index.online.leave-seats')" @click="leaveSeats(game)"><v-icon>fas fa-sign-out-alt</v-icon></v-btn>
-              <!-- not started yet: the owner can delete it -->
-              <v-btn v-else color="secondary" :disabled="!isOwner || !connected" :title="$t('index.online.abandon-game')" @click="del(game)"><v-icon>fa-trash-alt</v-icon></v-btn>
-            </div>
+                    <v-btn v-else-if="!isOwner && !valid && isSeated" color="secondary" :disabled="!connected" :title="$t('index.online.leave-seats')" @click="leaveSeats(game)"><v-icon>fas fa-sign-out-alt</v-icon></v-btn>
+                    <!-- not started yet: the owner can delete it -->
+                    <v-btn v-else color="secondary" :disabled="!isOwner || !connected" :title="$t('index.online.abandon-game')" @click="del(game)"><v-icon>fa-trash-alt</v-icon></v-btn>
+                  </div>
+                </div>
+              </div>
+            </template>
           </div>
-        </div>
-        </template>
+        </main>
       </div>
-    </main>
-    </div>
 
-    <div class="online-aside-column">
-      <aside class="header-aside" :class="{ 'with-menu': isWeb }">
-        <!-- the name the server knows this client by -->
-        <i18n v-if="connected && myName" path="index.online.welcome" tag="span" class="welcome">
-          <template #name><strong class="name">{{ myName }}</strong></template>
-        </i18n>
-      </aside>
-    <aside class="global-chat-aside">
-      <!-- game windows are a multi-window (desktop) feature; the single-window web build has none -->
-      <template v-if="!isWeb">
-        <h2>{{ $t('open-windows.title') }}</h2>
-        <OpenGameWindows class="open-windows-block" />
-      </template>
-      <!-- currently connected clients (excluding yourself), with idle vs in-game status -->
-      <h2>{{ $t('index.online.players-online', { count: otherClients.length }) }}</h2>
-      <ul class="clients-list">
-        <!-- compatible players first; an incompatible one (protocol mismatch) is dimmed and marked -->
-        <li v-for="c in otherClients" :key="c.clientId" class="client" :class="{ incompatible: !!clientMismatch(c) }">
-          <span class="status-dot" :class="c.playing ? 'playing' : 'idle'" />
-          <CountryFlag :country="c.country" />
-          <span class="client-name">{{ c.name || '—' }}</span>
-          <!-- arrow down: they run an older protocol than this app accepts; arrow up: they need a
+      <div class="online-aside-column">
+        <aside class="header-aside" :class="{ 'with-menu': isWeb }">
+          <!-- the name the server knows this client by -->
+          <i18n v-if="connected && myName" path="index.online.welcome" tag="span" class="welcome">
+            <template #name><strong class="name">{{ myName }}</strong></template>
+          </i18n>
+        </aside>
+        <aside class="global-chat-aside">
+          <!-- game windows are a multi-window (desktop) feature; the single-window web build has none -->
+          <template v-if="!isWeb">
+            <h2>{{ $t('open-windows.title') }}</h2>
+            <OpenGameWindows class="open-windows-block" />
+          </template>
+          <!-- currently connected clients (excluding yourself), with idle vs in-game status -->
+          <h2>{{ $t('index.online.players-online', { count: otherClients.length }) }}</h2>
+          <ul class="clients-list">
+            <!-- compatible players first; an incompatible one (protocol mismatch) is dimmed and marked -->
+            <li v-for="c in otherClients" :key="c.clientId" class="client" :class="{ incompatible: !!clientMismatch(c) }">
+              <span class="status-dot" :class="c.playing ? 'playing' : 'idle'" />
+              <CountryFlag :country="c.country" />
+              <span class="client-name">{{ c.name || '—' }}</span>
+              <!-- arrow down: they run an older protocol than this app accepts; arrow up: they need a
                newer one than this app has; unlink: their version is unknown -->
-          <v-icon
-            v-if="clientMismatch(c)"
-            x-small
-            class="incompatible-icon"
-            :title="$t('index.online.incompatible-version-' + clientMismatch(c), { version: c.protocolVersion || '?' })"
-          >{{ mismatchIcon(c) }}</v-icon>
-          <span class="client-status">{{ c.playing ? $t('index.online.status-in-game') : $t('index.online.status-idle') }}</span>
-        </li>
-        <li v-if="!otherClients.length" class="client empty">{{ $t('index.online.no-clients') }}</li>
-      </ul>
-      <!-- the section is titled Global chat; the panel's own title bar is not repeated inline -->
-      <h2>{{ $t('chat.global-chat') }}</h2>
-      <GlobalChat inline />
-    </aside>
-    </div>
+              <v-icon
+                v-if="clientMismatch(c)"
+                x-small
+                class="incompatible-icon"
+                :title="$t('index.online.incompatible-version-' + clientMismatch(c), { version: c.protocolVersion || '?' })"
+              >
+                {{ mismatchIcon(c) }}
+              </v-icon>
+              <span class="client-status">{{ c.playing ? $t('index.online.status-in-game') : $t('index.online.status-idle') }}</span>
+            </li>
+            <li v-if="!otherClients.length" class="client empty">{{ $t('index.online.no-clients') }}</li>
+          </ul>
+          <!-- the section is titled Global chat; the panel's own title bar is not repeated inline -->
+          <h2>{{ $t('chat.global-chat') }}</h2>
+          <GlobalChat inline />
+        </aside>
+      </div>
     </div>
 
     <v-dialog
@@ -364,7 +366,7 @@
         <v-card-text>
           <v-container>
             <p>{{ $t('index.online.paste-a-game-key') }}</p>
-            <v-text-field ref="joinInput" v-model="joinGameId" :label="$t('index.online.game-id')" @keydown.enter="joinGame"  />
+            <v-text-field ref="joinInput" v-model="joinGameId" :label="$t('index.online.game-id')" @keydown.enter="joinGame" />
             <v-alert
               v-if="joinError"
               type="error"
@@ -388,15 +390,16 @@
     >
       <v-card>
         <v-card-title>
-          <span class="headline"></span>
+          <span class="headline" />
         </v-card-title>
         <v-card-text>
           <v-container>
             <p>{{ getAlertMessageText }}</p>
             <div
-                v-for="link in getAlertMessageLinks"
-              >
-                <div><a :href="link.url" target="_blank">{{ link.title }}</a></div>
+              v-for="link in getAlertMessageLinks"
+              :key="link.url"
+            >
+              <div><a :href="link.url" target="_blank">{{ link.title }}</a></div>
             </div>
           </v-container>
         </v-card-text>
@@ -432,7 +435,6 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-
   </div>
 </template>
 
@@ -518,20 +520,20 @@ export default {
       connecting: state => state.networking.connectionStatus === STATUS_CONNECTING || state.networking.connectionStatus === STATUS_RECONNECTING
     }),
 
-    getAlertMessageLinks() {
-      return this.alertMessage && this.alertMessage.message.links ? this.alertMessage.message.links : [];
+    getAlertMessageLinks () {
+      return this.alertMessage && this.alertMessage.message.links ? this.alertMessage.message.links : []
     },
-    getAlertMessageText() {
-      return this.alertMessage && this.alertMessage.message.message ? this.alertMessage.message.message : '';
+    getAlertMessageText () {
+      return this.alertMessage && this.alertMessage.message.message ? this.alertMessage.message.message : ''
     },
     showAlertMessage: {
-      get() {
-        return this.alertMessage && this.alertMessage.message && !this.hideAlertMessage;
+      get () {
+        return this.alertMessage && this.alertMessage.message && !this.hideAlertMessage
       },
-      set(value) {
+      set (value) {
         // When dialog is dismissed (value goes false), set hideAlertMessage=true
         if (!value) {
-          this.hideAlertMessage = true;
+          this.hideAlertMessage = true
         }
       }
     },
@@ -603,44 +605,6 @@ export default {
     }
   },
 
-  mounted () {
-    if (this.connected) {
-      this.sendGameLists()
-    } else {
-      // /online is the default lobby screen: instead of bouncing home when offline, try to
-      // connect automatically (silently) and stay here.
-      this.maybeAutoConnect()
-    }
-    // Games are created/started in their own windows: refresh the lists whenever the user
-    // comes back to this lobby window, or a freshly created game never shows up in them.
-    this._onWindowFocus = () => { if (this.connected) this.sendGameLists() }
-    window.addEventListener('focus', this._onWindowFocus)
-    // track open game windows to mark game boxes that are already open in one
-    this.$windows.listGameWindows().then(list => { this.openWindows = list })
-    this._unsubscribeWindows = this.$windows.onWindowsChanged(list => { this.openWindows = list })
-    // Close the Join dialog on Esc. Vuetify's built-in Esc-to-close doesn't fire here (its keydown
-    // listener lives on .v-dialog__content and isn't invoked for this dialog), so use a raw
-    // capture-phase listener — immune to that and guaranteed to run before anything can swallow it.
-    this._onEscKey = (ev) => {
-      if (ev.key === 'Escape' && this.showJoinDialog) this.showJoinDialog = false
-    }
-    window.addEventListener('keydown', this._onEscKey, true)
-    // main menu: Create online game / Join online game (enabled only here, while connected)
-    this._onMenuCreate = () => { if (this.connected) this.createGame() }
-    this._onMenuJoin = () => { if (this.connected) this.openJoinGameDialog() }
-    this.$root.$on('online.create-game', this._onMenuCreate)
-    this.$root.$on('online.join-game', this._onMenuJoin)
-  },
-
-  beforeDestroy () {
-    this._onClose && this.$connection.off('close', this._onClose)
-    this._onWindowFocus && window.removeEventListener('focus', this._onWindowFocus)
-    this._unsubscribeWindows && this._unsubscribeWindows()
-    this._onEscKey && window.removeEventListener('keydown', this._onEscKey, true)
-    this.$root.$off('online.create-game', this._onMenuCreate)
-    this.$root.$off('online.join-game', this._onMenuJoin)
-  },
-
   watch: {
     // Settings (and therefore the nickname) load asynchronously at startup, so the initial
     // mount may run before they are ready. Retry the auto-connect once they arrive.
@@ -663,14 +627,52 @@ export default {
     },
 
     alertMessage: {
-      handler(newVal) {
+      handler (newVal) {
         // When a new message arrives, show dialog
         if (newVal && newVal.message) {
-          this.hideAlertMessage = false;
+          this.hideAlertMessage = false
         }
       },
       deep: true
     }
+  },
+
+  mounted () {
+    if (this.connected) {
+      this.sendGameLists()
+    } else {
+      // /online is the default lobby screen: instead of bouncing home when offline, try to
+      // connect automatically (silently) and stay here.
+      this.maybeAutoConnect()
+    }
+    // Games are created/started in their own windows: refresh the lists whenever the user
+    // comes back to this lobby window, or a freshly created game never shows up in them.
+    this._onWindowFocus = () => { if (this.connected) this.sendGameLists() }
+    window.addEventListener('focus', this._onWindowFocus)
+    // track open game windows to mark game boxes that are already open in one
+    this.$windows.listGameWindows().then(list => { this.openWindows = list })
+    this._unsubscribeWindows = this.$windows.onWindowsChanged(list => { this.openWindows = list })
+    // Close the Join dialog on Esc. Vuetify's built-in Esc-to-close doesn't fire here (its keydown
+    // listener lives on .v-dialog__content and isn't invoked for this dialog), so use a raw
+    // capture-phase listener — immune to that and guaranteed to run before anything can swallow it.
+    this._onEscKey = ev => {
+      if (ev.key === 'Escape' && this.showJoinDialog) this.showJoinDialog = false
+    }
+    window.addEventListener('keydown', this._onEscKey, true)
+    // main menu: Create online game / Join online game (enabled only here, while connected)
+    this._onMenuCreate = () => { if (this.connected) this.createGame() }
+    this._onMenuJoin = () => { if (this.connected) this.openJoinGameDialog() }
+    this.$root.$on('online.create-game', this._onMenuCreate)
+    this.$root.$on('online.join-game', this._onMenuJoin)
+  },
+
+  beforeDestroy () {
+    this._onClose && this.$connection.off('close', this._onClose)
+    this._onWindowFocus && window.removeEventListener('focus', this._onWindowFocus)
+    this._unsubscribeWindows && this._unsubscribeWindows()
+    this._onEscKey && window.removeEventListener('keydown', this._onEscKey, true)
+    this.$root.$off('online.create-game', this._onMenuCreate)
+    this.$root.$off('online.join-game', this._onMenuJoin)
   },
 
   methods: {
@@ -777,10 +779,10 @@ export default {
       this.$router.push('/game-setup')
     },
 
-    formatDate(date) {
-      return new Date(date).toLocaleString(this.locale);
+    formatDate (date) {
+      return new Date(date).toLocaleString(this.locale)
     },
-    
+
     openJoinGameDialog () {
       this.joinGameId = ''
       this.showJoinDialog = true
@@ -1206,15 +1208,15 @@ h2
 
     &.local
       font-weight: bolder
-      
+
       +theme using ($theme)
         color: map-get($theme, 'local-player-color')
-      
+
     &.disconnected
-      
-      svg.meeple 
+
+      svg.meeple
         fill: white
-        
+
         +theme using ($theme)
           filter: map-get($theme, 'disconnected-filter')
 

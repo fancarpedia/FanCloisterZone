@@ -54,7 +54,7 @@ export default {
       try {
         return item.options[0]?.position
       } catch {}
-        return null
+      return null
     }
   }
 }

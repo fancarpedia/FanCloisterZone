@@ -54,18 +54,18 @@ export default {
         this.$store.dispatch('gameSetup/setRuleConfig', { id: this.rule.id, config: value })
       }
     },
-    
-    values() {
+
+    values () {
       return this.rule.values.map(value => {
         return {
-          text: this.$t(['game-setup.variant',this.rule.id,value.value].join('.')),
+          text: this.$t(['game-setup.variant', this.rule.id, value.value].join('.')),
           value: value.value
         }
-      });
+      })
     },
 
     title () {
-      return this.$t(['game-setup.variant',this.rule.id,this.value].join('.'))
+      return this.$t(['game-setup.variant', this.rule.id, this.value].join('.'))
     }
   }
 }

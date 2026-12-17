@@ -57,13 +57,18 @@ describe('systemChatText', () => {
 
   it('names come from the locale when it has them', () => {
     const $te = key => key.startsWith('chat.system.') || key === 'game.element.phantom' || key === 'expansion.inns-and-cathedrals'
-    const $tt = (key, params) => key === 'game.element.phantom' ? 'Phantom'
-      : key === 'expansion.inns-and-cathedrals' ? 'Hostince a katedrály'
+    const $tt = (key, params) => key === 'game.element.phantom'
+      ? 'Phantom'
+      : key === 'expansion.inns-and-cathedrals'
+        ? 'Hostince a katedrály'
         : $t(key, params)
-    expect(systemChatText({ system: 'setup', details: [
-      { kind: 'element', key: 'phantom', from: 1, to: 3 },
-      { kind: 'set', key: 'inns-and-cathedrals:1', from: null, to: 2 }
-    ] }, $tt, $te)).toBe('chat.system.set-to {"name":"Phantom","value":3}, chat.system.set-to {"name":"Hostince a katedrály","value":2}')
+    expect(systemChatText({
+      system: 'setup',
+      details: [
+        { kind: 'element', key: 'phantom', from: 1, to: 3 },
+        { kind: 'set', key: 'inns-and-cathedrals:1', from: null, to: 2 }
+      ]
+    }, $tt, $te)).toBe('chat.system.set-to {"name":"Phantom","value":3}, chat.system.set-to {"name":"Hostince a katedrály","value":2}')
   })
 
   it('a removed timer, a changed start', () => {
@@ -74,21 +79,30 @@ describe('systemChatText', () => {
   it('the added and the removed things each in one part (Abbot and Garden)', () => {
     const $te = key => key.startsWith('chat.system.') || ['game.element.abbot', 'game.element.garden'].includes(key)
     const $tt = (key, params) => key === 'game.element.abbot' ? 'Abbot' : key === 'game.element.garden' ? 'Garden' : $t(key, params)
-    expect(systemChatText({ system: 'setup', details: [
-      { kind: 'element', key: 'abbot', from: null, to: 1 },
-      { kind: 'element', key: 'garden', from: null, to: true }
-    ] }, $tt, $te)).toBe('chat.system.added {"name":"Abbot and Garden"}')
-    expect(systemChatText({ system: 'setup', details: [
-      { kind: 'element', key: 'abbot', from: 1, to: null },
-      { kind: 'element', key: 'garden', from: true, to: null }
-    ] }, $tt, $te, 'cs')).toMatch(/^chat\.system\.removed \{"name":"Abbot a\s+Garden"\}$/)
+    expect(systemChatText({
+      system: 'setup',
+      details: [
+        { kind: 'element', key: 'abbot', from: null, to: 1 },
+        { kind: 'element', key: 'garden', from: null, to: true }
+      ]
+    }, $tt, $te)).toBe('chat.system.added {"name":"Abbot and Garden"}')
+    expect(systemChatText({
+      system: 'setup',
+      details: [
+        { kind: 'element', key: 'abbot', from: 1, to: null },
+        { kind: 'element', key: 'garden', from: true, to: null }
+      ]
+    }, $tt, $te, 'cs')).toMatch(/^chat\.system\.removed \{"name":"Abbot a\s+Garden"\}$/)
   })
 
   it('a tile count names the tile and its expansion', () => {
-    const text = systemChatText({ system: 'setup', details: [
-      { kind: 'tile', key: 'BA/RCr', set: 'basic:1', from: null, to: 3 },
-      { kind: 'tile', key: 'IC/C', set: null, from: 2, to: null }
-    ] }, $t)
+    const text = systemChatText({
+      system: 'setup',
+      details: [
+        { kind: 'tile', key: 'BA/RCr', set: 'basic:1', from: null, to: 3 },
+        { kind: 'tile', key: 'IC/C', set: null, from: 2, to: null }
+      ]
+    }, $t)
     expect(text).toContain('BA/RCr (Base game)')
     expect(text).toContain('"value":3')
     expect(text).toContain('chat.system.tile-reset')
@@ -96,16 +110,22 @@ describe('systemChatText', () => {
   })
 
   it('an edition switch is no change (Base game removed + added)', () => {
-    expect(systemChatText({ system: 'setup', details: [
-      { kind: 'set', key: 'basic:1', from: 1, to: null },
-      { kind: 'set', key: 'basic:2', from: null, to: 1 },
-      { kind: 'element', key: 'garden', from: null, to: true }
-    ] }, $t)).toBe('chat.system.added {"name":"garden"}')
-    expect(systemChatText({ system: 'setup', details: [
-      { kind: 'set', key: 'basic:1', from: 1, to: null },
-      { kind: 'set', key: 'basic:2', from: null, to: 1 },
-      { kind: 'timer', from: null, to: { initial: 600 } }
-    ] }, $t)).toBe('chat.system.timer-set {"value":"10:00"}')
+    expect(systemChatText({
+      system: 'setup',
+      details: [
+        { kind: 'set', key: 'basic:1', from: 1, to: null },
+        { kind: 'set', key: 'basic:2', from: null, to: 1 },
+        { kind: 'element', key: 'garden', from: null, to: true }
+      ]
+    }, $t)).toBe('chat.system.added {"name":"garden"}')
+    expect(systemChatText({
+      system: 'setup',
+      details: [
+        { kind: 'set', key: 'basic:1', from: 1, to: null },
+        { kind: 'set', key: 'basic:2', from: null, to: 1 },
+        { kind: 'timer', from: null, to: { initial: 600 } }
+      ]
+    }, $t)).toBe('chat.system.timer-set {"value":"10:00"}')
   })
 
   it('a text missing in my language pack: null, the chat shows the English message', () => {
@@ -116,4 +136,3 @@ describe('systemChatText', () => {
     expect(systemChatText({ system: 'option', key: 'puristTiles', value: true }, $t, key => key !== 'chat.system.option-on')).toBe(null)
   })
 })
-

@@ -86,7 +86,6 @@
       </div>
       <ScoringVariants :setup="setup" show="changed" read-only />
     </div>
-
   </div>
 </template>
 
@@ -244,7 +243,6 @@ section
 
   &.active .v-icon
     color: #e53935
-
 
 // compact (the take-slot page's aside): no section headers, the tiles at about the lobby's size
 .game-setup-overview.compact

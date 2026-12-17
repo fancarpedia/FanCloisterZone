@@ -1,6 +1,5 @@
 <template>
   <div>
-
     <h4>{{ $t('settings.system.app-channel') }}</h4>
     <v-select
       v-model="devChannel"
@@ -28,7 +27,6 @@
     />
 
     {{ folderError }}
-
   </div>
 </template>
 
@@ -40,6 +38,12 @@ import { ipcRenderer } from 'electron'
 import { mapState } from 'vuex'
 
 export default {
+
+  data () {
+    return {
+      folderError: null
+    }
+  },
   computed: {
     isWindows () {
       return process.platform === 'win32'
@@ -54,28 +58,28 @@ export default {
       }
     },
 
-    devChannels() {
+    devChannels () {
       return [
         {
-          text: ['Stable',this.$t('settings.system.stable')].join(': '),
+          text: ['Stable', this.$t('settings.system.stable')].join(': '),
           id: 'stable'
         },
         {
-          text: ['Beta',this.$t('settings.system.beta')].join(': '),
+          text: ['Beta', this.$t('settings.system.beta')].join(': '),
           id: 'beta'
         },
         {
-          text: ['Dev',this.$t('settings.system.dev')].join(': '),
+          text: ['Dev', this.$t('settings.system.dev')].join(': '),
           id: 'dev'
         }
       ]
     },
-    
+
     testRunnerFolder: {
       get () { return this.$store.state.settings.testRunnerFolder ?? '' },
       set (val) {
         const normalized = val ? path.normalize(val.trim()) : ''
-	    try {
+        try {
           const stat = fs.statSync(normalized)
           if (!stat.isDirectory()) {
             this.folderError = this.$t('settings.system.path-is-not-directory')
@@ -84,21 +88,15 @@ export default {
           this.folderError = null
           this.$store.dispatch('settings/update', { testRunnerFolder: val })
         } catch (e) {
-          console.log('THIS',this)
+          console.log('THIS', this)
           this.folderError = this.$t('settings.system.folder-does-not-exists')
         }
       }
     },
-    
+
     devChannel: {
       get () { return this.$store.state.settings.devChannel ?? 'stable' },
       set (val) { this.$store.dispatch('settings/update', { devChannel: val }) }
-    }
-  },
-  
-  data() {
-    return {
-      folderError: null
     }
   }
 }

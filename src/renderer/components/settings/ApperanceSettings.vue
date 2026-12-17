@@ -1,6 +1,5 @@
 <template>
   <div>
-
     <h4>{{ $t('settings.appearance.theme') }}</h4>
     <v-radio-group
       v-model="theme"

@@ -2,7 +2,7 @@
   <v-card class="about">
     <v-card-text>
       <section class="d-flex justify-center align-center py-10 splash">
-        <img :src="splashImage()" :title="$t('about.fantitle')" />
+        <img :src="splashImage()" :title="$t('about.fantitle')">
         <!-- non-stable builds carry the same badge as the lobby splash: α Alpha, Dev, or Web -->
         <div v-if="buildBadge" class="alpha-badge" :class="buildBadge" :title="version">
           <span v-if="buildBadge === 'alpha'" class="alpha-symbol">α</span>
@@ -13,7 +13,7 @@
         <div><span class="label">{{ $t('about.author') }}</span>: Roman Krejčík &amp; fans</div>
         <div>
           <span class="label"><template v-if="$i18n.locale == 'en'">{{ $t('about.corrections') }}</template><template v-else>
-              {{ $t('about.translation') }} ({{ $i18n.locale }})</template></span>:
+            {{ $t('about.translation') }} ({{ $i18n.locale }})</template></span>:
           {{ $t('@author') }}
         </div>
       </section>
@@ -28,7 +28,7 @@
       <hr class="my-3">
       <section class="d-flex justify-space-between align-center">
         <div><span class="label">{{ $t('about.version') }}:</span> {{ version }}</div>
-        <div class="report-bug" @click="openReportBug"><span class="label">{{ $t('menu.report-bug')}}</span>: <v-icon class="color-overlay">fab fa-discord</v-icon></div>
+        <div class="report-bug" @click="openReportBug"><span class="label">{{ $t('menu.report-bug') }}</span>: <v-icon class="color-overlay">fab fa-discord</v-icon></div>
         <v-btn text @click="$emit('close')">{{ $t('button.close') }}</v-btn>
       </section>
     </v-card-text>
@@ -104,7 +104,7 @@ export default {
         font-weight: 700
         line-height: 1
         text-transform: none // keep the lowercase greek α
-    
+
   section
     font-size: 16px
 

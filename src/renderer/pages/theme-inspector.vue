@@ -1,7 +1,7 @@
 <template>
   <div v-if="loaded" class="theme-inspector">
     <header>
-      <div class="close"> 
+      <div class="close">
         <v-btn color="error closebutton" @click="close">
           <v-icon left>fa-times</v-icon>
           {{ $nuxt.$t('button.close') }}
@@ -39,7 +39,7 @@
           </div>
 
           <div>
-			{{ $nuxt.$t('dev.mode') }}:
+            {{ $nuxt.$t('dev.mode') }}:
             <v-btn-toggle v-model="modeIdx" @change="onModeChange">
               <v-btn>{{ $nuxt.$t('dev.tiles') }}</v-btn>
               <v-btn>{{ $nuxt.$t('dev.strokes') }}</v-btn>
@@ -214,7 +214,7 @@ export default {
       if (this.$te(langId)) {
         return this.$t(langId)
       }
-      const langId_ = langId.replaceAll('_','-')
+      const langId_ = langId.replaceAll('_', '-')
       if (this.$te(langId_)) {
         return this.$t(langId_)
       }
@@ -271,7 +271,7 @@ header
   position: absolute
   top: 10px
   right: 10px
-      
+
 .expansions
   max-width: calc(100% - 60px)
   display: flex
@@ -337,13 +337,13 @@ h2
   padding-left: 12px
   padding-right: 12px
   min-width: inherit
-   
+
 @media (max-width: 1024px)
   .closebutton
     text-indent: -9999px
     margin: 0
     min-width: 0
-	
+
     .v-icon
       font-size: 24px
       margin: 0

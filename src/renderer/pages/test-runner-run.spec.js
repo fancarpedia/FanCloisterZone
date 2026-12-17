@@ -15,7 +15,7 @@ const methodBody = (start, end) => {
   return m.slice(m.indexOf('{') + 1, m.lastIndexOf('}'))
 }
 // eslint-disable-next-line no-new-func
-const runTestFn = new Function('TEST_TIMEOUT_MS', 'file', methodBody('runTest(file) {', '\n  }\n}\n</script>'))
+const runTestFn = new Function('TEST_TIMEOUT_MS', 'file', methodBody('runTest (file) {', '\n  }\n}\n</script>'))
 // eslint-disable-next-line no-new-func
 const abortFn = new Function(methodBody('abortCurrentRun () {', 'probeRemoteEngine () {'))
 
@@ -122,17 +122,17 @@ describe('test runner folder scan', () => {
 
 describe('test runner Stop / Close', () => {
   it('Stop also ends the test being run', () => {
-    const toggle = methodBody('toggleRunAll() {', 'async runAll() {')
+    const toggle = methodBody('toggleRunAll () {', 'async runAll () {')
     expect(toggle).toContain('this.abortCurrentRun()')
   })
 
   it('Close ends the test being run before leaving', () => {
-    const close = methodBody('async close() {', 'resetAll() {')
+    const close = methodBody('async close () {', 'resetAll () {')
     expect(close).toContain('this.abortCurrentRun()')
   })
 
   it('Run all stops when the engine is unreachable', () => {
-    const runAll = methodBody('async runAll() {', 'abortCurrentRun () {')
+    const runAll = methodBody('async runAll () {', 'abortCurrentRun () {')
     expect(runAll).toContain('result.engineUnavailable')
     expect(runAll).toContain('finally')
   })

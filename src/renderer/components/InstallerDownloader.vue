@@ -11,7 +11,7 @@
       {{ downloadLabel }}
     </v-btn>
 
-    <div class="update-action" v-if="isLinux">
+    <div v-if="isLinux" class="update-action">
       <v-btn v-if="!updating" color="secondary" @click="updateApp">{{ $t('index.update.update-to', { version: updateInfo ? updateInfo.version : '' }) }}</v-btn>
       <v-progress-linear v-else-if="updateProgress === null" indeterminate />
       <v-progress-linear v-else :value="updateProgress" />
@@ -19,24 +19,22 @@
 
     <!-- Progress Bar -->
     <div v-if="downloading" class="progress-container">
-      <progress :value="progress" max="100"></progress>
+      <progress :value="progress" max="100" />
       <span>{{ progress.toFixed(1) }}%</span>
     </div>
-
 
     <!-- Run Installer -->
     <v-btn
       v-if="downloaded"
       color="success"
-      @click="runInstaller"
       :disabled="installing"
+      @click="runInstaller"
     >
       <v-icon v-if="installing" class="spinning-icon" left>
         fas fa-spinner
       </v-icon>
       {{ installing ? startingLabel : installLabel }}
     </v-btn>
-
   </div>
 </template>
 
@@ -95,42 +93,6 @@ export default {
       installing: false
     }
   },
-  methods: {
-    updateApp () {
-      // For Linux due to not need signed installation files
-      this.updating = true
-      ipcRenderer.send('do-update')
-    },
-
-    startDownload () {
-      if (!this.fileURL) {
-        console.error('[InstallerDownloader] fileURL prop is required')
-        alert(this.$t('index.update.no-download-url'))
-        return
-      }
-      
-      console.log('[InstallerDownloader] Starting download:', this.fileURL)
-      console.log('[InstallerDownloader] UID:', this.uid)
-      
-      this.downloading = true
-      this.progress = 0
-
-      const payload = { url: this.fileURL, id: this.uid }
-      console.log('[InstallerDownloader] Sending payload:', payload)
-      
-      ipcRenderer.send('installer.download-file', payload)
-    },
-    runInstaller () {
-      if (this.downloadedFilePath) {
-        console.log('[InstallerDownloader] Running installer:', this.downloadedFilePath)
-        this.installing = true
-        ipcRenderer.send('installer.run', this.downloadedFilePath)
-      } else {
-        console.error('[InstallerDownloader] No file path available')
-        alert(this.$t('index.update.no-downloaded-file'))
-      }
-    }
-  },
   mounted () {
     // Generate a unique ID for this instance
     this.uid = 'installer-' + Math.random().toString(36).substr(2, 9)
@@ -164,6 +126,7 @@ export default {
       if (data && data.id === this.uid) {
         console.error('[InstallerDownloader] Download error:', data.errorMessage)
         this.downloading = false
+        this.updating = false
         alert(this.$t('index.update.download-error') + ': ' + data.errorMessage)
       }
     })
@@ -174,7 +137,7 @@ export default {
       alert(this.installerErrorLabel + ': ' + errorMessage)
     })
 
-    ipcRenderer.on('installer.started', (event) => {
+    ipcRenderer.on('installer.started', event => {
       console.log('[InstallerDownloader] Installer started')
       // Keep installing = true to show it's running
     })
@@ -186,6 +149,42 @@ export default {
     ipcRenderer.removeAllListeners('download-error')
     ipcRenderer.removeAllListeners('installer.error')
     ipcRenderer.removeAllListeners('installer.started')
+  },
+  methods: {
+    updateApp () {
+      // For Linux due to not need signed installation files
+      this.updating = true
+      ipcRenderer.send('do-update', { id: this.uid })
+    },
+
+    startDownload () {
+      if (!this.fileURL) {
+        console.error('[InstallerDownloader] fileURL prop is required')
+        alert(this.$t('index.update.no-download-url'))
+        return
+      }
+
+      console.log('[InstallerDownloader] Starting download:', this.fileURL)
+      console.log('[InstallerDownloader] UID:', this.uid)
+
+      this.downloading = true
+      this.progress = 0
+
+      const payload = { url: this.fileURL, id: this.uid }
+      console.log('[InstallerDownloader] Sending payload:', payload)
+
+      ipcRenderer.send('installer.download-file', payload)
+    },
+    runInstaller () {
+      if (this.downloadedFilePath) {
+        console.log('[InstallerDownloader] Running installer:', this.downloadedFilePath)
+        this.installing = true
+        ipcRenderer.send('installer.run', this.downloadedFilePath)
+      } else {
+        console.error('[InstallerDownloader] No file path available')
+        alert(this.$t('index.update.no-downloaded-file'))
+      }
+    }
   }
 }
 </script>

@@ -13,22 +13,22 @@
       [color.replaceAll('color', 'panel-color')]: true
     }"
   >
-  <div :class="'name-box '+ color">
-    <div class="points" :title="showFinalPoints ? $t('core-messages.potential-final-score') : null">
-      <div><span class="stack"><span class="pts">{{ player.points }}</span><span v-if="showFinalPoints" class="final">{{ player.finalPoints }}</span></span></div>
-    </div>
-    <div class="player-tokens">
-       <div
-        v-for="({ token, count, size, fp }) in playerTokens"
-        :key="token"
-        class="player-token"
-      >
-        <TokenImage
-          :token="token" :player="index"
-          @mouseenter.native="onMouseEnterToken(token, fp)"
-          @mouseleave.native="onMouseLeaveToken(token)"
-        />
-       </div>
+    <div :class="'name-box '+ color">
+      <div class="points" :title="showFinalPoints ? $t('core-messages.potential-final-score') : null">
+        <div><span class="stack"><span class="pts">{{ player.points }}</span><span v-if="showFinalPoints" class="final">{{ player.finalPoints }}</span></span></div>
+      </div>
+      <div class="player-tokens">
+        <div
+          v-for="({ token, count, size, fp }) in playerTokens"
+          :key="token"
+          class="player-token"
+        >
+          <TokenImage
+            :token="token" :player="index"
+            @mouseenter.native="onMouseEnterToken(token, fp)"
+            @mouseleave.native="onMouseLeaveToken(token)"
+          />
+        </div>
       </div>
       <div class="name">
         <div>
@@ -115,11 +115,15 @@
         <v-icon
           v-if="ransomStatus(cap.player) === 'can'"
           class="ransom-badge can"
-        >fas fa-check-circle</v-icon>
+        >
+          fas fa-check-circle
+        </v-icon>
         <v-icon
           v-else-if="ransomStatus(cap.player) !== 'not-their-action'"
           class="ransom-badge cannot"
-        >fas fa-ban</v-icon>
+        >
+          fas fa-ban
+        </v-icon>
       </div>
 
       <div v-if="auctionedTile" class="bazaar-tile">
@@ -215,12 +219,11 @@ export default {
     tokens () {
       const tokens = Object.entries(this.player.tokens)
         .filter(([token, settings]) => !(token === 'FLOWERS_YELLOW' || token === 'FLOWERS_BLUE' || token === 'FLOWERS_VIOLET' || token === 'FLOWERS_WHITE'))
-      	.map(([token, settings]) => 
-      {
+        .map(([token, settings]) => {
         // without those still flying in (AwardTokenFlight): 0 keeps the place they land on, unseen
-        const count = landedCount(flightKey(this.index, token), settings.count)
-        return { token, count, size: settings.size ?? null, fp: settings.fp ?? null, ordering: TOKEN_ORDERING[token] }
-      })
+          const count = landedCount(flightKey(this.index, token), settings.count)
+          return { token, count, size: settings.size ?? null, fp: settings.fp ?? null, ordering: TOKEN_ORDERING[token] }
+        })
       tokens.sort((a, b) => a.ordering - b.ordering)
       return tokens
     },
@@ -228,12 +231,7 @@ export default {
     playerTokens () {
       const tokens = Object.entries(this.player.tokens)
         .filter(([token, settings]) => (token === 'FLOWERS_YELLOW' || token === 'FLOWERS_BLUE' || token === 'FLOWERS_VIOLET' || token === 'FLOWERS_WHITE'))
-      	.map(([token, settings]) =>
-      {
-        console.warn(token)
-        return { token, count: settings.count, size: settings.size ?? null, fp: settings.fp ?? null, ordering: TOKEN_ORDERING[token] }
-      })
-      tokens.filter
+        .map(([token, settings]) => ({ token, count: settings.count, size: settings.size ?? null, fp: settings.fp ?? null, ordering: TOKEN_ORDERING[token] }))
       tokens.sort((a, b) => a.ordering - b.ordering)
       return tokens
     },
@@ -265,7 +263,7 @@ export default {
     stackTwo (token) {
       return !token.startsWith('TUNNEL_')
     },
-    
+
     onMouseEnterToken (token, fp) {
       // the panel: who got it, what it was won with, from whom (as its History entry says)
       const award = AWARD_TOKENS.includes(token) && latestAward(this.$store.state.game.history, this.index, token)
@@ -330,10 +328,10 @@ export default {
             feature: fp.feature,
             location: p[2]
           }
-        });
+        })
         emphasis = {
           type: 'feature',
-          places: places,
+          places,
           involved
         }
       }
@@ -391,7 +389,7 @@ section
   margin-left: 65px
   line-height: 1
   max-height: auto
-  
+
   img, svg
     max-height: 54px
 
@@ -428,7 +426,7 @@ aside.shrink-3 .player-clock.row-clock
     vertical-align: inherit
     padding-left: 1ex
     font-size: inherit
-    
+
 .offline-label
   text-transform: uppercase
   font-weight: 400
@@ -473,8 +471,8 @@ aside.shrink-3 .player-clock.row-clock
       font-size: 0.5em
       font-weight: 500
       opacity: 0.7
-      margin-top: -0.05em      
-      
+      margin-top: -0.05em
+
 .resources
   display: flex
   flex-wrap: wrap
@@ -495,27 +493,27 @@ aside.shrink-3 .player-clock.row-clock
     +theme using ($theme)
       background: map-get($theme, 'player-panel-count-bg')
       color: map-get($theme, 'player-panel-count-text')
-      
+
   span.size
     display: inline-flex
     justify-content: center
     align-items: top
     font-weight: bold
     font-size: 20px
-    
+
     position: relative
     z-index: 1
     width: auto
     left: 0
     padding: 5px 5px 0 5px
-      
+
     +theme using ($theme)
       color: map-get($theme, 'player-panel-size-text')
-      
+
     .value
       z-index: 2
       font-size: smaller
-        
+
     .v-icon
       position: absolute
 
@@ -548,7 +546,7 @@ aside.shrink-3 .player-clock.row-clock
     .token-image
       position: relative
       z-index: 2
-      
+
       // the tokens shown with a size beside them (the Cleric: its cloisters; the Serf: its farm's
       // cities or its barn's farmers)
       &.token-KING,&.token-ROBBER,&.token-CLERIC,&.token-SERF
@@ -635,7 +633,7 @@ aside.shrink-0
       left: -8px
       top: -10px
       margin-right: -6px
-      
+
 aside.shrink-1
   section
     padding-top: 10px
@@ -645,7 +643,7 @@ aside.shrink-1
 
   .player-tokens
     margin-left: 55px
-    
+
     img, svg
       max-height: 45px
 
@@ -686,7 +684,7 @@ aside.shrink-1
 aside.shrink-2
   .player-tokens
     margin-left: 45px
-    
+
     img, svg
       max-height: 35px
 
@@ -740,7 +738,7 @@ aside.shrink-3
 
   .player-tokens
     margin-left: 25px
-    
+
     img, svg
       max-height: 30px
 

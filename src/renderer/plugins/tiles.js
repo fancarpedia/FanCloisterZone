@@ -15,10 +15,10 @@ import { meetsAiVersion } from '@/utils/ai-support'
 
 const SIDES = ['N', 'E', 'S', 'W']
 const EDGE_CODE = {
-  city: 'c',
-  road: 'r',
-  farm: 'f',
-  river: 'i',
+  'city': 'c',
+  'road': 'r',
+  'farm': 'f',
+  'river': 'i',
   // the abbey tile's edges match any neighbour
   'abbey-edge': '*'
 }
@@ -123,16 +123,16 @@ export class Tiles extends EventsBase {
       if (!setCount) return
 
       const set = this.sets[id] || this.sets[id + ':' + edition] || UNKWNOWN_SET
-      if (set !== UNKWNOWN_SET) { 
+      if (set !== UNKWNOWN_SET) {
         Object.entries(set.tiles).forEach(([tileId, tileCount]) => {
           counts[tileId] = (counts[tileId] || 0) + setCount * tileCount
           const { max, min } = this.tiles[tileId]
           if (max) {
             counts[tileId] = Math.min(counts[tileId], max)
           }
-		  if (min) {
-		    counts[tileId] = Math.max(counts[tileId], min)
-		  }
+          if (min) {
+            counts[tileId] = Math.max(counts[tileId], min)
+          }
         })
         if (set.remove) {
           set.remove.forEach(id => { remove[id] = true })
@@ -143,7 +143,7 @@ export class Tiles extends EventsBase {
       }
     })
     Object.keys(remove).forEach(id => { delete counts[id] })
-    
+
     // a river started from a spring: the other springs are not played (the engine drops the
     // unused river-spring group)
     if (start && start.spring) {
@@ -506,10 +506,10 @@ export class Tiles extends EventsBase {
           tile.max = parseInt(mx)
         }
 
-		const mn = t.getAttribute('min')
-		if (mn) {
-		  tile.min = parseInt(mn)
-		}
+        const mn = t.getAttribute('min')
+        if (mn) {
+          tile.min = parseInt(mn)
+        }
 
         // a river spring: a tile a river game can start with
         if (t.getAttribute('group') === 'river-spring') {
@@ -547,7 +547,7 @@ export class Tiles extends EventsBase {
       doc.querySelectorAll('tile-set[id]').forEach(ts => {
         const id = ts.getAttribute('id')
         const max = ts.getAttribute('max')
-		const min = ts.getAttribute('min')
+        const min = ts.getAttribute('min')
         const setTiles = {}
         ts.querySelectorAll('ref').forEach(ref => {
           const tileId = ref.getAttribute('tile')
@@ -566,9 +566,9 @@ export class Tiles extends EventsBase {
         if (max) {
           set.max = parseInt(max)
         }
-		if (min) {
-		  set.min = parseInt(min)
-		}
+        if (min) {
+          set.min = parseInt(min)
+        }
         const remove = Array.from(ts.querySelectorAll('remove')).map(r => r.getAttribute('tile'))
         if (remove.length) {
           set.remove = remove
@@ -592,7 +592,7 @@ export class Tiles extends EventsBase {
         })
         sets[id] = set
       })
-      
+
       const appVersion = await ipcRenderer.invoke('get-app-version')
 
       doc.querySelectorAll('expansion').forEach(el => {
@@ -626,7 +626,7 @@ export class Tiles extends EventsBase {
 
         const groups = Array.from(el.querySelectorAll(':scope > group[id]')).map(g => g.getAttribute('id'))
 
-        const exp = new Expansion(name, title, { enforces, implies, ai }, [new Release(name, tileSets, { max: maxSets, min: minSets } )])
+        const exp = new Expansion(name, title, { enforces, implies, ai }, [new Release(name, tileSets, { max: maxSets, min: minSets })])
         if (groups.length) exp.groups = groups
         // the elements it only allows — for the AI stages, NOT impliesAllowed (they stay off by default)
         exp.allowedElements = allowedElements
@@ -781,7 +781,7 @@ export default (ctx, inject) => {
       return instance
     }
   }
-  
+
   Object.defineProperty(Vue.prototype, '$tiles', prop)
   Object.defineProperty(ctx, '$tiles', prop)
 }

@@ -3,7 +3,7 @@
  * This default configuration can be overwritten in this file
  * @link {https://nuxtjs.org/guide/configuration/}
  */
- 
+
 const path = require('path')
 
 const isDev = process.env.NODE_ENV === 'development'
@@ -166,8 +166,10 @@ module.exports = {
       })
 
       // https://github.com/yan-foto/electron-reload/issues/71
+      // unzipper requires the AWS SDK only inside Open.s3_v3, which the add-ons never call
       config.externals = {
-        fsevents: "require('fsevents')"
+        'fsevents': "require('fsevents')",
+        '@aws-sdk/client-s3': "require('@aws-sdk/client-s3')"
       }
       const babelRequiredPaths = [
         path.resolve(require.resolve('megajs'), '..', '..'),
@@ -178,33 +180,35 @@ module.exports = {
         include: babelRequiredPaths, // only transpile to requested paths
         use: {
           loader: 'babel-loader',
-            options: {
-      presets: [
-        ['@babel/preset-env', {
-          targets: {
-            node: '16'
-          },
-          modules: 'commonjs'
-        }]
-      ],
-      plugins: [
-        '@babel/plugin-proposal-nullish-coalescing-operator',
-        '@babel/plugin-proposal-optional-chaining'
-      ]
+          options: {
+            presets: [
+              ['@babel/preset-env', {
+                targets: {
+                  node: '16'
+                },
+                modules: 'commonjs'
+              }]
+            ],
+            plugins: [
+              '@babel/plugin-proposal-nullish-coalescing-operator',
+              '@babel/plugin-proposal-optional-chaining'
+            ]
           }
         }
       })
     }
   },
-  
-  watch: isDev ? [
-  	path.resolve(__dirname, 'package.json'),
-  	path.resolve(__dirname, 'src/render/store/board.js'),
-  	path.resolve(__dirname, 'src/render/store/game.js'),
-  	path.resolve(__dirname, 'src/render/store/gameSetup.js'),
-  	path.resolve(__dirname, 'src/render/store/index.js'),
-  	path.resolve(__dirname, 'src/render/store/networking.js'),
-  	path.resolve(__dirname, 'src/render/store/online.js'),
-  	path.resolve(__dirname, 'src/render/store/settings.js')
-  ] : []
+
+  watch: isDev
+    ? [
+      path.resolve(__dirname, 'package.json'),
+      path.resolve(__dirname, 'src/render/store/board.js'),
+      path.resolve(__dirname, 'src/render/store/game.js'),
+      path.resolve(__dirname, 'src/render/store/gameSetup.js'),
+      path.resolve(__dirname, 'src/render/store/index.js'),
+      path.resolve(__dirname, 'src/render/store/networking.js'),
+      path.resolve(__dirname, 'src/render/store/online.js'),
+      path.resolve(__dirname, 'src/render/store/settings.js')
+    ]
+    : []
 }

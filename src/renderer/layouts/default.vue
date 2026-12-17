@@ -104,13 +104,6 @@ export default {
     SettingsDialog
   },
 
-  // The window title through Nuxt's own head handling: nuxt.config's head.title is applied on every
-  // route change, AFTER the route watcher ran — a title set straight on document.title was
-  // overwritten that way (the Test Runner / Theme Inspector showed the plain default).
-  head () {
-    return this.windowTitle ? { title: this.windowTitle } : {}
-  },
-
   data () {
     return {
       windowTitle: '',
@@ -119,6 +112,13 @@ export default {
       savedScenarioDialog: false,
       savedScenarioPath: null
     }
+  },
+
+  // The window title through Nuxt's own head handling: nuxt.config's head.title is applied on every
+  // route change, AFTER the route watcher ran — a title set straight on document.title was
+  // overwritten that way (the Test Runner / Theme Inspector showed the plain default).
+  head () {
+    return this.windowTitle ? { title: this.windowTitle } : {}
   },
 
   computed: {
@@ -263,7 +263,7 @@ export default {
 
     // tell the main process: closing this window is leaving a timed online game (it then asks via
     // menu.leave-game whether to propose turn-based play)
-    timedOnlineGame: {
+    'timedOnlineGame': {
       immediate: true,
       handler (value) {
         ipcRenderer.send('set-timed-online-game', !!value)
@@ -277,10 +277,6 @@ export default {
 
     // the game's name is part of the title (gameTitle): follow a rename, and the game opening
     '$store.state.game.name' () {
-      this.updateTitle()
-    },
-
-    '$store.state.game.id' () {
       this.updateTitle()
     },
 
@@ -302,7 +298,7 @@ export default {
       this.syncMenuChecks()
     },
 
-    tournament: {
+    'tournament': {
       immediate: true,
       handler (value) {
         if (value) this.$store.commit('tournamentAidsOff')
@@ -347,7 +343,7 @@ export default {
     },
 
     // In a game window, report the setup so the lobby's open-windows list shows a setup overview.
-    gameWindowSetup: {
+    'gameWindowSetup': {
       handler (setup) {
         if (this.$windows.isGameWindow()) {
           this.$windows.setSetup(setup)
@@ -358,7 +354,7 @@ export default {
     },
 
     // In a game window, report tile progress so the lobby's open-windows list shows placed/total.
-    gameWindowProgress: {
+    'gameWindowProgress': {
       handler (progress) {
         if (this.$windows.isGameWindow()) {
           this.$windows.setProgress(progress)
@@ -368,7 +364,7 @@ export default {
     },
 
     // In a game window, report the active player so the lobby's open-windows bullet shows its colour.
-    gameWindowActive: {
+    'gameWindowActive': {
       handler (active) {
         if (this.$windows.isGameWindow()) {
           this.$windows.setActive(active)
@@ -558,7 +554,7 @@ export default {
         if (wasOnline) await this.$store.dispatch('networking/reconnectOnline')
       }
     })
-    
+
     this.$store.dispatch('checkEngineVersion').catch(() => {})
 
     try {
@@ -946,13 +942,16 @@ export default {
       return `${name} — ${kind} · `
     },
 
-    updateTitle() {
+    updateTitle () {
       const server = this.$store.getters['settings/isLocalPlayOnline'] ? 'dev local' : 'fanserver'
       // non-stable builds announce themselves in the title, so it's obvious which instance this is
       const badge = getBuildBadge() // 'dev' | 'alpha' | 'web' | null
-      const product = badge === 'alpha' ? 'FanCloisterZone α Alpha'
-        : badge === 'dev' ? 'FanCloisterZone Dev'
-          : badge === 'web' ? 'FanCloisterZone Web'
+      const product = badge === 'alpha'
+        ? 'FanCloisterZone α Alpha'
+        : badge === 'dev'
+          ? 'FanCloisterZone Dev'
+          : badge === 'web'
+            ? 'FanCloisterZone Web'
             : 'FanCloisterZone'
       const base = this.onlineConnected ? (product + ' Edition @ ' + server) /* + this.$store.state.onlineHostName */ : product + ' Edition' /* Fan Edition */
 

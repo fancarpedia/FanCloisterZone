@@ -269,7 +269,7 @@ import { FOLLOWER_ORDERING } from '@/constants/ordering'
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 const NEUTRAL_SVG = require('~/assets/neutral.svg')
-const NEUTRAL_FIGURES = ['count', 'mage', 'witch', 'bigtop', 'courier' ]
+const NEUTRAL_FIGURES = ['count', 'mage', 'witch', 'bigtop', 'courier']
 
 export default {
   components: {
@@ -325,15 +325,15 @@ export default {
 
       const selectable = this.meepleSelect ? keyBy(this.meepleSelect.options, 'meepleId') : null
       return this.$store.state.game.deployedMeeples.filter(m => m.type === 'Barn' || m.type === 'Obelisk').map(meeple => {
-        switch(meeple.type) {
-          case 'Obelisk':
-          	meeple.sizeCoeficient = 1.5
-          	meeple.circleSizeCoeficient = 0.305
-          	break
-          default:
-          	meeple.sizeCoeficient = 1
-          	meeple.circleSizeCoeficient = 0.27
-        }          
+        switch (meeple.type) {
+        case 'Obelisk':
+          meeple.sizeCoeficient = 1.5
+          meeple.circleSizeCoeficient = 0.305
+          break
+        default:
+          meeple.sizeCoeficient = 1
+          meeple.circleSizeCoeficient = 0.27
+        }
         return {
           ...meeple,
           selectable: selectable && selectable[meeple.id]
@@ -415,7 +415,7 @@ export default {
           x += BASE_SIZE * 0.14
           y += BASE_SIZE * 0.02
         }
-        
+
         if (this.courier) {
           x += BASE_SIZE * 0.04
           y += BASE_SIZE * 0.02
@@ -429,10 +429,10 @@ export default {
           if (isSameFeature(placement, sample) && !(this.isDeployedOnBridge(placement) ^ this.deployedOnBridge)) {
             neutralInGroup[figure] = true
             let sizeCoeficient = 0.42
-            switch(figure) {
-              case 'courier':
-                sizeCoeficient = 0.32
-                break
+            switch (figure) {
+            case 'courier':
+              sizeCoeficient = 0.32
+              break
             }
             group.neutral.push({ type: figure, x, y, sizeCoeficient })
             x += BASE_SIZE * 0.14
@@ -447,10 +447,10 @@ export default {
           const { placement } = this[figure]
           if (!this.isDeployedOnBridge(placement) ^ this.deployedOnBridge) {
             let sizeCoeficient = 0.42
-            switch(figure) {
-              case 'courier':
-                sizeCoeficient = 0.32
-                break
+            switch (figure) {
+            case 'courier':
+              sizeCoeficient = 0.32
+              break
             }
             groups.push({
               key: getGroupKey(placement),
@@ -466,7 +466,7 @@ export default {
     },
 
     dragonVisitedPoints () {
-      console.log('DRAGON',this.dragon)
+      console.log('DRAGON', this.dragon)
       const { visited, position } = this.dragon
       if (!visited || !visited.length) {
         return null
@@ -572,8 +572,8 @@ export default {
       return this.transformPosition(position) + ' ' + t
     },
 
-    rotateMeeple() {
-      return `rotate(` + (-1 * this.rotate) + ` 0 0)`
+    rotateMeeple () {
+      return 'rotate(' + (-1 * this.rotate) + ' 0 0)'
     }
   }
 }
@@ -609,7 +609,7 @@ export default {
 
 .dragon
   opacity: 0.9
-  
+
   text
     fill: white !important
 

@@ -1,12 +1,12 @@
 /* globals INCLUDE_RESOURCES_PATH */
 import path from 'path'
 
-import { app, BrowserWindow, ipcMain, powerMonitor } from 'electron'
-import { dialog as dialogElectron } from 'electron'
+import fs from 'fs'
+import { app, BrowserWindow, ipcMain, powerMonitor, dialog as dialogElectron } from 'electron'
 import { autoUpdater } from 'electron-updater'
 import electronLogger from 'electron-log'
-import fs from 'fs'
 
+import RPC from 'discord-rpc'
 import settings, { getSettingsSync, applySettingsPatch } from './settings'
 import menu from './modules/menu'
 import theme from './modules/theme'
@@ -17,15 +17,13 @@ import settingsWatch from './modules/settingsWatch'
 import localServer from './modules/localServer'
 import installer from './modules/installer'
 
-import RPC from 'discord-rpc'
-
 autoUpdater.logger = electronLogger
 autoUpdater.logger.transports.file.level = 'info'
 
 const modules = []
 const dialogLocks = new WeakMap()
 
-function getAppVersion() {
+function getAppVersion () {
   if (process.env.NODE_ENV === 'development') {
     // Read version from your package.json in development
     const packageJsonPath = path.join(process.cwd(), 'package.json')
@@ -86,12 +84,12 @@ function deriveWindowTitle (st) {
   const intent = st.intent || {}
   const payload = intent.payload || {}
   switch (intent.kind) {
-    case 'new-local': return payload.ai ? 'Local game vs AI' : 'Local game'
-    case 'load':
-    case 'load-setup': return payload.file ? `Local game — ${path.basename(payload.file)}` : 'Local game'
-    case 'create-online':
-    case 'join-online': return 'Online game'
-    default: return st.gameId ? `Game ${st.gameId}` : 'Game'
+  case 'new-local': return payload.ai ? 'Local game vs AI' : 'Local game'
+  case 'load':
+  case 'load-setup': return payload.file ? `Local game — ${path.basename(payload.file)}` : 'Local game'
+  case 'create-online':
+  case 'join-online': return 'Online game'
+  default: return st.gameId ? `Game ${st.gameId}` : 'Game'
   }
 }
 
@@ -128,7 +126,7 @@ function broadcastGameWindows () {
   }
 }
 
-ipcMain.handle("get-app-version", () => {
+ipcMain.handle('get-app-version', () => {
   return getAppVersion()
 })
 
@@ -153,7 +151,7 @@ ipcMain.handle('open-load-game-dialog', async (event, options) => {
 
   // Prevent multiple dialogs per window
   if (dialogLocks.get(win)) {
-    win.focus();
+    win.focus()
     return { canceled: true }
   }
 
@@ -166,7 +164,7 @@ ipcMain.handle('open-load-game-dialog', async (event, options) => {
       parent: win
     })
   } finally {
-    dialogLocks.set(win, false);
+    dialogLocks.set(win, false)
     if (!win.isDestroyed()) win.focus()
   }
 })
@@ -253,7 +251,7 @@ function buildWindow ({ role = 'main', hidden = false, route = null } = {}) {
   // Forward renderer console (esp. uncaught render errors) to the main-process stdout, so a
   // crash that closes the window too fast to read in DevTools is still visible in the terminal.
   // (Electron 35+: the details come on the event; level is 'debug' | 'info' | 'warning' | 'error')
-  win.webContents.on('console-message', (event) => {
+  win.webContents.on('console-message', event => {
     const { level, message, lineNumber, sourceId } = event
     if (level === 'warning' || level === 'error') {
       console.log(`[renderer ${wcId}] ${level === 'error' ? 'ERROR' : 'WARN'}: ${message}  (${sourceId}:${lineNumber})`)
@@ -273,7 +271,7 @@ function buildWindow ({ role = 'main', hidden = false, route = null } = {}) {
     })
   }
 
-  win.on('close', async (event) => {
+  win.on('close', async event => {
     const st = winState.get(wcId)
 
     // Closing the main (lobby) window quits the app and closes every open game window with
@@ -377,7 +375,7 @@ function createWindow () {
 // --- warm window pool ----------------------------------------------------------------------------
 // One hidden game window is kept booted in the background. When the user opens a game we hand it
 // the intent immediately (or fall back to a fresh window if warmup isn't done yet).
-let warmWin = null      // BrowserWindow | null
+let warmWin = null // BrowserWindow | null
 let warmWinReady = false // true once the warm window's renderer has finished mounting
 
 function spawnWarmWindow () {
@@ -417,7 +415,7 @@ function openGameWindow (intent) {
 
 // --- game-window IPC -----------------------------------------------------------------------------
 // A game-window renderer signals it is ready → hand it its launch intent.
-ipcMain.on('game-window.ready', (event) => {
+ipcMain.on('game-window.ready', event => {
   const wc = event.sender
   const st = stateFor(wc)
 
@@ -529,7 +527,7 @@ ipcMain.on('game-window.set-progress', (event, progress) => {
 ipcMain.handle('list-game-windows', () => serializeGameWindows())
 
 // A renderer asks for its own webContents id so it can exclude itself from the list.
-ipcMain.handle('get-my-window-id', (event) => event.sender.id)
+ipcMain.handle('get-my-window-id', event => event.sender.id)
 
 // Bring a game window to the front.
 ipcMain.on('focus-game-window', (event, id) => {
@@ -551,7 +549,7 @@ ipcMain.on('close-game-window', (event, id) => {
 
 // In-game "close/leave" → close just this window (the renderer has already confirmed and cleaned up).
 // Clear hasLocalGame so the main-process close guard doesn't show a second confirmation dialog.
-ipcMain.on('close-self-window', (event) => {
+ipcMain.on('close-self-window', event => {
   const win = BrowserWindow.fromWebContents(event.sender)
   if (win && !win.isDestroyed()) {
     stateFor(event.sender).hasLocalGame = false
@@ -677,17 +675,17 @@ let discordClientId = null
 let discordRpc = null
 
 // Destroy Discord RPC
-function destroyRpc() {
+function destroyRpc () {
   if (discordRpc) {
     try {
       discordRpc.removeAllListeners()
-      discordRpc.destroy();
-    } catch {} 
+      discordRpc.destroy()
+    } catch {}
   }
 }
 
 // Init Discord RPC asynchronously
-async function initDiscordRpc() {
+async function initDiscordRpc () {
   if (!discordRpc) {
     if (process.env.NODE_ENV === 'production') {
       try {
@@ -711,7 +709,7 @@ async function initDiscordRpc() {
       // Login to Discord
       discordRpc.login({ clientId: discordClientId }).catch(console.error)
 
-    // Once ready, set initial status
+      // Once ready, set initial status
       discordRpc.on('ready', () => {
         console.log('Discord Rich Presence is active!')
         setDiscordActivity({
@@ -737,7 +735,7 @@ initDiscordRpc()
  * Helper function to set or update Discord Rich Presence
  * @param {Object} options - { details: string, state: string, largeImageKey?, largeImageText? }
  */
-export function setDiscordActivity({ details, state, largeImageKey = 'game_icon', largeImageText = 'FanCloisterZone' }) {
+export function setDiscordActivity ({ details, state, largeImageKey = 'game_icon', largeImageText = 'FanCloisterZone' }) {
   if (!discordRpc) return
   try {
     discordRpc.setActivity({
@@ -762,21 +760,21 @@ powerMonitor.on('lock-screen', () => {
 powerMonitor.on('unlock-screen', () => {
   try {
     initDiscordRpc()
-  } catch (e){}
+  } catch (e) {}
 })
 
 powerMonitor.on('suspend', () => {
-  console.log('System is going to sleep mode/hibernation');
+  console.log('System is going to sleep mode/hibernation')
 
   try {
     discordRpc.clearActivity().catch(console.error)
-  } catch (e){}
+  } catch (e) {}
 })
 
 powerMonitor.on('resume', () => {
-  console.log('System is going to resume');
+  console.log('System is going to resume')
 
   try {
     initDiscordRpc()
-  } catch (e){}
+  } catch (e) {}
 })

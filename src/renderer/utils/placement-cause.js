@@ -80,7 +80,7 @@ export const causeScoredMeeples = (cause, siblings, ev) => {
   const key = p => p && [p.position && p.position.join(','), p.feature, p.location].join('|')
   const wanted = new Set(ptrs.map(key))
   const list = siblings || []
-  const end = list.indexOf(ev) < 0 ? list.length : list.indexOf(ev)
+  const end = !list.includes(ev) ? list.length : list.indexOf(ev)
   const out = []
   const seen = new Set()
   for (let i = 0; i < end; i++) {

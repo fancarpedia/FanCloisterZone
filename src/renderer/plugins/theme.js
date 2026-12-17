@@ -2,11 +2,10 @@ import Vue from 'vue'
 import isString from 'lodash/isString'
 import sortBy from 'lodash/sortBy'
 
+import ArtworkLoader from './artwork-loader/artwork-loader'
 import Location from '@/models/Location'
 import { EventsBase } from '@/utils/events'
-import ArtworkLoader from './artwork-loader/artwork-loader'
 import { BASE_SIZE } from '@/constants/ui'
-
 
 const NULL_ARTWORK = {
   id: '_null',
@@ -32,8 +31,6 @@ const FEATURE_ORDER = {
 }
 
 const MISC_SVG = require('~/assets/misc.svg')
-
-
 
 class Theme extends EventsBase {
   constructor (ctx) {
@@ -151,12 +148,12 @@ class Theme extends EventsBase {
 
     if (!feature) {
       // Failback for old Addons - TODO remove in future
-      if (featureType === "Tunnel") {
-        const tunnelX = (loc == 'N' || loc == 'S') ? 450 : (loc == 'W' ? 225 : 675);
-        const tunnelY = (loc == 'W' || loc == 'E') ? 450 : (loc == 'N' ? 225 : 675);
+      if (featureType === 'Tunnel') {
+        const tunnelX = (loc == 'N' || loc == 'S') ? 450 : (loc == 'W' ? 225 : 675)
+        const tunnelY = (loc == 'W' || loc == 'E') ? 450 : (loc == 'N' ? 225 : 675)
         return {
           clip: {
-            shape: "circle",
+            shape: 'circle',
             cx: tunnelX,
             cy: tunnelY,
             r: 200
@@ -165,7 +162,7 @@ class Theme extends EventsBase {
             tunnelX,
             tunnelY
           ],
-          rotation: rotation
+          rotation
         }
       }
       throw new Error(`Artwork doesn't provide feature for ${id} ${featureType}/${loc}`)
@@ -298,7 +295,7 @@ class Theme extends EventsBase {
         artwork: NULL_ARTWORK,
         // an <image>, not a <use>: the bundler inlines the small svg as a data: URL, and Chromium
         // refuses to load a data: URL through <use> ("Unsafe attempt to load URL")
-        layers: [{ tag: 'image', props: { 'data-tile-id': id, href: MISC_SVG, x: 0, y: 0, width: BASE_SIZE, height: BASE_SIZE }, zindex: 1 }]
+        layers: [{ tag: 'image', props: { 'data-tile-id': id, 'href': MISC_SVG, 'x': 0, 'y': 0, 'width': BASE_SIZE, 'height': BASE_SIZE }, zindex: 1 }]
       }
     }
 
@@ -374,7 +371,7 @@ export default (ctx, inject) => {
       return instance
     }
   }
-  
+
   Object.defineProperty(Vue.prototype, '$theme', prop)
   Object.defineProperty(ctx, '$theme', prop)
 }

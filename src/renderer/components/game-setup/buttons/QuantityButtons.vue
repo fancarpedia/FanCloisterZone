@@ -27,7 +27,7 @@
         </span>
       </template>
       <template v-else-if="mutable">
-        <div class="add-first">{{ $t('button.add') }}	</div>
+        <div class="add-first">{{ $t('button.add') }} </div>
       </template>
     </div>
 

@@ -1,5 +1,5 @@
 <template>
-  <div class="game-chat-root" v-if="chatEnabled">
+  <div v-if="chatEnabled" class="game-chat-root">
     <!-- Collapsed launcher: red button with chat icon + unread badge -->
     <!-- web build: the launcher stays while the chat is open (the chat opens ABOVE it, so the
          global chat's blue launcher beside it stays reachable); a click toggles the chat -->
@@ -57,8 +57,8 @@
       <div class="chat-input">
         <v-text-field
           ref="chatMessage"
-          v-keep-input-scroll
           v-model="newMessage"
+          v-keep-input-scroll
           dense
           hide-details
           :label="$t('chat.new-message')"
@@ -150,29 +150,29 @@ export default {
 
     // an observer (no seat of its own at this client) has no game chat: it is the players' only,
     // the server neither sends it to observers nor takes their lines (1.83)
-    chatEnabled() {
+    chatEnabled () {
       return isArray(this.chat) && this.localPlayers.length > 0
     },
 
-    messages() {
+    messages () {
       return this.chat
     },
 
-    unread() {
+    unread () {
       if (!this.chatEnabled) return 0
       return Math.max(0, this.messages.length - this.readCount)
     },
 
     // the players at this client who can chat — one send button each; an AI seat this client
     // runs does not chat
-    localPlayers() {
+    localPlayers () {
       return this.players
         .map((player, index) => ({ player, index }))
         .filter(({ player }) => player.sessionId === this.sessionId && !player.ai)
         .map(({ index }) => index)
     },
 
-    positionStyle() {
+    positionStyle () {
       const style = {}
       if (this.anchored) {
         // right edge on the launcher's right edge; vertical place from the CSS (.anchored)
@@ -189,30 +189,6 @@ export default {
     }
   },
 
-  mounted() {
-    const saved = this.savedPosition
-    if (saved && typeof saved.right === 'number' && typeof saved.bottom === 'number') {
-      this.position.right = saved.right
-      this.position.bottom = saved.bottom
-    } else {
-      this.resetToDefaultPosition()
-    }
-    this.clampPosition()
-
-    if (this.chatEnabled) {
-      // treat any pre-existing history as already read
-      this._chatInited = true
-      this.prevLen = this.messages.length
-      this.readCount = this.messages.length
-    } else {
-      this._chatInited = false
-      this.prevLen = 0
-    }
-
-    window.addEventListener('resize', this.onWindowResize)
-    this.$root.$on('chat-opened', this.onOtherChatOpened)
-  },
-
   watch: {
     // only one chat open at a time: opening this one closes the global chat, and opening the
     // global chat closes this one (onOtherChatOpened)
@@ -222,7 +198,7 @@ export default {
       this.$nextTick(this.announceChatLayout)
     },
 
-    chat() {
+    chat () {
       if (!this.chatEnabled) {
         this._chatInited = false
         this.prevLen = 0
@@ -263,6 +239,30 @@ export default {
     }
   },
 
+  mounted () {
+    const saved = this.savedPosition
+    if (saved && typeof saved.right === 'number' && typeof saved.bottom === 'number') {
+      this.position.right = saved.right
+      this.position.bottom = saved.bottom
+    } else {
+      this.resetToDefaultPosition()
+    }
+    this.clampPosition()
+
+    if (this.chatEnabled) {
+      // treat any pre-existing history as already read
+      this._chatInited = true
+      this.prevLen = this.messages.length
+      this.readCount = this.messages.length
+    } else {
+      this._chatInited = false
+      this.prevLen = 0
+    }
+
+    window.addEventListener('resize', this.onWindowResize)
+    this.$root.$on('chat-opened', this.onOtherChatOpened)
+  },
+
   beforeDestroy () {
     this.$root.$off('chat-opened', this.onOtherChatOpened)
     this.leaveMessage()
@@ -294,7 +294,7 @@ export default {
 
     // byUser: a click on the bullet (ignored when it just ended a drag); false = opened by an
     // incoming message
-    openChat(byUser = true) {
+    openChat (byUser = true) {
       if (byUser && !this.bulletClickAllowed()) return // the click just ended a drag
       this.open = true
       // mark everything read
@@ -312,15 +312,15 @@ export default {
         if (byUser) this.focusInput()
       })
     },
-    focusInput() {
+    focusInput () {
       const field = this.$refs.chatMessage
       if (field && field.focus) field.focus()
     },
-    closeChat() {
+    closeChat () {
       this.open = false
       this.leaveMessage()
     },
-    beep() {
+    beep () {
       if (this.beepEnabled && this.$refs.beep) {
         try {
           this.$refs.beep.currentTime = 0
@@ -329,44 +329,44 @@ export default {
         } catch (e) { /* ignore playback errors */ }
       }
     },
-    joinMessage() {
-        this.$store.commit('gameChatEdit', true)
+    joinMessage () {
+      this.$store.commit('gameChatEdit', true)
     },
     // width of the right-hand <aside> (player panels), so the chat opens to the
     // left of it instead of underneath it.
-    asideWidth() {
+    asideWidth () {
       const raw = getComputedStyle(document.body).getPropertyValue('--aside-width-plus-gap')
       const n = parseInt(raw, 10)
       return Number.isFinite(n) ? n : 300
     },
     // Default open position: bottom-right of the board, right where the launcher
     // button sits (just left of the aside).
-    resetToDefaultPosition() {
+    resetToDefaultPosition () {
       this.position.right = this.asideWidth() + 16
       this.position.bottom = 20
     },
     // Keep the box fully inside the window. Because position is stored as a
     // distance from the right/bottom edges, clamping here is enough to keep it
     // on the bottom on resize and stop it sliding off any edge.
-    clampPosition() {
+    clampPosition () {
       const margin = 10
       const maxRight = Math.max(margin, window.innerWidth - this.CHAT_WIDTH - margin)
       const maxBottom = Math.max(margin, window.innerHeight - this.CHAT_HEIGHT - margin)
       this.position.right = Math.min(Math.max(this.position.right ?? margin, margin), maxRight)
       this.position.bottom = Math.min(Math.max(this.position.bottom ?? margin, margin), maxBottom)
     },
-    getPlayerName(player) {
+    getPlayerName (player) {
       const p = this.players && this.players[player]
       return p ? p.name : ''
     },
-    getPlayerSlotColor(player) {
+    getPlayerSlotColor (player) {
       const p = this.players && this.players[player]
       return p ? p.slot : 0
     },
     // Message sender color. Messages written BEFORE the game started (slot page / change-setup
     // chat) carry `slot` directly and their `player` is a slot NUMBER — not an index into the
     // players array — so indexing players with it would crash (e.g. slot 1 in a 1-player game).
-    getMessageSlotColor(m) {
+    getMessageSlotColor (m) {
       if (!isNil(m.slot)) return m.slot
       return this.getPlayerSlotColor(m.player)
     },
@@ -375,7 +375,7 @@ export default {
     // pre-game message carries `slot` (a slot NUMBER, matched against players[].slot / slots[].number),
     // otherwise `player` is an index into players. An author we cannot resolve counts as ACTIVE, so
     // we never dim by mistake.
-    isMessageAuthorActive(m) {
+    isMessageAuthorActive (m) {
       if (!m) return true
       if (!isNil(m.slot)) {
         const byPlayer = (this.players || []).find(p => p && p.slot === m.slot)
@@ -386,40 +386,39 @@ export default {
       const p = (this.players || [])[m.player]
       return p ? !!p.sessionId : true
     },
-    getMessageTime(message) {
+    getMessageTime (message) {
       if (!isNil(message.timestamp)) {
         const date = new Date(message.timestamp * 1000)
         return date.toLocaleTimeString(this.locale, {
           hour: '2-digit',
-          minute: '2-digit',
+          minute: '2-digit'
         })
       }
       return ''
     },
-    keyDown(ev) {
+    keyDown (ev) {
       if (ev.code === 'Space') {
         ev.stopPropagation()
       }
-      return
     },
-    leaveMessage() {
+    leaveMessage () {
       this.$store.commit('gameChatEdit', null)
     },
-    sendMessage() {
+    sendMessage () {
       if (this.localPlayers.length === 1) {
         this.sendMessageByPlayer(this.localPlayers[0])
       }
     },
-    sendMessageByPlayer(player) {
+    sendMessageByPlayer (player) {
       const message = this.newMessage.trim()
-      if (message.length>0) {
+      if (message.length > 0) {
         // include the slot so the message renders correctly regardless of game phase
-        this.$store.dispatch('game/chat', { player: player, slot: this.getPlayerSlotColor(player), message: message } )
+        this.$store.dispatch('game/chat', { player, slot: this.getPlayerSlotColor(player), message })
         this.sentMessage = message
         this.newMessage = ''
       }
     },
-    startDrag(ev) {
+    startDrag (ev) {
       if (this.anchored) return // sits above its launcher
       this.dragging = true
 
@@ -437,7 +436,7 @@ export default {
       document.addEventListener('mouseup', this.stopDrag)
     },
 
-    onDrag(ev) {
+    onDrag (ev) {
       if (!this.dragging) return
 
       const margin = 10
@@ -452,11 +451,11 @@ export default {
     },
 
     // ChatBulletDragMixin: no stepping aside while the user drags the box
-    boxAvoidPaused() {
+    boxAvoidPaused () {
       return this.dragging
     },
 
-    stopDrag() {
+    stopDrag () {
       this.dragging = false
       // dropped somewhere new: measure its own place again, then re-check the hand box
       this.$delete(this.boxAvoid, 'game-chat-box')
@@ -472,18 +471,18 @@ export default {
 
       if (!isEqual(posToSave, this.savedPosition)) {
         this.$store.dispatch('settings/update', {
-          chatPosition: posToSave,
+          chatPosition: posToSave
         })
       }
     },
 
-    onWindowResize() {
+    onWindowResize () {
       // box is anchored to the bottom-right, so it follows the corner on
       // resize; just re-clamp in case the window became smaller than the box.
       this.clampPosition()
     },
 
-    scrollToBottom() {
+    scrollToBottom () {
       this.$nextTick(() => {
         const container = this.$refs.gameChatMessages
         const endOfChat = this.$refs.endOfChat

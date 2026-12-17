@@ -51,7 +51,7 @@ describe('an element the AI does not play', () => {
   })
 
   it('switched on by a tile set: switched off again', () => {
-    const { c, commits } = ctx(true, { elements: { tower: 1, 'big-follower': 1, farmers: true } })
+    const { c, commits } = ctx(true, { elements: { 'tower': 1, 'big-follower': 1, 'farmers': true } })
     actions.dropNonAiElements(c)
     expect(commits).toEqual([['elementConfig', { id: 'tower', config: 0 }]])
   })

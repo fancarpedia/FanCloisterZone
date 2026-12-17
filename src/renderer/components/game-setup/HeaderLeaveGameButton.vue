@@ -9,7 +9,7 @@
 <script>
 export default {
   props: {
-    disabled: { type: Boolean, default: false },
+    disabled: { type: Boolean, default: false }
   }
 }
 </script>
@@ -18,7 +18,7 @@ export default {
 .header-leavegame-button
   display: flex
   align-items: center
-  
+
   button.v-btn
     padding: 0
     min-width: 36px

@@ -15,7 +15,7 @@
         {{ data.item.text }}
       </template>
       <template slot="item" slot-scope="data">
-        <svg v-if="data.item.flag" class="flag"  :width="18" :height="12">
+        <svg v-if="data.item.flag" class="flag" :width="18" :height="12">
           <use :href="`${FLAGS_SVG}#${data.item.flag}`" />
         </svg>
         {{ data.item.text }}

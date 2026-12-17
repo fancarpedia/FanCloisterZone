@@ -6,7 +6,7 @@
     <div class="expr-row">
       <div
         :class="expr.player === null || expr.player === undefined ? '' : colorCssClass(expr.player)"
-      >	
+      >
         <Meeple v-if="expr.meeple" :type="expr.meeple" />
         <NeutralFigure v-else-if="expr.figure" :figure="expr.figure.toLowerCase()" />
       </div>
@@ -23,8 +23,8 @@ import Meeple from '@/components/game/Meeple'
 import NeutralFigure from '@/components/game/NeutralFigure'
 
 const TITLE_MAPPING = {
-  'MONASTERY_SHRINE_CHALLENGE': 'game.feature.shrine-challenge',
-  'SIEGE_ESCAPE': 'game.feature.escape'
+  MONASTERY_SHRINE_CHALLENGE: 'game.feature.shrine-challenge',
+  SIEGE_ESCAPE: 'game.feature.escape'
 }
 
 export default {
@@ -49,12 +49,12 @@ export default {
     }),
 
     title () {
-      let title = TITLE_MAPPING[this.expr.source]
+      const title = TITLE_MAPPING[this.expr.source]
       if (title) return this.$t(title)
       return this.expr.source
-    },
+    }
   },
-  
+
   methods: {
     onClick () {
       this.$store.commit('board/returnedMeeplePanel', null)

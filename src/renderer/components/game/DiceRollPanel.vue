@@ -6,7 +6,7 @@
     </div>
     <div class="expr-row">
       <div class="dice">
-      	<Dice :value="expr.value" />
+        <Dice :value="expr.value" />
       </div>
       <div v-if="token" class="equal">=</div>
       <div v-if="token" class="token">
@@ -41,7 +41,7 @@ export default {
   computed: {
     title () {
       const action = this.expr.action.split('.')
-      let title = TITLE_MAPPING[action[0]]
+      const title = TITLE_MAPPING[action[0]]
       if (title) return this.$t(title)
       return action[0]
     },
@@ -49,18 +49,18 @@ export default {
     subtitle () {
       const action = this.expr.action.split('.')
       switch (action[0]) {
-        // the Flying Machines: how far the follower flies
-        case 'flier-roll': return this.$tc('game.action.flier-roll-distance-plural', this.expr.value, { count: this.expr.value })
-        case 'meteorite-impact': return this.$t('game-setup.variant.meteorite-impact.'+action[1])
-        case 'gamblers-luck-dice': return ''
+      // the Flying Machines: how far the follower flies
+      case 'flier-roll': return this.$tc('game.action.flier-roll-distance-plural', this.expr.value, { count: this.expr.value })
+      case 'meteorite-impact': return this.$t('game-setup.variant.meteorite-impact.' + action[1])
+      case 'gamblers-luck-dice': return ''
       }
       return action[1] ?? ''
     },
-    
-    token() {
+
+    token () {
       const action = this.expr.action.split('.')
       switch (action[0]) {
-        case 'gamblers-luck-dice': return action[1]
+      case 'gamblers-luck-dice': return action[1]
       }
       return ''
     }

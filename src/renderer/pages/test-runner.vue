@@ -3,7 +3,6 @@
     <v-container class="test-runner-container">
       <div class="test-runner-header">
         <div class="test-runner-header-topbar">
-
           <h1>{{ $nuxt.$t('dev.test-runner') }} <span class="timer">{{ timerDisplay }}</span></h1>
 
           <div class="middle">
@@ -89,7 +88,7 @@
       </div>
 
       <v-simple-table class="test-runner-table">
-        <template v-slot:default>
+        <template #default>
           <thead>
             <tr>
               <th class="text-left">{{ $nuxt.$t('dev.test') }}</th>
@@ -98,58 +97,58 @@
             </tr>
           </thead>
           <tbody>
-           <template v-for="(test, idx) in filteredTests">
-            <tr
-              v-if="!hideFinished || !test.result || !test.result.ok"
-              :key="test.file"
-              :class="{ disabled: test.disabled }"
-            >
-              <td>
-                {{ test.name }}
-                <!-- a fixture in a "disagrees" folder holds the rule's expected values, which the
+            <template v-for="(test, idx) in filteredTests">
+              <tr
+                v-if="!hideFinished || !test.result || !test.result.ok"
+                :key="test.file"
+                :class="{ disabled: test.disabled }"
+              >
+                <td>
+                  {{ test.name }}
+                  <!-- a fixture in a "disagrees" folder holds the rule's expected values, which the
                      engine does not produce yet: it is expected to fail (Run all skips it) -->
-                <div v-if="test.knownDisagreement" class="disagreement-note">
-                  ⚠️ {{ $nuxt.$t('dev.known-disagreement') }}
-                </div>
-                <div v-if="test.error" class="error-message">
-                  {{ test.error }}
-                </div>
-              </td>
-              <td>
-                <span v-if="test.result && test.result.ok && test.knownDisagreement">✅ {{ $nuxt.$t('dev.disagreement-resolved') }}</span>
-                <span v-else-if="test.result && test.result.ok">✅ {{ $nuxt.$t('dev.ok') }}</span>
-                <span v-else-if="test.result && test.knownDisagreement">⚠️ {{ $nuxt.$t('dev.expected-fail') }}</span>
-                <span v-else-if="test.result && test.result.error">❌ {{ test.result.error }}</span>
-                <span v-else-if="test.result && !test.result.ok">❌ {{ $nuxt.$t('dev.fail') }}</span>
-                <!-- which assertions failed (the runner checks the first engine state it gets) -->
-                <div
-                  v-for="(a, aIdx) in failedAssertions(test)"
-                  :key="aIdx"
-                  class="error-message"
-                >
-                  {{ a.assertion }}<template v-if="a.error"> — {{ a.error }}</template>
-                </div>
-              </td>
-              <td>
-                <v-btn
-                  small
-                  color="secondary"
-                  @click="run(test, idx)"
-                  :disabled="test.disabled"
-                >
-                  {{ $nuxt.$t('button.run') }}
-                </v-btn>
-                <v-btn
-                  small
-                  color="secondary"
-                  @click="open(test)"
-                  :disabled="!test.openable"
-                >
-                  {{ $nuxt.$t('button.open') }}
-                </v-btn>
-              </td>
-            </tr>
-           </template>
+                  <div v-if="test.knownDisagreement" class="disagreement-note">
+                    ⚠️ {{ $nuxt.$t('dev.known-disagreement') }}
+                  </div>
+                  <div v-if="test.error" class="error-message">
+                    {{ test.error }}
+                  </div>
+                </td>
+                <td>
+                  <span v-if="test.result && test.result.ok && test.knownDisagreement">✅ {{ $nuxt.$t('dev.disagreement-resolved') }}</span>
+                  <span v-else-if="test.result && test.result.ok">✅ {{ $nuxt.$t('dev.ok') }}</span>
+                  <span v-else-if="test.result && test.knownDisagreement">⚠️ {{ $nuxt.$t('dev.expected-fail') }}</span>
+                  <span v-else-if="test.result && test.result.error">❌ {{ test.result.error }}</span>
+                  <span v-else-if="test.result && !test.result.ok">❌ {{ $nuxt.$t('dev.fail') }}</span>
+                  <!-- which assertions failed (the runner checks the first engine state it gets) -->
+                  <div
+                    v-for="(a, aIdx) in failedAssertions(test)"
+                    :key="aIdx"
+                    class="error-message"
+                  >
+                    {{ a.assertion }}<template v-if="a.error"> — {{ a.error }}</template>
+                  </div>
+                </td>
+                <td>
+                  <v-btn
+                    small
+                    color="secondary"
+                    :disabled="test.disabled"
+                    @click="run(test, idx)"
+                  >
+                    {{ $nuxt.$t('button.run') }}
+                  </v-btn>
+                  <v-btn
+                    small
+                    color="secondary"
+                    :disabled="!test.openable"
+                    @click="open(test)"
+                  >
+                    {{ $nuxt.$t('button.open') }}
+                  </v-btn>
+                </td>
+              </tr>
+            </template>
           </tbody>
         </template>
       </v-simple-table>
@@ -183,7 +182,7 @@ export default {
     ExpansionSymbol
   },
 
-  data() {
+  data () {
     return {
       hideFinished: false,
       isRunningAll: false,
@@ -207,7 +206,7 @@ export default {
       // the expansions (add-ons) were reloaded while a test ran: read the folder again once idle
       rescanWhenIdle: false,
       timerSeconds: 0,
-      timerInterval: null,
+      timerInterval: null
     }
   },
 
@@ -260,15 +259,10 @@ export default {
     }
   },
 
-  mounted() {
-    this.$store.commit('runningTests', true)
-    this.loadTests()
-  },
-
   watch: {
     // Re-scan when the engine-tests folder setting changes while the runner stays open
     // (e.g. it started empty/invalid and the user pointed it at a real folder).
-    '$store.state.settings.testRunnerFolder': function () {
+    '$store.state.settings.testRunnerFolder' () {
       this.reloadTests()
     },
 
@@ -276,7 +270,7 @@ export default {
     // mounts — and reads the tests — before the layout has loaded the add-ons, so every test of an
     // add-on set showed "Missing expansions"; an add-on installed or updated later changes them too.
     // Read the tests again against the loaded expansions (results of unchanged files are kept).
-    '$store.state.tilesVersion': function () {
+    '$store.state.tilesVersion' () {
       this.expansions = Expansion.all()
       if (this.busy) {
         this.rescanWhenIdle = true
@@ -293,7 +287,12 @@ export default {
     }
   },
 
-  beforeDestroy() {
+  mounted () {
+    this.$store.commit('runningTests', true)
+    this.loadTests()
+  },
+
+  beforeDestroy () {
     this.stopRunning = true
     this.abortCurrentRun()
     this.$store.commit('runningTests', false)
@@ -343,7 +342,7 @@ export default {
         // a save file without a test block can't be run, but it is still a game to open; missing
         // expansions or an unreadable file can't be opened either
         let openable = true
-        let error = []
+        const error = []
         let requiredSets = []
         let elements = []
 
@@ -353,7 +352,7 @@ export default {
           const setsRaw = json?.setup?.sets
           if (!json.hasOwnProperty('test')) {
             disabled = true
-            error.push(`Save file has no test defined`)
+            error.push('Save file has no test defined')
           }
           // the elements switched on (a count > 0, true, or a mode string; false / 0 = off)
           elements = Object.entries(json?.setup?.elements || {})
@@ -461,13 +460,13 @@ export default {
       return item.text.toLowerCase().includes(q) || item.value.toLowerCase().includes(q)
     },
 
-    open({ file }) {
+    open ({ file }) {
       // Open the test as a playable local game in its OWN window (force past the runningTests gate,
       // which is set while the Test Runner is mounted). Batch runs keep running in the background here.
       this.$windows.openGame({ kind: 'load', payload: { file } }, { force: true })
     },
 
-    async run(test, idx) {
+    async run (test, idx) {
       if (test.disabled) return
       const globalIdx = this.tests.indexOf(test)
       // one test at a time: a Run click while another test (or the batch) runs is ignored
@@ -478,7 +477,7 @@ export default {
       Vue.set(this.tests, globalIdx, result.aborted ? omit(test, ['result']) : { ...test, result })
     },
 
-    toggleRunAll() {
+    toggleRunAll () {
       if (!this.isRunningAll) {
         if (this.currentRun) return
         this.runningPromise = this.runAll()
@@ -489,7 +488,7 @@ export default {
       }
     },
 
-    async runAll() {
+    async runAll () {
       this.isRunningAll = true
       this.stopRunning = false
       this.startTimer()
@@ -529,7 +528,7 @@ export default {
       return this.$engine.probe(ENGINE_PROBE_TIMEOUT_MS)
     },
 
-    async close() {
+    async close () {
       // Stop a running batch (and the test being run) first, then leave once it has actually stopped.
       if (this.isRunningAll || this.currentRun) {
         this.closing = true
@@ -554,39 +553,39 @@ export default {
       this.$router.push(gameWindow ? '/' : '/online')
     },
 
-    resetAll() {
+    resetAll () {
       if (this.isRunningAll) {
         this.toggleRunAll()
       }
       this.onlyFailed = false
       this.tests = this.tests.map(test => ({
-        ...omit(test, ['result']),
+        ...omit(test, ['result'])
       }))
     },
 
-    resetFailed() {
+    resetFailed () {
       this.tests = this.tests.map(test => {
         if (test.result && !test.result.ok) {
           return {
-            ...omit(test, ['result']),
+            ...omit(test, ['result'])
           }
         }
         return test
       })
     },
 
-    failedAssertions(test) {
+    failedAssertions (test) {
       if (!test.result || test.result.ok || !test.result.assertions) return []
       return test.result.assertions.filter(a => a.result === false)
     },
 
-    toggleFinished() {
+    toggleFinished () {
       this.hideFinished = !this.hideFinished
     },
-    
+
     // Run one test file; ALWAYS resolves: with the scenario's result, a failure (load error,
     // unreachable engine — engineUnavailable, timeout) or { aborted } when stopped meanwhile
-    runTest(file) {
+    runTest (file) {
       return new Promise(resolve => {
         let settled = false
         let unsubscribe = () => {}
@@ -674,13 +673,13 @@ export default {
 
 .test-runner-header-topbar
   display: flex
-  
+
   .middle
     text-align: center
 
   div:not(.middle), h1
     flex: 0 0 auto
-    
+
   div.middle
     flex: 1
 
@@ -740,18 +739,18 @@ export default {
 
   +theme using ($theme)
     color: map-get($theme, '--v-error-base')
- 
+
 .v-btn.close
   padding-left: 12px
   padding-right: 12px
   min-width: inherit
-   
+
 @media (max-width: 1024px)
   .close
     text-indent: -9999px
     margin: 0
     min-width: 0
-	
+
     .v-icon
       font-size: 24px
       margin: 0

@@ -13,7 +13,9 @@
       <v-btn
         text
         @click="$emit('close')"
-      >{{ $t('button.close') }}</v-btn>
+      >
+        {{ $t('button.close') }}
+      </v-btn>
     </v-card-actions>
   </v-card>
 </template>
@@ -57,13 +59,13 @@ export default {
     ExpansionSymbol
   },
 
-  props: {
-    expansion: { type: Object, required: true }
-  },
-
   // the AI line (AiExpansionInfo) sits inside each detail, under its links
   provide () {
     return { aiExpansion: () => this.expansion }
+  },
+
+  props: {
+    expansion: { type: Object, required: true }
   },
 
   computed: {
@@ -102,7 +104,7 @@ export default {
       }[this.expansion.name] || GenericExpansionDetail
     }
   },
-  
+
   methods: {
     title (originalTitle, id) {
       const langId = ['expansion', id].join('.')

@@ -1,9 +1,9 @@
 <template>
-  <div/>
+  <div />
 </template>
 
 <script>
-//import WebSocket from 'ws'
+// import WebSocket from 'ws'
 
 export default {
 

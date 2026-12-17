@@ -1,7 +1,7 @@
 import os from 'os'
-import fs from 'fs-extra'
 import path from 'path'
 import https from 'https'
+import fs from 'fs-extra'
 
 import sortBy from 'lodash/sortBy'
 import uniq from 'lodash/uniq'
@@ -43,7 +43,7 @@ class Addons extends EventsBase {
     this.AUTO_DOWNLOADED = {
       classic: {
         url: [
-//          'https://jcloisterzone.com/packages/classic/classic-6-5.9.0.jca',
+          //          'https://jcloisterzone.com/packages/classic/classic-6-5.9.0.jca',
           'https://mega.nz/file/LFYy0SLZ#CJLVOJ1ZfB_vAcmQI75MPykgsAAE9CUtP2lMnubaZAU'
         ],
         version: 7,
@@ -60,15 +60,15 @@ class Addons extends EventsBase {
   getDefaultArtworkUrl () {
     return this.AUTO_DOWNLOADED?.classic?.url
   }
-  
-  async getDownloadable() {
+
+  async getDownloadable () {
     // Web builds cannot download add-ons — the catalogue (GitHub) and packs (jcloisterzone.com) send
     // no CORS headers to a browser, so the fetch would fail anyway. Skip it: nothing is downloadable
     // on web, and this avoids a pointless (blocked) request to addons.json on every load.
     if (isWeb()) return []
-    if (this.downloadableInitialized == 0 ) {
+    if (this.downloadableInitialized == 0) {
       try {
-        let url = `https://github.com/fancarpedia/FanCloisterZone/releases/download/v6.0.0-all/addons.json`
+        const url = 'https://github.com/fancarpedia/FanCloisterZone/releases/download/v6.0.0-all/addons.json'
         const res = await fetch(url)
         if (res.status === 200) {
           const addons = await res.json()
@@ -77,23 +77,23 @@ class Addons extends EventsBase {
           const appVer = semver.coerce(appVersion)
 
           this.downloadable = addons.addons
-          .map(addon => {
-            const compatibleVersions = addon.versions.filter(v => {
-              const fromVersion = isDev ? (v.devFromVersion ?? (v.fromVersion ?? null)) : (v.fromVersion ?? null)
-              const fromOk = fromVersion ? semver.gte(appVer, semver.coerce(fromVersion)) : true
-              const toVersion = isDev ? (v.devToVersion ?? (v.toVersion ?? null)) : (v.toVersion ?? null)
-              const toOk = toVersion ? semver.lt(appVer, semver.coerce(toVersion)) : true // exclusive upper bound
-              return fromOk && toOk
+            .map(addon => {
+              const compatibleVersions = addon.versions.filter(v => {
+                const fromVersion = isDev ? (v.devFromVersion ?? (v.fromVersion ?? null)) : (v.fromVersion ?? null)
+                const fromOk = fromVersion ? semver.gte(appVer, semver.coerce(fromVersion)) : true
+                const toVersion = isDev ? (v.devToVersion ?? (v.toVersion ?? null)) : (v.toVersion ?? null)
+                const toOk = toVersion ? semver.lt(appVer, semver.coerce(toVersion)) : true // exclusive upper bound
+                return fromOk && toOk
+              })
+              if (compatibleVersions.length > 0) {
+                return { ...addon, versions: compatibleVersions }
+              }
+              return null
             })
-            if (compatibleVersions.length > 0) {
-              return { ...addon, versions: compatibleVersions }
-            }
-            return null
-          })
-          .filter(a => a !== null)
+            .filter(a => a !== null)
         }
         this.downloadableInitialized = 1
-      } catch(err) {
+      } catch (err) {
         // No internet?
       }
     }
@@ -174,13 +174,13 @@ class Addons extends EventsBase {
     await fs.promises.mkdir(addonsFolder, { recursive: true })
     return addonsFolder
   }
-  
-  async installDownloadable(addonKey, version) {
+
+  async installDownloadable (addonKey, version) {
     const downloadable = await this.getDownloadable()
     if (!downloadable) {
       throw new Error($nuxt.$t('settings.add-ons.add-ons-definition-not-available'))
     }
-    
+
     const addonDefinition = downloadable.find(a => a.key === addonKey)
     if (!addonDefinition) {
       throw new Error($nuxt.$t('settings.add-ons.download-definition-not-found'))
@@ -417,7 +417,6 @@ class Addons extends EventsBase {
       resolve()
     })
     this.addons = this.addons.filter(a => a.id !== addon.id)
-    
   }
 
   async urlExists (url) {
@@ -425,17 +424,17 @@ class Addons extends EventsBase {
     if (url.includes('mega.nz')) {
       return await this.checkMegaFile(url)
     }
-  
+
     try {
       const controller = new AbortController()
       const timeoutId = setTimeout(() => controller.abort(), 5000) // 5 second timeout
-    
-      const response = await fetch(url, { 
+
+      const response = await fetch(url, {
         method: 'HEAD',
         signal: controller.signal
       })
       clearTimeout(timeoutId)
-    
+
       return response.ok
     } catch (error) {
       console.warn(`Fetch failed: ${error.message}`)
@@ -624,16 +623,15 @@ class Addons extends EventsBase {
     }
     if (todo.length) store.commit('download', null)
 
-	if (updated) {
-	  await this.loadAddons()
-	  if (this.ctx.$theme) {
-	    await this.ctx.$theme.loadArtworks()
-	  }
-	  if (this.ctx.$tiles) {
-	    await this.ctx.$tiles.loadExpansions()
-	  }
-	}
-    
+    if (updated) {
+      await this.loadAddons()
+      if (this.ctx.$theme) {
+        await this.ctx.$theme.loadArtworks()
+      }
+      if (this.ctx.$tiles) {
+        await this.ctx.$tiles.loadExpansions()
+      }
+    }
   }
 
   findMissingAddons (required) {

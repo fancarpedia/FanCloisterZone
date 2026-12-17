@@ -131,7 +131,6 @@
       </template>
     </RuleBox>
 
-
     <RuleBox
       v-if="!setup.ai"
       :setup="setup"
@@ -239,7 +238,6 @@
         <img src="~/assets/figures/royal_privilege.png" height="35">
       </template>
     </RuleBox>
-
   </div>
 </template>
 

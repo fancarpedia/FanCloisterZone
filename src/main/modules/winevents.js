@@ -3,7 +3,7 @@ import { ipcMain, app, BrowserWindow, nativeImage } from 'electron'
 
 export default function () {
   // These IPCs act on the window that sent them, so they work with any number of windows.
-  ipcMain.handle('win.isVisible', (event) => {
+  ipcMain.handle('win.isVisible', event => {
     const win = BrowserWindow.fromWebContents(event.sender)
     return win && !win.isMinimized() && !win.isVisible()
   })

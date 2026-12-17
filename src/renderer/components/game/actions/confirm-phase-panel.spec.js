@@ -62,7 +62,7 @@ describe('the Rotate option in ActionPanel', () => {
 
   it('tells everyone else that the player on turn may skip (they have no buttons)', () => {
     const observer = panel.slice(panel.indexOf('<template v-else-if="action.canPass">'))
-    expect(observer).toContain(`<span class="skip-text text">{{ $t('game.action.or') }}<span class="skip-label">{{ $t('game.action.skip-action') }}</span></span>`)
+    expect(observer).toContain('<span class="skip-text text">{{ $t(\'game.action.or\') }}<span class="skip-label">{{ $t(\'game.action.skip-action\') }}</span></span>')
   })
 })
 

@@ -55,6 +55,6 @@ describe('the shared mechanics section', () => {
   it('is shown under the categories, only when something scored', () => {
     expect(src).toContain('<template v-if="sharedGroups.length">')
     expect(src.indexOf('v-for="cat in categories"')).toBeLessThan(src.indexOf('v-for="group in sharedGroups"'))
-    expect(src).toContain(".filter(g => g.rows.length)")
+    expect(src).toContain('.filter(g => g.rows.length)')
   })
 })

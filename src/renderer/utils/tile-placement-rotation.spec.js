@@ -32,7 +32,7 @@ describe('default rotation of a tile entering a placement square', () => {
   })
 
   it('reads bridges keyed by rotation strings (JSON object keys)', () => {
-    expect(preferredRotation(0, [0, 90], { '0': BRIDGE })).toBe(90)
+    expect(preferredRotation(0, [0, 90], { 0: BRIDGE })).toBe(90)
   })
 
   it('without options keeps the shown rotation', () => {

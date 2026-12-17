@@ -15,7 +15,7 @@ describe('a game for the web app (only the simplified tiles)', () => {
   })
 
   it('Princess & Dragon: the web app has no tiles for it', () => {
-    const s = simplifiedSupport({ sets: { basic: 1, 'princess-and-dragon': 1 }, elements: {} }, tiles)
+    const s = simplifiedSupport({ sets: { 'basic': 1, 'princess-and-dragon': 1 }, elements: {} }, tiles)
     expect(s.ok).toBe(false)
     expect(s.expansions).toEqual(['PRINCESS_AND_DRAGON'])
   })
@@ -28,7 +28,7 @@ describe('a game for the web app (only the simplified tiles)', () => {
 })
 
 describe('this app', () => {
-  const pd = { sets: { basic: 1, 'princess-and-dragon': 1 }, elements: {} }
+  const pd = { sets: { 'basic': 1, 'princess-and-dragon': 1 }, elements: {} }
   it('the web build cannot show Princess & Dragon', () => {
     expect(clientSupport(pd, tiles, { web: true, hasClassicAddon: false }).ok).toBe(false)
   })

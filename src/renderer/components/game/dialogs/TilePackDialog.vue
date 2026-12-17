@@ -3,7 +3,7 @@
     <!-- embedded (GameSetupDialog): a section of that dialog, under its title, with its Close -->
     <v-card-title :class="embedded ? 'section-heading' : 'headline'">
       {{ pickNext ? $t('dev.pick-next-tile') : $t('game.tile-pack-dialog.tiles') }}
-      <div  v-if="!options.puristTiles && started && !pickNext" class="switch-wrapper">
+      <div v-if="!options.puristTiles && started && !pickNext" class="switch-wrapper">
         <v-switch
           v-model="showAvailableOnly"
           dense
@@ -95,7 +95,9 @@
       <v-btn
         text
         @click="$emit('close')"
-      >{{ $t('button.close') }}</v-btn>
+      >
+        {{ $t('button.close') }}
+      </v-btn>
     </v-card-actions>
   </v-card>
 </template>

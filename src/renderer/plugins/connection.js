@@ -98,14 +98,14 @@ class ConnectionPlugin extends EventsBase {
         name: settings.nickname,
         clientId: settings.clientId,
         secret: settings.secret,
-        appSessionId: appSessionId,
+        appSessionId,
         language: settings.locale,
         // the browser's UI language (e.g. "en-US"), independent of the in-app language setting above
         systemLanguage: (typeof navigator !== 'undefined' && (navigator.language || (navigator.languages && navigator.languages[0]))) || null,
         // the operating system's locale (e.g. "sk-SK"; Electron app.getSystemLocale(), the browser's
         // resolved locale in the web build). The server stores it with the connection.
         systemLocale: getSystemLocale(),
-        gameId: gameId,
+        gameId,
         platform: process.platform,
         // what this app can do that older ones cannot: 'ready' = the Ready button on the slot page
         // (the server records it on a taken seat as canReady, so an older app never holds up Start)

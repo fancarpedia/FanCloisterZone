@@ -1,7 +1,7 @@
 <template>
   <section :class="{['action-' + actionItem.type]: true, local}">
     <span class="text">
-      <template v-if="actionItem.type === 'BazaarSelectTile' && !actionItem.noAuction">{{ local ? $t('game.action.bazaar-choose-a-tile-and-your-bid') : $t('game.action.bazaar-player-must-choose-a-tile-and-bid')}}</template>
+      <template v-if="actionItem.type === 'BazaarSelectTile' && !actionItem.noAuction">{{ local ? $t('game.action.bazaar-choose-a-tile-and-your-bid') : $t('game.action.bazaar-player-must-choose-a-tile-and-bid') }}</template>
       <template v-else-if="actionItem.type === 'BazaarSelectTile' && actionItem.noAuction">{{ local ? $t('game.action.bazaar-choose-a-tile') : $t('game.action.bazaar-player-must-choose-a-tile') }}</template>
       <template v-else-if="actionItem.type === 'BazaarBid'">{{ local ? $t('game.action.bazaar-raise-bid-or-pass') : $t('game.action.bazaar-player-must-raise-bid-or-pass') }}</template>
       <template v-else-if="actionItem.type === 'BazaarSelectBuyOrSell'">

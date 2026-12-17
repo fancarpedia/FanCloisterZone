@@ -7,7 +7,7 @@
     <div class="expr-row">
       <div
         :class="expr.player === null || expr.player === undefined ? '' : colorCssClass(expr.player)"
-      >	
+      >
         <TokenImage
           :token="expr.token"
           :height="40"
@@ -21,12 +21,12 @@
       </div>
       &nbsp;
       <div>
-      	<template v-if="expr.from.feature">
-      	  {{ expr.from.feature }}
-      	</template>
-      	<template v-else>
-      	  Tile<!-- TRANSLATE -->
-      	</template>
+        <template v-if="expr.from.feature">
+          {{ expr.from.feature }}
+        </template>
+        <template v-else>
+          Tile<!-- TRANSLATE -->
+        </template>
       </div>
     </div>
   </section>
@@ -67,22 +67,22 @@ export default {
     }),
 
     title () {
-    console.log(this.expr)
-      return 'title2';
-/*      let title = TITLE_MAPPING[this.expr.name]
+      console.log(this.expr)
+      return 'title2'
+      /*      let title = TITLE_MAPPING[this.expr.name]
       if (title) return this.$t(title)
       title = TITLE_MAPPING[this.expr.name.split('.')[0]]
       if (title) return this.$t(title)
-      return this.expr.name*/
+      return this.expr.name */
     },
 
     subtitle () {
       return 'subtitle2'
-/*      const title = SUBTITLE_MAPPING[this.expr.name]
+      /*      const title = SUBTITLE_MAPPING[this.expr.name]
       if (title !== undefined) return '(' + this.$t(title) + ')'
       const key = this.expr.name.split('.')[1]
       if (!key) return null
-      return SUBTITLE_MAPPING[key] !== undefined ? '(' + this.$t(SUBTITLE_MAPPING[key]) + ')' : key*/
+      return SUBTITLE_MAPPING[key] !== undefined ? '(' + this.$t(SUBTITLE_MAPPING[key]) + ')' : key */
     }
   },
 

@@ -5,11 +5,11 @@ import Vue from 'vue'
 // So `myHand` holds tile ids the local player legitimately knows; `counts` holds the public
 // per-seat hand sizes. The engine never sees the secret ids — placement is an atomic public reveal.
 export const state = () => ({
-  myHand: [],   // tile ids the local player holds (secret to opponents)
-  counts: {},   // seat(number) -> public hand size
+  myHand: [], // tile ids the local player holds (secret to opponents)
+  counts: {}, // seat(number) -> public hand size
   revealed: [], // { seat, tileId, position?, rotation? } public reveals
   selected: null, // { tileId, options } the hand tile currently picked for board placement
-  handMax: 0,   // N = max regular hand (public; from the redacted GAME payload)
+  handMax: 0, // N = max regular hand (public; from the redacted GAME payload)
   mySeat: null, // our engine player index (from the redacted GAME)
   abbeyPassed: false, // we passed the abbey this turn → pre-draw cap is back to N
   deckEmpty: false, // no tile left in the pre-draw deck: free hand slots will never be refilled

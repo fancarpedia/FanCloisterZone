@@ -13,12 +13,12 @@
     </div>
     <div v-if="updateInfo" class="update-box">
       <InstallerDownloader
-        :fileURL="isWin ? updateInfo.assetUrl.exe : isMac ? updateInfo.assetUrl.dmg : updateInfo.assetUrl.appImage"
-        :titleText="$t('index.update.new-version-available')"
-        :downloadButtonText="$t('index.update.download')"
-        :installButtonText="$t('index.update.install-new-version')"
-        :installerErrorText="$t('index.update.installer-error')"
-        :startingText="$t('index.update.starting')"
+        :file-u-r-l="isWin ? updateInfo.assetUrl.exe : isMac ? updateInfo.assetUrl.dmg : updateInfo.assetUrl.appImage"
+        :title-text="$t('index.update.new-version-available')"
+        :download-button-text="$t('index.update.download')"
+        :install-button-text="$t('index.update.install-new-version')"
+        :installer-error-text="$t('index.update.installer-error')"
+        :starting-text="$t('index.update.starting')"
       />
 
       <h4>{{ $t('index.update.release-notes') }} <span class="release-version">v{{ updateInfo.version }}</span></h4>

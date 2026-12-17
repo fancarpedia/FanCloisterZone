@@ -386,7 +386,7 @@ class GameServer {
       return
     }
 
-    if (this.game.gameId !== gameId ) {
+    if (this.game.gameId !== gameId) {
       this.send(ws, { type: 'ERR', code: 'illegal-game', message: 'Illegal update game request' })
       return
     }
@@ -477,18 +477,18 @@ class GameServer {
       return
     }
 
-	const names = [
-		'Adda1',
-		'Adda2',
-		'Adda3',
-		'Adda4',
-		'Adda5',
-		'Adda6',
-		'Adda7',
-		'Adda8',
-		'Adda9'
-	]
-	const ais = this.game.slots.filter(s => s.ai).length
+    const names = [
+      'Adda1',
+      'Adda2',
+      'Adda3',
+      'Adda4',
+      'Adda5',
+      'Adda6',
+      'Adda7',
+      'Adda8',
+      'Adda9'
+    ]
+    const ais = this.game.slots.filter(s => s.ai).length
     slot.name = names[ais]
     slot.ai = true
     this.broadcast({
@@ -615,7 +615,7 @@ class GameServer {
     const msg = { id, type, payload, player, seq, clock: Date.now() - this.startedAt }
     if (type === 'UNDO') {
       this.replay.pop()
-    } else if ( type === 'AI' ) {
+    } else if (type === 'AI') {
       // Skip storing
     } else {
       this.replay.push(msg)
@@ -637,7 +637,7 @@ export default function () {
     }
   }
 
-  ipcMain.handle('localserver.stop', (event) => stopFor(event.sender.id))
+  ipcMain.handle('localserver.stop', event => stopFor(event.sender.id))
 
   ipcMain.handle('localserver.start', async (event, { game, clientId, appVersion, engineVersion }) => {
     const wcId = event.sender.id
@@ -652,7 +652,7 @@ export default function () {
         msg = err.message || '' + err
       }
       if (!event.sender.isDestroyed()) {
-        event.sender.send('error', { title: `Can't start local game server`, content: msg })
+        event.sender.send('error', { title: 'Can\'t start local game server', content: msg })
       }
     })
     servers.set(wcId, gameServer)
@@ -660,7 +660,7 @@ export default function () {
     return { port: boundPort }
   })
 
-  ipcMain.handle('localserver.dump', (event) => {
+  ipcMain.handle('localserver.dump', event => {
     const gameServer = servers.get(event.sender.id)
     return gameServer ? gameServer.dump() : null
   })

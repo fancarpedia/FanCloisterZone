@@ -233,6 +233,56 @@ export default {
     }
   },
 
+  watch: {
+    // Hovering a history event slides its spot into the middle of the view; moving on to the next
+    // event slides on from there. Between two events (no highlight for a moment) nothing moves.
+    // A highlight bigger than the view (a long road, a revealed Royal Privilege's area, the whole
+    // board) zooms out until it fits; a smaller one goes back to the player's own zoom, never closer.
+    historyHoverCenter (center, prev) {
+      if (!center) return
+      if (prev && prev.x === center.x && prev.y === center.y) return
+      if (!this.panBeforeHover) {
+        this.panBeforeHover = { offsetX: this.offsetX, offsetY: this.offsetY, zoom: this.$store.state.board.zoom }
+      }
+      const zoom = this.hoverZoom(this.panBeforeHover.zoom)
+      this.animatePan({
+        ...offsetsCentering({
+          center,
+          target: this.visibleCenter(),
+          zoom,
+          rotate: this.rotate,
+          baseSize: BASE_SIZE
+        }),
+        zoom
+      })
+    },
+
+    // Leaving the history puts the board back where the player had it.
+    '$store.state.board.historyHover' (value) {
+      if (!value && this.panBeforeHover) {
+        const back = this.panBeforeHover
+        this.panBeforeHover = null
+        this.animatePan(back)
+      }
+    },
+
+    '$store.state.showGameFarmHints' (value) {
+      if (value) {
+        this.$store.dispatch('board/showLayer', { layer: 'FarmHintsLayer', props: {} })
+      } else {
+        this.$store.dispatch('board/hideLayer', { layer: 'FarmHintsLayer' })
+      }
+    },
+
+    '$store.state.showGameFeatureHints' (value) {
+      if (value) {
+        this.$store.dispatch('board/showLayer', { layer: 'FeatureHintsLayer', props: {} })
+      } else {
+        this.$store.dispatch('board/hideLayer', { layer: 'FeatureHintsLayer' })
+      }
+    }
+  },
+
   mounted () {
     const rect = this.$el.getBoundingClientRect()
     if (this.boardWidth > rect.width) {
@@ -245,7 +295,6 @@ export default {
     } else {
       this.offsetY = ACTION_PANEL_HEIGHT + parseInt((rect.height - this.boardHeight - ACTION_PANEL_HEIGHT) / 2)
     }
-    	
 
     this.pressedKeys = {}
     // Active pointers, keyed by pointerId: 1 = pan, 2 = pinch-zoom. Deliberately NOT reactive —
@@ -319,59 +368,9 @@ export default {
     this.$root.$off('request-rotate', this.onRequestRotate)
   },
 
-  watch: {
-    // Hovering a history event slides its spot into the middle of the view; moving on to the next
-    // event slides on from there. Between two events (no highlight for a moment) nothing moves.
-    // A highlight bigger than the view (a long road, a revealed Royal Privilege's area, the whole
-    // board) zooms out until it fits; a smaller one goes back to the player's own zoom, never closer.
-    historyHoverCenter (center, prev) {
-      if (!center) return
-      if (prev && prev.x === center.x && prev.y === center.y) return
-      if (!this.panBeforeHover) {
-        this.panBeforeHover = { offsetX: this.offsetX, offsetY: this.offsetY, zoom: this.$store.state.board.zoom }
-      }
-      const zoom = this.hoverZoom(this.panBeforeHover.zoom)
-      this.animatePan({
-        ...offsetsCentering({
-          center,
-          target: this.visibleCenter(),
-          zoom,
-          rotate: this.rotate,
-          baseSize: BASE_SIZE
-        }),
-        zoom
-      })
-    },
-
-    // Leaving the history puts the board back where the player had it.
-    '$store.state.board.historyHover' (value) {
-      if (!value && this.panBeforeHover) {
-        const back = this.panBeforeHover
-        this.panBeforeHover = null
-        this.animatePan(back)
-      }
-    },
-
-    '$store.state.showGameFarmHints' (value) {
-      if (value) {
-        this.$store.dispatch('board/showLayer', { layer: 'FarmHintsLayer', props: {} })
-      } else {
-        this.$store.dispatch('board/hideLayer', { layer: 'FarmHintsLayer' })
-      }
-    },
-
-    '$store.state.showGameFeatureHints' (value) {
-      if (value) {
-        this.$store.dispatch('board/showLayer', { layer: 'FeatureHintsLayer', props: {} })
-      } else {
-        this.$store.dispatch('board/hideLayer', { layer: 'FeatureHintsLayer' })
-      }
-    }
-  },
-  
   methods: {
     onKeyDown (ev) {
-	  if ([...PAN_KEYS, ...ACTION_KEYS].includes(ev.key) && !this.$store.state.gameDialog && !this.$store.state.gameChatEdit) {
+      if ([...PAN_KEYS, ...ACTION_KEYS].includes(ev.key) && !this.$store.state.gameDialog && !this.$store.state.gameChatEdit) {
         if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey) {
           return
         }
@@ -386,24 +385,24 @@ export default {
             return
           }
           switch (ev.key) {
-            case 'r':
-              this.changeRotate() // already calls adjustAfterMove()
-              break
-            case 'f':
-              this.$store.commit('toggleGameFarmHints')
-              break
-            case 'h':
-              this.$store.commit('toggleGameHistory')
-              break
-            case 't':
-              this.$store.commit('toggleGameFeatureHints')
-              break
-            case 'p':
-              this.$store.commit('togglePotentialScore')
-              break
-            case 'b':
-              this.$store.commit('toggleScoringBoard', this.$store.getters.scoringBoardShown)
-              break
+          case 'r':
+            this.changeRotate() // already calls adjustAfterMove()
+            break
+          case 'f':
+            this.$store.commit('toggleGameFarmHints')
+            break
+          case 'h':
+            this.$store.commit('toggleGameHistory')
+            break
+          case 't':
+            this.$store.commit('toggleGameFeatureHints')
+            break
+          case 'p':
+            this.$store.commit('togglePotentialScore')
+            break
+          case 'b':
+            this.$store.commit('toggleScoringBoard', this.$store.getters.scoringBoardShown)
+            break
           }
           return
         }
@@ -787,8 +786,8 @@ export default {
     prefersReducedMotion () {
       return typeof window !== 'undefined' && !!window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    },
-    
+    }
+
   }
 }
 </script>

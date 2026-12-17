@@ -61,22 +61,22 @@
     </div>
 
     <div class="buttons">
-      <v-btn large color="secondary" @click="toggleStats" class="toggle-stats">
+      <v-btn large color="secondary" class="toggle-stats" @click="toggleStats">
         <v-icon left>fa-chart-bar</v-icon>
         {{ showGameStats ? $t('button.hide-stats') : $t('button.show-stats') }}
       </v-btn>
 
-      <v-btn v-if="!isObserver" large color="secondary" @click="playAgain" class="play-again">
+      <v-btn v-if="!isObserver" large color="secondary" class="play-again" @click="playAgain">
         <v-icon left>fas fa-play</v-icon>
         {{ $t('button.play-again') }}
       </v-btn>
 
-      <v-btn v-if="rematchAvailable" large color="primary" @click="rematch" class="rematch">
+      <v-btn v-if="rematchAvailable" large color="primary" class="rematch" @click="rematch">
         <v-icon left>fas fa-arrows-rotate</v-icon>
         {{ $t('button.rematch') }}
       </v-btn>
 
-      <v-btn large color="error" @click="close" class="close">
+      <v-btn large color="error" class="close" @click="close">
         <v-icon left>fa-times</v-icon>
         {{ $t('button.close') }}
       </v-btn>
@@ -241,11 +241,11 @@ svg.meeple
     text-indent: -9999px
     margin: 0
     min-width: 0
-	
+
     .v-icon
       font-size: 24px
       margin: 0
-      
+
 @media (max-width: 1960px)
   svg.meeple
     width: 40px
