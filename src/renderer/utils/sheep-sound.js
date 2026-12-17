@@ -1,7 +1,7 @@
 // Hills & Sheep sounds: recordings from Pixabay (Pixabay Content License, see LICENSE-SOUNDS.md).
 
-// the sheep's bleat: a recording (assets/universfield-sheep-bleat-122256.mp3)
-const BLEAT = require('~/assets/universfield-sheep-bleat-122256.mp3')
+// the sheep's bleat: a recording (assets/audio/universfield-sheep-bleat-122256.mp3)
+const BLEAT = require('~/assets/audio/universfield-sheep-bleat-122256.mp3')
 // Nuxt may hand the asset over as a module (at least in dev mode)
 const BLEAT_URL = BLEAT?.default ? BLEAT.default : BLEAT
 
@@ -20,8 +20,8 @@ function play (url) {
   }
 }
 
-// the wolf's howl: a recording (assets/dragon-studio-howling-in-the-distance-515982.mp3)
-const HOWL = require('~/assets/dragon-studio-howling-in-the-distance-515982.mp3')
+// the wolf's howl: a recording (assets/audio/dragon-studio-howling-in-the-distance-515982.mp3)
+const HOWL = require('~/assets/audio/dragon-studio-howling-in-the-distance-515982.mp3')
 const HOWL_URL = HOWL?.default ? HOWL.default : HOWL
 
 /** The wolf's howl: the wolf was drawn. */

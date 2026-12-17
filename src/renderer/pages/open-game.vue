@@ -221,7 +221,7 @@ export default {
   },
 
   data () {
-    const beep = require('~/assets/beep.wav')
+    const beep = require('~/assets/audio/beep.wav')
     return {
       LOCAL_PLAYERS_LIMIT,
       // Nuxt may hand the asset over as a module (at least in dev mode)

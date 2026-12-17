@@ -104,7 +104,7 @@ export default {
   mixins: [ChatBulletDragMixin],
 
   data () {
-    const src = require('~/assets/beep.wav')
+    const src = require('~/assets/audio/beep.wav')
     return {
       // the launcher steps aside from the pre-draw hand box (ChatBulletDragMixin)
       bulletAvoidTargets: [['game-chat', '.chat-launcher']],

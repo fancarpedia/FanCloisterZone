@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- La Porxada token (self-drawn): a round token with a three-arched porch -->
-  <circle cx="50" cy="50" r="47" fill="#e9d3a4" stroke="#6b4a2b" stroke-width="5"/>
-  <rect x="18" y="28" width="64" height="10" fill="#b5652f" stroke="#6b4a2b" stroke-width="3"/>
-  <path d="M20 38h60v36H20z" fill="#d79b5c" stroke="#6b4a2b" stroke-width="3"/>
-  <path d="M26 74V56a6 6 0 0 1 12 0v18M44 74V56a6 6 0 0 1 12 0v18M62 74V56a6 6 0 0 1 12 0v18" fill="#4a3220"/>
-  <path d="M16 76h68" stroke="#6b4a2b" stroke-width="4"/>
-</svg>

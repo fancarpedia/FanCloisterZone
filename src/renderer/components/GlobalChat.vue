@@ -89,7 +89,7 @@ export default {
   },
 
   data () {
-    const src = require('~/assets/universfield-interface-soft-click-131438.mp3')
+    const src = require('~/assets/audio/universfield-interface-soft-click-131438.mp3')
     return {
       // the launcher steps aside from the pre-draw hand box (ChatBulletDragMixin)
       bulletAvoidTargets: [['global-chat', '.gc-launcher']],

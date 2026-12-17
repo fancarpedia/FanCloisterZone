@@ -228,7 +228,7 @@ export default {
   },
 
   data () {
-    const src = require('~/assets/beep.wav')
+    const src = require('~/assets/audio/beep.wav')
     return {
       selected: 0,
       // the action items took a line of their own above the buttons (ActionPhaseAction)

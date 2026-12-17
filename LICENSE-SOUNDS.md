@@ -14,7 +14,7 @@ unaltered (standalone), nor using them in misleading, illegal or immoral ways, n
 trademark or brand. Anyone reusing these files outside this app must follow the Pixabay terms,
 not the AGPL.
 
-| File (src/renderer/assets/) | Used for | Author on Pixabay |
+| File (src/renderer/assets/audio/) | Used for | Author on Pixabay |
 |---|---|---|
 | universfield-interface-soft-click-131438.mp3 | global chat: a new message | Universfield |
 | universfield-sheep-bleat-122256.mp3 | Hills & Sheep: a drawn sheep token joins its flock | Universfield |

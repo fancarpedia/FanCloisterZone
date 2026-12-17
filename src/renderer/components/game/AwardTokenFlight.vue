@@ -23,7 +23,7 @@ const IMAGES = {
   CLERIC: require('~/assets/figures/cleric.png'),
   SERF: require('~/assets/figures/serf.png'),
   CLOISTER_TOKEN: require('~/assets/figures/cloister_token.png'),
-  LA_PORXADA: require('~/assets/figures/la_porxada.svg')
+  LA_PORXADA: require('~/assets/figures/la_porxada_token.png')
 }
 
 // the token's size in the middle: this part of the window's smaller side

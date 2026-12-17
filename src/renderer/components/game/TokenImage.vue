@@ -50,7 +50,7 @@ const TOKENS = {
   LB_TOWER: { tag: 'img', src: require('~/assets/figures/lb_tower.png') },
   BARDS_NOTE: { tag: 'img', src: require('~/assets/figures/bards_note.png') },
   CURD_CHEESE: { tag: 'img', src: require('~/assets/figures/curd_cheese.svg') },
-  LA_PORXADA: { tag: 'img', src: require('~/assets/figures/la_porxada.svg') },
+  LA_PORXADA: { tag: 'img', src: require('~/assets/figures/la_porxada_token.png') },
   ROYAL_PRIVILEGE: { tag: 'img', src: require('~/assets/figures/royal_privilege.png') },
   FLOWERS_BLUE: { tag: 'img', src: require('~/assets/features/C1/flowers-blue.png') },
   FLOWERS_VIOLET: { tag: 'img', src: require('~/assets/features/C1/flowers-violet.png') },
