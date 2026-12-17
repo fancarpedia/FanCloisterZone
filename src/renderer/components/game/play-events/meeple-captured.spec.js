@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 
 import { describe, it, expect, vi } from 'vitest'
 
+import { towerReachEmphasis } from '@/utils/tower-reach'
+
 const dir = path.dirname(fileURLToPath(import.meta.url))
 const read = f => fs.readFileSync(path.join(dir, f), 'utf8')
 const src = read('MeepleReturnedEvent.vue')
@@ -12,9 +14,9 @@ const start = src.indexOf('    onMouseEnter () {')
 const body = src.slice(src.indexOf('{', start) + 1, src.indexOf('\n    },', start))
 // eslint-disable-next-line no-new-func
 // its imports, passed in (the dragon's helpers: never eaten by the dragon here)
-const run = new Function('withCause', 'isEatenByDragon', 'dragonMoveOf', 'showDragonMove', 'BARN_SOURCES', body)
+const run = new Function('withCause', 'isEatenByDragon', 'dragonMoveOf', 'showDragonMove', 'BARN_SOURCES', 'towerReachEmphasis', body)
 // not removed by a barn here: showBarnRemoval is never asked
-const onMouseEnter = function () { return run.call(this, e => e, () => false, () => null, () => {}, ['BARN_PLACEMENT', 'BARN_FIELD_JOIN']) }
+const onMouseEnter = function () { return run.call(this, e => e, () => false, () => null, () => {}, ['BARN_PLACEMENT', 'BARN_FIELD_JOIN'], towerReachEmphasis) }
 
 describe('a follower captured by a tower, in the history', () => {
   it('is drawn behind prison bars, not crossed out', () => {
@@ -27,7 +29,7 @@ describe('a follower captured by a tower, in the history', () => {
   it('hovered: the panel says captured, by the tower of the player whose turn it was', () => {
     const commit = vi.fn()
     const ev = { type: 'meeple-captured', meeple: 'SmallFollower', player: 1, from: { position: [0, 0], feature: 'City', location: 'N' } }
-    onMouseEnter.call({ captured: true, ev, player: 0, $store: { commit, dispatch: vi.fn() } })
+    onMouseEnter.call({ byTower: true, captured: true, ev, player: 0, $store: { commit, dispatch: vi.fn() } })
     expect(commit).toHaveBeenCalledWith('board/placementPanel', {
       kind: 'captured', meeple: 'SmallFollower', player: 1, actor: 0, source: 'TOWER'
     })
@@ -68,7 +70,7 @@ describe('which tower captured the follower', () => {
       from: { position: [0, 2], feature: 'City', location: 'N' },
       tower: { position: [0, 0], feature: 'Tower', location: 'I' }
     }
-    onMouseEnter.call({ captured: true, ev, player: 0, $store: { commit: vi.fn(), dispatch } })
+    onMouseEnter.call({ byTower: true, captured: true, ev, player: 0, $store: { commit: vi.fn(), dispatch } })
     const emphasis = dispatch.mock.calls.find(c => c[1] && c[1].layer === 'EmphasizeLayer')[1].props.emphasis
     expect(emphasis).toMatchObject({ type: 'meeple', position: [0, 2], extraTiles: [[0, 0]] })
   })
@@ -78,6 +80,70 @@ describe('which tower captured the follower', () => {
     expect(fs.readFileSync(path.join(dir, engine + 'engine/StateGsonBuilder.ts'), 'utf8'))
       .toContain('...(ev.getTower() ? { tower: this.boardPtr(ev.getTower()!) } : {}),')
     expect(fs.readFileSync(path.join(dir, engine + 'game/phase/TowerCapturePhase.ts'), 'utf8'))
-      .toContain('state = new CaptureMeeple(meeple, tower).apply(state)')
+      .toContain('state = new CaptureMeeple(meeple, tower, reach).apply(state)')
+  })
+
+  // the engine records the piece, the tower's height and the placed tiles in its reach then
+  // (fixture tower/black-tower-ransom: the black piece at [0,0], height 1)
+  const blackCapture = {
+    type: 'meeple-captured',
+    meeple: 'SmallFollower',
+    player: 1,
+    from: { position: [-1, -1], feature: 'Road', location: 'N' },
+    tower: { position: [0, 0], feature: 'Tower', location: 'I' },
+    piece: 'BLACK_TOWER_PIECE',
+    height: 1,
+    range: [[0, 0], [-1, -1]]
+  }
+
+  it('captured by a black tower piece: the panel shows the Black Tower', () => {
+    const commit = vi.fn()
+    onMouseEnter.call({ byTower: true, captured: true, ev: blackCapture, player: 0, $store: { commit, dispatch: vi.fn() } })
+    expect(commit).toHaveBeenCalledWith('board/placementPanel', expect.objectContaining({ source: 'BLACK_TOWER' }))
+    const panel = read('../PlacementPanel.vue')
+    expect(panel).toContain("BLACK_TOWER: require('~/assets/figures/black_tower.png')")
+    expect(panel).toContain("BLACK_TOWER: 'game.element.black-tower'")
+  })
+
+  it('shows the tower\'s reach then: its squares outlined, the tiles that lay in them lit', () => {
+    const dispatch = vi.fn()
+    onMouseEnter.call({ byTower: true, captured: true, ev: blackCapture, player: 0, $store: { commit: vi.fn(), dispatch } })
+    const emphasis = dispatch.mock.calls.find(c => c[1] && c[1].layer === 'EmphasizeLayer')[1].props.emphasis
+    expect(emphasis.range).toEqual([[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]])
+    expect(emphasis.extraTiles).toEqual([[0, 0], [-1, -1]])
+  })
+})
+// the player's OWN follower taken by their tower piece goes back to their supply: the same event,
+// told as removed (fixture kingdoms/kingdoms-palace-stays-when-follower-leaves)
+describe('an own follower removed by a tower, in the history', () => {
+  const own = {
+    type: 'meeple-captured',
+    meeple: 'SmallFollower',
+    player: 0,
+    from: { position: [1, 0], location: 'W', feature: 'City' },
+    tower: { position: [1, 1], location: 'I', feature: 'Tower' },
+    piece: 'TOWER_PIECE',
+    height: 1,
+    range: [[1, 1], [1, 0], [2, 1]]
+  }
+
+  it('is captured only when it is an opponent\'s follower — otherwise crossed out', () => {
+    expect(src).toContain('return this.byTower && this.ev.player !== this.player')
+  })
+
+  it('hovered: the panel says removed with the tower, the board shows its reach', () => {
+    const commit = vi.fn()
+    const dispatch = vi.fn()
+    onMouseEnter.call({ byTower: true, captured: false, ev: own, player: 0, $store: { commit, dispatch } })
+    expect(commit).toHaveBeenCalledWith('board/placementPanel', expect.objectContaining({ kind: 'removed', source: 'TOWER', actor: 0, player: 0 }))
+    const emphasis = dispatch.mock.calls.find(c => c[1] && c[1].layer === 'EmphasizeLayer')[1].props.emphasis
+    expect(emphasis.range).toHaveLength(5)
+    expect(emphasis.extraTiles).toEqual([[1, 1], [1, 0], [2, 1]])
+  })
+
+  it('…with the Black Tower for a black piece', () => {
+    const commit = vi.fn()
+    onMouseEnter.call({ byTower: true, captured: false, ev: { ...own, piece: 'BLACK_TOWER_PIECE' }, player: 0, $store: { commit, dispatch: vi.fn() } })
+    expect(commit).toHaveBeenCalledWith('board/placementPanel', expect.objectContaining({ kind: 'removed', source: 'BLACK_TOWER' }))
   })
 })

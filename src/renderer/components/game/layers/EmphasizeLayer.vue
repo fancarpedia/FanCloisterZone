@@ -328,6 +328,20 @@
         stroke-opacity="0.4"
       />
     </g>
+    <!-- optional range of any shape (a tower's reach: its row and column, or the black tower's
+         diagonals): one red outline around those squares, drawn like the wagon's move range -->
+    <g v-if="(emphasis.range || []).length" :transform="globalTransform" class="range-outline">
+      <line
+        v-for="(edge, idx) in rangeEdges"
+        :key="'range' + idx"
+        :transform="transformPosition(edge.position)"
+        :x1="edge.x1" :y1="edge.y1" :x2="edge.x2" :y2="edge.y2"
+        stroke="red"
+        stroke-width="40"
+        stroke-opacity="0.4"
+        stroke-linecap="square"
+      />
+    </g>
     <!-- gold pieces the history draws back where they lay (taken by a scoring since, or the piece a
          gold mine placed), over the dimming — drawn as TokenLayer draws gold: the piece and how
          many (the count is left out when unknown) -->
@@ -416,6 +430,23 @@ export default {
   },
 
   computed: {
+    // the outline of emphasis.range: every side of its squares that no other square of the range
+    // shares (positions as [x, y], y growing down the board)
+    rangeEdges () {
+      const range = this.emphasis.range || []
+      const has = new Set(range.map(p => p[0] + ',' + p[1]))
+      const S = BASE_SIZE
+      const edges = []
+      for (const p of range) {
+        const [x, y] = p
+        if (!has.has(x + ',' + (y - 1))) edges.push({ position: p, x1: 0, y1: 0, x2: S, y2: 0 })
+        if (!has.has(x + ',' + (y + 1))) edges.push({ position: p, x1: 0, y1: S, x2: S, y2: S })
+        if (!has.has((x - 1) + ',' + y)) edges.push({ position: p, x1: 0, y1: 0, x2: 0, y2: S })
+        if (!has.has((x + 1) + ',' + y)) edges.push({ position: p, x1: S, y1: 0, x2: S, y2: S })
+      }
+      return edges
+    },
+
     // the Bards notes lying on the lit segments (a note's pointer is exactly one feature place —
     // the engine counts them that way), placed as TokenLayer draws them
     noteTransforms () {

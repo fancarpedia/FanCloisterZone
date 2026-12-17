@@ -147,6 +147,7 @@ const SOURCE_KEYS = {
   BARN_FIELD_JOIN: 'game.placement.source-barn-field-join',
   TRAP: 'game.cause.rule.trap',
   TOWER: 'game.element.tower',
+  BLACK_TOWER: 'game.element.black-tower',
   // a refused La Porxada swap: the refusing player's follower removed from the game
   LA_PORXADA: 'game.placement.source-la-porxada'
 }
@@ -155,7 +156,8 @@ const SOURCE_IMAGES = {
   ROBBERS_SON: require('~/assets/features/C1/robbers-son.png'),
   CURD_CHEESE: require('~/assets/figures/curd_cheese.svg'),
   FESTIVAL: require('~/assets/features/C1/festival.png'),
-  TOWER: require('~/assets/figures/tower.png')
+  TOWER: require('~/assets/figures/tower.png'),
+  BLACK_TOWER: require('~/assets/figures/black_tower.png')
 }
 
 export default {
@@ -307,7 +309,7 @@ export default {
       // a return source drawn as its tile artwork (Princess, Robber's Son, Festival)
       if (!this.expr.cause && this.expr.source && SOURCE_IMAGES[this.expr.source]) {
         // the tower that captured a follower: the same size as a placed tower piece here
-        return { image: SOURCE_IMAGES[this.expr.source], towerPiece: this.expr.source === 'TOWER' }
+        return { image: SOURCE_IMAGES[this.expr.source], towerPiece: this.expr.source === 'TOWER' || this.expr.source === 'BLACK_TOWER' }
       }
       // the meeple whose deployment moved the figure (the Count after a City of Carcassonne deployment)
       if (this.expr.triggerMeeple) {

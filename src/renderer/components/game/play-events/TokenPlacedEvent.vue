@@ -22,6 +22,7 @@ import { mapGetters } from 'vuex'
 
 import TokenImage from '@/components/game/TokenImage'
 import { causeTitle, withCause } from '@/utils/placement-cause'
+import { towerReachEmphasis } from '@/utils/tower-reach'
 import { tunnelRoadThenAndNow } from '@/utils/tunnel-road'
 
 // CURD = CURD_CHEESE (Olomouc Curd Cheese: a stack of 5 cheeses, unreadable at the small size),
@@ -109,6 +110,14 @@ export default {
           type: 'tile',
           position: this.ev.to.position
         }
+      } else if (this.ev.range && this.ev.to && this.ev.to.position) {
+        // a tower piece that captures (regular / black): the tower and its reach right after it —
+        // its squares outlined (as the wagon's move range), the tiles that lay in them lit
+        emphasis = {
+          type: 'tile',
+          position: this.ev.to.position,
+          ...towerReachEmphasis(this.ev.to.position, this.ev)
+        }
       } else if (Array.isArray(this.ev.to)) {
         emphasis = {
           type: 'tile',
@@ -131,6 +140,14 @@ export default {
           emphasis: withCause(emphasis, this.ev.cause)
         }
       })
+      // a tower piece: the meeples that stood in its reach then, drawn where they stood (they may
+      // have been captured or moved since)
+      if (this.ev.range && Array.isArray(this.ev.meeples) && this.ev.meeples.length) {
+        this.$store.dispatch('board/showLayer', {
+          layer: 'EventMeeplesLayer',
+          props: { meeples: this.ev.meeples, winners: [] }
+        })
+      }
     },
 
     // a gold piece placed on another tile than the gold mine that caused it (its neighbour)
@@ -145,6 +162,9 @@ export default {
       const to = this.ev.to
       if (!to || Array.isArray(to) || !to.feature || !to.location || !to.position) return null
       if (this.ev.token === 'FERRY') return null // a ferry lies on a lake, shown by its tile
+      // a tower piece with its recorded reach: shown with that reach (the range outlined, the tiles
+      // and meeples in it then), not as a token on its feature
+      if (this.ev.range) return null
       const tile = this.tileOn(to.position)
       if (!tile) return null
       const emphasis = {
@@ -202,6 +222,7 @@ export default {
 
     onMouseLeave () {
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
+      this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
       this.$store.commit('board/placementPanel', null)
       this.$store.commit('board/scoreTrack', null)
     }

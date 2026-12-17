@@ -23,6 +23,7 @@ import { mapGetters } from 'vuex'
 import Meeple from '@/components/game/Meeple'
 import { causeTitle, withCause } from '@/utils/placement-cause'
 import { dragonMoveOf, hideDragonMove, isEatenByDragon, showDragonMove } from '@/utils/dragon-history'
+import { towerReachEmphasis } from '@/utils/tower-reach'
 
 // meeple return sources that are a figure printed on the placed tile
 const TILE_SOURCES = ['PRINCESS', 'ROBBERS_SON', 'FESTIVAL', 'LA_PORXADA']
@@ -52,9 +53,15 @@ export default {
       colorCssClass: 'game/colorCssClass'
     }),
 
-    // shown also for a follower captured by a tower (PlayEvent maps 'meeple-captured' here)
-    captured () {
+    // taken by a tower piece (PlayEvent maps 'meeple-captured' here): an opponent's follower is
+    // captured, the player's own one removed (back to their supply)
+    byTower () {
       return this.ev.type === 'meeple-captured'
+    },
+
+    // captured into the prison: an opponent's follower taken by the tower
+    captured () {
+      return this.byTower && this.ev.player !== this.player
     },
 
     // the tile whose figure removed the meeple (Princess, Robber's Son, Festival): the tile placed
@@ -76,14 +83,16 @@ export default {
 
   methods: {
     onMouseEnter () {
-      if (this.captured) {
-        // captured by a tower: the tower, and the player whose tower piece took it
+      if (this.byTower) {
+        // taken by a tower: the tower, and the player whose tower piece took it — captured, or
+        // removed when it was that player's own follower
         this.$store.commit('board/placementPanel', {
-          kind: 'captured',
+          kind: this.captured ? 'captured' : 'removed',
           meeple: this.ev.meeple,
           player: this.ev.player,
           actor: this.player,
-          source: 'TOWER'
+          // the piece that captured it: a black tower piece shows the Black Tower
+          source: this.ev.piece === 'BLACK_TOWER_PIECE' ? 'BLACK_TOWER' : 'TOWER'
         })
       } else if (this.ev.cause) {
         // returned by the game itself (meteorite, wolf, dragon, …): say what caused it
@@ -123,9 +132,12 @@ export default {
           emphasis: withCause({
             type: 'meeple',
             ...this.ev.from,
-            // captured: light up the tower that did it too (its piece was just placed — with
-            // several towers around, the one whose reach took this follower)
-            ...(this.captured && this.ev.tower && this.ev.tower.position ? { extraTiles: [this.ev.tower.position] } : {}),
+            // taken by a tower: light up the tower that did it too (its piece was just placed —
+            // with several towers around, the one whose reach took this follower)
+            ...(this.byTower && this.ev.tower && this.ev.tower.position ? { extraTiles: [this.ev.tower.position] } : {}),
+            // …and the tower's reach then: its squares outlined (row and column, or the black
+            // piece's diagonals, as far as it was high) and the tiles that lay in them lit
+            ...(this.byTower && this.ev.tower ? towerReachEmphasis(this.ev.tower.position, this.ev) : {}),
             // removed with a tile's figure (Princess, Robber's Son, Festival): light up that tile too
             // — the meeple may stand far from it (anywhere in the Princess's city)
             ...(this.sourceTile ? { extraTiles: [this.sourceTile] } : {})
