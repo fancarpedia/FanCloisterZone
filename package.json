@@ -48,9 +48,9 @@
     "electron-updater/js-yaml": "^4.3.3"
   },
   "devDependencies": {
-    "@babel/core": "7.15.0",
-    "@babel/eslint-parser": "7.15.0",
-    "@babel/preset-env": "7.15.0",
+    "@babel/core": "7.29.20",
+    "@babel/eslint-parser": "7.29.20",
+    "@babel/preset-env": "7.29.20",
     "@fortawesome/fontawesome-free": "6.3.0",
     "@nuxtjs/eslint-config": "6.0.1",
     "@nuxtjs/vuetify": "1.12.3",
@@ -58,7 +58,6 @@
     "@xpda-dev/electron-builder": "^0.2.1",
     "@xpda-dev/electron-launcher": "^0.3.0",
     "@xpda-dev/webpack-step": "^0.1.6",
-    "browser-env": "3.3.0",
     "cross-env": "7.0.3",
     "deepmerge": "4.3.0",
     "dotenv": "^17.2.3",
@@ -69,6 +68,7 @@
     "eslint": "7.32.0",
     "eslint-friendly-formatter": "4.0.1",
     "eslint-loader": "4.0.2",
+    "jsdom": "^28.1.0",
     "native-ext-loader": "2.3.0",
     "nuxt": "2.15.8",
     "ohm-js": "^17.0.4",
