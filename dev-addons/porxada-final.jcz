@@ -1,0 +1,431 @@
+{
+  "appVersion": "7.4.0-alpha.19",
+  "gameId": "c27e0ddb81a84cae9dc10b0dc59f5bf2",
+  "name": "",
+  "initialRandom": 0.7521202338378691,
+  "created": "2026-12-12T22:39:15.372Z",
+  "clock": 155589,
+  "setup": {
+    "options": {
+      "randomizeSeating": true
+    },
+    "sets": {
+      "basic:1": 1,
+      "la-porxada": 1
+    },
+    "elements": {
+      "small-follower": 7,
+      "farmers": true,
+      "la-porxada": true
+    },
+    "rules": {},
+    "timer": {
+      "initial": 180,
+      "turn": 20
+    },
+    "start": [
+      {
+        "tile": "BA/RCr",
+        "x": 0,
+        "y": 0,
+        "rotation": 270
+      }
+    ],
+    "ai": false,
+    "addons": {
+      "la-porxada": 1
+    },
+    "startRotated": true
+  },
+  "players": [
+    {
+      "name": "Bumsakalaka2",
+      "slot": 6,
+      "ai": false,
+      "clientId": "89068bf8db7f48ed97fe1c2e879e169e"
+    },
+    {
+      "name": "Bumsakalaka2",
+      "slot": 2,
+      "ai": false,
+      "clientId": "89068bf8db7f48ed97fe1c2e879e169e"
+    }
+  ],
+  "chat": [],
+  "replay": [
+    {
+      "type": "PLACE_TILE",
+      "payload": {
+        "tileId": "la-porxada/Cccc+",
+        "rotation": "R0",
+        "position": [
+          -1,
+          0
+        ]
+      },
+      "player": 0,
+      "clock": 2693
+    },
+    {
+      "type": "LA_PORXADA_OPTION",
+      "payload": {
+        "value": "BONUS",
+        "random": 0.0814587015616457
+      },
+      "player": 0,
+      "clock": 4300
+    },
+    {
+      "type": "DEPLOY_MEEPLE",
+      "payload": {
+        "pointer": {
+          "position": [
+            -1,
+            0
+          ],
+          "location": "NWSE",
+          "feature": "City"
+        },
+        "meepleId": "0.small.1"
+      },
+      "player": 0,
+      "clock": 17929
+    },
+    {
+      "type": "COMMIT",
+      "payload": {
+        "random": 0.8503516259799999
+      },
+      "player": 0,
+      "clock": 18588
+    },
+    {
+      "type": "PLACE_TILE",
+      "payload": {
+        "tileId": "BA/Rr",
+        "rotation": "R0",
+        "position": [
+          0,
+          -1
+        ]
+      },
+      "player": 1,
+      "clock": 21103
+    },
+    {
+      "type": "PASS",
+      "payload": {},
+      "player": 1,
+      "clock": 21413
+    },
+    {
+      "type": "COMMIT",
+      "payload": {
+        "random": 0.27814370876664385
+      },
+      "player": 1,
+      "clock": 21429
+    },
+    {
+      "type": "PLACE_TILE",
+      "payload": {
+        "tileId": "BA/Cc+",
+        "rotation": "R0",
+        "position": [
+          -1,
+          1
+        ]
+      },
+      "player": 0,
+      "clock": 23193
+    },
+    {
+      "type": "PASS",
+      "payload": {},
+      "player": 0,
+      "clock": 23395
+    },
+    {
+      "type": "COMMIT",
+      "payload": {
+        "random": 0.5832276399213377
+      },
+      "player": 0,
+      "clock": 23400
+    },
+    {
+      "type": "PLACE_TILE",
+      "payload": {
+        "tileId": "BA/LR",
+        "rotation": "R180",
+        "position": [
+          0,
+          1
+        ]
+      },
+      "player": 1,
+      "clock": 25539
+    },
+    {
+      "type": "PASS",
+      "payload": {},
+      "player": 1,
+      "clock": 25670
+    },
+    {
+      "type": "COMMIT",
+      "payload": {
+        "random": 0.7855737336816458
+      },
+      "player": 1,
+      "clock": 25676
+    },
+    {
+      "type": "PLACE_TILE",
+      "payload": {
+        "tileId": "BA/RRR",
+        "rotation": "R0",
+        "position": [
+          -1,
+          2
+        ]
+      },
+      "player": 0,
+      "clock": 27157
+    },
+    {
+      "type": "PASS",
+      "payload": {},
+      "player": 0,
+      "clock": 27230
+    },
+    {
+      "type": "COMMIT",
+      "payload": {
+        "random": 0.9891758716834962
+      },
+      "player": 0,
+      "clock": 27247
+    },
+    {
+      "type": "PLACE_TILE",
+      "payload": {
+        "tileId": "BA/RrC",
+        "rotation": "R180",
+        "position": [
+          -1,
+          -1
+        ]
+      },
+      "player": 1,
+      "clock": 28789
+    },
+    {
+      "type": "PASS",
+      "payload": {},
+      "player": 1,
+      "clock": 28997
+    },
+    {
+      "type": "COMMIT",
+      "payload": {
+        "random": 0.32312290677834865
+      },
+      "player": 1,
+      "clock": 29011
+    },
+    {
+      "type": "PLACE_TILE",
+      "payload": {
+        "tileId": "BA/Cc.1",
+        "rotation": "R180",
+        "position": [
+          -2,
+          0
+        ]
+      },
+      "player": 0,
+      "clock": 33061
+    },
+    {
+      "type": "PASS",
+      "payload": {},
+      "player": 0,
+      "clock": 33292
+    },
+    {
+      "type": "COMMIT",
+      "payload": {
+        "random": 0.36509286749857306
+      },
+      "player": 0,
+      "clock": 33307
+    },
+    {
+      "type": "PLACE_TILE",
+      "payload": {
+        "tileId": "BA/CcRr",
+        "rotation": "R90",
+        "position": [
+          -2,
+          1
+        ]
+      },
+      "player": 1,
+      "clock": 34730
+    },
+    {
+      "type": "PASS",
+      "payload": {},
+      "player": 1,
+      "clock": 35351
+    },
+    {
+      "type": "COMMIT",
+      "payload": {
+        "random": 0.13760037403795244
+      },
+      "player": 1,
+      "clock": 49872
+    },
+    {
+      "type": "PLACE_TILE",
+      "payload": {
+        "tileId": "BA/CFC.2",
+        "rotation": "R0",
+        "position": [
+          -3,
+          0
+        ]
+      },
+      "player": 0,
+      "clock": 57878
+    },
+    {
+      "type": "DEPLOY_MEEPLE",
+      "payload": {
+        "pointer": {
+          "position": [
+            -3,
+            0
+          ],
+          "location": "EL.ER.WL.WR",
+          "feature": "Field"
+        },
+        "meepleId": "0.small.1"
+      },
+      "player": 0,
+      "clock": 58826
+    },
+    {
+      "type": "COMMIT",
+      "payload": {
+        "random": 0.21623465746886006
+      },
+      "player": 0,
+      "clock": 59652
+    },
+    {
+      "type": "PLACE_TILE",
+      "payload": {
+        "tileId": "BA/CRRR",
+        "rotation": "R0",
+        "position": [
+          -1,
+          -2
+        ]
+      },
+      "player": 1,
+      "clock": 68858
+    },
+    {
+      "type": "ROTATE_TILE",
+      "payload": {},
+      "player": 1,
+      "clock": 70112
+    },
+    {
+      "type": "ROTATE_TILE",
+      "payload": {},
+      "player": 1,
+      "clock": 70873
+    },
+    {
+      "type": "DEPLOY_MEEPLE",
+      "payload": {
+        "pointer": {
+          "position": [
+            -1,
+            -2
+          ],
+          "location": "NL.SR",
+          "feature": "Field"
+        },
+        "meepleId": "1.small.1"
+      },
+      "player": 1,
+      "clock": 72430
+    },
+    {
+      "type": "COMMIT",
+      "payload": {
+        "random": 0.7411040858607252
+      },
+      "player": 1,
+      "clock": 74823
+    },
+    {
+      "type": "PLACE_TILE",
+      "payload": {
+        "tileId": "BA/RFr",
+        "rotation": "R90",
+        "position": [
+          -1,
+          -3
+        ]
+      },
+      "player": 0,
+      "clock": 86860
+    },
+    {
+      "type": "DEPLOY_MEEPLE",
+      "payload": {
+        "pointer": {
+          "position": [
+            -1,
+            -3
+          ],
+          "location": "NS",
+          "feature": "Road"
+        },
+        "meepleId": "0.small.2"
+      },
+      "player": 0,
+      "clock": 87903
+    },
+    {
+      "type": "COMMIT",
+      "payload": {
+        "random": 0.20074662264912702
+      },
+      "player": 0,
+      "clock": 92062
+    }
+  ],
+  "gameAnnotations": {
+    "drawOrder": [
+      "la-porxada/Cccc+",
+      "BA/Rr",
+      "BA/Cc+",
+      "BA/LR",
+      "BA/RRR",
+      "BA/RrC",
+      "BA/Cc.1",
+      "BA/CcRr",
+      "BA/CFC.2",
+      "BA/CRRR",
+      "BA/RFr",
+      "#END"
+    ]
+  }
+}

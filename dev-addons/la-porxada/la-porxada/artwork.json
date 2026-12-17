@@ -1,0 +1,11 @@
+{
+    "title": "La Porxada (dev)",
+    "design": "C1",
+    "description": "La Porxada tile (WikiCarpedia artwork)",
+    "perspective": "rotate",
+    "tileSize": 1000,
+    "tilesInclude": [
+        "shapes.json"
+    ],
+    "icon": "icon.svg"
+}

@@ -1,0 +1,12 @@
+{
+  "la-porxada/Cccc+": {
+    "rotation": 0,
+    "features": {
+      "City/NWSE": {
+        "clip": "M0 0 1000 0 1000 1000 0 1000Z",
+        "point": [500, 250]
+      }
+    },
+    "image": "images/la-porxada/cccc.jpg"
+  }
+}

@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.38-ai",
+  "@version": "0.15.38",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -427,7 +427,7 @@
       "figure-moved-bigtop": "cortul de circ s-a mutat pe cartonașul tocmai plasat",
       "meeple-deployed": "meepleul depus",
       "rule": {
-        "castles-before-final-scoring": "cetățile golite înaintea evaluării finale",
+        "castles-before-final-scoring": "cetățile s-au golit înaintea evaluării finale",
         "count-clockwise": "contul mutându-se mai departe în sensul acelor de ceasornic",
         "crop-circle": "un cerc în lan",
         "decinsky-sneznik-scored": "Děčínský Sněžník s-evaluat",

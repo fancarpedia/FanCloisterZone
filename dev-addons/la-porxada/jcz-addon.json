@@ -1,0 +1,12 @@
+{
+    "title": "La Porxada (dev)",
+    "maintainer": "Fancarpedia",
+    "version": 1,
+    "minimumJczVersion": "7.4.0",
+    "expansions": [
+        "la-porxada.xml"
+    ],
+    "artworks": [
+        "la-porxada"
+    ]
+}

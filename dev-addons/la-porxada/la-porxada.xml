@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<defs>
+  <expansion id="LA-PORXADA">
+    <title>La Porxada</title>
+    <sets>
+      <ref tile-set="la-porxada" />
+    </sets>
+    <implies element="la-porxada" />
+    <icon>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">
+        <path d="M2 9 L14 3 L26 9 Z" />
+        <rect x="2" y="10" width="24" height="2.5" />
+        <rect x="4" y="13.5" width="3" height="10" />
+        <rect x="10" y="13.5" width="3" height="10" />
+        <rect x="15" y="13.5" width="3" height="10" />
+        <rect x="21" y="13.5" width="3" height="10" />
+        <rect x="2" y="24" width="24" height="2.5" />
+      </svg>
+    </icon>
+    <link url="https://wikicarpedia.com/car/La_Porxada_(1st_edition)" title="Rules" type="wica" />
+  </expansion>
+  <tiles>
+    <!-- like BA/Cccc+ (a city on all four sides with a coat of arms), with the La Porxada porch -->
+    <tile id="la-porxada/Cccc+">
+      <city pennants="1" la-porxada="true">N W S E</city>
+    </tile>
+  </tiles>
+  <sets>
+    <tile-set id="la-porxada">
+      <ref count="1" tile="la-porxada/Cccc+" />
+    </tile-set>
+  </sets>
+</defs>
