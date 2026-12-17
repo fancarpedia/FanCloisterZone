@@ -66,7 +66,10 @@ function removeByExtension(baseDir, ext) {
 const windowsOS = {
   win: {
     icon: ICONS_DIR + 'win-icon-fan-6.1.ico', // App Icon
-    publisherName: 'farin',
+    // electron-builder 25+ keeps the Windows signing options under signtoolOptions
+    signtoolOptions: {
+      publisherName: 'farin'
+    },
     target: 'nsis'
   },
   nsis: {
@@ -93,8 +96,8 @@ const macOS = {
       }
     ],
     icon: ICONS_DIR + 'fcz-icon.icns',
-    // Electron 38+ runs on macOS 12 (Monterey) or newer
-    minimumSystemVersion: '12.0',
+    // Electron 44+ runs on macOS 13 (Ventura) or newer
+    minimumSystemVersion: '13.0',
     identity: null,  // disable code signing on CI
     // Safety net for the universal merge: tolerate arch-differing static-library
     // archives (e.g. node-gyp's throwaway nothing.a) instead of aborting with

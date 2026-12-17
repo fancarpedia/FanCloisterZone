@@ -5,11 +5,12 @@ module.exports = {
     node: true
   },
   globals: {
-    __resources: true
+    __resources: true,
+    $nuxt: true
   },
   parserOptions: {
     sourceType: 'module',
-    parser: 'babel-eslint',
+    parser: '@babel/eslint-parser',
     requireConfigFile: false
   },
   extends: [
