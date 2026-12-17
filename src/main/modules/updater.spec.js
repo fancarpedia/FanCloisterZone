@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
 // Linux (AppImage) updates through electron-updater: it downloads only a release its own check
 // has found, so do-update checks first, and a failure goes back to the window as a download error.
@@ -28,7 +28,13 @@ const doUpdate = () => {
 }
 
 describe('updater do-update (Linux)', () => {
-  beforeEach(() => vi.clearAllMocks())
+  // the failures are logged on purpose; keep them out of the test output
+  let logged
+  beforeEach(() => {
+    vi.clearAllMocks()
+    logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
+  afterEach(() => logged.mockRestore())
 
   it('checks for the release before downloading it, then installs', async () => {
     autoUpdater.checkForUpdates.mockResolvedValue({ isUpdateAvailable: true })
@@ -39,6 +45,7 @@ describe('updater do-update (Linux)', () => {
       .toBeLessThan(autoUpdater.downloadUpdate.mock.invocationCallOrder[0])
     expect(autoUpdater.quitAndInstall).toHaveBeenCalled()
     expect(sender.send).not.toHaveBeenCalled()
+    expect(logged).not.toHaveBeenCalled()
   })
 
   it('no release found: a download error for the asking box, nothing downloaded', async () => {
@@ -61,5 +68,6 @@ describe('updater do-update (Linux)', () => {
     const sender = await doUpdate()
     expect(autoUpdater.quitAndInstall).not.toHaveBeenCalled()
     expect(sender.send).toHaveBeenCalledWith('download-error', { id: 'box-1', errorMessage: 'net::ERR_FAILED' })
+    expect(logged).toHaveBeenCalled()
   })
 })
