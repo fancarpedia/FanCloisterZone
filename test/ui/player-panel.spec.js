@@ -87,6 +87,8 @@ describe.each(THEMES)('Player panel, %s theme', (name, dark) => {
     expect(wrapper.classes()).not.toContain('active-turn')
     expect(wrapper.find('.name-label .v-icon').exists()).toBe(true)
     expect(wrapper.find('.compact-ai').exists()).toBe(true)
+    // ...which says which AI it is; a player without a level is the easy AI
+    expect(wrapper.find('.name-label .v-icon').attributes('title')).toBe('Easy AI')
     finish(wrapper)
   })
 

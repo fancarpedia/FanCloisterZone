@@ -38,6 +38,8 @@ export function generateSaveContent (state, onlySetup = false) {
         name: p.name,
         slot: p.slot,
         ai: p.ai,
+        // an AI player's level ('easy' | 'medium'); left out for a human player
+        ...(p.ai && p.aiLevel ? { aiLevel: p.aiLevel } : {}),
         clientId: p.clientId
       })),
       chat: (state.gameChat || []).map(m => {

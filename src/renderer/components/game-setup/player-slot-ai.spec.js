@@ -10,8 +10,9 @@ const src = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url
 const script = src.slice(src.indexOf('<script>') + 8, src.indexOf('</script>'))
   .replace(/^import .*$/gm, '')
   .replace('export default', 'return')
+const aiLevelOf = level => (['medium', 'combo'].includes(level) ? level : 'easy')
 // eslint-disable-next-line no-new-func
-const PlayerSlot = new Function('mapState', 'require', 'aiSupport', 'Meeple', script)(() => ({}), () => '', setup => ({ ok: !!(setup && setup.aiOk) }), {})
+const PlayerSlot = new Function('mapState', 'require', 'aiSupport', 'Meeple', 'AI_LEVELS', 'aiLevelOf', 'aiAllowedIn', script)(() => ({}), () => '', setup => ({ ok: !!(setup && setup.aiOk) }), {}, ['easy', 'medium', 'combo'], aiLevelOf, () => true)
 
 // run a method / computed of PlayerSlot against a plain `this`
 const run = (fn, ctx) => fn.call(ctx)
@@ -50,13 +51,35 @@ describe('the "AI player" button', () => {
   const makeAi = PlayerSlot.methods.makeAi
   const canMakeAi = PlayerSlot.computed.canMakeAi
 
-  it('takes an empty seat, then hands it to the AI', async () => {
+  it('takes an empty seat, then hands it to the AI of the level picked', async () => {
     const $store = store()
-    await makeAi.call({ number: 3, slotState: 'open', canMakeAi: true, $store })
+    await makeAi.call({ number: 3, slotState: 'open', canMakeAi: true, $store }, 'medium')
+    expect($store.commit.mock.calls).toEqual([['game/pendingAiSlot', { number: 3, pending: true, level: 'medium' }]])
     expect($store.dispatch.mock.calls).toEqual([
       ['gameSetup/takeSlot', { number: 3 }],
-      ['gameSetup/changeSlotToAi', { number: 3 }]
+      ['gameSetup/changeSlotToAi', { number: 3, level: 'medium' }]
     ])
+  })
+
+  it('no or an unknown level is the easy AI', async () => {
+    const $store = store()
+    await makeAi.call({ number: 3, slotState: 'open', canMakeAi: true, $store })
+    expect($store.dispatch.mock.calls[1]).toEqual(['gameSetup/changeSlotToAi', { number: 3, level: 'easy' }])
+  })
+
+  it('is one button with a menu of the levels: Easy AI / Medium AI / Combo AI', () => {
+    expect(src).toMatch(/<v-menu offset-y :disabled="!canMakeAi">[\s\S]*class="kick-btn ai-btn"[\s\S]*<\/v-menu>/)
+    expect(src).toContain('v-for="l in aiLevels"')
+    expect(src).toContain('@click="makeAi(l)"')
+    expect(src).toContain("{{ $t('game-setup.ai.level-' + l) }}")
+    expect(PlayerSlot.computed.aiLevels()).toEqual(['easy', 'medium', 'combo'])
+  })
+
+  it('an AI seat shows its level (a seat without one is the easy AI)', () => {
+    const level = PlayerSlot.computed.level
+    expect(run(level, { aiLevel: 'medium' })).toBe('medium')
+    expect(run(level, { aiLevel: null })).toBe('easy')
+    expect(src).toContain('v-if="ai && slotState !== \'open\'" :class="\'ai-level-badge ai-level-\' + level"')
   })
 
   it('never switches a taken seat (human ↔ AI): one choice, on an empty seat', async () => {
@@ -99,7 +122,6 @@ describe('the "AI player" button', () => {
 
   it('is a separate button on the slot, its click kept from the slot', () => {
     expect(src).toContain('v-if="showAiButton"')
-    expect(src).toContain('@click.stop="makeAi"')
     expect(src).toContain("{{ $t('game-setup.create.ai-player') }}")
   })
 

@@ -18,6 +18,12 @@
       <v-icon x-small>{{ readyState === 'ready' ? 'fas fa-check' : 'fas fa-times' }}</v-icon>
       {{ readyState === 'ready' ? $t('game-setup.open-game.ready') : $t('game-setup.open-game.not-ready') }}
     </div>
+    <!-- an AI seat: which AI plays it (Easy AI / Medium AI) - in the corner where a human seat
+         has its Ready badge (an AI seat has none) -->
+    <div v-if="ai && slotState !== 'open'" :class="'ai-level-badge ai-level-' + level">
+      <v-icon x-small>fa-solid fa-robot</v-icon>
+      {{ $t('game-setup.ai.level-' + level) }}
+    </div>
     <div class="meeple-wrap">
       <!-- an AI seat: a robot head on the meeple, as in the online lobby's game lists -->
       <Meeple
@@ -123,17 +129,34 @@
       <!-- the wrapper only carries the tooltip (a disabled button shows none); laid out as a plain
            flex box around the button, so both buttons sit and look exactly alike -->
       <!-- a public game without the owner's leave for AI players: no AI button at all -->
+      <!-- one button, a menu of the AI levels under it: Easy AI / Medium AI / Combo AI -->
       <span v-if="!aiForbidden && !takeable" class="ai-btn-tooltip" :title="canMakeAi ? null : $t('game-setup.ai.not-available-hint')">
-        <v-btn
-          class="kick-btn ai-btn"
-          x-small
-          color="secondary"
-          :disabled="!canMakeAi"
-          @click.stop="makeAi"
-        >
-          <v-icon x-small left>fa-solid fa-robot</v-icon>
-          {{ $t('game-setup.create.ai-player') }}
-        </v-btn>
+        <v-menu offset-y :disabled="!canMakeAi">
+          <template #activator="{ on, attrs }">
+            <v-btn
+              class="kick-btn ai-btn"
+              x-small
+              color="secondary"
+              :disabled="!canMakeAi"
+              v-bind="attrs"
+              v-on="on"
+              @click.stop
+            >
+              <v-icon x-small left>fa-solid fa-robot</v-icon>
+              {{ $t('game-setup.create.ai-player') }}
+            </v-btn>
+          </template>
+          <v-list dense class="ai-level-menu">
+            <v-list-item
+              v-for="l in aiLevels"
+              :key="l"
+              :class="'ai-level-item ai-level-' + l"
+              @click="makeAi(l)"
+            >
+              <v-list-item-title>{{ $t('game-setup.ai.level-' + l) }}</v-list-item-title>
+            </v-list-item>
+          </v-list>
+        </v-menu>
       </span>
     </div>
 
@@ -160,7 +183,7 @@
 <script>
 import { mapState } from 'vuex'
 
-import { aiAllowedIn, aiSupport } from '@/utils/ai-support'
+import { AI_LEVELS, aiAllowedIn, aiLevelOf, aiSupport } from '@/utils/ai-support'
 import Meeple from '@/components/game/Meeple'
 
 export default {
@@ -174,6 +197,8 @@ export default {
     client: { type: String, default: null },
     name: { type: String, default: null },
     ai: { type: Boolean, default: false },
+    // an AI seat's level ('easy' | 'medium' | 'combo'); none (a seat from an older client / server) is 'easy'
+    aiLevel: { type: String, default: null },
     // 'ready' | 'not-ready' | null (no Ready on this page / seat)
     readyState: { type: String, default: null },
     // the badge switches my own Ready (emits toggle-ready)
@@ -206,6 +231,13 @@ export default {
       gameKey: state => state.game.key,
       online: state => state.networking.connectionType === 'online'
     }),
+
+    // the levels the "AI player" menu offers, and this AI seat's own
+    aiLevels: () => AI_LEVELS,
+
+    level () {
+      return aiLevelOf(this.aiLevel)
+    },
 
     // Release: on my own taken seat, human or AI
     showReleaseButton () {
@@ -292,15 +324,16 @@ export default {
       }
     },
 
-    // The "AI player" button on an empty seat: take it, then hand it to the AI (the server only
-    // lets a seat's owner change it to AI).
-    async makeAi () {
+    // A level picked in the "AI player" menu of an empty seat: take the seat, then hand it to the
+    // AI of that level (the server only lets a seat's owner change it to AI).
+    async makeAi (aiLevel) {
       if (!this.canMakeAi || this.slotState !== 'open') return
       const { number } = this
-      // shown as an AI seat from the first reply on (store game.js pendingAiSlots)
-      this.$store.commit('game/pendingAiSlot', { number, pending: true })
+      const level = aiLevelOf(aiLevel)
+      // shown as an AI seat (of this level) from the first reply on (store game.js pendingAiSlots)
+      this.$store.commit('game/pendingAiSlot', { number, pending: true, level })
       await this.$store.dispatch('gameSetup/takeSlot', { number })
-      this.$store.dispatch('gameSetup/changeSlotToAi', { number })
+      this.$store.dispatch('gameSetup/changeSlotToAi', { number, level })
     },
 
     kickPlayer () {
@@ -411,6 +444,26 @@ export default {
 
       +theme using ($theme)
         color: map-get($theme, 'slot-assign-text')
+
+  // the AI level of an AI seat: the same pill, in the same corner, as the Ready badge
+  .ai-level-badge
+    position: absolute
+    top: 8px
+    left: 8px
+    z-index: 2
+    display: flex
+    align-items: center
+    gap: 4px
+    padding: 2px 10px
+    border-radius: 12px
+    font-size: 13px
+    font-weight: 600
+    text-transform: uppercase
+    color: white
+    background: rgba(0, 0, 0, 0.45)
+
+    .v-icon
+      color: white
 
   .ready-badge
     position: absolute

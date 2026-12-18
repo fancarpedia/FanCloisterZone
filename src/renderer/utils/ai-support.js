@@ -33,6 +33,19 @@ const AI_RULE_KEYS = [
   'INN_AND_CATHEDRAL_FINAL_SCORING', 'LABYRINTH_VARIANT', 'TINY_CITY_SCORING'
 ]
 
+// The AI levels a seat can have, weakest first. 'easy' is the engine's LegacyAiPlayer (the only AI
+// before the levels came), 'medium' its MediumAiPlayer, 'combo' its ComboAiPlayer (the Medium AI's
+// judgement plus a look at the opponent's answer: stronger, and several times slower to move).
+// The level sits on the seat as `aiLevel` beside `ai: true` (an older client or server knows only
+// `ai`, and plays such a seat as before).
+export const AI_LEVELS = ['easy', 'medium', 'combo']
+
+/** The AI level of a seat / player (or of a level name): no or an unknown level is 'easy'. */
+export const aiLevelOf = item => {
+  const level = typeof item === 'string' ? item : item && item.aiLevel
+  return AI_LEVELS.includes(level) ? level : 'easy'
+}
+
 const ids = (registry, keys) => new Set(keys.map(k => registry[k] && registry[k].id).filter(Boolean))
 
 /** Is this element (a GameElement, or its id) one the AI plays? */

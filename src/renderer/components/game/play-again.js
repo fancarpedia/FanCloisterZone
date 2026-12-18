@@ -59,7 +59,8 @@ export default {
           .filter(s => s.order !== undefined && s.order !== null)
           .sort((a, b) => a.order - b.order)
           // an AI seat stays an AI seat (re-taken, then handed to the AI — networking.js)
-          .map(s => ({ number: s.number, name: s.name, ai: !!s.ai }))
+          // ...of the same level
+          .map(s => ({ number: s.number, name: s.name, ai: !!s.ai, aiLevel: s.aiLevel }))
         this.$store.commit('gameSetup/rematchSlots', ordered)
       }
 

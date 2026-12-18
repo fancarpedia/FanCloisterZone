@@ -753,6 +753,9 @@
   "game-setup": {
     "additional-elements": "Additional elements",
     "ai": {
+      "level-combo": "Combo AI",
+      "level-easy": "Easy AI",
+      "level-medium": "Medium AI",
       "locked": "Not with the AI players of this game",
       "not-available": "AI not available",
       "not-available-hint": "AI players are not available for game setup",

@@ -22,6 +22,7 @@ import { ransomStatusOf, capturedOf } from '@/utils/ransom'
 import { getDefaultRules } from '@/models/rules'
 import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupUtils'
 import { errorText } from '@/utils/error-text'
+import { aiLevelOf } from '@/utils/ai-support'
 import { awardSnapshot, newAwards } from '@/utils/award-holder'
 import { awardFlights, HOLD_MAX_MS } from '@/utils/award-flight'
 import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
@@ -252,6 +253,8 @@ export const state = () => ({
   // seat, then make it AI), and the seat must not show as a human in between — that flashed a
   // chat send button and the "local player" label for a moment. number -> true
   pendingAiSlots: {},
+  // ...and the AI level asked for each of them: { slot number: 'easy' | 'medium' }
+  pendingAiLevels: {},
   // who has this online game open without a seat — watching it (server GAME_OBSERVERS):
   // [{ clientId, name, country }]
   observers: [],
@@ -327,6 +330,7 @@ export const mutations = {
     state.packSize = null
     state.slots = null
     state.pendingAiSlots = {}
+    state.pendingAiLevels = {}
     state.observers = []
     state.players = null
     state.clock = null
@@ -417,11 +421,13 @@ export const mutations = {
     state.observers = Array.isArray(observers) ? observers : []
   },
 
-  pendingAiSlot (state, { number, pending }) {
+  pendingAiSlot (state, { number, pending, level }) {
     if (pending) {
       Vue.set(state.pendingAiSlots, number, pending)
+      if (level && state.pendingAiLevels) Vue.set(state.pendingAiLevels, number, level)
     } else {
       Vue.delete(state.pendingAiSlots, number)
+      if (state.pendingAiLevels) Vue.delete(state.pendingAiLevels, number)
     }
   },
 
@@ -1195,6 +1201,8 @@ export const actions = {
             clientId: p.clientId,
             sessionId: null,
             ai: p.ai,
+            // an AI seat's level (none in a save from before the levels: the easy AI)
+            ...(p.ai && p.aiLevel ? { aiLevel: p.aiLevel } : {}),
             order: i + 1
           }
         })
@@ -1297,6 +1305,8 @@ export const actions = {
       if (payload.sessionId && !payload.ai && state.pendingAiSlots[payload.number] === true) {
         commit('pendingAiSlot', { number: payload.number, pending: 'taken' })
         payload = { ...payload, ai: true }
+        const level = state.pendingAiLevels && state.pendingAiLevels[payload.number]
+        if (level) payload.aiLevel = level
       } else {
         commit('pendingAiSlot', { number: payload.number, pending: false })
       }
@@ -1785,7 +1795,9 @@ export const actions = {
       type: 'AI',
       payload: { gameId: state.id },
       seq: 1 + state.gameMessages.length,
-      player
+      player,
+      // which AI computes the move: the seat's level (an engine without levels ignores it)
+      level: aiLevelOf(state.players[player])
     })
     if (response?.type !== 'AI_MESSAGE') {
       console.warn('AI request without a move', response)
