@@ -14148,12 +14148,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"register-scheme@file:./build-scripts/register-scheme-stub::locator=fancloisterzone%40workspace%3A.":
-  version: 0.0.2-stub
-  resolution: "register-scheme@file:./build-scripts/register-scheme-stub#./build-scripts/register-scheme-stub::hash=a676fd&locator=fancloisterzone%40workspace%3A."
-  checksum: 10c0/e160b5aae403d3f32ad528374c7e7ec23a7d838c7a595bb8e064a9b11433e503e66a7d19d3449f012aca527e54eef3cc96cc7ff74072622e6b3014ba1da62788
+"register-scheme@link:./build-scripts/register-scheme-stub::locator=fancloisterzone%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "register-scheme@link:./build-scripts/register-scheme-stub::locator=fancloisterzone%40workspace%3A."
   languageName: node
-  linkType: hard
+  linkType: soft
 
 "regjsgen@npm:^0.9.0":
   version: 0.9.0
