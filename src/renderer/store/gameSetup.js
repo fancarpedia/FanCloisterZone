@@ -7,7 +7,7 @@ import { Rule, getDefaultRules } from '@/models/rules'
 import { Expansion } from '@/models/expansions'
 import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupUtils'
 import { springChoices, startChoiceOf } from '@/utils/starting-tiles'
-import { isAiElement, isAiExpansion, isAiRule, isSwitchable } from '@/utils/ai-support'
+import { aiLevelOf, isAiElement, isAiExpansion, isAiRule, isSwitchable } from '@/utils/ai-support'
 
 // an element the web app does not offer (models/elements.js notOnWeb)
 const isNotOnWeb = id => GameElement.all().some(e => e.id === id && e.notOnWeb)
@@ -675,10 +675,12 @@ export const actions = {
     })
   },
 
-  changeSlotToAi ({ rootState }, { number }) {
+  // `level`: the AI level of the seat ('easy' | 'medium', utils/ai-support.js AI_LEVELS). A server
+  // that does not know levels yet ignores it and the seat is a plain (easy) AI seat.
+  changeSlotToAi ({ rootState }, { number, level }) {
     this._vm.$connection.send({
       type: 'CHANGE_SLOT_TO_AI',
-      payload: { gameId: rootState.game.id, number }
+      payload: { gameId: rootState.game.id, number, level: aiLevelOf(level) }
     })
   },
 

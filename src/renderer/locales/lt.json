@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.38-ai",
+  "@version": "0.15.39-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -753,6 +753,9 @@
   "game-setup": {
     "additional-elements": "Papildomi elementai",
     "ai": {
+      "level-combo": "Combo DI",
+      "level-easy": "Lengvas DI",
+      "level-medium": "Vidutinis DI",
       "locked": "Negalima su šio žaidimo DI žaidėjais",
       "not-available": "DI negalimas",
       "not-available-hint": "DI žaidėjai negalimi šiai žaidimo sąrankai",

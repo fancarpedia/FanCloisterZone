@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.38",
+  "@version": "0.15.39",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -753,6 +753,9 @@
   "game-setup": {
     "additional-elements": "Elemente adiționale",
     "ai": {
+      "level-combo": "IA combo",
+      "level-easy": "IA ușoară",
+      "level-medium": "IA medie",
       "locked": "Nu cu jucătorii cu IA ai acestei partide",
       "not-available": "IA nu este disponibilă",
       "not-available-hint": "Jucătorii cu IA nu sunt disponibili pentru configurația partidei",

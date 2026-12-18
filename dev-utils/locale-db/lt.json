@@ -604,6 +604,21 @@
     "value": "Testų scenarijai",
     "source": "manual"
   },
+  "game-setup.ai.level-combo": {
+    "en": "Combo AI",
+    "value": "Combo DI",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-easy": {
+    "en": "Easy AI",
+    "value": "Lengvas DI",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-medium": {
+    "en": "Medium AI",
+    "value": "Vidutinis DI",
+    "source": "ai-claude"
+  },
   "game-setup.ai.locked": {
     "en": "Not with the AI players of this game",
     "value": "Negalima su šio žaidimo DI žaidėjais",

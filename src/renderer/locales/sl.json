@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.38-ai",
+  "@version": "0.15.39-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -753,6 +753,9 @@
   "game-setup": {
     "additional-elements": "Dodatni elementi",
     "ai": {
+      "level-combo": "Kombinirani AI",
+      "level-easy": "Lahki AI",
+      "level-medium": "Srednji AI",
       "locked": "Ni mogoče z AI igralci te igre",
       "not-available": "AI ni na voljo",
       "not-available-hint": "AI igralci za to nastavitev igre niso na voljo",

@@ -489,6 +489,21 @@
     "value": "Struiken beëindigen wegen en delen weiden, bloemen in jouw kleur geven +3 punten, de ezel blokkeert voltooiing op zijn tegel en windmolens scoren als ze omringd zijn.",
     "source": "manual"
   },
+  "game-setup.ai.level-combo": {
+    "en": "Combo AI",
+    "value": "Combo-AI",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-easy": {
+    "en": "Easy AI",
+    "value": "Makkelijke AI",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-medium": {
+    "en": "Medium AI",
+    "value": "Gemiddelde AI",
+    "source": "ai-claude"
+  },
   "game-setup.ai.locked": {
     "en": "Not with the AI players of this game",
     "value": "Niet met de AI-spelers van dit spel",

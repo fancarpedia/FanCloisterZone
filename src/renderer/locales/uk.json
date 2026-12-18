@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.38-ai",
+  "@version": "0.15.39-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -753,6 +753,9 @@
   "game-setup": {
     "additional-elements": "Додаткові елементи",
     "ai": {
+      "level-combo": "Комбо ШІ",
+      "level-easy": "Легкий ШІ",
+      "level-medium": "Середній ШІ",
       "locked": "Недоступно з комп'ютерними гравцями цієї гри",
       "not-available": "Комп'ютерний гравець недоступний",
       "not-available-hint": "Комп'ютерні гравці недоступні для цього налаштування гри",

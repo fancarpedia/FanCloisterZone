@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.38-ai",
+  "@version": "0.15.39-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -753,6 +753,9 @@
   "game-setup": {
     "additional-elements": "Další prvky",
     "ai": {
+      "level-combo": "Combo AI",
+      "level-easy": "Lehká AI",
+      "level-medium": "Střední AI",
       "locked": "Ne s AI hráči této hry",
       "not-available": "AI není k dispozici",
       "not-available-hint": "AI hráči nejsou pro toto nastavení hry k dispozici",

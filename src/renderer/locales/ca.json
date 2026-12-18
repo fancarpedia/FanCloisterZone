@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.38-ai",
+  "@version": "0.15.39-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -753,6 +753,9 @@
   "game-setup": {
     "additional-elements": "Elements addicionals",
     "ai": {
+      "level-combo": "IA Combo",
+      "level-easy": "IA fàcil",
+      "level-medium": "IA mitjana",
       "locked": "No amb els jugadors IA d'aquesta partida",
       "not-available": "IA no disponible",
       "not-available-hint": "Els jugadors IA no estan disponibles per a aquesta configuració de partida",

@@ -241,11 +241,11 @@ class ConnectionHandler {
               if (rs.ai) {
                 // an AI seat of the finished game: take it and hand it to the AI, as the slot
                 // page's "AI player" button does (shown as AI from the first reply on)
-                commit('game/pendingAiSlot', { number: rs.number, pending: true }, { root: true })
+                commit('game/pendingAiSlot', { number: rs.number, pending: true, level: rs.aiLevel }, { root: true })
               }
               await dispatch('gameSetup/takeSlot', { number: rs.number, name: rs.name }, { root: true })
               if (rs.ai) {
-                await dispatch('gameSetup/changeSlotToAi', { number: rs.number }, { root: true })
+                await dispatch('gameSetup/changeSlotToAi', { number: rs.number, level: rs.aiLevel }, { root: true })
               }
             }
             return

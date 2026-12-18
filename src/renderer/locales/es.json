@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.38-ai",
+  "@version": "0.15.39-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -753,6 +753,9 @@
   "game-setup": {
     "additional-elements": "Elementos adicionales",
     "ai": {
+      "level-combo": "IA combo",
+      "level-easy": "IA fácil",
+      "level-medium": "IA media",
       "locked": "No con los jugadores IA de esta partida",
       "not-available": "IA no disponible",
       "not-available-hint": "Los jugadores IA no están disponibles para esta configuración de partida",

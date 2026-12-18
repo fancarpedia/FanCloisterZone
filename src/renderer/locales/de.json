@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.38-ai",
+  "@version": "0.15.39-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -753,6 +753,9 @@
   "game-setup": {
     "additional-elements": "Zusätzliche Elemente",
     "ai": {
+      "level-combo": "Combo-Computergegner",
+      "level-easy": "Leichter Computergegner",
+      "level-medium": "Mittlerer Computergegner",
       "locked": "Nicht mit den Computergegnern dieses Spiels",
       "not-available": "Computergegner nicht verfügbar",
       "not-available-hint": "Computergegner sind für diese Spieleinstellung nicht verfügbar",

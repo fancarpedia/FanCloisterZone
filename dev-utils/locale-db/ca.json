@@ -404,6 +404,21 @@
     "value": "Desa la configuració de la partida",
     "source": "manual"
   },
+  "game-setup.ai.level-combo": {
+    "en": "Combo AI",
+    "value": "IA Combo",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-easy": {
+    "en": "Easy AI",
+    "value": "IA fàcil",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-medium": {
+    "en": "Medium AI",
+    "value": "IA mitjana",
+    "source": "ai-claude"
+  },
   "game-setup.ai.locked": {
     "en": "Not with the AI players of this game",
     "value": "No amb els jugadors IA d'aquesta partida",

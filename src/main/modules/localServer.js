@@ -419,6 +419,7 @@ class GameServer {
       slot.name = name || ws.name || ''
       slot.order = this.order++
       slot.ai = false
+      delete slot.aiLevel
     }
     slot.sessionId = ws.sessionId
     slot.clientId = ws.clientId
@@ -457,7 +458,9 @@ class GameServer {
     })
   }
 
-  async handleChangeSlotToAi (ws, { payload: { number } }) {
+  // `level`: the AI level of the seat ('medium' or 'combo'; anything else - or none, from an older
+  // client - is 'easy'); kept on the seat as `aiLevel` beside `ai: true`
+  async handleChangeSlotToAi (ws, { payload: { number, level } }) {
     if (this.status === 'started') {
       this.send(ws, { type: 'ERR', code: 'illegal-game-state', message: 'Game is already started' })
       return
@@ -491,6 +494,7 @@ class GameServer {
     const ais = this.game.slots.filter(s => s.ai).length
     slot.name = names[ais]
     slot.ai = true
+    slot.aiLevel = ['medium', 'combo'].includes(level) ? level : 'easy'
     this.broadcast({
       type: 'SLOT',
       payload: { ...slot, gameId: this.game.gameId }
@@ -548,6 +552,7 @@ class GameServer {
       slot.sessionId = null
       slot.clientId = null
       slot.ai = false
+      delete slot.aiLevel
       this.broadcast({
         type: 'SLOT',
         payload: { ...slot, gameId: this.game.gameId }

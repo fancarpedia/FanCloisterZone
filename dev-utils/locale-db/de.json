@@ -489,6 +489,21 @@
     "value": "Büsche beenden Straßen und teilen Wiesen, passende Blumen bringen +3 Punkte, der Esel verhindert Fertigstellungen auf seinem Plättchen, Windmühlen punkten umbaut.",
     "source": "manual"
   },
+  "game-setup.ai.level-combo": {
+    "en": "Combo AI",
+    "value": "Combo-Computergegner",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-easy": {
+    "en": "Easy AI",
+    "value": "Leichter Computergegner",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-medium": {
+    "en": "Medium AI",
+    "value": "Mittlerer Computergegner",
+    "source": "ai-claude"
+  },
   "game-setup.ai.locked": {
     "en": "Not with the AI players of this game",
     "value": "Nicht mit den Computergegnern dieses Spiels",

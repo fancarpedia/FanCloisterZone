@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.38-ai",
+  "@version": "0.15.39-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -753,6 +753,9 @@
   "game-setup": {
     "additional-elements": "Éléments supplémentaires",
     "ai": {
+      "level-combo": "IA Combo",
+      "level-easy": "IA facile",
+      "level-medium": "IA moyenne",
       "locked": "Pas avec les joueurs IA de cette partie",
       "not-available": "IA non disponible",
       "not-available-hint": "Les joueurs IA ne sont pas disponibles pour cette configuration de partie",

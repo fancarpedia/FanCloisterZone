@@ -85,6 +85,7 @@
             :read-only="readOnly || isRematch"
             :take-only="readOnly && !isRematch && !online"
             :ai="slot.ai || false"
+            :ai-level="slot.aiLevel || null"
             :ready-state="readyStateOf(slot)"
             :ready-toggle="canSetReady && slot.sessionId === sessionId && !slot.ai"
             :is-owner="isOwner"

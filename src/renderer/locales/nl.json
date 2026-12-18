@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.38-ai",
+  "@version": "0.15.39-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -753,6 +753,9 @@
   "game-setup": {
     "additional-elements": "Aanvullende elementen",
     "ai": {
+      "level-combo": "Combo-AI",
+      "level-easy": "Makkelijke AI",
+      "level-medium": "Gemiddelde AI",
       "locked": "Niet met de AI-spelers van dit spel",
       "not-available": "AI niet beschikbaar",
       "not-available-hint": "AI-spelers zijn niet beschikbaar voor deze spelinstelling",

@@ -389,6 +389,21 @@
     "value": "Les buissons ferment les routes et divisent les prés, vos fleurs rapportent +3 points, l'âne bloque l'achèvement sur sa tuile et les moulins entourés marquent des points.",
     "source": "manual"
   },
+  "game-setup.ai.level-combo": {
+    "en": "Combo AI",
+    "value": "IA Combo",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-easy": {
+    "en": "Easy AI",
+    "value": "IA facile",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-medium": {
+    "en": "Medium AI",
+    "value": "IA moyenne",
+    "source": "ai-claude"
+  },
   "game-setup.ai.locked": {
     "en": "Not with the AI players of this game",
     "value": "Pas avec les joueurs IA de cette partie",

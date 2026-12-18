@@ -469,6 +469,21 @@
     "value": "Keře ukončují cesty a dělí louky, květiny vaší barvy přidají +3 body, osel brání dokončení prvků na své kartičce a větrné mlýny bodují, když jsou obklopené.",
     "source": "manual"
   },
+  "game-setup.ai.level-combo": {
+    "en": "Combo AI",
+    "value": "Combo AI",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-easy": {
+    "en": "Easy AI",
+    "value": "Lehká AI",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-medium": {
+    "en": "Medium AI",
+    "value": "Střední AI",
+    "source": "ai-claude"
+  },
   "game-setup.ai.locked": {
     "en": "Not with the AI players of this game",
     "value": "Ne s AI hráči této hry",

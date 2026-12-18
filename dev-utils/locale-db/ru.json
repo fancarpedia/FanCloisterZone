@@ -489,6 +489,21 @@
     "value": "Кусты завершают дороги и делят поля, цветы вашего цвета дают +3 очка, осёл не даёт завершить объекты на своём тайле, а окружённые мельницы приносят очки.",
     "source": "manual"
   },
+  "game-setup.ai.level-combo": {
+    "en": "Combo AI",
+    "value": "Комбо-ИИ",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-easy": {
+    "en": "Easy AI",
+    "value": "Лёгкий ИИ",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-medium": {
+    "en": "Medium AI",
+    "value": "Средний ИИ",
+    "source": "ai-claude"
+  },
   "game-setup.ai.locked": {
     "en": "Not with the AI players of this game",
     "value": "Недоступно с ИИ-игроками этой игры",

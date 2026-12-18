@@ -489,6 +489,21 @@
     "value": "Krzaki kończą drogi i dzielą pola, kwiaty twojego koloru dają +3 punkty, osioł blokuje ukończenie obszarów na swojej płytce, a otoczone wiatraki dają punkty.",
     "source": "manual"
   },
+  "game-setup.ai.level-combo": {
+    "en": "Combo AI",
+    "value": "AI Combo",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-easy": {
+    "en": "Easy AI",
+    "value": "Łatwe AI",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-medium": {
+    "en": "Medium AI",
+    "value": "Średnie AI",
+    "source": "ai-claude"
+  },
   "game-setup.ai.locked": {
     "en": "Not with the AI players of this game",
     "value": "Niedostępne z graczami AI tej gry",

@@ -32,7 +32,7 @@
       </div>
       <div class="name">
         <div>
-          <span class="name-label">{{ player.name }}<v-icon v-if="player.ai">fa-solid fa-robot</v-icon></span>
+          <span class="name-label">{{ player.name }}<v-icon v-if="player.ai" :title="aiLevelName">fa-solid fa-robot</v-icon></span>
           <template v-if="!slot.sessionId">
             <br>
             <span class="offline-label">{{ $t('core-messages.offline') }}</span>
@@ -52,7 +52,7 @@
         >
           fa-solid fa-plug-circle-xmark
         </v-icon>
-        <v-icon v-if="player.ai" class="compact-ai">fa-solid fa-robot</v-icon>
+        <v-icon v-if="player.ai" class="compact-ai" :title="aiLevelName">fa-solid fa-robot</v-icon>
         <PlayerClock v-if="timer" :player="index" class="compact-clock" />
       </div>
     </div>
@@ -152,6 +152,7 @@ import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 import { FOLLOWER_ORDERING, TOKEN_ORDERING } from '@/constants/ordering'
 import { AWARD_TOKENS, awardPanel, barnAwardLayers, cloisterTokenPositions, laPorxadaLayers, laPorxadaPanel, latestAward, placesAsThen, placesOfFeatures } from '@/utils/award-holder'
 import { flightKey, landedCount } from '@/utils/award-flight'
+import { aiLevelOf } from '@/utils/ai-support'
 
 export default {
   components: {
@@ -167,6 +168,10 @@ export default {
   },
 
   computed: {
+    // an AI player's level, the robot icon's tooltip: "Easy AI" / "Medium AI"
+    aiLevelName () {
+      return this.player && this.player.ai ? this.$t('game-setup.ai.level-' + aiLevelOf(this.player)) : null
+    },
     preDraw () {
       const els = this.$store.state.game.setup && this.$store.state.game.setup.elements
       return !!(els && els['pre-draw'])
