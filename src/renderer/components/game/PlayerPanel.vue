@@ -33,6 +33,11 @@
       <div class="name">
         <div>
           <span class="name-label">{{ player.name }}<v-icon v-if="player.ai" :title="aiLevelName">fa-solid fa-robot</v-icon></span>
+          <!-- an AI player's level, on its own line below the name -->
+          <template v-if="player.ai">
+            <br>
+            <span :class="'ai-level-tag ai-level-' + aiLevel">{{ aiLevelName }}</span>
+          </template>
           <template v-if="!slot.sessionId">
             <br>
             <span class="offline-label">{{ $t('core-messages.offline') }}</span>
@@ -169,8 +174,12 @@ export default {
 
   computed: {
     // an AI player's level, the robot icon's tooltip: "Easy AI" / "Medium AI"
+    aiLevel () {
+      return aiLevelOf(this.player)
+    },
+
     aiLevelName () {
-      return this.player && this.player.ai ? this.$t('game-setup.ai.level-' + aiLevelOf(this.player)) : null
+      return this.player && this.player.ai ? this.$t('game-setup.ai.level-' + this.aiLevel) : null
     },
     preDraw () {
       const els = this.$store.state.game.setup && this.$store.state.game.setup.elements
@@ -436,6 +445,15 @@ aside.shrink-3 .player-clock.row-clock
   text-transform: uppercase
   font-weight: 400
   letter-spacing: 0.9px
+
+// an AI player's level (Easy AI / Medium AI / Combo AI): a line of its own below the name,
+// written like the offline mark, a little smaller than the name
+.ai-level-tag
+  font-size: 0.7em
+  font-weight: 400
+  letter-spacing: 0.9px
+  text-transform: uppercase
+  opacity: 0.85
 
 .active-turn
   .name-label

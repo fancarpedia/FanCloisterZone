@@ -89,6 +89,26 @@ describe.each(THEMES)('Player panel, %s theme', (name, dark) => {
     expect(wrapper.find('.compact-ai').exists()).toBe(true)
     // ...which says which AI it is; a player without a level is the easy AI
     expect(wrapper.find('.name-label .v-icon').attributes('title')).toBe('Easy AI')
+    // ...and is written out below the name (not part of the name's own line)
+    expect(wrapper.find('.name .ai-level-tag').text()).toBe('Easy AI')
+    expect(wrapper.find('.name-label .ai-level-tag').exists()).toBe(false)
+    expect(wrapper.find('.ai-level-tag').classes()).toContain('ai-level-easy')
+    finish(wrapper)
+  })
+
+  it.each([['medium', 'Medium AI'], ['combo', 'Combo AI']])('shows the level of a %s AI player', async (aiLevel, label) => {
+    const player = { ...PLAYERS[1], aiLevel }
+    const wrapper = mountUi(PlayerPanel, { dark, store: gameStore(), propsData: { index: 1, player } })
+    await settle()
+    expect(wrapper.find('.name .ai-level-tag').text()).toBe(label)
+    expect(wrapper.find('.compact-ai').attributes('title')).toBe(label)
+    finish(wrapper)
+  })
+
+  it('a human player has no AI level', async () => {
+    const wrapper = mountUi(PlayerPanel, { dark, store: gameStore(), propsData: { index: 0, player: PLAYERS[0] } })
+    await settle()
+    expect(wrapper.find('.ai-level-tag').exists()).toBe(false)
     finish(wrapper)
   })
 
