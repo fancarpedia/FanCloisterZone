@@ -52,9 +52,7 @@ export default {
         }
       }
       if (this.elements.tower) {
-        if (this.elements['black-tower']) {
-
-        } else {
+        if (!this.elements['black-tower']) {
           diff['black-tower'] = false
         }
       }

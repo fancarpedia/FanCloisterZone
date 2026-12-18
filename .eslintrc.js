@@ -39,6 +39,8 @@ module.exports = {
     'no-debugger': process.env.NODE_ENV === 'production' ? 2 : 0,
 
     'vue/max-attributes-per-line': 'off',
+    // eslint-plugin-vue 9 (with eslint 8): one-word names like Board, Meeple, Dice are this app's own components
+    'vue/multi-word-component-names': 'off',
     'vue/singleline-html-element-content-newline': 0,
     'vue/no-unused-vars': 'warn',
     'vue/attribute-hyphenation': ['warn', 'always', {

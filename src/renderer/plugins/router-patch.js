@@ -1,4 +1,3 @@
-
 export default ({ app }, inject) => {
   const { router } = app
   let programmatic = false

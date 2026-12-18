@@ -252,7 +252,6 @@ export const COURIER = GameElement.COURIER = new GameElement('courier', 'Courier
 const ELEMENT_LOCALE_IDS = { 'bards-lute': 'bards-notes' }
 export const elementLocaleId = id => ELEMENT_LOCALE_IDS[id] || id
 
-/* eslint-disable quote-props */
 export const ELEMENT_ICONS = {
   // followers / special meeples
   'small-follower': { meeple: 'small-follower' },
@@ -327,7 +326,6 @@ export const ELEMENT_ICONS = {
   // river flow: the Cliffs and Waterfalls waterfall artwork (100×68)
   'waterfall': { feature: 'C1/waterfall.png', h: 55 }
 }
-/* eslint-enable quote-props */
 
 export function getElementIcon (id) {
   return ELEMENT_ICONS[id] || null

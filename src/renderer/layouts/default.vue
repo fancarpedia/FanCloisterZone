@@ -691,13 +691,13 @@ export default {
           const loaded = await this.$store.dispatch('game/load', payload.file
             ? { file: payload.file }
             : payload.saved ? { saved: payload.saved, forceLocal: !!payload.forceLocal } : {})
-          if (!loaded) { this.$windows.closeSelf(); return } // dialog cancelled / load failed
+          if (!loaded) this.$windows.closeSelf() // dialog cancelled / load failed
         } else if (kind === 'load-setup') {
           await this.$store.dispatch('gameSetup/load', payload.setup)
           this.$router.push('/game-setup')
         } else if (kind === 'join-direct') {
           await this.$store.dispatch('networking/connect', { host: payload.host, connectionType: 'direct' })
-          if (this.$store.state.networking.connectionStatus !== STATUS_CONNECTED) { this.$windows.closeSelf(); return }
+          if (this.$store.state.networking.connectionStatus !== STATUS_CONNECTED) this.$windows.closeSelf()
         } else if (kind === 'join-online') {
           if (!await this.connectForGame(payload)) return
           await this.joinOnlineGame(payload)

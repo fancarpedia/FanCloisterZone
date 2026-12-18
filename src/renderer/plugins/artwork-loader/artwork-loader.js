@@ -243,7 +243,7 @@ export default class ArtworkLoader {
   }
 
   processTile (artwork, tileId, data) {
-    if (artwork.id == 'jcz/classicfixes') {
+    if (artwork.id === 'jcz/classicfixes') {
       // Some fixes of tiles
       if (this.tiles[tileId]) {
         const river = /^River\//

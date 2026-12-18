@@ -1,4 +1,3 @@
-
 export const state = () => ({
   alertMessage: null,
   gameList: [],

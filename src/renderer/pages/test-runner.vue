@@ -350,7 +350,7 @@ export default {
           const fileContent = await fs.promises.readFile(filePath, 'utf-8')
           const json = JSON.parse(fileContent)
           const setsRaw = json?.setup?.sets
-          if (!json.hasOwnProperty('test')) {
+          if (!Object.prototype.hasOwnProperty.call(json, 'test')) {
             disabled = true
             error.push('Save file has no test defined')
           }

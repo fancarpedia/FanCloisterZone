@@ -141,7 +141,7 @@ Any other version works through the environment variable, e.g. `FCZ_SIMULATE_VER
 
 ## Environment: Node.js and Yarn 4
 
-The project needs Node.js 22 (22.12 or newer; at least 20.19) and uses **Yarn 4** with a classic
+The project needs Node.js 24 (24.15 or newer; jsdom, used by the tests, requires it) and uses **Yarn 4** with a classic
 `node_modules` folder (`nodeLinker: node-modules` in `.yarnrc.yml`, not Plug'n'Play).
 
 The Yarn 4 binary is part of the repository (`.yarn/releases/`, `yarnPath` in `.yarnrc.yml`), so

@@ -249,7 +249,6 @@ import { Rule } from '@/models/rules'
 import ExpansionSymbol from '@/components/ExpansionSymbol'
 import NeutralFigure from '@/components/game/NeutralFigure'
 import RuleBox from '@/components/game-setup/rules/RuleBox'
-import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 
@@ -257,8 +256,7 @@ export default {
   components: {
     ExpansionSymbol,
     NeutralFigure,
-    RuleBox,
-    StandaloneTileImage
+    RuleBox
   },
 
   props: {

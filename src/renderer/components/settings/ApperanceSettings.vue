@@ -58,7 +58,7 @@ export default {
     artworks () {
       const artworks = []
       for (const addon of this.$addons.addons) {
-        if (addon.id == 'classic') {
+        if (addon.id === 'classic') {
           for (const artwork of addon.artworks) {
             artworks.push(artwork)
           }

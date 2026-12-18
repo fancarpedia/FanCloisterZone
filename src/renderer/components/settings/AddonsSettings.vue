@@ -279,7 +279,7 @@ export default {
 
     getAddons () {
       // hide default; by the (translated) name shown, naturally in the current language
-      const list = this.$addons.addons.filter(addon => (!addon.hidden && addon.id != 'classic'))
+      const list = this.$addons.addons.filter(addon => (!addon.hidden && addon.id !== 'classic'))
       return sortByName(list, a => addonTitle(this, a), this.$i18n.locale)
     },
 

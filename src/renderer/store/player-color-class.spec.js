@@ -9,7 +9,7 @@ import { getters } from '@/store/game'
 //   PlayerPanel.vue  (right sidebar)        colorCssClass(index).replaceAll('color', 'panel-color')
 //   ActionPanel.vue  (small-screen tint)    the same, for the active player
 const panelColorClass = (state, player) =>
-  getters.colorCssClass(state).call(null, player).replaceAll('color', 'panel-color')
+  getters.colorCssClass(state)(player).replaceAll('color', 'panel-color')
 
 // seat 0 took colour 4 (orange), seat 1 took colour 2 (yellow), seat 2 took colour 0 (red)
 const state = { players: [{ slot: 4 }, { slot: 2 }, { slot: 0 }] }

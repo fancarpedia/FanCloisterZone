@@ -1,4 +1,3 @@
-
 export const FOLLOWER_ORDERING = {
   SmallFollower: 1,
   Phantom: 10,

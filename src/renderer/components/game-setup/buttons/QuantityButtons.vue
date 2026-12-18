@@ -87,7 +87,7 @@ export default {
 
     removeOne () {
       if (this.mutable && this.value > 0) {
-        this.$emit('input', this.isBoolean ? false : (this.value == this.min ? 0 : this.value - 1))
+        this.$emit('input', this.isBoolean ? false : (this.value === this.min ? 0 : this.value - 1))
       }
     },
 

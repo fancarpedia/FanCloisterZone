@@ -36,11 +36,11 @@ export default {
         let color = 'white'
         let stroke = 'black'
         let outline = true
-        if (t.lastPiece == 'WHITE_TOWER_PIECE') {
+        if (t.lastPiece === 'WHITE_TOWER_PIECE') {
           fill = 'white'
           color = 'transparent'
           outline = false
-        } else if (t.lastPiece == 'BLACK_TOWER_PIECE') {
+        } else if (t.lastPiece === 'BLACK_TOWER_PIECE') {
           fill = 'black'
           color = 'white'
           stroke = 'white'

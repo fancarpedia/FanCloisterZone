@@ -22,7 +22,7 @@ describe('uuidv4 (replaces the uuid package)', () => {
     for (const id of ids) expect(id).toMatch(UUID_V4)
 
     // all-ones bytes: the version and variant bits are set over them
-    vi.stubGlobal('crypto', { getRandomValues: a => a.fill(0xff) })
+    vi.stubGlobal('crypto', { getRandomValues: a => a.fill(0xFF) })
     expect(uuidv4()).toBe('ffffffff-ffff-4fff-bfff-ffffffffffff')
   })
 

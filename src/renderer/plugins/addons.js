@@ -66,7 +66,7 @@ class Addons extends EventsBase {
     // no CORS headers to a browser, so the fetch would fail anyway. Skip it: nothing is downloadable
     // on web, and this avoids a pointless (blocked) request to addons.json on every load.
     if (isWeb()) return []
-    if (this.downloadableInitialized == 0) {
+    if (this.downloadableInitialized === 0) {
       try {
         const url = 'https://github.com/fancarpedia/FanCloisterZone/releases/download/v6.0.0-all/addons.json'
         const res = await fetch(url)

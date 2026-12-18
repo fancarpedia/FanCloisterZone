@@ -1,4 +1,3 @@
-
 export class Release {
   constructor (title, sets, options = {}) {
     this.title = title

@@ -18,9 +18,14 @@ import Vuex from 'vuex'
 import VueI18n from 'vue-i18n'
 import Vuetify from 'vuetify'
 import { mount } from '@vue/test-utils'
+import { vi } from 'vitest'
 
 import en from '@/locales/en.json'
 import vueI18nOptions from '@/plugins/vuei18n'
+
+// The first mount in a file sets up Vuetify, the store and i18n, which takes seconds while the
+// rest of `yarn test` (or a build) keeps the machine busy: more than vitest's default 5 s
+vi.setConfig({ testTimeout: 20000 })
 
 const require = createRequire(import.meta.url)
 const nuxtConfig = require('../../src/renderer/nuxt.config.js')

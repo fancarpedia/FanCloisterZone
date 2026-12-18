@@ -109,9 +109,9 @@ export default {
       return groupBy(items, item =>
         Array.isArray(item.ptr)
           ? this.positionAsKey(item.ptr)
-          : item.ptr?.hasOwnProperty('featurePointer')
+          : (item.ptr && Object.prototype.hasOwnProperty.call(item.ptr, 'featurePointer'))
             ? this.pointerAsKey(item.ptr.featurePointer)
-            : item.ptr?.hasOwnProperty('positions')
+            : (item.ptr && Object.prototype.hasOwnProperty.call(item.ptr, 'positions'))
               ? this.positionsAsKey(item.ptr.positions)
               : this.pointerAsKey(item.ptr)
       )

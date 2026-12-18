@@ -149,8 +149,8 @@ class Theme extends EventsBase {
     if (!feature) {
       // Failback for old Addons - TODO remove in future
       if (featureType === 'Tunnel') {
-        const tunnelX = (loc == 'N' || loc == 'S') ? 450 : (loc == 'W' ? 225 : 675)
-        const tunnelY = (loc == 'W' || loc == 'E') ? 450 : (loc == 'N' ? 225 : 675)
+        const tunnelX = (loc === 'N' || loc === 'S') ? 450 : (loc === 'W' ? 225 : 675)
+        const tunnelY = (loc === 'W' || loc === 'E') ? 450 : (loc === 'N' ? 225 : 675)
         return {
           clip: {
             shape: 'circle',

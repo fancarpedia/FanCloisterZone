@@ -64,9 +64,9 @@ export default {
     },
 
     titlekey () {
-      if (this.title == 'Rules') {
+      if (this.title === 'Rules') {
         return 'menu.rules'
-      } else if (this.site == 'hig' && this.title == '©') {
+      } else if (this.site === 'hig' && this.title === '©') {
         return 'HiG ©'
       } else {
         return this.title
