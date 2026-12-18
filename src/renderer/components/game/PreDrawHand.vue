@@ -1,7 +1,7 @@
 <template>
   <div v-if="active" class="predraw-hand" :style="positionStyle">
     <div class="title" @mousedown="startDrag">
-      <v-icon class="drag-handle">fas fa-arrows-alt-h</v-icon>{{ $t('predraw.your-hand') }}
+      <v-icon class="drag-handle">fas fa-arrows-left-right</v-icon>{{ $t('predraw.your-hand') }}
     </div>
     <div class="tiles">
       <template v-for="(tileId, i) in myHand">

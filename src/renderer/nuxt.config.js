@@ -122,7 +122,15 @@ module.exports = {
 
     defaultAssets: {
       font: false,
-      icons: 'fa'
+      // no Font Awesome <link> to cdn.jsdelivr.net/.../fontawesome-free@latest: the app bundles its
+      // own pinned copy (plugins/icons.js). The CDN one also loaded whatever FA was newest (FA 7
+      // CSS over the bundled FA 6), and nothing at all offline.
+      icons: false
+    },
+    // ...and `icons: false` would switch Vuetify's own icons (checkbox, radio, chevrons) to MDI,
+    // which is not loaded: keep them on Font Awesome
+    icons: {
+      iconfont: 'fa'
     },
 
     theme: {

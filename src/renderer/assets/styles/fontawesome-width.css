@@ -1,0 +1,6 @@
+/* Font Awesome 7 draws every icon 1.25em wide (`width: var(--fa-width, 1.25em)`); FA 6 sized
+   each icon to its glyph, and the app's buttons, chips and lists are laid out for that. An
+   element with .fa-fw / .fa-width-fixed sets its own --fa-width and stays fixed-width. */
+:root {
+  --fa-width: auto;
+}

@@ -5,8 +5,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
 
 import { describe, it, expect } from 'vitest'
+
+const require = createRequire(import.meta.url)
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const RENDERER = path.join(ROOT, 'src', 'renderer')
@@ -53,3 +56,22 @@ describe('Font Awesome icons', () => {
     expect(missing).toEqual([])
   })
 })
+
+describe('Font Awesome setup', () => {
+  it('icons keep their own width (FA 7 makes them 1.25em wide), fa-fw still fixes it', () => {
+    const icons = fs.readFileSync(path.join(RENDERER, 'plugins', 'icons.js'), 'utf8')
+    expect(icons).toContain("import '@/assets/styles/fontawesome-width.css'")
+    const width = fs.readFileSync(path.join(RENDERER, 'assets', 'styles', 'fontawesome-width.css'), 'utf8')
+    expect(width).toMatch(/:root\s*\{\s*--fa-width:\s*auto;\s*\}/)
+    // what the override works through: FA's width reads --fa-width, and fa-fw sets its own
+    expect(FA_CSS).toMatch(/width:\s*var\(--fa-width,\s*1\.25em\)/)
+    expect(FA_CSS).toMatch(/\.fa-fw,?[^{]*\{\s*--fa-width:\s*1\.25em;/)
+  })
+
+  it('no Font Awesome from the CDN: only the bundled, pinned copy; Vuetify icons stay on FA', () => {
+    const config = require(path.join(RENDERER, 'nuxt.config.js'))
+    expect(config.vuetify.defaultAssets.icons).toBe(false)
+    expect(config.vuetify.icons.iconfont).toBe('fa')
+  })
+})
+
