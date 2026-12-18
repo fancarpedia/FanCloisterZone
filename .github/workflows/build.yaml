@@ -66,8 +66,10 @@ jobs:
           fi
         shell: bash
       
+      # Yarn 4: the runner's global Yarn 1 hands over to the committed .yarn/releases binary
+      # (.yarnrc.yml yarnPath). --immutable fails if yarn.lock is out of date.
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: yarn install --immutable
       
       - name: Build/release Electron app (macOS universal)
         if: runner.os == 'macOS'

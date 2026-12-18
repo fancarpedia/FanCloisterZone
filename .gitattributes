@@ -23,6 +23,9 @@
 *.mp3 binary
 *.wav binary
 *.ogg binary
+# the committed Yarn 4 binary (.yarnrc.yml yarnPath): stored byte for byte
+/.yarn/releases/** binary
+/.yarn/plugins/** binary
 *.vue text
 
 # git objects as text for diff

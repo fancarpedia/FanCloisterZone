@@ -132,38 +132,37 @@ yarn run dev:simulate-version
 Any other version works through the environment variable, e.g. `FCZ_SIMULATE_VERSION=7.2.0 yarn dev`
 (Windows cmd: `set FCZ_SIMULATE_VERSION=7.2.0&& yarn dev`).
 
-## Special downgrades
+## Environment: Node.js and Yarn 4
 
-Envoronment requires node 16, yarn 1~~, java 17~~
+The project needs Node.js 22 (22.12 or newer; at least 20.19) and uses **Yarn 4** with a classic
+`node_modules` folder (`nodeLinker: node-modules` in `.yarnrc.yml`, not Plug'n'Play).
 
-### On Mac
+The Yarn 4 binary is part of the repository (`.yarn/releases/`, `yarnPath` in `.yarnrc.yml`), so
+any installed `yarn` works: a global Yarn 1 (`npm install -g yarn`) hands every command over to the
+committed version. Corepack is not needed.
 
 ```sh
-corepack disable
-npm uninstall -g yarn
-npm install -g yarn@1
+yarn --version      # in the project folder: 4.19.0
+```
+
+Yarn 4 differs from Yarn 1 in a few commands:
+
+| Yarn 1 | Yarn 4 |
+| --- | --- |
+| `yarn install --frozen-lockfile` | `yarn install --immutable` |
+| `yarn upgrade` | `yarn up` |
+| `yarn outdated` | `yarn upgrade-interactive` |
+| `yarn audit` | `yarn npm audit --all --recursive` |
+| `yarn check` | (gone) `yarn dedupe --check` |
+| `yarn run lint -- --fix` | `yarn run lint --fix` (arguments are passed on as they are) |
+
+Close the running dev app before `yarn install`: Windows locks `electron.exe`, and an install that
+updates Electron cannot replace it.
+
+On macOS, building the native dependencies needs the Xcode command line tools:
+
+```sh
 xcode-select --install
-yarn --version
-```
-
-### Every Operating Systems
-
-Check if version is 1.22.x
-
-```sh
-nvm install 16
-nvm use 16
-node --version
-```
-
-Check if version is 16.x.x
-
-### Update package.json (macOS)
-
-Add package manager witch current yarn version
-
-```json
-  "packageManager": "yarn@1.22.22"
 ```
 
 ## Cookbook

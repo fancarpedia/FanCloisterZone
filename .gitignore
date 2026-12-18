@@ -6,6 +6,13 @@ web-build/.nuxt-web
 build/*
 !build/icons
 node_modules
+# Yarn 4: commit only the pinned binary (.yarn/releases) and any patches/plugins; the cache
+# and install state are per machine
+.yarn/*
+!.yarn/releases
+!.yarn/patches
+!.yarn/plugins
+.pnp.*
 temp
 jcz-engine.js
 .engine-version
