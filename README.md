@@ -152,7 +152,7 @@ Yarn 4 differs from Yarn 1 in a few commands:
 | `yarn install --frozen-lockfile` | `yarn install --immutable` |
 | `yarn upgrade` | `yarn up` |
 | `yarn outdated` | `yarn upgrade-interactive` |
-| `yarn audit` | `yarn npm audit --all --recursive` |
+| `yarn audit` | `yarn run audit` (`dev-utils/audit-summary.js`: `yarn npm audit --recursive` with a Yarn 1 style summary; `--summary`, `--deprecations`, or e.g. `--environment production --severity high`) |
 | `yarn check` | (gone) `yarn dedupe --check` |
 | `yarn run lint -- --fix` | `yarn run lint --fix` (arguments are passed on as they are) |
 

@@ -23,6 +23,7 @@
     "test:watch": "vitest",
     "lint": "eslint --ext .js,.vue -f ./node_modules/eslint-friendly-formatter ./src",
     "lint:fix": "yarn run lint --fix",
+    "audit": "node ./dev-utils/audit-summary.js",
     "preinstall": "node .electron-nuxt/check-engines.js",
     "postinstall": "electron-builder install-app-deps && yarn run download-game-engine",
     "package": "yarn run build && electron-builder -c builder.config.js",
