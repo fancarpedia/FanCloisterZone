@@ -31,7 +31,7 @@
 </template>
 
 <script>
-import { v4 as uuidv4 } from 'uuid'
+import { uuidv4 } from '@/utils/random'
 import TileImage from '@/components/game/TileImage'
 import { BASE_SIZE } from '@/constants/ui'
 

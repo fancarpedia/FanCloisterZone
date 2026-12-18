@@ -173,8 +173,7 @@ module.exports = {
       }
       const babelRequiredPaths = [
         path.resolve(require.resolve('megajs'), '..', '..'),
-        path.resolve(require.resolve('fs-extra'), '..', '..'),
-        path.resolve(require.resolve('uuid'), '..', '..', '..') // uuid 11: dist/cjs/index.js
+        path.resolve(require.resolve('fs-extra'), '..', '..')
       ]
       config.module.rules.push({
         test: /\.js$/,
@@ -193,7 +192,7 @@ module.exports = {
             plugins: [
               '@babel/plugin-proposal-nullish-coalescing-operator',
               '@babel/plugin-proposal-optional-chaining',
-              '@babel/plugin-transform-logical-assignment-operators' // ??= in uuid 11
+              '@babel/plugin-transform-logical-assignment-operators' // ??= (was needed by uuid 11; harmless for the paths above)
             ]
           }
         }
