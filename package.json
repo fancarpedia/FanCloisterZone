@@ -1,6 +1,6 @@
 {
   "name": "fancloisterzone",
-  "version": "7.4.0-alpha.23",
+  "version": "7.4.0-alpha.24",
   "description": "FanCloisterZone",
   "repository": "github:fancarpedia/FanCloisterZone",
   "license": "AGPL-3.0-or-later",
@@ -44,7 +44,7 @@
   },
   "resolutions": {
     "@types/node": "^24.9.0",
-    "register-scheme": "file:./build-scripts/register-scheme-stub",
+    "register-scheme": "link:./build-scripts/register-scheme-stub",
     "discord-rpc/node-fetch": "^2.7.0",
     "discord-rpc/ws": "^7.5.14",
     "electron-updater/js-yaml": "^4.3.3",
