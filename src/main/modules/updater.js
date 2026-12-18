@@ -1,6 +1,8 @@
 import { app, BrowserWindow, ipcMain } from 'electron'
 import { autoUpdater } from 'electron-updater'
-import electronLogger from 'electron-log'
+// electron-log 5: the main-process logger itself (the package root picks main / renderer / node
+// at run time and would bundle all three)
+import electronLogger from 'electron-log/main'
 import { compareVersions } from 'compare-versions'
 import fetch from 'node-fetch'
 
@@ -223,7 +225,7 @@ export default function (settings, appVersion) {
       }
     }
   })
-  // const log = require('electron-log')
+  // const log = require('electron-log/main')
   // log.transports.file.level = 'debug'
   // autoUpdater.logger = log
   autoUpdater.autoDownload = false

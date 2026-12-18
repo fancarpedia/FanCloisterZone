@@ -12,6 +12,18 @@ const ASSET_REQUIRE = /\brequire\(\s*(['"`])([~@]\/[^'"`]*?\.(?:svg|png|jpe?g|gi
 // sass support) and jsdom does no layout anyway: the tests leave the styles out.
 const STYLE_IMPORT = /^\s*import\s+["'][^"']*[?&]type=style[^"']*["'];?\s*$/gm
 
+// .ohm grammars (plugins/ohm) are imported as their text, as raw-loader does in the webpack build
+function rawOhm () {
+  return {
+    name: 'fcz-raw-ohm',
+    enforce: 'pre',
+    transform (code, id) {
+      if (!/\.ohm(\?|$)/.test(id)) return null
+      return { code: `export default ${JSON.stringify(code)}`, map: null }
+    }
+  }
+}
+
 function assetRequireStub () {
   return {
     name: 'fcz-asset-require-stub',
@@ -32,7 +44,7 @@ const RENDERER = path.join(__dirname, 'src', 'renderer')
 // Mirrors the '@' / '~' -> src/renderer aliases used by the Nuxt/webpack build (.electron-nuxt/config.js),
 // so store/component modules can be imported in tests exactly as they are in the app.
 module.exports = defineConfig({
-  plugins: [vue2(), assetRequireStub()],
+  plugins: [vue2(), rawOhm(), assetRequireStub()],
   resolve: {
     // the components import each other without the extension (`@/components/settings/AddonBox`)
     extensions: ['.mjs', '.js', '.json', '.vue'],

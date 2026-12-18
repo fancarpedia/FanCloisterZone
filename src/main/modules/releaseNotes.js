@@ -16,6 +16,9 @@ const md = new MarkdownIt({
   breaks: true,
   typographer: false
 })
+// markdown-it 15 (linkify-it 6) no longer links www.example.com or a bare example.com by
+// default; GitHub does link www. addresses in a release, and 14 linked both: keep that.
+md.linkify.set({ fuzzyLink: true })
 
 const defaultLinkOpen = md.renderer.rules.link_open ||
   ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options))

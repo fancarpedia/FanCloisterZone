@@ -8,6 +8,9 @@ const path = require('path')
 
 const isDev = process.env.NODE_ENV === 'development'
 
+// Sass deprecations this stack cannot act on (see build.loaders.sass below)
+const SASS_SILENCED = ['legacy-js-api', 'import', 'global-builtin', 'slash-div', 'color-functions', 'function-units', 'abs-percent', 'strict-unary', 'if-function']
+
 module.exports = {
   ssr: false,
   head: {
@@ -144,6 +147,13 @@ module.exports = {
 
   build: {
     loaders: {
+      // Dart Sass 1.109 still compiles Vuetify 2's sass and runs under sass-loader 10 (its legacy
+      // render() API), but warns about both on every file: Vuetify's `/` division, @import, the
+      // global built-in functions, the legacy API itself. None of it can be fixed in this stack
+      // (Vuetify 2 and sass-loader 10 are final), so those deprecations are silenced; a new kind
+      // of warning still shows.
+      sass: { sassOptions: { indentedSyntax: true, quietDeps: true, silenceDeprecations: SASS_SILENCED } },
+      scss: { sassOptions: { quietDeps: true, silenceDeprecations: SASS_SILENCED } },
       vue: {
         transformAssetUrls: {
           audio: 'src'

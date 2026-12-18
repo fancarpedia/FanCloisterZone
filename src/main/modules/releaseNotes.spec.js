@@ -29,6 +29,12 @@ describe('renderReleaseNotes', () => {
     expect(html).toContain('<a href="https://wikicarpedia.com" target="_blank" rel="noopener noreferrer">wiki</a>')
   })
 
+  it('links www. addresses and bare domains too (markdown-it 15 needs fuzzyLink for it)', () => {
+    const html = renderReleaseNotes('Rules at www.wikicarpedia.com/car/Main_Page or wikicarpedia.com')
+    expect(html).toContain('<a href="http://www.wikicarpedia.com/car/Main_Page" target="_blank" rel="noopener noreferrer">www.wikicarpedia.com/car/Main_Page</a>')
+    expect(html).toContain('<a href="http://wikicarpedia.com" target="_blank" rel="noopener noreferrer">wikicarpedia.com</a>')
+  })
+
   it('escapes raw HTML instead of rendering it', () => {
     const html = renderReleaseNotes('<script>alert(1)</script>\n\n<img src=x onerror="alert(1)">')
     expect(html).not.toContain('<script')

@@ -4,7 +4,9 @@ import path from 'path'
 import fs from 'fs'
 import { app, BrowserWindow, ipcMain, powerMonitor, dialog as dialogElectron } from 'electron'
 import { autoUpdater } from 'electron-updater'
-import electronLogger from 'electron-log'
+// electron-log 5: the main-process logger itself (the package root picks main / renderer / node
+// at run time and would bundle all three)
+import electronLogger from 'electron-log/main'
 
 import RPC from 'discord-rpc'
 import settings, { getSettingsSync, applySettingsPatch } from './settings'

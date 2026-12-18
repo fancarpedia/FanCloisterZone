@@ -118,7 +118,8 @@ describe('the small-screen action panel under auto dark mode', () => {
       expect(css).toContain(`html.auto-dark #app.theme--light .action-panel.panel-color-${i} {`)
       expect(css).toContain(`html.auto-dark #app.theme--dark .action-panel.panel-color-${i} {`)
     }
-    expect(css).toMatch(/html\.auto-dark #app\.theme--light \.action-panel\.panel-color-2 \{\s*color-scheme: only light;\s*background-color: #f7f2b2ea !important;/)
+    // #f7f2b2ea; Dart Sass 1.33+ writes a colour with alpha as rgba()
+    expect(css).toMatch(/html\.auto-dark #app\.theme--light \.action-panel\.panel-color-2 \{\s*color-scheme: only light;\s*background-color: (#f7f2b2ea|rgba\(247, 242, 178, 0\.917647\d*\)) !important;/)
   })
 })
 

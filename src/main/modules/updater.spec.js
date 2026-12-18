@@ -16,7 +16,7 @@ vi.mock('electron', () => ({
   ipcMain: { on: (channel, fn) => { handlers[channel] = fn } }
 }))
 vi.mock('electron-updater', () => ({ autoUpdater }))
-vi.mock('electron-log', () => ({ default: { hooks: [], transports: { console: {} } } }))
+vi.mock('electron-log/main', () => ({ default: { hooks: [], transports: { console: {} } } }))
 vi.mock('node-fetch', () => ({ default: () => Promise.resolve({ json: () => [] }) }))
 
 const { default: updater } = await import('./updater')

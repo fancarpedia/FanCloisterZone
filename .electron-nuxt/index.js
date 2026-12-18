@@ -3,7 +3,9 @@
 require('./md4-to-sha256')
 
 const path = require('path')
-const webpack = require('webpack')
+// The main process is bundled by @xpda-dev/webpack-step 0.2 with ITS OWN webpack 5 (Nuxt, for the
+// renderer, keeps webpack 4): plugins for the main bundle must come from that same webpack.
+const webpack = require(require.resolve('webpack', { paths: [path.dirname(require.resolve('@xpda-dev/webpack-step'))] }))
 const electron = require('electron')
 
 const { Pipeline, Logger } = require('@xpda-dev/core')
@@ -36,8 +38,9 @@ const builder = new ElectronBuilder({
   processArgv: argumentsArray
 })
 
-// node_modules packages that need Babel in the main-process bundle (see module.rules below)
-const MODERN_ESM_PACKAGES = /[\\/]node_modules[\\/](markdown-it|entities|linkify-it|mdurl|uc\.micro|punycode\.js|uuid)[\\/]/
+// node_modules packages that need Babel in the main-process bundle (see module.rules below);
+// electron-log 5: optional chaining, class fields and optional catch bindings
+const MODERN_ESM_PACKAGES = /[\\/]node_modules[\\/](markdown-it|entities|linkify-it|mdurl|uc\.micro|punycode\.js|electron-log)[\\/]/
 
 const webpackConfig = Webpack.getBaseConfig({
   entry: isDev
@@ -96,6 +99,9 @@ const webpackConfig = Webpack.getBaseConfig({
     })
   ]
 })
+
+// webpack 5 leaves older files in dist/main (a chunk of an earlier build would be packaged too)
+webpackConfig.output.clean = true
 
 const webpackMain = new Webpack({
   logger: new Logger('Main', 'olive'),

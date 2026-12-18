@@ -2,7 +2,9 @@ import fs from 'fs'
 import path from 'path'
 import { exec } from 'child_process'
 import { ipcMain, app } from 'electron'
-import axios from 'axios'
+// axios 1: its ready-made Node build (CommonJS, ES2019). The package's `module` entry, which
+// webpack 4 would pick for the main bundle, is the ESM source with newer syntax.
+import axios from 'axios/dist/node/axios.cjs'
 
 export default function () {
   console.log('[installer] Module initialized')
