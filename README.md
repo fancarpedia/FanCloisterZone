@@ -82,7 +82,14 @@ yarn run package
 
 # lint all JS/Vue component files in `src/`
 yarn run lint
+
+# all tests (vitest), or only the UI smoke tests (test/ui: components mounted with real
+# Vuetify in jsdom, light and dark theme, failing on any Vue warning or error)
+yarn test
+yarn test:ui
 ```
+
+Every UI change gets a smoke test in `test/ui` (see `test/ui/mount-ui.js`).
 
 ## Engine for local dev
 
