@@ -37,7 +37,7 @@ const builder = new ElectronBuilder({
 })
 
 // node_modules packages that need Babel in the main-process bundle (see module.rules below)
-const MODERN_ESM_PACKAGES = /[\\/]node_modules[\\/](markdown-it|entities|linkify-it|mdurl|uc\.micro|punycode\.js)[\\/]/
+const MODERN_ESM_PACKAGES = /[\\/]node_modules[\\/](markdown-it|entities|linkify-it|mdurl|uc\.micro|punycode\.js|uuid)[\\/]/
 
 const webpackConfig = Webpack.getBaseConfig({
   entry: isDev
