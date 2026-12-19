@@ -51,35 +51,53 @@ describe('the "AI player" button', () => {
   const makeAi = PlayerSlot.methods.makeAi
   const canMakeAi = PlayerSlot.computed.canMakeAi
 
-  it('takes an empty seat, then hands it to the AI of the level picked', async () => {
+  it('takes an empty seat, then hands it to the Easy AI and asks for the level menu', async () => {
     const $store = store()
-    await makeAi.call({ number: 3, slotState: 'open', canMakeAi: true, $store }, 'medium')
-    expect($store.commit.mock.calls).toEqual([['game/pendingAiSlot', { number: 3, pending: true, level: 'medium' }]])
+    const ctx = { number: 3, slotState: 'open', canMakeAi: true, levelMenuPending: false, $store }
+    await makeAi.call(ctx)
+    expect($store.commit.mock.calls).toEqual([['game/pendingAiSlot', { number: 3, pending: true, level: 'easy' }]])
     expect($store.dispatch.mock.calls).toEqual([
       ['gameSetup/takeSlot', { number: 3 }],
-      ['gameSetup/changeSlotToAi', { number: 3, level: 'medium' }]
+      ['gameSetup/changeSlotToAi', { number: 3, level: 'easy' }]
     ])
+    expect(ctx.levelMenuPending).toBe(true)
   })
 
-  it('no or an unknown level is the easy AI', async () => {
-    const $store = store()
-    await makeAi.call({ number: 3, slotState: 'open', canMakeAi: true, $store })
-    expect($store.dispatch.mock.calls[1]).toEqual(['gameSetup/changeSlotToAi', { number: 3, level: 'easy' }])
-  })
-
-  it('is one button with a menu of the levels: Easy AI / Medium AI / Combo AI', () => {
-    expect(src).toMatch(/<v-menu offset-y :disabled="!canMakeAi">[\s\S]*class="kick-btn ai-btn"[\s\S]*<\/v-menu>/)
+  it('is one plain button; the menu of the levels is on the AI seat\'s badge', () => {
+    expect(src).toContain('@click.stop="makeAi"')
+    expect(src).toMatch(/<v-menu v-if="levelChangeable" v-model="levelMenu" offset-y>[\s\S]*class="ai-level-menu"[\s\S]*<\/v-menu>/)
     expect(src).toContain('v-for="l in aiLevels"')
-    expect(src).toContain('@click="makeAi(l)"')
+    expect(src).toContain('@click="changeLevel(l)"')
     expect(src).toContain("{{ $t('game-setup.ai.level-' + l) }}")
     expect(PlayerSlot.computed.aiLevels()).toEqual(['easy', 'medium', 'combo'])
   })
 
-  it('an AI seat shows its level (a seat without one is the easy AI)', () => {
+  it('an AI seat shows its level (a seat without one is the easy AI); only my own one is changeable', () => {
     const level = PlayerSlot.computed.level
     expect(run(level, { aiLevel: 'medium' })).toBe('medium')
     expect(run(level, { aiLevel: null })).toBe('easy')
-    expect(src).toContain('v-if="ai && slotState !== \'open\'" :class="\'ai-level-badge ai-level-\' + level"')
+    expect(src).toContain('v-else-if="ai && slotState !== \'open\'" :class="\'ai-level-badge ai-level-\' + level"')
+    const changeable = PlayerSlot.computed.levelChangeable
+    expect(run(changeable, { ai: true, slotState: 'localai' })).toBe(true)
+    expect(run(changeable, { ai: true, slotState: 'remoteai' })).toBe(false)
+    expect(run(changeable, { ai: true, slotState: 'localai', readOnly: true })).toBe(false)
+  })
+
+  it('a level change re-sends the seat to the AI and keeps its name, once the seat is confirmed', () => {
+    const changeLevel = PlayerSlot.methods.changeLevel
+    const ctx = (pending, extra) => ({ number: 2, name: 'Adda1', level: 'easy', levelChangeable: true, $store: { ...store(), state: { game: { pendingAiSlots: pending } } }, ...extra })
+    let c = ctx({})
+    changeLevel.call(c, 'combo')
+    expect(c.$store.dispatch.mock.calls).toEqual([
+      ['gameSetup/changeSlotToAi', { number: 2, level: 'combo' }],
+      ['gameSetup/renameSlot', { number: 2, name: 'Adda1' }]
+    ])
+    c = ctx({ 2: 'taken' }, { name: 'Stano' })
+    changeLevel.call(c, 'medium')
+    expect(c.$store.dispatch.mock.calls).toEqual([['gameSetup/changeSlotToAi', { number: 2, level: 'medium' }]])
+    c = ctx({})
+    changeLevel.call(c, 'easy')
+    expect(c.$store.dispatch).not.toHaveBeenCalled()
   })
 
   it('never switches a taken seat (human ↔ AI): one choice, on an empty seat', async () => {

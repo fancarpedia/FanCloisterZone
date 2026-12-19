@@ -18,9 +18,36 @@
       <v-icon x-small>{{ readyState === 'ready' ? 'fas fa-check' : 'fas fa-times' }}</v-icon>
       {{ readyState === 'ready' ? $t('game-setup.open-game.ready') : $t('game-setup.open-game.not-ready') }}
     </div>
-    <!-- an AI seat: which AI plays it (Easy AI / Medium AI) - in the corner where a human seat
-         has its Ready badge (an AI seat has none) -->
-    <div v-if="ai && slotState !== 'open'" :class="'ai-level-badge ai-level-' + level">
+    <!-- an AI seat: which AI plays it (Easy AI / Medium AI / Combo AI) - in the corner where a
+         human seat has its Ready badge (an AI seat has none). On my own AI seat the badge opens the
+         menu of the levels, to change it; it opens by itself when the seat has just become an AI -->
+    <v-menu v-if="levelChangeable" v-model="levelMenu" offset-y>
+      <template #activator="{ on, attrs }">
+        <div
+          :class="'ai-level-badge ai-level-changeable ai-level-' + level"
+          :title="$t('game-setup.ai.change-level')"
+          v-bind="attrs"
+          v-on="on"
+          @click.stop
+        >
+          <v-icon x-small>fa-solid fa-robot</v-icon>
+          {{ $t('game-setup.ai.level-' + level) }}
+          <v-icon x-small>fa-solid fa-caret-down</v-icon>
+        </div>
+      </template>
+      <v-list dense class="ai-level-menu">
+        <v-list-item
+          v-for="l in aiLevels"
+          :key="l"
+          :class="'ai-level-item ai-level-' + l"
+          :input-value="l === level"
+          @click="changeLevel(l)"
+        >
+          <v-list-item-title>{{ $t('game-setup.ai.level-' + l) }}</v-list-item-title>
+        </v-list-item>
+      </v-list>
+    </v-menu>
+    <div v-else-if="ai && slotState !== 'open'" :class="'ai-level-badge ai-level-' + level">
       <v-icon x-small>fa-solid fa-robot</v-icon>
       {{ $t('game-setup.ai.level-' + level) }}
     </div>
@@ -129,34 +156,18 @@
       <!-- the wrapper only carries the tooltip (a disabled button shows none); laid out as a plain
            flex box around the button, so both buttons sit and look exactly alike -->
       <!-- a public game without the owner's leave for AI players: no AI button at all -->
-      <!-- one button, a menu of the AI levels under it: Easy AI / Medium AI / Combo AI -->
+      <!-- the seat becomes an Easy AI at once; the level menu then opens on its level badge -->
       <span v-if="!aiForbidden && !takeable" class="ai-btn-tooltip" :title="canMakeAi ? null : $t('game-setup.ai.not-available-hint')">
-        <v-menu offset-y :disabled="!canMakeAi">
-          <template #activator="{ on, attrs }">
-            <v-btn
-              class="kick-btn ai-btn"
-              x-small
-              color="secondary"
-              :disabled="!canMakeAi"
-              v-bind="attrs"
-              v-on="on"
-              @click.stop
-            >
-              <v-icon x-small left>fa-solid fa-robot</v-icon>
-              {{ $t('game-setup.create.ai-player') }}
-            </v-btn>
-          </template>
-          <v-list dense class="ai-level-menu">
-            <v-list-item
-              v-for="l in aiLevels"
-              :key="l"
-              :class="'ai-level-item ai-level-' + l"
-              @click="makeAi(l)"
-            >
-              <v-list-item-title>{{ $t('game-setup.ai.level-' + l) }}</v-list-item-title>
-            </v-list-item>
-          </v-list>
-        </v-menu>
+        <v-btn
+          class="kick-btn ai-btn"
+          x-small
+          color="secondary"
+          :disabled="!canMakeAi"
+          @click.stop="makeAi"
+        >
+          <v-icon x-small left>fa-solid fa-robot</v-icon>
+          {{ $t('game-setup.create.ai-player') }}
+        </v-btn>
       </span>
     </div>
 
@@ -220,7 +231,11 @@ export default {
   data () {
     return {
       edit: false,
-      editName: null
+      editName: null,
+      // the level menu of my AI seat's badge
+      levelMenu: false,
+      // the AI player button was just pressed: open the level menu once the seat is my AI
+      levelMenuPending: false
     }
   },
 
@@ -237,6 +252,11 @@ export default {
 
     level () {
       return aiLevelOf(this.aiLevel)
+    },
+
+    // my own AI seat, not locked: its level badge is the menu of the levels
+    levelChangeable () {
+      return this.ai && this.slotState === 'localai' && !this.readOnly
     },
 
     // Release: on my own taken seat, human or AI
@@ -299,6 +319,22 @@ export default {
     }
   },
 
+  watch: {
+    levelChangeable (changeable) {
+      if (!changeable) {
+        this.levelMenu = false
+      } else if (this.levelMenuPending) {
+        this.levelMenuPending = false
+        // after the badge (the menu's activator) is in the page
+        this.$nextTick(() => { this.levelMenu = true })
+      }
+    },
+    slotState (state) {
+      // the seat went another way (refused, taken by someone else): no menu waits for it
+      if (state !== 'open' && state !== 'localai' && state !== 'local') this.levelMenuPending = false
+    }
+  },
+
   methods: {
     // Clicking the slot: an empty one is taken (a human seat), one of mine — human or AI — is
     // left. Taking an empty seat for the AI is the separate "AI player" button (makeAi); a taken
@@ -324,16 +360,30 @@ export default {
       }
     },
 
-    // A level picked in the "AI player" menu of an empty seat: take the seat, then hand it to the
-    // AI of that level (the server only lets a seat's owner change it to AI).
-    async makeAi (aiLevel) {
+    // The "AI player" button of an empty seat: take the seat, then hand it to the Easy AI (the
+    // server only lets a seat's owner change it to AI). The level menu opens on the seat's badge
+    // as soon as it shows the AI, to pick another level (changeLevel).
+    async makeAi () {
       if (!this.canMakeAi || this.slotState !== 'open') return
       const { number } = this
-      const level = aiLevelOf(aiLevel)
+      const level = 'easy'
+      this.levelMenuPending = true
       // shown as an AI seat (of this level) from the first reply on (store game.js pendingAiSlots)
       this.$store.commit('game/pendingAiSlot', { number, pending: true, level })
       await this.$store.dispatch('gameSetup/takeSlot', { number })
       this.$store.dispatch('gameSetup/changeSlotToAi', { number, level })
+    },
+
+    // Another level from the badge menu of my AI seat: the seat is changed to the AI again, with
+    // that level. A server names the seat anew then (Adda1 -> Adda2, PHP 1.87), so its name is sent
+    // back - once the seat is confirmed as the AI (before that `name` is still the human's).
+    changeLevel (aiLevel) {
+      const level = aiLevelOf(aiLevel)
+      if (!this.levelChangeable || level === this.level) return
+      const { number, name } = this
+      const confirmed = !(this.$store.state.game.pendingAiSlots || {})[number]
+      this.$store.dispatch('gameSetup/changeSlotToAi', { number, level })
+      if (confirmed && name) this.$store.dispatch('gameSetup/renameSlot', { number, name })
     },
 
     kickPlayer () {
@@ -464,6 +514,12 @@ export default {
 
     .v-icon
       color: white
+
+    &.ai-level-changeable
+      cursor: pointer
+
+      &:hover
+        background: rgba(0, 0, 0, 0.65)
 
   .ready-badge
     position: absolute

@@ -8,6 +8,7 @@ import isNil from 'lodash/isNil'
 import { NETWORK_PROTOCOL_COMPATIBILITY } from '../../renderer/constants/versions'
 import { randomId } from '../../renderer/utils/random'
 import { ENGINE_MESSAGES } from '../../renderer/constants/messages'
+import { nextAiName } from './ai-name'
 
 const HEARTBEAT_INTERVAL = 10 * 1000
 
@@ -480,19 +481,8 @@ class GameServer {
       return
     }
 
-    const names = [
-      'Adda1',
-      'Adda2',
-      'Adda3',
-      'Adda4',
-      'Adda5',
-      'Adda6',
-      'Adda7',
-      'Adda8',
-      'Adda9'
-    ]
-    const ais = this.game.slots.filter(s => s.ai).length
-    slot.name = names[ais]
+    // a seat that is already an AI only changes its level: it keeps its name
+    if (!slot.ai) slot.name = nextAiName(this.game.slots, slot)
     slot.ai = true
     slot.aiLevel = ['medium', 'combo'].includes(level) ? level : 'easy'
     this.broadcast({
