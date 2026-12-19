@@ -5020,7 +5020,6 @@ __metadata:
     markdown-it: "npm:15.1.1"
     megajs: "npm:1.3.10"
     moment: "npm:^2.31.0"
-    node-fetch: "npm:2.7.0"
     ohm-js: "npm:^17.5.0"
     paper: "npm:^0.17.0"
     portal-vue: "npm:^2.1.7"
@@ -7054,7 +7053,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-fetch@npm:2.7.0, node-fetch@npm:^2.6.1":
+"node-fetch@npm:^2.6.1":
   version: 2.7.0
   resolution: "node-fetch@npm:2.7.0"
   dependencies:

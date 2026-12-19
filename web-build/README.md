@@ -217,7 +217,7 @@ and caches them — a returning user loads from cache in ~1s with no re-download
 | `unzipper` | **JSZip** (already a dependency) writing entries into IndexedDB |
 | `fs` | `/resources/**` → manifest + `fetch`; `/userdata/**` → **IndexedDB** (read *and* write) |
 | `sha256-file` | synchronous sha256 over the bytes just written (the app verifies the checksum synchronously) |
-| `https`, `node-fetch` | `fetch` |
+| `https` | `fetch` |
 
 `sw.js` (Service Worker) serves `/vfs/userdata/**` out of IndexedDB, so the artwork loader's
 ordinary `pathPrefix + relPath` URLs keep working — blob: URLs are no use here, they aren't

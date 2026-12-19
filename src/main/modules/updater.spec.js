@@ -17,7 +17,8 @@ vi.mock('electron', () => ({
 }))
 vi.mock('electron-updater', () => ({ autoUpdater }))
 vi.mock('electron-log/main', () => ({ default: { hooks: [], transports: { console: {} } } }))
-vi.mock('node-fetch', () => ({ default: () => Promise.resolve({ json: () => [] }) }))
+// the release list from GitHub: Node's own fetch
+vi.stubGlobal('fetch', () => Promise.resolve({ json: () => [] }))
 
 const { default: updater } = await import('./updater')
 updater({}, '7.4.0')

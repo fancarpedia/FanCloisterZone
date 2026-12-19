@@ -37,7 +37,6 @@ const STUBBED = {
   'sha256-file': stub('sha256-file.js'),
   // https.get() over fetch (add-on hosts other than Mega)
   https: stub('https.js'),
-  'node-fetch': stub('node-fetch.js'),
   // the os polyfill has no userInfo(), which settings.js needs
   os: stub('os.js'),
   // createHash and randomBytes only (create-hash, randombytes), not all of crypto-browserify

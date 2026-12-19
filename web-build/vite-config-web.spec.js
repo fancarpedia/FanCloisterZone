@@ -27,7 +27,7 @@ describe('the web build', () => {
   })
 
   it('replaces the Node and Electron modules by the stubs, also as node: imports', () => {
-    for (const id of ['electron', 'child_process', 'net', 'fs', 'fs-extra', 'graceful-fs', 'megajs', 'unzipper', 'sha256-file', 'https', 'node-fetch', 'os', 'crypto', 'node:crypto', 'node:fs']) {
+    for (const id of ['electron', 'child_process', 'net', 'fs', 'fs-extra', 'graceful-fs', 'megajs', 'unzipper', 'sha256-file', 'https', 'os', 'crypto', 'node:crypto', 'node:fs']) {
       const alias = aliasFor(id)
       expect(alias, id).toBeTruthy()
       expect(alias.replacement.startsWith(path.join(DIR, 'stubs')), id).toBe(true)

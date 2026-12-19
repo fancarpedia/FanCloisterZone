@@ -4,7 +4,6 @@ import { autoUpdater } from 'electron-updater'
 // at run time and would bundle all three)
 import electronLogger from 'electron-log/main'
 import { compareVersions } from 'compare-versions'
-import fetch from 'node-fetch'
 
 import { renderReleaseNotes } from './releaseNotes'
 
@@ -89,6 +88,7 @@ async function getLatestReleaseByChannel (channel, currentVersion) {
   const isCurrentBeta = /-beta/i.test(currentVersion)
   const isCurrentRc = /-rc/i.test(currentVersion)
 
+  // Node's own fetch (the main process)
   const res = await fetch('https://api.github.com/repos/fancarpedia/FanCloisterZone/releases') /* Fan Edition */
   const releases = await res.json()
   const parsed = releases

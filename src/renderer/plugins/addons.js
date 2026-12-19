@@ -1,6 +1,7 @@
 import os from 'os'
 import path from 'path'
 import https from 'https'
+import { Readable } from 'stream'
 import fs from 'fs-extra'
 
 import sortBy from 'lodash/sortBy'
@@ -12,11 +13,14 @@ import { compare } from 'compare-versions'
 import Vue from 'vue'
 import { File } from 'megajs'
 import { ipcRenderer } from 'electron'
-import fetch from 'node-fetch'
 import semver from 'semver'
 import { getAppVersion, isWeb } from '@/utils/version'
 import { assetFileUrl } from '@/utils/asset-url'
 import { EventsBase } from '@/utils/events'
+
+// `fetch` here is the renderer's own (Chromium's). It downloads from hosts that send no CORS header
+// (GitHub release assets): that works because the app's windows have `webSecurity: false`
+// (src/main/index.js). Turning that on would need these downloads moved to the main process.
 
 // Development switch: true loads add-ons that require a newer app anyway (used to develop the
 // Bards add-on, minimumJczVersion 7.3.0, on the 7.2 app). Keep it false.
@@ -69,7 +73,8 @@ class Addons extends EventsBase {
     if (this.downloadableInitialized === 0) {
       try {
         const url = 'https://github.com/fancarpedia/FanCloisterZone/releases/download/v6.0.0-all/addons.json'
-        const res = await fetch(url)
+        // no-store: the catalogue as it is now, not a copy from Chromium's HTTP cache
+        const res = await fetch(url, { cache: 'no-store' })
         if (res.status === 200) {
           const addons = await res.json()
           const appVersion = await ipcRenderer.invoke('get-app-version')
@@ -263,9 +268,11 @@ class Addons extends EventsBase {
 
       downloadPromise = new Promise((resolve, reject) => {
         const fileStream = fs.createWriteStream(downloadedPath)
-        res.body.on('data', onChunk)
-        res.body.on('error', reject)
-        res.body.pipe(fileStream)
+        // the body is a web stream: as a Node stream, to pipe it into the file
+        const body = Readable.fromWeb(res.body)
+        body.on('data', onChunk)
+        body.on('error', reject)
+        body.pipe(fileStream)
         fileStream.on('finish', resolve)
         fileStream.on('error', reject)
       })
@@ -426,14 +433,10 @@ class Addons extends EventsBase {
     }
 
     try {
-      const controller = new AbortController()
-      const timeoutId = setTimeout(() => controller.abort(), 5000) // 5 second timeout
-
       const response = await fetch(url, {
         method: 'HEAD',
-        signal: controller.signal
+        signal: AbortSignal.timeout(5000) // 5 second timeout
       })
-      clearTimeout(timeoutId)
 
       return response.ok
     } catch (error) {
