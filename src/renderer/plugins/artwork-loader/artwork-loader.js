@@ -246,7 +246,6 @@ export default class ArtworkLoader {
     if (artwork.id === 'jcz/classicfixes') {
       // Some fixes of tiles
       if (this.tiles[tileId]) {
-        const river = /^River\//
         Object.entries(data.features).forEach(([loc, f]) => {
           // Append or fix River shapes
           if (this.tiles[tileId].features[loc] === undefined) {

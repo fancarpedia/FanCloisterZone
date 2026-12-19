@@ -1,4 +1,3 @@
-/* globals INCLUDE_RESOURCES_PATH */
 import path from 'path'
 
 import fs from 'fs'
@@ -671,6 +670,7 @@ app.on('window-all-closed', function () {
 app.on('before-quit', () => {
   autoUpdater.removeAllListeners()
   // Clean up Discord RPC connection
+  destroyRpc()
 })
 
 let discordClientId = null

@@ -200,8 +200,9 @@
          masked away (docs/HIGHLIGHTING.md, rule 0) -->
     <g v-if="involvedPlaces.length" :transform="globalTransform" class="involved-shapes">
       <defs>
-        <mask id="involved-outline-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
-              x="-1000000" y="-1000000" width="2000000" height="2000000"
+        <mask
+          id="involved-outline-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
+          x="-1000000" y="-1000000" width="2000000" height="2000000"
         >
           <rect x="-1000000" y="-1000000" width="2000000" height="2000000" fill="white" />
           <g
@@ -260,8 +261,9 @@
          they vanish, and only the outer half of the line (the usual width) is left. -->
     <g v-if="tunnelRoadShapes.then.length" :transform="globalTransform">
       <defs>
-        <mask id="past-outline-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
-              x="-1000000" y="-1000000" width="2000000" height="2000000"
+        <mask
+          id="past-outline-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
+          x="-1000000" y="-1000000" width="2000000" height="2000000"
         >
           <rect x="-1000000" y="-1000000" width="2000000" height="2000000" fill="white" />
           <g

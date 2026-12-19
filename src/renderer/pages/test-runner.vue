@@ -164,7 +164,7 @@
 <script>
 import fs from 'fs'
 import path from 'path'
-import Vue from 'vue'
+import { set } from 'vue'
 import omit from 'lodash/omit'
 import { Expansion } from '@/models/expansions'
 import ExpansionSymbol from '@/components/ExpansionSymbol'
@@ -471,10 +471,10 @@ export default {
       const globalIdx = this.tests.indexOf(test)
       // one test at a time: a Run click while another test (or the batch) runs is ignored
       if (this.currentRun || this.isRunningAll) return
-      Vue.set(this.tests, globalIdx, omit(test, ['result']))
+      set(this.tests, globalIdx, omit(test, ['result']))
       const result = await this.runTest(test.file)
       // stopped before it finished: no result, the test shows as not run
-      Vue.set(this.tests, globalIdx, result.aborted ? omit(test, ['result']) : { ...test, result })
+      set(this.tests, globalIdx, result.aborted ? omit(test, ['result']) : { ...test, result })
     },
 
     toggleRunAll () {
@@ -501,7 +501,7 @@ export default {
           const globalIdx = this.tests.indexOf(test)
           const result = await this.runTest(test.file)
           if (result.aborted) break
-          Vue.set(this.tests, globalIdx, { ...test, result })
+          set(this.tests, globalIdx, { ...test, result })
           if (result.engineUnavailable) {
             // every other test would fail the same way: stop the batch and say why, once
             this.$store.commit('errorMessage', { title: this.$t('core-messages.engine-error'), content: result.error })

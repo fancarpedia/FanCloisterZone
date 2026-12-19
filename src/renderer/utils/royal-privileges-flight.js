@@ -1,4 +1,4 @@
-import Vue from 'vue'
+import Vue, { set, del } from 'vue'
 
 import { playWhoosh } from '@/utils/royal-privileges-sound'
 
@@ -25,8 +25,8 @@ export const pilesInFlight = Vue.observable({ counts: {} })
 
 const addInFlight = (place, n) => {
   const left = (pilesInFlight.counts[place] || 0) + n
-  if (left > 0) Vue.set(pilesInFlight.counts, place, left)
-  else Vue.delete(pilesInFlight.counts, place)
+  if (left > 0) set(pilesInFlight.counts, place, left)
+  else del(pilesInFlight.counts, place)
 }
 
 /** The piles ({ place: count }) as shown: less the tokens still flying to them. */
@@ -171,5 +171,5 @@ export async function flyStartDeal (piles, { sound = false, waitMs = START_WAIT_
 
 /** Every pile shown in full again (a flight cut short by the turn hold's time limit). */
 export function landAll () {
-  for (const place of Object.keys(pilesInFlight.counts)) Vue.delete(pilesInFlight.counts, place)
+  for (const place of Object.keys(pilesInFlight.counts)) del(pilesInFlight.counts, place)
 }

@@ -24,6 +24,7 @@
       <h4>{{ $t('index.update.release-notes') }} <span class="release-version">v{{ updateInfo.version }}</span></h4>
       <div class="update-release-notes">
         <!-- HTML from src/main/modules/releaseNotes.js (markdown-it, raw HTML escaped) -->
+        <!-- eslint-disable-next-line vue/no-v-html -->
         <div class="release-notes-html" @click="openReleaseNoteLink" v-html="updateInfo.releaseNotes" />
       </div>
     </div>

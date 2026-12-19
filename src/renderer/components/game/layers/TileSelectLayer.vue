@@ -61,17 +61,17 @@ export default {
     player: { type: Number, default: null }
   },
 
-  computed: {
-    ...mapGetters({
-      colorCssClass: 'game/colorCssClass'
-    })
-  },
-
   data () {
     return {
       mouseOver: null,
       BASE_SIZE
     }
+  },
+
+  computed: {
+    ...mapGetters({
+      colorCssClass: 'game/colorCssClass'
+    })
   },
 
   methods: {

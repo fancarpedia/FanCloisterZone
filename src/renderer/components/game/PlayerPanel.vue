@@ -19,7 +19,7 @@
       </div>
       <div class="player-tokens">
         <div
-          v-for="({ token, count, size, fp }) in playerTokens"
+          v-for="({ token, fp }) in playerTokens"
           :key="token"
           class="player-token"
         >

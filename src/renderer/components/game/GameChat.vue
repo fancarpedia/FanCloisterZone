@@ -88,7 +88,6 @@
 
 <script>
 import { mapGetters, mapState } from 'vuex'
-import { app } from 'electron'
 
 import isArray from 'lodash/isArray'
 import isEqual from 'lodash/isEqual'

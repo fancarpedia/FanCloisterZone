@@ -1,4 +1,4 @@
-import Vue from 'vue'
+import Vue, { set, del } from 'vue'
 
 // The award tokens still flying into a player's supply (AwardTokenFlight), by `player-token`: how
 // many. The player panel shows a token's count without them, so a token already held stays in view
@@ -10,8 +10,8 @@ export const flightKey = (player, token) => `${player}-${token}`
 // `count` more of the token are flying to the player (negative: landed)
 export const addInFlight = (key, count) => {
   const left = (inFlight.counts[key] || 0) + count
-  if (left > 0) Vue.set(inFlight.counts, key, left)
-  else Vue.delete(inFlight.counts, key)
+  if (left > 0) set(inFlight.counts, key, left)
+  else del(inFlight.counts, key)
 }
 
 // how many of a token the panel shows: those held, less those still flying in

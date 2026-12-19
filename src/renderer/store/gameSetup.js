@@ -1,4 +1,4 @@
-import Vue from 'vue'
+import { set, del } from 'vue'
 import uniq from 'lodash/uniq'
 import mapKeys from 'lodash/mapKeys'
 
@@ -249,25 +249,25 @@ export const mutations = {
 
   tileSetQuantity (state, { id, quantity }) {
     if (isConfigValueEnabled(quantity)) {
-      Vue.set(state.sets, id, quantity)
+      set(state.sets, id, quantity)
     } else {
-      Vue.delete(state.sets, id)
+      del(state.sets, id)
     }
   },
 
   tileSetExcludedQuantity (state, { id, quantity }) {
     if (isConfigValueEnabled(quantity)) {
-      Vue.set(state.excludedSets, id, quantity)
+      set(state.excludedSets, id, quantity)
     } else {
-      Vue.delete(state.excludedSets, id)
+      del(state.excludedSets, id)
     }
   },
 
   elementConfig (state, { id, config }) {
     if (isConfigValueEnabled(config)) {
-      Vue.set(state.elements, id, config)
+      set(state.elements, id, config)
     } else {
-      Vue.delete(state.elements, id)
+      del(state.elements, id)
     }
   },
 
@@ -286,9 +286,9 @@ export const mutations = {
 
   tileOverride (state, { tileId, count }) {
     if (count === null || count === undefined) {
-      Vue.delete(state.tileOverrides, tileId)
+      del(state.tileOverrides, tileId)
     } else {
-      Vue.set(state.tileOverrides, tileId, count)
+      set(state.tileOverrides, tileId, count)
     }
   },
 
@@ -301,14 +301,14 @@ export const mutations = {
   tileOverrideBySet (state, { setKey, tileId, count }) {
     if (count === null || count === undefined) {
       if (state.tileOverridesBySet[setKey]) {
-        Vue.delete(state.tileOverridesBySet[setKey], tileId)
+        del(state.tileOverridesBySet[setKey], tileId)
         if (!Object.keys(state.tileOverridesBySet[setKey]).length) {
-          Vue.delete(state.tileOverridesBySet, setKey)
+          del(state.tileOverridesBySet, setKey)
         }
       }
     } else {
-      if (!state.tileOverridesBySet[setKey]) Vue.set(state.tileOverridesBySet, setKey, {})
-      Vue.set(state.tileOverridesBySet[setKey], tileId, count)
+      if (!state.tileOverridesBySet[setKey]) set(state.tileOverridesBySet, setKey, {})
+      set(state.tileOverridesBySet[setKey], tileId, count)
     }
   },
 

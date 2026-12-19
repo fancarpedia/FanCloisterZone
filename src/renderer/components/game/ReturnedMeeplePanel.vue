@@ -18,7 +18,6 @@
 import { mapGetters } from 'vuex'
 
 import { Expansion } from '@/models/expansions'
-import ExpressionItem from '@/components/game/ExpressionItem'
 import Meeple from '@/components/game/Meeple'
 import NeutralFigure from '@/components/game/NeutralFigure'
 
@@ -34,7 +33,7 @@ export default {
   },
 
   props: {
-    expr: { type: Object, required: false }
+    expr: { type: Object, default: null }
   },
 
   data () {

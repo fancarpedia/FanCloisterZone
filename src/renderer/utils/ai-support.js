@@ -14,11 +14,10 @@
 
 import semver from 'semver'
 
+import manifest from './ai-capabilities.json'
 import { Expansion } from '@/models/expansions'
 import { GameElement, elementLocaleId, isConfigValueEnabled } from '@/models/elements'
 import { Rule } from '@/models/rules'
-
-import manifest from './ai-capabilities.json'
 
 // the elements the AI plays, by id (setup.elements keys) - an ALLOWLIST: every other element
 // switched on (including any new or add-on element no AiCapability claims yet) disables AI players.

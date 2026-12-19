@@ -2,50 +2,51 @@
 function getPluralCode (locale, n, choicesLength) {
   // vue-i18n passes the count as given ($tc(key, '3') too): compare it as a number
   n = Number(n)
+  // the number of forms per language: the page above (a locale string has one more: slot 0 is
+  // never used)
   let plural = 0
-  let nplurals = 1
   switch (locale) {
   case 'ca':
-    nplurals = 2; plural = (n !== 1)
+    plural = (n !== 1)
     break
   case 'cs':
-    nplurals = 3; plural = (n === 1) ? 0 : (n >= 2 && n <= 4) ? 1 : 2
+    plural = (n === 1) ? 0 : (n >= 2 && n <= 4) ? 1 : 2
     break
   case 'de':
-    nplurals = 2; plural = (n !== 1)
+    plural = (n !== 1)
     break
   case 'en':
-    nplurals = 2; plural = (n !== 1)
+    plural = (n !== 1)
     break
   case 'es':
-    nplurals = 2; plural = (n !== 1)
+    plural = (n !== 1)
     break
   case 'fr':
-    nplurals = 2; plural = (n > 1)
+    plural = (n > 1)
     break
   case 'lt':
-    nplurals = 3; plural = (n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2)
+    plural = (n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2)
     break
   case 'nl':
-    nplurals = 2; plural = (n !== 1)
+    plural = (n !== 1)
     break
   case 'pl':
-    nplurals = 3; plural = (n === 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2)
+    plural = (n === 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2)
     break
   case 'ro':
-    nplurals = 3; plural = (n === 1 ? 0 : (n === 0 || (n % 100 > 0 && n % 100 < 20)) ? 1 : 2)
+    plural = (n === 1 ? 0 : (n === 0 || (n % 100 > 0 && n % 100 < 20)) ? 1 : 2)
     break
   case 'ru':
-    nplurals = 3; plural = (n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2)
+    plural = (n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2)
     break
   case 'sk':
-    nplurals = 3; plural = (n === 1) ? 0 : (n >= 2 && n <= 4) ? 1 : 2
+    plural = (n === 1) ? 0 : (n >= 2 && n <= 4) ? 1 : 2
     break
   case 'sl':
-    nplurals = 4; plural = (n % 100 === 1 ? 0 : n % 100 === 2 ? 1 : n % 100 === 3 || n % 100 === 4 ? 2 : 3)
+    plural = (n % 100 === 1 ? 0 : n % 100 === 2 ? 1 : n % 100 === 3 || n % 100 === 4 ? 2 : 3)
     break
   case 'uk':
-    nplurals = 3; plural = (n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2)
+    plural = (n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2)
     break
   }
   plural++

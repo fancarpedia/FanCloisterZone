@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain } from 'electron'
+import { BrowserWindow, ipcMain } from 'electron'
 import { autoUpdater } from 'electron-updater'
 // electron-log 5: the main-process logger itself (the package root picks main / renderer / node
 // at run time and would bundle all three)

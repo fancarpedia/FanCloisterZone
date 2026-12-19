@@ -108,15 +108,13 @@
 </template>
 
 <script>
-import Vue from 'vue'
+import { nextTick } from 'vue'
 import { mapState } from 'vuex'
 
 import AddonsReloadObserverMixin from '@/components/AddonsReloadObserverMixin'
 import EngineAlerts from '@/components/EngineAlerts'
 import AppUpdateBox from '@/components/AppUpdateBox'
 import OpenGameWindows from '@/components/OpenGameWindows'
-
-import { STATUS_CONNECTED } from '@/store/networking'
 
 export default {
   components: {
@@ -271,7 +269,7 @@ export default {
       this.menuX = e.clientX
       this.menuY = e.clientY
       this.menuItemIdx = idx
-      Vue.nextTick(() => {
+      nextTick(() => {
         this.showRecentSetupMenu = true
       })
     }

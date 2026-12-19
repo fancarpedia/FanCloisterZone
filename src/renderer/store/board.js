@@ -1,4 +1,4 @@
-import Vue from 'vue'
+import { set, del } from 'vue'
 import { privilegeCells, revealedAt } from '@/utils/royal-privileges'
 
 const DEFAULT_ZOOM = 0.18
@@ -49,12 +49,12 @@ export const mutations = {
   },
 
   sheepInFlight (state, value) {
-    // Vue.set: reactive even in a store kept from before this list existed (a hot reload)
-    Vue.set(state, 'sheepInFlight', value)
+    // set(): reactive even in a store kept from before this list existed (a hot reload)
+    set(state, 'sheepInFlight', value)
   },
 
   wolfGhosts (state, value) {
-    Vue.set(state, 'wolfGhosts', value)
+    set(state, 'wolfGhosts', value)
   },
 
   pointsExpression (state, value) {
@@ -92,22 +92,22 @@ export const mutations = {
   showLayer (state, { layer, props }) {
     const { layers } = state
     if (!layers[layer]) {
-      Vue.set(layers, layer, props)
+      set(layers, layer, props)
     } else {
       // update it reactive
       Object.entries(props).forEach(([key, value]) => {
-        Vue.set(layers[layer], key, value)
+        set(layers[layer], key, value)
       })
       Object.keys(layers[layer]).forEach(key => {
         if (props[key] === undefined) {
-          Vue.delete(layers[layer], key)
+          del(layers[layer], key)
         }
       })
     }
   },
 
   hideLayer (state, { layer }) {
-    Vue.delete(state.layers, layer)
+    del(state.layers, layer)
   },
 
   tilePlacementMouseOver (state, value) {

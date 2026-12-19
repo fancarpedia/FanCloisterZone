@@ -58,6 +58,18 @@ export default {
     installerErrorText: { type: String, default: null },
     startingText: { type: String, default: null }
   },
+  data () {
+    return {
+      isLinux,
+      updating: false, // Linux
+      progress: 0,
+      downloading: false,
+      downloaded: false,
+      downloadedFilePath: null,
+      uid: null,
+      installing: false
+    }
+  },
   computed: {
     ...mapState({
       // Linux: the update offered and how far its download has got (null = not known yet)
@@ -78,18 +90,6 @@ export default {
     },
     startingLabel () {
       return this.startingText || this.$t('index.update.starting')
-    }
-  },
-  data () {
-    return {
-      isLinux,
-      updating: false, // Linux
-      progress: 0,
-      downloading: false,
-      downloaded: false,
-      downloadedFilePath: null,
-      uid: null,
-      installing: false
     }
   },
   mounted () {

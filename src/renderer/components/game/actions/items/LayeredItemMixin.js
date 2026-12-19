@@ -1,4 +1,4 @@
-import Vue from 'vue'
+import { nextTick } from 'vue'
 
 export default {
   watch: {
@@ -32,7 +32,7 @@ export default {
   methods: {
     showLayer () {
       // wait for parallel hide called from other items. hide must be resolved first
-      Vue.nextTick(() => {
+      nextTick(() => {
         this.layers.forEach(([layer, props]) => {
           this.$store.dispatch('board/showLayer', { layer, props })
         })

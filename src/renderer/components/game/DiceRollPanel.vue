@@ -17,7 +17,6 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
 
 import Dice from '@/components/game/tokens/Dice'
 import TokenImage from '@/components/game/TokenImage'
@@ -35,7 +34,7 @@ export default {
   },
 
   props: {
-    expr: { type: Object, required: false }
+    expr: { type: Object, default: null }
   },
 
   computed: {

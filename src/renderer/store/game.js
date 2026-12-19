@@ -9,12 +9,11 @@ import range from 'lodash/range'
 import zip from 'lodash/zip'
 import isNil from 'lodash/isNil'
 import groupBy from 'lodash/groupBy'
-import Vue from 'vue'
+import { set, nextTick, del } from 'vue'
 
 import { SAVED_GAME_COMPATIBILITY } from '@/constants/versions'
 import Location from '@/models/Location'
 import { randomId } from '@/utils/random'
-import { getAppVersion } from '@/utils/version'
 import { isSameFeature, generateSaveContent } from '@/utils/gameUtils'
 import { orderWithNextTile, orderWithoutQueued, orderEndingNow } from '@/utils/draw-order'
 import { verifyScenario, describeActionItem, rejectionText, describePrisoners, describeMeeplePointers } from '@/utils/testing'
@@ -410,7 +409,7 @@ export const mutations = {
 
   options (state, options) {
     Object.entries(options).forEach(([key, value]) => {
-      Vue.set(state.setup.options, key, value)
+      set(state.setup.options, key, value)
     })
   },
 
@@ -423,17 +422,17 @@ export const mutations = {
 
   pendingAiSlot (state, { number, pending, level }) {
     if (pending) {
-      Vue.set(state.pendingAiSlots, number, pending)
-      if (level && state.pendingAiLevels) Vue.set(state.pendingAiLevels, number, level)
+      set(state.pendingAiSlots, number, pending)
+      if (level && state.pendingAiLevels) set(state.pendingAiLevels, number, level)
     } else {
-      Vue.delete(state.pendingAiSlots, number)
-      if (state.pendingAiLevels) Vue.delete(state.pendingAiLevels, number)
+      del(state.pendingAiSlots, number)
+      if (state.pendingAiLevels) del(state.pendingAiLevels, number)
     }
   },
 
   slot (state, slot) {
     const idx = state.slots.findIndex(s => s.number === slot.number)
-    Vue.set(state.slots, idx, slot)
+    set(state.slots, idx, slot)
   },
 
   slots (state, slots) {
@@ -477,7 +476,7 @@ export const mutations = {
 
   updateClock (state, { player, clock, shiftLocal = 0 }) {
     if (player !== null && player !== undefined) {
-      Vue.set(state.clock, player, state.clock[player] + clock - state.lastMessageClock)
+      set(state.clock, player, state.clock[player] + clock - state.lastMessageClock)
       // every player who runs out of time is remembered, in order; the first one is timedOut
       const timer = activeTimer(state.setup)
       if (timer && !(state.timeOuts || []).some(t => t.player === player)) {
@@ -501,7 +500,7 @@ export const mutations = {
       if (key === 'players') {
         state.players = zip(state.players, data.players).map(([a, b]) => ({ ...a, ...b }))
       } else {
-        Vue.set(state, key, value)
+        set(state, key, value)
       }
     })
     if (data.action === undefined) {
@@ -793,7 +792,7 @@ export const actions = {
           if (err) {
             reject(err)
           } else {
-            Vue.nextTick(() => {
+            nextTick(() => {
               dispatch(onlySetup ? 'settings/addRecentSetupSave' : 'settings/addRecentSave', { file: filePath, content }, { root: true })
             })
             resolve(filePath)
@@ -1180,7 +1179,7 @@ export const actions = {
           }
           dispatch('gameSetup/load', sg.setup, { root: true })
           if (containsSetupOnly) { // don't all file with game to recent setup saves
-            Vue.nextTick(() => {
+            nextTick(() => {
               dispatch('settings/addRecentSetupSave', {
                 file: filePath,
                 setup: sg.setup
@@ -1253,7 +1252,7 @@ export const actions = {
         commit('testScenario', sg.test)
         dispatch('game/start', null, { root: true })
       }
-      Vue.nextTick(() => {
+      nextTick(() => {
         //        dispatch('settings/addRecentSave', { file: filePath, setup: sg.setup }, { root: true })
       })
       resolve(sg)

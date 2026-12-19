@@ -36,13 +36,15 @@
 import { mapGetters } from 'vuex'
 
 import { Expansion } from '@/models/expansions'
-import ExpressionItem from '@/components/game/ExpressionItem'
 import TokenImage from '@/components/game/TokenImage'
 
+// kept for the commented-out title/subtitle code below
+// eslint-disable-next-line no-unused-vars
 const TITLE_MAPPING = {
   'meteorite-impact': 'game.feature.meteorite'
 }
 
+// eslint-disable-next-line no-unused-vars
 const SUBTITLE_MAPPING = {
 }
 
@@ -52,7 +54,7 @@ export default {
   },
 
   props: {
-    expr: { type: Object, required: false }
+    expr: { type: Object, default: null }
   },
 
   data () {

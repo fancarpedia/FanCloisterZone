@@ -31,7 +31,7 @@ export default {
 
   props: {
     expansion: { type: Object, required: true },
-    lang: { type: String, required: false },
+    lang: { type: String, default: null },
     title: { type: String, required: true },
     quantity: { type: Number, default: 1 },
     zIndex: { type: Number, default: 1 }

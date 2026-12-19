@@ -90,12 +90,15 @@
       <template v-else-if="item.name === 'shrine-challenge'"><ExpansionSymbol :expansion="Expansion.CULT" :style="{ width: 40, height: 40 }" /></template>
       <template v-else-if="item.name === 'coc'"><ExpansionSymbol :expansion="Expansion.COUNT" :style="{ width: 40, height: 40 }" /></template>
       <template v-else-if="artworkValue && artworkValue.tag === 'svg'">
+        <!-- SVG markup from the installed artwork's own files -->
+        <!-- eslint-disable vue/no-v-html -->
         <svg
           class="artwork-element"
           width="40" height="40"
           :viewBox="artworkValue.viewBox"
           v-html="artworkValue.content"
         />
+        <!-- eslint-enable vue/no-v-html -->
       </template>
       <template v-else>
         <v-icon :title="item.name">fas fa-question</v-icon> {{ item.name }}

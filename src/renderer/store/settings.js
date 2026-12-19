@@ -1,6 +1,6 @@
 import os from 'os'
 import fs from 'fs'
-import Vue from 'vue'
+import { set } from 'vue'
 import isEqual from 'lodash/isEqual'
 import { ipcRenderer } from 'electron'
 
@@ -82,7 +82,7 @@ export const mutations = {
       if (JSON.stringify(state[key]) !== JSON.stringify(settings[key])) {
         changed.push(key)
       }
-      Vue.set(state, key, settings[key])
+      set(state, key, settings[key])
     })
 
     changed.forEach(key => {

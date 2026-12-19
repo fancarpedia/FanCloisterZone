@@ -323,8 +323,6 @@ export default ({ app }, inject) => {
     },
 
     getEngineExecutable () {
-      const { settings } = app.store.state
-      const artifact = this.getEngineArtifact()
       // .js → Node. A packaged app can't assume the user has Node installed, so run the
       // bundled engine with Electron's own Node runtime (process.execPath, behaving as
       // Node via the ELECTRON_RUN_AS_NODE env set in spawn()).

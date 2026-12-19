@@ -39,8 +39,6 @@ describe('TilePlacementConfirmPhaseAction', () => {
 })
 
 describe('the Rotate option in ActionPanel', () => {
-  const tpl = template(panel)
-
   // TEMPORARY, for testing: shown on large screens too — back to `display: none` when reverted
   it('shows rotate-placed on large screens too (temporary, for testing)', () => {
     expect(panel).toMatch(/\.rotate-placed\n {2}display: block/)

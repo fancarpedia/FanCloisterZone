@@ -173,15 +173,6 @@ export default {
     }
   },
 
-  watch: {
-    // unchecking "Enable quantity change" resets the pack to the set defaults
-    quantityChange (val) {
-      if (!val && this.editable) {
-        this.$store.dispatch('gameSetup/setTileOverrides', {})
-      }
-    }
-  },
-
   computed: {
     // window-scoped in editable mode (persisted in the store), local otherwise
     separateExpansions: {
@@ -429,6 +420,15 @@ export default {
         })
       }
       return groups
+    }
+  },
+
+  watch: {
+    // unchecking "Enable quantity change" resets the pack to the set defaults
+    quantityChange (val) {
+      if (!val && this.editable) {
+        this.$store.dispatch('gameSetup/setTileOverrides', {})
+      }
     }
   },
 

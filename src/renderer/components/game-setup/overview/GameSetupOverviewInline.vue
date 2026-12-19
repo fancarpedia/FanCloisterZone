@@ -11,7 +11,7 @@
     </div>
     <div class="overview-grid">
       <OverviewExpansionTile
-        v-for="({ expansion, id, title, quantity, lang }, idx) in releases"
+        v-for="({ expansion, title, quantity }, idx) in releases"
         :key="'r' + expansion.name + idx"
         :expansion="expansion"
         :title="title"

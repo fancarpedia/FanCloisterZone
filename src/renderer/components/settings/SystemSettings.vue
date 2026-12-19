@@ -35,7 +35,6 @@
 import fs from 'fs'
 import path from 'path'
 import { ipcRenderer } from 'electron'
-import { mapState } from 'vuex'
 
 export default {
 

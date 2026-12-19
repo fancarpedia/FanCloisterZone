@@ -111,7 +111,7 @@
 </template>
 
 <script>
-import Vue from 'vue'
+import { nextTick } from 'vue'
 import { mapGetters, mapState } from 'vuex'
 
 import { centerOf, recenterAfterResize } from '@/utils/view-center'
@@ -612,7 +612,7 @@ export default {
         // let resolve first click handler
         // (it should be ignored if mouse is dragging)
         setTimeout(() => {
-          Vue.nextTick(() => {
+          nextTick(() => {
             this.offsetX = Math.round(this.offsetX)
             this.offsetY = Math.round(this.offsetY)
             this.$store.commit('board/dragging', null)

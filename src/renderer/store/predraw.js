@@ -1,4 +1,4 @@
-import Vue from 'vue'
+import { set } from 'vue'
 
 // Pre-draw secret state (client side). The server sends the local player ONLY their own drawn
 // tiles (PRE_DRAW_RESULT, private) and broadcasts opponents' hand sizes (PRE_DRAW_PUBLIC, no id).
@@ -63,7 +63,7 @@ export const mutations = {
     }
   },
   setCount (state, { seat, count }) {
-    Vue.set(state.counts, seat, count)
+    set(state.counts, seat, count)
   },
   addReveal (state, payload) {
     state.revealed = [...state.revealed, payload]
