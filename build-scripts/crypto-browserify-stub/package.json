@@ -1,0 +1,7 @@
+{
+  "name": "crypto-browserify",
+  "version": "0.0.0-stub",
+  "description": "Stand-in for crypto-browserify, which only vite-plugin-node-polyfills (node-stdlib-browser) lists: the web build uses web-build/stubs/crypto.js instead (see index.js)",
+  "main": "index.js",
+  "license": "MIT"
+}
