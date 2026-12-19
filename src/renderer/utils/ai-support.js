@@ -1,9 +1,16 @@
 // Can this game setup be played by AI players?
 //
-// The AI (the engine's LegacyAiPlayer) only knows part of the game. These lists are exactly what
-// the former "Play with AI" mode offered: the tile sets it listed, and every element / variant it
-// hid counts as not supported. Used by the setup screen (the AI badges and the "AI not available"
-// notice) and by the slot page (the "AI player" button shows only for a supported setup).
+// What the AI plays is decided by the ENGINE, not here: its AI is assembled from AiCapabilities, one
+// per game element (engine: src/main/ts/com/jcloisterzone/ai/capability/), each with its own levels
+// (easy always; a missing level falls down: combo plays it at medium, medium at easy). The engine
+// publishes what they claim as a manifest - `jcz-engine --ai-capabilities`, released beside the
+// bundle as ai-capabilities.json - and ./ai-capabilities.json is that file for the pinned engine
+// version (build-scripts/download-game-engine.js refreshes it with the engine; never edit it by
+// hand). An element or rule becomes available to AI players when a capability of the engine
+// claims it, with no change here.
+//
+// Used by the setup screen (the AI badges and the "AI not available" notice) and by the slot page
+// (the "AI player" button shows only for a supported setup).
 
 import semver from 'semver'
 
@@ -11,34 +18,35 @@ import { Expansion } from '@/models/expansions'
 import { GameElement, elementLocaleId, isConfigValueEnabled } from '@/models/elements'
 import { Rule } from '@/models/rules'
 
-// figures and mechanics the AI plays, by GameElement key — an ALLOWLIST: every other element
-// switched on (including any new or add-on element nobody has checked yet) disables AI players
-// unless an AI expansion brings it in itself. Add an element here only once the engine AI
-// (LegacyAiPlayer / LegacyRanking) really handles it.
-const AI_ELEMENT_KEYS = [
-  'SMALL_FOLLOWER', 'BIG_FOLLOWER', 'BUILDER', 'PIG', 'PIG_HERD', 'TRADERS', 'FARMERS', 'CATHEDRAL',
-  'INN', 'SHRINE', 'WELL',
-  // river flow only limits WHERE a tile may go — the AI picks among the placements the engine allows
-  'WATERFALL'
-]
-// …and the expansion elements with no GameElement of their own (only tile features) that the AI
-// plays: the River, Wind Roses, Labyrinth and Darmstadt (churches). NOT the watchtower: a meeple may
-// be placed on it, and the AI has no idea what that is worth
-const AI_ELEMENT_IDS = ['river', 'wind-rose', 'labyrinth', 'church']
+import manifest from './ai-capabilities.json'
 
-// gameplay / scoring variants the AI plays at ANY value — an ALLOWLIST, like the elements: every
-// other rule (including any new one) set away from its default disables AI players. Add a rule
-// here only once the engine AI really handles its non-default value.
-const AI_RULE_KEYS = [
-  'INN_AND_CATHEDRAL_FINAL_SCORING', 'LABYRINTH_VARIANT', 'TINY_CITY_SCORING'
-]
+// the elements the AI plays, by id (setup.elements keys) - an ALLOWLIST: every other element
+// switched on (including any new or add-on element no AiCapability claims yet) disables AI players.
+// Some have no GameElement of their own (only tile features: the river, wind roses, the labyrinth,
+// Darmstadt churches).
+const AI_ELEMENT_IDS = new Set(manifest.elements)
+
+// gameplay / scoring variants the AI plays at ANY value, by id - an ALLOWLIST, like the elements:
+// every other rule (including any new one) set away from its default disables AI players.
+const AI_RULE_IDS = new Set(manifest.rules)
 
 // The AI levels a seat can have, weakest first. 'easy' is the engine's LegacyAiPlayer (the only AI
 // before the levels came), 'medium' its MediumAiPlayer, 'combo' its ComboAiPlayer (the Medium AI's
 // judgement plus a look at the opponent's answer: stronger, and several times slower to move).
 // The level sits on the seat as `aiLevel` beside `ai: true` (an older client or server knows only
 // `ai`, and plays such a seat as before).
-export const AI_LEVELS = ['easy', 'medium', 'combo']
+export const AI_LEVELS = manifest.levels
+
+/**
+ * The AiCapabilities of the engine that play this element (its id), each with the levels it
+ * defines itself: [{ id, levels }]. A level missing there is played at the next lower one.
+ */
+export const aiCapabilitiesOf = item => {
+  const id = typeof item === 'string' ? item : item && item.id
+  return manifest.capabilities
+    .filter(c => c.supported && c.elements.includes(id))
+    .map(c => ({ id: c.id, levels: c.levels }))
+}
 
 /** The AI level of a seat / player (or of a level name): no or an unknown level is 'easy'. */
 export const aiLevelOf = item => {
@@ -46,12 +54,10 @@ export const aiLevelOf = item => {
   return AI_LEVELS.includes(level) ? level : 'easy'
 }
 
-const ids = (registry, keys) => new Set(keys.map(k => registry[k] && registry[k].id).filter(Boolean))
-
 /** Is this element (a GameElement, or its id) one the AI plays? */
 export const isAiElement = item => {
   const id = typeof item === 'string' ? item : item && item.id
-  return !!id && (ids(GameElement, AI_ELEMENT_KEYS).has(id) || AI_ELEMENT_IDS.includes(id))
+  return !!id && AI_ELEMENT_IDS.has(id)
 }
 
 /**
@@ -67,7 +73,7 @@ export const aiAllowedIn = options => {
 /** Does the AI play this rule (a Rule, or its id) at any value? (else only at its default) */
 export const isAiRule = rule => {
   const id = typeof rule === 'string' ? rule : rule && rule.id
-  return !!id && ids(Rule, AI_RULE_KEYS).has(id)
+  return !!id && AI_RULE_IDS.has(id)
 }
 
 // can the player switch this element off in the setup? (an element without a GameElement of its
@@ -148,9 +154,8 @@ export const aiSupport = (setup, tiles) => {
     .filter(([id, value]) => !isAiElement(id) && isConfigValueEnabled(value) && value !== null && value !== undefined)
     .map(([id]) => id)
 
-  const aiRules = ids(Rule, AI_RULE_KEYS)
   const badRules = Rule.all()
-    .filter(r => !aiRules.has(r.id) && rules[r.id] !== undefined && rules[r.id] !== r.default)
+    .filter(r => !AI_RULE_IDS.has(r.id) && rules[r.id] !== undefined && rules[r.id] !== r.default)
     .map(r => r.id)
 
   return {

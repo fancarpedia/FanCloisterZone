@@ -15,9 +15,9 @@ describe('AI stages of an expansion', () => {
   })
 
   it('2 — an enforced element the AI does not play: never AI', () => {
-    expect(aiExpansionLevel(fan({ enforces: ['dragon'] })).level).toBe('none')
-    expect(aiExpansionLevel(core({ enforces: ['corn-circle'] })).level).toBe('none')
-    expect(isAiExpansion(core({ enforces: ['corn-circle'] }))).toBe(false)
+    expect(aiExpansionLevel(fan({ enforces: ['keep-building'] })).level).toBe('none')
+    expect(aiExpansionLevel(core({ enforces: ['pre-draw'] })).level).toBe('none')
+    expect(isAiExpansion(core({ enforces: ['pre-draw'] }))).toBe(false)
   })
 
   it('2 — an implied element the setup cannot switch off counts as enforced', () => {
@@ -28,16 +28,16 @@ describe('AI stages of an expansion', () => {
     expect(aiExpansionLevel(fan({ ai: false, allowedElements: ['inn'] })).level).toBe('none')
   })
 
-  it('3 — only an allowed element the AI does not play: AI unless it is switched on (The City Gates)', () => {
-    expect(aiExpansionLevel(fan({ allowedElements: ['families', 'tunnel', 'inn'] }))).toEqual({ level: 'allowed', elements: ['families', 'tunnel'] })
-    expect(isAiExpansion(fan({ allowedElements: ['tunnel'] }))).toBe(true)
+  it('3 — only an allowed element the AI does not play: AI unless it is switched on (a variant)', () => {
+    expect(aiExpansionLevel(fan({ allowedElements: ['families', 'keep-building', 'inn'] }))).toEqual({ level: 'allowed', elements: ['keep-building'] })
+    expect(isAiExpansion(fan({ allowedElements: ['keep-building'] }))).toBe(true)
   })
 
-  it('4 — an implied element the AI does not play: AI only once it is switched off (Tower)', () => {
-    expect(aiExpansionLevel(core({ implies: ['tower'] }))).toEqual({ level: 'implied', elements: ['tower'] })
+  it('4 — an implied element the AI does not play: AI only once it is switched off (a variant)', () => {
+    expect(aiExpansionLevel(core({ implies: ['keep-building'] }))).toEqual({ level: 'implied', elements: ['keep-building'] })
     // implied beats allowed: the "!" is what the player must act on first
-    expect(aiExpansionLevel(core({ implies: ['tower'], impliesAllowed: ['tunnel'] })).level).toBe('implied')
-    expect(isAiExpansion(core({ implies: ['tower'] }))).toBe(true)
+    expect(aiExpansionLevel(core({ implies: ['keep-building'], impliesAllowed: ['watchtower'] })).level).toBe('implied')
+    expect(isAiExpansion(core({ implies: ['keep-building'] }))).toBe(true)
   })
 })
 

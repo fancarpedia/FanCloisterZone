@@ -20,13 +20,14 @@ describe('what the AI plays', () => {
       'WIND_ROSES', 'DARMSTADT', 'LABYRINTH', 'SPIEL_DOCH', 'WINTER']) {
       expect(isAiExpansion(name)).toBe(true)
     }
-    // enforcing a mechanic the AI does not play: never
-    for (const name of ['CORN_CIRCLES', 'MONASTERIES', 'FLIER']) {
-      expect(isAiExpansion(name)).toBe(false)
+    // the small expansions the AI could not play before it had an AiCapability for every piece
+    for (const name of ['CORN_CIRCLES', 'MONASTERIES', 'FLIER', 'TUNNEL', 'WATCHTOWERS']) {
+      expect(aiExpansionLevel(name).level).toBe('ai')
     }
-    // implying one: playable once it is switched off (stage 4)
-    for (const name of ['TOWER', 'ABBEY_AND_MAYOR', 'PRINCESS_AND_DRAGON', 'HILLS_AND_SHEEP', 'TUNNEL', 'WATCHTOWERS']) {
-      expect(aiExpansionLevel(name).level).toBe('implied')
+    // the engine plays these since their AiCapabilities
+    for (const name of ['TOWER', 'ABBEY_AND_MAYOR', 'KING_AND_ROBBER', 'COUNT', 'PRINCESS_AND_DRAGON',
+      'BRIDGES_CASTLES_AND_BAZAARS', 'HILLS_AND_SHEEP', 'UNDER_THE_BIG_TOP']) {
+      expect(isAiExpansion(name)).toBe(true)
     }
     expect(isAiExpansion(Expansion.BASIC)).toBe(true)
   })
@@ -40,7 +41,17 @@ describe('what the AI plays', () => {
     for (const id of ['small-follower', 'big-follower', 'builder', 'pig', 'traders', 'farmers', 'cathedral', 'inn']) {
       expect(isAiElement(id)).toBe(true)
     }
-    for (const id of ['abbot', 'tower', 'dragon', 'fairy', 'wagon', 'keep-building', 'pre-draw']) {
+    for (const id of ['tower', 'black-tower', 'abbey', 'barn', 'mayor', 'wagon', 'king', 'robber', 'count', 'bridge',
+      'castle', 'bazaar', 'shepherd', 'hill', 'vineyard', 'big-top', 'acrobats', 'ringmaster', 'dragon', 'fairy',
+      'princess', 'portal']) {
+      expect(isAiElement(id)).toBe(true)
+    }
+    // every piece has its AiCapability...
+    for (const id of ['abbot', 'tunnel', 'phantom', 'gold', 'obelisk', 'donkey', 'corn-circle', 'flier']) {
+      expect(isAiElement(id)).toBe(true)
+    }
+    // ...the two variants do not: the cooperative game and the private hand of tiles
+    for (const id of ['keep-building', 'pre-draw']) {
       expect(isAiElement(id)).toBe(false)
     }
   })
@@ -52,18 +63,20 @@ describe('aiSupport(setup)', () => {
     expect(r).toEqual({ ok: true, expansions: [], elements: [], rules: [] })
   })
 
-  it('names a tile set the AI never plays (it enforces a mechanic the AI does not play)', () => {
+  it('a tile set whose mechanic the AI plays since it has its AiCapability (crop circles) is fine', () => {
     const r = aiSupport({ sets: { BASIC: 1, CORN_CIRCLES: 1 }, elements: {}, rules: {} }, tiles)
-    expect(r.ok).toBe(false)
-    expect(r.expansions).toEqual(['CORN_CIRCLES'])
+    expect(r.ok).toBe(true)
+    expect(r.expansions).toEqual([])
   })
 
-  it('stage 4: the Tower with its tower switched on is not AI-playable — switched off it is', () => {
-    const on = aiSupport({ sets: { BASIC: 1, TOWER: 1 }, elements: { tower: 10 }, rules: {} }, tiles)
-    expect(on.ok).toBe(false)
-    expect(on.expansions).toEqual([])
-    expect(on.elements).toEqual(['tower'])
-    expect(aiSupport({ sets: { BASIC: 1, TOWER: 1 }, elements: { tower: 0 }, rules: {} }, tiles).ok).toBe(true)
+  it('The Tunnel is AI-playable with its tunnels switched on, and switched off', () => {
+    expect(aiSupport({ sets: { BASIC: 1, TUNNEL: 1 }, elements: { tunnel: 1 }, rules: {} }, tiles).ok).toBe(true)
+    expect(aiSupport({ sets: { BASIC: 1, TUNNEL: 1 }, elements: { tunnel: 0 }, rules: {} }, tiles).ok).toBe(true)
+  })
+
+  it('the Tower with its towers is AI-playable, with the Black Tower floors too', () => {
+    expect(aiSupport({ sets: { BASIC: 1, TOWER: 1 }, elements: { tower: 10 }, rules: {} }, tiles).ok).toBe(true)
+    expect(aiSupport({ sets: { BASIC: 1, TOWER: 1 }, elements: { tower: 10, 'black-tower': 1 }, rules: {} }, tiles).ok).toBe(true)
   })
 
   it('an allowlist: any element switched on that is not listed disables AI — even an unknown one', () => {
@@ -75,8 +88,8 @@ describe('aiSupport(setup)', () => {
   })
 
   it('names an element switched on that the AI does not play, but not one an AI set brings in', () => {
-    const r = aiSupport({ sets: { BASIC: 1 }, elements: { abbot: 1, dragon: false, wagon: 0 }, rules: {} }, tiles)
-    expect(r.elements).toEqual(['abbot'])
+    const r = aiSupport({ sets: { BASIC: 1 }, elements: { 'keep-building': true, dragon: false, wagon: 0 }, rules: {} }, tiles)
+    expect(r.elements).toEqual(['keep-building'])
     // Cult brings its shrines: fine, it is the expansion the AI plays
     const shrine = Expansion.CULT && [...(Expansion.CULT.implies || []), ...(Expansion.CULT.enforces || [])].find(id => id === 'shrine')
     if (shrine) {
@@ -91,18 +104,18 @@ describe('aiSupport(setup)', () => {
     expect(read('ai-support.js')).not.toContain('NON_AI_RULE')
   })
 
-  it('an element a set only allows (pig herd, wells stay fine, tunnels do not) decides once switched on', () => {
+  it('an element a set only allows (pig herd, wells, tunnels stay fine, a variant does not) decides once switched on', () => {
     expect(aiSupport({ sets: { BASIC: 1, TRADERS_AND_BUILDERS: 1 }, elements: { 'pig-herd': true }, rules: {} }, tiles).ok).toBe(true)
     expect(aiSupport({ sets: { BASIC: 1 }, elements: { well: true }, rules: {} }, tiles).ok).toBe(true)
-    expect(aiSupport({ sets: { BASIC: 1 }, elements: { tunnel: true }, rules: {} }, tiles).elements).toEqual(['tunnel'])
-    expect(aiSupport({ sets: { BASIC: 1 }, elements: { tunnel: false }, rules: {} }, tiles).ok).toBe(true)
+    expect(aiSupport({ sets: { BASIC: 1 }, elements: { tunnel: true }, rules: {} }, tiles).ok).toBe(true)
+    expect(aiSupport({ sets: { BASIC: 1 }, elements: { 'pre-draw': 2 }, rules: {} }, tiles).elements).toEqual(['pre-draw'])
+    expect(aiSupport({ sets: { BASIC: 1 }, elements: { 'pre-draw': 0 }, rules: {} }, tiles).ok).toBe(true)
   })
 
-  it('names a variant changed from its default', () => {
+  it('a variant the AI plays at any value is fine changed from its default (keep monasteries)', () => {
     const rule = Rule.KEEP_MONASTERIES
     const other = rule.default === true ? false : (rule.default === false ? true : 'something-else')
-    const r = aiSupport({ sets: { BASIC: 1 }, elements: {}, rules: { [rule.id]: other } }, tiles)
-    expect(r.rules).toEqual([rule.id])
+    expect(aiSupport({ sets: { BASIC: 1 }, elements: {}, rules: { [rule.id]: other } }, tiles).ok).toBe(true)
     expect(aiSupport({ sets: { BASIC: 1 }, elements: {}, rules: { [rule.id]: rule.default } }, tiles).ok).toBe(true)
   })
 })

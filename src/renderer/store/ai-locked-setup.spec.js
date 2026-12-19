@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest'
 
 import { actions, getters } from '@/store/gameSetup'
 import { Expansion } from '@/models/expansions'
-import { aiExpansionLevel } from '@/utils/ai-support'
+import { Rule } from '@/models/rules'
+import { aiExpansionLevel, isAiRule } from '@/utils/ai-support'
 
 // Changing the setup of an online game that has AI players: only what the AI plays can be chosen —
 // no element / rule it does not play, no tile set it cannot play (Kingdoms), and what a tile set
@@ -32,15 +33,15 @@ describe('aiLocked', () => {
 describe('an element the AI does not play', () => {
   it('cannot be switched on', () => {
     const { c, commits } = ctx(true)
-    actions.setElementConfig.call({ _vm: {} }, c, { id: 'abbot', config: 1 })
+    actions.setElementConfig.call({ _vm: {} }, c, { id: 'keep-building', config: true })
     expect(commits).toEqual([])
   })
 
   it('can still be switched off, and AI elements stay free', () => {
     const { c, commits } = ctx(true)
-    actions.setElementConfig.call({ _vm: {} }, c, { id: 'abbot', config: 0 })
+    actions.setElementConfig.call({ _vm: {} }, c, { id: 'keep-building', config: false })
     actions.setElementConfig.call({ _vm: {} }, c, { id: 'big-follower', config: 1 })
-    expect(commits.map(x => x[1].id)).toContain('abbot')
+    expect(commits.map(x => x[1].id)).toContain('keep-building')
     expect(commits.map(x => x[1].id)).toContain('big-follower')
   })
 
@@ -51,25 +52,29 @@ describe('an element the AI does not play', () => {
   })
 
   it('switched on by a tile set: switched off again', () => {
-    const { c, commits } = ctx(true, { elements: { 'tower': 1, 'big-follower': 1, 'farmers': true } })
+    const { c, commits } = ctx(true, { elements: { 'pre-draw': 2, 'big-follower': 1, 'farmers': true } })
     actions.dropNonAiElements(c)
-    expect(commits).toEqual([['elementConfig', { id: 'tower', config: 0 }]])
+    expect(commits).toEqual([['elementConfig', { id: 'pre-draw', config: 0 }]])
   })
 })
 
-describe('a rule the AI does not play', () => {
-  it('stays at its default', () => {
+describe('a rule in a game with AI players', () => {
+  it('can be changed: the AI plays every variant of the setup at any value', () => {
+    // (a rule the AI did not play would stay at its default — isAiRule in setRuleConfig; since the
+    // AI has an AiCapability for every piece there is no such rule to test it with)
+    for (const rule of Rule.all()) expect(isAiRule(rule), rule.id).toBe(true)
     const { c, commits } = ctx(true)
-    actions.setRuleConfig(c, { id: 'dragon-move', config: 'after-scoring' })
-    expect(commits).toEqual([])
+    actions.setRuleConfig(c, { id: 'festival-return', config: 'follower' })
     actions.setRuleConfig(c, { id: 'tiny-city-scoring', config: true })
-    expect(commits.length).toBe(1)
+    expect(commits.length).toBe(2)
   })
 })
 
 describe('a tile set the AI cannot play', () => {
   it('cannot be added', () => {
+    // since the AI has an AiCapability for every piece, there may be no such set left
     const none = Expansion.all().find(e => aiExpansionLevel(e).level === 'none')
+    if (!none) return
     const { c, commits } = ctx(true)
     actions.setReleaseQuantity.call({ _vm: { $tiles: {} } }, c, { release: none.releases[0], quantity: 1 })
     expect(commits).toEqual([])

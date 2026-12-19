@@ -1,0 +1,1077 @@
+{
+  "engine": "7.4.0-alpha.15",
+  "levels": [
+    "easy",
+    "medium",
+    "combo"
+  ],
+  "elements": [
+    "small-follower",
+    "farmers",
+    "big-follower",
+    "inn",
+    "cathedral",
+    "builder",
+    "pig",
+    "pig-herd",
+    "traders",
+    "shrine",
+    "well",
+    "waterfall",
+    "river",
+    "wind-rose",
+    "labyrinth",
+    "church",
+    "dragon",
+    "tower",
+    "black-tower",
+    "abbey",
+    "barn",
+    "mayor",
+    "wagon",
+    "king",
+    "robber",
+    "count",
+    "bridge",
+    "castle",
+    "bazaar",
+    "shepherd",
+    "hill",
+    "vineyard",
+    "big-top",
+    "acrobats",
+    "ringmaster",
+    "fairy",
+    "princess",
+    "portal",
+    "garden",
+    "abbot",
+    "phantom",
+    "mage",
+    "witch",
+    "gold",
+    "ferry",
+    "tunnel",
+    "festival",
+    "siege",
+    "escape",
+    "families",
+    "robbers-son",
+    "la-porxada",
+    "flowers",
+    "marketplace",
+    "donkey",
+    "windmill",
+    "meteorite",
+    "fishhut",
+    "fishermen",
+    "watchtower",
+    "courier",
+    "corn-circle",
+    "flier",
+    "russian-trap",
+    "gamblersluck",
+    "monastery",
+    "cleric",
+    "serf",
+    "kingdom-palace",
+    "bards-lute",
+    "decinsky-sneznik",
+    "little-buildings",
+    "obelisk",
+    "mini-follower",
+    "curd-cheese",
+    "royal-privileges",
+    "black-fairy"
+  ],
+  "rules": [
+    "tiny-city-scoring",
+    "inn-and-cathedral-final-scoring",
+    "labyrinth-variant",
+    "dragon-move",
+    "barn-placement",
+    "wagon-move",
+    "king-and-robber-scoring",
+    "count-move",
+    "coc-final-scoring",
+    "bazaar-no-auction",
+    "hill-tiebreaker",
+    "vineyards-for-garden",
+    "fairy-placement",
+    "princess-action",
+    "tunnelize-other-expansions",
+    "more-tunnel-tokens",
+    "festival-return",
+    "espace-variant",
+    "robbers-son-action",
+    "meteorite-impact",
+    "gamblers-luck-mayor-table",
+    "keep-monasteries",
+    "serf-variant",
+    "bards-notes-stack",
+    "little-buildings-scoring",
+    "royal-privileges-redeal",
+    "black-fairy-placement"
+  ],
+  "capabilities": [
+    {
+      "id": "core",
+      "always": true,
+      "supported": true,
+      "elements": [
+        "small-follower"
+      ],
+      "rules": [
+        "tiny-city-scoring"
+      ],
+      "levels": [
+        "easy",
+        "medium"
+      ]
+    },
+    {
+      "id": "farmers",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "farmers"
+      ],
+      "rules": [],
+      "levels": [
+        "easy",
+        "medium"
+      ]
+    },
+    {
+      "id": "big-follower",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "big-follower"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "inn",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "inn"
+      ],
+      "rules": [
+        "inn-and-cathedral-final-scoring"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "cathedral",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "cathedral"
+      ],
+      "rules": [
+        "inn-and-cathedral-final-scoring"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "builder",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "builder"
+      ],
+      "rules": [],
+      "levels": [
+        "easy",
+        "medium"
+      ]
+    },
+    {
+      "id": "pig",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "pig"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "pig-herd",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "pig-herd"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "traders",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "traders"
+      ],
+      "rules": [],
+      "levels": [
+        "easy",
+        "medium"
+      ]
+    },
+    {
+      "id": "shrine",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "shrine"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "well",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "well"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "waterfall",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "waterfall"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "river",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "river"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "wind-rose",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "wind-rose"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "labyrinth",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "labyrinth"
+      ],
+      "rules": [
+        "labyrinth-variant"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "church",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "church"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "dragon",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "dragon"
+      ],
+      "rules": [
+        "dragon-move"
+      ],
+      "levels": [
+        "easy",
+        "medium"
+      ]
+    },
+    {
+      "id": "tower",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "tower",
+        "black-tower"
+      ],
+      "rules": [],
+      "levels": [
+        "easy",
+        "medium"
+      ]
+    },
+    {
+      "id": "abbey",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "abbey"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "barn",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "barn"
+      ],
+      "rules": [
+        "barn-placement"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "mayor",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "mayor"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "wagon",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "wagon"
+      ],
+      "rules": [
+        "wagon-move"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "king",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "king"
+      ],
+      "rules": [
+        "king-and-robber-scoring"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "robber",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "robber"
+      ],
+      "rules": [
+        "king-and-robber-scoring"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "count",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "count"
+      ],
+      "rules": [
+        "count-move",
+        "coc-final-scoring"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "bridge",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "bridge"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "castle",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "castle"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "bazaar",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "bazaar"
+      ],
+      "rules": [
+        "bazaar-no-auction"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "shepherd",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "shepherd"
+      ],
+      "rules": [],
+      "levels": [
+        "easy",
+        "medium"
+      ]
+    },
+    {
+      "id": "hill",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "hill"
+      ],
+      "rules": [
+        "hill-tiebreaker"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "vineyard",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "vineyard"
+      ],
+      "rules": [
+        "vineyards-for-garden"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "big-top",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "big-top"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "acrobats",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "acrobats"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "ringmaster",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "ringmaster"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "fairy",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "fairy"
+      ],
+      "rules": [
+        "fairy-placement"
+      ],
+      "levels": [
+        "easy",
+        "combo"
+      ]
+    },
+    {
+      "id": "princess",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "princess"
+      ],
+      "rules": [
+        "princess-action"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "portal",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "portal"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "garden",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "garden"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "abbot",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "abbot"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "phantom",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "phantom"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "mage-witch",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "mage",
+        "witch"
+      ],
+      "rules": [],
+      "levels": [
+        "easy",
+        "combo"
+      ]
+    },
+    {
+      "id": "gold",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "gold"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "ferry",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "ferry"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "tunnel",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "tunnel"
+      ],
+      "rules": [
+        "tunnelize-other-expansions",
+        "more-tunnel-tokens"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "festival",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "festival"
+      ],
+      "rules": [
+        "festival-return"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "siege",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "siege",
+        "escape"
+      ],
+      "rules": [
+        "espace-variant"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "families",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "families"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "robbers-son",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "robbers-son"
+      ],
+      "rules": [
+        "robbers-son-action"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "la-porxada",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "la-porxada"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "flowers",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "flowers"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "marketplace",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "marketplace"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "donkey",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "donkey"
+      ],
+      "rules": [],
+      "levels": [
+        "easy",
+        "combo"
+      ]
+    },
+    {
+      "id": "windmill",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "windmill"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "meteorite",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "meteorite"
+      ],
+      "rules": [
+        "meteorite-impact"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "fishhut",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "fishhut"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "fishermen",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "fishermen"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "watchtower",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "watchtower"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "courier",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "courier"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "corn-circle",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "corn-circle"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "flier",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "flier"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "russian-trap",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "russian-trap"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "gamblersluck",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "gamblersluck"
+      ],
+      "rules": [
+        "gamblers-luck-mayor-table"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "monastery",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "monastery"
+      ],
+      "rules": [
+        "keep-monasteries"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "cleric",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "cleric"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "serf",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "serf"
+      ],
+      "rules": [
+        "serf-variant"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "kingdom-palace",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "kingdom-palace"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "bards-lute",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "bards-lute"
+      ],
+      "rules": [
+        "bards-notes-stack"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "decinsky-sneznik",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "decinsky-sneznik"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "little-buildings",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "little-buildings"
+      ],
+      "rules": [
+        "little-buildings-scoring"
+      ],
+      "levels": [
+        "easy",
+        "combo"
+      ]
+    },
+    {
+      "id": "obelisk",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "obelisk"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "mini-follower",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "mini-follower"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "curd-cheese",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "curd-cheese"
+      ],
+      "rules": [],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "royal-privileges",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "royal-privileges"
+      ],
+      "rules": [
+        "royal-privileges-redeal"
+      ],
+      "levels": [
+        "easy"
+      ]
+    },
+    {
+      "id": "black-fairy",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "black-fairy"
+      ],
+      "rules": [
+        "black-fairy-placement"
+      ],
+      "levels": [
+        "easy",
+        "combo"
+      ]
+    }
+  ]
+}

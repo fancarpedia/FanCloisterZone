@@ -268,8 +268,9 @@ class Addons extends EventsBase {
 
       downloadPromise = new Promise((resolve, reject) => {
         const fileStream = fs.createWriteStream(downloadedPath)
-        // the body is a web stream: as a Node stream, to pipe it into the file
-        const body = Readable.fromWeb(res.body)
+        // the body is Chromium's web stream: read as a Node stream, to pipe it into the file
+        // (Readable.fromWeb takes only Node's own web streams; Readable.from reads any async iterable)
+        const body = Readable.from(res.body, { objectMode: false })
         body.on('data', onChunk)
         body.on('error', reject)
         body.pipe(fileStream)
