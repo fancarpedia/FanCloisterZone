@@ -33,7 +33,8 @@
     "sync-locales": "node ./dev-utils/sync-locales.js",
     "update-locales-download": "node ./dev-utils/update-locales-download.js",
     "build-en-wiki-page": "node ./dev-utils/build-en-wiki-page.js",
-    "git-release": "node ./dev-utils/git-release.js"
+    "git-release": "node ./dev-utils/git-release.js",
+    "check:resolutions": "node ./dev-utils/check-resolutions.js"
   },
   "build": {
     "provider": "github"
@@ -46,14 +47,8 @@
   "resolutions": {
     "@types/node": "^24.9.0",
     "register-scheme": "link:./build-scripts/register-scheme-stub",
-    "discord-rpc/node-fetch": "^2.7.0",
-    "discord-rpc/ws": "^7.5.14",
-    "electron-updater/js-yaml": "^4.3.3",
-    "braces": "^3.0.3",
-    "decode-uri-component": "^0.2.2",
-    "serialize-javascript": "^7.1.5",
-    "external-editor/tmp": "^0.2.7",
-    "cacache/tar": "^7.5.24"
+    "crypto-browserify": "link:./build-scripts/crypto-browserify-stub",
+    "semver@npm:~7.7.3": "7.8.6"
   },
   "devDependencies": {
     "@babel/core": "7.29.21",
@@ -68,6 +63,7 @@
     "@xpda-dev/electron-builder": "^0.2.2",
     "@xpda-dev/electron-launcher": "^0.3.0",
     "@xpda-dev/webpack-step": "^0.2.1",
+    "create-hash": "1.2.0",
     "cross-env": "10.1.0",
     "dotenv": "^18.0.10",
     "electron": "45.8.2",
@@ -78,6 +74,7 @@
     "jsdom": "^31.3.0",
     "jszip": "3.10.1",
     "ohm-js": "^17.5.0",
+    "randombytes": "2.1.0",
     "roboto-fontface": "0.10.0",
     "sass": "~1.109.0",
     "vite": "^7.3.8",

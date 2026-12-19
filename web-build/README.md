@@ -258,8 +258,12 @@ these changes:
    is bundled
 2. Node/Electron modules aliased to `stubs/` (also as `node:` imports), and `utils/asset-url.js`
    replaced by `stubs/asset-url.js`
-3. Node's built-ins the bundled packages still use (`path`, `crypto`, `stream`, `Buffer`, …)
-   polyfilled by `vite-plugin-node-polyfills`, as webpack 4 did by itself
+3. Node's built-ins the bundled packages still use (`path`, `stream`, `Buffer`, …) polyfilled by
+   `vite-plugin-node-polyfills`, as webpack 4 did by itself. Not `crypto`: `stubs/crypto.js` gives
+   only `createHash` and `randomBytes`, from crypto-browserify's own `create-hash` and
+   `randombytes`; crypto-browserify itself is linked to an empty stand-in
+   (`build-scripts/crypto-browserify-stub`, a `resolutions` entry) so its unused signing/cipher
+   packages are not installed
 4. `process.platform` = `'web'`, `process.resourcesPath` = `'/resources'`
 
 Vite runs in its own process (`vite-build.mjs`): node-stdlib-browser, behind the polyfills, resolves

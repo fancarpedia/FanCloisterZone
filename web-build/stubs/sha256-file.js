@@ -3,9 +3,9 @@
 // plugins/addons.js verifies a downloaded .jca SYNCHRONOUSLY:
 //     const checksum = sha256File(zipName)
 //
-// Web Crypto (crypto.subtle) is async, so it cannot be used here. But webpack polyfills Node's
-// `crypto` with crypto-browserify, whose createHash() IS synchronous — and fs.js keeps the bytes of
-// files written this session in memory precisely so this check can read them back without I/O.
+// Web Crypto (crypto.subtle) is async, so it cannot be used here. But `crypto` is stubs/crypto.js
+// in the web build, whose createHash() IS synchronous (create-hash) — and fs.js keeps the bytes
+// of files written this session in memory precisely so this check can read them back without I/O.
 import { createHash } from 'crypto'
 import { _memory, promises } from './fs.js'
 import * as opfs from './storage.js'

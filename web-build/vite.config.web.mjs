@@ -39,7 +39,9 @@ const STUBBED = {
   https: stub('https.js'),
   'node-fetch': stub('node-fetch.js'),
   // the os polyfill has no userInfo(), which settings.js needs
-  os: stub('os.js')
+  os: stub('os.js'),
+  // createHash and randomBytes only (create-hash, randombytes), not all of crypto-browserify
+  crypto: stub('crypto.js')
 }
 
 // Add-on assets are HTTP URLs under dist/vfs instead of file://: utils/asset-url.js -> the stub
@@ -62,11 +64,10 @@ export default defineConfig(env => {
     plugins: [
       webAssetUrl(),
       ...base.plugins.flat(5).filter(p => p && p.name !== 'vite-plugin-electron-renderer'),
-      // crypto (createHash, used synchronously by sha256-file and the engine plugin), stream,
-      // events, util, buffer, process; Buffer / global / process as globals for megajs and
-      // crypto-browserify. The modules stubbed above are left alone.
+      // stream, events, util, buffer, process...; Buffer / global as globals for megajs. The
+      // modules stubbed above (crypto included) are left alone.
       nodePolyfills({
-        include: ['path', 'crypto', 'stream', 'events', 'util', 'buffer', 'process', 'string_decoder', 'assert', 'zlib', 'url', 'querystring', 'punycode', 'constants', 'timers', 'vm'],
+        include: ['path', 'stream', 'events', 'util', 'buffer', 'process', 'string_decoder', 'assert', 'zlib', 'url', 'querystring', 'punycode', 'constants', 'timers', 'vm'],
         globals: { Buffer: true, global: true, process: false },
         protocolImports: true
       })

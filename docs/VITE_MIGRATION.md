@@ -1,8 +1,8 @@
 # Renderer: Nuxt 2 + webpack 4 → Vite (plan, for approval)
 
-Status: **phase 4 done** 2026-12-19: the Electron app (`yarn dev`, `yarn build`, `yarn package`) and
-the web build (`yarn build:web`) use Vite. Nuxt is still installed as the Electron fallback
-(`yarn dev:nuxt`, `yarn build:nuxt`) until phase 5; phases 5–6 not started. Vue 2.7, Vuetify 2.7, Vuex 3, vue-i18n 8 and every
+Status: **phase 5 done** 2026-12-19: Nuxt 2 and webpack 4 are gone. The Electron app (`yarn dev`,
+`yarn build`, `yarn package`) and the web build (`yarn build:web`) are built by Vite, the main
+process by webpack 5. Phase 6 (optional) not started. Vue 2.7, Vuetify 2.7, Vuex 3, vue-i18n 8 and every
 component stay as they are; only what builds, starts and wires the renderer changes.
 
 ## Why
@@ -122,8 +122,49 @@ plugin resolved `~` against the component's folder in dev); CSS `url('~assets/�
   not change), the offline variant and `build:web:site`, the Service Worker (the browser pane used
   for the check refuses to register one).
 
-Kept in step by hand until phase 5: the Vuetify options (`boot/vuetify-options.js` and
-`nuxt.config.js`), the plugin order (`main.js` and `nuxt.config.js`), the Sass silencing list.
+## Phase 5 result: Nuxt and webpack 4 removed
+
+- Packages removed: nuxt, @nuxtjs/i18n, @nuxtjs/style-resources, @nuxtjs/vuetify, webpack 4,
+  webpack-node-externals, vuetify-loader, sass-loader, raw-loader, native-ext-loader, deepmerge;
+  the `@nuxt/loading-screen/defu` resolution. Declared instead (they only came through Nuxt or by
+  chance): vue 2.7.16, vuex 3.6.2, vue-router 3.6.5, vue-i18n 8.28.2, node-fetch 2.7.0, semver,
+  @xmldom/xmldom 0.9.12, jszip 3.10.1. node_modules 891 MB -> 741 MB, 1082 -> 678 top-level folders.
+- Files removed: `src/renderer/nuxt.config.js`, `constants/nuxt-dev-config.spec.js`,
+  `.electron-nuxt/renderer/{NuxtApp,nuxt-process,nuxt.config,do-nothing-loader}.js`,
+  `.electron-nuxt/md4-to-sha256.js`, `web-build/nuxt.config.web.js`; scripts `dev:nuxt`, `build:nuxt`.
+- Tests that read the Nuxt config now read `boot/vuetify-options.js` (`mount-ui.js`, `icons.spec.js`)
+  and `main.js`'s locale glob (`locales.spec.js`: a language is three places now, not four).
+- Two things Nuxt did implicitly:
+  - `@nuxtjs/eslint-config` uses the Vue 2 rules only when Nuxt 2 is installed: `.eslintrc.js` adds
+    `plugin:vue/recommended` and switches off the Vue-3-only rules (computed from eslint-plugin-vue).
+  - With vue now in `dependencies`, dev loaded it with `require()` while Vite bundled Vuetify with
+    its own Vue ("Vuetify is not properly initialized"): vue, vuex, vue-router, vue-i18n are in
+    `BUNDLED_DEPENDENCIES` (build-scripts/vite-renderer-plugins.mjs).
+- Checked: `yarn test` 140 files / 1100 tests, `yarn lint` 0 errors (63 warnings, as before),
+  `yarn dev` both windows without errors, `yarn build:web` in a browser, `yarn package` and the
+  packaged app booting (settings, tiles, engine, server connection).
+- The `$nuxt` runtime API (`this.$nuxt`, global `$nuxt.$t`, `<nuxt />`) stays, given by
+  `boot/nuxt-compat.js`; replacing it is phase 6.
+
+## After phase 5: audit pins and the web crypto (2026-12-19)
+
+- `resolutions` are checked by `yarn run check:resolutions` (dev-utils/check-resolutions.js):
+  for each entry it reads the range the parent asks for in yarn.lock and the parent's newest
+  version on npm, and says REMOVE / NOT NEEDED / UPDATE / NEEDED. Run it after updating packages
+  (`yarn run audit` reminds). Its first run removed 11 of 15 entries: 5 dead since Nuxt left
+  (braces, decode-uri-component, serialize-javascript, external-editor/tmp, cacache/tar) and 6 the
+  parents' own ranges already cover (a lockfile refresh was enough). Left: `@types/node`, the
+  `register-scheme` and `crypto-browserify` stand-ins, and `semver@npm:~7.7.3` -> 7.8.6
+  (electron-updater and app-builder-lib still ask ~7.7.3).
+- The web build's `crypto` is `web-build/stubs/crypto.js`: `createHash` (create-hash 1.2.0) and
+  `randomBytes` (randombytes 2.1.0), the parts of crypto-browserify the app uses. crypto-browserify
+  is linked to `build-scripts/crypto-browserify-stub` (it is only listed by node-stdlib-browser), so
+  elliptic, bn.js, browserify-sign are no longer installed. Web bundle 15.6 -> 15.0 MB.
+- `yarn audit`: 38 -> 31 (left: electron-builder's tar/minimatch/glob, the Vue 2 / Vuetify 2 /
+  vue-i18n 8 ones).
+
+Kept in step by hand until phase 5 (no longer, Nuxt's copies are gone): the Vuetify options,
+the plugin order, the Sass silencing list.
 
 ## Phases (the app keeps working after each one)
 

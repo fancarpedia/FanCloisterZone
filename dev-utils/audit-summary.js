@@ -140,5 +140,8 @@ if (deprecations.length) {
   console.log(`${DIM}${deprecations.length} deprecated package${deprecations.length === 1 ? '' : 's'} not counted` +
     (listDeprecations ? '' : ' (yarn run audit --deprecations lists them)') + RESET)
 }
+// package.json `resolutions` force fixed versions until the parents allow them; after updating
+// packages, see which of them can go
+console.log(`${DIM}After updating packages: yarn run check:resolutions (which package.json resolutions can go)${RESET}`)
 
 process.exit(total ? 1 : 0)
