@@ -275,8 +275,14 @@ $nuxt.$t('index.local.saved-game')
 
 The renderer is built by Vite (`vite.renderer.config.mjs`; the browser build:
 `web-build/vite.config.web.mjs`), the main process by webpack 5 (`.electron-nuxt/index.js`).
-Vite reads modern syntax in packages as it is, so a new package needs no Babel setup. How the
-renderer moved off Nuxt 2: `docs/VITE_MIGRATION.md`.
+There is no Babel: Vite and webpack 5 both read modern syntax in packages as it is, so a new
+package needs no transpiling setup. How the renderer moved off Nuxt 2:
+`docs/VITE_MIGRATION.md`.
+
+Lint: ESLint 10 with a flat config, `eslint.config.mjs` (neostandard, eslint-plugin-vue's Vue 2
+rules, import-x, unicorn). `yarn lint` checks `src`, `yarn lint:fix` fixes what it can. A lint
+comment names a style rule by its `@stylistic/` name, e.g.
+`// eslint-disable-line @stylistic/object-property-newline`.
 
 ### Prepare build
 

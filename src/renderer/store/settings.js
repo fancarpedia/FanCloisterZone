@@ -14,7 +14,7 @@ import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupU
 const RECENT_SAVED_GAME_COUNT = 14
 const RECENT_SETUP_FILE_COUNT = 9
 
-/* eslint quote-props: 0 */
+/* eslint @stylistic/quote-props: 0 */
 // On the web platform default new users to the bundled `jcz/simplified` artwork (renders instantly,
 // no ~32MB download) — consistent across BOTH web variants (normal + offline). Desktop defaults to
 // classic. See also the one-time migration in loaded() for already-visited browsers.

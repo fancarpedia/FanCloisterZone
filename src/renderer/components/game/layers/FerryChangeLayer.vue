@@ -160,7 +160,7 @@ export default {
         return {
           key,
           position: options[0].position,
-          NS, WE, NW, NE, SW, SE // eslint-disable-line object-property-newline
+          NS, WE, NW, NE, SW, SE // eslint-disable-line @stylistic/object-property-newline
         }
       })
     }

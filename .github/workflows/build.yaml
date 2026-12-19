@@ -71,8 +71,14 @@ jobs:
       
       # Yarn 4: the runner's global Yarn 1 hands over to the committed .yarn/releases binary
       # (.yarnrc.yml yarnPath). --immutable fails if yarn.lock is out of date.
+      # YARN_ENABLE_INLINE_BUILDS: the output of the install scripts (preinstall, postinstall: the
+      # engine download, electron-builder install-app-deps, native builds) goes into this log; by
+      # default Yarn writes it to a build.log in the runner's temp folder, which cannot be read
+      # once the job has failed.
       - name: Install dependencies
         run: yarn install --immutable
+        env:
+          YARN_ENABLE_INLINE_BUILDS: 'true'
       
       - name: Build/release Electron app (macOS universal)
         if: runner.os == 'macOS'

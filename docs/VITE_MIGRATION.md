@@ -163,6 +163,39 @@ plugin resolved `~` against the component's folder in dev); CSS `url('~assets/â€
 - `yarn audit`: 38 -> 31 (left: electron-builder's tar/minimatch/glob, the Vue 2 / Vuetify 2 /
   vue-i18n 8 ones).
 
+## After phase 5: ESLint 10 (2026-12-19)
+
+- ESLint 8 + `@nuxtjs/eslint-config` (`.eslintrc.js`) -> ESLint 10 with a flat config,
+  `eslint.config.mjs`: neostandard (standard's successor, style rules from `@stylistic`),
+  eslint-plugin-vue 10 (`flat/vue2-recommended`), eslint-plugin-import-x registered as `import`
+  (eslint-plugin-import does not support ESLint 10; the `import/...` rule names stay),
+  eslint-plugin-unicorn 81 (Nuxt's rules). `@babel/eslint-parser` dropped: ESLint's own parser
+  reads all the code.
+- Same rules as before, checked rule by rule against ESLint 8's resolved config, and the same lint
+  messages on `src` one for one (one `import/no-named-as-default-member` warning less: import-x
+  reads vuex's exports differently). Where neostandard relaxed standard 17 (comma-dangle,
+  no-multi-spaces, n/no-deprecated-api) the standard setting is restored; `indent` keeps `case`
+  unindented, as before. Nuxt's four unicorn rules that were already deprecated no-ops in
+  unicorn 44 stay off.
+- Lint comments naming a style rule need its `@stylistic/` name now (settings.js `quote-props`,
+  FerryChangeLayer.vue `object-property-newline`); ESLint 10 also refuses a rule configured twice
+  by comments in one file (store/game.js).
+- `yarn lint` names the formatter file (`eslint-friendly-formatter/index.js`): ESLint 10 loads
+  formatters as ES modules, which cannot import a folder.
+- Deprecated packages 7 -> 3 (eslint 8, @humanwhocodes/config-array, @humanwhocodes/object-schema,
+  rimraf 3 gone).
+
+## After phase 5: no Babel (2026-12-19)
+
+- The main-process webpack build ran markdown-it, entities, linkify-it, mdurl, uc.micro,
+  punycode.js and electron-log through Babel (preset-env, `proposal-*` plugins) only because
+  webpack 4's parser could not read their syntax. webpack 5 reads it: the rule and
+  `@babel/core`, `@babel/preset-env`, `babel-loader` are gone. (`@babel/parser` / `@babel/types`
+  stay installed: Vue's template compiler uses them.)
+- Checked: `yarn package`; the packaged app boots, electron-log writes its log, and
+  `FCZ_SIMULATE_UPDATE=sample` release notes render through markdown-it in the main process
+  (headings, lists, table, quote, code, links).
+
 Kept in step by hand until phase 5 (no longer, Nuxt's copies are gone): the Vuetify options,
 the plugin order, the Sass silencing list.
 

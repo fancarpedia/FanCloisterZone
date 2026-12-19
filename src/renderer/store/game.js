@@ -776,7 +776,7 @@ export const getters = {
 
 export const actions = {
   async save ({ state, dispatch }, { onlySetup = false } = {}) {
-    return new Promise(async (resolve, reject) => { /* eslint no-async-promise-executor: 0 */
+    return new Promise(async (resolve, reject) => {
       let { filePath } = await ipcRenderer.invoke('dialog.showSaveDialog', {
         title: onlySetup ? $nuxt.$t('file.save-game-setup') : $nuxt.$t('file.save-game'),
         filters: getSavedGameFilters(),
@@ -889,7 +889,7 @@ export const actions = {
   },
 
   async savescenario ({ state, commit, dispatch }) {
-    return new Promise(async (resolve, reject) => { /* eslint no-async-promise-executor: 0 */
+    return new Promise(async (resolve, reject) => {
       let { filePath } = await ipcRenderer.invoke('dialog.showSaveDialog', {
         title: $nuxt.$t('file.save-test-runner-scenario'),
         filters: [{ name: $nuxt.$t('file.test-scenarios'), extensions: ['jcz'] }],
