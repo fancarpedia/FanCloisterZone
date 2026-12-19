@@ -284,6 +284,10 @@ rules, import-x, unicorn). `yarn lint` checks `src`, `yarn lint:fix` fixes what 
 comment names a style rule by its `@stylistic/` name, e.g.
 `// eslint-disable-line @stylistic/object-property-newline`.
 
+Translation keys: `yarn extract` (`dev-utils/check-locale-keys.js`, read-only) lists the keys the
+code uses that `en.json` lacks, the `en.json` keys no code uses any more, and how many `en.json`
+keys each locale has no text for (`yarn extract --all` lists them).
+
 ### Prepare build
 
 #### Load all locales

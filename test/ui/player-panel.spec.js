@@ -6,9 +6,8 @@
 
 import { describe, it, expect, vi } from 'vitest'
 
-import PlayerPanel from '@/components/game/PlayerPanel.vue'
-
 import { createStore, mountUi, settle, takeVueProblems } from './mount-ui.js'
+import PlayerPanel from '@/components/game/PlayerPanel.vue'
 
 vi.mock('electron', () => import('./electron-stub.js'))
 
@@ -96,7 +95,7 @@ describe.each(THEMES)('Player panel, %s theme', (name, dark) => {
     finish(wrapper)
   })
 
-  it.each([['medium', 'Medium AI'], ['combo', 'Combo AI']])('shows the level of a %s AI player', async (aiLevel, label) => {
+  it.each([['medium', 'Medium AI'], ['hard', 'Hard AI']])('shows the level of a %s AI player', async (aiLevel, label) => {
     const player = { ...PLAYERS[1], aiLevel }
     const wrapper = mountUi(PlayerPanel, { dark, store: gameStore(), propsData: { index: 1, player } })
     await settle()

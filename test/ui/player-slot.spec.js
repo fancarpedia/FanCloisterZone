@@ -2,15 +2,14 @@
 //
 // A seat of the slot page (components/game-setup/PlayerSlot.vue) in the light and the dark
 // theme: an empty seat with its Assign / AI player buttons; the AI player button making the seat an
-// Easy AI and opening the menu of the AI levels (Easy AI / Medium AI / Combo AI) on its level badge;
+// Easy AI and opening the menu of the AI levels (Easy AI / Medium AI / Hard AI) on its level badge;
 // that menu changing the level of my AI seat; and AI seats wearing their level - with no Vue
 // warning or error.
 
 import { describe, it, expect, vi } from 'vitest'
 
-import PlayerSlot from '@/components/game-setup/PlayerSlot.vue'
-
 import { createStore, mountUi, serviceStub, settle, takeVueProblems } from './mount-ui.js'
+import PlayerSlot from '@/components/game-setup/PlayerSlot.vue'
 
 vi.mock('electron', () => import('./electron-stub.js'))
 
@@ -81,12 +80,12 @@ describe.each(THEMES)('Player slot, %s theme', (name, dark) => {
     await settle(50)
     expect(wrapper.find('.ai-level-badge.ai-level-changeable').exists()).toBe(true)
     const items = [...document.querySelectorAll('.ai-level-menu .ai-level-item')]
-    expect(items.map(i => i.textContent.trim())).toEqual(['Easy AI', 'Medium AI', 'Combo AI'])
+    expect(items.map(i => i.textContent.trim())).toEqual(['Easy AI', 'Medium AI', 'Hard AI'])
     sent.length = 0
     items[2].click()
     await settle(50)
     expect(sent).toEqual([
-      ['gameSetup/changeSlotToAi', { number: 1, level: 'combo' }],
+      ['gameSetup/changeSlotToAi', { number: 1, level: 'hard' }],
       ['gameSetup/renameSlot', { number: 1, name: 'Adda1' }]
     ])
     finish(wrapper)
@@ -117,12 +116,12 @@ describe.each(THEMES)('Player slot, %s theme', (name, dark) => {
 
   it('another\'s AI seat and a locked one show the level without a menu', async () => {
     for (const propsData of [
-      { number: 0, owner: 'session-2', client: 'client-2', name: 'Adda1', ai: true, aiLevel: 'combo' },
-      { number: 0, owner: 'session-1', client: 'client-1', name: 'Adda1', ai: true, aiLevel: 'combo', readOnly: true }
+      { number: 0, owner: 'session-2', client: 'client-2', name: 'Adda1', ai: true, aiLevel: 'hard' },
+      { number: 0, owner: 'session-1', client: 'client-1', name: 'Adda1', ai: true, aiLevel: 'hard', readOnly: true }
     ]) {
       const wrapper = mountUi(PlayerSlot, { dark, store: slotStore(), mocks: mocks(), propsData })
       await settle()
-      expect(wrapper.find('.ai-level-badge').text()).toBe('Combo AI')
+      expect(wrapper.find('.ai-level-badge').text()).toBe('Hard AI')
       expect(wrapper.find('.ai-level-changeable').exists()).toBe(false)
       finish(wrapper)
     }
@@ -130,7 +129,7 @@ describe.each(THEMES)('Player slot, %s theme', (name, dark) => {
 
   it.each([
     ['medium', 'Medium AI'],
-    ['combo', 'Combo AI'],
+    ['hard', 'Hard AI'],
     ['easy', 'Easy AI'],
     [null, 'Easy AI'] // a seat from a server / client without levels
   ])('my AI seat of level %s wears "%s"', async (aiLevel, label) => {

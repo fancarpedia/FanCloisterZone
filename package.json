@@ -29,7 +29,7 @@
     "postinstall": "electron-builder install-app-deps && yarn run download-game-engine",
     "package": "yarn run build && electron-builder -c builder.config.js",
     "package:alpha": "cross-env FCZ_CHANNEL=alpha yarn run package",
-    "extract": "vue-i18n-extract report --vueFiles './src/{main/modules,renderer}/**/*.?(js|vue)' --languageFiles './src/renderer/locales/*.json'",
+    "extract": "node dev-utils/check-locale-keys.js",
     "sync-locales": "node ./dev-utils/sync-locales.js",
     "update-locales-download": "node ./dev-utils/update-locales-download.js",
     "build-en-wiki-page": "node ./dev-utils/build-en-wiki-page.js",
@@ -83,7 +83,6 @@
     "vite-plugin-node-polyfills": "0.28.0",
     "vitest": "^5.1.2",
     "vue-eslint-parser": "10.5.1",
-    "vue-i18n-extract": "^2.0.7",
     "vue-template-compiler": "2.7.16",
     "vuetify": "2.7.2"
   },
