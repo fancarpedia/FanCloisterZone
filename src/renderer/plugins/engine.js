@@ -1,6 +1,7 @@
 import path from 'path'
 import crypto from 'crypto'
 import { spawn } from 'child_process'
+import net from 'net'
 import debounce from 'lodash/debounce'
 import Vue from 'vue'
 
@@ -352,7 +353,7 @@ export default ({ app }, inject) => {
       if (!remote) return Promise.resolve(null)
       const where = `${remote.host}:${remote.port}`
       return new Promise(resolve => {
-        const socket = require('net').Socket()
+        const socket = net.Socket()
         let done = false
         const finish = error => {
           if (done) return
@@ -371,7 +372,7 @@ export default ({ app }, inject) => {
     spawn ({ loggingEnabled }) {
       const remote = this.isRemote()
       if (remote) {
-        const s = require('net').Socket()
+        const s = net.Socket()
         const engine = new SocketEngine(s, loggingEnabled)
         // Fail fast if the remote engine isn't listening / reachable, instead of hanging forever on
         // buffered writes to a socket that never connects.

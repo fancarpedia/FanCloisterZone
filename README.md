@@ -250,11 +250,8 @@ element
 * Define new language
 `src/renderer/constants/locales.js`
 
-* Add new locale files
+* Add new locale files (every file of the folder is bundled)
 `src/renderer/locales/`
-
-* Define new language for compile
-`src/renferer/nuxt.config.js`
 
 ### Use translated texts in Vue
 
@@ -274,15 +271,12 @@ $nuxt.$t('index.local.saved-game')
 
 `<!-- TRANSLATE -->`
 
-### Add package failed with Webpack 4 or Node 16 (by use babe this.config?.something or this.value ?? failvervalue
+### Build tooling
 
-* Append file to `babelRequiredFiles` in `src/renderer/nuxt.config.js` as example for `megajs`
-
-  ```js
-  const babelRequiredPaths = [
-    path.resolve(require.resolve('megajs'), '..', '..')
-  ]
-  ```
+The renderer is built by Vite (`vite.renderer.config.mjs`; the browser build:
+`web-build/vite.config.web.mjs`), the main process by webpack 5 (`.electron-nuxt/index.js`).
+Vite reads modern syntax in packages as it is, so a new package needs no Babel setup. How the
+renderer moved off Nuxt 2: `docs/VITE_MIGRATION.md`.
 
 ### Prepare build
 

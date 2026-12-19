@@ -73,9 +73,8 @@ if (fs.existsSync(enginePath)) {
 }
 
 // The offline variant skips the Service Worker entirely — build.js injects the registration snippet
-// only when add-ons are downloaded. Ask the built index.html, not the filesystem: `nuxt generate`
-// leaves unknown files in dist/ alone, so a stale sw.js from an earlier non-offline build survives
-// and would misreport the variant.
+// only when add-ons are downloaded. Ask the built index.html, not the filesystem: a stale sw.js
+// from an earlier non-offline build would misreport the variant.
 const offline = !fs.readFileSync(path.join(APP, 'index.html'), 'utf8').includes('serviceWorker')
 
 const info = {

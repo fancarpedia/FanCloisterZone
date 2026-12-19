@@ -1,7 +1,7 @@
 // Mounting helper for the UI smoke tests (test/ui/*.spec.js, jsdom).
 //
 // Components are mounted the way the app runs them: real Vue 2.7, real Vuetify with the app's
-// options (src/renderer/nuxt.config.js `vuetify`), a real Vuex store built from
+// options (src/renderer/boot/vuetify-options.js), a real Vuex store built from
 // src/renderer/store/*.js like Nuxt builds it, and vue-i18n with en.json and the app's plural
 // rules. What needs Electron or the loaded add-ons is stubbed: `electron` (see electron-stub.js,
 // mocked by each spec) and the injected services $theme / $addons / $tiles.
@@ -10,7 +10,6 @@
 // takeVueProblems() is empty after each test, so a Vuetify change that breaks a prop, a slot or
 // a render shows up as a failed test.
 
-import { createRequire } from 'node:module'
 import path from 'node:path'
 
 import Vue from 'vue'
@@ -22,13 +21,11 @@ import { vi } from 'vitest'
 
 import en from '@/locales/en.json'
 import vueI18nOptions from '@/plugins/vuei18n'
+import { vuetifyOptions } from '@/boot/vuetify-options'
 
 // The first mount in a file sets up Vuetify, the store and i18n, which takes seconds while the
 // rest of `yarn test` (or a build) keeps the machine busy: more than vitest's default 5 s
 vi.setConfig({ testTimeout: 20000 })
-
-const require = createRequire(import.meta.url)
-const nuxtConfig = require('../../src/renderer/nuxt.config.js')
 
 Vue.use(Vuex)
 Vue.use(VueI18n)
@@ -133,11 +130,7 @@ export function defaultMocks () {
 // --- mounting -----------------------------------------------------------------------------------
 
 function createVuetify (dark) {
-  const options = nuxtConfig.vuetify || {}
-  return new Vuetify({
-    icons: { iconfont: 'fa' },
-    theme: { ...(options.theme || {}), dark }
-  })
+  return new Vuetify({ ...vuetifyOptions, theme: { ...vuetifyOptions.theme, dark } })
 }
 
 function createI18n () {

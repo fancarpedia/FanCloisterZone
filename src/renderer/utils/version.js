@@ -1,6 +1,6 @@
 // True when running the browser build. The canonical web test — use this everywhere instead of
-// getBuildBadge() === 'web'. process.platform is 'web' in the web bundle (a webpack define in
-// web-build/nuxt.config.web.js, plus window.process.platform at runtime) and the real OS on
+// getBuildBadge() === 'web'. process.platform is 'web' in the web bundle (a define in
+// web-build/vite.config.web.mjs, plus window.process.platform at runtime) and the real OS on
 // desktop, so this is a pure platform check with no injected badge flag.
 export function isWeb () {
   return process.platform === 'web'

@@ -1,8 +1,6 @@
-.nuxt
 dist
 build-dist
 web-build/site
-web-build/.nuxt-web
 build/*
 !build/icons
 node_modules

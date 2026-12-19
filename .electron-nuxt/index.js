@@ -1,10 +1,7 @@
 
-// webpack 4 on Node 17+: MD4 -> SHA-256 (must run before webpack is loaded)
-require('./md4-to-sha256')
-
 const path = require('path')
-// The main process is bundled by @xpda-dev/webpack-step 0.2 with ITS OWN webpack 5 (Nuxt, for the
-// renderer, keeps webpack 4): plugins for the main bundle must come from that same webpack.
+// The main process is bundled by @xpda-dev/webpack-step 0.2 with ITS OWN webpack 5 (the renderer is
+// built by Vite): plugins for the main bundle must come from that same webpack.
 const webpack = require(require.resolve('webpack', { paths: [path.dirname(require.resolve('@xpda-dev/webpack-step'))] }))
 const electron = require('electron')
 
@@ -14,7 +11,8 @@ const { ElectronBuilder } = require('@xpda-dev/electron-builder')
 const { Webpack } = require('@xpda-dev/webpack-step')
 const resourcesPath = require('./resources-path-provider')
 const { DIST_DIR, MAIN_PROCESS_DIR, SERVER_HOST, SERVER_PORT } = require('./config')
-const NuxtApp = require('./renderer/NuxtApp')
+// The renderer: Vite (vite.renderer.config.mjs, docs/VITE_MIGRATION.md)
+const ViteApp = require('./renderer/ViteApp')
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -109,12 +107,12 @@ const webpackMain = new Webpack({
   launcher // need to restart launcher after compilation
 })
 
-const nuxt = new NuxtApp(new Logger('Nuxt', 'green'))
+const renderer = new ViteApp(new Logger('Vite', 'green'))
 
 const pipe = new Pipeline({
   title: 'Electron-nuxt',
   isDevelopment: isDev,
-  steps: [webpackMain, nuxt],
+  steps: [webpackMain, renderer],
   launcher,
   builder
 })

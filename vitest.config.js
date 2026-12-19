@@ -1,6 +1,8 @@
 const path = require('path')
 const { defineConfig } = require('vitest/config')
 const vue2 = require('@vitejs/plugin-vue2')
+// the Vite renderer build's transforms (docs/VITE_MIGRATION.md): require.context as there
+const { requireContext } = require('./build-scripts/vite-renderer-plugins.mjs')
 
 // UI smoke tests (test/ui) mount real .vue components with real Vuetify in jsdom. In the app,
 // webpack turns `require('~/assets/x.svg')` into the asset's URL; Vite has no `require` in source
@@ -8,11 +10,11 @@ const vue2 = require('@vitejs/plugin-vue2')
 const ASSET_REQUIRE = /\brequire\(\s*(['"`])([~@]\/[^'"`]*?\.(?:svg|png|jpe?g|gif|webp|wav|mp3|ogg))\1\s*\)/g
 
 // A compiled .vue imports its <style> blocks as `X.vue?vue&type=style&index=0&lang.sass`. The
-// app's styles need the Nuxt sass setup (styleResources mixins, sass 1.32, too old for Vite's
-// sass support) and jsdom does no layout anyway: the tests leave the styles out.
+// app's styles need the shared.sass mixins in scope (vite.renderer.config.mjs) and jsdom does no
+// layout anyway: the tests leave the styles out.
 const STYLE_IMPORT = /^\s*import\s+["'][^"']*[?&]type=style[^"']*["'];?\s*$/gm
 
-// .ohm grammars (plugins/ohm) are imported as their text, as raw-loader does in the webpack build
+// .ohm grammars (plugins/ohm) are imported as their text, as in the app build
 function rawOhm () {
   return {
     name: 'fcz-raw-ohm',
@@ -41,10 +43,10 @@ function assetRequireStub () {
 
 const RENDERER = path.join(__dirname, 'src', 'renderer')
 
-// Mirrors the '@' / '~' -> src/renderer aliases used by the Nuxt/webpack build (.electron-nuxt/config.js),
+// Mirrors the '@' / '~' -> src/renderer aliases of the app build (vite.renderer.config.mjs),
 // so store/component modules can be imported in tests exactly as they are in the app.
 module.exports = defineConfig({
-  plugins: [vue2(), rawOhm(), assetRequireStub()],
+  plugins: [vue2(), rawOhm(), assetRequireStub(), requireContext({ renderer: RENDERER })],
   resolve: {
     // the components import each other without the extension (`@/components/settings/AddonBox`)
     extensions: ['.mjs', '.js', '.json', '.vue'],

@@ -1,11 +1,10 @@
-// Adding a language means touching FOUR places, and missing one fails quietly:
+// Adding a language means touching THREE places, and missing one fails quietly:
 //
-//   src/renderer/locales/<code>.json          the strings
-//   src/renderer/nuxt.config.js   i18n.locales   or the file is never bundled
+//   src/renderer/locales/<code>.json          the strings (main.js bundles every file of the folder)
 //   src/renderer/constants/locales.js            or the picker never offers it
 //   src/renderer/plugins/vuei18n.js getPluralCode or plural strings render raw pipes
 //
-// Ukrainian was added with three of the four and simply did not load, which is what this guards.
+// Ukrainian was once added without one of them and simply did not load, which is what this guards.
 import fs from 'fs'
 import path from 'path'
 import { describe, it, expect } from 'vitest'
@@ -20,7 +19,6 @@ const localeFiles = uniq(
     .filter(f => /^[a-z]{2}(-[A-Za-z]+)?\.json$/.test(f))
     .map(f => f.replace(/\.json$/, ''))
 )
-const nuxtLocales = uniq(matchAll(read('nuxt.config.js'), /code: '([a-z-]+)'/g))
 const pickerLocales = uniq(matchAll(read('constants', 'locales.js'), /id: '([a-z-]+)'/g))
 const pluralLocales = uniq(matchAll(read('plugins', 'vuei18n.js'), /case '([a-z-]+)':/g))
 
@@ -30,8 +28,8 @@ describe('locale registration', () => {
     expect(localeFiles).toContain('en')
   })
 
-  it('bundles every locale file in nuxt.config i18n.locales', () => {
-    expect(nuxtLocales).toEqual(localeFiles)
+  it('bundles every locale file: main.js loads the whole folder', () => {
+    expect(read('main.js')).toContain("import.meta.glob('./locales/*.json'")
   })
 
   it('offers every locale file in the language picker', () => {
@@ -40,13 +38,6 @@ describe('locale registration', () => {
 
   it('has a pluralization rule for every locale file', () => {
     expect(pluralLocales).toEqual(localeFiles)
-  })
-
-  it('points each nuxt locale at a file that exists', () => {
-    const cfg = read('nuxt.config.js')
-    for (const file of matchAll(cfg, /file: '([a-z-]+\.json)'/g)) {
-      expect(fs.existsSync(path.join(RENDERER, 'locales', file)), file).toBe(true)
-    }
   })
 
   it('gives every picker entry a flag that exists in flags.svg', () => {

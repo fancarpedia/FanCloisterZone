@@ -13,6 +13,8 @@
 // The worker script is built separately: node web-build/build-engine-worker.js
 
 // Minimal EventEmitter — the engine plugin only uses on() / emit().
+import ENGINE_VERSION from '../engine-version.json'
+
 class Emitter {
   constructor () { this._h = {} }
   on (ev, cb) { (this._h[ev] || (this._h[ev] = [])).push(cb); return this }
@@ -98,11 +100,8 @@ export const spawn = () => new WorkerProcess()
 
 // The app probes the engine version at startup with `execFile(exe, [...args, '--version'])` and
 // parses stdout. There is no process to run, so answer from the version captured at build time.
-let VERSION = 'jcloisterzone-engine-ts (web)'
-try {
-  // eslint-disable-next-line
-  VERSION = require('../engine-version.json').version || VERSION
-} catch (e) { /* keep default */ }
+// engine-version.json is written by `build-engine-worker.js --version-only` before the app build
+const VERSION = ENGINE_VERSION.version || 'jcloisterzone-engine-ts (web)'
 
 export const execFile = (_exe, _args, _opts, cb) => {
   const done = typeof _opts === 'function' ? _opts : cb

@@ -10,8 +10,6 @@
 // addons.js works unchanged — including its progress reporting, which is what drives the
 // "Downloading classic artwork" bar on first visit.
 // The ESM browser build (the UMD one attaches to a global and exports nothing to a bundler).
-// webpack 4 needs `.mjs` in resolve.extensions plus a `type: 'javascript/auto'` rule — see
-// nuxt.config.web.js.
 import { File as MegaFile } from 'megajs/dist/main.browser-es.mjs'
 
 // Forwards megajs' real download stream to whatever addons.js attached — its `on('data')` handler

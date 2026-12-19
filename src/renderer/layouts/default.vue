@@ -77,7 +77,7 @@
 import os from 'os'
 import fs from 'fs'
 import { extname } from 'path'
-import { webFrame, shell, ipcRenderer, ipcMain, dialog } from 'electron'
+import { webFrame, shell, ipcRenderer } from 'electron'
 import { mapState, mapGetters } from 'vuex'
 import debounce from 'lodash/debounce'
 

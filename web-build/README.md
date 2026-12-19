@@ -1,6 +1,6 @@
 # FanCloisterZone — browser build (experimental)
 
-Builds the **existing** Vue 2 / Nuxt 2 / Vuetify renderer as a plain static web app
+Builds the **existing** Vue 2 / Vuetify renderer (built by Vite) as a plain static web app
 (html + js + css), with **no changes to `src/`**. Everything here is build config and stubs.
 
 This is a **feasibility build, not a product.** Read the limitations before judging it.
@@ -75,7 +75,7 @@ web-build/site/
 
 Edit the page itself in `web-build/landing/` — it is plain HTML with inlined CSS, no build step and
 no external requests (fonts, analytics and the logo are all local or system). It lives outside
-`dist/` because `nuxt generate` owns that folder.
+`dist/` because the app build owns (and empties) that folder.
 
 The version numbers are **not** in the markup: the page fetches `build-info.json` at load, so a
 redeploy refreshes them with no edit. Anything missing falls back to an em dash (that is also what
@@ -101,11 +101,11 @@ loader also now sets `xlink:href` alongside `href` on sprite `<image>`s, for pre
 That's it — `dist/` is a plain static site. Nothing else is needed; the Electron build is untouched
 and keeps working via `yarn build`.
 
-`build:web` runs three steps, in order (the last two must come after Nuxt, which wipes `dist/`):
+`build:web` runs three steps, in order (the last two must come after the app build, which empties `dist/`):
 
 | step | output |
 | --- | --- |
-| `nuxt generate` (via `nuxt.config.web.js`) | `dist/_nuxt/**`, `index.html` — the app, built for `target: 'web'` |
+| Vite (`vite.config.web.mjs`, run by `vite-build.mjs`) | `dist/_nuxt/**`, `index.html`, `200.html` — the app, built for a browser |
 | `build-engine-worker.js` | `dist/jcz-engine.worker.js` — the TS engine + all 47 tile XMLs, ~1 MB |
 | `build-vfs.js` | `dist/vfs/**` — tile definitions + the built-in `jcz` addon, ~0.19 MB |
 
@@ -163,15 +163,10 @@ If a device is already stuck on an old worker, clear its site data once (Chrome 
 ⋮ → Settings → Site settings → Data stored → *your site* → Delete) — or DevTools → Application →
 Service Workers → Unregister.
 
-> **How the relative paths are achieved** (this fought back — don't undo it lightly). Nuxt's
-> `client.js` overwrites webpack's publicPath on boot:
-> `if ($config._app) __webpack_public_path__ = urlJoin(cdnURL, assetsPath)`. With no CDN that is
-> `urlJoin(null, './_nuxt/')` === `"/./_nuxt/"` → **absolute**. So Nuxt's own relative-publicPath
-> support only works behind a CDN, and **no value of `build.publicPath` escapes it**
-> (`ufo.isRelative('_nuxt/')` is false; `'./_nuxt/'` hits the urlJoin bug). Hence two pieces:
-> `config.output.publicPath = '_nuxt/'` (relative at build time), and `build.js` strips `_app` from
-> the injected `window.__NUXT__` config so Nuxt's reset never fires. Safe: `_app` is used for nothing
-> else on the client, `router.js` falls back to `routerOptions.base`, and `server.js` is SSR-only.
+> **Relative paths:** `base: './'` in the Vite config makes every URL in `index.html` and every
+> asset/chunk URL relative, so the same build works at the domain root and in `site/app/`.
+> `build.js` refuses a build with an absolute `/_nuxt/` URL. The assets folder keeps Nuxt's old
+> name `_nuxt/` so existing server configs (cache rules, `.nojekyll`) need no change.
 > Relies on the **hash router** — with history mode the document URL changes and relative paths break.
 
 ## What works
@@ -256,11 +251,19 @@ Of the 88 IPC channels the renderer uses, ~55 are that kind of chrome and never 
 
 ## How it works
 
-`nuxt.config.web.js` mirrors `.electron-nuxt/renderer/nuxt.config.js` with three changes:
+`vite.config.web.mjs` takes the Electron renderer config (`../vite.renderer.config.mjs`) with
+these changes:
 
-1. `target: 'web'` instead of `'electron-renderer'`
-2. **no `webpack-node-externals`** — a browser cannot `require()` at runtime, so everything must bundle
-3. Node/Electron modules aliased to `stubs/`
+1. **no `vite-plugin-electron-renderer`**: a browser cannot `require()` at runtime, so everything
+   is bundled
+2. Node/Electron modules aliased to `stubs/` (also as `node:` imports), and `utils/asset-url.js`
+   replaced by `stubs/asset-url.js`
+3. Node's built-ins the bundled packages still use (`path`, `crypto`, `stream`, `Buffer`, …)
+   polyfilled by `vite-plugin-node-polyfills`, as webpack 4 did by itself
+4. `process.platform` = `'web'`, `process.resourcesPath` = `'/resources'`
+
+Vite runs in its own process (`vite-build.mjs`): node-stdlib-browser, behind the polyfills, resolves
+its files with a global `require` when there is one.
 
 Gotchas worth knowing, each of which cost a debugging cycle:
 
@@ -270,14 +273,15 @@ Gotchas worth knowing, each of which cost a debugging cycle:
 - **`window.process.argv`** must be shimmed before the bundles run: `plugins/engine.js` and
   `plugins/addons.js` parse Electron's `additionalArguments` (`--app-path`, `--user-data`,
   `--window-role`).
-- **`os.userInfo()`** is missing from webpack's `os` polyfill; `store/settings.js` uses it for the
+- **`os.userInfo()`** is missing from the `os` polyfill; `store/settings.js` uses it for the
   default nickname.
-- The renderer's own `build.extend` sets `externals = { fsevents: "require('fsevents')" }`, which is
-  fatal in a browser — the web overrides must run *after* it.
-- Nuxt **silently fails to mount** when a plugin throws. `build.js` injects an error trap; inspect
+- Bare `process` in bundled packages is the page's `window.process` shim (it carries the app's
+  `argv`), not a polyfill: it needs what those packages read (`readable-stream`: `version`,
+  `nextTick`; others `browser`), or crypto-browserify dies at load with `reading 'slice'`.
+- The app **fails to mount** without a visible error when a plugin throws. `build.js` injects an error trap; inspect
   boot failures with `window.__ERRORS__`, and see what IPC the app touched with `window.__IPC__`.
-- `config.node = {...}` **replaces** webpack's defaults — `Buffer`/`global`/`process` must be listed
-  explicitly or megajs and crypto-browserify break (megajs hangs mid-download with no error at all).
+- `Buffer` and `global` must be globals (the polyfill plugin's `globals`) or megajs and
+  crypto-browserify break (megajs hangs mid-download with no error at all).
 - **Don't debug this in a headless/background tab.** `requestAnimationFrame` never fires there, so
   Vue's `<transition>` freezes at frame one: the route changes, `.page-leave` sticks, and the page
   never swaps. It looks exactly like a broken router, but it is not — it renders fine in a real

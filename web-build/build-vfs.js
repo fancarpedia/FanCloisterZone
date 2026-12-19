@@ -55,7 +55,7 @@ fs.rmSync(DIST_VFS, { recursive: true, force: true })
 fs.mkdirSync(DIST_VFS, { recursive: true })
 
 // The virtual roots must match what the app actually asks for:
-//   nuxt.config.web.js defines process.resourcesPath = '/resources'
+//   vite.config.web.mjs defines process.resourcesPath = '/resources'
 //   build.js shims window.process.argv with --user-data=/userdata
 console.log('built-in expansions:')
 copyTree(SRC_EXPANSIONS, '/resources/expansions')

@@ -5,11 +5,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createRequire } from 'node:module'
 
 import { describe, it, expect } from 'vitest'
 
-const require = createRequire(import.meta.url)
+import { vuetifyOptions } from '../../src/renderer/boot/vuetify-options.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const RENDERER = path.join(ROOT, 'src', 'renderer')
@@ -69,9 +68,10 @@ describe('Font Awesome setup', () => {
   })
 
   it('no Font Awesome from the CDN: only the bundled, pinned copy; Vuetify icons stay on FA', () => {
-    const config = require(path.join(RENDERER, 'nuxt.config.js'))
-    expect(config.vuetify.defaultAssets.icons).toBe(false)
-    expect(config.vuetify.icons.iconfont).toBe('fa')
+    expect(vuetifyOptions.icons.iconfont).toBe('fa')
+    const html = fs.readFileSync(path.join(RENDERER, 'index.html'), 'utf8')
+    expect(html).not.toMatch(/<link[^>]+(cdn|fontawesome)/i)
+    expect(fs.readFileSync(path.join(RENDERER, 'plugins', 'icons.js'), 'utf8')).toContain('@fortawesome/fontawesome-free')
   })
 })
 

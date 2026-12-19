@@ -39,9 +39,8 @@
 </template>
 
 <script>
+import { ipcRenderer } from 'electron'
 import { mapState } from 'vuex'
-
-const { ipcRenderer } = require('electron')
 
 const isLinux = process.platform === 'linux'
 

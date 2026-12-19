@@ -10,12 +10,11 @@ process.env.BROWSERSLIST_IGNORE_OLD_DATA = '1'
 const fs = require('fs')
 const path = require('path')
 const crypto = require('crypto')
-// webpack 4 on Node 17+: MD4 -> SHA-256 (must run before nuxt / webpack are loaded)
-require('../.electron-nuxt/md4-to-sha256')
-const { Nuxt, Builder, Generator } = require('nuxt')
-
-const config = require('./nuxt.config.web.js')
+// The app itself is built by Vite with vite.config.web.mjs (docs/VITE_MIGRATION.md, phase 4)
+const VITE_CONFIG = path.join(__dirname, 'vite.config.web.mjs')
 const DIST = path.join(__dirname, 'dist')
+// the content-hashed app bundles (Vite's assetsDir, kept at Nuxt's old folder name)
+const ASSETS_DIR = '_nuxt'
 
 // When the build started, printed with its end as the very last lines (success or failure).
 const STARTED_AT = new Date()
@@ -82,7 +81,7 @@ const VFS_VER = hashTree(path.join(__dirname, '..', 'src', 'extraResources'))
 // (--app-path / --user-data / --window-role) off process.argv, which a browser does not have.
 //
 // The error trap collects boot failures on window.__ERRORS__ so they can be inspected from the
-// console (Nuxt otherwise swallows plugin errors and just fails to mount, silently).
+// console (a plugin error otherwise just leaves the app unmounted, silently).
 // Offline variant: WEB_BUILD_BUNDLED_ONLY=1 ships ONLY the bundled `jcz/simplified` artwork and
 // never downloads anything. No addon lives in /vfs/userdata/**, so the Service Worker (whose only
 // job is serving those) is not registered — its whole IndexedDB/first-visit-reload machinery is
@@ -119,7 +118,7 @@ const SHIM = '<script>' +
   // differs, offers a reload — otherwise active users keep running the old bundle after a redeploy.
   'window.__FCZ_BUILD_ID__=__FCZ_BUILD_ID_VALUE__;' +
   // The "Web" build badge is derived from process.platform === 'web' (utils/version.js isWeb),
-  // set via window.process.platform below + the webpack define in nuxt.config.web.js — no flag here.
+  // set via window.process.platform below + the define in vite.config.web.mjs — no flag here.
   // (No __FCZ_BUNDLED_ARTWORK_ONLY__ flag: web now defaults to bundled simplified and never downloads
   // add-ons regardless of variant — see utils/version.js isWeb() usage in addons.js / settings.js.)
   //
@@ -138,7 +137,11 @@ const SHIM = '<script>' +
     // --single-window: a browser has one document, so games run in-place instead of in an OS window
     'argv:["--app-path=/","--user-data=/userdata","--app-version=" + window.__APP_VERSION__,"--window-role=main","--single-window"],' +
     'env:{NODE_ENV:"production"},cwd:function(){return "/"},execPath:"",platform:"web",' +
-    'resourcesPath:"/resources",on:function(){},versions:{}' +
+    'resourcesPath:"/resources",on:function(){},versions:{},' +
+    // what bundled Node packages read off `process` (webpack used to give each module its own
+    // process polyfill; Vite leaves bare `process` to this object): readable-stream needs
+    // version / nextTick, others check browser
+    'browser:true,version:"",nextTick:function(f){var a=Array.prototype.slice.call(arguments,1);queueMicrotask(function(){f.apply(null,a)})}' +
   '};' +
   // Suppress the browser's native right-click context menu. The desktop (Electron) app has none, and
   // the game uses right-click for actions (rotate tile / cycle action). Only preventDefault — the
@@ -146,7 +149,7 @@ const SHIM = '<script>' +
   'document.addEventListener("contextmenu",function(e){e.preventDefault();});' +
   SW_SNIPPET +
   'window.__ERRORS__=[];' +
-  // On-screen error overlay. Nuxt swallows Vue render errors and mobile browsers have no visible
+  // On-screen error overlay. Vue render errors end up in the console and mobile browsers have no visible
   // console, so a crash shows as a blank white screen with no clue. This surfaces the captured
   // error as a dismissible red banner — turning "white screen" into a reportable message.
   'window.__showErr=function(msg){try{' +
@@ -170,7 +173,7 @@ const SHIM = '<script>' +
   // Watchdog: if the app is BLANK and new errors were captured, surface them. Fires only on an
   // actual blank screen, so it never bothers a working app; catches "was fine, then white-screened".
   'window.__errShown=0;setInterval(function(){try{' +
-    'var nx=document.getElementById("__nuxt");' +
+    'var nx=document.getElementById("app");' +
     'if((!nx||nx.innerText.trim().length<10)&&window.__ERRORS__.length>window.__errShown){' +
       'window.__showErr(window.__ERRORS__.slice(window.__errShown).map(function(x){return x.msg}).join("\\n"));' +
       'window.__errShown=window.__ERRORS__.length;}' +
@@ -216,10 +219,6 @@ const SHIM = '<script>' +
   '</script>'
 
 ;(async () => {
-  const nuxt = new Nuxt(config)
-  await nuxt.ready()
-  const generator = new Generator(nuxt, new Builder(nuxt))
-
   try {
     // FATAL. These steps produce the engine the app runs games with; without them the app boots
     // into a shell that cannot play. This used to warn and carry on, so the build still signed
@@ -235,18 +234,22 @@ const SHIM = '<script>' +
       }
     }
 
-    // The engine VERSION must be resolved before `generate`: the child_process stub does
-    // `require('../engine-version.json')` and webpack bakes the value into the app bundle, so
-    // writing it after generate (as the worker build below does) would ship the version from the
-    // previous build. This also surfaces a stale engine dist/ before the long Nuxt build.
+    // The engine VERSION must be resolved before the app build: the child_process stub imports
+    // '../engine-version.json' and Vite bakes the value into the app bundle, so writing it after
+    // the build (as the worker build below does) would ship the version from the previous build.
+    // This also surfaces a stale engine dist/ before the long app build.
     sub('build-engine-worker.js', ['--version-only'],
       'engine version could not be resolved (reason above), so the app would report the wrong\n' +
       '    engine version and the worker build would fail too. Nothing has been built.\n' +
       '    Build the engine first:  npm run build   (in JCloisterZoneEngine)')
 
-    await generator.generate({ build: true, init: true })
+    // Vite in its own process: node-stdlib-browser (the browser polyfills) resolves its files
+    // with a global `require` when one exists, which would point them at the wrong folder
+    sub('vite-build.mjs', [VITE_CONFIG], 'the app build failed (errors above).')
+    // the SPA fallback page some static hosts serve for unknown paths
+    fs.copyFileSync(path.join(DIST, 'index.html'), path.join(DIST, '200.html'))
 
-    // The worker bundle must be produced AFTER `generate`, which wipes dist/.
+    // The worker bundle must be produced AFTER the app build, which wipes dist/.
     // Build the TS engine Web Worker FIRST (before the HTML is finalized) so we can content-hash it
     // and give it a versioned filename — otherwise its fixed name (jcz-engine.worker.js) is cached
     // and a rebuilt engine is never picked up. Then rewrite the loader URL into the SHIM below.
@@ -273,10 +276,10 @@ const SHIM = '<script>' +
     // Content id for THIS build: the (content-hashed) app bundle filenames + the versioned assets +
     // engine worker + service worker. Changes iff any shipped code/asset changes, so identical
     // rebuilds don't nag; a real redeploy flips it and open sessions are offered a reload.
-    const nuxtDir = path.join(DIST, '_nuxt')
-    const nuxtList = fs.existsSync(nuxtDir) ? fs.readdirSync(nuxtDir).sort().join(',') : ''
+    const assetsDir = path.join(DIST, ASSETS_DIR)
+    const assetList = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir).sort().join(',') : ''
     const BUILD_ID = crypto.createHash('sha256')
-      .update(nuxtList).update(VFS_VER).update(engineWorkerUrl).update(SW_HASH)
+      .update(assetList).update(VFS_VER).update(engineWorkerUrl).update(SW_HASH)
       .digest('hex').slice(0, 12)
 
     for (const f of ['index.html', '200.html']) {
@@ -291,26 +294,17 @@ const SHIM = '<script>' +
       html = html.replace('__FCZ_ENGINE_WORKER_URL__', JSON.stringify(engineWorkerUrl))
       html = html.replace('__FCZ_BUILD_ID_VALUE__', JSON.stringify(BUILD_ID))
 
-      // Nuxt's web generator doesn't emit a viewport meta here; without it mobile browsers render at
+      // index.html has no viewport meta (the Electron build needs none); without it mobile browsers render at
       // a ~980px desktop width and zoom out. Add the standard responsive tag (idempotent).
       if (!html.includes('name="viewport"')) {
         html = html.replace('<head>', '<head><meta name="viewport" content="width=device-width, initial-scale=1" />')
       }
 
-      // Belt-and-braces: any absolute /_nuxt/ left in the markup becomes relative.
-      html = html.replace(/(src|href)="\/_nuxt\//g, '$1="./_nuxt/')
-
-      // THE important one. Nuxt's client.js does, at runtime:
-      //     if ($config._app) __webpack_public_path__ = urlJoin(cdnURL, assetsPath)
-      // and with no CDN that is urlJoin(null, './_nuxt/') === "/./_nuxt/" — i.e. ABSOLUTE. So Nuxt
-      // silently overwrites webpack's relative publicPath on boot, and every font / SVG / lazy
-      // chunk 404s unless the app is served from the domain root. No value of build.publicPath can
-      // escape it (ufo.isRelative('_nuxt/') is false, and './_nuxt/' hits the urlJoin bug).
-      //
-      // Dropping `_app` from the injected runtime config skips that reset, so webpack keeps the
-      // relative "_nuxt/" set via config.output.publicPath. Safe: client.js uses _app for nothing
-      // else, router.js falls back to routerOptions.base, and server.js is SSR-only (ssr: false).
-      html = html.replace(/_app:\{[^{}]*\},?/, '')
+      // Every URL must stay relative (base './' in the config) so the build works in a
+      // subdirectory (site/app/) as well as at the domain root: refuse an absolute one.
+      if (/(src|href)="\/_nuxt\//.test(html)) {
+        throw new BuildStepError(f + ' has an absolute /' + ASSETS_DIR + '/ URL: the app would only work at the domain root.')
+      }
 
       fs.writeFileSync(p, html)
     }

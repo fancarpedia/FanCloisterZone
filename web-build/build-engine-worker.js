@@ -3,7 +3,7 @@
 //   node web-build/build-engine-worker.js [path-to-JCloisterZoneEngine] [--version-only]
 //
 // --version-only resolves and validates the engine version and writes engine-version.json,
-// without bundling. build.js needs this BEFORE `nuxt generate`, because the child_process stub
+// without bundling. build.js needs this BEFORE the app build, because the child_process stub
 // does `require('../engine-version.json')` and webpack bakes that value into the app bundle —
 // run only after generate, the app would report the version from the PREVIOUS build.
 //
