@@ -58,6 +58,7 @@ import { mapState } from 'vuex'
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import { BASE_SIZE } from '@/constants/ui'
 import { preferredRotation } from '@/utils/tile-placement-rotation'
+import { bus } from '@/utils/event-bus'
 
 export default {
   mixins: [LayerMixin],
@@ -142,14 +143,14 @@ export default {
     getDefaultRotation (rotations, bridges) {
       const r = preferredRotation(this.rotation, rotations, bridges)
       if (r !== this.rotation) {
-        this.$root.$emit('tile-placement.rotation', r)
+        bus.emit('tile-placement.rotation', r)
       }
       return r
     },
 
     getForcedRotation (rotations) {
       if (!rotations.includes(this.rotation)) {
-        this.$root.$emit('tile-placement.rotation', rotations[0])
+        bus.emit('tile-placement.rotation', rotations[0])
       }
       return this.rotation
     },
@@ -163,7 +164,7 @@ export default {
       const hovered = this.mouseOver && this.mouseOver[0] === position
       const rotation = hovered ? this.getForcedRotation(rotations) : this.getDefaultRotation(rotations, bridges)
       if (rotations.includes(rotation)) {
-        this.$root.$emit('tile-placement.select', { position, rotation })
+        bus.emit('tile-placement.select', { position, rotation })
       }
     }
   }

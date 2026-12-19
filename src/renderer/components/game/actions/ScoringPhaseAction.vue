@@ -8,6 +8,7 @@
 
 <script>
 import LayeredItemMixin from '@/components/game/actions/items/LayeredItemMixin.js'
+import { bus } from '@/utils/event-bus'
 
 // Shown while ScoringPhase waits for SCORE_FIRST: two or more completed features sit beside one
 // castle, the castle takes the points of whichever is scored first, and the turn player decides.
@@ -44,11 +45,11 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('feature.select', this.onSelect)
+    bus.on('feature.select', this.onSelect)
   },
 
   beforeDestroy () {
-    this.$root.$off('feature.select', this.onSelect)
+    bus.off('feature.select', this.onSelect)
   },
 
   methods: {

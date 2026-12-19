@@ -143,8 +143,8 @@ plugin resolved `~` against the component's folder in dev); CSS `url('~assets/â€
 - Checked: `yarn test` 140 files / 1100 tests, `yarn lint` 0 errors (63 warnings, as before),
   `yarn dev` both windows without errors, `yarn build:web` in a browser, `yarn package` and the
   packaged app booting (settings, tiles, engine, server connection).
-- The `$nuxt` runtime API (`this.$nuxt`, global `$nuxt.$t`, `<nuxt />`) stays, given by
-  `boot/nuxt-compat.js`; replacing it is phase 6.
+- The `$nuxt` runtime API (`this.$nuxt`, global `$nuxt.$t`, `<nuxt />`) stayed, given by
+  `boot/nuxt-compat.js`; it is gone since the Vue 3 prep below.
 
 ## After phase 5: audit pins and the web crypto (2026-12-19)
 
@@ -198,6 +198,26 @@ plugin resolved `~` against the component's folder in dev); CSS `url('~assets/â€
 
 Kept in step by hand until phase 5 (no longer, Nuxt's copies are gone): the Vuetify options,
 the plugin order, the Sass silencing list.
+
+## After phase 5: Vue 3 prep on Vue 2.7 (2026-12-19)
+
+Small steps that need no Vue 3 yet but would have to be done for it; each one ships on its own.
+
+- **portal-vue removed:** registered by `plugins/portal-vue.js` since the original client, never
+  used (no `<portal>` anywhere), and no longer even loaded since `main.js` lists the plugins.
+  Vue 3 has `<Teleport>` built in.
+- **`::v-deep` -> `:deep()`:** 70 selectors in 25 components. A bare `::v-deep` block became one
+  `:deep(â€¦)` per rule (`:deep()` takes one selector). The compiled CSS was compared before and
+  after: the same selectors (only the hashed names of two scoped keyframes and a space differ).
+- **`this.$root.$emit / $on / $off` -> `bus`:** Vue 3 has no events on instances. 109 calls in 47
+  files now use `utils/event-bus.js` (mitt, the emitter Vue's migration guide suggests); every
+  event carries at most one value. `test/ui/event-bus.spec.js` mounts the global chat on it.
+- **`$nuxt` and `boot/nuxt-compat.js` gone:**
+  - components: `$nuxt.$t` -> `$t`, `this.$nuxt` -> `this`;
+  - the store, plugins and utils: `appRoot()` from `utils/app-root.js` (set by `main.js`);
+  - `<nuxt />` -> `<router-view />`; the layout's `head()` dropped (`updateTitle()` already sets
+    `document.title`, and no Nuxt head overwrites it any more);
+  - the plugin context and `inject()` moved to `boot/plugin-context.js`.
 
 ## Phases (the app keeps working after each one)
 

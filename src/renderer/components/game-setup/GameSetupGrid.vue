@@ -98,7 +98,7 @@ export default {
   +theme using ($theme)
     background: map-get($theme, 'board-bg')
 
-  ::v-deep .tile-pack-size
+  :deep(.tile-pack-size)
     .v-icon, .size
       font-size: 36px !important
 
@@ -137,7 +137,7 @@ header
   // (assets/icons/back.svg's path) filled with the tab's text colour, so it is grey / highlighted
   // exactly like the other tab icons, in the light and the dark theme. Not a CSS mask: the desktop
   // app did not load the mask image and painted a plain square.
-  ::v-deep .tile-back-icon
+  :deep(.tile-back-icon)
     width: 16px
     height: 16px
     margin-right: 8px
@@ -145,23 +145,23 @@ header
 
   // the active tab's underline drawn on the tab itself: Vuetify's sliding bar is measured once and
   // came out too short when the active tab's name appears only once it is active (narrow windows)
-  ::v-deep .v-tabs-slider-wrapper
+  :deep(.v-tabs-slider-wrapper)
     display: none
 
-  ::v-deep .v-tab--active
+  :deep(.v-tab--active)
     box-shadow: inset 0 -2px 0 currentColor
 
   // Vuetify keeps an empty 52px "previous" arrow box at the left once the tabs overflow (the
   // arrow itself disabled) — a blank strip covering the first tab. Never show these boxes.
-  ::v-deep .v-slide-group__prev, ::v-deep .v-slide-group__next
+  :deep(.v-slide-group__prev), :deep(.v-slide-group__next)
     display: none !important
 
   // narrow: the tabs show only their icons (game-setup.vue wraps each name in .tab-label)
   @media (max-width: 1100px)
-    ::v-deep .tab-label
+    :deep(.tab-label)
       display: none
 
-    ::v-deep .v-tab
+    :deep(.v-tab)
       min-width: 0
       padding: 0 14px
 
@@ -193,7 +193,7 @@ header
 
   // Compact, so a 4-digit count + the AI icon + "Continue" + x still fit the ~372px aside column
   // (with the setup-wide 36px count and large buttons the x was pushed off the screen).
-  ::v-deep .tile-pack-size
+  :deep(.tile-pack-size)
     flex: 0 0 auto
 
     .v-icon, .size
@@ -212,26 +212,26 @@ header
     // the items' own outer spacing would make the gaps uneven: the setup message is an empty box
     // when it has nothing to say (still a flex item, so an extra gap), the Next button wrapper
     // pads its right side, the message text has a right margin
-    ::v-deep .header-message:empty
+    :deep(.header-message:empty)
       display: none
 
-    ::v-deep .header-message .warning-text, ::v-deep .header-message .info-text
+    :deep(.header-message .warning-text), :deep(.header-message .info-text)
       margin-right: 0
 
-    ::v-deep .header-game-button
+    :deep(.header-game-button)
       padding-right: 0
 
-    ::v-deep .v-btn
+    :deep(.v-btn)
       margin-left: 0
 
     // regular-size buttons here (HeaderGameButton / HeaderLeaveGameButton ask for large ones)
-    ::v-deep .v-btn.v-size--large
+    :deep(.v-btn.v-size--large)
       height: 36px
       font-size: 0.875rem
       padding: 0 10px
 
     // the Leave (x) button: just the icon, so a narrow square
-    ::v-deep .header-leavegame-button .v-btn
+    :deep(.header-leavegame-button .v-btn)
       min-width: 40px
       padding: 0
 
@@ -303,7 +303,7 @@ aside
       top: var(--game-setup-header-height)
       justify-content: center
 
-      ::v-deep .v-tabs-bar__content
+      :deep(.v-tabs-bar__content)
         justify-content: center
 
     .tiles-header
@@ -313,7 +313,7 @@ aside
 
 @media (max-height: 768px)
   .game-setup-grid
-    ::v-deep .tile-pack-size
+    :deep(.tile-pack-size)
       .v-icon, .size
         font-size: 28px !important
 </style>

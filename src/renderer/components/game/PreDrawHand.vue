@@ -75,6 +75,7 @@
 import { mapState } from 'vuex'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage.vue'
 import { isKingdomPalace, kingdomPalaceTileId } from '@/utils/kingdom-palace'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: { StandaloneTileImage },
@@ -247,8 +248,8 @@ export default {
   },
 
   created () {
-    this.$root.$on('tile-placement.current', this.onPlacingTile)
-    this.$root.$on('tile-placement.gone', this.onPlacingGone)
+    bus.on('tile-placement.current', this.onPlacingTile)
+    bus.on('tile-placement.gone', this.onPlacingGone)
   },
 
   mounted () {
@@ -268,8 +269,8 @@ export default {
   },
 
   beforeDestroy () {
-    this.$root.$off('tile-placement.current', this.onPlacingTile)
-    this.$root.$off('tile-placement.gone', this.onPlacingGone)
+    bus.off('tile-placement.current', this.onPlacingTile)
+    bus.off('tile-placement.gone', this.onPlacingGone)
     this.$store.commit('predraw/setHandRect', null)
     window.removeEventListener('resize', this.clampPosition)
     document.removeEventListener('mousemove', this.onDrag)
@@ -292,7 +293,7 @@ export default {
 
     // a supply tile was clicked: the action panel (TilePhaseAction) makes it the tile placed
     chooseSupplyTile (tileId) {
-      this.$root.$emit('tile-from-supply.choose', tileId)
+      bus.emit('tile-from-supply.choose', tileId)
     },
 
     // how the tile being placed is turned in the action panel (0 for any other tile)
@@ -311,7 +312,7 @@ export default {
 
     // turn the picked tile: its TilePlacementItem (in the action panel) rotates on 'rclick'
     rotateSelected () {
-      this.$root.$emit('rclick')
+      bus.emit('rclick')
     },
 
     onTileClick (index, tileId) {

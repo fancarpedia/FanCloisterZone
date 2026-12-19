@@ -142,6 +142,7 @@ import TowerSelectLayer from '@/components/game/layers/TowerSelectLayer'
 import TunnelSelectLayer from '@/components/game/layers/TunnelSelectLayer'
 import WagonPhaseLayer from '@/components/game/layers/WagonPhaseLayer'
 import { BASE_SIZE } from '@/constants/ui'
+import { bus } from '@/utils/event-bus'
 
 const ACTION_PANEL_HEIGHT = 160
 const KEY_PRESSED_OFFSET = 30
@@ -318,8 +319,8 @@ export default {
     document.addEventListener('pointerup', this.onPointerUp)
     document.addEventListener('pointercancel', this.onPointerUp) // touch interrupted (call, gesture)
     document.addEventListener('mouseleave', this.stopDragging)
-    this.$root.$on('request-zoom', this.onRequestZoom)
-    this.$root.$on('request-rotate', this.onRequestRotate)
+    bus.on('request-zoom', this.onRequestZoom)
+    bus.on('request-rotate', this.onRequestRotate)
 
     // Size the re-centring compares against. Not reactive - nothing renders from it.
     const svgRect = this.$refs.svg ? this.$refs.svg.getBoundingClientRect() : null
@@ -364,8 +365,8 @@ export default {
     document.removeEventListener('pointerup', this.onPointerUp)
     document.removeEventListener('pointercancel', this.onPointerUp)
     document.removeEventListener('mouseleave', this.stopDragging)
-    this.$root.$off('request-zoom', this.onRequestZoom)
-    this.$root.$off('request-rotate', this.onRequestRotate)
+    bus.off('request-zoom', this.onRequestZoom)
+    bus.off('request-rotate', this.onRequestRotate)
   },
 
   methods: {
@@ -437,7 +438,7 @@ export default {
         }
       }
       if (ev.key === 'Tab' && !this.$store.state.gameDialog) {
-        this.$root.$emit('rclick', ev)
+        bus.emit('rclick', ev)
       }
       // probably causes issue - https://github.com/farin/JCloisterZone/issues/383
       // don't use z for it
@@ -622,7 +623,7 @@ export default {
     },
 
     onRightClick (ev) {
-      this.$root.$emit('rclick', ev)
+      bus.emit('rclick', ev)
     },
 
     adjustAfterMove () {

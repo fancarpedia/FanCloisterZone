@@ -1,3 +1,5 @@
+import { bus } from '@/utils/event-bus'
+
 // Makes chat launcher bullets ("red" game chat, "blue" global chat) draggable along the
 // bottom line of the window. Only the horizontal position changes; it is persisted per
 // bullet key in settings.chatBulletOffsets, so a bullet keeps its place across the
@@ -57,7 +59,7 @@ export default {
     this._bulletLayoutChanged = () => this.$nextTick(this.refreshBulletAvoid)
     window.addEventListener('resize', this._bulletAvoidResize)
     window.addEventListener('orientationchange', this._bulletAvoidResize)
-    this.$root.$on('chat-layout-changed', this._bulletLayoutChanged)
+    bus.on('chat-layout-changed', this._bulletLayoutChanged)
     this.$nextTick(this.refreshBulletAvoid)
   },
 
@@ -65,7 +67,7 @@ export default {
     if (this._bulletAvoidResize) {
       window.removeEventListener('resize', this._bulletAvoidResize)
       window.removeEventListener('orientationchange', this._bulletAvoidResize)
-      this.$root.$off('chat-layout-changed', this._bulletLayoutChanged)
+      bus.off('chat-layout-changed', this._bulletLayoutChanged)
     }
   },
 
@@ -119,7 +121,7 @@ export default {
 
     // tell every chat (bullets and boxes) to re-check — after a chat opened or closed
     announceChatLayout () {
-      this.$root.$emit('chat-layout-changed')
+      bus.emit('chat-layout-changed')
     },
 
     // inline style for an open chat box that steps aside ({} = its own place)

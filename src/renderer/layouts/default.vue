@@ -10,7 +10,7 @@
       </v-alert>
     </div>
 
-    <nuxt />
+    <router-view />
     <v-dialog
       v-model="showAbout"
       max-width="600"
@@ -93,6 +93,7 @@ import { markAutoDark } from '@/utils/auto-dark'
 import { STATUS_CONNECTED, homeRoute } from '@/store/networking'
 import { tournamentMode } from '@/store/index'
 import { leaveTimedGameTexts, resignDialogTexts } from '@/store/game'
+import { bus } from '@/utils/event-bus'
 
 const ZOOM_SENSITIVITY = 1.4
 
@@ -106,19 +107,11 @@ export default {
 
   data () {
     return {
-      windowTitle: '',
       showAbout: false,
       addonsUpdated: false,
       savedScenarioDialog: false,
       savedScenarioPath: null
     }
-  },
-
-  // The window title through Nuxt's own head handling: nuxt.config's head.title is applied on every
-  // route change, AFTER the route watcher ran — a title set straight on document.title was
-  // overwritten that way (the Test Runner / Theme Inspector showed the plain default).
-  head () {
-    return this.windowTitle ? { title: this.windowTitle } : {}
   },
 
   computed: {
@@ -402,10 +395,10 @@ export default {
     })
     // the online lobby (pages/online.vue) creates / joins online games
     ipcRenderer.on('menu.create-online-game', () => {
-      this.$root.$emit('online.create-game')
+      bus.emit('online.create-game')
     })
     ipcRenderer.on('menu.join-game', () => {
-      this.$root.$emit('online.join-game')
+      bus.emit('online.join-game')
     })
     ipcRenderer.on('menu.leave-game', () => {
       this.leaveGame()
@@ -432,13 +425,13 @@ export default {
       this.$store.dispatch('game/undo')
     })
     ipcRenderer.on('menu.zoom-in', () => {
-      this.$root.$emit('request-zoom', ZOOM_SENSITIVITY)
+      bus.emit('request-zoom', ZOOM_SENSITIVITY)
     })
     ipcRenderer.on('menu.zoom-out', () => {
-      this.$root.$emit('request-zoom', -ZOOM_SENSITIVITY)
+      bus.emit('request-zoom', -ZOOM_SENSITIVITY)
     })
     ipcRenderer.on('menu.rotate', () => {
-      this.$root.$emit('request-rotate', 90)
+      bus.emit('request-rotate', 90)
     })
     ipcRenderer.on('menu.game-tiles', () => {
       if (this.tournament) return // Tournament mode: no tile list
@@ -956,7 +949,6 @@ export default {
       const base = this.onlineConnected ? (product + ' Edition @ ' + server) /* + this.$store.state.onlineHostName */ : product + ' Edition' /* Fan Edition */
 
       const title = `${this.pageTitle()}${this.gameTitle()}${base}`
-      this.windowTitle = title
       document.title = title
     },
 
@@ -1023,11 +1015,11 @@ export default {
 
     onKeyDown (ev) {
       if (ev.key === '+') { // bind both + and numpad +
-        this.$root.$emit('request-zoom', ZOOM_SENSITIVITY)
+        bus.emit('request-zoom', ZOOM_SENSITIVITY)
         return
       }
       if (ev.key === '-') {
-        this.$root.$emit('request-zoom', -ZOOM_SENSITIVITY)
+        bus.emit('request-zoom', -ZOOM_SENSITIVITY)
         return
       }
       if (ev.key === 'Escape') {

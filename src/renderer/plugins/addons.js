@@ -17,6 +17,7 @@ import semver from 'semver'
 import { getAppVersion, isWeb } from '@/utils/version'
 import { assetFileUrl } from '@/utils/asset-url'
 import { EventsBase } from '@/utils/events'
+import { appRoot } from '@/utils/app-root'
 
 // `fetch` here is the renderer's own (Chromium's). It downloads from hosts that send no CORS header
 // (GitHub release assets): that works because the app's windows have `webSecurity: false`
@@ -183,17 +184,17 @@ class Addons extends EventsBase {
   async installDownloadable (addonKey, version) {
     const downloadable = await this.getDownloadable()
     if (!downloadable) {
-      throw new Error($nuxt.$t('settings.add-ons.add-ons-definition-not-available'))
+      throw new Error(appRoot().$t('settings.add-ons.add-ons-definition-not-available'))
     }
 
     const addonDefinition = downloadable.find(a => a.key === addonKey)
     if (!addonDefinition) {
-      throw new Error($nuxt.$t('settings.add-ons.download-definition-not-found'))
+      throw new Error(appRoot().$t('settings.add-ons.download-definition-not-found'))
     }
 
     const versionDefinition = addonDefinition.versions.find(v => v.version === version)
     if (!versionDefinition) {
-      throw new Error($nuxt.$t('settings.add-ons.missing-available-version'))
+      throw new Error(appRoot().$t('settings.add-ons.missing-available-version'))
     }
 
     // a name of its own per download: two downloads of one add-on (another window, a manual install
@@ -366,7 +367,7 @@ class Addons extends EventsBase {
 
       const listing = await fs.promises.readdir(tmpFolder)
       if (listing.length !== 1) {
-        throw new Error($nuxt.$t('settings.add-ons.invalid-add-on-multiple-folders-in-root'))
+        throw new Error(appRoot().$t('settings.add-ons.invalid-add-on-multiple-folders-in-root'))
       }
       id = listing[0]
 
@@ -382,7 +383,7 @@ class Addons extends EventsBase {
       destPath = path.join(addonsFolder, id)
       try {
         await fs.promises.access(destPath)
-        throw new Error($nuxt.$t('settings.add-ons.add-on-already-installed', { id }))
+        throw new Error(appRoot().$t('settings.add-ons.add-on-already-installed', { id }))
       } catch (err) {
         if (err.code !== 'ENOENT') throw err
         // directory does not exist yet — safe to proceed

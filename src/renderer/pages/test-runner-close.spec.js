@@ -38,7 +38,7 @@ describe('test runner name filter', () => {
 
   it('has a search field bound to nameFilter', () => {
     expect(src).toContain('v-model="nameFilter"')
-    expect(src).toContain("$nuxt.$t('dev.filter-tests-by-name')")
+    expect(src).toContain("$t('dev.filter-tests-by-name')")
   })
 
   it('shows everything without a filter', () => {

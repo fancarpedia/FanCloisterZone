@@ -10,6 +10,7 @@ import { mapGetters } from 'vuex'
 
 import Meeple from '@/components/game/Meeple'
 import LayeredItemMixin from '@/components/game/actions/items/LayeredItemMixin.js'
+import { bus } from '@/utils/event-bus'
 
 const FEATURE_QUARTERS = {
   City: 'QUARTER_CASTLE',
@@ -58,11 +59,11 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('feature.select', this.onSelect)
+    bus.on('feature.select', this.onSelect)
   },
 
   beforeDestroy () {
-    this.$root.$off('feature.select', this.onSelect)
+    bus.off('feature.select', this.onSelect)
   },
 
   methods: {

@@ -34,14 +34,14 @@ describe('removing the mage or witch on the board', () => {
   it('the action puts up the NeutralFigureSelectLayer with the offered figures and listens for a click', () => {
     expect(src).toContain('mixins: [LayeredItemMixin]')
     expect(src).toContain("return [['NeutralFigureSelectLayer', {")
-    expect(src).toContain("this.$root.$on('neutral-figure.select', this.select)")
-    expect(src).toContain("this.$root.$off('neutral-figure.select', this.select)")
+    expect(src).toContain("bus.on('neutral-figure.select', this.select)")
+    expect(src).toContain("bus.off('neutral-figure.select', this.select)")
   })
 
   it('MeepleLayer circles each offered figure in the player colour and emits the click', () => {
     expect(layer).toContain('neutralSelect: state => state.board.layers.NeutralFigureSelectLayer,')
     expect(layer).toContain('v-if="neutralSelectable(n.type)"')
-    expect(layer).toContain("this.$root.$emit('neutral-figure.select', figureId)")
+    expect(layer).toContain("bus.emit('neutral-figure.select', figureId)")
     expect(layer).toContain('@click="ev => neutralSelect.local && onNeutralSelect(ev, neutralSelectable(n.type))"')
   })
 })

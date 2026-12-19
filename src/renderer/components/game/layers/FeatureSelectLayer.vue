@@ -42,6 +42,7 @@ import LayerMixin from '@/components/game/layers/LayerMixin'
 import FeatureClip from '@/components/game/layers/FeatureClip.vue'
 import CocDistrictLabels from '@/components/game/layers/CocDistrictLabels.vue'
 import { wholeFeaturePlaces } from '@/utils/whole-feature'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -186,7 +187,7 @@ export default {
             }
           })
         } else {
-          this.$root.$emit('feature.select', option)
+          bus.emit('feature.select', option)
         }
       }
     }

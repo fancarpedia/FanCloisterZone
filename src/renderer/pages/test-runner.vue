@@ -3,30 +3,30 @@
     <v-container class="test-runner-container">
       <div class="test-runner-header">
         <div class="test-runner-header-topbar">
-          <h1>{{ $nuxt.$t('dev.test-runner') }} <span class="timer">{{ timerDisplay }}</span></h1>
+          <h1>{{ $t('dev.test-runner') }} <span class="timer">{{ timerDisplay }}</span></h1>
 
           <div class="middle">
             <v-btn color="primary" @click="toggleRunAll">
-              {{ isRunningAll ? $nuxt.$t('button.stop-running') : $nuxt.$t('button.run-all') }}
+              {{ isRunningAll ? $t('button.stop-running') : $t('button.run-all') }}
             </v-btn>
 
             <v-btn color="secondary" @click="toggleFinished">
-              {{ !hideFinished ? $nuxt.$t('button.hide-finished') : $nuxt.$t('button.show-all') }}
+              {{ !hideFinished ? $t('button.hide-finished') : $t('button.show-all') }}
             </v-btn>
 
             <v-btn color="secondary" @click="resetFailed">
-              {{ $nuxt.$t('button.reset-failed') }}
+              {{ $t('button.reset-failed') }}
             </v-btn>
 
             <v-btn color="secondary" @click="resetAll">
-              {{ $nuxt.$t('button.reset-all') }}
+              {{ $t('button.reset-all') }}
             </v-btn>
 
             <!-- hidden until the tests folder has been read once (the first read shows the big
                  spinner instead) -->
             <v-btn v-if="testsRead" color="secondary" :loading="loadingTests" @click="reloadTests">
               <v-icon left small>fa-sync-alt</v-icon>
-              {{ $nuxt.$t('dev.reload-tests') }}
+              {{ $t('dev.reload-tests') }}
             </v-btn>
           </div>
 
@@ -55,7 +55,7 @@
         <div class="name-filter">
           <v-text-field
             v-model="nameFilter"
-            :label="$nuxt.$t('dev.filter-tests-by-name')"
+            :label="$t('dev.filter-tests-by-name')"
             prepend-inner-icon="fa-search"
             clearable
             dense
@@ -68,7 +68,7 @@
             :items="elementItems"
             :search-input.sync="elementSearch"
             :filter="elementMatches"
-            :label="$nuxt.$t('dev.filter-tests-by-elements')"
+            :label="$t('dev.filter-tests-by-elements')"
             class="element-filter"
             prepend-inner-icon="fa-puzzle-piece"
             multiple
@@ -91,9 +91,9 @@
         <template #default>
           <thead>
             <tr>
-              <th class="text-left">{{ $nuxt.$t('dev.test') }}</th>
-              <th class="text-left">{{ $nuxt.$t('dev.result') }}</th>
-              <th class="text-left">{{ $nuxt.$t('dev.actions') }}</th>
+              <th class="text-left">{{ $t('dev.test') }}</th>
+              <th class="text-left">{{ $t('dev.result') }}</th>
+              <th class="text-left">{{ $t('dev.actions') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -108,18 +108,18 @@
                   <!-- a fixture in a "disagrees" folder holds the rule's expected values, which the
                      engine does not produce yet: it is expected to fail (Run all skips it) -->
                   <div v-if="test.knownDisagreement" class="disagreement-note">
-                    ⚠️ {{ $nuxt.$t('dev.known-disagreement') }}
+                    ⚠️ {{ $t('dev.known-disagreement') }}
                   </div>
                   <div v-if="test.error" class="error-message">
                     {{ test.error }}
                   </div>
                 </td>
                 <td>
-                  <span v-if="test.result && test.result.ok && test.knownDisagreement">✅ {{ $nuxt.$t('dev.disagreement-resolved') }}</span>
-                  <span v-else-if="test.result && test.result.ok">✅ {{ $nuxt.$t('dev.ok') }}</span>
-                  <span v-else-if="test.result && test.knownDisagreement">⚠️ {{ $nuxt.$t('dev.expected-fail') }}</span>
+                  <span v-if="test.result && test.result.ok && test.knownDisagreement">✅ {{ $t('dev.disagreement-resolved') }}</span>
+                  <span v-else-if="test.result && test.result.ok">✅ {{ $t('dev.ok') }}</span>
+                  <span v-else-if="test.result && test.knownDisagreement">⚠️ {{ $t('dev.expected-fail') }}</span>
                   <span v-else-if="test.result && test.result.error">❌ {{ test.result.error }}</span>
-                  <span v-else-if="test.result && !test.result.ok">❌ {{ $nuxt.$t('dev.fail') }}</span>
+                  <span v-else-if="test.result && !test.result.ok">❌ {{ $t('dev.fail') }}</span>
                   <!-- which assertions failed (the runner checks the first engine state it gets) -->
                   <div
                     v-for="(a, aIdx) in failedAssertions(test)"
@@ -136,7 +136,7 @@
                     :disabled="test.disabled"
                     @click="run(test, idx)"
                   >
-                    {{ $nuxt.$t('button.run') }}
+                    {{ $t('button.run') }}
                   </v-btn>
                   <v-btn
                     small
@@ -144,7 +144,7 @@
                     :disabled="!test.openable"
                     @click="open(test)"
                   >
-                    {{ $nuxt.$t('button.open') }}
+                    {{ $t('button.open') }}
                   </v-btn>
                 </td>
               </tr>
@@ -245,7 +245,7 @@ export default {
       for (const test of this.tests) {
         for (const el of test.elements || []) counts[el] = (counts[el] || 0) + 1
       }
-      const locale = this.$nuxt.$i18n && this.$nuxt.$i18n.locale
+      const locale = this.$i18n && this.$i18n.locale
       return Object.keys(counts)
         .map(el => ({ value: el, name: this.elementName(el) }))
         .sort((a, b) => a.name.localeCompare(b.name, locale, { sensitivity: 'base' }) || a.value.localeCompare(b.value))
@@ -447,7 +447,7 @@ export default {
     // an element's translated name, as the setup shows it (AiSupportBadge): game.element.<id>,
     // then game.feature.<id>, else the id itself
     elementName (id) {
-      const i18n = this.$nuxt
+      const i18n = this
       for (const key of ['game.element.' + elementLocaleId(id), 'game.feature.' + id]) {
         if (i18n.$te(key)) return i18n.$t(key)
       }

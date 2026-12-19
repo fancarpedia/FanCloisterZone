@@ -105,7 +105,7 @@ export default {
     opacity: $rules-disabled-opacity
     background: transparent
 
-  ::v-deep .exp-symbol
+  :deep(.exp-symbol)
     width: 45px
     height: 45px
 </style>

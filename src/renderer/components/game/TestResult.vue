@@ -2,12 +2,12 @@
   <v-card class="test-result">
     <div class="btn-line">
       <!-- play on from here: the results go away and the test is no longer checked after each move -->
-      <v-btn color="primary" @click="continueGame">{{ $nuxt.$t('dev.continue-game') }}</v-btn>
-      <v-btn @click="casesHidden = !casesHidden">{{ casesHidden ? $nuxt.$t('button.show') : $nuxt.$t('button.hide') }}</v-btn>
-      <v-btn @click="$router.push('/')">{{ $nuxt.$t('button.close') }}</v-btn>
+      <v-btn color="primary" @click="continueGame">{{ $t('dev.continue-game') }}</v-btn>
+      <v-btn @click="casesHidden = !casesHidden">{{ casesHidden ? $t('button.show') : $t('button.hide') }}</v-btn>
+      <v-btn @click="$router.push('/')">{{ $t('button.close') }}</v-btn>
     </div>
     <div class="description">
-      <b>{{ $nuxt.$t('dev.test') }}:</b><br>
+      <b>{{ $t('dev.test') }}:</b><br>
       {{ result.description }}
     </div>
     <template v-if="!casesHidden">
@@ -18,7 +18,7 @@
         :class="{ case: true, ok: ar.result, fail: !ar.result }"
       >
         <span class="flex-grow-1 mr-5">{{ ar.assertion }}</span>
-        <span class="pr-1">{{ ar.result ? $nuxt.$t('dev.ok') : ar.error || $nuxt.$t('dev.fail') }}</span>
+        <span class="pr-1">{{ ar.result ? $t('dev.ok') : ar.error || $t('dev.fail') }}</span>
       </div>
     </template>
   </v-card>

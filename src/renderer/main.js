@@ -13,7 +13,8 @@ import { createStore } from '@/boot/create-store'
 import { createRouter } from '@/boot/create-router'
 import { createI18n } from '@/boot/create-i18n'
 import { vuetifyOptions } from '@/boot/vuetify-options'
-import { installNuxtCompat, createPluginContext, runPlugins } from '@/boot/nuxt-compat'
+import { createPluginContext, runPlugins } from '@/boot/plugin-context'
+import { setAppRoot } from '@/utils/app-root'
 
 // The plugins, in the order Nuxt ran them (icons and date-format only have side effects;
 // vuei18n's plural rules are already in createI18n)
@@ -35,7 +36,6 @@ Vue.use(Vuex)
 Vue.use(VueRouter)
 Vue.use(VueI18n)
 Vue.use(Vuetify)
-installNuxtCompat(Vue)
 
 const store = createStore(
   import.meta.glob(['./store/*.js', '!./store/*.spec.js'], { eager: true }),
@@ -51,7 +51,7 @@ async function boot () {
   const { ctx, inject } = createPluginContext(Vue, app)
   await runPlugins(PLUGINS, ctx, inject)
   const vm = new Vue(app)
-  window.$nuxt = vm
+  setAppRoot(vm)
   vm.$mount('#app')
 }
 

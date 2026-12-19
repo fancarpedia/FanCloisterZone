@@ -22,6 +22,7 @@
 
 import { Expansion } from '@/models/expansions'
 import { expansionTitle } from '@/utils/display-names'
+import { appRoot } from '@/utils/app-root'
 
 // N E S W — y grows southwards (the board's rows)
 const SIDES = [[0, -1], [1, 0], [0, 1], [-1, 0]]
@@ -44,7 +45,7 @@ const COUNT_TILES = [
 
 const LEGACY_SPRINGS = { 'spring': 'RI/s', 'spring-alt': 'GQ/RFI' }
 
-const tilesApi = () => (typeof $nuxt !== 'undefined' && $nuxt.$tiles) || null
+const tilesApi = () => (appRoot() && appRoot().$tiles) || null
 const editionOf = elements => (elements && elements.garden ? 2 : 1)
 
 /** Which parts the chosen sets / elements bring in. */
@@ -74,7 +75,7 @@ export function springChoices (elements, sets) {
   const seen = {}
   return springs.map(s => {
     const exp = s.expansion && Expansion[s.expansion]
-    const name = exp && typeof $nuxt !== 'undefined' ? expansionTitle($nuxt, exp) : s.id
+    const name = exp && appRoot() ? expansionTitle(appRoot(), exp) : s.id
     seen[s.expansion] = (seen[s.expansion] || 0) + 1
     return { id: s.id, title: perExpansion[s.expansion] > 1 ? `${name} ${seen[s.expansion]}` : name }
   })

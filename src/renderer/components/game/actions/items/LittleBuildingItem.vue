@@ -5,6 +5,7 @@
 <script>
 import LayeredItemMixin from '@/components/game/actions/items/LayeredItemMixin.js'
 import TokenImage from '@/components/game/TokenImage'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -29,11 +30,11 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('tile.select', this.onSelect)
+    bus.on('tile.select', this.onSelect)
   },
 
   beforeDestroy () {
-    this.$root.$off('tile.select', this.onSelect)
+    bus.off('tile.select', this.onSelect)
   },
 
   methods: {

@@ -160,7 +160,7 @@ export default {
   .resignation-panel .pass-item .v-btn
     min-width: 0
 
-    ::v-deep .v-btn__content
+    :deep(.v-btn__content)
       font-size: 0
 
     .v-icon

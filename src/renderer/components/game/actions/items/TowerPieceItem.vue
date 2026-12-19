@@ -7,6 +7,7 @@
 </template>
 <script>
 import LayeredItemMixin from '@/components/game/actions/items/LayeredItemMixin.js'
+import { bus } from '@/utils/event-bus'
 export default {
   mixins: [LayeredItemMixin],
   props: {
@@ -32,10 +33,10 @@ export default {
     }
   },
   mounted () {
-    this.$root.$on('tower.select', this.onSelect)
+    bus.on('tower.select', this.onSelect)
   },
   beforeDestroy () {
-    this.$root.$off('tower.select', this.onSelect)
+    bus.off('tower.select', this.onSelect)
   },
   methods: {
     async onSelect (position) {

@@ -46,8 +46,7 @@ export default [
       globals: {
         ...globals.browser,
         ...globals.node,
-        __resources: 'readonly',
-        $nuxt: 'readonly'
+        __resources: 'readonly'
       }
     },
     settings: {

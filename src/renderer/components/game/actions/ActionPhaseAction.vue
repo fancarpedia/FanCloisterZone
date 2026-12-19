@@ -161,6 +161,7 @@ import ReturnMeepleItem from '@/components/game/actions/items/ReturnMeepleItem.v
 import ScoreAcrobatsItem from '@/components/game/actions/items/ScoreAcrobatsItem.vue'
 import TowerPieceItem from '@/components/game/actions/items/TowerPieceItem.vue'
 import TunnelItem from '@/components/game/actions/items/TunnelItem.vue'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -252,7 +253,7 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('rclick', this.selectNext)
+    bus.on('rclick', this.selectNext)
     // re-decide one line vs two whenever the bar, the items or the buttons change size
     if (typeof ResizeObserver !== 'undefined') {
       this.resizeObserver = new ResizeObserver(() => this.scheduleMeasure())
@@ -268,7 +269,7 @@ export default {
   },
 
   beforeDestroy () {
-    this.$root.$off('rclick', this.selectNext)
+    bus.off('rclick', this.selectNext)
     if (this.resizeObserver) this.resizeObserver.disconnect()
     if (this.measureFrame) cancelAnimationFrame(this.measureFrame)
     if (this.twoLines) this.$emit('two-lines', false)
@@ -464,7 +465,7 @@ section.local
       padding: 2px 0 6px
 
       // the first button starts the line: no gap in front of it
-      ::v-deep > :first-child
+      > :deep(:first-child)
         margin-left: 0
 
   // Each item is a round slot exactly the bar's height, so the highlight of the selected / hovered

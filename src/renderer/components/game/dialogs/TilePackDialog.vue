@@ -181,7 +181,7 @@ h2
   gap: 4px
   margin-bottom: 10px
 
-.pick-next ::v-deep svg
+.pick-next :deep(svg)
   cursor: pointer
 
   &:hover

@@ -175,7 +175,7 @@ export default {
     background-color: map-get($theme, 'cards-bg')
 
   // the same size as the Rules tab boxes (GameMechanicsBox): icon, name, a two-line message
-  ::v-deep .box-title
+  :deep(.box-title)
     text-align: center
     min-height: 122px
     padding: 20px 0 4px 0
@@ -208,12 +208,12 @@ export default {
       +theme using ($theme)
         color: map-get($theme, 'cards-selected-text')
 
-    ::v-deep .box-title img
+    :deep(.box-title img)
       opacity: 1
       filter: none
       display: block
 
 .element-box.disabled
-  ::v-deep .box-title svg
+  :deep(.box-title svg)
     opacity: 0.16
 </style>

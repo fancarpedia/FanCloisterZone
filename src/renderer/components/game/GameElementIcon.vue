@@ -97,19 +97,19 @@ export default {
     color: map-get($theme, 'cards-selected-meeple-overlay')
 
 // Neutral figures: greyed unless selected, then their signature colour.
-::v-deep .neutral
+:deep(.neutral)
   +theme using ($theme)
     fill: map-get($theme, 'disabled-fill')
 
 .gei.selected
-  ::v-deep .fairy
+  :deep(.fairy)
     fill: $fairy-color
-  ::v-deep .dragon, ::v-deep .big-top
+  :deep(.dragon), :deep(.big-top)
     fill: $dragon-color
-  ::v-deep .count
+  :deep(.count)
     fill: $count-color
-  ::v-deep .mage
+  :deep(.mage)
     fill: $mage-color
-  ::v-deep .witch
+  :deep(.witch)
     fill: $witch-color
 </style>

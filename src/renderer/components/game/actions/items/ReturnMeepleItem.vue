@@ -49,6 +49,7 @@ import { mapGetters } from 'vuex'
 import Meeple from '@/components/game/Meeple'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 import LayeredItemMixin from '@/components/game/actions/items/LayeredItemMixin.js'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -79,11 +80,11 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('meeple.select', this.onSelect)
+    bus.on('meeple.select', this.onSelect)
   },
 
   beforeDestroy () {
-    this.$root.$off('meeple.select', this.onSelect)
+    bus.off('meeple.select', this.onSelect)
   },
 
   methods: {

@@ -7,6 +7,8 @@
 </template>
 
 <script>
+import { bus } from '@/utils/event-bus'
+
 export default {
   props: {
     action: { type: Object, required: true },
@@ -27,13 +29,13 @@ export default {
 
   mounted () {
     if (this.local) {
-      this.$root.$on('feature.select', this.onSelect)
+      bus.on('feature.select', this.onSelect)
       this.showLayer()
     }
   },
 
   beforeDestroy () {
-    this.$root.$off('feature.select', this.onSelect)
+    bus.off('feature.select', this.onSelect)
     this.hideLayer()
   },
 

@@ -141,15 +141,15 @@ export default {
 .turn-based-proposal
   top: calc(var(--action-panel-height, 84px) + 8px)
 
-.turn-based-proposal ::v-deep .v-snack__wrapper
+.turn-based-proposal :deep(.v-snack__wrapper)
   min-width: 420px
   max-width: calc(100vw - 32px)
 
-.turn-based-proposal ::v-deep .v-snack__action
+.turn-based-proposal :deep(.v-snack__action)
   gap: 6px
 
 // dark theme: a light notice that stands out on the dark board (as DiscardedTileNotice)
-#app.theme--dark .turn-based-proposal ::v-deep .v-snack__wrapper
+#app.theme--dark .turn-based-proposal :deep(.v-snack__wrapper)
   background-color: #e0e0e0 !important
   color: #212121 !important
 

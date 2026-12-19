@@ -11,6 +11,7 @@
 <script>
 import LayeredItemMixin from '@/components/game/actions/items/LayeredItemMixin.js'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
+import { bus } from '@/utils/event-bus'
 
 const getNextRotation = r => {
   if (r === 270) return 0
@@ -62,7 +63,7 @@ export default {
     rotation: {
       immediate: true,
       handler (rotation) {
-        this.$root.$emit('tile-placement.current', { uid: this._uid, tileId: this.tileId, rotation })
+        bus.emit('tile-placement.current', { uid: this._uid, tileId: this.tileId, rotation })
       }
     }
   },
@@ -76,16 +77,16 @@ export default {
     this.onRotate = r => {
       this.rotation = r
     }
-    this.$root.$on('rclick', this.onRightClick)
-    this.$root.$on('tile-placement.select', this.onSelect)
-    this.$root.$on('tile-placement.rotation', this.onRotate)
+    bus.on('rclick', this.onRightClick)
+    bus.on('tile-placement.select', this.onSelect)
+    bus.on('tile-placement.rotation', this.onRotate)
   },
 
   beforeDestroy () {
-    this.$root.$emit('tile-placement.gone', this._uid)
-    this.$root.$off('rclick', this.onRightClick)
-    this.$root.$off('tile-placement.select', this.onSelect)
-    this.$root.$off('tile-placement.rotation', this.onRotate)
+    bus.emit('tile-placement.gone', this._uid)
+    bus.off('rclick', this.onRightClick)
+    bus.off('tile-placement.select', this.onSelect)
+    bus.off('tile-placement.rotation', this.onRotate)
   },
 
   methods: {

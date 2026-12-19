@@ -47,7 +47,7 @@ describe('the notice size', () => {
 
 describe('the notice on dark screens', () => {
   it('is light grey with dark text in the dark theme', () => {
-    expect(src).toMatch(/#app\.theme--dark \.discarded-tile-notice ::v-deep \.v-snack__wrapper\n\s+background-color: #e0e0e0 !important\n\s+color: #212121 !important/)
+    expect(src).toMatch(/#app\.theme--dark \.discarded-tile-notice :deep\(\.v-snack__wrapper\)\n\s+background-color: #e0e0e0 !important\n\s+color: #212121 !important/)
   })
 
   it('and keeps that look under a browser auto dark mode', () => {
@@ -66,6 +66,6 @@ describe('the notice layout', () => {
 
 describe('the close button', () => {
   it('sits in the top-right corner', () => {
-    expect(src).toMatch(/\.v-snack__action\n\s+position: absolute\n\s+top: 4px\n\s+right: 4px/)
+    expect(src).toMatch(/\.v-snack__action\)\n\s+position: absolute\n\s+top: 4px\n\s+right: 4px/)
   })
 })

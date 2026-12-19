@@ -138,70 +138,69 @@ export default {
   .release-notes-html
     word-wrap: break-word
 
-    ::v-deep
-      > :first-child
-        margin-top: 0 !important
+    > :deep(:first-child)
+      margin-top: 0 !important
 
-      > :last-child
-        margin-bottom: 0 !important
+    > :deep(:last-child)
+      margin-bottom: 0 !important
 
-      p, blockquote, ul, ol, dl, table, pre
-        margin-top: 0
-        margin-bottom: 8px
+    :deep(p), :deep(blockquote), :deep(ul), :deep(ol), :deep(dl), :deep(table), :deep(pre)
+      margin-top: 0
+      margin-bottom: 8px
 
-      h1, h2, h3, h4, h5, h6
-        margin-top: 12px
-        margin-bottom: 6px
+    :deep(h1), :deep(h2), :deep(h3), :deep(h4), :deep(h5), :deep(h6)
+      margin-top: 12px
+      margin-bottom: 6px
 
-      ul, ol
-        padding-left: 2em
+    :deep(ul), :deep(ol)
+      padding-left: 2em
 
-      ul
-        list-style: disc
+    :deep(ul)
+      list-style: disc
 
-      ol
-        list-style: decimal
+    :deep(ol)
+      list-style: decimal
 
-      ul ul, ol ul
-        list-style: circle
+    :deep(ul ul), :deep(ol ul)
+      list-style: circle
 
-      ul ul, ul ol, ol ol, ol ul
-        margin-top: 0
-        margin-bottom: 0
+    :deep(ul ul), :deep(ul ol), :deep(ol ol), :deep(ol ul)
+      margin-top: 0
+      margin-bottom: 0
 
-      li > p
-        margin-top: 8px
+    :deep(li > p)
+      margin-top: 8px
 
-      a
-        color: white
+    :deep(a)
+      color: white
 
-      blockquote
-        padding: 0 1em
-        border-left: .25em solid rgba(0, 0, 0, .3)
+    :deep(blockquote)
+      padding: 0 1em
+      border-left: .25em solid rgba(0, 0, 0, .3)
+
+    :deep(code)
+      padding: .2em .4em
+      font-size: 85%
+      border-radius: 6px
+      background-color: rgba(0, 0, 0, .12)
+
+    :deep(pre)
+      padding: 10px
+      overflow: auto
+      border-radius: 6px
+      background-color: rgba(0, 0, 0, .12)
 
       code
-        padding: .2em .4em
-        font-size: 85%
-        border-radius: 6px
-        background-color: rgba(0, 0, 0, .12)
+        padding: 0
+        background: transparent
 
-      pre
-        padding: 10px
-        overflow: auto
-        border-radius: 6px
-        background-color: rgba(0, 0, 0, .12)
+    :deep(table)
+      border-collapse: collapse
 
-        code
-          padding: 0
-          background: transparent
+      th, td
+        padding: 4px 10px
+        border: 1px solid rgba(0, 0, 0, .3)
 
-      table
-        border-collapse: collapse
-
-        th, td
-          padding: 4px 10px
-          border: 1px solid rgba(0, 0, 0, .3)
-
-      img
-        max-width: 100%
+    :deep(img)
+      max-width: 100%
 </style>

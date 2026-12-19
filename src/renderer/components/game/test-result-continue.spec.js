@@ -8,7 +8,7 @@ const src = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url
 
 describe('test results: Continue game', () => {
   it('has the button', () => {
-    expect(src).toContain('@click="continueGame">{{ $nuxt.$t(\'dev.continue-game\') }}')
+    expect(src).toContain('@click="continueGame">{{ $t(\'dev.continue-game\') }}')
   })
 
   it('drops the results and the scenario, so the game plays on unchecked', () => {

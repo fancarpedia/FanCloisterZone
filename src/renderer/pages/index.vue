@@ -447,10 +447,10 @@ h2
       &:hover
         background: linear-gradient(180deg, #66b2ff, #007bff)
 
-  ::v-deep ul
+  :deep(ul)
     list-style: none
 
-  ::v-deep a
+  :deep(a)
     color: white
 
 .download

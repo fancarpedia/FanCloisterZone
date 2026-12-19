@@ -172,6 +172,7 @@ import TilePhaseAction from '@/components/game/actions/TilePhaseAction.vue'
 import TilePlacementConfirmPhaseAction from '@/components/game/actions/TilePlacementConfirmPhaseAction.vue'
 import TowerCapturePhaseAction from '@/components/game/actions/TowerCapturePhaseAction.vue'
 import { isWeb } from '@/utils/version'
+import { bus } from '@/utils/event-bus'
 
 const MAPPING = {
   AbbeyEndGamePhase: TilePhaseAction,
@@ -429,7 +430,7 @@ export default {
     },
 
     onRightClick (ev) {
-      this.$root.$emit('rclick', ev)
+      bus.emit('rclick', ev)
     },
 
     onKeyDown (ev) {

@@ -41,6 +41,7 @@
 
 <script>
 import ActionButton from '@/components/game/actions/ActionButton'
+import { bus } from '@/utils/event-bus'
 
 const samePtr = (a, b) => a && b && a.meepleId === b.meepleId
 
@@ -101,12 +102,12 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('meeple.select', this.onSelect)
+    bus.on('meeple.select', this.onSelect)
     this.showLayer()
   },
 
   beforeDestroy () {
-    this.$root.$off('meeple.select', this.onSelect)
+    bus.off('meeple.select', this.onSelect)
     this.hideLayer()
   },
 

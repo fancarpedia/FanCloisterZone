@@ -136,34 +136,33 @@ export default {
     width: 60px
     height: 70px
 
-    ::v-deep
-      .symbol
-        height: 50px
-        min-height: 50px // required for title
+    :deep(.symbol)
+      height: 50px
+      min-height: 50px // required for title
 
-        > *
-          transform: scale(0.75)
+      > *
+        transform: scale(0.75)
 
-      .quantity
-        display: inline-block
-        padding: 4px
-        color: white
-        transform: translateY(-10px)
-        border-radius: 2px
-        font-size: 18px
-        opacity: 0.9
+    :deep(.quantity)
+      display: inline-block
+      padding: 4px
+      color: white
+      transform: translateY(-10px)
+      border-radius: 2px
+      font-size: 18px
+      opacity: 0.9
 
-        +theme using ($theme)
-          background: map-get($theme, 'overview-tile-quantity')
+      +theme using ($theme)
+        background: map-get($theme, 'overview-tile-quantity')
 
-          &.addition
-            background: #009900
+        &.addition
+          background: #009900
 
-          &.removal
-            background: #ef0000
+        &.removal
+          background: #ef0000
 
-      .symbol.name
-        font-size: 10px
+    :deep(.symbol.name)
+      font-size: 10px
 
 .game-setup-overview-inline.wide
   width: auto

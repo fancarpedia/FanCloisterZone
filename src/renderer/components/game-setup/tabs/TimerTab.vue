@@ -215,13 +215,13 @@ export default {
 
   // the game-flow boxes stand in separate columns, so nothing evens their heights out: every
   // name gets room for exactly two lines (e.g. "Keep Building (co-op)"), so the boxes are alike
-  ::v-deep .element-box .box-title h3
+  :deep(.element-box .box-title h3)
     line-height: 1.3
     min-height: 2.6em
 
   // the game-flow boxes' icons: drawn glyphs, sized like the other boxes' 55px images — greyed
   // until the element is on, then in the selected box's text colour
-  ::v-deep .flow-icon
+  :deep(.flow-icon)
     display: flex
     height: 55px
     font-size: 44px !important
@@ -230,7 +230,7 @@ export default {
     +theme using ($theme)
       color: map-get($theme, 'gray-text-color') !important
 
-  ::v-deep .selected .flow-icon
+  :deep(.selected .flow-icon)
     +theme using ($theme)
       color: map-get($theme, 'cards-selected-text') !important
 
@@ -310,7 +310,7 @@ export default {
     color: inherit !important
 
 // the clocks smaller than the free-standing ones they replace
-.timer-card ::v-deep .time-input
+.timer-card :deep(.time-input)
   font-size: 24px
   line-height: 1.15
   padding: 2px 4px

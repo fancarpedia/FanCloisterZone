@@ -6,6 +6,7 @@
 
 <script>
 import LayeredItemMixin from '@/components/game/actions/items/LayeredItemMixin.js'
+import { bus } from '@/utils/event-bus'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
 
@@ -30,11 +31,11 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('bridge.select', this.onSelect)
+    bus.on('bridge.select', this.onSelect)
   },
 
   beforeDestroy () {
-    this.$root.$off('bridge.select', this.onSelect)
+    bus.off('bridge.select', this.onSelect)
   },
 
   methods: {

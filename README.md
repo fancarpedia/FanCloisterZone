@@ -265,7 +265,11 @@ As text: `{{ $t('about.fantitle') }}`
 
 #### Usage in `.js` files
 
-$nuxt.$t('index.local.saved-game')
+```js
+import { appRoot } from '@/utils/app-root'
+
+appRoot().$t('index.local.saved-game')
+```
 
 ### Mark texts for translation
 

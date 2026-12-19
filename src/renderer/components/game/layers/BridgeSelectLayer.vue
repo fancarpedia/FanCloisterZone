@@ -27,6 +27,7 @@
 
 <script>
 import LayerMixin from '@/components/game/layers/LayerMixin'
+import { bus } from '@/utils/event-bus'
 
 export default {
   mixins: [LayerMixin],
@@ -53,7 +54,7 @@ export default {
 
     onSelect (ev, opt) {
       if (!this.isDragging(ev)) {
-        this.$root.$emit('bridge.select', opt)
+        bus.emit('bridge.select', opt)
       }
     }
   }

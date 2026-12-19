@@ -1,22 +1,5 @@
-// What the app still takes from Nuxt 2 at runtime, without Nuxt (docs/VITE_MIGRATION.md).
-
-export const DEFAULT_TITLE = 'FanCloisterZone Edition' /* Fan Edition */
-
-/**
- * - <nuxt /> in the layout: the page of the current route
- * - this.$nuxt in components: the root instance (window.$nuxt is set by main.js)
- * - head() in a component (vue-meta): only the window title is used (layouts/default.vue)
- */
-export function installNuxtCompat (Vue) {
-  Vue.component('Nuxt', { functional: true, render: (h, { data }) => h('router-view', data) })
-  Object.defineProperty(Vue.prototype, '$nuxt', { configurable: true, get () { return this.$root } })
-  Vue.mixin({
-    created () {
-      if (typeof this.$options.head !== 'function') return
-      this.$watch(() => this.$options.head.call(this), head => { document.title = (head && head.title) || DEFAULT_TITLE }, { immediate: true })
-    }
-  })
-}
+// The plugins' context and inject(), in the shape Nuxt 2 gave them (docs/VITE_MIGRATION.md): a
+// plugin is `(ctx, inject) => {}`, run in order by main.js before the root instance is created.
 
 /**
  * The plugin context and inject() of Nuxt 2: a plugin is `(ctx, inject) => {}`, and

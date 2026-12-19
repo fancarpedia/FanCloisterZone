@@ -8,6 +8,7 @@
 
 <script>
 import NeutralFigure from '@/components/game/NeutralFigure'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -32,12 +33,12 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('feature.select', this.onSelect)
+    bus.on('feature.select', this.onSelect)
     this.showLayer()
   },
 
   beforeDestroy () {
-    this.$root.$off('feature.select', this.onSelect)
+    bus.off('feature.select', this.onSelect)
     this.hideLayer()
   },
 

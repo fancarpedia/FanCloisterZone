@@ -10,18 +10,18 @@ const read = f => fs.readFileSync(path.join(dir, f), 'utf8')
 describe('only one chat open at a time', () => {
   it('the global chat announces itself and closes for the game chat (overlay only)', () => {
     const src = read('GlobalChat.vue')
-    expect(src).toContain("if (value) this.$root.$emit('chat-opened', 'global')")
+    expect(src).toContain("if (value) bus.emit('chat-opened', 'global')")
     expect(src).toContain("if (which !== 'global' && !this.inline && this.open) this.open = false")
-    expect(src).toContain("this.$root.$on('chat-opened', this.onOtherChatOpened)")
-    expect(src).toContain("this.$root.$off('chat-opened', this.onOtherChatOpened)")
+    expect(src).toContain("bus.on('chat-opened', this.onOtherChatOpened)")
+    expect(src).toContain("bus.off('chat-opened', this.onOtherChatOpened)")
   })
 
   it('the game chat announces itself and closes for the global chat', () => {
     const src = read('game/GameChat.vue')
-    expect(src).toContain("if (value) this.$root.$emit('chat-opened', 'game')")
+    expect(src).toContain("if (value) bus.emit('chat-opened', 'game')")
     expect(src).toContain("if (which !== 'game' && this.open) this.closeChat()")
-    expect(src).toContain("this.$root.$on('chat-opened', this.onOtherChatOpened)")
-    expect(src).toContain("this.$root.$off('chat-opened', this.onOtherChatOpened)")
+    expect(src).toContain("bus.on('chat-opened', this.onOtherChatOpened)")
+    expect(src).toContain("bus.off('chat-opened', this.onOtherChatOpened)")
   })
 
   it('each chat opens above its own launcher, both launchers stay visible and toggle', () => {

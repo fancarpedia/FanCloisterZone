@@ -460,6 +460,7 @@ import { STATUS_CONNECTED, STATUS_CONNECTING, STATUS_RECONNECTING } from '@/stor
 import { resignDialogTexts } from '@/store/game'
 import { getAppVersion, getBuildBadge, isWeb } from '@/utils/version'
 import { protocolMismatch, sortByCompatibility, OWN_PROTOCOL } from '@/utils/protocol-compat'
+import { bus } from '@/utils/event-bus'
 
 const MISMATCH_ICONS = {
   older: 'fas fa-arrow-circle-down',
@@ -662,8 +663,8 @@ export default {
     // main menu: Create online game / Join online game (enabled only here, while connected)
     this._onMenuCreate = () => { if (this.connected) this.createGame() }
     this._onMenuJoin = () => { if (this.connected) this.openJoinGameDialog() }
-    this.$root.$on('online.create-game', this._onMenuCreate)
-    this.$root.$on('online.join-game', this._onMenuJoin)
+    bus.on('online.create-game', this._onMenuCreate)
+    bus.on('online.join-game', this._onMenuJoin)
   },
 
   beforeDestroy () {
@@ -671,8 +672,8 @@ export default {
     this._onWindowFocus && window.removeEventListener('focus', this._onWindowFocus)
     this._unsubscribeWindows && this._unsubscribeWindows()
     this._onEscKey && window.removeEventListener('keydown', this._onEscKey, true)
-    this.$root.$off('online.create-game', this._onMenuCreate)
-    this.$root.$off('online.join-game', this._onMenuJoin)
+    bus.off('online.create-game', this._onMenuCreate)
+    bus.off('online.join-game', this._onMenuJoin)
   },
 
   methods: {
@@ -1032,7 +1033,7 @@ header
       margin: 0
 
       // OnlineStatus text used as the group title — flatten its own bar styling
-      ::v-deep .online-status
+      :deep(.online-status)
         background: none !important
         font-size: 14px
         text-transform: uppercase
@@ -1338,7 +1339,7 @@ h2
           flex: 0 0 auto
           opacity: 0.7
 
-  ::v-deep .global-chat-root
+  :deep(.global-chat-root)
     flex: 1 1 0
     min-height: 0
     display: flex

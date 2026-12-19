@@ -708,10 +708,10 @@ aside
     &:hover
       background: rgba(0, 0, 0, 0.75)
 
-    // ::v-deep because .meeple belongs to the Meeple child component — a scoped rule cannot
+    // :deep() because .meeple belongs to the Meeple child component — a scoped rule cannot
     // reach it. Without the size an <svg> with no width/height falls back to 300x150px, which
     // made this button enormous and pushed its real hit area off the screen edge.
-    ::v-deep .meeple
+    :deep(.meeple)
       width: 16px
       height: 16px
       fill: #fff

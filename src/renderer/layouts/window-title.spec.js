@@ -55,8 +55,8 @@ describe('the title of the dev tools', () => {
     expect(pageTitle.call(ctx('online'))).toBe('')
   })
 
-  it('goes through Nuxt’s head, so the default head title no longer overwrites it', () => {
-    expect(src).toContain('return this.windowTitle ? { title: this.windowTitle } : {}')
-    expect(src).toContain('this.windowTitle = title')
+  it('is set on the window straight away (no Nuxt head any more to overwrite it)', () => {
+    expect(src).toContain('document.title = title')
+    expect(src).not.toContain('head ()')
   })
 })

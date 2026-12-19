@@ -162,7 +162,7 @@ export default {
       background: map-get($theme, 'cards-bg')
       color: map-get($theme, 'cards-text')
 
-    ::v-deep .open-game-chat
+    :deep(.open-game-chat)
       flex: 1 1 0
       min-height: 0
 

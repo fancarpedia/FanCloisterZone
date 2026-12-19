@@ -71,6 +71,7 @@ import CountryFlag from '@/components/CountryFlag'
 
 import ChatBulletDragMixin from '@/components/ChatBulletDragMixin'
 import keepInputScroll from '@/utils/keep-input-scroll'
+import { bus } from '@/utils/event-bus'
 
 export default {
   directives: { keepInputScroll },
@@ -145,7 +146,7 @@ export default {
     // only one chat open at a time: opening this one closes the game chat (and the other way
     // round, below) — on the web build both buttons sit in the game
     open (value) {
-      if (value) this.$root.$emit('chat-opened', 'global')
+      if (value) bus.emit('chat-opened', 'global')
       // opened or closed: every chat bullet / box re-checks against the hand box
       this.$nextTick(this.announceChatLayout)
     },
@@ -167,11 +168,11 @@ export default {
   mounted () {
     this.readCount = this.messages.length
     this.scrollToBottom()
-    this.$root.$on('chat-opened', this.onOtherChatOpened)
+    bus.on('chat-opened', this.onOtherChatOpened)
   },
 
   beforeDestroy () {
-    this.$root.$off('chat-opened', this.onOtherChatOpened)
+    bus.off('chat-opened', this.onOtherChatOpened)
   },
 
   methods: {

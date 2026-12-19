@@ -51,6 +51,7 @@ import { mapState } from 'vuex'
 
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import { BASE_SIZE } from '@/constants/ui'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -139,7 +140,7 @@ export default {
         return
       }
 
-      this.$root.$emit('tower.select', position)
+      bus.emit('tower.select', position)
     }
   }
 }

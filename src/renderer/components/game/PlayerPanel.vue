@@ -418,7 +418,7 @@ section
 
   // the clock under the name, left-aligned with it and a little smaller (PlayerClock's own
   // spacing is made for its separate row)
-  ::v-deep .player-clock.name-clock
+  :deep(.player-clock.name-clock)
     justify-content: flex-start
     margin: 1px 0 0
 
@@ -578,7 +578,7 @@ aside.shrink-3 .player-clock.row-clock
     .stacked
       margin-left: -24px
 
-    ::v-deep svg:not(.tunnel):not(.token-BRIDGE)
+    :deep(svg:not(.tunnel):not(.token-BRIDGE))
       +theme using ($theme)
         fill: map-get($theme, 'cards-text')
 
@@ -810,7 +810,7 @@ aside.shrink-3
     color: #E53935
 
   // PlayerClock's own spacing is made for its row under the name
-  ::v-deep .player-clock.compact-clock
+  :deep(.player-clock.compact-clock)
     margin: 0
 
     .time
@@ -826,7 +826,7 @@ aside.shrink-3
     .name, .resources
       display: none
 
-    // NOT ::v-deep: that puts this component's scope attribute on the aside (it belongs to
+    // NOT :deep(): that puts this component's scope attribute on the aside (it belongs to
     // game.vue), so the rule never matched and the clock row stayed. A child component's root
     // element carries the parent's scope attribute, so the plain scoped selector reaches it.
     .player-clock:not(.compact-clock)

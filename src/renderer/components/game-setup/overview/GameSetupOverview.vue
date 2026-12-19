@@ -216,7 +216,7 @@ section
       +theme using ($theme)
         background: map-get($theme, 'overview-tile-off-bg')
 
-    ::v-deep .symbol
+    :deep(.symbol)
       height: 80px
 
   &.timer
@@ -262,7 +262,7 @@ section
     section
       display: contents
 
-    ::v-deep .element-box
+    :deep(.element-box)
       zoom: 0.6
 
   .rules

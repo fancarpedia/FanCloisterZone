@@ -130,6 +130,7 @@ import groupBy from 'lodash/groupBy'
 import { isSameFeature } from '@/utils/gameUtils'
 
 import LayerMixin from '@/components/game/layers/LayerMixin'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -186,7 +187,7 @@ export default {
       if (this.isDragging(ev)) {
         return
       }
-      this.$root.$emit('ferry.select', { position, feature: 'Road', location })
+      bus.emit('ferry.select', { position, feature: 'Road', location })
     }
   }
 }

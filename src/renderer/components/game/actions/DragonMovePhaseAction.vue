@@ -31,6 +31,7 @@ import { mapState } from 'vuex'
 import EatenMeeple from '@/components/game/EatenMeeple'
 import NeutralFigure from '@/components/game/NeutralFigure'
 import { currentDragonFlight } from '@/utils/dragon-history'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -107,13 +108,13 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('tile.select', this.onSelect)
+    bus.on('tile.select', this.onSelect)
     this.showLayer()
     this.showFlight()
   },
 
   beforeDestroy () {
-    this.$root.$off('tile.select', this.onSelect)
+    bus.off('tile.select', this.onSelect)
     this.hideLayer()
     this.$store.dispatch('board/hideLayer', { layer: 'DragonFlightLayer' })
   },

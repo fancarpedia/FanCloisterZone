@@ -266,6 +266,7 @@ import LayerMixin from '@/components/game/layers/LayerMixin'
 
 import { BASE_SIZE } from '@/constants/ui'
 import { FOLLOWER_ORDERING } from '@/constants/ordering'
+import { bus } from '@/utils/event-bus'
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 const NEUTRAL_SVG = require('~/assets/neutral.svg')
@@ -516,7 +517,7 @@ export default {
 
     onSelect (ev, opt) {
       if (opt && !this.isDragging(ev)) {
-        this.$root.$emit('meeple.select', opt)
+        bus.emit('meeple.select', opt)
       }
     },
 
@@ -528,7 +529,7 @@ export default {
 
     onNeutralSelect (ev, figureId) {
       if (figureId && !this.isDragging(ev)) {
-        this.$root.$emit('neutral-figure.select', figureId)
+        bus.emit('neutral-figure.select', figureId)
       }
     },
 

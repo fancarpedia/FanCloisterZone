@@ -17,6 +17,7 @@ import { mapGetters, mapState } from 'vuex'
 
 import EventsRow from '@/components/game/play-events/EventsRow'
 import { laPorxadaEvents, splitIntoLines } from '@/utils/final-scoring-lines'
+import { bus } from '@/utils/event-bus'
 
 // final scores earned by a figure rather than a feature — shown together under "Figures"
 const FIGURE_TYPES = new Set(['fairy', 'black-fairy', 'ringmaster', 'bigtop', 'obelisk', 'windmill', 'decinsky-sneznik'])
@@ -122,10 +123,10 @@ export default {
   mounted () {
     this._ro = new ResizeObserver(ev => {
       const { height } = ev[0].contentRect
-      this.$root.$emit('final-scoring-height', height + 10) // add padding + border + 5px margin
+      bus.emit('final-scoring-height', height + 10) // add padding + border + 5px margin
     })
     this._ro.observe(this.$el)
-    this.$root.$emit('final-scoring-height', this.$el.clientHeight + 10)
+    bus.emit('final-scoring-height', this.$el.clientHeight + 10)
   },
 
   beforeDestroy () {

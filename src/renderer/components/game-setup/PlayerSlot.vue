@@ -570,7 +570,7 @@ export default {
     height: 26px
     padding: 0 10px
 
-    ::v-deep .v-icon
+    :deep(.v-icon)
       font-size: 13px
 
   .slot-actions

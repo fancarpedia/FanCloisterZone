@@ -33,6 +33,7 @@ import { mapGetters } from 'vuex'
 
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import FeatureClip from '@/components/game/layers/FeatureClip.vue'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -81,7 +82,7 @@ export default {
 
     onSelect (ev, opt) {
       if (!this.isDragging(ev)) {
-        this.$root.$emit('feature.select', opt)
+        bus.emit('feature.select', opt)
       }
     }
   }

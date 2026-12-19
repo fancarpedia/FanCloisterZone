@@ -17,6 +17,8 @@
 </template>
 
 <script>
+import { bus } from '@/utils/event-bus'
+
 export default {
   props: {
     action: { type: Object, required: true },
@@ -37,12 +39,12 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('ferry.select', this.onSelect)
+    bus.on('ferry.select', this.onSelect)
     this.showLayer()
   },
 
   beforeDestroy () {
-    this.$root.$off('ferry.select', this.onSelect)
+    bus.off('ferry.select', this.onSelect)
     this.hideLayer()
   },
 

@@ -62,7 +62,7 @@ describe('the picker', () => {
   })
 
   it('stops listening when it goes away', () => {
-    expect(component).toContain("this.$root.$off('feature.select', this.onSelect)")
+    expect(component).toContain("bus.off('feature.select', this.onSelect)")
   })
 })
 

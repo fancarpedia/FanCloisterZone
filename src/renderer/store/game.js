@@ -9,12 +9,11 @@ import range from 'lodash/range'
 import zip from 'lodash/zip'
 import isNil from 'lodash/isNil'
 import groupBy from 'lodash/groupBy'
-import Vue from 'vue'
+import { set, nextTick, del } from 'vue'
 
 import { SAVED_GAME_COMPATIBILITY } from '@/constants/versions'
 import Location from '@/models/Location'
 import { randomId } from '@/utils/random'
-import { getAppVersion } from '@/utils/version'
 import { isSameFeature, generateSaveContent } from '@/utils/gameUtils'
 import { orderWithNextTile, orderWithoutQueued, orderEndingNow } from '@/utils/draw-order'
 import { verifyScenario, describeActionItem, rejectionText, describePrisoners, describeMeeplePointers } from '@/utils/testing'
@@ -27,9 +26,10 @@ import { startAiAnswerClock } from '@/utils/ai-delay'
 import { awardSnapshot, newAwards } from '@/utils/award-holder'
 import { awardFlights, HOLD_MAX_MS } from '@/utils/award-flight'
 import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
+import { appRoot } from '@/utils/app-root'
 
 const getSavedGameFilters = () => {
-  return [{ name: $nuxt.$t('index.local.saved-game'), extensions: ['jcz'] }]
+  return [{ name: appRoot().$t('index.local.saved-game'), extensions: ['jcz'] }]
 }
 
 // Flat list of drawable deck tile ids for a pre-draw game, mirroring TilePackDialog's source
@@ -411,7 +411,7 @@ export const mutations = {
 
   options (state, options) {
     Object.entries(options).forEach(([key, value]) => {
-      Vue.set(state.setup.options, key, value)
+      set(state.setup.options, key, value)
     })
   },
 
@@ -424,17 +424,17 @@ export const mutations = {
 
   pendingAiSlot (state, { number, pending, level }) {
     if (pending) {
-      Vue.set(state.pendingAiSlots, number, pending)
-      if (level && state.pendingAiLevels) Vue.set(state.pendingAiLevels, number, level)
+      set(state.pendingAiSlots, number, pending)
+      if (level && state.pendingAiLevels) set(state.pendingAiLevels, number, level)
     } else {
-      Vue.delete(state.pendingAiSlots, number)
-      if (state.pendingAiLevels) Vue.delete(state.pendingAiLevels, number)
+      del(state.pendingAiSlots, number)
+      if (state.pendingAiLevels) del(state.pendingAiLevels, number)
     }
   },
 
   slot (state, slot) {
     const idx = state.slots.findIndex(s => s.number === slot.number)
-    Vue.set(state.slots, idx, slot)
+    set(state.slots, idx, slot)
   },
 
   slots (state, slots) {
@@ -478,7 +478,7 @@ export const mutations = {
 
   updateClock (state, { player, clock, shiftLocal = 0 }) {
     if (player !== null && player !== undefined) {
-      Vue.set(state.clock, player, state.clock[player] + clock - state.lastMessageClock)
+      set(state.clock, player, state.clock[player] + clock - state.lastMessageClock)
       // every player who runs out of time is remembered, in order; the first one is timedOut
       const timer = activeTimer(state.setup)
       if (timer && !(state.timeOuts || []).some(t => t.player === player)) {
@@ -502,7 +502,7 @@ export const mutations = {
       if (key === 'players') {
         state.players = zip(state.players, data.players).map(([a, b]) => ({ ...a, ...b }))
       } else {
-        Vue.set(state, key, value)
+        set(state, key, value)
       }
     })
     if (data.action === undefined) {
@@ -777,9 +777,9 @@ export const getters = {
 
 export const actions = {
   async save ({ state, dispatch }, { onlySetup = false } = {}) {
-    return new Promise(async (resolve, reject) => { /* eslint no-async-promise-executor: 0 */
+    return new Promise(async (resolve, reject) => {
       let { filePath } = await ipcRenderer.invoke('dialog.showSaveDialog', {
-        title: onlySetup ? $nuxt.$t('file.save-game-setup') : $nuxt.$t('file.save-game'),
+        title: onlySetup ? appRoot().$t('file.save-game-setup') : appRoot().$t('file.save-game'),
         filters: getSavedGameFilters(),
         properties: ['createDirectory', 'showOverwriteConfirmation']
       })
@@ -794,7 +794,7 @@ export const actions = {
           if (err) {
             reject(err)
           } else {
-            Vue.nextTick(() => {
+            nextTick(() => {
               dispatch(onlySetup ? 'settings/addRecentSetupSave' : 'settings/addRecentSave', { file: filePath, content }, { root: true })
             })
             resolve(filePath)
@@ -890,10 +890,10 @@ export const actions = {
   },
 
   async savescenario ({ state, commit, dispatch }) {
-    return new Promise(async (resolve, reject) => { /* eslint no-async-promise-executor: 0 */
+    return new Promise(async (resolve, reject) => {
       let { filePath } = await ipcRenderer.invoke('dialog.showSaveDialog', {
-        title: $nuxt.$t('file.save-test-runner-scenario'),
-        filters: [{ name: $nuxt.$t('file.test-scenarios'), extensions: ['jcz'] }],
+        title: appRoot().$t('file.save-test-runner-scenario'),
+        filters: [{ name: appRoot().$t('file.test-scenarios'), extensions: ['jcz'] }],
         properties: ['createDirectory', 'showOverwriteConfirmation']
       })
       if (filePath) {
@@ -1052,7 +1052,7 @@ export const actions = {
           } catch (err) {
             // surface the failure instead of dying silently — the file was NOT written
             commit('errorMessage', {
-              title: $nuxt.$t('file.load-error'),
+              title: appRoot().$t('file.load-error'),
               content: 'Test scenario was not saved: ' + ((err && err.message) ? err.message : String(err))
             }, { root: true })
             reject(err)
@@ -1070,7 +1070,7 @@ export const actions = {
   // Returns the file path on success, or null (errors are surfaced via errorMessage).
   async chooseSaveFile ({ commit }) {
     const { filePaths, canceled } = await ipcRenderer.invoke('open-load-game-dialog', {
-      title: $nuxt.$t('index.local.open-game'),
+      title: appRoot().$t('index.local.open-game'),
       filters: getSavedGameFilters(),
       properties: ['openFile']
     })
@@ -1082,26 +1082,26 @@ export const actions = {
       try {
         sg = JSON.parse(data)
       } catch (err) {
-        commit('errorMessage', { title: $nuxt.$t('file.file-is-not-valid'), content: err + '' }, { root: true })
+        commit('errorMessage', { title: appRoot().$t('file.file-is-not-valid'), content: err + '' }, { root: true })
         return null
       }
       if (compare(sg.appVersion, SAVED_GAME_COMPATIBILITY, '<')) {
-        const msg = $nuxt.$t('file.save-created-prior-version-is-not-supported', { version: SAVED_GAME_COMPATIBILITY })
-        commit('errorMessage', { title: $nuxt.$t('file.load-error'), content: msg }, { root: true })
+        const msg = appRoot().$t('file.save-created-prior-version-is-not-supported', { version: SAVED_GAME_COMPATIBILITY })
+        commit('errorMessage', { title: appRoot().$t('file.load-error'), content: msg }, { root: true })
         return null
       }
       if (sg.setup && sg.setup.addons) {
         const { $addons } = this._vm
         const missing = $addons.findMissingAddons(sg.setup.addons)
         if (missing.length) {
-          const msg = $nuxt.$t('file.saved-game-requires-missing-add-ons', { missing: missing.join(', ') })
-          commit('errorMessage', { title: $nuxt.$t('file.load-error'), content: msg }, { root: true })
+          const msg = appRoot().$t('file.saved-game-requires-missing-add-ons', { missing: missing.join(', ') })
+          commit('errorMessage', { title: appRoot().$t('file.load-error'), content: msg }, { root: true })
           return null
         }
       }
       return filePath
     } catch (err) {
-      commit('errorMessage', { title: $nuxt.$t('file.load-error'), content: err + '' }, { root: true })
+      commit('errorMessage', { title: appRoot().$t('file.load-error'), content: err + '' }, { root: true })
       return null
     }
   },
@@ -1113,7 +1113,7 @@ export const actions = {
     return new Promise(async (resolve, reject) => {
       if (!filePath && !saved) {
         const { filePaths, canceled } = await ipcRenderer.invoke('open-load-game-dialog', {
-          title: $nuxt.$t('index.local.open-game'),
+          title: appRoot().$t('index.local.open-game'),
           filters: getSavedGameFilters(),
           properties: ['openFile']
         })
@@ -1130,12 +1130,12 @@ export const actions = {
         try {
           sg = JSON.parse(data)
         } catch (err) {
-          commit('errorMessage', { title: $nuxt.$t('file.file-is-not-valid'), content: err + '' }, { root: true })
+          commit('errorMessage', { title: appRoot().$t('file.file-is-not-valid'), content: err + '' }, { root: true })
           reject(err)
         }
         if (compare(sg.appVersion, SAVED_GAME_COMPATIBILITY, '<')) {
-          const msg = $nuxt.$t('file.save-created-prior-version-is-not-supported', { version: SAVED_GAME_COMPATIBILITY })
-          commit('errorMessage', { title: $nuxt.$t('file.load-error'), content: msg }, { root: true })
+          const msg = appRoot().$t('file.save-created-prior-version-is-not-supported', { version: SAVED_GAME_COMPATIBILITY })
+          commit('errorMessage', { title: appRoot().$t('file.load-error'), content: msg }, { root: true })
           reject(msg)
           return
         }
@@ -1144,13 +1144,13 @@ export const actions = {
         // the Test Runner replays scenarios locally — don't block it there.
         if (rootState.networking.connectionType === 'online' && !rootState.runningTests && !forceLocal) {
           if (sg.test !== undefined) {
-            const msg = [$nuxt.$t('file.saved-game-contains-tests'), $nuxt.$t('file.not-possible-in-online-mode')].join(' ')
-            commit('errorMessage', { title: $nuxt.$t('file.load-error'), content: msg }, { root: true })
+            const msg = [appRoot().$t('file.saved-game-contains-tests'), appRoot().$t('file.not-possible-in-online-mode')].join(' ')
+            commit('errorMessage', { title: appRoot().$t('file.load-error'), content: msg }, { root: true })
             return
           }
           if (sg.replay.length > 0) {
-            const msg = [$nuxt.$t('file.saved-game-contains-game-history'), $nuxt.$t('file.not-possible-in-online-mode')].join(' ')
-            commit('errorMessage', { title: $nuxt.$t('file.load-error'), content: msg }, { root: true })
+            const msg = [appRoot().$t('file.saved-game-contains-game-history'), appRoot().$t('file.not-possible-in-online-mode')].join(' ')
+            commit('errorMessage', { title: appRoot().$t('file.load-error'), content: msg }, { root: true })
             return
           }
         }
@@ -1162,8 +1162,8 @@ export const actions = {
               const missing = $addons.findMissingAddons(sg.setup.addons)
 
               if (missing.length) {
-                const msg = $nuxt.$t('file.saved-game-requires-missing-add-ons', { missing: missing.join(', ') })
-                commit('errorMessage', { title: $nuxt.$t('file.load-error'), content: msg }, { root: true })
+                const msg = appRoot().$t('file.saved-game-requires-missing-add-ons', { missing: missing.join(', ') })
+                commit('errorMessage', { title: appRoot().$t('file.load-error'), content: msg }, { root: true })
                 reject(msg)
                 return
               }
@@ -1181,7 +1181,7 @@ export const actions = {
           }
           dispatch('gameSetup/load', sg.setup, { root: true })
           if (containsSetupOnly) { // don't all file with game to recent setup saves
-            Vue.nextTick(() => {
+            nextTick(() => {
               dispatch('settings/addRecentSetupSave', {
                 file: filePath,
                 setup: sg.setup
@@ -1254,7 +1254,7 @@ export const actions = {
         commit('testScenario', sg.test)
         dispatch('game/start', null, { root: true })
       }
-      Vue.nextTick(() => {
+      nextTick(() => {
         //        dispatch('settings/addRecentSave', { file: filePath, setup: sg.setup }, { root: true })
       })
       resolve(sg)
@@ -1344,7 +1344,7 @@ export const actions = {
     // with no engine. Start works again as soon as the engine is up.
     const engineError = $engine && $engine.probe ? await $engine.probe() : null
     if (engineError) {
-      commit('errorMessage', { title: $nuxt.$t('core-messages.engine-error'), content: engineError }, { root: true })
+      commit('errorMessage', { title: appRoot().$t('core-messages.engine-error'), content: engineError }, { root: true })
       return
     }
     const payload = { gameId: state.id }
@@ -1448,7 +1448,7 @@ export const actions = {
     const showEngineError = content => {
       if (engineErrorShown) return
       engineErrorShown = true
-      commit('errorMessage', { title: $nuxt.$t('core-messages.engine-error'), content: content + '' }, { root: true })
+      commit('errorMessage', { title: appRoot().$t('core-messages.engine-error'), content: content + '' }, { root: true })
     }
     engine.on('error', showEngineError)
 
@@ -1538,7 +1538,7 @@ export const actions = {
         ])
         // the engine could not set the game up (or refused the replay): no game to show
         if (response.type === 'ERROR') {
-          throw new Error(errorText(response.payload, $nuxt))
+          throw new Error(errorText(response.payload, appRoot()))
         }
         await dispatch('applyEngineResponse', { response, hash, message: lastMessage, allowAutoCommit: false })
       } else {
@@ -1557,7 +1557,7 @@ export const actions = {
         ])
         // the engine could not set the game up (e.g. a draw order naming a tile not in the pack)
         if (response.type === 'ERROR') {
-          throw new Error(errorText(response.payload, $nuxt))
+          throw new Error(errorText(response.payload, appRoot()))
         }
         if (response.startRotation) {
           await dispatch('keepRotatedStart', response.startRotation)
@@ -1599,7 +1599,7 @@ export const actions = {
         })
         return
       }
-      commit('errorMessage', { title: $nuxt.$t('core-messages.engine-error'), content: content + '', closeWindow: true }, { root: true })
+      commit('errorMessage', { title: appRoot().$t('core-messages.engine-error'), content: content + '', closeWindow: true }, { root: true })
       const gameWindow = !!(this.$windows && this.$windows.isGameWindow && this.$windows.isGameWindow())
       if (!rootState.runningTests && !gameWindow) {
         await dispatch('close')
@@ -1649,8 +1649,8 @@ export const actions = {
   async handleEngineMessage ({ state, commit, dispatch, rootState }, message) {
     if (message.type === 'ERROR') {
       commit('errorMessage', {
-        title: $nuxt.$t('errors.invalid-action-title'),
-        content: errorText(message.payload, $nuxt)
+        title: appRoot().$t('errors.invalid-action-title'),
+        content: errorText(message.payload, appRoot())
       }, { root: true })
       return
     }
@@ -1676,8 +1676,8 @@ export const actions = {
     if (response?.type === 'ERROR') {
       if (rootState.networking.sessionId === state.players[message.player]?.sessionId) {
         commit('errorMessage', {
-          title: $nuxt.$t('errors.invalid-action-title'),
-          content: errorText(response.payload, $nuxt)
+          title: appRoot().$t('errors.invalid-action-title'),
+          content: errorText(response.payload, appRoot())
         }, { root: true })
       }
       return

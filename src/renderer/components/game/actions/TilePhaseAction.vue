@@ -71,6 +71,7 @@ import TilePlacementItem from '@/components/game/actions/items/TilePlacementItem
 import ActionButton from '@/components/game/actions/ActionButton'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 import { isKingdomPalace } from '@/utils/kingdom-palace'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -120,12 +121,12 @@ export default {
   mounted () {
     window.addEventListener('keydown', this.onKeyDown)
     // a supply tile clicked in the pre-draw hand (PreDrawHand.vue) — place that one
-    this.$root.$on('tile-from-supply.choose', this.onChooseFromHand)
+    bus.on('tile-from-supply.choose', this.onChooseFromHand)
   },
 
   beforeDestroy () {
     window.removeEventListener('keydown', this.onKeyDown)
-    this.$root.$off('tile-from-supply.choose', this.onChooseFromHand)
+    bus.off('tile-from-supply.choose', this.onChooseFromHand)
   },
 
   methods: {

@@ -37,6 +37,7 @@
 import { mapGetters } from 'vuex'
 
 import Meeple from '@/components/game/Meeple'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -62,7 +63,7 @@ export default {
     },
 
     select (location) {
-      this.$root.$emit('feature.select', { ...this.option, location })
+      bus.emit('feature.select', { ...this.option, location })
       this.close()
     }
   }

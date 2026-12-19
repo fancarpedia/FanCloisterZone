@@ -28,6 +28,7 @@
 import { mapState } from 'vuex'
 
 import LayerMixin from '@/components/game/layers/LayerMixin'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -65,7 +66,7 @@ export default {
         return
       }
 
-      this.$root.$emit('tile.select', position)
+      bus.emit('tile.select', position)
     },
 
     arrowTransform (pos) {

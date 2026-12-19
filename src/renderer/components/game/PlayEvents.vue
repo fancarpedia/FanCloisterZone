@@ -67,6 +67,7 @@ import { mapGetters, mapState } from 'vuex'
 import EventsRow from '@/components/game/play-events/EventsRow'
 import { isCastleConversionMove } from '@/utils/castle-conversion'
 import FinalScoringEvents from '@/components/game/FinalScoringEvents'
+import { bus } from '@/utils/event-bus'
 
 // vertical space reserved at the top of the strip for the history toggle button
 const TOGGLE_HEIGHT = 34
@@ -269,7 +270,7 @@ export default {
     this._finalScoringResized = height => {
       this.finalHeight = height
     }
-    this.$root.$on('final-scoring-height', this._finalScoringResized)
+    bus.on('final-scoring-height', this._finalScoringResized)
   },
 
   mounted () {
@@ -289,7 +290,7 @@ export default {
 
   beforeDestroy () {
     this.setHistoryHover(false)
-    this.$root.$off('final-scoring-height', this._finalScoringResized)
+    bus.off('final-scoring-height', this._finalScoringResized)
     if (this._smallScreen) {
       if (this._smallScreen.removeEventListener) {
         this._smallScreen.removeEventListener('change', this._onSmallScreenChange)
@@ -402,7 +403,7 @@ export default {
 
   // shift the panel right of the history strip (same x as the turn rows) so its
   // background no longer covers the final-scoring strip on the left
-  ::v-deep .final-scoring-events
+  :deep(.final-scoring-events)
     left: 11px
     padding-left: 5px
 
@@ -410,7 +411,7 @@ export default {
     // hide final scoring together with the turn rows when history is toggled off.
     // use visibility (not display:none) so the panel keeps its measured height -
     // the strip's height is derived from it and must stay stable while collapsed.
-    ::v-deep .final-scoring-events
+    :deep(.final-scoring-events)
       visibility: hidden
 
 .history-toggle

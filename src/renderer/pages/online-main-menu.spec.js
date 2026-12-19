@@ -27,11 +27,11 @@ describe('main menu: create / join online, new local game', () => {
   })
 
   it('the online page answers the online items', () => {
-    expect(layout).toContain("this.$root.$emit('online.create-game')")
-    expect(layout).toContain("this.$root.$emit('online.join-game')")
-    expect(online).toContain("this.$root.$on('online.create-game', this._onMenuCreate)")
-    expect(online).toContain("this.$root.$on('online.join-game', this._onMenuJoin)")
-    expect(online).toContain("this.$root.$off('online.create-game', this._onMenuCreate)")
+    expect(layout).toContain("bus.emit('online.create-game')")
+    expect(layout).toContain("bus.emit('online.join-game')")
+    expect(online).toContain("bus.on('online.create-game', this._onMenuCreate)")
+    expect(online).toContain("bus.on('online.join-game', this._onMenuJoin)")
+    expect(online).toContain("bus.off('online.create-game', this._onMenuCreate)")
   })
 })
 

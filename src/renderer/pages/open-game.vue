@@ -664,10 +664,10 @@ export default {
   height: 100dvh
   overflow: hidden
 
-  ::v-deep .game-setup-grid
+  :deep(.game-setup-grid)
     height: 100%
 
-  ::v-deep aside
+  :deep(aside)
     display: flex
     flex-direction: column
     height: 100%
@@ -675,7 +675,7 @@ export default {
     overflow-y: hidden
 
   @media (max-width: 1164px)
-    ::v-deep aside
+    :deep(aside)
       flex-direction: row
       height: 33.333vh
 
@@ -790,7 +790,7 @@ h2
   +theme using ($theme)
     background: map-get($theme, 'cards-bg')
 
-  ::v-deep .rules
+  :deep(.rules)
     padding-right: 20px
     font-size: 14px
 

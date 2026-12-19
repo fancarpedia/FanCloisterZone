@@ -391,7 +391,7 @@ export default {
   justify-content: flex-end
   padding-right: 22px
 
-.valid-only ::v-deep
-  .game-mechanics-box.disabled:not(.available)
+.valid-only
+  :deep(.game-mechanics-box.disabled:not(.available))
     display: none
 </style>

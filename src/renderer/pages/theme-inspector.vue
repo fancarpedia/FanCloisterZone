@@ -4,7 +4,7 @@
       <div class="close">
         <v-btn color="error closebutton" @click="close">
           <v-icon left>fa-times</v-icon>
-          {{ $nuxt.$t('button.close') }}
+          {{ $t('button.close') }}
         </v-btn>
       </div>
       <v-container>
@@ -22,7 +22,7 @@
         </div>
         <div class="options">
           <div>
-            {{ $nuxt.$t('dev.edition') }}:
+            {{ $t('dev.edition') }}:
             <v-btn-toggle v-model="editionIdx" @change="onEditionChange">
               <v-btn>1st<!-- TRANSLATE --></v-btn>
               <v-btn>2nd<!-- TRANSLATE --></v-btn>
@@ -30,7 +30,7 @@
           </div>
 
           <div>
-            {{ $nuxt.$t('dev.size') }}:
+            {{ $t('dev.size') }}:
             <v-btn-toggle v-model="sizeIdx" @change="onSizeChange">
               <v-btn v-for="s in sizes" :key="s">
                 {{ s }}
@@ -39,12 +39,12 @@
           </div>
 
           <div>
-            {{ $nuxt.$t('dev.mode') }}:
+            {{ $t('dev.mode') }}:
             <v-btn-toggle v-model="modeIdx" @change="onModeChange">
-              <v-btn>{{ $nuxt.$t('dev.tiles') }}</v-btn>
-              <v-btn>{{ $nuxt.$t('dev.strokes') }}</v-btn>
-              <v-btn>{{ $nuxt.$t('dev.shapes') }}</v-btn>
-              <v-btn>{{ $nuxt.$t('dev.meeples') }}</v-btn>
+              <v-btn>{{ $t('dev.tiles') }}</v-btn>
+              <v-btn>{{ $t('dev.strokes') }}</v-btn>
+              <v-btn>{{ $t('dev.shapes') }}</v-btn>
+              <v-btn>{{ $t('dev.meeples') }}</v-btn>
             </v-btn-toggle>
           </div>
         </div>

@@ -34,13 +34,13 @@ export default {
     align-items: center
     justify-content: center
 
-    // the svg comes from the slot (parent scope) — ::v-deep is required or the
+    // the svg comes from the slot (parent scope) — :deep() is required or the
     // themed fill never applies and icons render black (invisible in dark mode)
-    ::v-deep svg
+    :deep(svg)
       +theme using ($theme)
         fill: map-get($theme, 'overview-tile-fill')
 
-    ::v-deep svg.meeple, ::v-deep svg.neutral
+    :deep(svg.meeple), :deep(svg.neutral)
       +theme using ($theme)
         fill: map-get($theme, 'overview-tile-meeple-fill')
 
@@ -65,7 +65,7 @@ export default {
       display: flex
 
 .element-box.off
-  ::v-deep svg.meeple, ::v-deep svg.neutral
+  :deep(svg.meeple), :deep(svg.neutral)
     +theme using ($theme)
       fill: map-get($theme, 'overview-tile-off-fill')
       color: map-get($theme, 'overview-tile-off-overlay')

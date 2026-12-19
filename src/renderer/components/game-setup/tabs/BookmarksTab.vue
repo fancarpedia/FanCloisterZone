@@ -80,7 +80,7 @@
             text
             @click="detailOpen = false"
           >
-            {{ $nuxt.$t('button.close') }}
+            {{ $t('button.close') }}
           </v-btn>
         </v-card-actions>
       </v-card>

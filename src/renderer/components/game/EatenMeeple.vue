@@ -45,7 +45,7 @@ export default {
 .eaten-meeple
   position: relative
 
-  ::v-deep svg.meeple
+  :deep(svg.meeple)
     max-width: 40px
     height: 40px
 

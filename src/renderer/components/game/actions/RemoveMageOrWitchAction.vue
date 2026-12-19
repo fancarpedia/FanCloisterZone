@@ -28,6 +28,7 @@
 <script>
 import NeutralFigure from '@/components/game/NeutralFigure'
 import LayeredItemMixin from '@/components/game/actions/items/LayeredItemMixin.js'
+import { bus } from '@/utils/event-bus'
 
 export default {
   components: {
@@ -72,11 +73,11 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('neutral-figure.select', this.select)
+    bus.on('neutral-figure.select', this.select)
   },
 
   beforeDestroy () {
-    this.$root.$off('neutral-figure.select', this.select)
+    bus.off('neutral-figure.select', this.select)
   },
 
   methods: {

@@ -1,3 +1,5 @@
+import { bus } from '@/utils/event-bus'
+
 export default {
   computed: {
     actionItem () {
@@ -12,12 +14,12 @@ export default {
   },
 
   mounted () {
-    this.$root.$on('meeple.select', this.onSelect)
+    bus.on('meeple.select', this.onSelect)
     this.showLayer()
   },
 
   beforeDestroy () {
-    this.$root.$off('meeple.select', this.onSelect)
+    bus.off('meeple.select', this.onSelect)
     this.hideLayer()
   },
 

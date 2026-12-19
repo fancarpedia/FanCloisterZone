@@ -97,6 +97,7 @@ import ChatBulletDragMixin from '@/components/ChatBulletDragMixin'
 import keepInputScroll from '@/utils/keep-input-scroll'
 import { isWeb } from '@/utils/version'
 import { systemChatText } from '@/utils/chat-system'
+import { bus } from '@/utils/event-bus'
 
 export default {
   directives: { keepInputScroll },
@@ -192,7 +193,7 @@ export default {
     // only one chat open at a time: opening this one closes the global chat, and opening the
     // global chat closes this one (onOtherChatOpened)
     open (value) {
-      if (value) this.$root.$emit('chat-opened', 'game')
+      if (value) bus.emit('chat-opened', 'game')
       // opened or closed: every chat bullet / box re-checks against the hand box
       this.$nextTick(this.announceChatLayout)
     },
@@ -259,11 +260,11 @@ export default {
     }
 
     window.addEventListener('resize', this.onWindowResize)
-    this.$root.$on('chat-opened', this.onOtherChatOpened)
+    bus.on('chat-opened', this.onOtherChatOpened)
   },
 
   beforeDestroy () {
-    this.$root.$off('chat-opened', this.onOtherChatOpened)
+    bus.off('chat-opened', this.onOtherChatOpened)
     this.leaveMessage()
     window.removeEventListener('resize', this.onWindowResize)
   },

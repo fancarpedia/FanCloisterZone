@@ -79,18 +79,18 @@ export default {
   top: calc(var(--action-panel-height, 84px) + 8px)
 
 // large enough to be noticed: a big tile and big text
-.discarded-tile-notice ::v-deep .v-snack__wrapper
+.discarded-tile-notice :deep(.v-snack__wrapper)
   min-width: 420px
   max-width: calc(100vw - 32px)
 
-.discarded-tile-notice ::v-deep .v-snack__content
+.discarded-tile-notice :deep(.v-snack__content)
   padding: 14px 18px
 
 // the close button in the top-right corner, out of the way of the tile and the text
-.discarded-tile-notice ::v-deep .v-snack__wrapper
+.discarded-tile-notice :deep(.v-snack__wrapper)
   position: relative
 
-.discarded-tile-notice ::v-deep .v-snack__action
+.discarded-tile-notice :deep(.v-snack__action)
   position: absolute
   top: 4px
   right: 4px
@@ -99,7 +99,7 @@ export default {
 // dark theme: a light grey notice with dark text, so it stands out on the dark board (the
 // default dark snackbar sinks into it). The browser's automatic dark mode gets the same look
 // from player-colors.scss.
-#app.theme--dark .discarded-tile-notice ::v-deep .v-snack__wrapper
+#app.theme--dark .discarded-tile-notice :deep(.v-snack__wrapper)
   background-color: #e0e0e0 !important
   color: #212121 !important
 
@@ -123,16 +123,16 @@ export default {
   justify-content: center
   gap: 12px
 
-  ::v-deep .standalone-tile-image, ::v-deep svg
+  :deep(.standalone-tile-image), :deep(svg)
     flex: 0 0 auto
 
 // small screens: fits a phone — no minimum width, smaller text and padding (tile: tileSize)
 @media (max-width: $small-screen-max-width)
-  .discarded-tile-notice ::v-deep .v-snack__wrapper
+  .discarded-tile-notice :deep(.v-snack__wrapper)
     min-width: 0
     max-width: calc(100vw - 16px)
 
-  .discarded-tile-notice ::v-deep .v-snack__content
+  .discarded-tile-notice :deep(.v-snack__content)
     padding: 10px 12px
 
   .notice-body
