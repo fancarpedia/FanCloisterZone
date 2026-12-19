@@ -1,11 +1,17 @@
 const https = require('https')
 const fs = require('fs')
 
-const ENGINE_VERSION = 'v7.4.0-alpha.14'
+const ENGINE_VERSION = 'v7.4.0-alpha.16'
 const ENGINE_FILE = 'jcz-engine.js'
 const VERSION_MARKER = '.engine-version'
-const ENGINE_URL =
-  `https://github.com/fancarpedia/JCloisterZoneEngine/releases/download/${ENGINE_VERSION}/${ENGINE_FILE}`
+const RELEASE_URL = `https://github.com/fancarpedia/JCloisterZoneEngine/releases/download/${ENGINE_VERSION}/`
+const ENGINE_URL = RELEASE_URL + ENGINE_FILE
+// What the AI of that engine plays (its AiCapabilities), released beside the bundle. The client
+// keeps the file of the pinned engine in the repository (utils/ai-support.js reads it), and this
+// script refreshes it with the engine: after raising ENGINE_VERSION, commit the changed file.
+// An engine release from before the AiCapabilities has no such asset: the file is then kept.
+const AI_MANIFEST_FILE = 'ai-capabilities.json'
+const AI_MANIFEST_DEST = 'src/renderer/utils/' + AI_MANIFEST_FILE
 
 function download (url, dest) {
   return new Promise((resolve, reject) => {
@@ -52,6 +58,20 @@ if (haveCurrent) {
     .then(() => {
       fs.writeFileSync(VERSION_MARKER, ENGINE_VERSION)
       console.log('Engine downloaded.')
+      const tmp = AI_MANIFEST_DEST + '.download'
+      return download(RELEASE_URL + AI_MANIFEST_FILE, tmp)
+        .then(() => {
+          JSON.parse(fs.readFileSync(tmp, 'utf8')) // a broken file must not replace a good one
+          fs.renameSync(tmp, AI_MANIFEST_DEST)
+          console.log(`AI capabilities of engine ${ENGINE_VERSION} -> ${AI_MANIFEST_DEST}`)
+        })
+        .catch(err => {
+          if (fs.existsSync(tmp)) fs.unlinkSync(tmp)
+          console.warn(
+            `No ${AI_MANIFEST_FILE} for engine ${ENGINE_VERSION} (${err.message.split('\n')[0]}); ` +
+            `keeping ${AI_MANIFEST_DEST}.`
+          )
+        })
     })
     .catch(err => {
       console.error('Engine download failed:', err.message)
