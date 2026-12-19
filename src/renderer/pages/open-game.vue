@@ -732,10 +732,6 @@ header .v-alert
   top: 8px
   width: 300px
 
-main
-  dislay: flex
-  flex-order: start
-
 .slots
   order: 1
   padding: 0 30px
