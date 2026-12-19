@@ -21,7 +21,7 @@ describe('what the AI plays', () => {
       expect(isAiExpansion(name)).toBe(true)
     }
     // the small expansions the AI could not play before it had an AiCapability for every piece
-    for (const name of ['CORN_CIRCLES', 'MONASTERIES', 'FLIER', 'TUNNEL', 'WATCHTOWERS']) {
+    for (const name of ['CORN_CIRCLES', 'MONASTERIES', 'FLIER', 'TUNNEL', 'WATCHTOWERS', 'RUSSIAN_PROMOS']) {
       expect(aiExpansionLevel(name).level).toBe('ai')
     }
     // the engine plays these since their AiCapabilities
@@ -76,7 +76,7 @@ describe('aiSupport(setup)', () => {
 
   it('the Tower with its towers is AI-playable, with the Black Tower floors too', () => {
     expect(aiSupport({ sets: { BASIC: 1, TOWER: 1 }, elements: { tower: 10 }, rules: {} }, tiles).ok).toBe(true)
-    expect(aiSupport({ sets: { BASIC: 1, TOWER: 1 }, elements: { 'tower': 10, 'black-tower': 1 }, rules: {} }, tiles).ok).toBe(true)
+    expect(aiSupport({ sets: { BASIC: 1, TOWER: 1 }, elements: { tower: 10, 'black-tower': 1 }, rules: {} }, tiles).ok).toBe(true)
   })
 
   it('an allowlist: any element switched on that is not listed disables AI — even an unknown one', () => {
@@ -88,7 +88,7 @@ describe('aiSupport(setup)', () => {
   })
 
   it('names an element switched on that the AI does not play, but not one an AI set brings in', () => {
-    const r = aiSupport({ sets: { BASIC: 1 }, elements: { 'keep-building': true, 'dragon': false, 'wagon': 0 }, rules: {} }, tiles)
+    const r = aiSupport({ sets: { BASIC: 1 }, elements: { 'keep-building': true, dragon: false, wagon: 0 }, rules: {} }, tiles)
     expect(r.elements).toEqual(['keep-building'])
     // Cult brings its shrines: fine, it is the expansion the AI plays
     const shrine = Expansion.CULT && [...(Expansion.CULT.implies || []), ...(Expansion.CULT.enforces || [])].find(id => id === 'shrine')

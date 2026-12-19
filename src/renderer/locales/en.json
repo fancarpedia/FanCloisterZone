@@ -754,8 +754,8 @@
     "additional-elements": "Additional elements",
     "ai": {
       "change-level": "Change the AI level",
-      "level-combo": "Combo AI",
       "level-easy": "Easy AI",
+      "level-hard": "Hard AI",
       "level-medium": "Medium AI",
       "locked": "Not with the AI players of this game",
       "not-available": "AI not available",

@@ -30,9 +30,9 @@ describe('aiEngineRequest', () => {
     expect(ctx.dispatch).toHaveBeenCalledWith('apply', { type: 'PLACE_TILE', payload: { tileId: 'BA/C' } })
   })
 
-  it('asks for the AI of the seat\'s level; a seat without one is the easy AI', async () => {
+  it('asks for the AI of the seat\'s level; a seat without one is the easy AI, a former combo seat the hard one', async () => {
     const move = { type: 'PLACE_TILE', payload: { tileId: 'BA/C' }, player: 1 }
-    for (const [player, level] of [[{ ai: true, aiLevel: 'medium' }, 'medium'], [{ ai: true, aiLevel: 'combo' }, 'combo'], [{ ai: true, aiLevel: 'easy' }, 'easy'], [{ ai: true }, 'easy']]) {
+    for (const [player, level] of [[{ ai: true, aiLevel: 'medium' }, 'medium'], [{ ai: true, aiLevel: 'hard' }, 'hard'], [{ ai: true, aiLevel: 'combo' }, 'hard'], [{ ai: true, aiLevel: 'easy' }, 'easy'], [{ ai: true }, 'easy']]) {
       const { ctx, self, writeMessage } = makeCtx({ type: 'AI_MESSAGE', payload: move })
       ctx.state.players = [{}, player]
       await actions.aiEngineRequest.call(self, ctx, {})

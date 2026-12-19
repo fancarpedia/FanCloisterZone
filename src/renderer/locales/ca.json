@@ -753,8 +753,8 @@
   "game-setup": {
     "additional-elements": "Elements addicionals",
     "ai": {
-      "level-combo": "IA Combo",
       "level-easy": "IA fàcil",
+      "level-hard": "IA difícil",
       "level-medium": "IA mitjana",
       "locked": "No amb els jugadors IA d'aquesta partida",
       "not-available": "IA no disponible",

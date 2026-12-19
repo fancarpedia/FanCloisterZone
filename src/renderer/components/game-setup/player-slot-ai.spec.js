@@ -10,9 +10,9 @@ const src = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url
 const script = src.slice(src.indexOf('<script>') + 8, src.indexOf('</script>'))
   .replace(/^import .*$/gm, '')
   .replace('export default', 'return')
-const aiLevelOf = level => (['medium', 'combo'].includes(level) ? level : 'easy')
+const aiLevelOf = level => (['medium', 'hard'].includes(level) ? level : 'easy')
 // eslint-disable-next-line no-new-func
-const PlayerSlot = new Function('mapState', 'require', 'aiSupport', 'Meeple', 'AI_LEVELS', 'aiLevelOf', 'aiAllowedIn', script)(() => ({}), () => '', setup => ({ ok: !!(setup && setup.aiOk) }), {}, ['easy', 'medium', 'combo'], aiLevelOf, () => true)
+const PlayerSlot = new Function('mapState', 'require', 'aiSupport', 'Meeple', 'AI_LEVELS', 'aiLevelOf', 'aiAllowedIn', script)(() => ({}), () => '', setup => ({ ok: !!(setup && setup.aiOk) }), {}, ['easy', 'medium', 'hard'], aiLevelOf, () => true)
 
 // run a method / computed of PlayerSlot against a plain `this`
 const run = (fn, ctx) => fn.call(ctx)
@@ -69,7 +69,7 @@ describe('the "AI player" button', () => {
     expect(src).toContain('v-for="l in aiLevels"')
     expect(src).toContain('@click="changeLevel(l)"')
     expect(src).toContain("{{ $t('game-setup.ai.level-' + l) }}")
-    expect(PlayerSlot.computed.aiLevels()).toEqual(['easy', 'medium', 'combo'])
+    expect(PlayerSlot.computed.aiLevels()).toEqual(['easy', 'medium', 'hard'])
   })
 
   it('an AI seat shows its level (a seat without one is the easy AI); only my own one is changeable', () => {
@@ -87,9 +87,9 @@ describe('the "AI player" button', () => {
     const changeLevel = PlayerSlot.methods.changeLevel
     const ctx = (pending, extra) => ({ number: 2, name: 'Adda1', level: 'easy', levelChangeable: true, $store: { ...store(), state: { game: { pendingAiSlots: pending } } }, ...extra })
     let c = ctx({})
-    changeLevel.call(c, 'combo')
+    changeLevel.call(c, 'hard')
     expect(c.$store.dispatch.mock.calls).toEqual([
-      ['gameSetup/changeSlotToAi', { number: 2, level: 'combo' }],
+      ['gameSetup/changeSlotToAi', { number: 2, level: 'hard' }],
       ['gameSetup/renameSlot', { number: 2, name: 'Adda1' }]
     ])
     c = ctx({ 2: 'taken' }, { name: 'Stano' })

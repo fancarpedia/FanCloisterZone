@@ -753,8 +753,8 @@
   "game-setup": {
     "additional-elements": "Zusätzliche Elemente",
     "ai": {
-      "level-combo": "Combo-Computergegner",
       "level-easy": "Leichter Computergegner",
+      "level-hard": "Schwerer Computergegner",
       "level-medium": "Mittlerer Computergegner",
       "locked": "Nicht mit den Computergegnern dieses Spiels",
       "not-available": "Computergegner nicht verfügbar",

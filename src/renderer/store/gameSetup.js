@@ -1,4 +1,4 @@
-import { set, del } from 'vue'
+import Vue from 'vue'
 import uniq from 'lodash/uniq'
 import mapKeys from 'lodash/mapKeys'
 
@@ -249,25 +249,25 @@ export const mutations = {
 
   tileSetQuantity (state, { id, quantity }) {
     if (isConfigValueEnabled(quantity)) {
-      set(state.sets, id, quantity)
+      Vue.set(state.sets, id, quantity)
     } else {
-      del(state.sets, id)
+      Vue.delete(state.sets, id)
     }
   },
 
   tileSetExcludedQuantity (state, { id, quantity }) {
     if (isConfigValueEnabled(quantity)) {
-      set(state.excludedSets, id, quantity)
+      Vue.set(state.excludedSets, id, quantity)
     } else {
-      del(state.excludedSets, id)
+      Vue.delete(state.excludedSets, id)
     }
   },
 
   elementConfig (state, { id, config }) {
     if (isConfigValueEnabled(config)) {
-      set(state.elements, id, config)
+      Vue.set(state.elements, id, config)
     } else {
-      del(state.elements, id)
+      Vue.delete(state.elements, id)
     }
   },
 
@@ -286,9 +286,9 @@ export const mutations = {
 
   tileOverride (state, { tileId, count }) {
     if (count === null || count === undefined) {
-      del(state.tileOverrides, tileId)
+      Vue.delete(state.tileOverrides, tileId)
     } else {
-      set(state.tileOverrides, tileId, count)
+      Vue.set(state.tileOverrides, tileId, count)
     }
   },
 
@@ -301,14 +301,14 @@ export const mutations = {
   tileOverrideBySet (state, { setKey, tileId, count }) {
     if (count === null || count === undefined) {
       if (state.tileOverridesBySet[setKey]) {
-        del(state.tileOverridesBySet[setKey], tileId)
+        Vue.delete(state.tileOverridesBySet[setKey], tileId)
         if (!Object.keys(state.tileOverridesBySet[setKey]).length) {
-          del(state.tileOverridesBySet, setKey)
+          Vue.delete(state.tileOverridesBySet, setKey)
         }
       }
     } else {
-      if (!state.tileOverridesBySet[setKey]) set(state.tileOverridesBySet, setKey, {})
-      set(state.tileOverridesBySet[setKey], tileId, count)
+      if (!state.tileOverridesBySet[setKey]) Vue.set(state.tileOverridesBySet, setKey, {})
+      Vue.set(state.tileOverridesBySet[setKey], tileId, count)
     }
   },
 
@@ -675,7 +675,7 @@ export const actions = {
     })
   },
 
-  // `level`: the AI level of the seat ('easy' | 'medium', utils/ai-support.js AI_LEVELS). A server
+  // `level`: the AI level of the seat ('easy' | 'medium' | 'hard', utils/ai-support.js AI_LEVELS). A server
   // that does not know levels yet ignores it and the seat is a plain (easy) AI seat.
   changeSlotToAi ({ rootState }, { number, level }) {
     this._vm.$connection.send({

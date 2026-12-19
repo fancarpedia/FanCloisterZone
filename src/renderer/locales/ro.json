@@ -753,8 +753,8 @@
   "game-setup": {
     "additional-elements": "Elemente adiționale",
     "ai": {
-      "level-combo": "IA combo",
       "level-easy": "IA ușoară",
+      "level-hard": "IA dificilă",
       "level-medium": "IA medie",
       "locked": "Nu cu jucătorii cu IA ai acestei partide",
       "not-available": "IA nu este disponibilă",

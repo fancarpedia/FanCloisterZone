@@ -2,7 +2,7 @@
 //
 // What the AI plays is decided by the ENGINE, not here: its AI is assembled from AiCapabilities, one
 // per game element (engine: src/main/ts/com/jcloisterzone/ai/capability/), each with its own levels
-// (easy always; a missing level falls down: combo plays it at medium, medium at easy). The engine
+// (numbered from 1; the capability says which level the easy, the medium and the hard AI play). The engine
 // publishes what they claim as a manifest - `jcz-engine --ai-capabilities`, released beside the
 // bundle as ai-capabilities.json - and ./ai-capabilities.json is that file for the pinned engine
 // version (build-scripts/download-game-engine.js refreshes it with the engine; never edit it by
@@ -14,10 +14,11 @@
 
 import semver from 'semver'
 
-import manifest from './ai-capabilities.json'
 import { Expansion } from '@/models/expansions'
 import { GameElement, elementLocaleId, isConfigValueEnabled } from '@/models/elements'
 import { Rule } from '@/models/rules'
+
+import manifest from './ai-capabilities.json'
 
 // the elements the AI plays, by id (setup.elements keys) - an ALLOWLIST: every other element
 // switched on (including any new or add-on element no AiCapability claims yet) disables AI players.
@@ -29,27 +30,35 @@ const AI_ELEMENT_IDS = new Set(manifest.elements)
 // every other rule (including any new one) set away from its default disables AI players.
 const AI_RULE_IDS = new Set(manifest.rules)
 
-// The AI levels a seat can have, weakest first. 'easy' is the engine's LegacyAiPlayer (the only AI
-// before the levels came), 'medium' its MediumAiPlayer, 'combo' its ComboAiPlayer (the Medium AI's
-// judgement plus a look at the opponent's answer: stronger, and several times slower to move).
-// The level sits on the seat as `aiLevel` beside `ai: true` (an older client or server knows only
-// `ai`, and plays such a seat as before).
-export const AI_LEVELS = manifest.levels
+// The AI players a seat can have, weakest first - the engine's own (manifest.levels): 'easy' (its
+// EasyAiPlayer, the only AI before the levels came), 'medium' (MediumAiPlayer: the capabilities'
+// judgement plus a look at the opponent's answer) and 'hard' (HardAiPlayer: a wider look-ahead
+// against a better opponent, slower to move). The level sits on the seat as `aiLevel` beside
+// `ai: true` (an older client or server knows only `ai`, and plays such a seat as before), in
+// saved games and on the server, and goes to the engine as it is with every AI request.
+//
+// Which level of each AiCapability a player plays is written in the capability (the engine's
+// `players: { easy: 1, medium: 2, hard: 2 }`; ai-capabilities.json has it per capability).
+export const AI_LEVELS = ['easy', 'medium', 'hard']
+
+// A seat of a game set up before Easy / Medium / Hard: 'combo' was the strongest AI of then.
+const FORMER_AI_LEVELS = { combo: 'hard' }
 
 /**
- * The AiCapabilities of the engine that play this element (its id), each with the levels it
- * defines itself: [{ id, levels }]. A level missing there is played at the next lower one.
+ * The AiCapabilities of the engine that play this element (its id), each with the numbers of
+ * the levels it defines and the level each AI player plays: [{ id, levels, players }].
  */
 export const aiCapabilitiesOf = item => {
   const id = typeof item === 'string' ? item : item && item.id
   return manifest.capabilities
     .filter(c => c.supported && c.elements.includes(id))
-    .map(c => ({ id: c.id, levels: c.levels }))
+    .map(c => ({ id: c.id, levels: c.levels, players: c.players }))
 }
 
 /** The AI level of a seat / player (or of a level name): no or an unknown level is 'easy'. */
 export const aiLevelOf = item => {
-  const level = typeof item === 'string' ? item : item && item.aiLevel
+  let level = typeof item === 'string' ? item : item && item.aiLevel
+  if (Object.prototype.hasOwnProperty.call(FORMER_AI_LEVELS, level)) level = FORMER_AI_LEVELS[level]
   return AI_LEVELS.includes(level) ? level : 'easy'
 }
 

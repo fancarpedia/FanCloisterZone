@@ -9,11 +9,12 @@ import range from 'lodash/range'
 import zip from 'lodash/zip'
 import isNil from 'lodash/isNil'
 import groupBy from 'lodash/groupBy'
-import { set, nextTick, del } from 'vue'
+import Vue from 'vue'
 
 import { SAVED_GAME_COMPATIBILITY } from '@/constants/versions'
 import Location from '@/models/Location'
 import { randomId } from '@/utils/random'
+import { getAppVersion } from '@/utils/version'
 import { isSameFeature, generateSaveContent } from '@/utils/gameUtils'
 import { orderWithNextTile, orderWithoutQueued, orderEndingNow } from '@/utils/draw-order'
 import { verifyScenario, describeActionItem, rejectionText, describePrisoners, describeMeeplePointers } from '@/utils/testing'
@@ -22,6 +23,7 @@ import { getDefaultRules } from '@/models/rules'
 import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupUtils'
 import { errorText } from '@/utils/error-text'
 import { aiLevelOf } from '@/utils/ai-support'
+import { startAiAnswerClock } from '@/utils/ai-delay'
 import { awardSnapshot, newAwards } from '@/utils/award-holder'
 import { awardFlights, HOLD_MAX_MS } from '@/utils/award-flight'
 import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
@@ -252,7 +254,7 @@ export const state = () => ({
   // seat, then make it AI), and the seat must not show as a human in between — that flashed a
   // chat send button and the "local player" label for a moment. number -> true
   pendingAiSlots: {},
-  // ...and the AI level asked for each of them: { slot number: 'easy' | 'medium' }
+  // ...and the AI level asked for each of them: { slot number: 'easy' | 'medium' | 'hard' }
   pendingAiLevels: {},
   // who has this online game open without a seat — watching it (server GAME_OBSERVERS):
   // [{ clientId, name, country }]
@@ -409,7 +411,7 @@ export const mutations = {
 
   options (state, options) {
     Object.entries(options).forEach(([key, value]) => {
-      set(state.setup.options, key, value)
+      Vue.set(state.setup.options, key, value)
     })
   },
 
@@ -422,17 +424,17 @@ export const mutations = {
 
   pendingAiSlot (state, { number, pending, level }) {
     if (pending) {
-      set(state.pendingAiSlots, number, pending)
-      if (level && state.pendingAiLevels) set(state.pendingAiLevels, number, level)
+      Vue.set(state.pendingAiSlots, number, pending)
+      if (level && state.pendingAiLevels) Vue.set(state.pendingAiLevels, number, level)
     } else {
-      del(state.pendingAiSlots, number)
-      if (state.pendingAiLevels) del(state.pendingAiLevels, number)
+      Vue.delete(state.pendingAiSlots, number)
+      if (state.pendingAiLevels) Vue.delete(state.pendingAiLevels, number)
     }
   },
 
   slot (state, slot) {
     const idx = state.slots.findIndex(s => s.number === slot.number)
-    set(state.slots, idx, slot)
+    Vue.set(state.slots, idx, slot)
   },
 
   slots (state, slots) {
@@ -476,7 +478,7 @@ export const mutations = {
 
   updateClock (state, { player, clock, shiftLocal = 0 }) {
     if (player !== null && player !== undefined) {
-      set(state.clock, player, state.clock[player] + clock - state.lastMessageClock)
+      Vue.set(state.clock, player, state.clock[player] + clock - state.lastMessageClock)
       // every player who runs out of time is remembered, in order; the first one is timedOut
       const timer = activeTimer(state.setup)
       if (timer && !(state.timeOuts || []).some(t => t.player === player)) {
@@ -500,7 +502,7 @@ export const mutations = {
       if (key === 'players') {
         state.players = zip(state.players, data.players).map(([a, b]) => ({ ...a, ...b }))
       } else {
-        set(state, key, value)
+        Vue.set(state, key, value)
       }
     })
     if (data.action === undefined) {
@@ -775,7 +777,7 @@ export const getters = {
 
 export const actions = {
   async save ({ state, dispatch }, { onlySetup = false } = {}) {
-    return new Promise(async (resolve, reject) => {
+    return new Promise(async (resolve, reject) => { /* eslint no-async-promise-executor: 0 */
       let { filePath } = await ipcRenderer.invoke('dialog.showSaveDialog', {
         title: onlySetup ? $nuxt.$t('file.save-game-setup') : $nuxt.$t('file.save-game'),
         filters: getSavedGameFilters(),
@@ -792,7 +794,7 @@ export const actions = {
           if (err) {
             reject(err)
           } else {
-            nextTick(() => {
+            Vue.nextTick(() => {
               dispatch(onlySetup ? 'settings/addRecentSetupSave' : 'settings/addRecentSave', { file: filePath, content }, { root: true })
             })
             resolve(filePath)
@@ -888,7 +890,7 @@ export const actions = {
   },
 
   async savescenario ({ state, commit, dispatch }) {
-    return new Promise(async (resolve, reject) => {
+    return new Promise(async (resolve, reject) => { /* eslint no-async-promise-executor: 0 */
       let { filePath } = await ipcRenderer.invoke('dialog.showSaveDialog', {
         title: $nuxt.$t('file.save-test-runner-scenario'),
         filters: [{ name: $nuxt.$t('file.test-scenarios'), extensions: ['jcz'] }],
@@ -1179,7 +1181,7 @@ export const actions = {
           }
           dispatch('gameSetup/load', sg.setup, { root: true })
           if (containsSetupOnly) { // don't all file with game to recent setup saves
-            nextTick(() => {
+            Vue.nextTick(() => {
               dispatch('settings/addRecentSetupSave', {
                 file: filePath,
                 setup: sg.setup
@@ -1252,7 +1254,7 @@ export const actions = {
         commit('testScenario', sg.test)
         dispatch('game/start', null, { root: true })
       }
-      nextTick(() => {
+      Vue.nextTick(() => {
         //        dispatch('settings/addRecentSave', { file: filePath, setup: sg.setup }, { root: true })
       })
       resolve(sg)
@@ -1789,13 +1791,17 @@ export const actions = {
     if (player === undefined || player === null) return
     if (state.resignation) return // a resigned game is over: no more moves
     const engine = this._vm.$engine.get()
+    // an AI answer takes at least a random 500-1500 ms, computing included (utils/ai-delay.js)
+    const answerTimePassed = startAiAnswerClock()
+    const gameId = state.id
     const { response } = await engine.writeMessage({
       id: randomId(),
       type: 'AI',
       payload: { gameId: state.id },
       seq: 1 + state.gameMessages.length,
       player,
-      // which AI computes the move: the seat's level (an engine without levels ignores it)
+      // which AI computes the move: the seat's level - easy, medium or hard (an engine without
+      // levels ignores it)
       level: aiLevelOf(state.players[player])
     })
     if (response?.type !== 'AI_MESSAGE') {
@@ -1803,6 +1809,9 @@ export const actions = {
       return
     }
     const { type, payload } = response.payload
+    await answerTimePassed()
+    // the game went on without this move while it waited (a resignation, a left game): drop it
+    if (state.id !== gameId || state.resignation || state.action?.player !== player) return
     await dispatch('apply', { type, payload })
   },
 

@@ -753,8 +753,8 @@
   "game-setup": {
     "additional-elements": "Papildomi elementai",
     "ai": {
-      "level-combo": "Combo DI",
       "level-easy": "Lengvas DI",
+      "level-hard": "Sunkus DI",
       "level-medium": "Vidutinis DI",
       "locked": "Negalima su šio žaidimo DI žaidėjais",
       "not-available": "DI negalimas",

@@ -753,8 +753,8 @@
   "game-setup": {
     "additional-elements": "Дополнительные элементы",
     "ai": {
-      "level-combo": "Комбо-ИИ",
       "level-easy": "Лёгкий ИИ",
+      "level-hard": "Сложный ИИ",
       "level-medium": "Средний ИИ",
       "locked": "Недоступно с ИИ-игроками этой игры",
       "not-available": "ИИ недоступен",

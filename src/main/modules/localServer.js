@@ -459,8 +459,9 @@ class GameServer {
     })
   }
 
-  // `level`: the AI level of the seat ('medium' or 'combo'; anything else - or none, from an older
-  // client - is 'easy'); kept on the seat as `aiLevel` beside `ai: true`
+  // `level`: the AI level of the seat ('medium' or 'hard'; 'combo', the strongest level of an
+  // older client, is 'hard'; anything else - or none - is 'easy'); kept on the seat as `aiLevel`
+  // beside `ai: true`
   async handleChangeSlotToAi (ws, { payload: { number, level } }) {
     if (this.status === 'started') {
       this.send(ws, { type: 'ERR', code: 'illegal-game-state', message: 'Game is already started' })
@@ -484,7 +485,7 @@ class GameServer {
     // a seat that is already an AI only changes its level: it keeps its name
     if (!slot.ai) slot.name = nextAiName(this.game.slots, slot)
     slot.ai = true
-    slot.aiLevel = ['medium', 'combo'].includes(level) ? level : 'easy'
+    slot.aiLevel = level === 'combo' ? 'hard' : (['medium', 'hard'].includes(level) ? level : 'easy')
     this.broadcast({
       type: 'SLOT',
       payload: { ...slot, gameId: this.game.gameId }

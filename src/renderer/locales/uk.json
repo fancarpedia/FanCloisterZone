@@ -753,8 +753,8 @@
   "game-setup": {
     "additional-elements": "Додаткові елементи",
     "ai": {
-      "level-combo": "Комбо ШІ",
       "level-easy": "Легкий ШІ",
+      "level-hard": "Складний ШІ",
       "level-medium": "Середній ШІ",
       "locked": "Недоступно з комп'ютерними гравцями цієї гри",
       "not-available": "Комп'ютерний гравець недоступний",

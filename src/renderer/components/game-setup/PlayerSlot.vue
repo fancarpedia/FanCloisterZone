@@ -208,7 +208,7 @@ export default {
     client: { type: String, default: null },
     name: { type: String, default: null },
     ai: { type: Boolean, default: false },
-    // an AI seat's level ('easy' | 'medium' | 'combo'); none (a seat from an older client / server) is 'easy'
+    // an AI seat's level ('easy' | 'medium' | 'hard'); none (a seat from an older client / server) is 'easy'
     aiLevel: { type: String, default: null },
     // 'ready' | 'not-ready' | null (no Ready on this page / seat)
     readyState: { type: String, default: null },

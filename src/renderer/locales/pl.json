@@ -753,8 +753,8 @@
   "game-setup": {
     "additional-elements": "Elementy dodatkowe",
     "ai": {
-      "level-combo": "AI Combo",
       "level-easy": "Łatwe AI",
+      "level-hard": "Trudne AI",
       "level-medium": "Średnie AI",
       "locked": "Niedostępne z graczami AI tej gry",
       "not-available": "AI niedostępne",

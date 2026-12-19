@@ -753,8 +753,8 @@
   "game-setup": {
     "additional-elements": "Aanvullende elementen",
     "ai": {
-      "level-combo": "Combo-AI",
       "level-easy": "Makkelijke AI",
+      "level-hard": "Moeilijke AI",
       "level-medium": "Gemiddelde AI",
       "locked": "Niet met de AI-spelers van dit spel",
       "not-available": "AI niet beschikbaar",

@@ -1,9 +1,9 @@
 {
-  "engine": "7.4.0-alpha.16",
+  "engine": "7.4.0-alpha.15",
   "levels": [
     "easy",
     "medium",
-    "combo"
+    "hard"
   ],
   "elements": [
     "small-follower",
@@ -70,6 +70,7 @@
     "corn-circle",
     "flier",
     "russian-trap",
+    "yaga",
     "gamblersluck",
     "monastery",
     "cleric",
@@ -125,9 +126,14 @@
         "tiny-city-scoring"
       ],
       "levels": [
-        "easy",
-        "medium"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     },
     {
       "id": "farmers",
@@ -138,9 +144,14 @@
       ],
       "rules": [],
       "levels": [
-        "easy",
-        "medium"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     },
     {
       "id": "big-follower",
@@ -151,8 +162,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "inn",
@@ -165,8 +181,13 @@
         "inn-and-cathedral-final-scoring"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "cathedral",
@@ -179,8 +200,13 @@
         "inn-and-cathedral-final-scoring"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "builder",
@@ -191,9 +217,14 @@
       ],
       "rules": [],
       "levels": [
-        "easy",
-        "medium"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     },
     {
       "id": "pig",
@@ -204,8 +235,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "pig-herd",
@@ -216,8 +252,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "traders",
@@ -228,9 +269,14 @@
       ],
       "rules": [],
       "levels": [
-        "easy",
-        "medium"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     },
     {
       "id": "shrine",
@@ -241,8 +287,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "well",
@@ -253,8 +304,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "waterfall",
@@ -265,8 +321,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "river",
@@ -277,8 +338,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "wind-rose",
@@ -289,8 +355,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "labyrinth",
@@ -303,8 +374,13 @@
         "labyrinth-variant"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "church",
@@ -315,8 +391,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "dragon",
@@ -329,9 +410,14 @@
         "dragon-move"
       ],
       "levels": [
-        "easy",
-        "medium"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     },
     {
       "id": "tower",
@@ -343,9 +429,14 @@
       ],
       "rules": [],
       "levels": [
-        "easy",
-        "medium"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     },
     {
       "id": "abbey",
@@ -356,8 +447,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "barn",
@@ -370,8 +466,13 @@
         "barn-placement"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "mayor",
@@ -382,8 +483,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "wagon",
@@ -396,8 +502,13 @@
         "wagon-move"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "king",
@@ -410,8 +521,13 @@
         "king-and-robber-scoring"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "robber",
@@ -424,8 +540,13 @@
         "king-and-robber-scoring"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "count",
@@ -439,8 +560,13 @@
         "coc-final-scoring"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "bridge",
@@ -451,8 +577,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "castle",
@@ -463,8 +594,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "bazaar",
@@ -477,8 +613,13 @@
         "bazaar-no-auction"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "shepherd",
@@ -489,9 +630,14 @@
       ],
       "rules": [],
       "levels": [
-        "easy",
-        "medium"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     },
     {
       "id": "hill",
@@ -504,8 +650,13 @@
         "hill-tiebreaker"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "vineyard",
@@ -518,8 +669,13 @@
         "vineyards-for-garden"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "big-top",
@@ -530,8 +686,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "acrobats",
@@ -542,8 +703,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "ringmaster",
@@ -554,8 +720,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "fairy",
@@ -568,9 +739,14 @@
         "fairy-placement"
       ],
       "levels": [
-        "easy",
-        "combo"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     },
     {
       "id": "princess",
@@ -583,8 +759,13 @@
         "princess-action"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "portal",
@@ -595,8 +776,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "garden",
@@ -607,8 +793,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "abbot",
@@ -619,8 +810,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "phantom",
@@ -631,8 +827,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "mage-witch",
@@ -644,9 +845,14 @@
       ],
       "rules": [],
       "levels": [
-        "easy",
-        "combo"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     },
     {
       "id": "gold",
@@ -657,8 +863,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "ferry",
@@ -669,8 +880,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "tunnel",
@@ -684,8 +900,13 @@
         "more-tunnel-tokens"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "festival",
@@ -698,8 +919,13 @@
         "festival-return"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "siege",
@@ -713,8 +939,13 @@
         "espace-variant"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "families",
@@ -725,8 +956,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "robbers-son",
@@ -739,8 +975,13 @@
         "robbers-son-action"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "la-porxada",
@@ -751,8 +992,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "flowers",
@@ -763,8 +1009,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "marketplace",
@@ -775,8 +1026,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "donkey",
@@ -787,9 +1043,14 @@
       ],
       "rules": [],
       "levels": [
-        "easy",
-        "combo"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     },
     {
       "id": "windmill",
@@ -800,8 +1061,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "meteorite",
@@ -814,8 +1080,13 @@
         "meteorite-impact"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "fishhut",
@@ -826,8 +1097,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "fishermen",
@@ -838,8 +1114,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "watchtower",
@@ -850,8 +1131,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "courier",
@@ -862,8 +1148,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "corn-circle",
@@ -874,8 +1165,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "flier",
@@ -886,8 +1182,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "russian-trap",
@@ -898,8 +1199,30 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
+    },
+    {
+      "id": "yaga",
+      "always": false,
+      "supported": true,
+      "elements": [
+        "yaga"
+      ],
+      "rules": [],
+      "levels": [
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "gamblersluck",
@@ -912,8 +1235,13 @@
         "gamblers-luck-mayor-table"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "monastery",
@@ -926,8 +1254,13 @@
         "keep-monasteries"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "cleric",
@@ -938,8 +1271,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "serf",
@@ -952,8 +1290,13 @@
         "serf-variant"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "kingdom-palace",
@@ -964,8 +1307,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "bards-lute",
@@ -978,8 +1326,13 @@
         "bards-notes-stack"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "decinsky-sneznik",
@@ -990,8 +1343,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "little-buildings",
@@ -1004,9 +1362,14 @@
         "little-buildings-scoring"
       ],
       "levels": [
-        "easy",
-        "combo"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     },
     {
       "id": "obelisk",
@@ -1017,8 +1380,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "mini-follower",
@@ -1029,8 +1397,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "curd-cheese",
@@ -1041,8 +1414,13 @@
       ],
       "rules": [],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "royal-privileges",
@@ -1055,8 +1433,13 @@
         "royal-privileges-redeal"
       ],
       "levels": [
-        "easy"
-      ]
+        1
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      }
     },
     {
       "id": "black-fairy",
@@ -1069,9 +1452,14 @@
         "black-fairy-placement"
       ],
       "levels": [
-        "easy",
-        "combo"
-      ]
+        1,
+        2
+      ],
+      "players": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 2
+      }
     }
   ]
 }

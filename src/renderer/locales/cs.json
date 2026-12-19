@@ -753,8 +753,8 @@
   "game-setup": {
     "additional-elements": "Další prvky",
     "ai": {
-      "level-combo": "Combo AI",
       "level-easy": "Lehká AI",
+      "level-hard": "Těžká AI",
       "level-medium": "Střední AI",
       "locked": "Ne s AI hráči této hry",
       "not-available": "AI není k dispozici",
