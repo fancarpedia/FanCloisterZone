@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.39",
+  "@version": "0.15.40-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -753,6 +753,7 @@
   "game-setup": {
     "additional-elements": "Elemente adiționale",
     "ai": {
+      "change-level": "Schimbă nivelul IA",
       "level-easy": "IA ușoară",
       "level-hard": "IA dificilă",
       "level-medium": "IA medie",
@@ -762,7 +763,8 @@
       "not-supported": "IA nu joacă",
       "supported": "IA poate juca asta",
       "supported-not-with": "IA poate juca asta — nu cu: {elements}",
-      "supported-only-without": "IA poate juca asta numai fără: {elements}"
+      "supported-only-without": "IA poate juca asta numai fără: {elements}",
+      "level-combo": "IA combo"
     },
     "altered-gameplay": "Desfășurare a jocului alterată",
     "altered-scoring": "Evaluare alterată",

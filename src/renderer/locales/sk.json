@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.39-ai",
+  "@version": "0.15.40-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -753,6 +753,7 @@
   "game-setup": {
     "additional-elements": "Dodatočné prvky",
     "ai": {
+      "change-level": "Zmeniť úroveň AI",
       "level-easy": "Ľahká AI",
       "level-hard": "Ťažká AI",
       "level-medium": "Stredná AI",
@@ -762,7 +763,8 @@
       "not-supported": "AI nehrá",
       "supported": "AI toto vie hrať",
       "supported-not-with": "AI to vie hrať — nie s: {elements}",
-      "supported-only-without": "AI to vie hrať len bez: {elements}"
+      "supported-only-without": "AI to vie hrať len bez: {elements}",
+      "level-combo": "Combo AI"
     },
     "altered-gameplay": "Pozmenené varianty",
     "altered-scoring": "Zmenené skóre",

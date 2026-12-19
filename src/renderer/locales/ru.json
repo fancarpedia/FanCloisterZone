@@ -2,7 +2,7 @@
   "@author": "pOison & Dextea & SonicDC",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.39-ai",
+  "@version": "0.15.40-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфигурации",
@@ -753,6 +753,7 @@
   "game-setup": {
     "additional-elements": "Дополнительные элементы",
     "ai": {
+      "change-level": "Изменить уровень ИИ",
       "level-easy": "Лёгкий ИИ",
       "level-hard": "Сложный ИИ",
       "level-medium": "Средний ИИ",
@@ -762,7 +763,8 @@
       "not-supported": "ИИ не играет",
       "supported": "ИИ может это играть",
       "supported-not-with": "ИИ может это играть — не с: {elements}",
-      "supported-only-without": "ИИ может это играть только без: {elements}"
+      "supported-only-without": "ИИ может это играть только без: {elements}",
+      "level-combo": "Комбо-ИИ"
     },
     "altered-gameplay": "Измененный геймплей",
     "altered-scoring": "Измененные очки",

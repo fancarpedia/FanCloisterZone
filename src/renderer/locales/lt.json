@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.39-ai",
+  "@version": "0.15.40-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -753,6 +753,7 @@
   "game-setup": {
     "additional-elements": "Papildomi elementai",
     "ai": {
+      "change-level": "Pakeisti DI lygį",
       "level-easy": "Lengvas DI",
       "level-hard": "Sunkus DI",
       "level-medium": "Vidutinis DI",
@@ -762,7 +763,8 @@
       "not-supported": "DI nežaidžia",
       "supported": "DI gali tai žaisti",
       "supported-not-with": "DI gali tai žaisti — ne su: {elements}",
-      "supported-only-without": "DI gali tai žaisti tik be: {elements}"
+      "supported-only-without": "DI gali tai žaisti tik be: {elements}",
+      "level-combo": "Combo DI"
     },
     "altered-gameplay": "Alternatyvi žaidimo eiga",
     "altered-scoring": "Alternatyvus taškų skaičiavimas",

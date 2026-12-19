@@ -404,6 +404,11 @@
     "value": "Desa la configuració de la partida",
     "source": "manual"
   },
+  "game-setup.ai.change-level": {
+    "en": "Change the AI level",
+    "value": "Canvia el nivell de la IA",
+    "source": "ai-claude"
+  },
   "game-setup.ai.level-combo": {
     "en": "Combo AI",
     "value": "IA Combo",
@@ -412,6 +417,11 @@
   "game-setup.ai.level-easy": {
     "en": "Easy AI",
     "value": "IA fàcil",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-hard": {
+    "en": "Hard AI",
+    "value": "IA difícil",
     "source": "ai-claude"
   },
   "game-setup.ai.level-medium": {

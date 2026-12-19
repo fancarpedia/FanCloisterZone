@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.39-ai",
+  "@version": "0.15.40-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -753,6 +753,7 @@
   "game-setup": {
     "additional-elements": "Додаткові елементи",
     "ai": {
+      "change-level": "Змінити рівень ШІ",
       "level-easy": "Легкий ШІ",
       "level-hard": "Складний ШІ",
       "level-medium": "Середній ШІ",
@@ -762,7 +763,8 @@
       "not-supported": "Комп'ютерний гравець не грає",
       "supported": "Комп'ютерний гравець може це грати",
       "supported-not-with": "Комп'ютерний гравець може це грати — не з: {elements}",
-      "supported-only-without": "Комп'ютерний гравець може це грати лише без: {elements}"
+      "supported-only-without": "Комп'ютерний гравець може це грати лише без: {elements}",
+      "level-combo": "Комбо ШІ"
     },
     "altered-gameplay": "Змінений перебіг гри",
     "altered-scoring": "Змінений підрахунок очок",

@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.39-ai",
+  "@version": "0.15.40-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -753,6 +753,7 @@
   "game-setup": {
     "additional-elements": "Elements addicionals",
     "ai": {
+      "change-level": "Canvia el nivell de la IA",
       "level-easy": "IA fàcil",
       "level-hard": "IA difícil",
       "level-medium": "IA mitjana",
@@ -762,7 +763,8 @@
       "not-supported": "La IA no juga",
       "supported": "La IA pot jugar això",
       "supported-not-with": "La IA pot jugar això — no amb: {elements}",
-      "supported-only-without": "La IA pot jugar això només sense: {elements}"
+      "supported-only-without": "La IA pot jugar això només sense: {elements}",
+      "level-combo": "IA Combo"
     },
     "altered-gameplay": "Modificacions del joc",
     "altered-scoring": "Modificacions de puntuació",

@@ -604,6 +604,11 @@
     "value": "Testų scenarijai",
     "source": "manual"
   },
+  "game-setup.ai.change-level": {
+    "en": "Change the AI level",
+    "value": "Pakeisti DI lygį",
+    "source": "ai-claude"
+  },
   "game-setup.ai.level-combo": {
     "en": "Combo AI",
     "value": "Combo DI",
@@ -612,6 +617,11 @@
   "game-setup.ai.level-easy": {
     "en": "Easy AI",
     "value": "Lengvas DI",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-hard": {
+    "en": "Hard AI",
+    "value": "Sunkus DI",
     "source": "ai-claude"
   },
   "game-setup.ai.level-medium": {

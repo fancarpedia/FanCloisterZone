@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.39-ai",
+  "@version": "0.15.40-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -753,6 +753,7 @@
   "game-setup": {
     "additional-elements": "Éléments supplémentaires",
     "ai": {
+      "change-level": "Changer le niveau de l'IA",
       "level-easy": "IA facile",
       "level-hard": "IA difficile",
       "level-medium": "IA moyenne",
@@ -762,7 +763,8 @@
       "not-supported": "L'IA ne joue pas",
       "supported": "L'IA peut jouer ceci",
       "supported-not-with": "L'IA peut jouer ceci — pas avec : {elements}",
-      "supported-only-without": "L'IA peut jouer ceci seulement sans : {elements}"
+      "supported-only-without": "L'IA peut jouer ceci seulement sans : {elements}",
+      "level-combo": "IA Combo"
     },
     "altered-gameplay": "Règles modifiées",
     "altered-scoring": "Évaluations modifiées",

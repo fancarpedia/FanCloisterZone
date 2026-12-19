@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.39-ai",
+  "@version": "0.15.40-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -753,6 +753,7 @@
   "game-setup": {
     "additional-elements": "Zusätzliche Elemente",
     "ai": {
+      "change-level": "Stufe des Computergegners ändern",
       "level-easy": "Leichter Computergegner",
       "level-hard": "Schwerer Computergegner",
       "level-medium": "Mittlerer Computergegner",
@@ -762,7 +763,8 @@
       "not-supported": "Der Computergegner spielt nicht",
       "supported": "Der Computergegner kann das spielen",
       "supported-not-with": "Der Computergegner kann das spielen — nicht mit: {elements}",
-      "supported-only-without": "Der Computergegner kann das nur spielen ohne: {elements}"
+      "supported-only-without": "Der Computergegner kann das nur spielen ohne: {elements}",
+      "level-combo": "Combo-Computergegner"
     },
     "altered-gameplay": "Geänderte Spielregeln",
     "altered-scoring": "Geänderte Wertungsregeln",

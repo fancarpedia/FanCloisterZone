@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.39-ai",
+  "@version": "0.15.40-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -753,6 +753,7 @@
   "game-setup": {
     "additional-elements": "Aanvullende elementen",
     "ai": {
+      "change-level": "AI-niveau wijzigen",
       "level-easy": "Makkelijke AI",
       "level-hard": "Moeilijke AI",
       "level-medium": "Gemiddelde AI",
@@ -762,7 +763,8 @@
       "not-supported": "De AI speelt niet",
       "supported": "De AI kan dit spelen",
       "supported-not-with": "De AI kan dit spelen — niet met: {elements}",
-      "supported-only-without": "De AI kan dit alleen spelen zonder: {elements}"
+      "supported-only-without": "De AI kan dit alleen spelen zonder: {elements}",
+      "level-combo": "Combo-AI"
     },
     "altered-gameplay": "Afwijkend spelverloop",
     "altered-scoring": "Afwijkende puntentelling",

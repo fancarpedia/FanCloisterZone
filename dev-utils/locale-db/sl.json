@@ -489,6 +489,11 @@
     "value": "Grmovje konča ceste in deli polja, rože tvoje barve dajo +3 točke, osel prepreči dokončanje območij na svoji ploščici, obkrožen mlin na veter pa prinese točke.",
     "source": "manual"
   },
+  "game-setup.ai.change-level": {
+    "en": "Change the AI level",
+    "value": "Spremeni raven AI",
+    "source": "ai-claude"
+  },
   "game-setup.ai.level-combo": {
     "en": "Combo AI",
     "value": "Kombinirani AI",
@@ -497,6 +502,11 @@
   "game-setup.ai.level-easy": {
     "en": "Easy AI",
     "value": "Lahki AI",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-hard": {
+    "en": "Hard AI",
+    "value": "Težki AI",
     "source": "ai-claude"
   },
   "game-setup.ai.level-medium": {

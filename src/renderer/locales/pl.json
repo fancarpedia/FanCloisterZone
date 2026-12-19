@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.39-ai",
+  "@version": "0.15.40-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -753,6 +753,7 @@
   "game-setup": {
     "additional-elements": "Elementy dodatkowe",
     "ai": {
+      "change-level": "Zmień poziom AI",
       "level-easy": "Łatwe AI",
       "level-hard": "Trudne AI",
       "level-medium": "Średnie AI",
@@ -762,7 +763,8 @@
       "not-supported": "AI nie gra",
       "supported": "AI może w to grać",
       "supported-not-with": "AI może w to grać — nie z: {elements}",
-      "supported-only-without": "AI może w to grać tylko bez: {elements}"
+      "supported-only-without": "AI może w to grać tylko bez: {elements}",
+      "level-combo": "AI Combo"
     },
     "altered-gameplay": "Zmienione zasady",
     "altered-scoring": "Zmieniona punktacja",

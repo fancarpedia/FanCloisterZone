@@ -489,6 +489,11 @@
     "value": "Los arbustos cierran caminos y dividen campos, las flores de tu color suman +3 puntos, el burro impide completar elementos en su loseta y los molinos puntúan al rodearse.",
     "source": "manual"
   },
+  "game-setup.ai.change-level": {
+    "en": "Change the AI level",
+    "value": "Cambiar el nivel de la IA",
+    "source": "ai-claude"
+  },
   "game-setup.ai.level-combo": {
     "en": "Combo AI",
     "value": "IA combo",
@@ -497,6 +502,11 @@
   "game-setup.ai.level-easy": {
     "en": "Easy AI",
     "value": "IA fácil",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-hard": {
+    "en": "Hard AI",
+    "value": "IA difícil",
     "source": "ai-claude"
   },
   "game-setup.ai.level-medium": {

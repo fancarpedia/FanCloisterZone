@@ -1454,6 +1454,11 @@
     "value": "Додаткові елементи",
     "source": "manual"
   },
+  "game-setup.ai.change-level": {
+    "en": "Change the AI level",
+    "value": "Змінити рівень ШІ",
+    "source": "ai-claude"
+  },
   "game-setup.ai.level-combo": {
     "en": "Combo AI",
     "value": "Комбо ШІ",
@@ -1462,6 +1467,11 @@
   "game-setup.ai.level-easy": {
     "en": "Easy AI",
     "value": "Легкий ШІ",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-hard": {
+    "en": "Hard AI",
+    "value": "Складний ШІ",
     "source": "ai-claude"
   },
   "game-setup.ai.level-medium": {

@@ -469,6 +469,11 @@
     "value": "Kríky ukončujú cesty a delia lúky, kvety vašej farby pridajú +3 body, somár bráni dokončeniu prvkov na svojej kartičke a veterné mlyny bodujú, keď sú obkolesené.",
     "source": "manual"
   },
+  "game-setup.ai.change-level": {
+    "en": "Change the AI level",
+    "value": "Zmeniť úroveň AI",
+    "source": "ai-claude"
+  },
   "game-setup.ai.level-combo": {
     "en": "Combo AI",
     "value": "Combo AI",
@@ -477,6 +482,11 @@
   "game-setup.ai.level-easy": {
     "en": "Easy AI",
     "value": "Ľahká AI",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-hard": {
+    "en": "Hard AI",
+    "value": "Ťažká AI",
     "source": "ai-claude"
   },
   "game-setup.ai.level-medium": {

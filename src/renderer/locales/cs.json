@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.39-ai",
+  "@version": "0.15.40-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -753,6 +753,7 @@
   "game-setup": {
     "additional-elements": "Další prvky",
     "ai": {
+      "change-level": "Změnit úroveň AI",
       "level-easy": "Lehká AI",
       "level-hard": "Těžká AI",
       "level-medium": "Střední AI",
@@ -762,7 +763,8 @@
       "not-supported": "AI nehraje",
       "supported": "AI tohle umí hrát",
       "supported-not-with": "AI to umí hrát — ne s: {elements}",
-      "supported-only-without": "AI to umí hrát jen bez: {elements}"
+      "supported-only-without": "AI to umí hrát jen bez: {elements}",
+      "level-combo": "Combo AI"
     },
     "altered-gameplay": "Změněná hratelnost",
     "altered-scoring": "Změněné hodnocení",

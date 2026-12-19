@@ -289,6 +289,16 @@
     "value": "Tufișurile închid drumuri și împart câmpuri, florile culorii tale dau +3 puncte, măgarul blochează finalizarea pe cartonașul lui, iar morile înconjurate aduc puncte.",
     "source": "manual"
   },
+  "game-setup.ai.change-level": {
+    "en": "Change the AI level",
+    "value": "Schimbă nivelul IA",
+    "source": "ai-claude"
+  },
+  "game-setup.ai.level-hard": {
+    "en": "Hard AI",
+    "value": "IA dificilă",
+    "source": "ai-claude"
+  },
   "game-setup.ai.locked": {
     "en": "Not with the AI players of this game",
     "value": "Nu cu jucătorii IA ai acestei partide",
