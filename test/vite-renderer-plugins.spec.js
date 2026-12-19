@@ -170,6 +170,13 @@ describe('runtime dependencies (vite-plugin-electron-renderer)', () => {
     }
   })
 
+  it('bundles vue and what installs into it: one Vue with Vuetify, which Vite bundles', () => {
+    for (const name of ['vue', 'vuex', 'vue-router', 'vue-i18n']) {
+      expect(pkg.dependencies[name], name).toBeTruthy()
+      expect(resolve[name], name).toBeUndefined()
+    }
+  })
+
   it('paper\'s wrapper exports every name the renderer imports from it', async () => {
     const wrapper = await resolve['paper/dist/paper-core'].build({})
     const imported = new Set()

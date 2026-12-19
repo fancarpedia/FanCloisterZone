@@ -124,10 +124,13 @@ export function rawOhm () {
  * vite-plugin-electron-renderer's `resolve` option: every package in `dependencies` stays a
  * runtime require(), as webpack-node-externals did. Except:
  * - lodash: plain JS, bundled by Vite (the plugin's generated wrapper breaks on its `toString`);
+ * - vue and the libraries that install into it (vuex, vue-router, vue-i18n): Vuetify (bundled by
+ *   Vite) imports vue, so a runtime require() of vue would be a second Vue next to it ("Vuetify is
+ *   not properly initialized");
  * - paper/dist/paper-core (a sub-path the renderer imports): its classes are getters on its
  *   PaperScope, which the generated wrapper misses, so the imported names are listed here.
  */
-export const BUNDLED_DEPENDENCIES = ['lodash']
+export const BUNDLED_DEPENDENCIES = ['lodash', 'vue', 'vuex', 'vue-router', 'vue-i18n']
 export const PAPER_EXPORTS = ['PaperScope', 'Path', 'Point']
 
 export function runtimeDependencies (dependencies) {

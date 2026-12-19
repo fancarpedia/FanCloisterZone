@@ -1,3 +1,18 @@
+const path = require('path')
+const vuePlugin = require('eslint-plugin-vue')
+
+// @nuxtjs/eslint-config picks eslint-plugin-vue's Vue 2 rules only when Nuxt 2 is installed, and
+// the Vue 3 set otherwise. This app is Vue 2 without Nuxt (docs/VITE_MIGRATION.md): add the Vue 2
+// set and switch off the rules that only the Vue 3 set has (destroyed, .native, slot-scope... are
+// right in Vue 2). Computed from the plugin's own configs, so it follows plugin updates.
+const vueConfigRules = name => {
+  const config = vuePlugin.configs[name] || {}
+  const inherited = [].concat(config.extends || []).map(file => vueConfigRules(path.basename(file, '.js').replace(/^vue2-/, '')))
+  return Object.assign({}, ...inherited, config.rules)
+}
+const vue2Rules = vueConfigRules('recommended')
+const VUE3_ONLY_OFF = Object.fromEntries(Object.keys(vueConfigRules('vue3-recommended')).filter(rule => !(rule in vue2Rules)).map(rule => [rule, 'off']))
+
 module.exports = {
   root: true,
   env: {
@@ -14,10 +29,14 @@ module.exports = {
     requireConfigFile: false
   },
   extends: [
-    '@nuxtjs'
+    '@nuxtjs',
+    'plugin:vue/recommended'
   ],
   // add your custom rules here
   rules: {
+    ...VUE3_ONLY_OFF,
+    // what @nuxtjs/eslint-config sets for Nuxt 2: Vue 2 has no v-model arguments
+    'vue/no-v-model-argument': 'error',
     // StandardJS — The Rules
     'indent': ['error', 2], // 2 spaces – for indentation
     'max-len': 'off',
