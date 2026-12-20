@@ -1,4 +1,4 @@
-// Recorded sounds (Hills & Sheep, dragon, Mini Meeple, castle), all mp3: see LICENSE-SOUNDS.md for
+// Recorded sounds (Hills & Sheep, dragon, Mini Meeple, castle, Big Top), all mp3: see LICENSE-SOUNDS.md for
 // their sources and licenses.
 
 // the sheep's bleat: a recording (assets/audio/universfield-sheep-bleat-122256.mp3)
@@ -19,6 +19,15 @@ function play (url) {
   } catch (e) {
     // no audio here: silent
   }
+}
+
+// the "tadaa": a recording (assets/audio/freesound_community-tadaa-47995.mp3)
+const TADAA = require('~/assets/audio/freesound_community-tadaa-47995.mp3')
+const TADAA_URL = TADAA?.default ? TADAA.default : TADAA
+
+/** The "tadaa": an animal token is revealed under the Big Top. */
+export function playTadaa () {
+  play(TADAA_URL)
 }
 
 // the brass fanfare: a recording (assets/audio/mixkit-grand-brass-fanfare-631.mp3)

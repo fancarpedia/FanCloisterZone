@@ -134,6 +134,15 @@
     >
       <rect :data-reveal="'sheep-' + d.key" x="-150" y="-150" width="300" height="300" fill="none" />
     </g>
+    <!-- an animal token just revealed under the Big Top: the anchor its flight starts at
+         (revealBigTop), upright in the middle of the Big Top's tile -->
+    <g
+      v-for="r in flyingBigTop"
+      :key="'bigtop-' + r.key"
+      :transform="transformPosition(r.position) + ' ' + upright(450, 450)"
+    >
+      <rect :data-reveal="'bigtop-' + r.key" x="250" y="250" width="400" height="400" fill="none" />
+    </g>
     <!-- awards just received: the anchors their flights start at or pass by (AwardTokenFlight,
          award-holder awardSources), one per tile — the gold box, else the middle of the tile (a
          trade good's tile, a monastery, the La Porxada tile, the city / road / barn / monastery
@@ -167,9 +176,11 @@ import { mapGetters, mapState } from 'vuex'
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 import Dice from '@/components/game/tokens/Dice'
-import { playBleat, playHowl } from '@/utils/sheep-sound'
+import AnimalToken from '@/components/game/tokens/AnimalToken'
+import { playBleat, playHowl, playTadaa } from '@/utils/sheep-sound'
 import { revealAxis } from '@/utils/royal-privileges'
 import { commonSupplyElement } from '@/utils/award-flight'
+import { bigTopReveal } from '@/utils/big-top-flight'
 import { FLYING_TOKENS, awardSources, goodsFromKey } from '@/utils/award-holder'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
@@ -225,7 +236,8 @@ export default {
     // the keys of the Gambler's Luck shields still in flight (hidden on the board till they land)
     // flyingDice: the dice rolls in flight ({ key, position, value })
     // flyingSheep: the sheep draws in flight ({ key, pointer, token })
-    return { TOKENS_SVG, SHIELD_SRC, revealing: [], flyingShields: [], flyingDice: [], flyingSheep: [] }
+    // flyingBigTop: the animal tokens revealed under the Big Top in flight ({ key, position, token, scorers })
+    return { TOKENS_SVG, SHIELD_SRC, revealing: [], flyingShields: [], flyingDice: [], flyingSheep: [], flyingBigTop: [] }
   },
 
   computed: {
@@ -255,6 +267,25 @@ export default {
         })
       })
       return rolls
+    },
+
+    // every animal token revealed under the Big Top: { key: turn:event, position, token, scorers (the
+    // players its points went to, from the points event right after it) }
+    bigTopReveals () {
+      const reveals = []
+      const history = this.$store.state.game.history || []
+      history.forEach((turn, t) => {
+        const events = turn.events || []
+        events.forEach((ev, e) => {
+          if (ev.type !== 'token-placed' || !String(ev.token || '').startsWith('BIGTOP_') || !Array.isArray(ev.to)) return
+          const next = events[e + 1]
+          const scorers = next && next.type === 'points'
+            ? [...new Set((next.points || []).filter(p => String(p.name || '').startsWith('bigtop')).map(p => p.player))]
+            : []
+          reveals.push({ key: `${t}:${e}`, position: ev.to, token: ev.token, scorers })
+        })
+      })
+      return reveals
     },
 
     // every sheep token drawn for a flock (Hills & Sheep), the wolf too: { key: turn:event,
@@ -383,6 +414,22 @@ export default {
 
     // A sheep token just drawn (a new draw in the history): the drawn sheep, or the wolf, flies up
     // from the shepherd, face up, and back. Only in play (see inPlay).
+    bigTopReveals (now, before) {
+      if (!this.inPlay() || !before) return
+      const known = new Set(before.map(r => r.key))
+      for (const reveal of now.filter(r => !known.has(r.key))) {
+        this.flyingBigTop.push(reveal)
+        this.revealQueue = this.revealQueue
+          .then(() => this.revealBigTop(reveal))
+          .catch(() => {})
+          .then(() => {
+            this.flyingBigTop = this.flyingBigTop.filter(r => r !== reveal)
+          })
+        // the Big Top moves on only once it is revealed (MeepleLayer)
+        bigTopReveal.pending = this.revealQueue
+      }
+    },
+
     sheepDraws (now, before) {
       if (!this.inPlay() || !before) return
       const known = new Set(before.map(d => d.key))
@@ -568,6 +615,54 @@ export default {
         endEl: shepherd
       })
       sound()
+    },
+
+    // An animal token revealed under the Big Top: it flies up from the Big Top's tile to the middle
+    // of the window with a "tadaa" (sounds on: the beep setting), is shown, then a copy of it flies
+    // into the points of each player it scored for (PlayerPanel .points); scoring nobody, it fades
+    // away in the middle.
+    async revealBigTop (reveal) {
+      await this.$nextTick()
+      const sound = () => { if (this.$store.state.settings.beep) playTadaa() }
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sound()
+        return
+      }
+      const el = this.$el && this.$el.querySelector(`[data-reveal="bigtop-${reveal.key}"]`)
+      const rect = el ? el.getBoundingClientRect() : null
+      const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * REVEAL_SIZE)
+      const face = { component: AnimalToken, props: { points: parseInt(reveal.token.split('_')[1], 10) } }
+      const at = r => `translate(${r.left + r.width / 2 - window.innerWidth / 2}px, ${r.top + r.height / 2 - window.innerHeight / 2}px) scale(${Math.max(r.width, r.height) / size})`
+      const glow = 'drop-shadow(0 0 28px rgba(255, 210, 90, 0.85))'
+      const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0))'
+      const shown = this.createOverlay(size, 0, null, face)
+      sound()
+      await shown.box.animate([
+        rect && rect.width ? { transform: at(rect), filter: noGlow } : { transform: 'scale(0.05)', filter: noGlow },
+        { transform: 'translate(0px, 0px) scale(1)', filter: glow }
+      ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
+      await sleep(SHOWN_MS)
+      if (this._isDestroyed) return
+      // one copy into each scorer's points (wherever their panel is now)
+      const targets = reveal.scorers
+        .map(p => document.querySelector(`[data-player-panel="${p}"] .points`) || document.querySelector(`[data-player-panel="${p}"]`))
+        .map(t => t && t.getBoundingClientRect())
+        .filter(r => r && r.width)
+      if (!targets.length) {
+        await shown.box.animate([
+          { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
+          { transform: 'translate(0px, 0px) scale(0.6)', opacity: 0 }
+        ], { duration: RETURN_MS, easing: 'ease-in', fill: 'forwards' }).finished
+        this.removeOverlay(shown)
+        return
+      }
+      const copies = targets.map(() => this.createOverlay(size, 0, null, face))
+      this.removeOverlay(shown)
+      await Promise.all(copies.map((copy, i) => copy.box.animate([
+        { transform: 'translate(0px, 0px) scale(1)', filter: glow, opacity: 1 },
+        { transform: at(targets[i]), filter: noGlow, opacity: 1 }
+      ], { duration: RETURN_MS * 1.5, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished))
+      for (const copy of copies) this.removeOverlay(copy)
     },
 
     // the shepherd a sheep token was drawn for, as MeepleLayer draws it (data-meeple-anchor): the

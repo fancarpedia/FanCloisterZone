@@ -22,6 +22,7 @@ not the AGPL.
 | dragon-studio-dragon-roar-5-364611.mp3 | the dragon takes a step | Dragon Studio |
 | dragon-studio-dragon-wings-flapping-478385.mp3 | the dragon flies to a volcano; waiting for a dragon step | Dragon Studio |
 | openmindaudio-cartoon-comedy-stinger-mini-smile-jump-500925.mp3 | Mini Meeple: one is earned | OpenMindAudio |
+| freesound_community-tadaa-47995.mp3 | Under the Big Top: an animal token is revealed | freesound_community |
 
 One more sound comes from [Mixkit](https://mixkit.co) and is used under the **Mixkit Sound Effects
 Free License** (https://mixkit.co/license/#sfxFree):

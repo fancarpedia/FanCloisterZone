@@ -138,7 +138,8 @@
         v-for="n in group.neutral"
         :key="n.type"
         :transform="`translate(${n.x} ${n.y})`"
-        :class="n.type"
+        :class="[n.type, { flying: n.type === 'bigtop' && bigTopHidden }]"
+        :data-neutral-anchor="n.type"
       >
         <use
           :width="BASE_SIZE * (n.sizeCoeficient ? n.sizeCoeficient : 0.42)"
@@ -275,6 +276,7 @@ import { playRoar, playWings, setWingsLoop } from '@/utils/sheep-sound'
 import { isDragonStep } from '@/utils/dragon-history'
 import { commonSupplyElement } from '@/utils/award-flight'
 import { flyDragon, screenBox } from '@/utils/dragon-flight'
+import { bigTopReveal, bigTopScoredAtEnd } from '@/utils/big-top-flight'
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 const NEUTRAL_SVG = require('~/assets/neutral.svg')
@@ -298,15 +300,34 @@ export default {
       BASE_SIZE,
       MEEPLE_SIZE: BASE_SIZE * 0.32,
       mouseOver: null,
+      // the Big Top waits on its old tile while its animal token is revealed (null: none waits)
+      bigTopHold: null,
+      // the Big Top flies (flyBigTop): the board's own is hidden meanwhile
+      bigTopFlying: false,
+      // the Big Top is about to fly back into the common supply: still shown till it leaves
+      bigTopLeaving: false,
       // the dragon flies to a volcano (flyDragon): the board's own dragon is hidden meanwhile
       dragonFlying: false
     }
   },
 
   computed: {
+    // the Big Top as drawn: { placement } on its tile (the one it waits on, while held back)
+    bigtop () {
+      const position = this.bigTopHold || this.bigTopPlaced
+      return position ? { placement: { position, feature: 'Circus', location: 'I' } } : null
+    },
+
+    // the board's Big Top is hidden: flying, or back in the common supply after the final scoring
+    bigTopHidden () {
+      return this.bigTopFlying || (this.bigTopScoredAtEnd && !this.bigTopLeaving)
+    },
+
     ...mapState({
       castles: state => state.game.features.filter(f => f.type === 'Castle'),
       dragon: state => state.game.neutralFigures.dragon,
+      // the Big Top was scored at the final scoring: back in the common supply, not on the board
+      bigTopScoredAtEnd: state => bigTopScoredAtEnd(state.game.history),
       // the game waits for the dragon's next step
       waitingForDragon: state => state.game.phase === 'DragonMovePhase' && !!state.game.action,
       dragonArrowsShown: state => !!(state.board.layers.DragonPathLayer || state.board.layers.DragonFlightLayer),
@@ -315,9 +336,10 @@ export default {
       count: state => state.game.neutralFigures.count,
       mage: state => state.game.neutralFigures.mage,
       witch: state => state.game.neutralFigures.witch,
-      bigtop: state => {
+      // the Big Top's placement in the game state (bigtop: as drawn, held back while it waits)
+      bigTopPlaced: state => {
         const bt = state.game.neutralFigures.bigtop
-        return bt ? { placement: { position: bt.placement, feature: 'Circus', location: 'I' } } : null
+        return bt ? bt.placement : null
       },
       courier: state => state.game.neutralFigures.courier,
       donkey: state => state.game.neutralFigures.donkey,
@@ -528,6 +550,25 @@ export default {
       if (moved && this.historyGrowth >= 0 && this.historyGrowth <= 1) this.flyVolcano(before)
     },
 
+    // The Big Top in play (no sound): the first circus tile placed, it flies out of the common
+    // supply onto it; scored during the game, it waits on its old tile till its animal token is
+    // revealed (TokenLayer), then flies to its new circus tile.
+    bigTopPlaced (now, before) {
+      if (!now || this.historyGrowth < 0 || this.historyGrowth > 1) return
+      if (!before) {
+        this.flyBigTop(screenBox(commonSupplyElement()))
+      } else if (before[0] !== now[0] || before[1] !== now[1]) {
+        this.moveBigTopAfterReveal(before)
+      }
+    },
+
+    // Scored at the final scoring: once its animal token is revealed, the Big Top flies back into
+    // the common supply.
+    bigTopScoredAtEnd (now, before) {
+      if (!now || before || this.historyGrowth < 0 || this.historyGrowth > 1 || !this.bigTopPlaced) return
+      this.returnBigTop()
+    },
+
     // the wings flap, repeated, while the game waits for a dragon step (sounds on: the beep
     // setting); they stop after the playback under way, never cut
     waitingForDragon: {
@@ -565,6 +606,49 @@ export default {
         await flyDragon(from, () => this.$el && this.$el.querySelector('[data-dragon-anchor]'))
       } finally {
         this.dragonFlying = false
+      }
+    },
+
+    // the Big Top on the board (data-neutral-anchor), or null
+    bigTopElement () {
+      return this.$el && this.$el.querySelector('[data-neutral-anchor="bigtop"]')
+    },
+
+    // fly the Big Top from the screen box `from` onto its tile (as drawn after the next render)
+    async flyBigTop (from) {
+      if (!from) return
+      this.bigTopFlying = true
+      try {
+        await this.$nextTick()
+        await flyDragon(from, () => this.bigTopElement(), { figure: 'big-top' })
+      } finally {
+        this.bigTopFlying = false
+      }
+    },
+
+    async moveBigTopAfterReveal (old) {
+      this.bigTopHold = old
+      try {
+        await this.$nextTick()
+        await bigTopReveal.pending
+      } finally {
+        const from = screenBox(this.bigTopElement())
+        this.bigTopHold = null
+        await this.flyBigTop(from)
+      }
+    },
+
+    async returnBigTop () {
+      this.bigTopLeaving = true
+      try {
+        await this.$nextTick()
+        await bigTopReveal.pending
+        const from = screenBox(this.bigTopElement())
+        this.bigTopFlying = true
+        if (from) await flyDragon(from, commonSupplyElement, { figure: 'big-top' })
+      } finally {
+        this.bigTopLeaving = false
+        this.bigTopFlying = false
       }
     },
 
@@ -683,6 +767,10 @@ export default {
   // flying to a volcano (flyDragon): the overlay is drawn instead
   &.flying
     visibility: hidden
+
+// the Big Top flying (flyBigTop), or back in the common supply after the final scoring
+.bigtop.flying
+  visibility: hidden
 
   text
     fill: white !important
