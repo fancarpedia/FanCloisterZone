@@ -267,6 +267,8 @@ import LayerMixin from '@/components/game/layers/LayerMixin'
 import { BASE_SIZE } from '@/constants/ui'
 import { FOLLOWER_ORDERING } from '@/constants/ordering'
 import { bus } from '@/utils/event-bus'
+import { playRoar } from '@/utils/sheep-sound'
+import { isDragonStep } from '@/utils/dragon-history'
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 const NEUTRAL_SVG = require('~/assets/neutral.svg')
@@ -495,6 +497,13 @@ export default {
   watch: {
     meepleSelect (val) {
       this.mouseOver = null
+    },
+
+    // the dragon roars at every step of its flight (sounds on: the beep setting) — a move to a
+    // neighbouring tile while flying; not when it is first placed, nor on undo
+    dragon (now, before) {
+      if (!this.$store.state.settings.beep) return
+      if (isDragonStep(before, now)) playRoar()
     }
   },
 

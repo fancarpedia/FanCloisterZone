@@ -69,3 +69,14 @@ export const hideDragonMove = store => {
   store.dispatch('board/hideLayerDebounced', { layer: 'DragonPathLayer' })
   store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
 }
+
+/** True when the dragon went from `before` to `now` (game state neutralFigures.dragon) by one step
+ *  of its flight: it was flying (visited is sent only in the dragon move phase) and moved to a
+ *  neighbouring tile. Not its first placement, not an undo (the path got shorter). */
+export const isDragonStep = (before, now) => {
+  if (!before || !now || !before.visited || !before.position || !now.position) return false
+  if (now.visited && now.visited.length < before.visited.length) return false
+  const [x0, y0] = before.position
+  const [x1, y1] = now.position
+  return Math.abs(x1 - x0) + Math.abs(y1 - y0) === 1
+}

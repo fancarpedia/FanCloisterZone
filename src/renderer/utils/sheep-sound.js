@@ -1,4 +1,4 @@
-// Hills & Sheep sounds: recordings from Pixabay (Pixabay Content License, see LICENSE-SOUNDS.md).
+// Hills & Sheep and dragon sounds: recordings from Pixabay (Pixabay Content License, see LICENSE-SOUNDS.md).
 
 // the sheep's bleat: a recording (assets/audio/universfield-sheep-bleat-122256.mp3)
 const BLEAT = require('~/assets/audio/universfield-sheep-bleat-122256.mp3')
@@ -27,4 +27,13 @@ const HOWL_URL = HOWL?.default ? HOWL.default : HOWL
 /** The wolf's howl: the wolf was drawn. */
 export function playHowl () {
   play(HOWL_URL)
+}
+
+// the dragon's roar: a recording (assets/audio/dragon-studio-dragon-roar-5-364611.mp3)
+const ROAR = require('~/assets/audio/dragon-studio-dragon-roar-5-364611.mp3')
+const ROAR_URL = ROAR?.default ? ROAR.default : ROAR
+
+/** The dragon's roar: the dragon took a step. */
+export function playRoar () {
+  play(ROAR_URL)
 }
