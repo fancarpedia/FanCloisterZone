@@ -302,7 +302,7 @@ export default {
     // player — a game of AI players only is not started
     canStart () {
       if (!this.slots) return false // the game has not arrived yet
-      return this.slotsAssigned && this.slotsReserved && !this.notReadySlots.length
+      return this.slotsAssigned && this.humanRuleMet && !this.notReadySlots.length
     },
 
     // the owner just changed an option / the setup (a system chat line): highlighted for a moment
@@ -361,7 +361,7 @@ export default {
           ? this.$t('game-setup.open-game.assign-all-players-to-start')
           : this.$t('game-setup.open-game.no-player-in-game')
       }
-      if (!this.slotsReserved) {
+      if (!this.humanRuleMet) {
         return this.$t('game-setup.open-game.no-human-player')
       }
       // who the host waits for (the players themselves have the Ready button instead)
@@ -383,6 +383,12 @@ export default {
     // a human player is seated (an AI seat does not count)
     slotsReserved () {
       return !!this.slots.find(slot => slot.clientId && !slot.ai)
+    },
+
+    // An online game needs a human player. A local one may be played by AI players only: the
+    // owner's client runs every AI seat, so the game plays itself and can be watched.
+    humanRuleMet () {
+      return this.slotsReserved || !this.online
     },
 
     // my human seats, for the local players limit — AI seats I run do not count

@@ -16,28 +16,33 @@ const computed = name => {
 const canStart = computed('canStart')
 const startInfo = computed('startInfo')
 const slotsReserved = computed('slotsReserved')
+const humanRuleMet = computed('humanRuleMet')
 const t = key => key
 
-describe('a game needs a human player to start', () => {
+// an online game needs a human player; a local one may be AI players only
+const seated = (slots, online) => {
+  const reserved = slotsReserved({ slots })
+  return { slots, online, slotsAssigned: true, slotsReserved: reserved, humanRuleMet: humanRuleMet({ slotsReserved: reserved, online }), notReadySlots: [], $t: t }
+}
+
+describe('an online game needs a human player to start', () => {
   const human = { clientId: 'A', sessionId: 's', ai: false }
   const ai = { clientId: 'A', sessionId: 's', ai: true }
 
   it('AI players only: no start, and the header says why', () => {
-    const slots = [ai, ai]
-    const ctx = { slots, slotsAssigned: true, slotsReserved: slotsReserved({ slots }), $t: t }
+    const ctx = seated([ai, ai], true)
     expect(canStart(ctx)).toBe(false)
     expect(startInfo(ctx)).toBe('game-setup.open-game.no-human-player')
   })
 
   it('a human with AI players starts', () => {
-    const slots = [human, ai]
-    const ctx = { slots, slotsAssigned: true, slotsReserved: slotsReserved({ slots }), notReadySlots: [], $t: t }
+    const ctx = seated([human, ai], true)
     expect(canStart(ctx)).toBe(true)
     expect(startInfo(ctx)).toBe(null)
   })
 
   it('nobody seated yet: the old message', () => {
-    const ctx = { slots: [{}], slotsAssigned: false, slotsReserved: false, readOnly: false, $t: t }
+    const ctx = { slots: [{}], slotsAssigned: false, slotsReserved: false, humanRuleMet: false, readOnly: false, $t: t }
     expect(canStart(ctx)).toBe(false)
     expect(startInfo(ctx)).toBe('game-setup.open-game.no-player-in-game')
   })
@@ -50,7 +55,7 @@ describe('a game needs a human player to start', () => {
 
   it('Start waits until the other players are ready', () => {
     const slots = [host, bob]
-    const ctx = { slots, slotsAssigned: true, slotsReserved: true, isOwner: true, notReadySlots: ready(slots), $t: (k, p) => k + (p ? ':' + p.names : '') }
+    const ctx = { slots, slotsAssigned: true, slotsReserved: true, humanRuleMet: true, isOwner: true, notReadySlots: ready(slots), $t: (k, p) => k + (p ? ':' + p.names : '') }
     expect(canStart(ctx)).toBe(false)
     expect(startInfo(ctx)).toBe('game-setup.open-game.waiting-for-ready:Bob')
   })
@@ -68,5 +73,26 @@ describe('a game needs a human player to start', () => {
 
   it('the header shows it', () => {
     expect(src).toContain(':info="startInfo"')
+  })
+})
+
+describe('a local game may be played by AI players only', () => {
+  const human = { clientId: 'A', sessionId: 's', ai: false }
+  const ai = { clientId: 'A', sessionId: 's', ai: true }
+
+  it('AI players only start, with nothing in the header', () => {
+    const ctx = seated([ai, ai], false)
+    expect(canStart(ctx)).toBe(true)
+    expect(startInfo(ctx)).toBe(null)
+  })
+
+  it('a human with AI players still starts', () => {
+    expect(canStart(seated([human, ai], false))).toBe(true)
+  })
+
+  it('every seat must still be taken', () => {
+    const ctx = { ...seated([ai, ai], false), slotsAssigned: false, readOnly: false }
+    expect(canStart(ctx)).toBe(false)
+    expect(startInfo(ctx)).toBe('game-setup.open-game.no-player-in-game')
   })
 })
