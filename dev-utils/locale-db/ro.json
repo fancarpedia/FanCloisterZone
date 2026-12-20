@@ -234,6 +234,11 @@
     "value": "Plasarea unui cartonaș cu lăută îți permite să pui o notă pe un drum, un oraș sau un câmp. Un teritoriu finalizat aduce un bonus pentru nota sa; unul nefinalizat cu notă nu aduce niciun punct.",
     "source": "ai-claude"
   },
+  "expansion.cleric-and-serf-description": {
+    "en": "The Cleric goes to the player with the most scored monasteries, the Serf to the best barn or farm; complete others' monasteries to collect monastery tokens.",
+    "value": "Clericul se duce la jucătorul cu cele mai multe mănăstiri evaluate, iobagul la cea mai bună moșie sau fermă; finalizează mănăstirile altora pentru a strânge jetoane de mănăstire.",
+    "source": "ai-claude"
+  },
   "expansion.fishhuts": {
     "en": "Fish Huts",
     "value": "Colibe pescărești",
@@ -649,10 +654,25 @@
     "value": "cartonașul plasat",
     "source": "manual"
   },
+  "game.common-supply": {
+    "en": "Common supply",
+    "value": "Rezervă comună",
+    "source": "ai-claude"
+  },
   "game.element.city-palace": {
     "en": "City Palace",
     "value": "Palat",
     "source": "manual"
+  },
+  "game.element.cloister-token": {
+    "en": "Monastery token",
+    "value": "Jeton de mănăstire",
+    "source": "ai-claude"
+  },
+  "game.element.cloister-tokens": {
+    "en": "Monastery tokens",
+    "value": "Jetoane de mănăstire",
+    "source": "ai-claude"
   },
   "game.element.kingdom-palace": {
     "en": "Kingdom Palace",
@@ -684,6 +704,11 @@
     "value": "La Porxada",
     "source": "ai-claude"
   },
+  "game.mini-follower.not-usable": {
+    "en": "Earned this turn — it can be placed from the next turn",
+    "value": "Câștigat în această tură — poate fi plasat din tura următoare",
+    "source": "ai-claude"
+  },
   "game.placement.bazaar-bought-from-plural": {
     "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
     "value": "Cumpărat de {player}, care i-a plătit lui {bidder} 0 puncte | Cumpărat de {player}, care i-a plătit lui {bidder} 1 punct | Cumpărat de {player}, care i-a plătit lui {bidder} {points} puncte | Cumpărat de {player}, care i-a plătit lui {bidder} {points} de puncte",
@@ -707,6 +732,16 @@
   "game.placement.bazaar-sold-plural": {
     "en": "Sold by {player} to {bidder} for 0 points | Sold by {player} to {bidder} for 1 point | Sold by {player} to {bidder} for {points} points",
     "value": "Vândut de {player} lui {bidder} pentru 0 puncte | Vândut de {player} lui {bidder} pentru 1 punct | Vândut de {player} lui {bidder} pentru {points} puncte | Vândut de {player} lui {bidder} pentru {points} de puncte",
+    "source": "ai-claude"
+  },
+  "game.placement.cleric-for-cloisters-plural": {
+    "en": "For 0 scored monasteries | For 1 scored monastery | For {count} scored monasteries",
+    "value": "Pentru 0 mănăstiri evaluate | Pentru 1 mănăstire evaluată | Pentru {count} mănăstiri evaluate | Pentru {count} de mănăstiri evaluate",
+    "source": "ai-claude"
+  },
+  "game.placement.cloister-token-for-monasteries-plural": {
+    "en": "For 0 completed monasteries without their follower | For 1 completed monastery without their follower | For {count} completed monasteries without their follower",
+    "value": "Pentru 0 mănăstiri finalizate fără meeple-ul lor | Pentru 1 mănăstire finalizată fără meeple-ul ei | Pentru {count} mănăstiri finalizate fără meeple-ul lor | Pentru {count} de mănăstiri finalizate fără meeple-ul lor",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -1123,6 +1158,16 @@
     "en": "Welcome, {name}",
     "value": "Bun venit, {name}",
     "source": "manual"
+  },
+  "menu.community": {
+    "en": "Community",
+    "value": "Comunitate",
+    "source": "ai-claude"
+  },
+  "menu.mute-sound": {
+    "en": "Mute Sound",
+    "value": "Dezactivează sunetul",
+    "source": "ai-claude"
   },
   "menu.new-local-game": {
     "en": "New local game",

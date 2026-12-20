@@ -425,8 +425,8 @@
     "source": "ai-claude"
   },
   "expansion.cleric-and-serf-description": {
-    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
-    "value": "Klerik pripade igralcu z največ točkovanimi samostani, Tlačan najboljšemu skednju ali polju; dokončajte samostane drugih igralcev in zbirajte žetone samostanov.",
+    "en": "The Cleric goes to the player with the most scored monasteries, the Serf to the best barn or farm; complete others' monasteries to collect monastery tokens.",
+    "value": "Klerik gre k igralcu z največ točkovanimi samostani, Tlačan k najboljšemu skednju ali polju; dokončaj samostane drugih in zbiraj žetone samostana.",
     "source": "ai-claude"
   },
   "expansion.fishhuts": {
@@ -1284,6 +1284,11 @@
     "value": "postavljena ploščica",
     "source": "manual"
   },
+  "game.common-supply": {
+    "en": "Common supply",
+    "value": "Skupna zaloga",
+    "source": "ai-claude"
+  },
   "game.coop.all-lose": {
     "en": "All players lose",
     "value": "Vsi igralci izgubijo",
@@ -1335,13 +1340,13 @@
     "source": "ai-claude"
   },
   "game.element.cloister-token": {
-    "en": "Cloister token",
+    "en": "Monastery token",
     "value": "Žeton samostana",
     "source": "ai-claude"
   },
   "game.element.cloister-tokens": {
-    "en": "Cloister tokens",
-    "value": "Žetoni samostanov",
+    "en": "Monastery tokens",
+    "value": "Žetoni samostana",
     "source": "ai-claude"
   },
   "game.element.curd-cheese": {
@@ -1449,6 +1454,11 @@
     "value": "Tok reke",
     "source": "manual"
   },
+  "game.mini-follower.not-usable": {
+    "en": "Earned this turn — it can be placed from the next turn",
+    "value": "Pridobljen v tej potezi — postaviti ga je mogoče od naslednje poteze",
+    "source": "ai-claude"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Opazujejo",
@@ -1485,8 +1495,13 @@
     "source": "ai-claude"
   },
   "game.placement.cleric-for-cloisters-plural": {
-    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
-    "value": "Za 0 točkovanih samostanov | Za 1 točkovan samostan | Za {count} točkovana samostana | Za {count} točkovane samostane | Za {count} točkovanih samostanov",
+    "en": "For 0 scored monasteries | For 1 scored monastery | For {count} scored monasteries",
+    "value": "Za 0 točkovanih samostanov | Za {count} točkovan samostan | Za {count} točkovana samostana | Za {count} točkovane samostane | Za {count} točkovanih samostanov",
+    "source": "ai-claude"
+  },
+  "game.placement.cloister-token-for-monasteries-plural": {
+    "en": "For 0 completed monasteries without their follower | For 1 completed monastery without their follower | For {count} completed monasteries without their follower",
+    "value": "Za 0 dokončanih samostanov brez svojega človeščka | Za {count} dokončan samostan brez svojega človeščka | Za {count} dokončana samostana brez svojega človeščka | Za {count} dokončane samostane brez svojega človeščka | Za {count} dokončanih samostanov brez svojega človeščka",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -2284,6 +2299,11 @@
     "value": "Prenesenega namestitvenega programa ni mogoče najti.",
     "source": "ai-claude"
   },
+  "menu.community": {
+    "en": "Community",
+    "value": "Skupnost",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Ustvari Igro",
@@ -2303,6 +2323,11 @@
     "en": "Home",
     "value": "Domov",
     "source": "manual"
+  },
+  "menu.mute-sound": {
+    "en": "Mute Sound",
+    "value": "Utišaj zvok",
+    "source": "ai-claude"
   },
   "menu.new-local-game": {
     "en": "New local game",

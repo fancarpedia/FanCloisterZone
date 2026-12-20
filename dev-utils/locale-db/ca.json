@@ -330,8 +330,8 @@
     "source": "ai-claude"
   },
   "expansion.cleric-and-serf-description": {
-    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
-    "value": "El Clergue va al jugador amb més monestirs puntuats, el Serf al millor graner o granja; completeu monestirs d'altres per obtenir fitxes de monestir.",
+    "en": "The Cleric goes to the player with the most scored monasteries, the Serf to the best barn or farm; complete others' monasteries to collect monastery tokens.",
+    "value": "El Clergue va al jugador amb més monestirs puntuats, el Serf al millor graner o granja; completeu monestirs d'altres jugadors per obtenir fitxes de monestir.",
     "source": "ai-claude"
   },
   "expansion.fishhuts": {
@@ -1179,6 +1179,11 @@
     "value": "la peça col·locada",
     "source": "manual"
   },
+  "game.common-supply": {
+    "en": "Common supply",
+    "value": "Subministrament comú",
+    "source": "ai-claude"
+  },
   "game.coop.team-score-plural": {
     "en": "Team score: {points} points | Team score: {points} point | Team score: {points} points",
     "value": "Puntuació de l'equip: {points} punts | Puntuació de l'equip: {points} punt | Puntuació de l'equip: {points} punts",
@@ -1220,12 +1225,12 @@
     "source": "ai-claude"
   },
   "game.element.cloister-token": {
-    "en": "Cloister token",
+    "en": "Monastery token",
     "value": "Fitxa de monestir",
     "source": "ai-claude"
   },
   "game.element.cloister-tokens": {
-    "en": "Cloister tokens",
+    "en": "Monastery tokens",
     "value": "Fitxes de monestir",
     "source": "ai-claude"
   },
@@ -1339,6 +1344,11 @@
     "value": "Corrent del riu",
     "source": "manual"
   },
+  "game.mini-follower.not-usable": {
+    "en": "Earned this turn — it can be placed from the next turn",
+    "value": "Obtingut aquest torn — es pot col·locar a partir del torn següent",
+    "source": "ai-claude"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Observant",
@@ -1375,8 +1385,13 @@
     "source": "ai-claude"
   },
   "game.placement.cleric-for-cloisters-plural": {
-    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "en": "For 0 scored monasteries | For 1 scored monastery | For {count} scored monasteries",
     "value": "Per 0 monestirs puntuats | Per 1 monestir puntuat | Per {count} monestirs puntuats",
+    "source": "ai-claude"
+  },
+  "game.placement.cloister-token-for-monasteries-plural": {
+    "en": "For 0 completed monasteries without their follower | For 1 completed monastery without their follower | For {count} completed monasteries without their follower",
+    "value": "Per 0 monestirs completats sense el seu seguidor | Per 1 monestir completat sense el seu seguidor | Per {count} monestirs completats sense el seu seguidor",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -2134,6 +2149,11 @@
     "value": "No s'ha trobat l'instal·lador descarregat.",
     "source": "ai-claude"
   },
+  "menu.community": {
+    "en": "Community",
+    "value": "Comunitat",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Crea una partida",
@@ -2153,6 +2173,11 @@
     "en": "Home",
     "value": "Inici",
     "source": "manual"
+  },
+  "menu.mute-sound": {
+    "en": "Mute Sound",
+    "value": "Silencia el so",
+    "source": "ai-claude"
   },
   "menu.new-local-game": {
     "en": "New local game",

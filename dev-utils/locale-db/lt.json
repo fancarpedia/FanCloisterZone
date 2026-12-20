@@ -465,8 +465,8 @@
     "source": "ai-claude"
   },
   "expansion.cleric-and-serf-description": {
-    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
-    "value": "Dvasininkas atitenka žaidėjui, įvertinusiam daugiausia vienuolynų, Baudžiauninkas – už geriausią tvartą ar lauką; užbaikite kitų vienuolynus ir rinkite vienuolyno žymeklius.",
+    "en": "The Cleric goes to the player with the most scored monasteries, the Serf to the best barn or farm; complete others' monasteries to collect monastery tokens.",
+    "value": "Dvasininkas atitenka žaidėjui, turinčiam daugiausia įvertintų vienuolynų, Baudžiauninkas — už geriausią tvartą ar lauką; užbaikite kitų žaidėjų vienuolynus ir rinkite vienuolyno žetonus.",
     "source": "ai-claude"
   },
   "expansion.fish-huts": {
@@ -1439,6 +1439,11 @@
     "value": "padėta kortelė",
     "source": "manual"
   },
+  "game.common-supply": {
+    "en": "Common supply",
+    "value": "Bendros atsargos",
+    "source": "ai-claude"
+  },
   "game.coop.all-lose": {
     "en": "All players lose",
     "value": "Visi žaidėjai pralaimi",
@@ -1490,13 +1495,13 @@
     "source": "ai-claude"
   },
   "game.element.cloister-token": {
-    "en": "Cloister token",
-    "value": "Vienuolyno žymeklis",
+    "en": "Monastery token",
+    "value": "Vienuolyno žetonas",
     "source": "ai-claude"
   },
   "game.element.cloister-tokens": {
-    "en": "Cloister tokens",
-    "value": "Vienuolyno žymekliai",
+    "en": "Monastery tokens",
+    "value": "Vienuolyno žetonai",
     "source": "ai-claude"
   },
   "game.element.courier": {
@@ -1619,6 +1624,11 @@
     "value": "Upės tėkmė",
     "source": "manual"
   },
+  "game.mini-follower.not-usable": {
+    "en": "Earned this turn — it can be placed from the next turn",
+    "value": "Gautas šį ėjimą — padėti galima nuo kito ėjimo",
+    "source": "ai-claude"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Stebi",
@@ -1655,8 +1665,13 @@
     "source": "ai-claude"
   },
   "game.placement.cleric-for-cloisters-plural": {
-    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "en": "For 0 scored monasteries | For 1 scored monastery | For {count} scored monasteries",
     "value": "Už 0 įvertintų vienuolynų | Už {count} įvertintą vienuolyną | Už {count} įvertintus vienuolynus | Už {count} įvertintų vienuolynų",
+    "source": "ai-claude"
+  },
+  "game.placement.cloister-token-for-monasteries-plural": {
+    "en": "For 0 completed monasteries without their follower | For 1 completed monastery without their follower | For {count} completed monasteries without their follower",
+    "value": "Už 0 užbaigtų vienuolynų be savo miplo | Už {count} užbaigtą vienuolyną be savo miplo | Už {count} užbaigtus vienuolynus be savo miplo | Už {count} užbaigtų vienuolynų be savo miplo",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -2454,6 +2469,11 @@
     "value": "Atsisiųsta diegimo programa nerasta.",
     "source": "ai-claude"
   },
+  "menu.community": {
+    "en": "Community",
+    "value": "Bendruomenė",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Sukurti žaidimą",
@@ -2478,6 +2498,11 @@
     "en": "Home",
     "value": "Pradžia",
     "source": "manual"
+  },
+  "menu.mute-sound": {
+    "en": "Mute Sound",
+    "value": "Nutildyti garsą",
+    "source": "ai-claude"
   },
   "menu.new-local-game": {
     "en": "New local game",

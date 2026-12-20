@@ -5,6 +5,7 @@
   >
     <g
       v-for="(scores, key) in scoreSources"
+      v-show="!landingToken(scores[0].ptr)"
       :key="key"
       :transform="transformPointer(scores[0].ptr) + ' ' + counterBoardRotation() + liftOff(scores[0].ptr)"
     >
@@ -38,6 +39,7 @@ import { mapState, mapGetters } from 'vuex'
 import groupBy from 'lodash/groupBy'
 
 import LayerMixin from '@/components/game/layers/LayerMixin'
+import { placingOnBoard } from '@/utils/token-flight'
 import { BASE_SIZE } from '@/constants/ui'
 
 // Royal Privileges: a score on a face-down token's spot sits above the token (drawn 420 high
@@ -120,6 +122,12 @@ export default {
   },
 
   methods: {
+    // the score's pointer is a Royal Privilege token still flying onto the board (TokenLayer
+    // placeOnBoard): its score shows once it has landed
+    landingToken (ptr) {
+      return Array.isArray(ptr) && placingOnBoard.keys.includes(`rp-${ptr[0]},${ptr[1]}`)
+    },
+
     // the score's pointer is a cell where a face-down Royal Privilege token lies
     onRoyalPrivilege (ptr) {
       return Array.isArray(ptr) && this.royalPrivileges.some(([x, y]) => x === ptr[0] && y === ptr[1])

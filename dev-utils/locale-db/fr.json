@@ -330,8 +330,8 @@
     "source": "ai-claude"
   },
   "expansion.cleric-and-serf-description": {
-    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
-    "value": "Le Clerc va au joueur ayant le plus d’abbayes décomptées, le Serf à la meilleure grange ou au meilleur pré ; achevez les abbayes des autres pour obtenir des jetons d’abbaye.",
+    "en": "The Cleric goes to the player with the most scored monasteries, the Serf to the best barn or farm; complete others' monasteries to collect monastery tokens.",
+    "value": "Le Clerc revient au joueur ayant le plus d’abbayes évaluées, le Serf à la meilleure grange ou au meilleur pré ; achevez les abbayes des autres pour gagner des jetons Abbaye.",
     "source": "ai-claude"
   },
   "expansion.fishhuts": {
@@ -969,6 +969,11 @@
     "value": "la tuile posée",
     "source": "manual"
   },
+  "game.common-supply": {
+    "en": "Common supply",
+    "value": "Réserve commune",
+    "source": "ai-claude"
+  },
   "game.element.animal-token": {
     "en": "Animal token",
     "value": "Jeton d'animal",
@@ -995,13 +1000,13 @@
     "source": "ai-claude"
   },
   "game.element.cloister-token": {
-    "en": "Cloister token",
-    "value": "Jeton d’abbaye",
+    "en": "Monastery token",
+    "value": "Jeton Abbaye",
     "source": "ai-claude"
   },
   "game.element.cloister-tokens": {
-    "en": "Cloister tokens",
-    "value": "Jetons d’abbaye",
+    "en": "Monastery tokens",
+    "value": "Jetons Abbaye",
     "source": "ai-claude"
   },
   "game.element.curd-cheese": {
@@ -1074,6 +1079,11 @@
     "value": "Sens du courant",
     "source": "manual"
   },
+  "game.mini-follower.not-usable": {
+    "en": "Earned this turn — it can be placed from the next turn",
+    "value": "Gagné ce tour — il pourra être posé à partir du prochain tour",
+    "source": "ai-claude"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Spectateurs",
@@ -1110,8 +1120,13 @@
     "source": "ai-claude"
   },
   "game.placement.cleric-for-cloisters-plural": {
-    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
-    "value": "Pour 0 abbaye décomptée | Pour 1 abbaye décomptée | Pour {count} abbayes décomptées",
+    "en": "For 0 scored monasteries | For 1 scored monastery | For {count} scored monasteries",
+    "value": "Pour 0 abbaye évaluée | Pour 1 abbaye évaluée | Pour {count} abbayes évaluées",
+    "source": "ai-claude"
+  },
+  "game.placement.cloister-token-for-monasteries-plural": {
+    "en": "For 0 completed monasteries without their follower | For 1 completed monastery without their follower | For {count} completed monasteries without their follower",
+    "value": "Pour 0 abbaye achevée sans son meeple | Pour 1 abbaye achevée sans son meeple | Pour {count} abbayes achevées sans leur meeple",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -1799,10 +1814,20 @@
     "value": "L’installateur téléchargé est introuvable.",
     "source": "ai-claude"
   },
+  "menu.community": {
+    "en": "Community",
+    "value": "Communauté",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Créer une partie",
     "source": "manual"
+  },
+  "menu.mute-sound": {
+    "en": "Mute Sound",
+    "value": "Couper le son",
+    "source": "ai-claude"
   },
   "menu.new-local-game": {
     "en": "New local game",

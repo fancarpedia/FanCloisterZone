@@ -425,8 +425,8 @@
     "source": "ai-claude"
   },
   "expansion.cleric-and-serf-description": {
-    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
-    "value": "Kleryk trafia do gracza z największą liczbą punktowanych klasztorów, Poddany do najlepszej stodoły lub pola; ukończ cudze klasztory, aby zbierać żetony klasztorów.",
+    "en": "The Cleric goes to the player with the most scored monasteries, the Serf to the best barn or farm; complete others' monasteries to collect monastery tokens.",
+    "value": "Kleryk trafia do gracza z największą liczbą zapunktowanych klasztorów, Poddany do najlepszej stodoły lub pola; ukańczaj cudze klasztory, aby zbierać żetony klasztoru.",
     "source": "ai-claude"
   },
   "expansion.fishhuts": {
@@ -1284,6 +1284,11 @@
     "value": "położona płytka",
     "source": "manual"
   },
+  "game.common-supply": {
+    "en": "Common supply",
+    "value": "Wspólny zasób",
+    "source": "ai-claude"
+  },
   "game.coop.all-lose": {
     "en": "All players lose",
     "value": "Wszyscy gracze przegrywają",
@@ -1335,13 +1340,13 @@
     "source": "ai-claude"
   },
   "game.element.cloister-token": {
-    "en": "Cloister token",
+    "en": "Monastery token",
     "value": "Żeton klasztoru",
     "source": "ai-claude"
   },
   "game.element.cloister-tokens": {
-    "en": "Cloister tokens",
-    "value": "Żetony klasztorów",
+    "en": "Monastery tokens",
+    "value": "Żetony klasztoru",
     "source": "ai-claude"
   },
   "game.element.curd-cheese": {
@@ -1449,6 +1454,11 @@
     "value": "Nurt rzeki",
     "source": "manual"
   },
+  "game.mini-follower.not-usable": {
+    "en": "Earned this turn — it can be placed from the next turn",
+    "value": "Zdobyty w tej turze — można go umieścić od następnej tury",
+    "source": "ai-claude"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Obserwują",
@@ -1485,8 +1495,13 @@
     "source": "ai-claude"
   },
   "game.placement.cleric-for-cloisters-plural": {
-    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
-    "value": "Za 0 punktowanych klasztorów | Za 1 punktowany klasztor | Za {count} punktowane klasztory | Za {count} punktowanych klasztorów",
+    "en": "For 0 scored monasteries | For 1 scored monastery | For {count} scored monasteries",
+    "value": "Za 0 zapunktowanych klasztorów | Za 1 zapunktowany klasztor | Za {count} zapunktowane klasztory | Za {count} zapunktowanych klasztorów",
+    "source": "ai-claude"
+  },
+  "game.placement.cloister-token-for-monasteries-plural": {
+    "en": "For 0 completed monasteries without their follower | For 1 completed monastery without their follower | For {count} completed monasteries without their follower",
+    "value": "Za 0 ukończonych klasztorów bez swojego podwładnego | Za 1 ukończony klasztor bez swojego podwładnego | Za {count} ukończone klasztory bez swojego podwładnego | Za {count} ukończonych klasztorów bez swojego podwładnego",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -2284,6 +2299,11 @@
     "value": "Nie znaleziono pobranego instalatora.",
     "source": "ai-claude"
   },
+  "menu.community": {
+    "en": "Community",
+    "value": "Społeczność",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Utwórz grę",
@@ -2303,6 +2323,11 @@
     "en": "Home",
     "value": "Start",
     "source": "manual"
+  },
+  "menu.mute-sound": {
+    "en": "Mute Sound",
+    "value": "Wycisz dźwięk",
+    "source": "ai-claude"
   },
   "menu.new-local-game": {
     "en": "New local game",

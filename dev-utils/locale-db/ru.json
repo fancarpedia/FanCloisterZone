@@ -425,8 +425,8 @@
     "source": "ai-claude"
   },
   "expansion.cleric-and-serf-description": {
-    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
-    "value": "Клирик достаётся игроку с наибольшим числом подсчитанных монастырей, Крепостной — за лучший амбар или ферму; завершайте чужие монастыри, чтобы получать жетоны монастырей.",
+    "en": "The Cleric goes to the player with the most scored monasteries, the Serf to the best barn or farm; complete others' monasteries to collect monastery tokens.",
+    "value": "Клирик достаётся игроку с наибольшим числом подсчитанных монастырей, Крепостной — за лучший амбар или ферму; завершайте чужие монастыри, чтобы собирать жетоны монастырей.",
     "source": "ai-claude"
   },
   "expansion.fishhuts": {
@@ -1284,6 +1284,11 @@
     "value": "выложенный тайл",
     "source": "manual"
   },
+  "game.common-supply": {
+    "en": "Common supply",
+    "value": "Общий запас",
+    "source": "ai-claude"
+  },
   "game.coop.all-lose": {
     "en": "All players lose",
     "value": "Все игроки проигрывают",
@@ -1335,12 +1340,12 @@
     "source": "ai-claude"
   },
   "game.element.cloister-token": {
-    "en": "Cloister token",
+    "en": "Monastery token",
     "value": "Жетон монастыря",
     "source": "ai-claude"
   },
   "game.element.cloister-tokens": {
-    "en": "Cloister tokens",
+    "en": "Monastery tokens",
     "value": "Жетоны монастырей",
     "source": "ai-claude"
   },
@@ -1449,6 +1454,11 @@
     "value": "Течение реки",
     "source": "manual"
   },
+  "game.mini-follower.not-usable": {
+    "en": "Earned this turn — it can be placed from the next turn",
+    "value": "Получен в этом ходу — выставить можно со следующего хода",
+    "source": "ai-claude"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Наблюдают",
@@ -1485,8 +1495,13 @@
     "source": "ai-claude"
   },
   "game.placement.cleric-for-cloisters-plural": {
-    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "en": "For 0 scored monasteries | For 1 scored monastery | For {count} scored monasteries",
     "value": "За 0 подсчитанных монастырей | За {count} подсчитанный монастырь | За {count} подсчитанных монастыря | За {count} подсчитанных монастырей",
+    "source": "ai-claude"
+  },
+  "game.placement.cloister-token-for-monasteries-plural": {
+    "en": "For 0 completed monasteries without their follower | For 1 completed monastery without their follower | For {count} completed monasteries without their follower",
+    "value": "За 0 завершённых монастырей без своего мипла | За {count} завершённый монастырь без своего мипла | За {count} завершённых монастыря без своего мипла | За {count} завершённых монастырей без своего мипла",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -2284,6 +2299,11 @@
     "value": "Загруженный установщик не найден.",
     "source": "ai-claude"
   },
+  "menu.community": {
+    "en": "Community",
+    "value": "Сообщество",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Создать игру",
@@ -2303,6 +2323,11 @@
     "en": "Home",
     "value": "Главная",
     "source": "manual"
+  },
+  "menu.mute-sound": {
+    "en": "Mute Sound",
+    "value": "Выключить звук",
+    "source": "ai-claude"
   },
   "menu.new-local-game": {
     "en": "New local game",

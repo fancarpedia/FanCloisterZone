@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40-ai",
+  "@version": "0.15.41-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -236,7 +236,7 @@
     "butterfly-tiles-description": "16 płytek z nowymi konfiguracjami, których nie ma w podstawowej wersji gry ani w rozszerzeniach. Nie wprowadzono żadnych nowych zasad.",
     "cathars": "Katarzy",
     "cleric-and-serf": "Kleryk i Poddany",
-    "cleric-and-serf-description": "Kleryk trafia do gracza z największą liczbą punktowanych klasztorów, Poddany do najlepszej stodoły lub pola; ukończ cudze klasztory, aby zbierać żetony klasztorów.",
+    "cleric-and-serf-description": "Kleryk trafia do gracza z największą liczbą zapunktowanych klasztorów, Poddany do najlepszej stodoły lub pola; ukańczaj cudze klasztory, aby zbierać żetony klasztoru.",
     "cliffs-and-waterfalls": "Klify i Wodospady",
     "cliffs-and-waterfalls-description": "Dodaje nowe warstwy taktyczne, gdy budujesz wokół wysokich klifów i kaskadowych wodospadów. Klify dzielą pola, dodając głębi taktycznej i tworząc nowe sposoby na przechytrzenie przeciwników.",
     "corn-circles": "Kręgi w zbożu",
@@ -446,6 +446,7 @@
       },
       "tile-placed": "położona płytka"
     },
+    "common-supply": "Wspólny zasób",
     "coop": {
       "all-lose": "Wszyscy gracze przegrywają",
       "all-win": "Wszyscy gracze wygrywają!",
@@ -468,7 +469,7 @@
       "castle": "Zamek",
       "cleric": "Kleryk",
       "cloister-token": "Żeton klasztoru",
-      "cloister-tokens": "Żetony klasztorów",
+      "cloister-tokens": "Żetony klasztoru",
       "count": "Hrabia",
       "courier": "Kurier",
       "curd-cheese": "Serki ołomunieckie",
@@ -588,6 +589,9 @@
       "wind-roses": "Róże wiatrów",
       "yaga-hut": "Hatka Baby Jagi"
     },
+    "mini-follower": {
+      "not-usable": "Zdobyty w tej turze — można go umieścić od następnej tury"
+    },
     "observers": {
       "watching": "Obserwują"
     },
@@ -598,7 +602,8 @@
       "bazaar-last-tile": "Ostatnia płytka, za darmo dla {player}",
       "bazaar-sold-plural": "Sprzedane przez {player} dla {bidder} za 0 punktów | Sprzedane przez {player} dla {bidder} za 1 punkt | Sprzedane przez {player} dla {bidder} za {points} punkty | Sprzedane przez {player} dla {bidder} za {points} punktów",
       "city-of-carcassonne": "Umieszczono podwładnego w Mieście Carcassonne – {district}",
-      "cleric-for-cloisters-plural": "Za 0 punktowanych klasztorów | Za 1 punktowany klasztor | Za {count} punktowane klasztory | Za {count} punktowanych klasztorów",
+      "cleric-for-cloisters-plural": "Za 0 zapunktowanych klasztorów | Za 1 zapunktowany klasztor | Za {count} zapunktowane klasztory | Za {count} zapunktowanych klasztorów",
+      "cloister-token-for-monasteries-plural": "Za 0 ukończonych klasztorów bez swojego podwładnego | Za 1 ukończony klasztor bez swojego podwładnego | Za {count} ukończone klasztory bez swojego podwładnego | Za {count} ukończonych klasztorów bez swojego podwładnego",
       "converted-by": "Przekształcił gracz {player}",
       "deployed-by": "Umieścił gracz {player}",
       "deployed-through-portal-by": "Umieścił gracz {player} przez Magiczną Ścieżkę",
@@ -1210,6 +1215,7 @@
   },
   "menu": {
     "about": "Informacje",
+    "community": "Społeczność",
     "create-game": "Utwórz grę",
     "discord": "Discord",
     "exit": "Wyjdź",
@@ -1222,6 +1228,7 @@
     "join-game": "Dołącz do gry",
     "leave-game": "Opuść grę",
     "load-setup": "Załaduj konfigurację",
+    "mute-sound": "Wycisz dźwięk",
     "new-game": "Nowa gra",
     "new-game-against-ai": "Nowa gra przeciwko AI",
     "new-local-game": "Nowa gra lokalna",

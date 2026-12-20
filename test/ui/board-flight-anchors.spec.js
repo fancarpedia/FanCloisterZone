@@ -57,9 +57,11 @@ describe.each(THEMES)('Board flight anchors, %s theme', (name, dark) => {
     shepherd.remove()
 
     const flyReveal = vi.fn()
-    TokenLayer.methods.revealShield.call({ flyReveal }, { key: 's', token: 'GAMBLERSLUCKSHIELD_2' })
+    TokenLayer.methods.revealShield.call({ flyReveal }, { key: 's', token: 'GAMBLERSLUCKSHIELD_2' }, { token: 'GAMBLERSLUCKSHIELD_2', value: 4 })
     const opts = flyReveal.mock.calls[0][0]
     expect(opts.startEl).toBe(commonSupplyElement)
-    expect(opts.back).toBe(null)
+    // the die rolled (4) turns over into the shield
+    expect(opts.back.props).toEqual({ value: 4 })
+    expect(opts.face.src).toBeTruthy()
   })
 })

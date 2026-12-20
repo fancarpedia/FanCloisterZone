@@ -425,8 +425,8 @@
     "source": "ai-claude"
   },
   "expansion.cleric-and-serf-description": {
-    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
-    "value": "De Geestelijke gaat naar de speler met de meeste getelde kloosters, de Lijfeigene naar de beste herenboerderij of weide; voltooi kloosters van anderen om kloosterfiches te verzamelen.",
+    "en": "The Cleric goes to the player with the most scored monasteries, the Serf to the best barn or farm; complete others' monasteries to collect monastery tokens.",
+    "value": "De Geestelijke gaat naar de speler met de meeste gewaardeerde kloosters, de Lijfeigene naar de beste herenboerderij of weide; voltooi kloosters van anderen om kloosterfiches te verzamelen.",
     "source": "ai-claude"
   },
   "expansion.fishhuts": {
@@ -1284,6 +1284,11 @@
     "value": "de gelegde tegel",
     "source": "manual"
   },
+  "game.common-supply": {
+    "en": "Common supply",
+    "value": "Algemene voorraad",
+    "source": "ai-claude"
+  },
   "game.coop.all-lose": {
     "en": "All players lose",
     "value": "Alle spelers verliezen",
@@ -1335,12 +1340,12 @@
     "source": "ai-claude"
   },
   "game.element.cloister-token": {
-    "en": "Cloister token",
+    "en": "Monastery token",
     "value": "Kloosterfiche",
     "source": "ai-claude"
   },
   "game.element.cloister-tokens": {
-    "en": "Cloister tokens",
+    "en": "Monastery tokens",
     "value": "Kloosterfiches",
     "source": "ai-claude"
   },
@@ -1449,6 +1454,11 @@
     "value": "Stroomrichting",
     "source": "manual"
   },
+  "game.mini-follower.not-usable": {
+    "en": "Earned this turn — it can be placed from the next turn",
+    "value": "Deze beurt verdiend — kan vanaf de volgende beurt worden gezet",
+    "source": "ai-claude"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Kijkt mee",
@@ -1485,8 +1495,13 @@
     "source": "ai-claude"
   },
   "game.placement.cleric-for-cloisters-plural": {
-    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
-    "value": "Voor 0 getelde kloosters | Voor 1 geteld klooster | Voor {count} getelde kloosters",
+    "en": "For 0 scored monasteries | For 1 scored monastery | For {count} scored monasteries",
+    "value": "Voor 0 gewaardeerde kloosters | Voor 1 gewaardeerd klooster | Voor {count} gewaardeerde kloosters",
+    "source": "ai-claude"
+  },
+  "game.placement.cloister-token-for-monasteries-plural": {
+    "en": "For 0 completed monasteries without their follower | For 1 completed monastery without their follower | For {count} completed monasteries without their follower",
+    "value": "Voor 0 voltooide kloosters zonder eigen meeple | Voor 1 voltooid klooster zonder eigen meeple | Voor {count} voltooide kloosters zonder eigen meeple",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -2284,6 +2299,11 @@
     "value": "Het gedownloade installatieprogramma is niet gevonden.",
     "source": "ai-claude"
   },
+  "menu.community": {
+    "en": "Community",
+    "value": "Community",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Spel maken",
@@ -2303,6 +2323,11 @@
     "en": "Home",
     "value": "Start",
     "source": "manual"
+  },
+  "menu.mute-sound": {
+    "en": "Mute Sound",
+    "value": "Geluid dempen",
+    "source": "ai-claude"
   },
   "menu.new-local-game": {
     "en": "New local game",

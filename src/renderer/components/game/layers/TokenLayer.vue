@@ -17,6 +17,8 @@
       v-for="ferry in tokens.FERRY"
       :key="'ferry-' + positionAsKey(ferry.position)"
       :transform="transformPosition(ferry.position)"
+      :class="{ placing: placing().includes(ferryKey(ferry)) }"
+      :data-place-anchor="ferryKey(ferry)"
     >
       <line
         x1="260" y1="450" x2="740" y2="450"
@@ -30,6 +32,8 @@
       v-for="{ position, count } in tokens.GOLD"
       :key="'gold-' + positionAsKey(position)"
       :transform="transformPosition(position) + ' ' + upright(750, 92.5)"
+      :class="{ placing: placing().includes('gold-' + positionAsKey(position)) }"
+      :data-place-anchor="'gold-' + positionAsKey(position)"
     >
       <rect
         x="500"
@@ -54,6 +58,8 @@
     <g
       v-for=" position in tokens.LB_SHED"
       :key="'lb-shed-' + positionAsKey(position)"
+      :class="{ placing: placing().includes('lb-shed-' + positionAsKey(position)) }"
+      :data-place-anchor="'lb-shed-' + positionAsKey(position)"
       :transform="'translate(500 400) ' + transformPosition(position) + ' ' + upright(180, 180)"
     >
       <image href="~/assets/figures/lb_shed.png" transform="scale(1.2)" />
@@ -61,6 +67,8 @@
     <g
       v-for=" position in tokens.LB_HOUSE"
       :key="'lb-house-' + positionAsKey(position)"
+      :class="{ placing: placing().includes('lb-house-' + positionAsKey(position)) }"
+      :data-place-anchor="'lb-house-' + positionAsKey(position)"
       :transform="'translate(500 400) ' + transformPosition(position) + ' ' + upright(180, 180)"
     >
       <image href="~/assets/figures/lb_house.png" transform="scale(1.2)" />
@@ -68,6 +76,8 @@
     <g
       v-for=" position in tokens.LB_TOWER"
       :key="'lb-tower-' + positionAsKey(position)"
+      :class="{ placing: placing().includes('lb-tower-' + positionAsKey(position)) }"
+      :data-place-anchor="'lb-tower-' + positionAsKey(position)"
       :transform="'translate(500 400) ' + transformPosition(position) + ' ' + upright(132, 270)"
     >
       <image href="~/assets/figures/lb_tower.png" transform="scale(1.2)" />
@@ -98,7 +108,8 @@
       v-for="position in (tokens.ROYAL_PRIVILEGE || [])"
       :key="'royal-privilege-' + positionAsKey(position)"
       :transform="transformPosition(position) + ' ' + upright(450, 450)"
-      :class="['royal-privilege', { 'under-placement': isUnderPlacement(position) }]"
+      :class="['royal-privilege', { 'under-placement': isUnderPlacement(position), placing: placing().includes('rp-' + positionAsKey(position)) }]"
+      :data-place-anchor="'rp-' + positionAsKey(position)"
     >
       <image href="~/assets/figures/royal_privilege.png" x="240" y="240" width="420" height="420" />
     </g>
@@ -180,10 +191,19 @@ import AnimalToken from '@/components/game/tokens/AnimalToken'
 import { playBleat, playHowl, playTadaa } from '@/utils/sheep-sound'
 import { revealAxis } from '@/utils/royal-privileges'
 import { commonSupplyElement } from '@/utils/award-flight'
+import { flyToken, imageContent, placingOnBoard } from '@/utils/token-flight'
+import { screenBox } from '@/utils/dragon-flight'
 import { bigTopReveal } from '@/utils/big-top-flight'
+import { queueAnimation } from '@/utils/animation-queue'
 import { FLYING_TOKENS, awardSources, goodsFromKey } from '@/utils/award-holder'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
+const GOLD_PNG = require('~/assets/figures/gold.png')
+const FERRY_PNG = require('~/assets/figures/ferry.png')
+const ROYAL_PRIVILEGE_PNG = require('~/assets/figures/royal_privilege.png')
+const LB_SHED_PNG = require('~/assets/figures/lb_shed.png')
+const LB_HOUSE_PNG = require('~/assets/figures/lb_house.png')
+const LB_TOWER_PNG = require('~/assets/figures/lb_tower.png')
 const TOKEN_BACK_SRC = require('~/assets/figures/royal_privilege.png')
 // Gambler's Luck: the shield token per die result
 const SHIELD_SRC = {
@@ -348,6 +368,48 @@ export default {
   },
 
   watch: {
+    // A ferry, gold, a Little Building or a Royal Privilege token put on the board in play: it
+    // flies there from the common supply (a ferry, gold), its builder's supply (a Little Building)
+    // or the scoring board pile it was taken from (a Royal Privilege token), shown in the middle of the window on the way (placeOnBoard). A game loaded
+    // or replayed shows them at once.
+    tokens (now, before) {
+      if (!this.inPlay() || !now || !before) return
+      const posKey = p => this.positionAsKey(p)
+      const knownFerries = new Set((before.FERRY || []).map(f => this.ferryKey(f)))
+      for (const ferry of now.FERRY || []) {
+        // the ferry as the action panel shows it (FerryPhaseAction)
+        if (!knownFerries.has(this.ferryKey(ferry))) this.placeOnBoard(this.ferryKey(ferry), commonSupplyElement, () => imageContent(FERRY_PNG))
+      }
+      const goldBefore = new Map((before.GOLD || []).map(g => [posKey(g.position), g.count]))
+      for (const gold of now.GOLD || []) {
+        if (gold.count > (goldBefore.get(posKey(gold.position)) || 0)) this.placeOnBoard('gold-' + posKey(gold.position), commonSupplyElement, () => imageContent(GOLD_PNG))
+      }
+      // a Little Building: from the supply of the player who built it (the turn player)
+      const builder = this.$store.state.game.turnPlayer
+      const builderSupply = token => () => document.querySelector(`[data-token-anchor="${builder}-${token}"]`) ||
+        document.querySelector(`[data-player-panel="${builder}"]`)
+      for (const [token, short, image] of [['LB_SHED', 'shed', LB_SHED_PNG], ['LB_HOUSE', 'house', LB_HOUSE_PNG], ['LB_TOWER', 'tower', LB_TOWER_PNG]]) {
+        const known = new Set((before[token] || []).map(posKey))
+        for (const p of now[token] || []) {
+          // the supply item may be gone once it is redrawn: its place is read now
+          if (!known.has(posKey(p))) {
+            const from = screenBox(builderSupply(token)())
+            this.placeOnBoard(`lb-${short}-${posKey(p)}`, () => from, () => imageContent(image))
+          }
+        }
+      }
+      const rpBefore = new Set((before.ROYAL_PRIVILEGE || []).map(posKey))
+      const added = (now.ROYAL_PRIVILEGE || []).filter(p => !rpBefore.has(posKey(p)))
+      if (added.length) {
+        // the pile that lost a token (else the common supply: the scoring board is not shown)
+        const piles = now.ROYAL_PRIVILEGE_PILES || {}
+        const pile = Object.keys(piles).find(place => piles[place] < ((before.ROYAL_PRIVILEGE_PILES || {})[place] || 0))
+        const from = () => (pile !== undefined && document.querySelector(`[data-award-to="rp-pile-${pile}"]`)) || commonSupplyElement()
+        // its score's highlight once it has landed
+        for (const p of added) this.placeOnBoard('rp-' + posKey(p), from, () => imageContent(ROYAL_PRIVILEGE_PNG)).then(() => this.highlightPlaced(p))
+      }
+    },
+
     // first of the watchers, so the others in the same update see it: how many turns the history
     // grew by in THIS update — 1 (or 0) in play, many when a game is loaded or replayed, negative
     // after an undo. Every engine response brings a new history, so a move within a turn (a
@@ -362,6 +424,8 @@ export default {
     // highlighted for PLACED_HIGHLIGHT_MS. A game loaded or replayed sets the list at once and
     // shows nothing, as for a reveal.
     'tokens.ROYAL_PRIVILEGE' (now, before) {
+      // in play, highlighted once its placement flight has landed (the tokens watcher)
+      if (this.inPlay()) return
       if (!Array.isArray(before) || !Array.isArray(now) || now.length <= before.length) return
       const isNew = p => !before.some(b => b[0] === p[0] && b[1] === p[1])
       for (const position of now.filter(isNew)) this.highlightPlaced(position)
@@ -377,10 +441,10 @@ export default {
       for (const shield of now.filter(sh => !known.has(sh.key))) {
         const i = rolls.findIndex(r => r.token === shield.token)
         if (i < 0) continue
-        rolls.splice(i, 1)
+        const [roll] = rolls.splice(i, 1)
         this.flyingShields.push(shield.key)
         this.revealQueue = this.revealQueue
-          .then(() => this.revealShield(shield))
+          .then(() => queueAnimation(() => this.revealShield(shield, roll)))
           .catch(() => {})
           .then(() => {
             this.flyingShields = this.flyingShields.filter(k => k !== shield.key)
@@ -404,7 +468,7 @@ export default {
       for (const roll of now.filter(r => !known.has(r.key))) {
         this.flyingDice.push(roll)
         this.revealQueue = this.revealQueue
-          .then(() => this.revealDice(roll))
+          .then(() => queueAnimation(() => this.revealDice(roll)))
           .catch(() => {})
           .then(() => {
             this.flyingDice = this.flyingDice.filter(d => d !== roll)
@@ -420,7 +484,7 @@ export default {
       for (const reveal of now.filter(r => !known.has(r.key))) {
         this.flyingBigTop.push(reveal)
         this.revealQueue = this.revealQueue
-          .then(() => this.revealBigTop(reveal))
+          .then(() => queueAnimation(() => this.revealBigTop(reveal)))
           .catch(() => {})
           .then(() => {
             this.flyingBigTop = this.flyingBigTop.filter(r => r !== reveal)
@@ -443,7 +507,7 @@ export default {
         // the flock's badge waits for it (FlockDetail)
         this.$store.commit('board/sheepInFlight', [...this.sheepInFlight(), draw])
         this.revealQueue = this.revealQueue
-          .then(() => this.revealSheep(draw))
+          .then(() => queueAnimation(() => this.revealSheep(draw)))
           .catch(() => {})
           .then(() => {
             this.flyingSheep = this.flyingSheep.filter(d => d !== draw)
@@ -465,7 +529,7 @@ export default {
         const shown = { ...r, axis, landed: false, key: r.position.join(',') + '@' + Date.now() }
         this.revealing.push(shown)
         this.revealQueue = this.revealQueue
-          .then(() => this.revealOnScreen(shown))
+          .then(() => queueAnimation(() => this.revealOnScreen(shown)))
           .catch(() => {})
           .then(() => {
             shown.landed = true
@@ -524,11 +588,14 @@ export default {
     // A Gambler's Luck shield just rolled: the shield comes out of the common supply
     // (utils/award-flight) to the middle of the window, then dives onto its city. Upright, as the
     // shield on the board.
-    revealShield (shield) {
+    revealShield (shield, roll) {
+      // the die rolled for it (its value) turns over into the shield — on the board only: the
+      // history shows just the outcome
       return this.flyReveal({
         anchor: 'shield-' + shield.key,
+        axis: Math.random() < 0.5 ? 'horizontal' : 'vertical',
         deg: 0,
-        back: null,
+        back: roll ? { component: Dice, props: { value: roll.value } } : null,
         face: { src: SHIELD_SRC[shield.token] },
         startEl: commonSupplyElement
       })
@@ -538,6 +605,30 @@ export default {
     // sets many turns at once; within a turn it does not grow at all)
     inPlay () {
       return this.historyGrowth >= 0 && this.historyGrowth <= 1
+    },
+
+    // a placed ferry's key: its tile and road
+    ferryKey (ferry) {
+      return `ferry-${this.positionAsKey(ferry.position)}-${ferry.location}`
+    },
+
+    // a piece put on the board (key: its data-place-anchor) flies there from `from()`, shown in
+    // the middle on the way (utils/token-flight); the board's own is hidden till it lands
+    // (placingOnBoard, also read by ScoreLayer: its score shows then)
+    async placeOnBoard (key, from, content) {
+      if (placingOnBoard.keys.includes(key)) return
+      placingOnBoard.keys.push(key)
+      try {
+        await this.$nextTick()
+        await flyToken(from, () => this.$el && this.$el.querySelector(`[data-place-anchor="${key}"]`), content())
+      } finally {
+        placingOnBoard.keys = placingOnBoard.keys.filter(k => k !== key)
+      }
+    },
+
+    // the pieces flying onto the board now (placeOnBoard)
+    placing () {
+      return placingOnBoard.keys
     },
 
     // A die just rolled (revealDice): a blank die flies up from the rolled tile, turns over to
@@ -888,6 +979,10 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+// flying onto the board (placeOnBoard): the overlay is drawn instead
+.placing
+  visibility: hidden
+
 .royal-privilege
   pointer-events: none
   transition: opacity 0.15s

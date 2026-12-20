@@ -1015,8 +1015,8 @@
     "source": "ai-claude"
   },
   "expansion.cleric-and-serf-description": {
-    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
-    "value": "Клірик дістається гравцеві з найбільшою кількістю порахованих монастирів, Кріпак — за найкращу клуню чи поле; завершуйте чужі монастирі, щоб збирати жетони монастирів.",
+    "en": "The Cleric goes to the player with the most scored monasteries, the Serf to the best barn or farm; complete others' monasteries to collect monastery tokens.",
+    "value": "Клірик дістається гравцеві з найбільшою кількістю порахованих монастирів, Кріпак — за найкращу клуню або поле; завершуйте чужі монастирі, щоб збирати жетони монастирів.",
     "source": "ai-claude"
   },
   "expansion.cliffs-and-waterfalls": {
@@ -3419,6 +3419,11 @@
     "value": "викладена плитка",
     "source": "manual"
   },
+  "game.common-supply": {
+    "en": "Common supply",
+    "value": "Спільний запас",
+    "source": "ai-claude"
+  },
   "game.coop.all-lose": {
     "en": "All players lose",
     "value": "Усі гравці програють",
@@ -3515,12 +3520,12 @@
     "source": "ai-claude"
   },
   "game.element.cloister-token": {
-    "en": "Cloister token",
+    "en": "Monastery token",
     "value": "Жетон монастиря",
     "source": "ai-claude"
   },
   "game.element.cloister-tokens": {
-    "en": "Cloister tokens",
+    "en": "Monastery tokens",
     "value": "Жетони монастирів",
     "source": "ai-claude"
   },
@@ -4084,6 +4089,11 @@
     "value": "Хатинка Баби Яги",
     "source": "manual"
   },
+  "game.mini-follower.not-usable": {
+    "en": "Earned this turn — it can be placed from the next turn",
+    "value": "Отримано цього ходу — можна розмістити з наступного ходу",
+    "source": "ai-claude"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Спостерігають",
@@ -4120,8 +4130,13 @@
     "source": "ai-claude"
   },
   "game.placement.cleric-for-cloisters-plural": {
-    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "en": "For 0 scored monasteries | For 1 scored monastery | For {count} scored monasteries",
     "value": "За 0 порахованих монастирів | За {count} порахований монастир | За {count} пораховані монастирі | За {count} порахованих монастирів",
+    "source": "ai-claude"
+  },
+  "game.placement.cloister-token-for-monasteries-plural": {
+    "en": "For 0 completed monasteries without their follower | For 1 completed monastery without their follower | For {count} completed monasteries without their follower",
+    "value": "За 0 завершених монастирів без свого підданця | За {count} завершений монастир без свого підданця | За {count} завершені монастирі без свого підданця | За {count} завершених монастирів без свого підданця",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -5194,6 +5209,11 @@
     "value": "Про програму",
     "source": "manual"
   },
+  "menu.community": {
+    "en": "Community",
+    "value": "Спільнота",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Створити гру",
@@ -5253,6 +5273,11 @@
     "en": "Load Setup",
     "value": "Завантажити налаштування",
     "source": "manual"
+  },
+  "menu.mute-sound": {
+    "en": "Mute Sound",
+    "value": "Вимкнути звук",
+    "source": "ai-claude"
   },
   "menu.new-game": {
     "en": "New Game",

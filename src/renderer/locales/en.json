@@ -446,6 +446,7 @@
       },
       "tile-placed": "the placed tile"
     },
+    "common-supply": "Common supply",
     "coop": {
       "all-lose": "All players lose",
       "all-win": "All players win!",
@@ -1227,6 +1228,7 @@
     "join-game": "Join Game",
     "leave-game": "Leave Game",
     "load-setup": "Load Setup",
+    "mute-sound": "Mute Sound",
     "new-game": "New Game",
     "new-game-against-ai": "New Game Against AI",
     "new-local-game": "New local game",
@@ -1249,8 +1251,7 @@
     "toggle-scoring-board": "Scoring Board",
     "undo": "Undo",
     "zoom-in": "Zoom In",
-    "zoom-out": "Zoom Out",
-    "mute-sound": "Mute Sound"
+    "zoom-out": "Zoom Out"
   },
   "open-windows": {
     "close": "Close window",

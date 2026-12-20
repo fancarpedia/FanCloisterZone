@@ -425,8 +425,8 @@
     "source": "ai-claude"
   },
   "expansion.cleric-and-serf-description": {
-    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
-    "value": "El Clérigo va al jugador con más monasterios puntuados y el Siervo al mejor granero o campo; completa monasterios ajenos para conseguir fichas de monasterio.",
+    "en": "The Cleric goes to the player with the most scored monasteries, the Serf to the best barn or farm; complete others' monasteries to collect monastery tokens.",
+    "value": "El Clérigo es para el jugador con más monasterios puntuados y el Siervo para el mejor granero o campo; completa monasterios ajenos para obtener fichas de monasterio.",
     "source": "ai-claude"
   },
   "expansion.fishhuts": {
@@ -1284,6 +1284,11 @@
     "value": "la loseta colocada",
     "source": "manual"
   },
+  "game.common-supply": {
+    "en": "Common supply",
+    "value": "Reserva común",
+    "source": "ai-claude"
+  },
   "game.coop.all-lose": {
     "en": "All players lose",
     "value": "Todos los jugadores pierden",
@@ -1335,12 +1340,12 @@
     "source": "ai-claude"
   },
   "game.element.cloister-token": {
-    "en": "Cloister token",
+    "en": "Monastery token",
     "value": "Ficha de monasterio",
     "source": "ai-claude"
   },
   "game.element.cloister-tokens": {
-    "en": "Cloister tokens",
+    "en": "Monastery tokens",
     "value": "Fichas de monasterio",
     "source": "ai-claude"
   },
@@ -1449,6 +1454,11 @@
     "value": "Corriente del río",
     "source": "manual"
   },
+  "game.mini-follower.not-usable": {
+    "en": "Earned this turn — it can be placed from the next turn",
+    "value": "Ganado este turno — se puede colocar a partir del siguiente turno",
+    "source": "ai-claude"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Observando",
@@ -1485,8 +1495,13 @@
     "source": "ai-claude"
   },
   "game.placement.cleric-for-cloisters-plural": {
-    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "en": "For 0 scored monasteries | For 1 scored monastery | For {count} scored monasteries",
     "value": "Por 0 monasterios puntuados | Por 1 monasterio puntuado | Por {count} monasterios puntuados",
+    "source": "ai-claude"
+  },
+  "game.placement.cloister-token-for-monasteries-plural": {
+    "en": "For 0 completed monasteries without their follower | For 1 completed monastery without their follower | For {count} completed monasteries without their follower",
+    "value": "Por 0 monasterios completados sin su seguidor | Por 1 monasterio completado sin su seguidor | Por {count} monasterios completados sin su seguidor",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -2284,6 +2299,11 @@
     "value": "No se encontró el instalador descargado.",
     "source": "ai-claude"
   },
+  "menu.community": {
+    "en": "Community",
+    "value": "Comunidad",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Crear partida",
@@ -2303,6 +2323,11 @@
     "en": "Home",
     "value": "Inicio",
     "source": "manual"
+  },
+  "menu.mute-sound": {
+    "en": "Mute Sound",
+    "value": "Silenciar sonido",
+    "source": "ai-claude"
   },
   "menu.new-local-game": {
     "en": "New local game",

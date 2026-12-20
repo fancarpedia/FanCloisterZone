@@ -410,8 +410,8 @@
     "source": "ai-claude"
   },
   "expansion.cleric-and-serf-description": {
-    "en": "The Cleric goes to the player with the most scored cloisters, the Serf to the best barn or farm; complete others' cloisters to collect cloister tokens.",
-    "value": "Klerik pripadne hráčovi s najviac vyhodnotenými kláštormi, nevoľník za najlepšiu stodolu alebo lúku; dokončujte kláštory ostatných a zbierajte žetóny kláštora.",
+    "en": "The Cleric goes to the player with the most scored monasteries, the Serf to the best barn or farm; complete others' monasteries to collect monastery tokens.",
+    "value": "Klerika získa hráč s najviac vyhodnotenými kláštormi, nevoľníka hráč s najlepšou stodolou alebo lúkou; dokončujte cudzie kláštory a zbierajte žetóny kláštora.",
     "source": "ai-claude"
   },
   "expansion.fishhuts": {
@@ -1259,6 +1259,11 @@
     "value": "umiestnená kartička",
     "source": "manual"
   },
+  "game.common-supply": {
+    "en": "Common supply",
+    "value": "Spoločná zásoba",
+    "source": "ai-claude"
+  },
   "game.coop.all-lose": {
     "en": "All players lose",
     "value": "Všetci hráči prehrávajú",
@@ -1310,12 +1315,12 @@
     "source": "ai-claude"
   },
   "game.element.cloister-token": {
-    "en": "Cloister token",
+    "en": "Monastery token",
     "value": "Žetón kláštora",
     "source": "ai-claude"
   },
   "game.element.cloister-tokens": {
-    "en": "Cloister tokens",
+    "en": "Monastery tokens",
     "value": "Žetóny kláštora",
     "source": "ai-claude"
   },
@@ -1419,6 +1424,11 @@
     "value": "Tok rieky",
     "source": "manual"
   },
+  "game.mini-follower.not-usable": {
+    "en": "Earned this turn — it can be placed from the next turn",
+    "value": "Získaný v tomto ťahu — umiestniť ho možno od ďalšieho ťahu",
+    "source": "ai-claude"
+  },
   "game.observers.watching": {
     "en": "Watching",
     "value": "Sledujú",
@@ -1455,8 +1465,13 @@
     "source": "ai-claude"
   },
   "game.placement.cleric-for-cloisters-plural": {
-    "en": "For 0 scored cloisters | For 1 scored cloister | For {count} scored cloisters",
+    "en": "For 0 scored monasteries | For 1 scored monastery | For {count} scored monasteries",
     "value": "Za 0 vyhodnotených kláštorov | Za 1 vyhodnotený kláštor | Za {count} vyhodnotené kláštory | Za {count} vyhodnotených kláštorov",
+    "source": "ai-claude"
+  },
+  "game.placement.cloister-token-for-monasteries-plural": {
+    "en": "For 0 completed monasteries without their follower | For 1 completed monastery without their follower | For {count} completed monasteries without their follower",
+    "value": "Za 0 dokončených kláštorov bez vlastného spoločníka | Za 1 dokončený kláštor bez vlastného spoločníka | Za {count} dokončené kláštory bez vlastného spoločníka | Za {count} dokončených kláštorov bez vlastného spoločníka",
     "source": "ai-claude"
   },
   "game.placement.converted-by": {
@@ -2234,6 +2249,11 @@
     "value": "Stiahnutý inštalátor sa nenašiel.",
     "source": "ai-claude"
   },
+  "menu.community": {
+    "en": "Community",
+    "value": "Komunita",
+    "source": "ai-claude"
+  },
   "menu.create-game": {
     "en": "Create Game",
     "value": "Vytvoriť hru",
@@ -2243,6 +2263,11 @@
     "en": "Home",
     "value": "Domov",
     "source": "manual"
+  },
+  "menu.mute-sound": {
+    "en": "Mute Sound",
+    "value": "Stlmiť zvuk",
+    "source": "ai-claude"
   },
   "menu.new-local-game": {
     "en": "New local game",

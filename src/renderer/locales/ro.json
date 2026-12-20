@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40",
+  "@version": "0.15.41-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -236,7 +236,7 @@
     "butterfly-tiles-description": "16 cartonașe cu configurații noi care lipsesc din jocul de bază și extensii. Nu se introduc funcții noi.",
     "cathars": "Catarii",
     "cleric-and-serf": "Clericul și iobagul",
-    "cleric-and-serf-description": "Clericul se duce la jucătorul cu cele mai multe mănăstiri evaluare, iobagul la cea mai bună moșie sau fermă; finalizează mănăstirile altora pentru a strânge jetoane de mănăstire.",
+    "cleric-and-serf-description": "Clericul se duce la jucătorul cu cele mai multe mănăstiri evaluate, iobagul la cea mai bună moșie sau fermă; finalizează mănăstirile altora pentru a strânge jetoane de mănăstire.",
     "cliffs-and-waterfalls": "Faleze și cascade",
     "cliffs-and-waterfalls-description": "Adaugă o nouă profunzime tactică pe măsură ce construiești în jurul falnicelor stânci și a învolburatelor cascade. Stâncile împart câmpurile, adăugând profunzime tactică și noi căi de a îți păcăli adversarii.",
     "corn-circles": "Cercuri în lan",
@@ -446,6 +446,7 @@
       },
       "tile-placed": "cartonașul plasat"
     },
+    "common-supply": "Rezervă comună",
     "coop": {
       "all-lose": "Toți jucătorii pierd",
       "all-win": "Toți jucătorii câștigă!",
@@ -588,6 +589,9 @@
       "wind-roses": "Rozele vântului",
       "yaga-hut": "Coliba Babei Iaga"
     },
+    "mini-follower": {
+      "not-usable": "Câștigat în această tură — poate fi plasat din tura următoare"
+    },
     "observers": {
       "watching": "Urmărește"
     },
@@ -598,7 +602,8 @@
       "bazaar-last-tile": "Ultimul cartonaș, rămas lui {player} pe gratis",
       "bazaar-sold-plural": "Vândut de {player} lui {bidder} pentru 0 puncte | Vândut de {player} lui {bidder} pentru 1 punct | Vândut de {player} lui {bidder} pentru {points} puncte",
       "city-of-carcassonne": "A plasat un meeple în orașul Carcassonne – {district}",
-      "cleric-for-cloisters-plural": "Pentru 0 mănăstiri evaluate | Pentru 1 mănăstire evaluată | Pentru {count} mănăstiri evaluate",
+      "cleric-for-cloisters-plural": "Pentru 0 mănăstiri evaluate | Pentru 1 mănăstire evaluată | Pentru {count} mănăstiri evaluate | Pentru {count} de mănăstiri evaluate",
+      "cloister-token-for-monasteries-plural": "Pentru 0 mănăstiri finalizate fără meeple-ul lor | Pentru 1 mănăstire finalizată fără meeple-ul ei | Pentru {count} mănăstiri finalizate fără meeple-ul lor | Pentru {count} de mănăstiri finalizate fără meeple-ul lor",
       "converted-by": "Convertit de {player}",
       "deployed-by": "Depus de {player}",
       "deployed-through-portal-by": "Depus prin coridorul fermecat de {player}",
@@ -715,7 +720,7 @@
       "royal-privilege-quadrant": "cvadrant",
       "royal-privilege-revealed": "jeton întors pe cealaltă parte",
       "royal-privilege-whole-board": "întreaga tablă",
-      "shared-mechanics": "Prin mecansime împărtășite",
+      "shared-mechanics": "Prin mecansime împărțite",
       "total": "Total",
       "turn-start": "începutul turei"
     },
@@ -1210,6 +1215,7 @@
   },
   "menu": {
     "about": "Despre",
+    "community": "Comunitate",
     "create-game": "Creează partidă",
     "discord": "Discord",
     "exit": "Ieși",
@@ -1222,6 +1228,7 @@
     "join-game": "Alătură-te unei partide",
     "leave-game": "Părăsește partida",
     "load-setup": "Încarcă configurație",
+    "mute-sound": "Dezactivează sunetul",
     "new-game": "Partidă nouă",
     "new-game-against-ai": "Partidă nouă împotriva IA",
     "new-local-game": "Partidă locală nouă",

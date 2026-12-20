@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40-ai",
+  "@version": "0.15.41-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -236,7 +236,7 @@
     "butterfly-tiles-description": "16 losetas con configuraciones que no existen en el juego base ni en expansiones. No se añaden nuevos tipos de zona.",
     "cathars": "Los Cátaros",
     "cleric-and-serf": "Cleric and Serf",
-    "cleric-and-serf-description": "El Clérigo va al jugador con más monasterios puntuados y el Siervo al mejor granero o campo; completa monasterios ajenos para conseguir fichas de monasterio.",
+    "cleric-and-serf-description": "El Clérigo es para el jugador con más monasterios puntuados y el Siervo para el mejor granero o campo; completa monasterios ajenos para obtener fichas de monasterio.",
     "cliffs-and-waterfalls": "Barrancos y Cascadas",
     "cliffs-and-waterfalls-description": "Añade nuevas capas tácticas a medida que se extiende el paisaje en torno a profundos barrancos e imponentes cascadas. Los barrancos separan campos, incrementando la profundidad táctica y creando nuevas maneras de batir a tus oponentes.",
     "corn-circles": "Círculos de Cultivo",
@@ -446,6 +446,7 @@
       },
       "tile-placed": "la loseta colocada"
     },
+    "common-supply": "Reserva común",
     "coop": {
       "all-lose": "Todos los jugadores pierden",
       "all-win": "¡Todos los jugadores ganan!",
@@ -588,6 +589,9 @@
       "wind-roses": "Rosas de los Vientos",
       "yaga-hut": "Cabaña de Baba Yaga"
     },
+    "mini-follower": {
+      "not-usable": "Ganado este turno — se puede colocar a partir del siguiente turno"
+    },
     "observers": {
       "watching": "Observando"
     },
@@ -599,6 +603,7 @@
       "bazaar-sold-plural": "Vendida por {player} a {bidder} por 0 puntos | Vendida por {player} a {bidder} por 1 punto | Vendida por {player} a {bidder} por {points} puntos",
       "city-of-carcassonne": "Seguidor colocado en la Ciudad de Carcassonne – {district}",
       "cleric-for-cloisters-plural": "Por 0 monasterios puntuados | Por 1 monasterio puntuado | Por {count} monasterios puntuados",
+      "cloister-token-for-monasteries-plural": "Por 0 monasterios completados sin su seguidor | Por 1 monasterio completado sin su seguidor | Por {count} monasterios completados sin su seguidor",
       "converted-by": "Convertido por {player}",
       "deployed-by": "Colocado por {player}",
       "deployed-through-portal-by": "Colocado a través del portal mágico por {player}",
@@ -1210,6 +1215,7 @@
   },
   "menu": {
     "about": "Acerca",
+    "community": "Comunidad",
     "create-game": "Crear partida",
     "discord": "Discord",
     "exit": "Salir",
@@ -1222,6 +1228,7 @@
     "join-game": "Unirse a partida",
     "leave-game": "Abandonar la partida",
     "load-setup": "Cargar Configuración",
+    "mute-sound": "Silenciar sonido",
     "new-game": "Nueva partida",
     "new-game-against-ai": "Nuevo Juego Contra IA",
     "new-local-game": "Nueva partida local",

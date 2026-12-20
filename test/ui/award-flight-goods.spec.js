@@ -140,6 +140,20 @@ describe.each(THEMES)('Passed-on awards, %s theme', (name, dark) => {
     expect(animate.mock.calls.length).toBe(3)
   })
 
+  it('a trade good: out of the common supply, to its tile, then to the middle', async () => {
+    placed.push(placeAt({ 'data-award-from': COMMON_SUPPLY }, 0, 0))
+    // the wine's tile of the city (TB/C1 on [0, 0])
+    placed.push(placeAt({ 'data-award-from': '0-WINE-0,0' }, 400, 300))
+    const wine = { type: 'token-received', token: 'WINE', player: 0, count: 1, feature: CITY }
+    await flyKing([{ events: [wine] }], wine)
+    const cx = window.innerWidth / 2
+    const cy = window.innerHeight / 2
+    const [start, tile] = firstLeg()
+    expect(start).toContain(`translate(${50 - cx}px, ${50 - cy}px)`)
+    expect(tile).toContain(`translate(${450 - cx}px, ${350 - cy}px)`)
+    expect(animate.mock.calls.length).toBe(3)
+  })
+
   it("a King taken from another player starts at that player's panel", async () => {
     const panel = placeAt({ 'data-player-panel': '1' }, 900, 50)
     placed.push(panel, placeAt({ 'data-award-from': '0-KING-0,0' }, 400, 300))

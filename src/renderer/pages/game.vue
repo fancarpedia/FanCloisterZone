@@ -82,6 +82,8 @@
           <Meeple type="SmallFollower" />
           <v-icon x-small>{{ showPlayerSupply ? 'fa-chevron-right' : 'fa-chevron-left' }}</v-icon>
         </button>
+        <!-- the common supply's pieces, right under the deck counter (the common supply) -->
+        <CommonSupply />
         <!-- variant banner sits between the deck counter (above) and the player panels (below) -->
         <div v-if="gameVariant" class="game-variant" :title="$t('game-setup.variant.choose-variant')">{{ gameVariant }}</div>
         <PlayerPanel
@@ -164,6 +166,7 @@ import FinalStats from '@/components/game/FinalStats.vue'
 import GameChat from '@/components/game/GameChat.vue'
 import GlobalChat from '@/components/GlobalChat'
 import ChooseMonkOrAbbotDialog from '@/components/game/dialogs/ChooseMonkOrAbbotDialog.vue'
+import CommonSupply from '@/components/game/CommonSupply.vue'
 import PlayerPanel from '@/components/game/PlayerPanel.vue'
 import DiscardedTileNotice from '@/components/game/DiscardedTileNotice'
 import TurnBasedProposal from '@/components/game/TurnBasedProposal'
@@ -198,6 +201,7 @@ export default {
     ActionPanel,
     Board,
     ChooseMonkOrAbbotDialog,
+    CommonSupply,
     FinalStats,
     GameChat,
     GlobalChat,

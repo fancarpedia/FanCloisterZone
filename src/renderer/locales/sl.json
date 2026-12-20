@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40-ai",
+  "@version": "0.15.41-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -236,7 +236,7 @@
     "butterfly-tiles-description": "16 ploščic z novimi postavitvami, ki manjkajo v osnovni igri in razširitvah. Novih mehanik ni.",
     "cathars": "Katari",
     "cleric-and-serf": "Klerik in Tlačan",
-    "cleric-and-serf-description": "Klerik pripade igralcu z največ točkovanimi samostani, Tlačan najboljšemu skednju ali polju; dokončajte samostane drugih igralcev in zbirajte žetone samostanov.",
+    "cleric-and-serf-description": "Klerik gre k igralcu z največ točkovanimi samostani, Tlačan k najboljšemu skednju ali polju; dokončaj samostane drugih in zbiraj žetone samostana.",
     "cliffs-and-waterfalls": "Pečine in slapovi",
     "cliffs-and-waterfalls-description": "Doda nove taktične plasti, saj gradiš okoli visokih pečin in slapov. Pečine razdelijo polja, kar prinese dodatno globino in nove načine, kako pretentati nasprotnike.",
     "corn-circles": "Žitni Krogi",
@@ -446,6 +446,7 @@
       },
       "tile-placed": "postavljena ploščica"
     },
+    "common-supply": "Skupna zaloga",
     "coop": {
       "all-lose": "Vsi igralci izgubijo",
       "all-win": "Vsi igralci zmagajo!",
@@ -468,7 +469,7 @@
       "castle": "Grad",
       "cleric": "Klerik",
       "cloister-token": "Žeton samostana",
-      "cloister-tokens": "Žetoni samostanov",
+      "cloister-tokens": "Žetoni samostana",
       "count": "Grof",
       "courier": "Kurir",
       "curd-cheese": "Olomuški sir",
@@ -588,6 +589,9 @@
       "wind-roses": "Vetrne rože",
       "yaga-hut": "Yaga koča"
     },
+    "mini-follower": {
+      "not-usable": "Pridobljen v tej potezi — postaviti ga je mogoče od naslednje poteze"
+    },
     "observers": {
       "watching": "Opazujejo"
     },
@@ -598,7 +602,8 @@
       "bazaar-last-tile": "Zadnja ploščica, brezplačno za {player}",
       "bazaar-sold-plural": "Prodajalec: {player}, kupec: {bidder}, za 0 točk | Prodajalec: {player}, kupec: {bidder}, za {points} točko | Prodajalec: {player}, kupec: {bidder}, za {points} točki | Prodajalec: {player}, kupec: {bidder}, za {points} točke | Prodajalec: {player}, kupec: {bidder}, za {points} točk",
       "city-of-carcassonne": "Človeček postavljen v mesto Carcassonne – {district}",
-      "cleric-for-cloisters-plural": "Za 0 točkovanih samostanov | Za 1 točkovan samostan | Za {count} točkovana samostana | Za {count} točkovane samostane | Za {count} točkovanih samostanov",
+      "cleric-for-cloisters-plural": "Za 0 točkovanih samostanov | Za {count} točkovan samostan | Za {count} točkovana samostana | Za {count} točkovane samostane | Za {count} točkovanih samostanov",
+      "cloister-token-for-monasteries-plural": "Za 0 dokončanih samostanov brez svojega človeščka | Za {count} dokončan samostan brez svojega človeščka | Za {count} dokončana samostana brez svojega človeščka | Za {count} dokončane samostane brez svojega človeščka | Za {count} dokončanih samostanov brez svojega človeščka",
       "converted-by": "Spremenil {player}",
       "deployed-by": "Postavil {player}",
       "deployed-through-portal-by": "Postavil {player} skozi čarobni portal",
@@ -1210,6 +1215,7 @@
   },
   "menu": {
     "about": "O programu",
+    "community": "Skupnost",
     "create-game": "Ustvari Igro",
     "discord": "Discord",
     "exit": "Izhod",
@@ -1222,6 +1228,7 @@
     "join-game": "Pridruži Se Igri",
     "leave-game": "Zapusti Igro",
     "load-setup": "Naloži nastavitev",
+    "mute-sound": "Utišaj zvok",
     "new-game": "Nova Igra",
     "new-game-against-ai": "Nova igra proti AI",
     "new-local-game": "Nova lokalna igra",

@@ -26,6 +26,7 @@ import { startAiAnswerClock, onlyAiPlayers } from '@/utils/ai-delay'
 import { awardSnapshot, newAwards } from '@/utils/award-holder'
 import { awardFlights, HOLD_MAX_MS } from '@/utils/award-flight'
 import { newMeteoriteImpacts, playMeteoriteImpacts } from '@/utils/meteorite-live'
+import { queueAnimation } from '@/utils/animation-queue'
 import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
 import { appRoot } from '@/utils/app-root'
 
@@ -284,6 +285,7 @@ export const state = () => ({
   discardedTiles: null,
   deployedMeeples: null,
   tokens: null,
+  commonSupply: null, // the pieces lying in the common supply (engine, CommonSupply.ts) — CommonSupply.vue
   bazaar: null,
   coop: null, // Keep Building variant outcome { lost, loser } — null when variant inactive
   sheep: null,
@@ -347,6 +349,7 @@ export const mutations = {
     state.discardedTiles = null
     state.deployedMeeples = null
     state.tokens = null
+    state.commonSupply = null
     state.bazaar = null
     state.coop = null
     state.sheep = null
@@ -1751,13 +1754,14 @@ export const actions = {
         const redealt = redeals.length ? flyRedeals(redeals, { sound: !!rootState.settings.beep }) : null
         commit('update', { ...response, action: null, turnPlayer: state.turnPlayer })
         const held = state.history
+        // in turn with the other animations (utils/animation-queue)
         const blasts = impacts.length
-          ? playMeteoriteImpacts(impacts, {
+          ? queueAnimation(() => playMeteoriteImpacts(impacts, {
             show: (layer, props) => dispatch('board/showLayer', { layer, props }, { root: true }),
             hide: layer => dispatch('board/hideLayer', { layer }, { root: true }),
             history: state.history,
             tileOn: getters.tileOn
-          }, { sound: !!rootState.settings.beep })
+          }, { sound: !!rootState.settings.beep }))
           : null
         const flights = Promise.all([awards.length ? awardFlights.fly(awards) : null, redealt, blasts])
         await Promise.race([flights, new Promise(resolve => setTimeout(resolve, HOLD_MAX_MS))])

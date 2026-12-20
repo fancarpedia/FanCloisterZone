@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40-ai",
+  "@version": "0.15.41-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -236,7 +236,7 @@
     "butterfly-tiles-description": "16 tegels met nieuwe layouts die ontbreken in het basisspel en de uitbreidingen. Er worden geen nieuwe projecten geïntroduceerd.",
     "cathars": "De Katharen",
     "cleric-and-serf": "Geestelijke en Lijfeigene",
-    "cleric-and-serf-description": "De Geestelijke gaat naar de speler met de meeste getelde kloosters, de Lijfeigene naar de beste herenboerderij of weide; voltooi kloosters van anderen om kloosterfiches te verzamelen.",
+    "cleric-and-serf-description": "De Geestelijke gaat naar de speler met de meeste gewaardeerde kloosters, de Lijfeigene naar de beste herenboerderij of weide; voltooi kloosters van anderen om kloosterfiches te verzamelen.",
     "cliffs-and-waterfalls": "Klippen en Watervallen",
     "cliffs-and-waterfalls-description": "Voegt nieuwe tactische lagen toe waarbij je om uitstekende klippen en vallende watervallen heen bouwt. Klippen scheiden weiden, waarmee een tactische verdieping wordt toegevoegd om er nieuwe manieren ontstaan om jouw tegenspelers te slim af te zijn.",
     "corn-circles": "Graancirkels",
@@ -446,6 +446,7 @@
       },
       "tile-placed": "de gelegde tegel"
     },
+    "common-supply": "Algemene voorraad",
     "coop": {
       "all-lose": "Alle spelers verliezen",
       "all-win": "Alle spelers winnen!",
@@ -588,6 +589,9 @@
       "wind-roses": "Windrozen",
       "yaga-hut": "Baba Yaga-hut"
     },
+    "mini-follower": {
+      "not-usable": "Deze beurt verdiend — kan vanaf de volgende beurt worden gezet"
+    },
     "observers": {
       "watching": "Kijkt mee"
     },
@@ -598,7 +602,8 @@
       "bazaar-last-tile": "De laatste tegel, gratis voor {player}",
       "bazaar-sold-plural": "Verkocht door {player} aan {bidder} voor 0 punten | Verkocht door {player} aan {bidder} voor 1 punt | Verkocht door {player} aan {bidder} voor {points} punten",
       "city-of-carcassonne": "Meeple geplaatst in de stad Carcassonne – {district}",
-      "cleric-for-cloisters-plural": "Voor 0 getelde kloosters | Voor 1 geteld klooster | Voor {count} getelde kloosters",
+      "cleric-for-cloisters-plural": "Voor 0 gewaardeerde kloosters | Voor 1 gewaardeerd klooster | Voor {count} gewaardeerde kloosters",
+      "cloister-token-for-monasteries-plural": "Voor 0 voltooide kloosters zonder eigen meeple | Voor 1 voltooid klooster zonder eigen meeple | Voor {count} voltooide kloosters zonder eigen meeple",
       "converted-by": "Omgezet door {player}",
       "deployed-by": "Geplaatst door {player}",
       "deployed-through-portal-by": "Via de magische poort geplaatst door {player}",
@@ -1210,6 +1215,7 @@
   },
   "menu": {
     "about": "Info",
+    "community": "Community",
     "create-game": "Spel maken",
     "discord": "Discord",
     "exit": "Afsluiten",
@@ -1222,6 +1228,7 @@
     "join-game": "Met spel verbinden",
     "leave-game": "Spel verlaten",
     "load-setup": "Opzet laden",
+    "mute-sound": "Geluid dempen",
     "new-game": "Nieuw spel",
     "new-game-against-ai": "Nieuw spel tegen ai",
     "new-local-game": "Nieuw lokaal spel",

@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40-ai",
+  "@version": "0.15.41-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -236,7 +236,7 @@
     "butterfly-tiles-description": "16 peces amb disposicions noves que no existeixen al joc base i les expansions. No inclou elements nous.",
     "cathars": "Els càtars",
     "cleric-and-serf": "Clergue i Serf",
-    "cleric-and-serf-description": "El Clergue va al jugador amb més monestirs puntuats, el Serf al millor graner o granja; completeu monestirs d'altres per obtenir fitxes de monestir.",
+    "cleric-and-serf-description": "El Clergue va al jugador amb més monestirs puntuats, el Serf al millor graner o granja; completeu monestirs d'altres jugadors per obtenir fitxes de monestir.",
     "cliffs-and-waterfalls": "Penya-segats i cascades",
     "cliffs-and-waterfalls-description": "Afegeix capes tàctiques noves quan construïu al voltant de penya-segats i cascades. Els penya-segats separen els camps, afegeixen profunditat tàctica i maneres noves de lluitar amb els oponents pel control de les zones.",
     "corn-circles": "Cercles de cultius",
@@ -446,6 +446,7 @@
       },
       "tile-placed": "la peça col·locada"
     },
+    "common-supply": "Subministrament comú",
     "coop": {
       "all-lose": "Tots els jugadors perden.",
       "all-win": "Guanyen tots els jugadors!",
@@ -588,6 +589,9 @@
       "wind-roses": "Roses dels vents",
       "yaga-hut": "Cabana de Yaga"
     },
+    "mini-follower": {
+      "not-usable": "Obtingut aquest torn — es pot col·locar a partir del torn següent"
+    },
     "observers": {
       "watching": "Observant"
     },
@@ -599,6 +603,7 @@
       "bazaar-sold-plural": "Venuda per {player} a {bidder} per 0 punts | Venuda per {player} a {bidder} per 1 punt | Venuda per {player} a {bidder} per {points} punts",
       "city-of-carcassonne": "Seguidor col·locat a la Ciutat de Carcassona – {district}",
       "cleric-for-cloisters-plural": "Per 0 monestirs puntuats | Per 1 monestir puntuat | Per {count} monestirs puntuats",
+      "cloister-token-for-monasteries-plural": "Per 0 monestirs completats sense el seu seguidor | Per 1 monestir completat sense el seu seguidor | Per {count} monestirs completats sense el seu seguidor",
       "converted-by": "Convertit per {player}",
       "deployed-by": "Col·locat per {player}",
       "deployed-through-portal-by": "Col·locat a través del portal màgic per {player}",
@@ -1210,6 +1215,7 @@
   },
   "menu": {
     "about": "Quant a",
+    "community": "Comunitat",
     "create-game": "Crea una partida",
     "discord": "Discord",
     "exit": "Surt",
@@ -1222,6 +1228,7 @@
     "join-game": "Uneix-me a una partida",
     "leave-game": "Surt de la partida",
     "load-setup": "Carrega una configuració",
+    "mute-sound": "Silencia el so",
     "new-game": "Partida nova",
     "new-game-against-ai": "Partida nova contra IA",
     "new-local-game": "Partida local nova",

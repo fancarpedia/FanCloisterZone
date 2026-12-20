@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40-ai",
+  "@version": "0.15.41-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -236,7 +236,7 @@
     "butterfly-tiles-description": "16 tuiles avec de nouvelles configurations qui ne figurent ni dans le jeu de base, ni dans les extensions. Aucune nouvelle fonctionnalité n’est introduite.",
     "cathars": "Les Cathares",
     "cleric-and-serf": "Cleric and Serf",
-    "cleric-and-serf-description": "Le Clerc va au joueur ayant le plus d’abbayes décomptées, le Serf à la meilleure grange ou au meilleur pré ; achevez les abbayes des autres pour obtenir des jetons d’abbaye.",
+    "cleric-and-serf-description": "Le Clerc revient au joueur ayant le plus d’abbayes évaluées, le Serf à la meilleure grange ou au meilleur pré ; achevez les abbayes des autres pour gagner des jetons Abbaye.",
     "cliffs-and-waterfalls": "Falaises et Cascades",
     "cliffs-and-waterfalls-description": "Ajoute de nouvelles dimensions tactiques lorsque vous construisez autour des falaises imposantes et des cascades. Les falaises divisent les prés, ajoutant une profondeur tactique et créant de nouvelles façons de se montrer plus rusé face à vos adversaires.",
     "corn-circles": "Les Agroglyphes",
@@ -446,6 +446,7 @@
       },
       "tile-placed": "la tuile posée"
     },
+    "common-supply": "Réserve commune",
     "coop": {
       "all-lose": "Tous les joueurs perdent",
       "all-win": "Tous les joueurs gagnent !",
@@ -467,8 +468,8 @@
       "builder": "Bâtisseur",
       "castle": "Forteresse",
       "cleric": "Clerc",
-      "cloister-token": "Jeton d’abbaye",
-      "cloister-tokens": "Jetons d’abbaye",
+      "cloister-token": "Jeton Abbaye",
+      "cloister-tokens": "Jetons Abbaye",
       "count": "Comte",
       "courier": "Coursier",
       "curd-cheese": "Fromage d'Olomouc",
@@ -588,6 +589,9 @@
       "wind-roses": "Roses des vents",
       "yaga-hut": "Isba de Baba Yaga"
     },
+    "mini-follower": {
+      "not-usable": "Gagné ce tour — il pourra être posé à partir du prochain tour"
+    },
     "observers": {
       "watching": "Spectateurs"
     },
@@ -598,7 +602,8 @@
       "bazaar-last-tile": "La dernière tuile, laissée gratuitement à {player}",
       "bazaar-sold-plural": "Vendue par {player} à {bidder} pour 0 point | Vendue par {player} à {bidder} pour {points} point | Vendue par {player} à {bidder} pour {points} points",
       "city-of-carcassonne": "Meeple posé dans la Ville de Carcassonne – {district}",
-      "cleric-for-cloisters-plural": "Pour 0 abbaye décomptée | Pour 1 abbaye décomptée | Pour {count} abbayes décomptées",
+      "cleric-for-cloisters-plural": "Pour 0 abbaye évaluée | Pour 1 abbaye évaluée | Pour {count} abbayes évaluées",
+      "cloister-token-for-monasteries-plural": "Pour 0 abbaye achevée sans son meeple | Pour 1 abbaye achevée sans son meeple | Pour {count} abbayes achevées sans leur meeple",
       "converted-by": "Transformé par {player}",
       "deployed-by": "Posé par {player}",
       "deployed-through-portal-by": "Posé par {player} à travers le portail magique",
@@ -1210,6 +1215,7 @@
   },
   "menu": {
     "about": "À propos",
+    "community": "Communauté",
     "create-game": "Créer une partie",
     "discord": "Discord",
     "exit": "Quitter FanCloisterZone",
@@ -1222,6 +1228,7 @@
     "join-game": "Rejoindre une partie",
     "leave-game": "Quitter la partie",
     "load-setup": "Charger la configuration",
+    "mute-sound": "Couper le son",
     "new-game": "Nouvelle partie",
     "new-game-against-ai": "Nouvelle partie contre une IA",
     "new-local-game": "Nouvelle partie locale",

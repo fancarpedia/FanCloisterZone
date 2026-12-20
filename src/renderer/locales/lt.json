@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40-ai",
+  "@version": "0.15.41-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -236,7 +236,7 @@
     "butterfly-tiles-description": "16 kortelių  su naujomis konfigūracijomis, kurių nėra pagrindiniame žaidime ir plėtiniuose.",
     "cathars": "Katarai",
     "cleric-and-serf": "Cleric and Serf",
-    "cleric-and-serf-description": "Dvasininkas atitenka žaidėjui, įvertinusiam daugiausia vienuolynų, Baudžiauninkas – už geriausią tvartą ar lauką; užbaikite kitų vienuolynus ir rinkite vienuolyno žymeklius.",
+    "cleric-and-serf-description": "Dvasininkas atitenka žaidėjui, turinčiam daugiausia įvertintų vienuolynų, Baudžiauninkas — už geriausią tvartą ar lauką; užbaikite kitų žaidėjų vienuolynus ir rinkite vienuolyno žetonus.",
     "cliffs-and-waterfalls": "Uolos ir Kriokliai",
     "cliffs-and-waterfalls-description": "Pridedami nauji taktiniai sluoksniai, kai statote aplink iškilusias uolas ir krintančius krioklius. Uolos dalija laukus, suteikdamos taktinio gylio ir sukurdamos naujų būdų pergudrauti priešininkus.",
     "corn-circles": "Ratai pasėliuose",
@@ -446,6 +446,7 @@
       },
       "tile-placed": "padėta kortelė"
     },
+    "common-supply": "Bendros atsargos",
     "coop": {
       "all-lose": "Visi žaidėjai pralaimi",
       "all-win": "Visi žaidėjai laimi!",
@@ -467,8 +468,8 @@
       "builder": "Statybininkas",
       "castle": "Pilis",
       "cleric": "Dvasininkas",
-      "cloister-token": "Vienuolyno žymeklis",
-      "cloister-tokens": "Vienuolyno žymekliai",
+      "cloister-token": "Vienuolyno žetonas",
+      "cloister-tokens": "Vienuolyno žetonai",
       "count": "Grafas",
       "courier": "Kurjeris",
       "curd-cheese": "Olomouco sūris",
@@ -588,6 +589,9 @@
       "wind-roses": "Vėjo Rožės",
       "yaga-hut": "Babos-Yagos trobelė"
     },
+    "mini-follower": {
+      "not-usable": "Gautas šį ėjimą — padėti galima nuo kito ėjimo"
+    },
     "observers": {
       "watching": "Stebi"
     },
@@ -599,6 +603,7 @@
       "bazaar-sold-plural": "Pardavė {player} žaidėjui {bidder} už 0 taškų | Pardavė {player} žaidėjui {bidder} už {points} tašką | Pardavė {player} žaidėjui {bidder} už {points} taškus | Pardavė {player} žaidėjui {bidder} už {points} taškų",
       "city-of-carcassonne": "Miplas padėtas į Karkasonės miestą – {district}",
       "cleric-for-cloisters-plural": "Už 0 įvertintų vienuolynų | Už {count} įvertintą vienuolyną | Už {count} įvertintus vienuolynus | Už {count} įvertintų vienuolynų",
+      "cloister-token-for-monasteries-plural": "Už 0 užbaigtų vienuolynų be savo miplo | Už {count} užbaigtą vienuolyną be savo miplo | Už {count} užbaigtus vienuolynus be savo miplo | Už {count} užbaigtų vienuolynų be savo miplo",
       "converted-by": "Pavertė {player}",
       "deployed-by": "Padėjo {player}",
       "deployed-through-portal-by": "Padėjo {player} per magiškąjį portalą",
@@ -1210,6 +1215,7 @@
   },
   "menu": {
     "about": "Apie",
+    "community": "Bendruomenė",
     "create-game": "Sukurti žaidimą",
     "discord": "Discord",
     "exit": "Išeiti",
@@ -1222,6 +1228,7 @@
     "join-game": "Prisijungti prie Žaidimo",
     "leave-game": "Palikti Žaidimą",
     "load-setup": "Įkelti nustatymus",
+    "mute-sound": "Nutildyti garsą",
     "new-game": "Naujas Žaidimas",
     "new-game-against-ai": "Naujas žaidimas prieš DI",
     "new-local-game": "Naujas vietinis žaidimas",

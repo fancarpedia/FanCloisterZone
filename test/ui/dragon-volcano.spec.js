@@ -56,11 +56,26 @@ describe('flyDragon', () => {
     supply.getBoundingClientRect = () => ({ left: 0, top: 0, width: 50, height: 50 })
     const volcano = document.createElement('div')
     volcano.getBoundingClientRect = () => ({ left: 500, top: 400, width: 100, height: 50 })
-    await flyDragon(screenBox(supply), () => volcano)
+    await flyDragon(screenBox(supply), () => volcano, { middle: false })
     const frames = animate.mock.calls[0][0].map(f => f.transform)
     expect(frames[0]).toContain('translate(-525px, -400px)')
     expect(frames[2]).toBe('translate(0px, 0px) scale(1)')
     expect(document.body.querySelectorAll('div[style*="position: fixed"]')).toHaveLength(0)
+  })
+
+  it('by default by the middle of the window: there, shown, then onto its place', async () => {
+    const volcano = document.createElement('div')
+    volcano.getBoundingClientRect = () => ({ left: 500, top: 400, width: 100, height: 50 })
+    vi.useFakeTimers()
+    const done = flyDragon({ x: 25, y: 25, w: 50, h: 50 }, () => volcano, { figure: 'courier' })
+    await vi.runAllTimersAsync()
+    await done
+    vi.useRealTimers()
+    expect(animate).toHaveBeenCalledTimes(2)
+    const [toMiddle, toPlace] = animate.mock.calls.map(c => c[0].map(f => f.transform))
+    expect(toMiddle[0]).toContain('translate(-525px, -400px)')
+    expect(toMiddle[1]).toBe(toPlace[0])
+    expect(toPlace[1]).toBe('translate(0px, 0px) scale(1)')
   })
 
   it('nothing to fly when the volcano is not on screen', async () => {

@@ -9,7 +9,8 @@ import kebabCase from 'lodash/kebabCase'
 import { playVictory } from '@/utils/victory-sound'
 import { playMiniJump } from '@/utils/sheep-sound'
 import { addInFlight, awardFlights, commonSupplyElement, flightKey } from '@/utils/award-flight'
-import { PASSED_ON_TOKENS, awardSources, flightGroups, goodsFromKey, previousHolder } from '@/utils/award-holder'
+import { queueAnimation } from '@/utils/animation-queue'
+import { PASSED_ON_TOKENS, TRADE_GOODS, awardSources, flightGroups, goodsFromKey, previousHolder } from '@/utils/award-holder'
 
 // An award received live flies into the player's supply in their player panel, where it is shown
 // from then on: it grows to the middle of the window with a glow (as a revealed token does,
@@ -20,7 +21,8 @@ import { PASSED_ON_TOKENS, awardSources, flightGroups, goodsFromKey, previousHol
 //    it first flies to the feature that won it (the city, road, barn, monastery);
 //  - a cloister token: on the monastery it was given for (one token from each);
 //  - La Porxada: on the La Porxada tile of the completed city;
-//  - a trade good: on its tile of the completed city; gold: on the tile it was taken off;
+//  - a trade good: in the common supply, first to its tile of the completed city; gold: on the
+//    tile it was taken off;
 //  - a Mini Meeple earned (meeple-awarded): in the common supply, in its player's colour, with a
 //    little jump sound instead of the fanfare.
 // The board anchors are TokenLayer's data-award-from rects (award-holder awardSources). The goods
@@ -104,6 +106,11 @@ export default {
         } else if (PASSED_ON_TOKENS.includes(ev.token)) {
           const position = awardSources(ev, ctx)[0]
           pieces.push({ ev, from: this.holderElement(ev), via: position ? boardAnchor(goodsFromKey(ev, position)) : null })
+        } else if (TRADE_GOODS.includes(ev.token)) {
+          // out of the common supply, to its tile of the completed city, then on as any award
+          for (const position of awardSources(ev, ctx)) {
+            pieces.push({ ev, from: commonSupplyElement, via: position ? boardAnchor(goodsFromKey(ev, position)) : null })
+          }
         } else {
           for (const position of awardSources(ev, ctx)) {
             pieces.push({ ev, from: position ? boardAnchor(goodsFromKey(ev, position)) : null, via: null })
@@ -136,7 +143,14 @@ export default {
         }
       }
       // a failed flight is reported, and the next one still flies
-      this.queue = this.queue.then(() => this.flyGroup(pieces)).catch(e => console.error('Award flight failed', e)).then(landed)
+      // in turn with every other animation (utils/animation-queue), after the board has queued its
+      // own for this move (its watchers run on the next tick: a meeple placed flies before the
+      // points it scored)
+      this.queue = this.queue
+        .then(() => this.$nextTick())
+        .then(() => queueAnimation(() => this.flyGroup(pieces)))
+        .catch(e => console.error('Award flight failed', e))
+        .then(landed)
     },
 
     // where a passed-on award starts: the player who held it (the token in their panel, else their

@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40-ai",
+  "@version": "0.15.41-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -236,7 +236,7 @@
     "butterfly-tiles-description": "16 kartičiek, ktoré chýbajú v základnej hre a rozšíreniach. Neprinášajú sa žiadne nové územia alebo herné mechaniky.",
     "cathars": "Katari",
     "cleric-and-serf": "Klerik a nevoľník",
-    "cleric-and-serf-description": "Klerik pripadne hráčovi s najviac vyhodnotenými kláštormi, nevoľník za najlepšiu stodolu alebo lúku; dokončujte kláštory ostatných a zbierajte žetóny kláštora.",
+    "cleric-and-serf-description": "Klerika získa hráč s najviac vyhodnotenými kláštormi, nevoľníka hráč s najlepšou stodolou alebo lúkou; dokončujte cudzie kláštory a zbierajte žetóny kláštora.",
     "cliffs-and-waterfalls": "Útesy a vodopády",
     "cliffs-and-waterfalls-description": "Útesy rozdeľujú lúhy, pridávajú taktickú výhodu a vytvárajú nové možnosti, ako prekabátiť protivníkov. Vodopády na útesoch určujú smer toku rieky.",
     "corn-circles": "Kruhy v obilí",
@@ -446,6 +446,7 @@
       },
       "tile-placed": "umiestnená kartička"
     },
+    "common-supply": "Spoločná zásoba",
     "coop": {
       "all-lose": "Všetci hráči prehrávajú",
       "all-win": "Všetci hráči vyhrávajú!",
@@ -588,6 +589,9 @@
       "wind-roses": "Veterné ružice",
       "yaga-hut": "Izbuška"
     },
+    "mini-follower": {
+      "not-usable": "Získaný v tomto ťahu — umiestniť ho možno od ďalšieho ťahu"
+    },
     "observers": {
       "watching": "Sledujú"
     },
@@ -599,6 +603,7 @@
       "bazaar-sold-plural": "Predal {player} hráčovi {bidder} za 0 bodov | Predal {player} hráčovi {bidder} za 1 bod | Predal {player} hráčovi {bidder} za {points} body | Predal {player} hráčovi {bidder} za {points} bodov",
       "city-of-carcassonne": "Spoločník umiestnený do mesta Carcassonne – {district}",
       "cleric-for-cloisters-plural": "Za 0 vyhodnotených kláštorov | Za 1 vyhodnotený kláštor | Za {count} vyhodnotené kláštory | Za {count} vyhodnotených kláštorov",
+      "cloister-token-for-monasteries-plural": "Za 0 dokončených kláštorov bez vlastného spoločníka | Za 1 dokončený kláštor bez vlastného spoločníka | Za {count} dokončené kláštory bez vlastného spoločníka | Za {count} dokončených kláštorov bez vlastného spoločníka",
       "converted-by": "Premenil hráč {player}",
       "deployed-by": "Umiestnil hráč {player}",
       "deployed-through-portal-by": "Umiestnil hráč {player} cez Tajnú chodbu",
@@ -1210,6 +1215,7 @@
   },
   "menu": {
     "about": "O aplikácii",
+    "community": "Komunita",
     "create-game": "Vytvoriť hru",
     "discord": "Discord",
     "exit": "Ukončiť",
@@ -1222,6 +1228,7 @@
     "join-game": "Pripojiť sa do hry",
     "leave-game": "Opustiť hru",
     "load-setup": "Načítať nastavenie",
+    "mute-sound": "Stlmiť zvuk",
     "new-game": "Nová hra",
     "new-game-against-ai": "Nová hra proti AI",
     "new-local-game": "Nová miestna hra",

@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40-ai",
+  "@version": "0.15.41-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -236,7 +236,7 @@
     "butterfly-tiles-description": "16 kartiček, které chybí v základní hře a rozšířeních. Nepřidávají žádná nová území nebo herní mechaniky.",
     "cathars": "Kataři",
     "cleric-and-serf": "Cleric and Serf",
-    "cleric-and-serf-description": "Klerik připadne hráči s nejvíce bodovanými kláštery, Nevolník za nejlepší statek nebo louku; dokončujte kláštery ostatních a získávejte žetony klášterů.",
+    "cleric-and-serf-description": "Klerik připadne hráči s nejvíce vyhodnocenými kláštery, Nevolník za nejlepší statek nebo louku; dokončujte cizí kláštery a sbírejte žetony kláštera.",
     "cliffs-and-waterfalls": "Útesy a vodopády",
     "cliffs-and-waterfalls-description": "Útesy rozdělují louky, přidávají taktickou výhodu a vytvářejí nové možnosti, jak ošálit protihráče. Vodopády na útesech určují směr toku řeky.",
     "corn-circles": "Kruhy v obilí",
@@ -446,6 +446,7 @@
       },
       "tile-placed": "umístěná kartička"
     },
+    "common-supply": "Společná zásoba",
     "coop": {
       "all-lose": "Všichni hráči prohrávají",
       "all-win": "Všichni hráči vyhrávají!",
@@ -468,7 +469,7 @@
       "castle": "Hrad",
       "cleric": "Klerik",
       "cloister-token": "Žeton kláštera",
-      "cloister-tokens": "Žetony klášterů",
+      "cloister-tokens": "Žetony kláštera",
       "count": "Hrabě",
       "courier": "Posel",
       "curd-cheese": "Olomoucké tvarůžky",
@@ -588,6 +589,9 @@
       "wind-roses": "Větrné růžice",
       "yaga-hut": "Chaloupka baby Yagy"
     },
+    "mini-follower": {
+      "not-usable": "Získán v tomto tahu — umístit ho lze od příštího tahu"
+    },
     "observers": {
       "watching": "Sledují"
     },
@@ -598,7 +602,8 @@
       "bazaar-last-tile": "Poslední kartička, zdarma pro {player}",
       "bazaar-sold-plural": "Prodal {player} hráči {bidder} za 0 bodů | Prodal {player} hráči {bidder} za 1 bod | Prodal {player} hráči {bidder} za {points} body | Prodal {player} hráči {bidder} za {points} bodů",
       "city-of-carcassonne": "Družiník umístěn do Města Carcassonne – {district}",
-      "cleric-for-cloisters-plural": "Za 0 bodovaných klášterů | Za 1 bodovaný klášter | Za {count} bodované kláštery | Za {count} bodovaných klášterů",
+      "cleric-for-cloisters-plural": "Za 0 vyhodnocených klášterů | Za 1 vyhodnocený klášter | Za {count} vyhodnocené kláštery | Za {count} vyhodnocených klášterů",
+      "cloister-token-for-monasteries-plural": "Za 0 dokončených klášterů bez svého družiníka | Za 1 dokončený klášter bez svého družiníka | Za {count} dokončené kláštery bez svého družiníka | Za {count} dokončených klášterů bez svého družiníka",
       "converted-by": "Přeměnil hráč {player}",
       "deployed-by": "Umístil hráč {player}",
       "deployed-through-portal-by": "Umístil hráč {player} přes Tajnou chodbu",
@@ -1210,6 +1215,7 @@
   },
   "menu": {
     "about": "O aplikaci",
+    "community": "Komunita",
     "create-game": "Vytvořit hru",
     "discord": "Discord",
     "exit": "Ukončit",
@@ -1222,6 +1228,7 @@
     "join-game": "Připojit se do hry",
     "leave-game": "Opustit hru",
     "load-setup": "Načíst nastavení",
+    "mute-sound": "Ztlumit zvuk",
     "new-game": "Nová hra",
     "new-game-against-ai": "Nová hra proti AI",
     "new-local-game": "Nová místní hra",
