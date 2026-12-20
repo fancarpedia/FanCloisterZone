@@ -50,7 +50,7 @@ describe('scoring item labels', () => {
     expect(scoringItemLabel('abbeys', vm)).toBe('Abbey')
     expect(scoringItemLabel('farmers', vm)).toBe('Farmers')
     expect(scoringItemLabel('barns', vm)).toBe('Barn')
-    expect(scoringItemLabel('cloister-tokens', vm)).toBe('Cloister tokens')
+    expect(scoringItemLabel('cloister-tokens', vm)).toBe('Monastery tokens')
   })
 
   it('falls back to the raw name for something unmapped', () => {

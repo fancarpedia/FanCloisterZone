@@ -111,10 +111,11 @@ export const latestAward = (history, player, token) => {
 
 // The action panel of an award (King, Robber Baron, Cleric, Serf, cloister token): who got it, what
 // it was won with and from whom it was taken — the same in History and on the token in the supply.
-// `ctx`: { history, players, featureOn, t, tc } (t / tc: the component's $t / $tc).
-export const awardPanel = (ev, { history, players, featureOn, t, tc }) => {
+// `ctx`: { history, players, featureOn, t, tc, wonWith } (t / tc: the component's $t / $tc;
+// wonWith: what it counts now, instead of what it was won with — the Cleric in the supply).
+export const awardPanel = (ev, { history, players, featureOn, t, tc, wonWith: now }) => {
   const lines = []
-  const wonWith = ev.wonWith
+  const wonWith = now ?? ev.wonWith
   // King / Robber Baron: the biggest city / longest road completed so far, its size in tiles
   if (ev.token === 'KING' || ev.token === 'ROBBER') {
     const feature = ev.feature ? featureOn(ev.feature) : null
@@ -131,9 +132,14 @@ export const awardPanel = (ev, { history, players, featureOn, t, tc }) => {
   } else if (ev.token === 'SERF' && wonWith != null) {
     if (ev.barn) lines.push(tc('game.placement.serf-for-barn-plural', wonWith, { count: wonWith }))
     else lines.push(tc('game.placement.serf-for-farm-plural', wonWith, { count: wonWith }))
+  } else if (ev.token === 'CLOISTER_TOKEN') {
+    // a monastery token: for each monastery completed without the receiver's follower
+    const count = ev.count || (ev.positions || []).length || 1
+    lines.push(tc('game.placement.cloister-token-for-monasteries-plural', count, { count }))
   }
-  // (a cloister token comes from the supply, not from another player)
-  const previous = ev.token === 'CLOISTER_TOKEN' ? null : previousHolder(history, ev)
+  // from whom it was taken: King, Robber Baron, Cleric (a monastery token comes from the supply,
+  // and the Serf is not said to be taken from anyone)
+  const previous = ev.token === 'CLOISTER_TOKEN' || ev.token === 'SERF' ? null : previousHolder(history, ev)
   const p = previous !== null && previous !== ev.player ? (players || [])[previous] : null
   if (p) lines.push(t('game.placement.taken-from', { player: p.name }))
   return {

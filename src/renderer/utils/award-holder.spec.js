@@ -129,7 +129,7 @@ describe('awardPanel (History entry and supply token alike)', () => {
   const tc = (k, n) => `${k}#${n}`
   const players = [{ name: 'Alice' }, { name: 'Bob' }]
 
-  it('says what the Serf was won with, and from whom it was taken', () => {
+  it('says what the Serf was won with, never from whom it was taken', () => {
     const first = { type: 'token-received', token: 'SERF', player: 0, wonWith: 1 }
     const taken = { type: 'token-received', token: 'SERF', player: 1, wonWith: 3 }
     const history = [{ events: [first] }, { events: [taken] }]
@@ -142,13 +142,21 @@ describe('awardPanel (History entry and supply token alike)', () => {
       byKey: 'game.placement.received-by',
       noteText: 'game.placement.serf-for-farm-plural#1'
     })
-    expect(awardPanel(taken, ctx).noteText).toBe('game.placement.serf-for-farm-plural#3 · game.placement.taken-from:{"player":"Alice"}')
+    expect(awardPanel(taken, ctx).noteText).toBe('game.placement.serf-for-farm-plural#3')
   })
 
-  it('a barn Serf counts the farmers removed; a cloister token is from no one', () => {
+  it('a barn Serf counts the farmers removed; a monastery token is for its monasteries, from no one', () => {
     const ctx = { history: [], players, featureOn: () => null, t, tc }
     expect(awardPanel({ token: 'SERF', player: 0, wonWith: 2, barn: {} }, ctx).noteText).toBe('game.placement.serf-for-barn-plural#2')
-    expect(awardPanel({ token: 'CLOISTER_TOKEN', player: 1 }, ctx).noteText).toBeUndefined()
+    expect(awardPanel({ token: 'CLOISTER_TOKEN', player: 1, count: 2 }, ctx).noteText).toBe('game.placement.cloister-token-for-monasteries-plural#2')
+    expect(awardPanel({ token: 'CLOISTER_TOKEN', player: 1, positions: [[0, 0]] }, ctx).noteText).toBe('game.placement.cloister-token-for-monasteries-plural#1')
+  })
+
+  it('the Cleric in the supply counts its monasteries now (wonWith), not those it was won with', () => {
+    const cleric = { type: 'token-received', token: 'CLERIC', player: 0, wonWith: 1 }
+    const ctx = { history: [{ events: [cleric] }], players, featureOn: () => null, t, tc }
+    expect(awardPanel(cleric, ctx).noteText).toBe('game.placement.cleric-for-cloisters-plural#1')
+    expect(awardPanel(cleric, { ...ctx, wonWith: 2 }).noteText).toBe('game.placement.cleric-for-cloisters-plural#2')
   })
 
   it('the King counts the tiles of the city it was won for', () => {

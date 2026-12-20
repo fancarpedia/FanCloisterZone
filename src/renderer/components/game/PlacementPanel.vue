@@ -126,6 +126,7 @@ const TOKEN_KEYS = {
   WOLF: 'game.scoring.item-wolf',
   BARDS_NOTE: 'game.element.bards-note',
   CURD_CHEESE: 'game.element.curd-cheese',
+  CLOISTER_TOKEN: 'game.element.cloister-token',
   LA_PORXADA: 'game.feature.la-porxada',
   ROYAL_PRIVILEGE: 'game.element.royal-privileges'
 }

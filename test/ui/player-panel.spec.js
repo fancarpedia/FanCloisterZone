@@ -80,6 +80,17 @@ describe.each(THEMES)('Player panel, %s theme', (name, dark) => {
     finish(wrapper)
   })
 
+  it('the Serf counts what it was received with, not a better barn of its holder since', async () => {
+    const store = gameStore()
+    // won with a barn that removed 2 farmers; the holder's own barn since removed 4 (the record)
+    store.state.game.history = [{ events: [{ type: 'token-received', token: 'SERF', player: 0, count: 1, wonWith: 2 }] }]
+    const player = { ...PLAYERS[0], tokens: { SERF: { count: 1, size: 4 } } }
+    const wrapper = mountUi(PlayerPanel, { dark, store, propsData: { index: 0, player } })
+    await settle()
+    expect(wrapper.find('[data-token-anchor="0-SERF"] .size .value').text()).toBe('2')
+    finish(wrapper)
+  })
+
   it('marks an AI player with the robot icon', async () => {
     const wrapper = mountUi(PlayerPanel, { dark, store: gameStore(), propsData: { index: 1, player: PLAYERS[1] } })
     await settle()

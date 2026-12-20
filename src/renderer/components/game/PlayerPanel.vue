@@ -155,7 +155,7 @@ import PlayerClock from '@/components/game/PlayerClock'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 
 import { FOLLOWER_ORDERING, TOKEN_ORDERING } from '@/constants/ordering'
-import { AWARD_TOKENS, awardPanel, barnAwardLayers, cloisterTokenPositions, laPorxadaLayers, laPorxadaPanel, latestAward, placesAsThen, placesOfFeatures } from '@/utils/award-holder'
+import { AWARD_TOKENS, awardInvolvedPlaces, awardPanel, barnAwardLayers, cloisterTokenPositions, laPorxadaLayers, laPorxadaPanel, latestAward, placesAsThen, placesOfFeatures } from '@/utils/award-holder'
 import { flightKey, landedCount } from '@/utils/award-flight'
 import { aiLevelOf } from '@/utils/ai-support'
 
@@ -236,7 +236,11 @@ export default {
         .map(([token, settings]) => {
         // without those still flying in (AwardTokenFlight): 0 keeps the place they land on, unseen
           const count = landedCount(flightKey(this.index, token), settings.count)
-          return { token, count, size: settings.size ?? null, fp: settings.fp ?? null, ordering: TOKEN_ORDERING[token] }
+          // the Serf: the count it was received with (its award), not a better barn / farm of the
+          // holder's own since
+          const won = token === 'SERF' ? latestAward(this.$store.state.game.history, this.index, token) : null
+          const size = won && won.wonWith != null ? won.wonWith : (settings.size ?? null)
+          return { token, count, size, fp: settings.fp ?? null, ordering: TOKEN_ORDERING[token] }
         })
       tokens.sort((a, b) => a.ordering - b.ordering)
       return tokens
@@ -283,8 +287,16 @@ export default {
       const award = AWARD_TOKENS.includes(token) && latestAward(this.$store.state.game.history, this.index, token)
       if (award) {
         const { history, players } = this.$store.state.game
+        // the Cleric in the supply: the monasteries it counts now (its counter), not those it was
+        // won with
+        const size = (this.player.tokens[token] || {}).size
         this.$store.commit('board/placementPanel', awardPanel(award, {
-          history, players, featureOn: this.$store.getters['game/featureOn'], t: (...a) => this.$t(...a), tc: (...a) => this.$tc(...a)
+          history,
+          players,
+          featureOn: this.$store.getters['game/featureOn'],
+          t: (...a) => this.$t(...a),
+          tc: (...a) => this.$tc(...a),
+          wonWith: token === 'CLERIC' && size != null ? size : undefined
         }))
       }
       // La Porxada: the city the token was received from (as it was when completed) and the
@@ -311,10 +323,22 @@ export default {
         const positions = (this.player.tokens.CLERIC || {}).positions || []
         if (positions.length) emphasis = { type: 'tiles', positions }
       }
-      // the Serf: the farmers variant — the farm its size is from (fp: the largest farm established,
-      // which may be one the holder made after winning it) with the cities it counted, tinted; the
-      // barn variant — the barn its count is from, and the farmers that barn removed
-      if (token === 'SERF') {
+      // the Serf: as the player received it (its History entry) — the barn and the farmers its
+      // placement removed, or the farm established with the cities it counted, as it was then
+      const serfAward = token === 'SERF' && latestAward(this.$store.state.game.history, this.index, token)
+      if (serfAward) {
+        const layers = barnAwardLayers(serfAward)
+        for (const l of layers) this.$store.dispatch('board/showLayer', l)
+        if (layers.length) return
+        if (serfAward.feature) {
+          fp = serfAward.feature
+          involved = awardInvolvedPlaces(serfAward, this.$store.getters['game/featureOn'], this.tileOn)
+          if (serfAward.places) placesThen = placesAsThen(serfAward.places, fp.feature, this.tileOn)
+        }
+      } else if (token === 'SERF') {
+        // a game saved before the awards carried this: the farmers variant — the farm its size is
+        // from (fp) with the cities it counted, tinted; the barn variant — the barn its count is
+        // from, and the farmers that barn removed
         if (fp != null) {
           const serf = this.player.tokens.SERF || {}
           involved = placesOfFeatures(serf.involved, this.$store.getters['game/featureOn'], this.tileOn)

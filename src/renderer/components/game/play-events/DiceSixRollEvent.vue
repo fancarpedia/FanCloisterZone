@@ -4,7 +4,8 @@
     @mouseenter="onMouseEnter"
     @mouseleave="onMouseLeave"
   >
-    <svg viewBox="0 0 120 120">
+    <!-- the die's value, unless the roll gave a token: then only that outcome is shown -->
+    <svg v-if="!resultToken" viewBox="0 0 120 120">
       <rect width="120" height="120" fill="white" />
       <circle v-if="ev.value === 1 || ev.value === 3 || ev.value === 5" cx="60" cy="60" r="12" />
       <circle v-if="ev.value === 3 || ev.value === 4 || ev.value === 5 || ev.value === 6" cx="90" cy="30" r="12" />
@@ -17,7 +18,7 @@
       <circle v-if="ev.value === 2" cx="80" cy="40" r="12" />
     </svg>
     <!-- what the roll gave, when it is a token (Gambler's Luck: the city's shield) -->
-    <TokenImage v-if="resultToken" :token="resultToken" :height="40" class="result" />
+    <TokenImage v-else :token="resultToken" :height="40" class="result" />
   </div>
 </template>
 
@@ -72,7 +73,4 @@ svg
   display: block
   width: 40px
   height: 40px
-
-.result
-  margin-left: 4px
 </style>
