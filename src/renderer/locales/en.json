@@ -1214,6 +1214,7 @@
   },
   "menu": {
     "about": "About",
+    "community": "Community",
     "create-game": "Create Game",
     "discord": "Discord",
     "exit": "Exit",

@@ -1,5 +1,6 @@
-import { Menu, ipcMain, BrowserWindow, app } from 'electron'
+import { Menu, ipcMain, BrowserWindow, app, shell } from 'electron'
 import { getSettings } from '../settings'
+import { communityMenuItems } from './community-links'
 
 let _win
 let menu
@@ -165,6 +166,10 @@ async function createMenu (win, messages) {
         // all sounds, shared by every window (the `beep` setting, Settings > Game interface)
         { id: 'mute-sound', label: $t('menu.mute-sound') || 'Mute Sound', type: 'checkbox', checked: settings.beep === false, click () { targetWin().webContents.send('menu.mute-sound') } }
       ]
+    }, {
+      // the Carcassonne community outside the app (community-links.js)
+      label: $t('menu.community') || 'Community',
+      submenu: communityMenuItems(key => $t(key), url => shell.openExternal(url))
     }, {
       label: $t('menu.help') || 'Help',
       submenu: [
