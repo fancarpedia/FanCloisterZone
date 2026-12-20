@@ -37,6 +37,7 @@ import { mapGetters } from 'vuex'
 
 import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 
+import { courierGhosts } from '@/utils/courier-ghosts'
 import { isMeepleOffSpot } from '@/utils/meeple-spot'
 import { scoreMoves } from '@/utils/score-moves'
 import { playerGoldSources } from '@/utils/gold-history'
@@ -162,9 +163,8 @@ export default {
         return
       }
 
-      // Courier: points for a feature next to where the courier went. Highlight that feature; its
-      // meeples are usually still standing on it, so only the ones that have left the board since
-      // are drawn back (pulsing), as a regular score event shows its returned meeples.
+      // Courier: points for a feature next to where the courier went. Highlight that feature, and
+      // draw every follower that was on it back where it stood, ringed as counted.
       // Where the courier came from is shown on its move bullet, not here; only where it stood
       // when these points were scored is.
       if (name.startsWith('courier.')) {
@@ -186,11 +186,13 @@ export default {
           })
         }
         // the courier where it stood when scoring (beside the meeple it walked to): a pulsing ghost,
-        // drawn above the dimming
-        if (at) {
+        // drawn above the dimming — only when it has moved on since (as on its move bullet), not on
+        // top of the courier still standing there
+        const ghosts = at ? courierGhosts(null, at, p => !this.isFairyRemoved('courier', p)) : []
+        if (ghosts.length) {
           this.$store.dispatch('board/showLayer', {
             layer: 'NeutralFigureGhostLayer',
-            props: { ghosts: [{ figure: 'courier', ptr: at, nextToMeeple: at.feature !== 'CourierLetter' }] }
+            props: { ghosts }
           })
         }
         this.$store.commit('board/pointsExpression', points)

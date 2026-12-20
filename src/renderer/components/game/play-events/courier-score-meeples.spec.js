@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 
 import { describe, it, expect } from 'vitest'
 
+import { courierGhosts } from '@/utils/courier-ghosts'
+
 // Courier points (name "courier.<feature>") now carry the followers of the scored feature, like a
 // regular score event. Hovering the bullet highlights the feature and draws every scored meeple back
 // where it stood, with the amber "counted" ring (EventMeeplesLayer `involved`). No component
@@ -30,6 +32,12 @@ describe('the PointsEvent courier hover branch', () => {
   it('draws every scored meeple, ringed as counted', () => {
     expect(branchBody).toContain("layer: 'EventMeeplesLayer'")
     expect(branchBody).toContain('props: { meeples: meeples.map(m => ({ ...m, involved: true })), winners: [] }')
+  })
+
+  it('draws the courier ghost only when it has moved on since, not over the courier still there', () => {
+    expect(branchBody).toContain("courierGhosts(null, at, p => !this.isFairyRemoved('courier', p))")
+    expect(courierGhosts(null, { position: [0, 0], feature: 'City', location: 'N' }, () => true)).toEqual([])
+    expect(courierGhosts(null, { position: [0, 0], feature: 'City', location: 'N' }, () => false)).toHaveLength(1)
   })
 
   it('still shows the points breakdown and stops there', () => {

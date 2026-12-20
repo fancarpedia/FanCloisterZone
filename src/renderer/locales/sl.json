@@ -763,8 +763,7 @@
       "not-supported": "AI ne igra",
       "supported": "AI lahko igra to",
       "supported-not-with": "AI lahko igra to — ne z: {elements}",
-      "supported-only-without": "AI lahko igra to le brez: {elements}",
-      "level-combo": "Kombinirani AI"
+      "supported-only-without": "AI lahko igra to le brez: {elements}"
     },
     "altered-gameplay": "Spremenjena Igra",
     "altered-scoring": "Spremenjeno Točkovanje",

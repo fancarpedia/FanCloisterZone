@@ -763,8 +763,7 @@
       "not-supported": "AI nie gra",
       "supported": "AI może w to grać",
       "supported-not-with": "AI może w to grać — nie z: {elements}",
-      "supported-only-without": "AI może w to grać tylko bez: {elements}",
-      "level-combo": "AI Combo"
+      "supported-only-without": "AI może w to grać tylko bez: {elements}"
     },
     "altered-gameplay": "Zmienione zasady",
     "altered-scoring": "Zmieniona punktacja",

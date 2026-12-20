@@ -763,8 +763,7 @@
       "not-supported": "ИИ не играет",
       "supported": "ИИ может это играть",
       "supported-not-with": "ИИ может это играть — не с: {elements}",
-      "supported-only-without": "ИИ может это играть только без: {elements}",
-      "level-combo": "Комбо-ИИ"
+      "supported-only-without": "ИИ может это играть только без: {elements}"
     },
     "altered-gameplay": "Измененный геймплей",
     "altered-scoring": "Измененные очки",

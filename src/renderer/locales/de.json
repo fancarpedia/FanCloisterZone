@@ -763,8 +763,7 @@
       "not-supported": "Der Computergegner spielt nicht",
       "supported": "Der Computergegner kann das spielen",
       "supported-not-with": "Der Computergegner kann das spielen — nicht mit: {elements}",
-      "supported-only-without": "Der Computergegner kann das nur spielen ohne: {elements}",
-      "level-combo": "Combo-Computergegner"
+      "supported-only-without": "Der Computergegner kann das nur spielen ohne: {elements}"
     },
     "altered-gameplay": "Geänderte Spielregeln",
     "altered-scoring": "Geänderte Wertungsregeln",

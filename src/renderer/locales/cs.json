@@ -763,8 +763,7 @@
       "not-supported": "AI nehraje",
       "supported": "AI tohle umí hrát",
       "supported-not-with": "AI to umí hrát — ne s: {elements}",
-      "supported-only-without": "AI to umí hrát jen bez: {elements}",
-      "level-combo": "Combo AI"
+      "supported-only-without": "AI to umí hrát jen bez: {elements}"
     },
     "altered-gameplay": "Změněná hratelnost",
     "altered-scoring": "Změněné hodnocení",

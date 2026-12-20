@@ -763,8 +763,7 @@
       "not-supported": "La IA no juega",
       "supported": "La IA puede jugar esto",
       "supported-not-with": "La IA puede jugar esto — no con: {elements}",
-      "supported-only-without": "La IA puede jugar esto solo sin: {elements}",
-      "level-combo": "IA combo"
+      "supported-only-without": "La IA puede jugar esto solo sin: {elements}"
     },
     "altered-gameplay": "Modo de juego alterado",
     "altered-scoring": "Puntuación alterada",

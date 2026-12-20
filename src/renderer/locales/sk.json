@@ -763,8 +763,7 @@
       "not-supported": "AI nehrá",
       "supported": "AI toto vie hrať",
       "supported-not-with": "AI to vie hrať — nie s: {elements}",
-      "supported-only-without": "AI to vie hrať len bez: {elements}",
-      "level-combo": "Combo AI"
+      "supported-only-without": "AI to vie hrať len bez: {elements}"
     },
     "altered-gameplay": "Pozmenené varianty",
     "altered-scoring": "Zmenené skóre",

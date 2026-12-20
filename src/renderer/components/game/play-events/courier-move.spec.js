@@ -71,9 +71,10 @@ describe('courier points show where the courier stood', () => {
   const branch = points.slice(points.indexOf("if (name.startsWith('courier.')) {"))
   const body = branch.slice(0, branch.indexOf('return'))
 
-  it('ghost the courier at the destination of the move before them, beside its meeple', () => {
+  it('ghost the courier at the destination of the move before them, beside its meeple, once it has moved on', () => {
     expect(points).toContain('const to = e.to && (e.to.featurePointer || e.to)')
-    expect(body).toContain("props: { ghosts: [{ figure: 'courier', ptr: at, nextToMeeple: at.feature !== 'CourierLetter' }] }")
+    // (courierGhosts: beside the meeple; none while the courier still stands there)
+    expect(body).toContain("courierGhosts(null, at, p => !this.isFairyRemoved('courier', p))")
   })
 
   it('do not show where it came from', () => {
