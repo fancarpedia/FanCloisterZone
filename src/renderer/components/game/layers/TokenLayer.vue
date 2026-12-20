@@ -134,19 +134,12 @@
     >
       <rect :data-reveal="'sheep-' + d.key" x="-150" y="-150" width="300" height="300" fill="none" />
     </g>
-    <!-- a La Porxada token received: the anchor its flight to the supply starts at (AwardTokenFlight),
-         upright on the receiver's follower in the completed city -->
+    <!-- awards just received: the anchors their flights start at or pass by (AwardTokenFlight,
+         award-holder awardSources), one per tile — the gold box, else the middle of the tile (a
+         trade good's tile, a monastery, the La Porxada tile, the city / road / barn / monastery
+         that won a King, Robber Baron, Serf or Cleric) -->
     <g
-      v-for="r in laPorxadaReceipts"
-      :key="'award-from-' + r.key"
-      :transform="transformPoint(r.pointer) + ' ' + upright()"
-    >
-      <rect :data-award-from="r.key" x="-150" y="-150" width="300" height="300" fill="none" />
-    </g>
-    <!-- trade goods / gold just received: the anchors their flights to the supply start at
-         (AwardTokenFlight), one per tile — the middle of a trade good's tile, the gold box -->
-    <g
-      v-for="g in goodsReceipts"
+      v-for="g in awardReceipts"
       :key="'award-from-' + g.key"
       :transform="transformPosition(g.position) + ' ' + (g.gold ? upright(750, 92.5) : upright(450, 450))"
     >
@@ -176,7 +169,8 @@ import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 import Dice from '@/components/game/tokens/Dice'
 import { playBleat, playHowl } from '@/utils/sheep-sound'
 import { revealAxis } from '@/utils/royal-privileges'
-import { GOODS_TOKENS, awardFromKey, goodsFromKey, goodsSources, laPorxadaSource } from '@/utils/award-holder'
+import { commonSupplyElement } from '@/utils/award-flight'
+import { FLYING_TOKENS, awardSources, goodsFromKey } from '@/utils/award-holder'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
 const TOKEN_BACK_SRC = require('~/assets/figures/royal_privilege.png')
@@ -277,28 +271,15 @@ export default {
       return draws
     },
 
-    // every La Porxada token received: { key (awardFromKey), pointer }
-    laPorxadaReceipts () {
-      const out = []
-      for (const turn of this.$store.state.game.history || []) {
-        for (const ev of turn.events || []) {
-          if (ev.type !== 'token-received' || ev.token !== 'LA_PORXADA') continue
-          const pointer = laPorxadaSource(ev)
-          if (pointer) out.push({ key: awardFromKey(ev), pointer })
-        }
-      }
-      return out
-    },
-
-    // trade goods and gold received in the last turns (only those can still fly): one anchor per
-    // tile they came from, { key (goodsFromKey), position, gold }
-    goodsReceipts () {
+    // awards received in the last turns (only those can still fly): one anchor per tile they come
+    // from or pass by, { key (goodsFromKey), position, gold }
+    awardReceipts () {
       const out = new Map()
       const ctx = { featureOn: this.featureOn, tileOn: this.tileOn, tiles: this.$tiles ? this.$tiles.tiles : {} }
       for (const turn of (this.$store.state.game.history || []).slice(-4)) {
         for (const ev of turn.events || []) {
-          if (ev.type !== 'token-received' || !GOODS_TOKENS.includes(ev.token)) continue
-          for (const position of goodsSources(ev, ctx)) {
+          if (ev.type !== 'token-received' || !FLYING_TOKENS.includes(ev.token)) continue
+          for (const position of awardSources(ev, ctx)) {
             if (position) out.set(goodsFromKey(ev, position), { key: goodsFromKey(ev, position), position, gold: ev.token === 'GOLD' })
           }
         }
@@ -355,8 +336,8 @@ export default {
       for (const position of now.filter(isNew)) this.highlightPlaced(position)
     },
 
-    // A shield just rolled (a new one in the list): it flies as a Royal Privilege reveal does, the
-    // die turning into it. Only in play (see inPlay): a game loaded or replayed shows nothing. The
+    // A shield just rolled (a new one in the list): it flies out of the common supply onto its city
+    // (revealShield; the roll that gave it is matched first). Only in play (see inPlay): a game loaded or replayed shows nothing. The
     // first shield of a game flies too (the list was empty before).
     gamblersShields (now, before) {
       if (!this.inPlay() || !before || now.length <= before.length) return
@@ -365,10 +346,10 @@ export default {
       for (const shield of now.filter(sh => !known.has(sh.key))) {
         const i = rolls.findIndex(r => r.token === shield.token)
         if (i < 0) continue
-        const value = rolls.splice(i, 1)[0].value
+        rolls.splice(i, 1)
         this.flyingShields.push(shield.key)
         this.revealQueue = this.revealQueue
-          .then(() => this.revealShield(shield, value))
+          .then(() => this.revealShield(shield))
           .catch(() => {})
           .then(() => {
             this.flyingShields = this.flyingShields.filter(k => k !== shield.key)
@@ -493,15 +474,16 @@ export default {
       if (landed && highlight !== null) setTimeout(() => this.hideHighlight(highlight), HIGHLIGHT_AFTER_LANDING_MS)
     },
 
-    // A Gambler's Luck shield just rolled: the die (its value) flies up, turns over into the
-    // shield and dives back onto its city. Both stay upright, as the shield on the board.
-    revealShield (shield, value) {
+    // A Gambler's Luck shield just rolled: the shield comes out of the common supply
+    // (utils/award-flight) to the middle of the window, then dives onto its city. Upright, as the
+    // shield on the board.
+    revealShield (shield) {
       return this.flyReveal({
         anchor: 'shield-' + shield.key,
-        axis: Math.random() < 0.5 ? 'horizontal' : 'vertical',
         deg: 0,
-        back: { component: Dice, props: { value } },
-        face: { src: SHIELD_SRC[shield.token] }
+        back: null,
+        face: { src: SHIELD_SRC[shield.token] },
+        startEl: commonSupplyElement
       })
     },
 
@@ -575,14 +557,30 @@ export default {
         if (draw.token === 'WOLF') playHowl()
         else playBleat()
       }
+      const shepherd = () => this.shepherdElement(draw)
       await this.flyReveal({
         anchor: 'sheep-' + draw.key,
         deg: 0,
         back: null,
         face: { src: SHEEP_SRC[draw.token] },
-        onShown: sound
+        onShown: sound,
+        startEl: shepherd,
+        endEl: shepherd
       })
       sound()
+    },
+
+    // the shepherd a sheep token was drawn for, as MeepleLayer draws it (data-meeple-anchor): the
+    // one standing on the flock's field, or, the wolf drawn, the one it is about to take; null when
+    // not on screen
+    shepherdElement (draw) {
+      const at = draw.pointer || {}
+      const same = m => m.type === 'Shepherd' && m.position && at.position &&
+        m.position[0] === at.position[0] && m.position[1] === at.position[1] && m.location === at.location
+      const standing = (this.$store.state.game.deployedMeeples || []).find(same)
+      const taken = (this.$store.state.board.wolfGhosts || []).filter(g => g.key === draw.key).flatMap(g => g.meeples || [])
+      const meeple = standing || taken[0]
+      return meeple ? document.querySelector(`[data-meeple-anchor="${meeple.id}"]`) : null
     },
 
     // the dice rolls of the latest turns that gave a Gambler's Luck shield: [{ token, value }]
@@ -606,22 +604,24 @@ export default {
      * onto the anchor. `deg`: how much the anchor is turned on screen (the board's turn; 0 when
      * kept upright). `back` / `face`: { src } an image or { component, props }; with no back
      * (null) the face flies up as it is, not turned over. onShown(): as the token shows and starts
-     * to grow; beforeDive(): just before the dive back. Resolves true once
-     * landed, false when skipped (motion reduced, the anchor not on screen, the board gone).
+     * to grow; beforeDive(): just before the dive back. startEl / endEl: () => an element (upright
+     * on screen) to start at / land on instead of the anchor (the common supply, a shepherd).
+     * Resolves true once landed, false when skipped (motion reduced, the anchor not on screen, the
+     * board gone).
      */
-    async flyReveal ({ anchor, axis = 'horizontal', deg, back, face, onShown = null, beforeDive = null }) {
+    async flyReveal ({ anchor, axis = 'horizontal', deg, back, face, onShown = null, beforeDive = null, startEl = null, endEl = null }) {
       await this.$nextTick()
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-      const anchorBox = () => {
-        const el = this.$el && this.$el.querySelector(`[data-reveal="${anchor}"]`)
+      const boxOf = (el, turned) => {
         if (!el) return null
         const rect = el.getBoundingClientRect()
         // a turned square: its screen box is wider than the square
-        const rad = deg * Math.PI / 180
+        const rad = turned * Math.PI / 180
         const side = rect.width / (Math.abs(Math.cos(rad)) + Math.abs(Math.sin(rad)))
-        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, side }
+        return side > 0 ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, side } : null
       }
-      const start = anchorBox()
+      const anchorBox = () => boxOf(this.$el && this.$el.querySelector(`[data-reveal="${anchor}"]`), deg)
+      const start = (startEl && boxOf(startEl(), 0)) || anchorBox()
       if (!start || start.side <= 0) return false
 
       const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * REVEAL_SIZE)
@@ -656,7 +656,7 @@ export default {
       if (beforeDive) beforeDive()
 
       // vzuuum: back down onto the anchor, wherever the board has been moved to meanwhile
-      const end = anchorBox() || start
+      const end = (endEl && boxOf(endEl(), 0)) || anchorBox() || start
       await overlay.box.animate([
         { transform: 'translate(0px, 0px) scale(1)', filter: glow },
         { transform: atAnchor(end), filter: 'drop-shadow(0 0 0 rgba(255, 210, 90, 0)) blur(1.5px)' }

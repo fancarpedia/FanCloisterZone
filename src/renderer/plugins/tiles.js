@@ -521,6 +521,11 @@ export class Tiles extends EventsBase {
           tile.resource = resource.getAttribute('resource').trim().toUpperCase()
         }
 
+        // La Porxada: the tile with the porch — where a La Porxada token received flies from
+        if (t.querySelector('city[la-porxada="true"]')) {
+          tile.laPorxada = true
+        }
+
         const palaceColor = t.getAttribute('kingdom-palace')
         if (palaceColor) {
           tile.kingdomPalace = palaceColor.trim().toLowerCase()

@@ -9,6 +9,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { createStore, mountUi, settle, takeVueProblems } from './mount-ui.js'
 import FlierDiceRollEvent from '@/components/game/play-events/FlierDiceRollEvent.vue'
 import MeteoriteBlastLayer from '@/components/game/layers/MeteoriteBlastLayer.vue'
+import { flyMeteorite } from '@/utils/meteorite-live'
 
 vi.mock('electron', () => import('./electron-stub.js'))
 
@@ -46,5 +47,33 @@ describe.each(THEMES)('Meteorite impact, %s theme', (name, dark) => {
     expect(wrapper.find('.shockwave').exists()).toBe(true)
     wrapper.destroy()
     expect(takeVueProblems()).toEqual([])
+  })
+
+  it('before the blast only the crater is marked, for the meteorite to aim at', async () => {
+    const wrapper = mountUi(MeteoriteBlastLayer, { dark, propsData: { position: [1, 0], positions: impact.positions, blastKey: 0 } })
+    await settle()
+    expect(wrapper.find('[data-meteorite-crater]').exists()).toBe(true)
+    expect(wrapper.find('.flash').exists()).toBe(false)
+    wrapper.destroy()
+    expect(takeVueProblems()).toEqual([])
+  })
+
+  it('the meteorite shoots in from the top left corner onto the crater', async () => {
+    const crater = document.createElement('div')
+    crater.getBoundingClientRect = () => ({ left: 300, top: 200, width: 100, height: 100 })
+    const animate = vi.fn(() => ({ finished: Promise.resolve() }))
+    const original = HTMLElement.prototype.animate
+    HTMLElement.prototype.animate = animate
+    try {
+      await flyMeteorite(crater)
+    } finally {
+      HTMLElement.prototype.animate = original
+    }
+    const [frames] = animate.mock.calls[0]
+    // from the corner (0, 0): the crater's middle (350, 250) back to the corner
+    expect(frames[0].transform).toContain('translate(-350px, -250px)')
+    expect(frames[1].transform).toContain('translate(0px, 0px)')
+    // the overlay is gone once it hit
+    expect(document.body.querySelectorAll('div[style*="position: fixed"]')).toHaveLength(0)
   })
 })

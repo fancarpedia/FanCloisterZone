@@ -1,0 +1,63 @@
+// The dragon placed on a volcano, played live (MeepleLayer): it flies to the volcano tile from where
+// it stood, or out of the common supply (utils/award-flight) when it was not on the board yet. The
+// flight is an HTML overlay over the window (the board is an svg, and the flight may start outside
+// it), from one screen box to the other, rising in an arc and growing a little on the way.
+
+const NEUTRAL_SVG = require('~/assets/neutral.svg')
+const NEUTRAL_SVG_URL = NEUTRAL_SVG?.default ? NEUTRAL_SVG.default : NEUTRAL_SVG
+
+export const DRAGON_FLY_MS = 1600
+
+const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// an element's screen box: { x, y (its middle), w, h }, or null when not shown
+export const screenBox = el => {
+  const rect = el ? el.getBoundingClientRect() : null
+  return rect && rect.width ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, w: rect.width, h: rect.height } : null
+}
+
+/**
+ * Fly the dragon from the screen box `from` to the element `to()` (looked up once the board has
+ * moved it there). `figure`: the neutral.svg symbol (dragon). Resolves once it has landed (at once
+ * with reduced motion, or when either end is not on screen).
+ */
+export async function flyDragon (from, to, { figure = 'dragon' } = {}) {
+  const end = screenBox(to())
+  if (!from || !end || reducedMotion() || typeof document === 'undefined') return
+  const box = document.createElement('div')
+  Object.assign(box.style, {
+    position: 'fixed',
+    left: `${end.x - end.w / 2}px`,
+    top: `${end.y - end.h / 2}px`,
+    width: `${end.w}px`,
+    height: `${end.h}px`,
+    zIndex: 1000,
+    pointerEvents: 'none',
+    willChange: 'transform'
+  })
+  const svgNs = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(svgNs, 'svg')
+  svg.setAttribute('width', '100%')
+  svg.setAttribute('height', '100%')
+  const use = document.createElementNS(svgNs, 'use')
+  use.setAttribute('href', `${NEUTRAL_SVG_URL}#${figure}`)
+  svg.appendChild(use)
+  box.appendChild(svg)
+  document.body.appendChild(box)
+  // relative to its landing box: where it starts, and the top of the arc half way
+  const dx = from.x - end.x
+  const dy = from.y - end.y
+  const scale0 = Math.max(0.2, Math.max(from.w, from.h) / Math.max(end.w, end.h))
+  const lift = Math.min(260, Math.hypot(dx, dy) * 0.35)
+  try {
+    if (!box.animate) return
+    await box.animate([
+      { transform: `translate(${dx}px, ${dy}px) scale(${scale0})` },
+      { transform: `translate(${dx / 2}px, ${dy / 2 - lift}px) scale(1.5)`, offset: 0.5 },
+      { transform: 'translate(0px, 0px) scale(1)' }
+    ], { duration: DRAGON_FLY_MS, easing: 'ease-in-out', fill: 'forwards' }).finished
+  } finally {
+    box.remove()
+  }
+}

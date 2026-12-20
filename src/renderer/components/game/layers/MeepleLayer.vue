@@ -59,6 +59,7 @@
         :key="meeple.id"
         :transform="`translate(${meeple.x} ${meeple.y})`"
         :class="colorCssClass(meeple.player)"
+        :data-meeple-anchor="meeple.id"
       >
         <!-- a shepherd taken by the wolf (board/wolfGhosts): shaken, then shrinks and fades -->
         <g :class="{ 'taken-by-wolf': meeple.leaving }">
@@ -190,11 +191,14 @@
         stroke-opacity="0.7"
       />
 
+      <!-- data-dragon-anchor: where the dragon's flight to a volcano starts and lands (flyDragon);
+           hidden while it flies -->
       <g
         :transform="transformPosition(dragon.position) + ' ' + upright(BASE_SIZE / 2, BASE_SIZE / 2)"
-        class="dragon"
+        :class="['dragon', { flying: dragonFlying }]"
       >
         <use
+          data-dragon-anchor
           :width="BASE_SIZE * 0.95"
           :height="BASE_SIZE * 0.475"
           :x="BASE_SIZE * 0.025"
@@ -267,8 +271,10 @@ import LayerMixin from '@/components/game/layers/LayerMixin'
 import { BASE_SIZE } from '@/constants/ui'
 import { FOLLOWER_ORDERING } from '@/constants/ordering'
 import { bus } from '@/utils/event-bus'
-import { playRoar } from '@/utils/sheep-sound'
+import { playRoar, playWings, setWingsLoop } from '@/utils/sheep-sound'
 import { isDragonStep } from '@/utils/dragon-history'
+import { commonSupplyElement } from '@/utils/award-flight'
+import { flyDragon, screenBox } from '@/utils/dragon-flight'
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 const NEUTRAL_SVG = require('~/assets/neutral.svg')
@@ -291,7 +297,9 @@ export default {
       NEUTRAL_SVG,
       BASE_SIZE,
       MEEPLE_SIZE: BASE_SIZE * 0.32,
-      mouseOver: null
+      mouseOver: null,
+      // the dragon flies to a volcano (flyDragon): the board's own dragon is hidden meanwhile
+      dragonFlying: false
     }
   },
 
@@ -299,6 +307,8 @@ export default {
     ...mapState({
       castles: state => state.game.features.filter(f => f.type === 'Castle'),
       dragon: state => state.game.neutralFigures.dragon,
+      // the game waits for the dragon's next step
+      waitingForDragon: state => state.game.phase === 'DragonMovePhase' && !!state.game.action,
       dragonArrowsShown: state => !!(state.board.layers.DragonPathLayer || state.board.layers.DragonFlightLayer),
       fairy: state => state.game.neutralFigures.fairy,
       blackFairy: state => state.game.neutralFigures['black-fairy'],
@@ -499,15 +509,65 @@ export default {
       this.mouseOver = null
     },
 
+    // before the dragon watcher (watchers run in this order): a change from play adds one turn at
+    // most; a game loaded or replayed sets many at once
+    '$store.state.game.history' (now, before) {
+      this.historyGrowth = (now || []).length - (before || []).length
+    },
+
     // the dragon roars at every step of its flight (sounds on: the beep setting) — a move to a
-    // neighbouring tile while flying; not when it is first placed, nor on undo
+    // neighbouring tile while flying; not when it is first placed, nor on undo. Any other move in
+    // play (placed on a volcano) is flown there (flyVolcano).
     dragon (now, before) {
-      if (!this.$store.state.settings.beep) return
-      if (isDragonStep(before, now)) playRoar()
+      if (isDragonStep(before, now)) {
+        if (this.$store.state.settings.beep) playRoar()
+        return
+      }
+      const moved = now && now.position && (!before || !before.position ||
+        before.position[0] !== now.position[0] || before.position[1] !== now.position[1])
+      if (moved && this.historyGrowth >= 0 && this.historyGrowth <= 1) this.flyVolcano(before)
+    },
+
+    // the wings flap, repeated, while the game waits for a dragon step (sounds on: the beep
+    // setting); they stop after the playback under way, never cut
+    waitingForDragon: {
+      immediate: true,
+      handler (on) {
+        setWingsLoop(on && !!this.$store.state.settings.beep)
+      }
     }
   },
 
+  created () {
+    // how many turns the latest update added to the history (the history watcher)
+    this.historyGrowth = 0
+  },
+
+  beforeDestroy () {
+    // the wings stop repeating (the playback under way still finishes)
+    setWingsLoop(false)
+  },
+
   methods: {
+    // The dragon placed on a volcano, in play: it flies there from where it stood (still drawn
+    // there: this runs before the board is redrawn), or out of the common supply when it was not on
+    // the board yet, with its wings flapping (sounds on: the beep setting) — played to the end, the
+    // sound is not cut when it lands.
+    async flyVolcano (before) {
+      const from = before && before.position
+        ? screenBox(this.$el && this.$el.querySelector('[data-dragon-anchor]'))
+        : screenBox(commonSupplyElement())
+      if (!from) return
+      if (this.$store.state.settings.beep) playWings()
+      this.dragonFlying = true
+      try {
+        await this.$nextTick()
+        await flyDragon(from, () => this.$el && this.$el.querySelector('[data-dragon-anchor]'))
+      } finally {
+        this.dragonFlying = false
+      }
+    },
+
     svgMeepleId (meeple) {
       return kebabCase(meeple.type)
     },
@@ -619,6 +679,10 @@ export default {
 
 .dragon
   opacity: 0.9
+
+  // flying to a volcano (flyDragon): the overlay is drawn instead
+  &.flying
+    visibility: hidden
 
   text
     fill: white !important

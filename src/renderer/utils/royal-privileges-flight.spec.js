@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest'
 
 import { canFlyRedeal, dealOrder, flyStartDeal, newRedeals, pilesInFlight, shownPiles } from './royal-privileges-flight'
 import { redealNote, redealSubtitle, redealtPiles } from './royal-privileges-redeal'
+import { COMMON_SUPPLY } from './award-flight'
 import { GameElement } from '@/models/elements'
 import { Rule } from '@/models/rules'
 
@@ -59,7 +60,7 @@ describe('re-deal flight', () => {
   })
 
   it('no flight when the scoring board (its pile anchors) is not on screen', () => {
-    document.body.innerHTML = '<section data-award-from="tile-pack"></section>'
+    document.body.innerHTML = `<section data-award-from="${COMMON_SUPPLY}"></section>`
     expect(canFlyRedeal()).toBe(false)
     document.body.innerHTML += [0, 10, 20, 30, 40].map(p => `<i data-award-to="rp-pile-${p}"></i>`).join('')
     expect(canFlyRedeal()).toBe(true)

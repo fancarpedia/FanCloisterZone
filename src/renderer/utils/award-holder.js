@@ -66,8 +66,67 @@ export const goodsSources = (ev, { featureOn, tileOn, tiles }) => {
   return out.slice(0, count)
 }
 
-// the key of a good's anchor on its tile (data-award-from, TokenLayer)
+// the key of a good's anchor on its tile (data-award-from, TokenLayer) — and of any award's anchor
+// on the board (awardSources)
 export const goodsFromKey = (ev, position) => `${ev.player}-${ev.token}-${position[0]},${position[1]}`
+
+// the awards that are handed from player to player (or come from the common supply when nobody has
+// them yet): on their way into the supply they first fly to the feature that won them
+export const PASSED_ON_TOKENS = ['KING', 'ROBBER', 'SERF', 'CLERIC']
+
+// the tile of `positions` nearest to their middle (a feature's tile to point at), or null
+export const middleTile = positions => {
+  const list = (positions || []).filter(Boolean)
+  if (!list.length) return null
+  const cx = list.reduce((s, p) => s + p[0], 0) / list.length
+  const cy = list.reduce((s, p) => s + p[1], 0) / list.length
+  let best = list[0]
+  for (const p of list) {
+    if (Math.hypot(p[0] - cx, p[1] - cy) < Math.hypot(best[0] - cx, best[1] - cy)) best = p
+  }
+  return [best[0], best[1]]
+}
+
+// a feature's tiles (featureOn: the game store getter), else the pointer's own tile
+const featureTiles = (fp, featureOn) => {
+  const feature = fp && featureOn ? featureOn(fp) : null
+  const places = (feature && feature.places) || []
+  return places.length ? places.map(p => [p[0], p[1]]) : (fp && fp.position ? [fp.position] : [])
+}
+
+/**
+ * The tiles an award flies from (or, PASSED_ON_TOKENS, by) on the board: one per piece, null where
+ * none is known. Trade goods and gold: goodsSources. A cloister token: each monastery it was given
+ * for. La Porxada: the La Porxada tile of the completed city. King / Robber Baron: the middle of the
+ * city / road. Serf: the barn's tile (else the farm). Cleric: the monastery that won it (the last
+ * scored). ctx: { featureOn, tileOn, tiles } (the store getters, $tiles.tiles: `laPorxada`).
+ */
+export const awardSources = (ev, ctx) => {
+  if (GOODS_TOKENS.includes(ev.token)) return goodsSources(ev, ctx)
+  const { featureOn, tileOn, tiles } = ctx
+  let out = []
+  if (ev.token === 'CLOISTER_TOKEN') {
+    out = [...(ev.positions || [])]
+    const count = ev.count || 1
+    while (out.length < count) out.push(null)
+    return out.slice(0, count)
+  } else if (ev.token === 'LA_PORXADA') {
+    const porch = (ev.places || []).find(p => {
+      const tile = tileOn && tileOn(p)
+      return tile && tiles && tiles[tile.id] && tiles[tile.id].laPorxada
+    })
+    const at = porch ? [porch[0], porch[1]] : (laPorxadaSource(ev) || {}).position
+    out = [at || null]
+  } else if (ev.token === 'KING' || ev.token === 'ROBBER') {
+    out = [middleTile(featureTiles(ev.feature, featureOn))]
+  } else if (ev.token === 'SERF') {
+    out = [ev.barn && ev.barn.position ? ev.barn.position : middleTile((ev.places || []).map(p => [p[0], p[1]]))]
+  } else if (ev.token === 'CLERIC') {
+    const positions = ev.positions || []
+    out = [positions.length ? positions[positions.length - 1] : null]
+  }
+  return out.length ? out : [null]
+}
 
 // The award flights of one update, in the groups that fly together with one fanfare: the trade
 // goods of one city (the engine sends one event per good), else each award on its own.
@@ -217,17 +276,12 @@ export const placesAsThen = (places, type, tileOn) => (places || [])
   .filter(p => p.tile)
 
 // La Porxada: the receiver's follower in the completed city its token was given for (the meeple of
-// the event's `meeples` that is theirs), else the city: where its flight starts (TokenLayer anchor)
+// the event's `meeples` that is theirs), else the city: where its flight starts when the La Porxada
+// tile is not known (awardSources)
 export const laPorxadaSource = ev => {
   const own = (ev.meeples || []).find(m => m.player === ev.player)
   const at = own || ev.feature
   return at && at.position ? { position: at.position, location: at.location, feature: at.feature || 'City' } : null
-}
-
-// the key of that anchor (data-award-from), one per receipt
-export const awardFromKey = ev => {
-  const at = laPorxadaSource(ev)
-  return at ? `${ev.player}-${ev.token}-${at.position.join(',')}-${at.location}` : null
 }
 
 // La Porxada: the panel of a token received — the same in History and on the token in the supply

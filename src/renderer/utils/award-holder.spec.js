@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { FLYING_TOKENS, awardInvolvedPlaces, awardPanel, awardSnapshot, barnAwardLayers, flightGroups, goodsFromKey, goodsSources, placesAsThen, cloisterTokenPositions, latestAward, newAwards, previousHolder } from './award-holder'
+import { FLYING_TOKENS, PASSED_ON_TOKENS, awardSources, middleTile, awardInvolvedPlaces, awardPanel, awardSnapshot, barnAwardLayers, flightGroups, goodsFromKey, goodsSources, placesAsThen, cloisterTokenPositions, latestAward, newAwards, previousHolder } from './award-holder'
 
 describe('previousHolder (King / Robber Baron)', () => {
   const k0 = { type: 'token-received', token: 'KING', player: 0 }
@@ -170,6 +170,46 @@ describe('awardPanel (History entry and supply token alike)', () => {
     const city = { places: [[0, 0, 'N'], [0, 0, 'S'], [1, 0, 'W']] }
     const ctx = { history: [], players, featureOn: () => city, t, tc }
     expect(awardPanel({ token: 'KING', player: 0, feature: {} }, ctx).noteText).toBe('game.placement.king-for-city-plural#2')
+  })
+})
+
+describe('where an award flies from on the board (awardSources)', () => {
+  // a road over three tiles in a row
+  const road = { type: 'Road', places: [[0, 0, 'E'], [1, 0, 'W'], [1, 0, 'E'], [2, 0, 'W']] }
+  const placed = { '0,0': 'BA/R', '1,0': 'la-porxada/Cccc+', '2,0': 'BA/R' }
+  const ctx = {
+    featureOn: () => road,
+    tileOn: p => ({ id: placed[`${p[0]},${p[1]}`] }),
+    tiles: { 'la-porxada/Cccc+': { laPorxada: true }, 'BA/R': {} }
+  }
+
+  it('the King, Robber Baron, Serf and Cleric are passed on', () => {
+    expect(PASSED_ON_TOKENS).toEqual(['KING', 'ROBBER', 'SERF', 'CLERIC'])
+  })
+
+  it('the middle tile of a feature', () => {
+    expect(middleTile([[0, 0], [1, 0], [2, 0]])).toEqual([1, 0])
+    expect(middleTile([])).toBe(null)
+  })
+
+  it('King / Robber Baron: the middle of the city or road that won it', () => {
+    expect(awardSources({ token: 'ROBBER', player: 0, feature: { position: [0, 0], location: 'E' } }, ctx)).toEqual([[1, 0]])
+  })
+
+  it('Serf: the barn; Cleric: the last monastery scored', () => {
+    expect(awardSources({ token: 'SERF', player: 0, barn: { position: [3, 3], location: 'NW' } }, ctx)).toEqual([[3, 3]])
+    expect(awardSources({ token: 'CLERIC', player: 0, positions: [[1, 1], [5, 5]] }, ctx)).toEqual([[5, 5]])
+  })
+
+  it('a cloister token: one from each monastery', () => {
+    expect(awardSources({ token: 'CLOISTER_TOKEN', player: 0, count: 2, positions: [[1, 1], [5, 5]] }, ctx)).toEqual([[1, 1], [5, 5]])
+  })
+
+  it('La Porxada: the La Porxada tile of the completed city', () => {
+    const ev = { token: 'LA_PORXADA', player: 1, places: [[0, 0, 'E'], [1, 0, 'N'], [2, 0, 'W']], meeples: [{ player: 1, position: [2, 0], location: 'W' }] }
+    expect(awardSources(ev, ctx)).toEqual([[1, 0]])
+    // the tile not known: the receiver's follower
+    expect(awardSources({ ...ev, places: [] }, ctx)).toEqual([[2, 0]])
   })
 })
 

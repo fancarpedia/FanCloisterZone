@@ -8,20 +8,28 @@ import kebabCase from 'lodash/kebabCase'
 
 import { playVictory } from '@/utils/victory-sound'
 import { playMiniJump } from '@/utils/sheep-sound'
-import { addInFlight, awardFlights, flightKey } from '@/utils/award-flight'
-import { GOODS_TOKENS, awardFromKey, flightGroups, goodsFromKey, goodsSources } from '@/utils/award-holder'
+import { addInFlight, awardFlights, commonSupplyElement, flightKey } from '@/utils/award-flight'
+import { PASSED_ON_TOKENS, awardSources, flightGroups, goodsFromKey, previousHolder } from '@/utils/award-holder'
 
-// An award token received live (King, Robber Baron, Cleric, Serf, a cloister token): it grows to
-// the middle of the window with a glow (as a revealed token does, TokenLayer flyReveal), stays
-// there a moment with a victory fanfare (sounds on: the beep setting), then flies straight into
-// the player's supply in their player panel, where it is shown from then on. A La Porxada token
-// rises from the receiver's follower in the completed city instead (as a sheep token from its
-// shepherd, TokenLayer's data-award-from anchor), and so does each trade good (from its tile of
-// the completed city) and each gold piece (from the tile it was taken off). The goods of one city,
-// or one player's gold, fly together side by side with one fanfare. The store asks for the
-// flights (awardFlights.fly, store game applyEngineResponse) and holds the next turn till they
-// have landed. A Mini Meeple earned (meeple-awarded) flies the same way, in its player's colour,
-// out of the tile pack counter, with a little jump sound instead of the fanfare.
+// An award received live flies into the player's supply in their player panel, where it is shown
+// from then on: it grows to the middle of the window with a glow (as a revealed token does,
+// TokenLayer flyReveal), stays there a moment with a victory fanfare (sounds on: the beep
+// setting), then flies straight into the supply. Where it starts:
+//  - King, Robber Baron, Serf, Cleric (PASSED_ON_TOKENS): at the player who held it (their panel),
+//    or in the common supply (utils/award-flight) when nobody had it yet; on the way to the middle
+//    it first flies to the feature that won it (the city, road, barn, monastery);
+//  - a cloister token: on the monastery it was given for (one token from each);
+//  - La Porxada: on the La Porxada tile of the completed city;
+//  - a trade good: on its tile of the completed city; gold: on the tile it was taken off;
+//  - a Mini Meeple earned (meeple-awarded): in the common supply, in its player's colour, with a
+//    little jump sound instead of the fanfare.
+// The board anchors are TokenLayer's data-award-from rects (award-holder awardSources). The goods
+// of one city, or one player's gold, fly together side by side with one fanfare. The store asks for
+// the flights (awardFlights.fly, store game applyEngineResponse) and holds the next turn till they
+// have landed.
+
+// how long a passed-on award takes from its holder (or the common supply) to the feature that won it
+const VIA_MS = 700
 
 const IMAGES = {
   KING: require('~/assets/figures/king.png'),
@@ -53,6 +61,8 @@ const isMeeple = ev => ev.type === 'meeple-awarded'
 // what an award puts in the supply: a token, or a meeple type (MiniFollower)
 const itemOf = ev => (isMeeple(ev) ? ev.meeple : ev.token)
 const flies = ev => isMeeple(ev) ? !!ev.meeple : !!IMAGES[ev.token]
+// a board anchor of TokenLayer, looked up when the flight needs it
+const boardAnchor = key => () => document.querySelector(`[data-award-from="${key}"]`)
 
 export default {
   created () {
@@ -78,8 +88,8 @@ export default {
   },
 
   methods: {
-    // the pieces of a group that fly: { ev, from (data-award-from key, or null) } — a trade good
-    // or gold, one per piece from its tile; anything else one, as it is
+    // the pieces of a group that fly: { ev, from, via } — from / via: () => the element the piece
+    // starts at / flies by first (null: grows from nothing / flies straight to the middle)
     pieces (group) {
       const ctx = {
         featureOn: this.$store.getters['game/featureOn'],
@@ -90,13 +100,14 @@ export default {
       for (const ev of group) {
         if (!flies(ev)) continue
         if (isMeeple(ev)) {
-          pieces.push({ ev, from: 'tile-pack' })
-        } else if (GOODS_TOKENS.includes(ev.token)) {
-          for (const position of goodsSources(ev, ctx)) {
-            pieces.push({ ev, from: position ? goodsFromKey(ev, position) : null })
-          }
+          pieces.push({ ev, from: commonSupplyElement, via: null })
+        } else if (PASSED_ON_TOKENS.includes(ev.token)) {
+          const position = awardSources(ev, ctx)[0]
+          pieces.push({ ev, from: this.holderElement(ev), via: position ? boardAnchor(goodsFromKey(ev, position)) : null })
         } else {
-          pieces.push({ ev, from: awardFromKey(ev) })
+          for (const position of awardSources(ev, ctx)) {
+            pieces.push({ ev, from: position ? boardAnchor(goodsFromKey(ev, position)) : null, via: null })
+          }
         }
       }
       return pieces
@@ -128,6 +139,15 @@ export default {
       this.queue = this.queue.then(() => this.flyGroup(pieces)).catch(e => console.error('Award flight failed', e)).then(landed)
     },
 
+    // where a passed-on award starts: the player who held it (the token in their panel, else their
+    // panel), or the common supply when nobody had it yet
+    holderElement (ev) {
+      const previous = previousHolder(this.$store.state.game.history, ev)
+      if (previous === null || previous === undefined) return commonSupplyElement
+      return () => document.querySelector(`[data-token-anchor="${previous}-${ev.token}"]`) ||
+        document.querySelector(`[data-player-panel="${previous}"]`)
+    },
+
     // the token in the receiver's player panel (PlayerPanel data-token-anchor), else their panel
     target (ev) {
       return document.querySelector(`[data-token-anchor="${ev.player}-${itemOf(ev)}"]`) ||
@@ -144,11 +164,17 @@ export default {
     // the pieces of one group: one fanfare, then they all fly at once, side by side in the middle
     async flyGroup (pieces) {
       if (this.destroyed) return
+      // the board anchors of the new state are drawn first (TokenLayer)
+      await this.$nextTick()
+      const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
       if (this.$store.state.settings.beep) {
-        if (pieces.every(p => isMeeple(p.ev))) playMiniJump()
-        else playVictory()
+        const sound = pieces.every(p => isMeeple(p.ev)) ? playMiniJump : playVictory
+        // as the award reaches the middle: after its detour to the feature that won it
+        const delay = !reduced && pieces.some(p => p.via) ? VIA_MS : 0
+        if (delay) setTimeout(() => { if (!this.destroyed) sound() }, delay)
+        else sound()
       }
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      if (reduced) return
       const n = pieces.length
       const size = Math.round(Math.min(Math.min(window.innerWidth, window.innerHeight) * SIZE, window.innerWidth * 0.9 / (n * GAP)))
       await Promise.all(pieces.map((piece, i) => this.flyPiece(piece, size, (i - (n - 1) / 2) * size * GAP)))
@@ -171,8 +197,9 @@ export default {
       return box
     },
 
-    // up from the board (or from nothing) to the middle, shifted by dx, then into the supply
-    async flyPiece ({ ev, from }, size, dx) {
+    // from where it starts (or from nothing), by the feature that won it (via), to the middle,
+    // shifted by dx, then into the supply
+    async flyPiece ({ ev, from, via }, size, dx) {
       const cx = window.innerWidth / 2 + dx
       const cy = window.innerHeight / 2
       const box = isMeeple(ev) ? this.meepleBox(ev) : document.createElement('img')
@@ -194,8 +221,18 @@ export default {
       const glow = 'drop-shadow(0 0 28px rgba(255, 210, 90, 0.85))'
       const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0))'
       try {
-        // up from nothing (or from the board), with a little overshoot
-        const start = from ? this.toward(document.querySelector(`[data-award-from="${from}"]`), size, cx, cy) : null
+        let start = from ? this.toward(from(), size, cx, cy) : null
+        // a passed-on award: first from its holder (or the common supply) to the feature that won it
+        const by = via ? this.toward(via(), size, cx, cy) : null
+        if (by) {
+          await box.animate([
+            start ? { transform: start, filter: noGlow, opacity: 1 } : { transform: by, filter: noGlow, opacity: 0 },
+            { transform: by, filter: noGlow, opacity: 1 }
+          ], { duration: VIA_MS, easing: 'ease-in-out', fill: 'forwards' }).finished
+          if (this.destroyed) return
+          start = by
+        }
+        // up to the middle (from nothing, or from the board), with a little overshoot
         await box.animate([
           start ? { transform: start, filter: noGlow, opacity: 1 } : { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
           { transform: 'scale(1)', filter: glow, opacity: 1 }

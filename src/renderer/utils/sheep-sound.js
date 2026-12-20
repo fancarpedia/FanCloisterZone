@@ -38,6 +38,54 @@ export function playRoar () {
   play(ROAR_URL)
 }
 
+// the dragon's wings: a recording (assets/audio/dragon-studio-dragon-wings-flapping-478385.mp3)
+const WINGS = require('~/assets/audio/dragon-studio-dragon-wings-flapping-478385.mp3')
+const WINGS_URL = WINGS?.default ? WINGS.default : WINGS
+
+/** The dragon's wings, once and to the end: the dragon flies to a volcano. */
+export function playWings () {
+  play(WINGS_URL)
+}
+
+// the wings repeated while the game waits for a dragon step (setWingsLoop)
+let wingsLoop = null
+let wingsWanted = false
+
+/**
+ * Keep the wings flapping (on) or stop them (off). Off never cuts the sound: the playback under
+ * way finishes, and only then the repeating stops.
+ */
+export function setWingsLoop (on) {
+  wingsWanted = !!on
+  if (!wingsWanted || wingsLoop) return
+  try {
+    const audio = new Audio(WINGS_URL)
+    wingsLoop = audio
+    audio.addEventListener('ended', () => {
+      if (wingsWanted) {
+        audio.currentTime = 0
+        startAudio(audio, () => { wingsLoop = null })
+      } else {
+        wingsLoop = null
+      }
+    })
+    startAudio(audio, () => { wingsLoop = null })
+  } catch (e) {
+    // no audio here: silent
+    wingsLoop = null
+  }
+}
+
+// play an audio element; refused (no user gesture yet, no device): onFail
+function startAudio (audio, onFail) {
+  try {
+    const p = audio.play()
+    if (p && p.catch) p.catch(onFail)
+  } catch (e) {
+    onFail()
+  }
+}
+
 // the Mini Meeple's jump: a recording (assets/audio/openmindaudio-cartoon-comedy-stinger-mini-smile-jump-500925.mp3)
 const MINI_JUMP = require('~/assets/audio/openmindaudio-cartoon-comedy-stinger-mini-smile-jump-500925.mp3')
 const MINI_JUMP_URL = MINI_JUMP?.default ? MINI_JUMP.default : MINI_JUMP

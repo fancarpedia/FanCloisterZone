@@ -1,11 +1,15 @@
 <template>
-  <!-- a meteorite's blast, played live (MeteoriteImpactLive): a flash on the crater tile and a ring
-       of fire spreading over the impacted squares, then fading -->
+  <!-- a meteorite's blast, played live (utils/meteorite-live): a flash on the crater tile and a ring
+       of fire spreading over the impacted squares, then fading. Before the blast (no blastKey) only
+       the crater's anchor, where the meteorite flies to (data-meteorite-crater). -->
   <g id="meteorite-blast-layer" :key="blastKey" class="meteorite-blast">
     <g :transform="transformPosition(position) + ` translate(${BASE_SIZE / 2} ${BASE_SIZE / 2})`">
-      <circle class="shockwave" cx="0" cy="0" :r="radius" />
-      <circle class="fireball" cx="0" cy="0" :r="radius * 0.7" />
-      <circle class="flash" cx="0" cy="0" :r="BASE_SIZE * 0.55" />
+      <rect data-meteorite-crater :x="-BASE_SIZE / 4" :y="-BASE_SIZE / 4" :width="BASE_SIZE / 2" :height="BASE_SIZE / 2" fill="none" />
+      <template v-if="blastKey">
+        <circle class="shockwave" cx="0" cy="0" :r="radius" />
+        <circle class="fireball" cx="0" cy="0" :r="radius * 0.7" />
+        <circle class="flash" cx="0" cy="0" :r="BASE_SIZE * 0.55" />
+      </template>
     </g>
   </g>
 </template>
@@ -22,7 +26,7 @@ export default {
     position: { type: Array, required: true },
     // the impacted squares (the blast reaches as far as the farthest)
     positions: { type: Array, default: () => [] },
-    // a new blast restarts the animation
+    // a new blast restarts the animation; none (0): only the crater's anchor, before the blast
     blastKey: { type: [String, Number], default: 0 }
   },
 

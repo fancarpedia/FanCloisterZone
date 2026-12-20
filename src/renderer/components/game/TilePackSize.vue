@@ -1,6 +1,7 @@
 <template>
-  <!-- data-award-from: where re-dealt Royal Privilege tokens fly from (utils/royal-privileges-flight) -->
-  <section class="tile-pack-size" data-award-from="tile-pack">
+  <!-- data-award-from: the common supply of the animations (utils/award-flight COMMON_SUPPLY) —
+       re-dealt Royal Privilege tokens and earned Mini Meeples fly out of it -->
+  <section class="tile-pack-size" :data-award-from="COMMON_SUPPLY">
     <v-icon>fas fa-layer-group</v-icon>
     <span class="size"><span v-if="setupPhase" class="cca">≈</span>{{ size }}</span>
     <div v-if="removedTilesSize" class="removed-tiles">
@@ -15,6 +16,8 @@
 </template>
 
 <script>
+import { COMMON_SUPPLY } from '@/utils/award-flight'
+
 export default {
   props: {
     setupPhase: { type: Boolean, default: false },
@@ -22,6 +25,10 @@ export default {
     removedTilesSize: { type: Number, default: 0 },
     // online game key (e.g. "ABC-123") shown under the deck counter
     gameKey: { type: String, default: null }
+  },
+
+  data () {
+    return { COMMON_SUPPLY }
   }
 }
 </script>

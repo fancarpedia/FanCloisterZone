@@ -1,10 +1,11 @@
 import Vue, { set, del } from 'vue'
 
 import { playWhoosh } from '@/utils/royal-privileges-sound'
+import { commonSupplyElement } from '@/utils/award-flight'
 
 // Re-dealt Royal Privilege tokens (engine RoyalPrivilegesRedealtEvent, docs/HIGHLIGHTING.md rule
-// 11): in play, each dealt token flies face down from the tile pack counter (`data-award-from=
-// "tile-pack"`, TilePackSize) to its pile on the scoring board (`data-award-to="rp-pile-<place>"`,
+// 11): in play, each dealt token flies face down from the common supply (utils/award-flight
+// COMMON_SUPPLY, today the tile pack counter) to its pile on the scoring board (`data-award-to="rp-pile-<place>"`,
 // ScoringBoard), one after another in deal order, on a curve arching over the straight line. A
 // pile shows a token only once it has landed (pilesInFlight). A new game deals its 15 tokens the
 // same way as it starts (flyStartDeal). No flight on a loaded or replayed game (store/game.js),
@@ -72,18 +73,18 @@ const centre = el => {
   return { x: r.left + r.width / 2, y: r.top + r.height / 2, size: Math.max(r.width, r.height) }
 }
 
-/** Can the re-deal fly now: motion allowed, the tile pack counter and the piles on screen. */
+/** Can the re-deal fly now: motion allowed, the common supply and the piles on screen. */
 export function canFlyRedeal () {
   if (typeof document === 'undefined' || reducedMotion()) return false
-  return !!anchor('[data-award-from="tile-pack"]') && PILE_PLACES.every(p => anchor(`[data-award-to="rp-pile-${p}"]`))
+  return !!commonSupplyElement() && PILE_PLACES.every(p => anchor(`[data-award-to="rp-pile-${p}"]`))
 }
 
 // a point on the quadratic Bézier from a over c to b at t
 const bezier = (a, c, b, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * c + t * t * b
 
-// one token from the tile pack counter to the pile at `place`; resolves when it has landed
+// one token from the common supply to the pile at `place`; resolves when it has landed
 async function flyOne (place) {
-  const from = anchor('[data-award-from="tile-pack"]')
+  const from = commonSupplyElement()
   const to = anchor(`[data-award-to="rp-pile-${place}"]`)
   if (!from || !to) return
   const a = centre(from)
@@ -145,12 +146,12 @@ export async function flyRedeals (events, { sound = false } = {}) {
   await flyOrder(order, sound)
 }
 
-// how long a new game's deal waits for the game page (the tile pack counter and the piles)
+// how long a new game's deal waits for the game page (the common supply and the piles)
 const START_WAIT_MS = 5000
 const START_POLL_MS = 100
 
 /**
- * A new game in play: its tokens (`piles`, { place: count }) are dealt from the tile pack counter
+ * A new game in play: its tokens (`piles`, { place: count }) are dealt from the common supply
  * onto the scoring board like a re-deal. Call before the first state is shown: the piles stay
  * empty until the game page is up (at most START_WAIT_MS — else they simply appear) and each token
  * lands. Nothing with reduced motion. `waitMs`: the wait for the game page (specs shorten it).
