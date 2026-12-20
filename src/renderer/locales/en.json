@@ -588,6 +588,9 @@
       "wind-roses": "Wind Roses",
       "yaga-hut": "Baba Yaga Hut"
     },
+    "mini-follower": {
+      "not-usable": "Earned this turn — it can be placed from the next turn"
+    },
     "observers": {
       "watching": "Watching"
     },

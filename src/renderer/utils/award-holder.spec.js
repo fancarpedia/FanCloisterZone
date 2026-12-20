@@ -52,6 +52,13 @@ describe('newAwards (award flights)', () => {
     expect(newAwards(before, after)).toEqual([serf])
   })
 
+  it('a Mini Meeple earned flies too', () => {
+    const mini = { type: 'meeple-awarded', player: 0, meeple: 'MiniFollower', position: [1, 1] }
+    const before = awardSnapshot([{ events: [] }])
+    const after = awardSnapshot([{ events: [] }, { events: [mini, king] }])
+    expect(newAwards(before, after)).toEqual([mini, king])
+  })
+
   it('also when AI players answered in the same update', () => {
     const one = awardSnapshot([{ events: [] }])
     const three = awardSnapshot([{ events: [] }, { events: [king] }, { events: [serf] }])

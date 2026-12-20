@@ -1,4 +1,4 @@
-// Hills & Sheep and dragon sounds: recordings from Pixabay (Pixabay Content License, see LICENSE-SOUNDS.md).
+// Hills & Sheep, dragon and Mini Meeple sounds: recordings from Pixabay (Pixabay Content License, see LICENSE-SOUNDS.md).
 
 // the sheep's bleat: a recording (assets/audio/universfield-sheep-bleat-122256.mp3)
 const BLEAT = require('~/assets/audio/universfield-sheep-bleat-122256.mp3')
@@ -36,4 +36,13 @@ const ROAR_URL = ROAR?.default ? ROAR.default : ROAR
 /** The dragon's roar: the dragon took a step. */
 export function playRoar () {
   play(ROAR_URL)
+}
+
+// the Mini Meeple's jump: a recording (assets/audio/openmindaudio-cartoon-comedy-stinger-mini-smile-jump-500925.mp3)
+const MINI_JUMP = require('~/assets/audio/openmindaudio-cartoon-comedy-stinger-mini-smile-jump-500925.mp3')
+const MINI_JUMP_URL = MINI_JUMP?.default ? MINI_JUMP.default : MINI_JUMP
+
+/** The Mini Meeple's jump: a Mini Meeple was earned. */
+export function playMiniJump () {
+  play(MINI_JUMP_URL)
 }

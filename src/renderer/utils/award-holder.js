@@ -35,6 +35,9 @@ export const GOODS_TOKENS = [...TRADE_GOODS, 'GOLD']
 // La Porxada token (from the follower it was given for, as a sheep token flies), and the trade
 // goods and gold (from their tiles)
 export const FLYING_TOKENS = [...AWARD_TOKENS, 'LA_PORXADA', ...GOODS_TOKENS]
+// the meeples handed over during play (meeple-awarded) that fly into the supply too: the Mini
+// Meeple, from the tile pack counter
+export const FLYING_MEEPLES = ['MiniFollower']
 
 // Trade goods and gold received: where each piece came from — one tile position per piece, null
 // where none is known. Gold: the tiles it was taken off (`golds`: { position, count }, else
@@ -180,6 +183,7 @@ export const awardSnapshot = history => {
   for (const h of history || []) {
     for (const e of (h && h.events) || []) {
       if (e && e.type === 'token-received' && FLYING_TOKENS.includes(e.token)) awards.push(e)
+      if (e && e.type === 'meeple-awarded' && FLYING_MEEPLES.includes(e.meeple)) awards.push(e)
     }
   }
   return { turns: (history || []).length, awards }

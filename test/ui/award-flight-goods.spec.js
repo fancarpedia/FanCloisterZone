@@ -14,6 +14,8 @@ import { playVictory } from '@/utils/victory-sound'
 
 vi.mock('electron', () => import('./electron-stub.js'))
 vi.mock('@/utils/victory-sound', () => ({ playVictory: vi.fn() }))
+vi.mock('@/utils/sheep-sound', () => ({ playMiniJump: vi.fn() }))
+const { playMiniJump } = await import('@/utils/sheep-sound')
 
 const THEMES = [['light', false], ['dark', true]]
 
@@ -36,6 +38,7 @@ describe.each(THEMES)('Award flights of trade goods and gold, %s theme', (name, 
     matchMedia = window.matchMedia
     window.matchMedia = () => ({ matches: true }) // prefers-reduced-motion
     playVictory.mockClear()
+    playMiniJump.mockClear()
   })
   afterEach(() => {
     window.matchMedia = matchMedia
@@ -58,6 +61,24 @@ describe.each(THEMES)('Award flights of trade goods and gold, %s theme', (name, 
     expect(inFlight.counts[flightKey(1, 'GOLD')]).toBe(2)
     await done
     expect(playVictory).toHaveBeenCalledTimes(2)
+    expect(inFlight.counts).toEqual({})
+    wrapper.destroy()
+    expect(takeVueProblems()).toEqual([])
+  })
+
+  it('a Mini Meeple earned flies with the jump sound, held from the panel until landed', async () => {
+    const wrapper = mountUi(AwardTokenFlight, {
+      dark,
+      store: gameStore(),
+      mocks: { ...defaultMocks(), $tiles: serviceStub({ on: () => {}, off: () => {}, expansions: {}, tiles }) }
+    })
+    await settle()
+    const mini = { type: 'meeple-awarded', player: 0, meeple: 'MiniFollower', position: [2, 2] }
+    const done = awardFlights.fly([mini])
+    expect(inFlight.counts[flightKey(0, 'MiniFollower')]).toBe(1)
+    await done
+    expect(playMiniJump).toHaveBeenCalledTimes(1)
+    expect(playVictory).not.toHaveBeenCalled()
     expect(inFlight.counts).toEqual({})
     wrapper.destroy()
     expect(takeVueProblems()).toEqual([])

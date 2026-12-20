@@ -8,6 +8,7 @@ import { describe, it, expect, vi } from 'vitest'
 
 import { createStore, mountUi, settle, takeVueProblems } from './mount-ui.js'
 import PlayerPanel from '@/components/game/PlayerPanel.vue'
+import { addInFlight, flightKey } from '@/utils/award-flight'
 
 vi.mock('electron', () => import('./electron-stub.js'))
 
@@ -88,6 +89,37 @@ describe.each(THEMES)('Player panel, %s theme', (name, dark) => {
     const wrapper = mountUi(PlayerPanel, { dark, store, propsData: { index: 0, player } })
     await settle()
     expect(wrapper.find('[data-token-anchor="0-SERF"] .size .value').text()).toBe('2')
+    finish(wrapper)
+  })
+
+  it('a Mini Meeple earned this turn, with none before, is marked as not usable yet', async () => {
+    const store = gameStore()
+    store.commit('game/update', { flags: { miniBlocked: true } })
+    const player = { ...PLAYERS[0], meeples: { SmallFollower: [6], MiniFollower: [1] } }
+    const wrapper = mountUi(PlayerPanel, { dark, store, propsData: { index: 0, player } })
+    await settle()
+    const mini = wrapper.find('[data-token-anchor="0-MiniFollower"]')
+    expect(mini.find('.ransom-badge.cannot').exists()).toBe(true)
+    expect(wrapper.find('[data-token-anchor="0-SmallFollower"] .ransom-badge').exists()).toBe(false)
+    // usable (no flag: one was already in supply), or another player's panel: no mark
+    store.commit('game/update', { flags: {} })
+    await settle()
+    expect(mini.find('.ransom-badge').exists()).toBe(false)
+    store.commit('game/update', { flags: { miniBlocked: true }, turnPlayer: 1 })
+    await settle()
+    expect(mini.find('.ransom-badge').exists()).toBe(false)
+    finish(wrapper)
+  })
+
+  it('a Mini Meeple still flying in keeps its place unseen', async () => {
+    const player = { ...PLAYERS[0], meeples: { SmallFollower: [6], MiniFollower: [1] } }
+    addInFlight(flightKey(0, 'MiniFollower'), 1)
+    const wrapper = mountUi(PlayerPanel, { dark, store: gameStore(), propsData: { index: 0, player } })
+    await settle()
+    expect(wrapper.find('[data-token-anchor="0-MiniFollower"]').classes()).toContain('in-flight')
+    addInFlight(flightKey(0, 'MiniFollower'), -1)
+    await settle()
+    expect(wrapper.find('[data-token-anchor="0-MiniFollower"]').classes()).not.toContain('in-flight')
     finish(wrapper)
   })
 

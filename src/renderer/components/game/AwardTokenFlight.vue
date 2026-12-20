@@ -4,7 +4,10 @@
 </template>
 
 <script>
+import kebabCase from 'lodash/kebabCase'
+
 import { playVictory } from '@/utils/victory-sound'
+import { playMiniJump } from '@/utils/sheep-sound'
 import { addInFlight, awardFlights, flightKey } from '@/utils/award-flight'
 import { GOODS_TOKENS, awardFromKey, flightGroups, goodsFromKey, goodsSources } from '@/utils/award-holder'
 
@@ -17,7 +20,8 @@ import { GOODS_TOKENS, awardFromKey, flightGroups, goodsFromKey, goodsSources } 
 // the completed city) and each gold piece (from the tile it was taken off). The goods of one city,
 // or one player's gold, fly together side by side with one fanfare. The store asks for the
 // flights (awardFlights.fly, store game applyEngineResponse) and holds the next turn till they
-// have landed.
+// have landed. A Mini Meeple earned (meeple-awarded) flies the same way, in its player's colour,
+// out of the tile pack counter, with a little jump sound instead of the fanfare.
 
 const IMAGES = {
   KING: require('~/assets/figures/king.png'),
@@ -41,8 +45,14 @@ const GROW_MS = 650
 const SHOWN_MS = 1100
 const FLY_MS = 550
 
+const MEEPLES_SVG = require('~/assets/meeples.svg')
+
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const src = img => (img && img.default ? img.default : img)
+const isMeeple = ev => ev.type === 'meeple-awarded'
+// what an award puts in the supply: a token, or a meeple type (MiniFollower)
+const itemOf = ev => (isMeeple(ev) ? ev.meeple : ev.token)
+const flies = ev => isMeeple(ev) ? !!ev.meeple : !!IMAGES[ev.token]
 
 export default {
   created () {
@@ -78,8 +88,10 @@ export default {
       }
       const pieces = []
       for (const ev of group) {
-        if (!IMAGES[ev.token]) continue
-        if (GOODS_TOKENS.includes(ev.token)) {
+        if (!flies(ev)) continue
+        if (isMeeple(ev)) {
+          pieces.push({ ev, from: 'tile-pack' })
+        } else if (GOODS_TOKENS.includes(ev.token)) {
           for (const position of goodsSources(ev, ctx)) {
             pieces.push({ ev, from: position ? goodsFromKey(ev, position) : null })
           }
@@ -96,8 +108,8 @@ export default {
       if (!pieces.length) return
       const counts = {}
       for (const ev of group) {
-        if (!IMAGES[ev.token]) continue
-        const key = flightKey(ev.player, ev.token)
+        if (!flies(ev)) continue
+        const key = flightKey(ev.player, itemOf(ev))
         counts[key] = (counts[key] || 0) + (ev.count || 1)
       }
       for (const [key, count] of Object.entries(counts)) {
@@ -118,7 +130,7 @@ export default {
 
     // the token in the receiver's player panel (PlayerPanel data-token-anchor), else their panel
     target (ev) {
-      return document.querySelector(`[data-token-anchor="${ev.player}-${ev.token}"]`) ||
+      return document.querySelector(`[data-token-anchor="${ev.player}-${itemOf(ev)}"]`) ||
         document.querySelector(`[data-player-panel="${ev.player}"]`)
     },
 
@@ -132,19 +144,39 @@ export default {
     // the pieces of one group: one fanfare, then they all fly at once, side by side in the middle
     async flyGroup (pieces) {
       if (this.destroyed) return
-      if (this.$store.state.settings.beep) playVictory()
+      if (this.$store.state.settings.beep) {
+        if (pieces.every(p => isMeeple(p.ev))) playMiniJump()
+        else playVictory()
+      }
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
       const n = pieces.length
       const size = Math.round(Math.min(Math.min(window.innerWidth, window.innerHeight) * SIZE, window.innerWidth * 0.9 / (n * GAP)))
       await Promise.all(pieces.map((piece, i) => this.flyPiece(piece, size, (i - (n - 1) / 2) * size * GAP)))
     },
 
+    // a meeple in its player's colour (player-colors: .color-N .meeple), as the panel draws it
+    meepleBox (ev) {
+      const box = document.createElement('div')
+      const colorClass = this.$store.getters['game/colorCssClass']
+      box.className = colorClass ? colorClass(ev.player) : ''
+      const svgNs = 'http://www.w3.org/2000/svg'
+      const svg = document.createElementNS(svgNs, 'svg')
+      svg.setAttribute('class', 'meeple')
+      svg.setAttribute('width', '100%')
+      svg.setAttribute('height', '100%')
+      const use = document.createElementNS(svgNs, 'use')
+      use.setAttribute('href', `${src(MEEPLES_SVG)}#${kebabCase(ev.meeple)}`)
+      svg.appendChild(use)
+      box.appendChild(svg)
+      return box
+    },
+
     // up from the board (or from nothing) to the middle, shifted by dx, then into the supply
     async flyPiece ({ ev, from }, size, dx) {
       const cx = window.innerWidth / 2 + dx
       const cy = window.innerHeight / 2
-      const box = document.createElement('img')
-      box.src = src(IMAGES[ev.token])
+      const box = isMeeple(ev) ? this.meepleBox(ev) : document.createElement('img')
+      if (!isMeeple(ev)) box.src = src(IMAGES[ev.token])
       Object.assign(box.style, {
         position: 'fixed',
         left: `${cx - size / 2}px`,

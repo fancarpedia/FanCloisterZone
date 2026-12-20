@@ -65,12 +65,22 @@
     <PlayerClock v-if="timer" :player="index" class="row-clock" />
     <div ref="resources" class="resources">
       <div
-        v-for="({ follower, count }) in followers"
+        v-for="({ follower, count, flying }) in followers"
         :key="follower"
-        :class="'item item-follower ' + color"
+        :class="['item', 'item-follower', color, { 'in-flight': flying }]"
+        :data-token-anchor="index + '-' + follower"
       >
         <Meeple :type="follower" />
         <span v-if="count > 1" class="count">{{ count }}</span>
+        <!-- a Mini Meeple earned in this turn, with none in supply before: not playable till the next
+             turn (engine flag miniBlocked) — a "no" sign, as on a prisoner that cannot be bought back -->
+        <v-icon
+          v-if="follower === 'MiniFollower' && miniBlocked"
+          class="ransom-badge cannot"
+          :title="$t('game.mini-follower.not-usable')"
+        >
+          fas fa-ban
+        </v-icon>
       </div>
 
       <div
@@ -212,6 +222,12 @@ export default {
       return this.colorCssClass(this.index)
     },
 
+    // this player's Mini Meeple cannot be placed in this turn (earned now, none in supply before)
+    miniBlocked () {
+      const flags = this.$store.state.game.flags
+      return !!(flags && flags.miniBlocked) && this.turnPlayer === this.index
+    },
+
     // projected final score (what the player would have if the game ended now); shown as
     // "score/final" whenever the toggle is on
     showFinalPoints () {
@@ -223,8 +239,10 @@ export default {
     },
 
     followers () {
-      const followers = Object.entries(this.player.meeples).map(([follower, [count]]) => {
-        return { follower, count, ordering: FOLLOWER_ORDERING[follower] }
+      const followers = Object.entries(this.player.meeples).map(([held, [all]]) => {
+        // without a Mini Meeple still flying in (AwardTokenFlight); its place kept while it flies
+        const count = landedCount(flightKey(this.index, held), all)
+        return { follower: held, count, flying: count < all && count === 0, ordering: FOLLOWER_ORDERING[held] }
       })
       followers.sort((a, b) => a.ordering - b.ordering)
       return followers
@@ -393,8 +411,9 @@ export default {
 </script>
 
 <style lang="sass" scoped>
-// an award token still flying in (AwardTokenFlight): its place kept for the landing, unseen
-.item-token.in-flight
+// an award token or a Mini Meeple still flying in (AwardTokenFlight): its place kept for the
+// landing, unseen
+.item-token.in-flight, .item-follower.in-flight
   visibility: hidden
 
 section
@@ -606,9 +625,11 @@ aside.shrink-3 .player-clock.row-clock
       +theme using ($theme)
         fill: map-get($theme, 'cards-text')
 
-  .item-prisoner
+  // the badge's anchor: a prisoner, and a Mini Meeple not playable this turn
+  .item-prisoner, .item-follower
     position: relative
 
+  .item-prisoner
     // over the meeple (z 2), under the buy-back badge
     svg.prison-bars
       position: absolute
@@ -620,6 +641,7 @@ aside.shrink-3 .player-clock.row-clock
       stroke: rgba(255, 255, 255, 0.6)
       stroke-width: 0.6
 
+  .item-prisoner, .item-follower
     .ransom-badge
       position: absolute
       right: -4px
