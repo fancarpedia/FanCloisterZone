@@ -6,6 +6,7 @@
 
 import { describe, it, expect, vi } from 'vitest'
 
+import { ipcRenderer } from './electron-stub.js'
 import en from '@/locales/en.json'
 import SettingsDialog from '@/components/SettingsDialog.vue'
 
@@ -55,6 +56,22 @@ describe.each(THEMES)('Settings dialog, %s theme', (name, dark) => {
     const content = wrapper.find('.settings-dialog-content')
     expect(content.element.children.length).toBeGreaterThan(0)
     expect(content.text().length).toBeGreaterThan(0)
+    finish(wrapper)
+  })
+
+  it('Enable sounds is shared by every window (= Game > Mute Sound)', async () => {
+    const send = vi.spyOn(ipcRenderer, 'send')
+    const wrapper = mountUi(SettingsDialog, { dark })
+    await settle()
+    await wrapper.findAll('.settings-menu .v-list-item').at(1).trigger('click')
+    await settle(20)
+    const label = msg('settings.game-interface.enable-beep')
+    const box = wrapper.findAll('.v-input--checkbox').filter(w => w.text().includes(label)).at(0)
+    await box.find('input').trigger('click')
+    await settle()
+    // persisted once by the main process, which mirrors it to all windows
+    expect(send).toHaveBeenCalledWith('broadcast-settings-update', { beep: false })
+    send.mockRestore()
     finish(wrapper)
   })
 

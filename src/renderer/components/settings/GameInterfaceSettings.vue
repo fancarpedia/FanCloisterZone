@@ -130,7 +130,7 @@ export default {
 
     beep: {
       get () { return this.$store.state.settings.beep },
-      set (val) { this.$store.dispatch('settings/update', { beep: val }) }
+      set (val) { this.$store.dispatch('settings/updateShared', { beep: val }) } // = Game > Mute sound
     },
 
     activePlayerIndicatorBgColor: {

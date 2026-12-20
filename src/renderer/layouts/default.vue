@@ -315,6 +315,10 @@ export default {
       this.syncMenuChecks()
     },
 
+    '$store.state.settings.beep' () {
+      this.syncMenuChecks()
+    },
+
     // In a game window, report the running gameId so a later online join focuses this window.
     '$store.state.game.id' (id) {
       if (this.$windows.isGameWindow() && id) {
@@ -445,6 +449,10 @@ export default {
     })
     ipcRenderer.on('menu.game-potential-score', () => {
       this.$store.commit('togglePotentialScore')
+    })
+    // Game > Mute sound: the inverse of the shared `beep` setting (Settings > Game interface)
+    ipcRenderer.on('menu.mute-sound', () => {
+      this.$store.dispatch('settings/updateShared', { beep: !this.$store.state.settings.beep })
     })
     ipcRenderer.on('menu.game-history', () => {
       this.$store.commit('toggleGameHistory')
@@ -865,7 +873,8 @@ export default {
         'game-potential-score': this.showPotentialScore,
         'toggle-history': this.showGameHistory,
         'toggle-scoring-board': this.scoringBoardShown,
-        'local-play-online': this.$store.getters['settings/isLocalPlayOnline']
+        'local-play-online': this.$store.getters['settings/isLocalPlayOnline'],
+        'mute-sound': this.$store.state.settings.beep === false
       })
     },
 

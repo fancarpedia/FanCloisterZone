@@ -52,6 +52,7 @@
 import { mapGetters } from 'vuex'
 
 import { revealedAt } from '@/utils/royal-privileges'
+import { flowersSourceKey } from '@/utils/scoring-items'
 
 import { Expansion } from '@/models/expansions'
 import ExpressionItem from '@/components/game/ExpressionItem'
@@ -186,15 +187,9 @@ export default {
     // obelisk, Decinsky Sneznik: its meeple id), else the feature the follower stands on; an
     // Abbot on a special monastery (AS_ABBOT) counted it as the Special Monastery
     flowersSource () {
-      const ptr = this.expr.ptr || {}
-      const fp = ptr.featurePointer || {}
-      const figure = String(ptr.meepleId || '').split('.')[1]
-      const FIGURES = { windmill: 'windmill', obelisk: 'obelisk', decinskysneznik: 'decinsky-sneznik' }
-      if (FIGURES[figure]) return this.$t(TITLE_MAPPING[FIGURES[figure]])
-      if (fp.location === 'AS_ABBOT') return this.$t(TITLE_MAPPING['special-monastery'])
-      if (!fp.feature) return null
-      const key = TITLE_MAPPING[fp.feature.toLowerCase()]
-      return key ? this.$t(key) : fp.feature
+      const source = flowersSourceKey(this.expr.ptr)
+      if (!source) return null
+      return TITLE_MAPPING[source] ? this.$t(TITLE_MAPPING[source]) : source
     },
 
     subtitle () {

@@ -317,5 +317,13 @@ export const actions = {
   async update ({ commit, dispatch }, settings) {
     commit('settings', { settings, source: 'update' })
     dispatch('save')
+  },
+
+  // A setting all windows share (e.g. Mute sound): the main process persists it once and mirrors
+  // it to every window (settings.shared-update in layouts/default.vue) — a per-window save could
+  // clobber it, as each window saves its full settings. The web build has one window, no main.
+  updateShared ({ dispatch }, settings) {
+    if (isWeb()) return dispatch('update', settings)
+    ipcRenderer.send('broadcast-settings-update', settings)
   }
 }

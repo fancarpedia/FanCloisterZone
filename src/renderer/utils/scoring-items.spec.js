@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { ITEM_LABEL_KEYS, scoringItemLabel } from './scoring-items'
+import { ITEM_LABEL_KEYS, flowersSourceKey, scoringItemLabel } from './scoring-items'
 import en from '@/locales/en.json'
 
 const get = path => path.split('.').reduce((o, k) => (o ? o[k] : undefined), en)
@@ -56,5 +56,23 @@ describe('scoring item labels', () => {
   it('falls back to the raw name for something unmapped', () => {
     expect(scoringItemLabel('something-new', vm)).toBe('something-new')
     expect(scoringItemLabel('', vm)).toBe('')
+  })
+})
+
+describe('flowers source', () => {
+  const fp = (feature, location = 'FARM') => ({ position: [0, 0], location, feature })
+  it('names the figure before the field it stands on', () => {
+    expect(flowersSourceKey({ featurePointer: fp('Field'), meepleId: '1.windmill', positions: [] })).toBe('windmill')
+    expect(flowersSourceKey({ featurePointer: fp('Field'), meepleId: '0.obelisk' })).toBe('obelisk')
+    expect(flowersSourceKey({ featurePointer: fp('Field'), meepleId: '2.decinskysneznik' })).toBe('decinsky-sneznik')
+  })
+  it('names an Abbot on a special monastery as the special monastery', () => {
+    expect(flowersSourceKey({ featurePointer: fp('Monastery', 'AS_ABBOT'), meepleId: '1.abbot' })).toBe('special-monastery')
+  })
+  it('falls back to the scored feature, or null', () => {
+    expect(flowersSourceKey({ featurePointer: fp('Field'), meepleId: '1.smallfollower.3' })).toBe('field')
+    expect(flowersSourceKey({ featurePointer: fp('City', 'N') })).toBe('city')
+    expect(flowersSourceKey({})).toBe(null)
+    expect(flowersSourceKey(null)).toBe(null)
   })
 })

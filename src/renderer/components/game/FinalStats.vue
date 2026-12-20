@@ -184,7 +184,7 @@ import Meeple from '@/components/game/Meeple'
 import ScoringIcon from '@/components/game/ScoringIcon'
 import GameElementIcon from '@/components/game/GameElementIcon'
 import { getElementIcon } from '@/models/elements'
-import { scoringItemLabel } from '@/utils/scoring-items'
+import { flowersSourceKey, scoringItemLabel } from '@/utils/scoring-items'
 
 // scoring categories in display order; `always` ones show even at 0 points, the rest only
 // when scored. Each row shows the category total plus a sub-row per contributing item.
@@ -503,9 +503,11 @@ export default {
                   // royal-privilege.placed (token laid) vs royal-privilege.<kind> (token turned over)
                   addItem(cat, name === 'royal-privilege.placed' ? name : 'royal-privilege.revealed', idx, points)
                 } else if (cat === 'flowers') {
-                  // flowers bonus — group by the feature/figure it was earned on
+                  // flowers bonus — group by what it was counted for: the figure (windmill,
+                  // obelisk, ...) before the feature it stands on, as in the points panel
                   const feature = featureOf(ptr)
-                  addItem(cat, 'feature.' + (feature ? feature.toLowerCase() : 'other'), idx, points)
+                  const source = flowersSourceKey(ptr) || (feature ? feature.toLowerCase() : 'other')
+                  addItem(cat, 'feature.' + source, idx, points)
                 } else {
                   // accumulate the item-level breakdown (tiles / pennants / cathedral / ...)
                   ;(items || []).forEach(it => {

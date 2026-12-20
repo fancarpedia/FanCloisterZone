@@ -61,6 +61,20 @@ export const ITEM_LABEL_KEYS = {
   'barns': 'game.element.barn'
 }
 
+// What a flowers bonus was counted for: 'windmill', 'obelisk', 'decinsky-sneznik',
+// 'special-monastery' or the scored feature in lower case ('field', 'city', ...); null if unknown.
+// The figure wins over the feature it stands on (a windmill stands on a field): its meeple id names
+// it; an Abbot on a special monastery (AS_ABBOT) counted it as the Special Monastery.
+const FLOWERS_FIGURES = { windmill: 'windmill', obelisk: 'obelisk', decinskysneznik: 'decinsky-sneznik' }
+export const flowersSourceKey = ptr => {
+  if (!ptr) return null
+  const figure = String(ptr.meepleId || '').split('.')[1]
+  if (FLOWERS_FIGURES[figure]) return FLOWERS_FIGURES[figure]
+  const fp = ptr.featurePointer || {}
+  if (fp.location === 'AS_ABBOT') return 'special-monastery'
+  return fp.feature ? fp.feature.toLowerCase() : null
+}
+
 // The label for one item name; `vm` is any component (for $t / $te). Falls back to the raw
 // name only for something the engine adds later and nobody mapped yet.
 export const scoringItemLabel = (name, vm) => {
