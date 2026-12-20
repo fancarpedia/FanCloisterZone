@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40-ai",
+  "@version": "0.15.40",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -755,7 +755,7 @@
     "ai": {
       "change-level": "Schimbă nivelul IA",
       "level-easy": "IA ușoară",
-      "level-hard": "IA dificilă",
+      "level-hard": "IA grea",
       "level-medium": "IA medie",
       "locked": "Nu cu jucătorii cu IA ai acestei partide",
       "not-available": "IA nu este disponibilă",
