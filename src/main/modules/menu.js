@@ -169,7 +169,7 @@ async function createMenu (win, messages) {
     }, {
       // the Carcassonne community outside the app (community-links.js)
       label: $t('menu.community') || 'Community',
-      submenu: communityMenuItems(key => $t(key), url => shell.openExternal(url))
+      submenu: communityMenuItems(url => shell.openExternal(url))
     }, {
       label: $t('menu.help') || 'Help',
       submenu: [
