@@ -6,6 +6,26 @@ Also support of many fan-expansions, chat during game, lobby, multiple concurren
 
 All issues on FanCloisterZone report on [Discord](https://discord.gg/CswNeVg3eS)
 
+## How many different games are there?
+
+Just the base game, without any expansion, has 71 tiles to draw (72 with the start tile) of 24 kinds.
+The tiles of one kind look the same, so the number of different orders in which they can be drawn is
+
+$$
+\frac{71!}{2! \cdot 4! \cdot 1! \cdot 3! \cdot 5! \cdot 2! \cdot 1! \cdot 3! \cdot 2! \cdot 3! \cdot 3! \cdot 3! \cdot 2! \cdot 3! \cdot 2! \cdot 3! \cdot 1! \cdot 3! \cdot 2! \cdot 1! \cdot 8! \cdot 9! \cdot 4! \cdot 1!}
+$$
+
+which is
+
+**7 823 230 414 924 028 645 965 454 933 312 051 969 893 233 115 421 737 165 576 474 460 160 000 000 000 000**
+
+(about 7.8 × 10<sup>78</sup>, a number with 79 digits).
+
+And that is only the draw order. Every drawn tile can then be placed on any free square where it fits,
+in any rotation that fits, so the number of possible final landscapes grows exponentially with
+every tile. On top of that, after each tile you can place a meeple — or not. So zillions of
+different games can be played with just two players.
+
 ## Supported Fan Expansions
 
 *Add-on* expansions are downloaded automatically by the app (or installed in Settings → Add-ons).
