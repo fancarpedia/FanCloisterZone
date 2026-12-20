@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { awardInvolvedPlaces, awardPanel, awardSnapshot, barnAwardLayers, placesAsThen, cloisterTokenPositions, latestAward, newAwards, previousHolder } from './award-holder'
+import { FLYING_TOKENS, awardInvolvedPlaces, awardPanel, awardSnapshot, barnAwardLayers, flightGroups, goodsFromKey, goodsSources, placesAsThen, cloisterTokenPositions, latestAward, newAwards, previousHolder } from './award-holder'
 
 describe('previousHolder (King / Robber Baron)', () => {
   const k0 = { type: 'token-received', token: 'KING', player: 0 }
@@ -43,11 +43,12 @@ describe('cloisterTokenPositions (Cleric and Serf)', () => {
 describe('newAwards (award flights)', () => {
   const king = { type: 'token-received', token: 'KING', player: 0 }
   const serf = { type: 'token-received', token: 'SERF', player: 1 }
-  const gold = { type: 'token-received', token: 'GOLD', player: 1 }
+  // a token received that does not fly
+  const cheese = { type: 'token-received', token: 'CURD_CHEESE', player: 1 }
 
   it('the awards of a turn played live', () => {
     const before = awardSnapshot([{ events: [king] }])
-    const after = awardSnapshot([{ events: [king] }, { events: [gold, serf] }])
+    const after = awardSnapshot([{ events: [king] }, { events: [cheese, serf] }])
     expect(newAwards(before, after)).toEqual([serf])
   })
 
@@ -154,5 +155,49 @@ describe('awardPanel (History entry and supply token alike)', () => {
     const city = { places: [[0, 0, 'N'], [0, 0, 'S'], [1, 0, 'W']] }
     const ctx = { history: [], players, featureOn: () => city, t, tc }
     expect(awardPanel({ token: 'KING', player: 0, feature: {} }, ctx).noteText).toBe('game.placement.king-for-city-plural#2')
+  })
+})
+
+describe('trade goods and gold flights', () => {
+  // a city over three tiles: two wine tiles and one without a good
+  const city = { type: 'City', places: [[0, 0, 'N'], [0, 0, 'W'], [1, 0, 'S'], [2, 0, 'E']] }
+  const placed = { '0,0': 'TB/C1', '1,0': 'TB/C2', '2,0': 'BA/C' }
+  const tiles = { 'TB/C1': { resource: 'WINE' }, 'TB/C2': { resource: 'WINE' }, 'BA/C': {} }
+  const ctx = {
+    featureOn: () => city,
+    tileOn: p => ({ id: placed[`${p[0]},${p[1]}`] }),
+    tiles
+  }
+  const wine = { type: 'token-received', token: 'WINE', player: 1, count: 2, feature: { position: [0, 0], location: 'N', feature: 'City' } }
+
+  it('flies trade goods, gold and the awards', () => {
+    expect(FLYING_TOKENS).toEqual(expect.arrayContaining(['KING', 'ROBBER', 'CLERIC', 'CLOISTER_TOKEN', 'WINE', 'CLOTH', 'GRAIN', 'GOLD']))
+  })
+
+  it('a trade good flies from each tile of the city that shows it (each tile once)', () => {
+    expect(goodsSources(wine, ctx)).toEqual([[0, 0], [1, 0]])
+  })
+
+  it('more goods than tiles found: the rest grow from nothing', () => {
+    expect(goodsSources({ ...wine, count: 3 }, ctx)).toEqual([[0, 0], [1, 0], null])
+    expect(goodsSources({ ...wine, token: 'CLOTH', count: 1 }, ctx)).toEqual([null])
+  })
+
+  it('gold flies piece by piece from the tiles it was taken off', () => {
+    const gold = { type: 'token-received', token: 'GOLD', player: 0, count: 3, golds: [{ position: [4, 4], count: 2 }, { position: [5, 4], count: 1 }] }
+    expect(goodsSources(gold, ctx)).toEqual([[4, 4], [4, 4], [5, 4]])
+    expect(goodsSources({ token: 'GOLD', count: 1, positions: [[7, 7]] }, ctx)).toEqual([[7, 7]])
+  })
+
+  it('anchor key per player, good and tile', () => {
+    expect(goodsFromKey(wine, [1, 0])).toBe('1-WINE-1,0')
+  })
+
+  it("one city's goods fly together; anything else alone", () => {
+    const cloth = { ...wine, token: 'CLOTH', count: 1 }
+    const otherCity = { ...wine, feature: { position: [5, 5], location: 'N', feature: 'City' } }
+    const king = { type: 'token-received', token: 'KING', player: 1, count: 1, feature: wine.feature }
+    const gold = { type: 'token-received', token: 'GOLD', player: 0, count: 2 }
+    expect(flightGroups([wine, cloth, otherCity, king, gold])).toEqual([[wine, cloth], [otherCity], [king], [gold]])
   })
 })

@@ -143,6 +143,16 @@
     >
       <rect :data-award-from="r.key" x="-150" y="-150" width="300" height="300" fill="none" />
     </g>
+    <!-- trade goods / gold just received: the anchors their flights to the supply start at
+         (AwardTokenFlight), one per tile — the middle of a trade good's tile, the gold box -->
+    <g
+      v-for="g in goodsReceipts"
+      :key="'award-from-' + g.key"
+      :transform="transformPosition(g.position) + ' ' + (g.gold ? upright(750, 92.5) : upright(450, 450))"
+    >
+      <rect v-if="g.gold" :data-award-from="g.key" x="600" y="0" width="300" height="185" fill="none" />
+      <rect v-else :data-award-from="g.key" x="250" y="250" width="400" height="400" fill="none" />
+    </g>
     <!-- Gambler's Luck: the shields rolled on cities. One just rolled flies first (revealShield:
          the die grows to the middle of the window and turns over into its shield) and shows here
          once it has landed. -->
@@ -166,7 +176,7 @@ import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 import Dice from '@/components/game/tokens/Dice'
 import { playBleat, playHowl } from '@/utils/sheep-sound'
 import { revealAxis } from '@/utils/royal-privileges'
-import { awardFromKey, laPorxadaSource } from '@/utils/award-holder'
+import { GOODS_TOKENS, awardFromKey, goodsFromKey, goodsSources, laPorxadaSource } from '@/utils/award-holder'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
 const TOKEN_BACK_SRC = require('~/assets/figures/royal_privilege.png')
@@ -226,7 +236,9 @@ export default {
 
   computed: {
     ...mapGetters({
-      tunnelTokenColorCssClass: 'game/tunnelTokenColorCssClass'
+      tunnelTokenColorCssClass: 'game/tunnelTokenColorCssClass',
+      featureOn: 'game/featureOn',
+      tileOn: 'game/tileOn'
     }),
 
     ...mapState({
@@ -276,6 +288,22 @@ export default {
         }
       }
       return out
+    },
+
+    // trade goods and gold received in the last turns (only those can still fly): one anchor per
+    // tile they came from, { key (goodsFromKey), position, gold }
+    goodsReceipts () {
+      const out = new Map()
+      const ctx = { featureOn: this.featureOn, tileOn: this.tileOn, tiles: this.$tiles ? this.$tiles.tiles : {} }
+      for (const turn of (this.$store.state.game.history || []).slice(-4)) {
+        for (const ev of turn.events || []) {
+          if (ev.type !== 'token-received' || !GOODS_TOKENS.includes(ev.token)) continue
+          for (const position of goodsSources(ev, ctx)) {
+            if (position) out.set(goodsFromKey(ev, position), { key: goodsFromKey(ev, position), position, gold: ev.token === 'GOLD' })
+          }
+        }
+      }
+      return [...out.values()]
     },
 
     // every rolled Gambler's Luck shield: { key, token, pointer }

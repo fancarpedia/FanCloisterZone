@@ -514,6 +514,13 @@ export class Tiles extends EventsBase {
           tile.riverSpring = true
         }
 
+        // Traders and Builders: the trade good of the tile's city (WINE, CLOTH, GRAIN) — where a
+        // good received for a completed city flies from (AwardTokenFlight)
+        const resource = t.querySelector('city[resource]')
+        if (resource) {
+          tile.resource = resource.getAttribute('resource').trim().toUpperCase()
+        }
+
         const palaceColor = t.getAttribute('kingdom-palace')
         if (palaceColor) {
           tile.kingdomPalace = palaceColor.trim().toLowerCase()

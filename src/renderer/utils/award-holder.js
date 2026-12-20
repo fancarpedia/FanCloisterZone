@@ -28,9 +28,62 @@ export const cloisterTokenPositions = (history, player) => {
 
 // the tokens whose award is played as a flight into the player's supply (AwardTokenFlight)
 export const AWARD_TOKENS = ['KING', 'ROBBER', 'CLERIC', 'SERF', 'CLOISTER_TOKEN']
-// the tokens that fly into the supply when received live (AwardTokenFlight): the awards, and the
-// La Porxada token (from the follower it was given for, as a sheep token flies)
-export const FLYING_TOKENS = [...AWARD_TOKENS, 'LA_PORXADA']
+// the trade goods (Traders and Builders) and gold (The Goldmines): each piece flies from its tile
+export const TRADE_GOODS = ['WINE', 'CLOTH', 'GRAIN']
+export const GOODS_TOKENS = [...TRADE_GOODS, 'GOLD']
+// the tokens that fly into the supply when received live (AwardTokenFlight): the awards, the
+// La Porxada token (from the follower it was given for, as a sheep token flies), and the trade
+// goods and gold (from their tiles)
+export const FLYING_TOKENS = [...AWARD_TOKENS, 'LA_PORXADA', ...GOODS_TOKENS]
+
+// Trade goods and gold received: where each piece came from — one tile position per piece, null
+// where none is known. Gold: the tiles it was taken off (`golds`: { position, count }, else
+// `positions`). A trade good: the tiles of the completed city whose city carries that good.
+// ctx: { featureOn, tileOn } (the game store getters) and `tiles` ($tiles.tiles: `resource`).
+export const goodsSources = (ev, { featureOn, tileOn, tiles }) => {
+  const out = []
+  if (ev.token === 'GOLD') {
+    for (const g of ev.golds || []) {
+      for (let i = 0; i < (g.count || 1); i++) out.push(g.position)
+    }
+    if (!out.length) out.push(...(ev.positions || []))
+  } else if (TRADE_GOODS.includes(ev.token) && ev.feature) {
+    const feature = featureOn(ev.feature)
+    const seen = new Set()
+    for (const p of (feature && feature.places) || []) {
+      const key = `${p[0]},${p[1]}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      const tile = tileOn(p)
+      if (tile && tiles && tiles[tile.id] && tiles[tile.id].resource === ev.token) out.push([p[0], p[1]])
+    }
+  }
+  const count = ev.count || 1
+  while (out.length < count) out.push(null)
+  return out.slice(0, count)
+}
+
+// the key of a good's anchor on its tile (data-award-from, TokenLayer)
+export const goodsFromKey = (ev, position) => `${ev.player}-${ev.token}-${position[0]},${position[1]}`
+
+// The award flights of one update, in the groups that fly together with one fanfare: the trade
+// goods of one city (the engine sends one event per good), else each award on its own.
+export const flightGroups = awards => {
+  const groups = []
+  let last = null
+  for (const ev of awards) {
+    const city = TRADE_GOODS.includes(ev.token) && ev.feature
+      ? `${ev.player}|${ev.feature.position}|${ev.feature.location}`
+      : null
+    if (city && last && last.city === city) {
+      last.events.push(ev)
+    } else {
+      last = { city, events: [ev] }
+      groups.push(last)
+    }
+  }
+  return groups.map(g => g.events)
+}
 
 // how many turns one live update may bring at most (AI players answering at once); more is a
 // game loaded or replaced

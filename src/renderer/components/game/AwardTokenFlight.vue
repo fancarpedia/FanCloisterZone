@@ -1,21 +1,23 @@
 <template>
-  <!-- renderless: the flights are HTML overlays over the window (see flyToSupply) -->
+  <!-- renderless: the flights are HTML overlays over the window (see flyPiece) -->
   <span v-if="false" />
 </template>
 
 <script>
 import { playVictory } from '@/utils/victory-sound'
 import { addInFlight, awardFlights, flightKey } from '@/utils/award-flight'
-import { awardFromKey } from '@/utils/award-holder'
+import { GOODS_TOKENS, awardFromKey, flightGroups, goodsFromKey, goodsSources } from '@/utils/award-holder'
 
 // An award token received live (King, Robber Baron, Cleric, Serf, a cloister token): it grows to
 // the middle of the window with a glow (as a revealed token does, TokenLayer flyReveal), stays
 // there a moment with a victory fanfare (sounds on: the beep setting), then flies straight into
 // the player's supply in their player panel, where it is shown from then on. A La Porxada token
 // rises from the receiver's follower in the completed city instead (as a sheep token from its
-// shepherd, TokenLayer's data-award-from anchor). The store asks for
-// the flights (awardFlights.fly, store game applyEngineResponse) and holds the next turn till
-// they have landed.
+// shepherd, TokenLayer's data-award-from anchor), and so does each trade good (from its tile of
+// the completed city) and each gold piece (from the tile it was taken off). The goods of one city,
+// or one player's gold, fly together side by side with one fanfare. The store asks for the
+// flights (awardFlights.fly, store game applyEngineResponse) and holds the next turn till they
+// have landed.
 
 const IMAGES = {
   KING: require('~/assets/figures/king.png'),
@@ -23,11 +25,18 @@ const IMAGES = {
   CLERIC: require('~/assets/figures/cleric.png'),
   SERF: require('~/assets/figures/serf.png'),
   CLOISTER_TOKEN: require('~/assets/figures/cloister_token.png'),
-  LA_PORXADA: require('~/assets/figures/la_porxada_token.png')
+  LA_PORXADA: require('~/assets/figures/la_porxada_token.png'),
+  WINE: require('~/assets/figures/wine.png'),
+  CLOTH: require('~/assets/figures/cloth.png'),
+  GRAIN: require('~/assets/figures/grain.png'),
+  GOLD: require('~/assets/figures/gold.png')
 }
 
-// the token's size in the middle: this part of the window's smaller side
+// the token's size in the middle: this part of the window's smaller side (less when several fly
+// together, to fit side by side)
 const SIZE = 0.3
+// the step between tokens flying together, in token sizes
+const GAP = 1.15
 const GROW_MS = 650
 const SHOWN_MS = 1100
 const FLY_MS = 550
@@ -41,9 +50,9 @@ export default {
     this.overlays = []
     // the tokens this component holds back from the panels, by flightKey
     this.pending = {}
-    // the flights, one after another: resolved once the last has landed
+    // the flights, one group after another: resolved once the last has landed
     this.fly = awards => {
-      for (const ev of awards) this.enqueue(ev)
+      for (const group of flightGroups(awards)) this.enqueue(group)
       return this.queue
     }
     awardFlights.fly = this.fly
@@ -59,21 +68,52 @@ export default {
   },
 
   methods: {
-    // one flight after another; the panel shows the token only once it has landed
-    enqueue (ev) {
-      if (!IMAGES[ev.token]) return
-      const key = flightKey(ev.player, ev.token)
-      const count = ev.count || 1
-      addInFlight(key, count)
-      this.pending[key] = (this.pending[key] || 0) + count
+    // the pieces of a group that fly: { ev, from (data-award-from key, or null) } — a trade good
+    // or gold, one per piece from its tile; anything else one, as it is
+    pieces (group) {
+      const ctx = {
+        featureOn: this.$store.getters['game/featureOn'],
+        tileOn: this.$store.getters['game/tileOn'],
+        tiles: this.$tiles ? this.$tiles.tiles : {}
+      }
+      const pieces = []
+      for (const ev of group) {
+        if (!IMAGES[ev.token]) continue
+        if (GOODS_TOKENS.includes(ev.token)) {
+          for (const position of goodsSources(ev, ctx)) {
+            pieces.push({ ev, from: position ? goodsFromKey(ev, position) : null })
+          }
+        } else {
+          pieces.push({ ev, from: awardFromKey(ev) })
+        }
+      }
+      return pieces
+    },
+
+    // one group after another; the panel shows the tokens only once they have landed
+    enqueue (group) {
+      const pieces = this.pieces(group)
+      if (!pieces.length) return
+      const counts = {}
+      for (const ev of group) {
+        if (!IMAGES[ev.token]) continue
+        const key = flightKey(ev.player, ev.token)
+        counts[key] = (counts[key] || 0) + (ev.count || 1)
+      }
+      for (const [key, count] of Object.entries(counts)) {
+        addInFlight(key, count)
+        this.pending[key] = (this.pending[key] || 0) + count
+      }
       const landed = () => {
-        if (!this.pending[key]) return // already let go (destroyed)
-        this.pending[key] -= count
-        if (!this.pending[key]) delete this.pending[key]
-        addInFlight(key, -count)
+        for (const [key, count] of Object.entries(counts)) {
+          if (!this.pending[key]) continue // already let go (destroyed)
+          this.pending[key] -= count
+          if (!this.pending[key]) delete this.pending[key]
+          addInFlight(key, -count)
+        }
       }
       // a failed flight is reported, and the next one still flies
-      this.queue = this.queue.then(() => this.flyToSupply(ev)).catch(e => console.error('Award flight failed', e)).then(landed)
+      this.queue = this.queue.then(() => this.flyGroup(pieces)).catch(e => console.error('Award flight failed', e)).then(landed)
     },
 
     // the token in the receiver's player panel (PlayerPanel data-token-anchor), else their panel
@@ -82,27 +122,33 @@ export default {
         document.querySelector(`[data-player-panel="${ev.player}"]`)
     },
 
-    // where the token rises from on the board (data-award-from, TokenLayer), as a transform of the
-    // box in the middle of the window; null: it grows out of nothing there
-    fromBoard (ev, size) {
-      const key = awardFromKey(ev)
-      const el = key && document.querySelector(`[data-award-from="${key}"]`)
+    // an element's place as a transform of the box (of `size`, centred on cx, cy); null: not shown
+    toward (el, size, cx, cy) {
       const rect = el ? el.getBoundingClientRect() : null
       if (!rect || !rect.width) return null
-      return `translate(${rect.left + rect.width / 2 - window.innerWidth / 2}px, ${rect.top + rect.height / 2 - window.innerHeight / 2}px) scale(${rect.width / size})`
+      return `translate(${rect.left + rect.width / 2 - cx}px, ${rect.top + rect.height / 2 - cy}px) scale(${Math.max(rect.width, rect.height) / size})`
     },
 
-    async flyToSupply (ev) {
-      if (this.destroyed || !IMAGES[ev.token]) return
+    // the pieces of one group: one fanfare, then they all fly at once, side by side in the middle
+    async flyGroup (pieces) {
+      if (this.destroyed) return
       if (this.$store.state.settings.beep) playVictory()
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
+      const n = pieces.length
+      const size = Math.round(Math.min(Math.min(window.innerWidth, window.innerHeight) * SIZE, window.innerWidth * 0.9 / (n * GAP)))
+      await Promise.all(pieces.map((piece, i) => this.flyPiece(piece, size, (i - (n - 1) / 2) * size * GAP)))
+    },
+
+    // up from the board (or from nothing) to the middle, shifted by dx, then into the supply
+    async flyPiece ({ ev, from }, size, dx) {
+      const cx = window.innerWidth / 2 + dx
+      const cy = window.innerHeight / 2
       const box = document.createElement('img')
       box.src = src(IMAGES[ev.token])
       Object.assign(box.style, {
         position: 'fixed',
-        left: `${(window.innerWidth - size) / 2}px`,
-        top: `${(window.innerHeight - size) / 2}px`,
+        left: `${cx - size / 2}px`,
+        top: `${cy - size / 2}px`,
         width: `${size}px`,
         height: `${size}px`,
         objectFit: 'contain',
@@ -117,22 +163,18 @@ export default {
       const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0))'
       try {
         // up from nothing (or from the board), with a little overshoot
-        const from = this.fromBoard(ev, size)
+        const start = from ? this.toward(document.querySelector(`[data-award-from="${from}"]`), size, cx, cy) : null
         await box.animate([
-          from ? { transform: from, filter: noGlow, opacity: 1 } : { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
+          start ? { transform: start, filter: noGlow, opacity: 1 } : { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
           { transform: 'scale(1)', filter: glow, opacity: 1 }
         ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
         await sleep(SHOWN_MS)
         if (this.destroyed) return
         // into the supply: wherever the panel is now (it may have scrolled meanwhile)
-        const el = this.target(ev)
-        const rect = el ? el.getBoundingClientRect() : null
-        const to = rect && rect.width
-          ? `translate(${rect.left + rect.width / 2 - window.innerWidth / 2}px, ${rect.top + rect.height / 2 - window.innerHeight / 2}px) scale(${Math.max(rect.width, rect.height) / size})`
-          : 'scale(0.05)'
+        const to = this.toward(this.target(ev), size, cx, cy)
         await box.animate([
           { transform: 'scale(1)', filter: glow, opacity: 1 },
-          { transform: to, filter: noGlow, opacity: rect && rect.width ? 1 : 0 }
+          { transform: to || 'scale(0.05)', filter: noGlow, opacity: to ? 1 : 0 }
         ], { duration: FLY_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
       } finally {
         box.remove()
