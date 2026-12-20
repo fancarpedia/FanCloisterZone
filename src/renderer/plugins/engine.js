@@ -5,7 +5,7 @@ import net from 'net'
 import debounce from 'lodash/debounce'
 import Vue from 'vue'
 
-class BaseEngine {
+export class BaseEngine {
   // Reject the currently pending request (if any) so an awaiting caller fails fast instead of
   // hanging when the underlying process/socket dies.
   _rejectPending (err) {
@@ -47,10 +47,7 @@ class BaseEngine {
   async disableBulkMode () {
     if (this.failed) throw this.failed
     this.bulkMode = false
-    return new Promise((resolve, reject) => {
-      this.onMessage = { resolve, reject }
-      this._write('%bulk off').catch(reject)
-    })
+    return this._request('%bulk off')
   }
 
   async write (cmd) {
@@ -69,13 +66,25 @@ class BaseEngine {
     if (this.bulkMode) {
       return this._write(JSON.stringify(message)).then(() => null)
     }
-    return new Promise((resolve, reject) => {
-      if (this.onMessage) {
-        console.error('unresolved onMessage')
+    return this._request(JSON.stringify(message))
+  }
+
+  // One request at a time: the engine answers each line with one line, and only one reply can be
+  // waited for (onMessage). A second request sent while the first was still being answered (an AI
+  // move takes seconds) took over onMessage: the first caller was never answered and the game
+  // stood still. Requests now wait for the one before them.
+  _request (line) {
+    const run = () => new Promise((resolve, reject) => {
+      if (this.failed) {
+        reject(this.failed)
+        return
       }
       this.onMessage = { resolve, reject }
-      this._write(JSON.stringify(message)).catch(reject)
+      this._write(line).catch(reject)
     })
+    const result = (this._requestQueue || Promise.resolve()).then(run, run)
+    this._requestQueue = result.catch(() => {})
+    return result
   }
 
   // Send a raw `%`-directive and await its single-line JSON response. Used for non-mutating
@@ -83,13 +92,7 @@ class BaseEngine {
   // tile, which the shared engine state can't expose). Does NOT change game state.
   query (cmd) {
     if (this.failed) return Promise.reject(this.failed)
-    return new Promise((resolve, reject) => {
-      if (this.onMessage) {
-        console.error('unresolved onMessage')
-      }
-      this.onMessage = { resolve, reject }
-      this._write(cmd).catch(reject)
-    })
+    return this._request(cmd)
   }
 }
 

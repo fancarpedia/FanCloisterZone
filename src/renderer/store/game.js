@@ -22,7 +22,7 @@ import { getDefaultRules } from '@/models/rules'
 import { getSelectedEdition, getSelectedStartingTiles } from '@/utils/gameSetupUtils'
 import { errorText } from '@/utils/error-text'
 import { aiLevelOf } from '@/utils/ai-support'
-import { startAiAnswerClock } from '@/utils/ai-delay'
+import { startAiAnswerClock, onlyAiPlayers } from '@/utils/ai-delay'
 import { awardSnapshot, newAwards } from '@/utils/award-holder'
 import { awardFlights, HOLD_MAX_MS } from '@/utils/award-flight'
 import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
@@ -1786,13 +1786,14 @@ export const actions = {
   // played the AI. The engine leaves the game state unchanged for an AI request; every random
   // draw is re-seeded by the next random-carrying message, so the AI's look-ahead does not make
   // this engine drift from the other players'.
-  async aiEngineRequest ({ state, dispatch }) {
+  async aiEngineRequest ({ state, commit, dispatch }) {
     const player = state.action?.player
     if (player === undefined || player === null) return
     if (state.resignation) return // a resigned game is over: no more moves
     const engine = this._vm.$engine.get()
-    // an AI answer takes at least a random 500-1500 ms, computing included (utils/ai-delay.js)
-    const answerTimePassed = startAiAnswerClock()
+    // an AI answer takes at least a random 500-1500 ms, computing included (utils/ai-delay.js);
+    // a game of AI players only has no human to follow it and plays at full speed
+    const answerTimePassed = onlyAiPlayers(state.players) ? startAiAnswerClock({ enabled: false }) : startAiAnswerClock()
     const gameId = state.id
     const { response } = await engine.writeMessage({
       id: randomId(),
@@ -1805,7 +1806,14 @@ export const actions = {
       level: aiLevelOf(state.players[player])
     })
     if (response?.type !== 'AI_MESSAGE') {
+      // the engine could not find the AI a move: say so, rather than the game just standing still
       console.warn('AI request without a move', response)
+      if (response?.type === 'ERROR' && state.id === gameId) {
+        commit('errorMessage', {
+          title: appRoot().$t('errors.invalid-action-title'),
+          content: errorText(response.payload, appRoot())
+        }, { root: true })
+      }
       return
     }
     const { type, payload } = response.payload

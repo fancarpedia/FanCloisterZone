@@ -32,9 +32,10 @@ describe('what the AI plays', () => {
     expect(isAiExpansion(Expansion.BASIC)).toBe(true)
   })
 
-  it('a fan expansion only when it says so', () => {
+  it('a fan expansion by its elements, like every other (its own word on the AI is not read)', () => {
     expect(isAiExpansion({ name: 'FAN_X', fan: true, ai: true })).toBe(true)
-    expect(isAiExpansion({ name: 'FAN_Y', fan: true, ai: false })).toBe(false)
+    expect(isAiExpansion({ name: 'FAN_Y', fan: true, ai: false })).toBe(true)
+    expect(isAiExpansion({ name: 'FAN_Z', fan: true, enforces: ['keep-building'] })).toBe(false)
   })
 
   it('elements: the basic figures yes, the ones the AI mode hid no', () => {

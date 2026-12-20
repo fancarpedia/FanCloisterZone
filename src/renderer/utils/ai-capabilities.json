@@ -1,5 +1,5 @@
 {
-  "engine": "7.4.0-alpha.15",
+  "engine": "7.4.0-alpha.17",
   "levels": [
     "easy",
     "medium",
@@ -162,12 +162,13 @@
       ],
       "rules": [],
       "levels": [
-        1
+        1,
+        2
       ],
       "players": {
         "easy": 1,
-        "medium": 1,
-        "hard": 1
+        "medium": 2,
+        "hard": 2
       }
     },
     {
@@ -287,12 +288,13 @@
       ],
       "rules": [],
       "levels": [
-        1
+        1,
+        2
       ],
       "players": {
         "easy": 1,
-        "medium": 1,
-        "hard": 1
+        "medium": 2,
+        "hard": 2
       }
     },
     {
@@ -391,12 +393,13 @@
       ],
       "rules": [],
       "levels": [
-        1
+        1,
+        2
       ],
       "players": {
         "easy": 1,
-        "medium": 1,
-        "hard": 1
+        "medium": 2,
+        "hard": 2
       }
     },
     {
@@ -447,12 +450,13 @@
       ],
       "rules": [],
       "levels": [
-        1
+        1,
+        2
       ],
       "players": {
         "easy": 1,
-        "medium": 1,
-        "hard": 1
+        "medium": 2,
+        "hard": 2
       }
     },
     {
@@ -521,12 +525,13 @@
         "king-and-robber-scoring"
       ],
       "levels": [
-        1
+        1,
+        2
       ],
       "players": {
         "easy": 1,
-        "medium": 1,
-        "hard": 1
+        "medium": 2,
+        "hard": 2
       }
     },
     {
@@ -540,12 +545,13 @@
         "king-and-robber-scoring"
       ],
       "levels": [
-        1
+        1,
+        2
       ],
       "players": {
         "easy": 1,
-        "medium": 1,
-        "hard": 1
+        "medium": 2,
+        "hard": 2
       }
     },
     {
@@ -650,12 +656,13 @@
         "hill-tiebreaker"
       ],
       "levels": [
-        1
+        1,
+        2
       ],
       "players": {
         "easy": 1,
-        "medium": 1,
-        "hard": 1
+        "medium": 2,
+        "hard": 2
       }
     },
     {
@@ -669,12 +676,13 @@
         "vineyards-for-garden"
       ],
       "levels": [
-        1
+        1,
+        2
       ],
       "players": {
         "easy": 1,
-        "medium": 1,
-        "hard": 1
+        "medium": 2,
+        "hard": 2
       }
     },
     {
@@ -863,12 +871,13 @@
       ],
       "rules": [],
       "levels": [
-        1
+        1,
+        2
       ],
       "players": {
         "easy": 1,
-        "medium": 1,
-        "hard": 1
+        "medium": 2,
+        "hard": 2
       }
     },
     {
@@ -1131,12 +1140,13 @@
       ],
       "rules": [],
       "levels": [
-        1
+        1,
+        2
       ],
       "players": {
         "easy": 1,
-        "medium": 1,
-        "hard": 1
+        "medium": 2,
+        "hard": 2
       }
     },
     {
@@ -1254,12 +1264,13 @@
         "keep-monasteries"
       ],
       "levels": [
-        1
+        1,
+        2
       ],
       "players": {
         "easy": 1,
-        "medium": 1,
-        "hard": 1
+        "medium": 2,
+        "hard": 2
       }
     },
     {

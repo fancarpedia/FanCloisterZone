@@ -6,7 +6,9 @@
 // engine needed to compute the move counts towards it: a move computed faster waits for the
 // rest, a move that took longer is played at once.
 //
-// Only in the app: under the test runner there is no minimum (the specs do not wait).
+// Only in the app: under the test runner there is no minimum (the specs do not wait). Nor in a
+// game of AI players only (a local game, watched): nobody needs to follow its moves, it plays
+// at full speed.
 
 export const AI_MIN_DELAY_MS = [500, 1500]
 
@@ -18,6 +20,9 @@ export const aiMinDelay = (random = Math.random) => {
 
 /** How long is still to wait when the answer took `elapsed` ms and must take `minimum` ms. */
 export const aiDelayLeft = (elapsed, minimum) => Math.max(0, Math.round(minimum - elapsed))
+
+/** Whether every player of the game is an AI (no human seat): such a game has no minimum. */
+export const onlyAiPlayers = players => Array.isArray(players) && players.length > 0 && players.every(p => p && p.ai)
 
 const inTests = () => {
   try {

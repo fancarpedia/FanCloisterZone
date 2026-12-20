@@ -44,8 +44,8 @@ describe('the levels of the AiCapabilities', () => {
     }
   })
 
-  it('of an element: the tower has a second level for medium and hard, gold one level for all', () => {
+  it('of an element: the tower has a second level for medium and hard, the ferry one level for all', () => {
     expect(aiCapabilitiesOf('tower')).toEqual([{ id: 'tower', levels: [1, 2], players: { easy: 1, medium: 2, hard: 2 } }])
-    expect(aiCapabilitiesOf('gold')).toEqual([{ id: 'gold', levels: [1], players: { easy: 1, medium: 1, hard: 1 } }])
+    expect(aiCapabilitiesOf('ferry')).toEqual([{ id: 'ferry', levels: [1], players: { easy: 1, medium: 1, hard: 1 } }])
   })
 })

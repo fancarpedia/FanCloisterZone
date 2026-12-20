@@ -3,7 +3,6 @@ import path from 'path'
 
 import Vue from 'vue'
 import sortBy from 'lodash/sortBy'
-import isNil from 'lodash/isNil'
 import { ipcRenderer } from 'electron'
 
 import { Expansion, Release } from '@/models/expansions'
@@ -11,7 +10,6 @@ import { GameElement } from '@/models/elements'
 import { EventsBase } from '@/utils/events'
 import { registerKingdomPalaces } from '@/utils/kingdom-palace'
 import { SLOT_COLORS } from '@/utils/player-colors'
-import { meetsAiVersion } from '@/utils/ai-support'
 
 const SIDES = ['N', 'E', 'S', 'W']
 const EDGE_CODE = {
@@ -593,8 +591,6 @@ export class Tiles extends EventsBase {
         sets[id] = set
       })
 
-      const appVersion = await ipcRenderer.invoke('get-app-version')
-
       doc.querySelectorAll('expansion').forEach(el => {
         const name = el.getAttribute('id')
 
@@ -609,7 +605,6 @@ export class Tiles extends EventsBase {
         const enforces = Array.from(el.querySelectorAll('enforces[element]')).map(ref => ref.getAttribute('element'))
         const implies = Array.from(el.querySelectorAll('implies[element]')).map(ref => ref.getAttribute('element'))
         const allowedElements = Array.from(el.querySelectorAll('impliesAllowed[element]')).map(ref => ref.getAttribute('element'))
-        const minimumVersionForAI = el.querySelector('minimumVersionForAI') || null
         // <maxSets>1</maxSets> / <minSets>: how many copies of the tile set a game may hold — the
         // NUMBER in the element (passing the element itself made Math.min() in ReleaseButtons NaN)
         const setsLimit = tag => {
@@ -618,9 +613,9 @@ export class Tiles extends EventsBase {
         }
         const maxSets = setsLimit('maxSets')
         const minSets = setsLimit('minSets')
-        // AI players: the add-on's minimumVersionForAI (if any) is met — its elements decide the rest
-        // (utils/ai-support.js aiExpansionLevel)
-        const ai = meetsAiVersion(isNil(minimumVersionForAI) ? null : minimumVersionForAI.textContent.trim(), appVersion)
+        // AI players: the add-on's elements decide (utils/ai-support.js aiExpansionLevel); the
+        // <minimumVersionForAI> of older add-on files is ignored
+        const ai = true
 
         const svgIcon = el.querySelector('icon svg')
 

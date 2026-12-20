@@ -12,8 +12,6 @@
 // Used by the setup screen (the AI badges and the "AI not available" notice) and by the slot page
 // (the "AI player" button shows only for a supported setup).
 
-import semver from 'semver'
-
 import manifest from './ai-capabilities.json'
 import { Expansion } from '@/models/expansions'
 import { GameElement, elementLocaleId, isConfigValueEnabled } from '@/models/elements'
@@ -88,21 +86,10 @@ export const isAiRule = rule => {
 export const isSwitchable = id => GameElement.all().some(e => e.id === id)
 
 /**
- * A fan add-on's `<minimumVersionForAI>`: met by this app version? No tag → nothing to meet (the
- * elements decide). The tilemaker writes 9999.0.0 there for a tile feature the AI cannot handle.
- */
-export const meetsAiVersion = (minimumVersionForAI, appVersion) => {
-  if (minimumVersionForAI === null || minimumVersionForAI === undefined || minimumVersionForAI === '') return true
-  const min = semver.coerce(minimumVersionForAI)
-  const app = semver.coerce(appVersion)
-  return !!min && !!app && semver.gte(app, min)
-}
-
-/**
  * How far the AI plays this expansion (an Expansion, or its name) — the four stages:
  *   'ai'       every element it enforces, implies or allows is one the AI plays
  *   'none'     an element the AI does not play is ENFORCED (or implied but cannot be switched
- *              off), or a fan add-on's minimumVersionForAI is not met — never with AI players
+ *              off) — never with AI players
  *   'implied'  an element the AI does not play is IMPLIED (on by default): AI players only once
  *              it is switched off — the mechanic is then simply not part of the game (Tower)
  *   'allowed'  an element the AI does not play is only ALLOWED (off by default): AI players
@@ -112,9 +99,9 @@ export const meetsAiVersion = (minimumVersionForAI, appVersion) => {
 export const aiExpansionLevel = exp => {
   const e = typeof exp === 'string' ? Expansion[exp] : exp
   if (!e) return { level: 'none', elements: [] }
-  // a fan add-on: `ai` = its minimumVersionForAI is met (plugins/tiles.js); its allowed elements
-  // are kept apart (`allowedElements`) so they are not switched on by default
-  if (e.fan && !e.ai) return { level: 'none', elements: [] }
+  // a fan add-on is judged by its elements like every expansion: its `<minimumVersionForAI>` is
+  // NOT read any more (what the AI plays is said by the engine's AiCapabilities). Its allowed
+  // elements are kept apart (`allowedElements`) so they are not switched on by default
   const notAi = list => (list || []).filter(id => !isAiElement(id))
   const implied = notAi(e.implies)
   if (notAi(e.enforces).length || implied.some(id => !isSwitchable(id))) return { level: 'none', elements: [] }
