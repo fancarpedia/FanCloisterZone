@@ -119,7 +119,8 @@ export default {
       // (a City of Carcassonne deployment draws the meeples of the scores that allowed it)
       // (a co-op loss shows the tile placed in the turn that lost it)
       // (a refused La Porxada swap shows the follower removed for it)
-      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, DragonBlockedEvent, MeepleReturnedEvent, TileAuctionedEvent, MeepleDeployedEvent, CoopGameLostEvent, LaPorxadaRefusedEvent].includes(this.component)
+      // (a meteorite impact / what it removed show the whole impact: its squares and what it removed)
+      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, DragonBlockedEvent, MeepleReturnedEvent, TileAuctionedEvent, MeepleDeployedEvent, CoopGameLostEvent, LaPorxadaRefusedEvent, DiceSixRollEvent, FlierDiceRollEvent, TokenRemovedEvent].includes(this.component)
         ? { siblings: this.siblings }
         : {}
     }

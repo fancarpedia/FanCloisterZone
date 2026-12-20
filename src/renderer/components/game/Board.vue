@@ -65,6 +65,10 @@
         v-if="layers.NeutralFigureGhostLayer"
         v-bind="layers.NeutralFigureGhostLayer"
       />
+      <MeteoriteBlastLayer
+        v-if="layers.MeteoriteBlastLayer"
+        v-bind="layers.MeteoriteBlastLayer"
+      />
       <!-- the majority crowns of the event's winner meeples: always on top (docs/HIGHLIGHTING.md) -->
       <EventMeeplesLayer
         v-if="layers.EventMeeplesLayer"
@@ -132,6 +136,7 @@ import FeatureSelectLayer from '@/components/game/layers/FeatureSelectLayer'
 import DragonPathLayer from '@/components/game/layers/DragonPathLayer'
 import EventMeeplesLayer from '@/components/game/layers/EventMeeplesLayer'
 import NeutralFigureGhostLayer from '@/components/game/layers/NeutralFigureGhostLayer'
+import MeteoriteBlastLayer from '@/components/game/layers/MeteoriteBlastLayer'
 import MeepleLayer from '@/components/game/layers/MeepleLayer'
 import RoyalPrivilegeRangeLayer from '@/components/game/layers/RoyalPrivilegeRangeLayer'
 import ScoreLayer from '@/components/game/layers/ScoreLayer'
@@ -174,6 +179,7 @@ export default {
     DragonPathLayer,
     EventMeeplesLayer,
     NeutralFigureGhostLayer,
+    MeteoriteBlastLayer,
     MeepleLayer,
     RoyalPrivilegeRangeLayer,
     ScoreLayer,
@@ -321,6 +327,7 @@ export default {
     document.addEventListener('mouseleave', this.stopDragging)
     bus.on('request-zoom', this.onRequestZoom)
     bus.on('request-rotate', this.onRequestRotate)
+    bus.on('request-center', this.onRequestCenter)
 
     // Size the re-centring compares against. Not reactive - nothing renders from it.
     const svgRect = this.$refs.svg ? this.$refs.svg.getBoundingClientRect() : null
@@ -367,6 +374,7 @@ export default {
     document.removeEventListener('mouseleave', this.stopDragging)
     bus.off('request-zoom', this.onRequestZoom)
     bus.off('request-rotate', this.onRequestRotate)
+    bus.off('request-center', this.onRequestCenter)
   },
 
   methods: {
@@ -518,6 +526,23 @@ export default {
       this.adjustAfterMove()
 
       this._viewSize = { width, height }
+    },
+
+    // slide a tile into the middle of the view, at the player's zoom (a meteorite's crater, played
+    // live: utils/meteorite-live)
+    onRequestCenter (position) {
+      if (!position || !this.$refs.svg) return
+      const zoom = this.$store.state.board.zoom
+      this.animatePan({
+        ...offsetsCentering({
+          center: { x: position[0] + 0.5, y: position[1] + 0.5 },
+          target: this.visibleCenter(),
+          zoom,
+          rotate: this.rotate,
+          baseSize: BASE_SIZE
+        }),
+        zoom
+      })
     },
 
     onRequestZoom (change) {

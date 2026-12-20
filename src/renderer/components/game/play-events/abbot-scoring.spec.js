@@ -16,9 +16,9 @@ const en = JSON.parse(read('../../../locales/en.json'))
 const start = src.indexOf('    onMouseEnter () {')
 const body = src.slice(src.indexOf('{', start) + 1, src.indexOf('\n    },', start))
 // eslint-disable-next-line no-new-func
-const run = new Function('withCause', 'isEatenByDragon', 'dragonMoveOf', 'showDragonMove', 'BARN_SOURCES', body)
+const run = new Function('withCause', 'isEatenByDragon', 'dragonMoveOf', 'showDragonMove', 'BARN_SOURCES', 'meteoriteImpactOf', 'showMeteoriteImpact', body)
 const onMouseEnter = function () {
-  return run.call(this, e => e, () => false, () => null, () => {}, ['BARN_PLACEMENT', 'BARN_FIELD_JOIN'])
+  return run.call(this, e => e, () => false, () => null, () => {}, ['BARN_PLACEMENT', 'BARN_FIELD_JOIN'], () => null, () => {})
 }
 
 const hover = ev => {

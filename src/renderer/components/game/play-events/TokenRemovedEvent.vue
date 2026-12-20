@@ -16,6 +16,7 @@
 import { mapGetters } from 'vuex'
 
 import TokenImage from '@/components/game/TokenImage'
+import { hideMeteoriteImpact, meteoriteImpactOf, showMeteoriteImpact } from '@/utils/meteorite-history'
 import { causeTitle, withCause } from '@/utils/placement-cause'
 
 export default {
@@ -24,7 +25,9 @@ export default {
   },
 
   props: {
-    ev: { type: Object, required: true }
+    ev: { type: Object, required: true },
+    // all events of the same turn: the meteorite impact that removed it
+    siblings: { type: Array, default: () => [] }
   },
 
   computed: {
@@ -47,6 +50,12 @@ export default {
       } else {
         this.$store.commit('board/returnedTokenPanel', this.ev)
       }
+      // removed by a meteorite: the whole impact — its squares and everything it removed
+      const impact = meteoriteImpactOf(this.ev, this.siblings)
+      if (impact) {
+        showMeteoriteImpact(this.$store, impact, this.siblings)
+        return
+      }
       const emphasis = withCause({
         type: 'tile',
         position: this.ev.from
@@ -60,7 +69,7 @@ export default {
     },
 
     onMouseLeave () {
-      this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
+      hideMeteoriteImpact(this.$store)
       this.$store.commit('board/returnedTokenPanel', null)
       this.$store.commit('board/placementPanel', null)
     }

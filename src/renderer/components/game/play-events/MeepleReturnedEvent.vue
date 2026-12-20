@@ -23,6 +23,7 @@ import { mapGetters } from 'vuex'
 import Meeple from '@/components/game/Meeple'
 import { causeTitle, withCause } from '@/utils/placement-cause'
 import { dragonMoveOf, hideDragonMove, isEatenByDragon, showDragonMove } from '@/utils/dragon-history'
+import { hideMeteoriteImpact, meteoriteImpactOf, showMeteoriteImpact } from '@/utils/meteorite-history'
 import { towerReachEmphasis } from '@/utils/tower-reach'
 
 // meeple return sources that are a figure printed on the placed tile
@@ -121,6 +122,12 @@ export default {
       // ate on the way (this one included), drawn back with a red cross
       // removed by a barn: the field, the cities it counted and the barn
       if (BARN_SOURCES.includes(this.ev.source) && this.showBarnRemoval()) return
+      // removed by a meteorite: the whole impact — its squares and everything it removed
+      const impact = meteoriteImpactOf(this.ev, this.siblings)
+      if (impact) {
+        showMeteoriteImpact(this.$store, impact, this.siblings)
+        return
+      }
       const dragonMove = isEatenByDragon(this.ev) ? dragonMoveOf(this.ev, this.siblings) : null
       if (dragonMove) {
         showDragonMove(this.$store, dragonMove, this.siblings, withCause({ type: 'meeple', ...this.ev.from }, this.ev.cause))
@@ -215,6 +222,7 @@ export default {
 
     onMouseLeave () {
       hideDragonMove(this.$store)
+      hideMeteoriteImpact(this.$store)
       this.$store.commit('board/returnedMeeplePanel', null)
       this.$store.commit('board/placementPanel', null)
     }

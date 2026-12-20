@@ -353,6 +353,7 @@
       <g
         v-for="(g, idx) in emphasis.golds"
         :key="'gold-' + idx"
+        :class="{ ghost: g.ghost }"
         :transform="transformPosition(g.position) + ' ' + upright(750, 92.5)"
       >
         <rect x="500" width="500" height="185" fill="black" fill-opacity="0.4" />
@@ -842,6 +843,10 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+// gold no longer there (removed by a meteorite): drawn back faded, as a ghost
+.event-golds .ghost
+  opacity: 0.5
+
 // drawn back only to be seen — the board under it stays clickable
 .event-tokens
   pointer-events: none

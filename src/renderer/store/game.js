@@ -25,6 +25,7 @@ import { aiLevelOf } from '@/utils/ai-support'
 import { startAiAnswerClock, onlyAiPlayers } from '@/utils/ai-delay'
 import { awardSnapshot, newAwards } from '@/utils/award-holder'
 import { awardFlights, HOLD_MAX_MS } from '@/utils/award-flight'
+import { newMeteoriteImpacts, playMeteoriteImpacts } from '@/utils/meteorite-live'
 import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
 import { appRoot } from '@/utils/app-root'
 
@@ -1742,12 +1743,23 @@ export const actions = {
       // Royal Privilege tokens dealt to the scoring board again in this move fly there from the tile
       // pack counter (utils/royal-privileges-flight) — the same hold, when the board is on screen
       const redeals = allowAutoCommit && awardFlights.fly && canFlyRedeal() ? newRedeals(state.history, response.history) : []
-      if (awards.length || redeals.length) {
+      // a meteorite impact played now: the board slides to the crater, and what it removes is blown
+      // away with an explosion (utils/meteorite-live) — the same hold, while the game page is shown
+      const impacts = allowAutoCommit && awardFlights.fly ? newMeteoriteImpacts(state.history, response.history) : []
+      if (awards.length || redeals.length || impacts.length) {
         // started before the new state shows: the dealt tokens are held back from their piles at once
         const redealt = redeals.length ? flyRedeals(redeals, { sound: !!rootState.settings.beep }) : null
         commit('update', { ...response, action: null, turnPlayer: state.turnPlayer })
         const held = state.history
-        const flights = Promise.all([awards.length ? awardFlights.fly(awards) : null, redealt])
+        const blasts = impacts.length
+          ? playMeteoriteImpacts(impacts, {
+            show: (layer, props) => dispatch('board/showLayer', { layer, props }, { root: true }),
+            hide: layer => dispatch('board/hideLayer', { layer }, { root: true }),
+            history: state.history,
+            tileOn: getters.tileOn
+          }, { sound: !!rootState.settings.beep })
+          : null
+        const flights = Promise.all([awards.length ? awardFlights.fly(awards) : null, redealt, blasts])
         await Promise.race([flights, new Promise(resolve => setTimeout(resolve, HOLD_MAX_MS))])
         if (redealt) landAll()
         // a newer state applied meanwhile (another player's move) is not taken back

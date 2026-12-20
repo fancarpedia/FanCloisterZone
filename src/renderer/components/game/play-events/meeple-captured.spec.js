@@ -14,9 +14,9 @@ const start = src.indexOf('    onMouseEnter () {')
 const body = src.slice(src.indexOf('{', start) + 1, src.indexOf('\n    },', start))
 // its imports, passed in (the dragon's helpers: never eaten by the dragon here)
 // eslint-disable-next-line no-new-func
-const run = new Function('withCause', 'isEatenByDragon', 'dragonMoveOf', 'showDragonMove', 'BARN_SOURCES', 'towerReachEmphasis', body)
+const run = new Function('withCause', 'isEatenByDragon', 'dragonMoveOf', 'showDragonMove', 'BARN_SOURCES', 'towerReachEmphasis', 'meteoriteImpactOf', 'showMeteoriteImpact', body)
 // not removed by a barn here: showBarnRemoval is never asked
-const onMouseEnter = function () { return run.call(this, e => e, () => false, () => null, () => {}, ['BARN_PLACEMENT', 'BARN_FIELD_JOIN'], towerReachEmphasis) }
+const onMouseEnter = function () { return run.call(this, e => e, () => false, () => null, () => {}, ['BARN_PLACEMENT', 'BARN_FIELD_JOIN'], towerReachEmphasis, () => null, () => {}) }
 
 describe('a follower captured by a tower, in the history', () => {
   it('is drawn behind prison bars, not crossed out', () => {

@@ -24,6 +24,7 @@
 
 <script>
 import TokenImage from '@/components/game/TokenImage'
+import { hideMeteoriteImpact, isMeteoriteImpact, showMeteoriteImpact } from '@/utils/meteorite-history'
 
 export default {
   components: {
@@ -31,7 +32,9 @@ export default {
   },
 
   props: {
-    ev: { type: Object, required: true }
+    ev: { type: Object, required: true },
+    // all events of the same turn: what a meteorite impact removed
+    siblings: { type: Array, default: () => [] }
   },
 
   computed: {
@@ -45,6 +48,12 @@ export default {
   methods: {
     onMouseEnter () {
       this.$store.commit('board/diceRollPanel', { type: 'dicesix', value: this.ev.value, action: this.ev.action })
+      // a meteorite impact: as a tower's reach — its squares outlined, the tiles in them then lit,
+      // and the meeples, neutral figures and gold it removed drawn back as ghosts
+      if (isMeteoriteImpact(this.ev)) {
+        showMeteoriteImpact(this.$store, this.ev, this.siblings)
+        return
+      }
       this.$store.dispatch('board/showLayer', {
         layer: 'EmphasizeLayer',
         props: {
@@ -58,7 +67,8 @@ export default {
 
     onMouseLeave () {
       this.$store.commit('board/diceRollPanel', null)
-      this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
+      if (isMeteoriteImpact(this.ev)) hideMeteoriteImpact(this.$store)
+      else this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
     }
   }
 }
