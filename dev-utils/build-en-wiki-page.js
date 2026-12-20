@@ -1,7 +1,8 @@
 // Full replacement of the English wiki page User:Bumsakalaka/JCloisterZoneLocale, built from
 // src/renderer/locales/en.json:
 //
-//   yarn run build-en-wiki-page                      # live page, @version = live + 1 (last number)
+//   yarn run build-en-wiki-page                      # live page, @version = live + 1 (last number),
+//                                                    # kept as live when nothing was added / changed / removed
 //   yarn run build-en-wiki-page --version 0.16.0     # a chosen @version
 //   yarn run build-en-wiki-page --page <saved.txt>   # from a saved page (?action=raw) instead
 //   yarn run build-en-wiki-page --out <file>         # default dev-utils/locale-pages/en.page.wiki
@@ -57,13 +58,12 @@ const main = async () => {
   const outPath = arg('out') || path.join(ROOT, 'dev-utils/locale-pages/en.page.wiki')
   const page = pagePath ? fs.readFileSync(pagePath, 'utf8') : await download(PAGE_URL)
   const live = /"@version":\s*"(?:<translate>)?(?:<!--T:\d+-->)?\s*([^"<]+?)\s*(?:<\/translate>)?"/.exec(page)
-  const newVersion = arg('version') || bump(live ? live[1] : '0.0.0')
+  // the page is built with this stand-in for @version, which is only decided once the added /
+  // changed / removed strings are known
+  const VERSION = '@@VERSION@@'
 
-  // en.json carries the same @version (only that line is touched)
   const enText = fs.readFileSync(EN_PATH, 'utf8')
-  const enUpdated = enText.replace(/^(\s*"@version":\s*")[^"]*(")/m, `$1${newVersion}$2`)
-  if (enUpdated !== enText) fs.writeFileSync(EN_PATH, enUpdated)
-  const en = JSON.parse(enUpdated)
+  const en = JSON.parse(enText)
 
   const nl = page.includes('\r\n') ? '\r\n' : '\n'
   const lines = page.split(/\r?\n/)
@@ -125,7 +125,7 @@ const main = async () => {
         out.push(`"${k}": ${JSON.stringify(v)}${comma}`)
         return
       }
-      if (path === '@version') v = newVersion
+      if (path === '@version') v = VERSION
       const p = onPage.get(path)
       if (path === '@jcz-version' || (p && !p.translated)) { // kept out of translation on the page
         out.push(`${ind}"${k}": ${JSON.stringify(v)}${comma}`)
@@ -143,7 +143,8 @@ const main = async () => {
   walk(en, '', 1)
   out.push('}')
 
-  // the English the page had, to report the changed values
+  // the English the page had, to report the changed values (translated, and the plain ones such
+  // as @jcz-version)
   const pageText = new Map()
   {
     const st = []
@@ -151,7 +152,8 @@ const main = async () => {
       const open = /^\s*"([^"]+)":\s*\{\s*$/.exec(line)
       if (open) { st.push(open[1]); continue }
       if (/^\s*\},?\s*$/.test(line)) { st.pop(); continue }
-      const kv = /^\s*"([^"]+)":\s*"<translate>(?:<!--T:\d+--> ?)?(.*)<\/translate>",?\s*$/.exec(line)
+      const kv = /^\s*"([^"]+)":\s*"<translate>(?:<!--T:\d+--> ?)?(.*)<\/translate>",?\s*$/.exec(line) ||
+        /^\s*"([^"]+)":\s*"(.*)",?\s*$/.exec(line)
       if (kv) pageText.set([...st, kv[1]].join('.'), JSON.parse('"' + kv[2] + '"'))
     }
   }
@@ -161,8 +163,17 @@ const main = async () => {
     if (pageText.has(path) && pageText.get(path) !== v) changed.push(path)
   }
   const removed = [...onPage.keys()].filter(k => !used.has(k))
+
+  // a new @version only when a string was added, changed or removed (or --version asks for one)
+  const unchanged = !added.length && !changed.length && !removed.length
+  const newVersion = arg('version') || (unchanged && live ? live[1] : bump(live ? live[1] : '0.0.0'))
+  // en.json carries the same @version (only that line is touched)
+  const enUpdated = enText.replace(/^(\s*"@version":\s*")[^"]*(")/m, `$1${newVersion}$2`)
+  if (enUpdated !== enText) fs.writeFileSync(EN_PATH, enUpdated)
+
   // no newline after the last line, as the wiki stores it
-  fs.writeFileSync(outPath, out.join(nl))
+  fs.writeFileSync(outPath, out.join(nl).replace(VERSION, newVersion))
+  if (unchanged && !arg('version')) console.log('nothing added / changed / removed: @version stays')
   console.log(`@version ${live ? live[1] : '?'} -> ${newVersion} (en.json too)`)
   console.log(`written: ${path.resolve(outPath)}`)
   console.log(JSON.stringify({ added, changed, removed }, null, 1))
