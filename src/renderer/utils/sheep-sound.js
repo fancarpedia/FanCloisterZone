@@ -1,4 +1,5 @@
-// Hills & Sheep, dragon and Mini Meeple sounds: recordings from Pixabay (Pixabay Content License, see LICENSE-SOUNDS.md).
+// Recorded sounds (Hills & Sheep, dragon, Mini Meeple, castle), all mp3: see LICENSE-SOUNDS.md for
+// their sources and licenses.
 
 // the sheep's bleat: a recording (assets/audio/universfield-sheep-bleat-122256.mp3)
 const BLEAT = require('~/assets/audio/universfield-sheep-bleat-122256.mp3')
@@ -18,6 +19,15 @@ function play (url) {
   } catch (e) {
     // no audio here: silent
   }
+}
+
+// the brass fanfare: a recording (assets/audio/mixkit-grand-brass-fanfare-631.mp3)
+const BRASS_FANFARE = require('~/assets/audio/mixkit-grand-brass-fanfare-631.mp3')
+const BRASS_FANFARE_URL = BRASS_FANFARE?.default ? BRASS_FANFARE.default : BRASS_FANFARE
+
+/** The brass fanfare: a castle was established. */
+export function playBrassFanfare () {
+  play(BRASS_FANFARE_URL)
 }
 
 // the wolf's howl: a recording (assets/audio/dragon-studio-howling-in-the-distance-515982.mp3)
