@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.40",
+  "@version": "0.15.41",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -763,8 +763,7 @@
       "not-supported": "The AI does not play",
       "supported": "The AI can play this",
       "supported-not-with": "The AI can play this — not with: {elements}",
-      "supported-only-without": "The AI can play this only without: {elements}",
-      "level-combo": "Combo AI"
+      "supported-only-without": "The AI can play this only without: {elements}"
     },
     "altered-gameplay": "Altered Gameplay",
     "altered-scoring": "Altered Scoring",
@@ -1245,7 +1244,8 @@
     "toggle-scoring-board": "Scoring Board",
     "undo": "Undo",
     "zoom-in": "Zoom In",
-    "zoom-out": "Zoom Out"
+    "zoom-out": "Zoom Out",
+    "mute-sound": "Mute Sound"
   },
   "open-windows": {
     "close": "Close window",
