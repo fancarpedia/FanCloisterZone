@@ -18,6 +18,7 @@ import { getAppVersion, isWeb } from '@/utils/version'
 import { assetFileUrl } from '@/utils/asset-url'
 import { EventsBase } from '@/utils/events'
 import { appRoot } from '@/utils/app-root'
+import { fetchCatalogueAddons, isValidAddonKey, versionRefusal } from '@/utils/addon-catalogue'
 
 // `fetch` here is the renderer's own (Chromium's). It downloads from hosts that send no CORS header
 // (GitHub release assets): that works because the app's windows have `webSecurity: false`
@@ -73,34 +74,32 @@ class Addons extends EventsBase {
     if (isWeb()) return []
     if (this.downloadableInitialized === 0) {
       try {
-        const url = 'https://github.com/fancarpedia/FanCloisterZone/releases/download/v6.0.0-all/addons.json'
-        // no-store: the catalogue as it is now, not a copy from Chromium's HTTP cache
-        const res = await fetch(url, { cache: 'no-store' })
-        if (res.status === 200) {
-          const addons = await res.json()
-          const appVersion = await ipcRenderer.invoke('get-app-version')
-          const isDev = /-alpha|-beta|-rc/i.test(appVersion)
-          const appVer = semver.coerce(appVersion)
+        // only complete entries (a plain key, https, a checksum), and - once a public key is built
+        // in - only from a signed catalogue (utils/addon-catalogue)
+        const addons = await fetchCatalogueAddons()
+        const appVersion = await ipcRenderer.invoke('get-app-version')
+        const isDev = /-alpha|-beta|-rc/i.test(appVersion)
+        const appVer = semver.coerce(appVersion)
 
-          this.downloadable = addons.addons
-            .map(addon => {
-              const compatibleVersions = addon.versions.filter(v => {
-                const fromVersion = isDev ? (v.devFromVersion ?? (v.fromVersion ?? null)) : (v.fromVersion ?? null)
-                const fromOk = fromVersion ? semver.gte(appVer, semver.coerce(fromVersion)) : true
-                const toVersion = isDev ? (v.devToVersion ?? (v.toVersion ?? null)) : (v.toVersion ?? null)
-                const toOk = toVersion ? semver.lt(appVer, semver.coerce(toVersion)) : true // exclusive upper bound
-                return fromOk && toOk
-              })
-              if (compatibleVersions.length > 0) {
-                return { ...addon, versions: compatibleVersions }
-              }
-              return null
+        this.downloadable = addons
+          .map(addon => {
+            const compatibleVersions = addon.versions.filter(v => {
+              const fromVersion = isDev ? (v.devFromVersion ?? (v.fromVersion ?? null)) : (v.fromVersion ?? null)
+              const fromOk = fromVersion ? semver.gte(appVer, semver.coerce(fromVersion)) : true
+              const toVersion = isDev ? (v.devToVersion ?? (v.toVersion ?? null)) : (v.toVersion ?? null)
+              const toOk = toVersion ? semver.lt(appVer, semver.coerce(toVersion)) : true // exclusive upper bound
+              return fromOk && toOk
             })
-            .filter(a => a !== null)
-        }
+            if (compatibleVersions.length > 0) {
+              return { ...addon, versions: compatibleVersions }
+            }
+            return null
+          })
+          .filter(a => a !== null)
         this.downloadableInitialized = 1
       } catch (err) {
-        // No internet?
+        // No internet? Or a catalogue that is refused: say why, and offer nothing from it
+        console.warn(err && err.message ? err.message : err)
       }
     }
     return this.downloadable
@@ -196,6 +195,12 @@ class Addons extends EventsBase {
     if (!versionDefinition) {
       throw new Error(appRoot().$t('settings.add-ons.missing-available-version'))
     }
+    // the key becomes a folder and a file name, and nothing is installed without a checksum to
+    // compare the download with (the catalogue's entries are checked when it is read; this holds
+    // whatever the list came from)
+    if (!isValidAddonKey(addonKey) || versionRefusal(versionDefinition)) {
+      throw new Error(appRoot().$t('settings.add-ons.download-definition-not-found'))
+    }
 
     // a name of its own per download: two downloads of one add-on (another window, a manual install
     // during the automatic one) must never write into — or delete — the same temp file
@@ -284,13 +289,11 @@ class Addons extends EventsBase {
 
     await downloadPromise
 
-    // --- SHA-256 verification ---
-    if (versionDefinition.sha256) {
-      const checksum = sha256File(downloadedPath)
-      if (checksum !== versionDefinition.sha256) {
-        await fs.promises.unlink(downloadedPath)
-        throw new Error(this._t('settings.add-ons.downloaded-file-checksum-mismatch'))
-      }
+    // --- SHA-256 verification (always: a version without a checksum was refused above) ---
+    const checksum = sha256File(downloadedPath)
+    if (checksum !== String(versionDefinition.sha256).toLowerCase()) {
+      await fs.promises.unlink(downloadedPath)
+      throw new Error(this._t('settings.add-ons.downloaded-file-checksum-mismatch'))
     }
     // Install after verification; the downloaded package is not needed afterwards (each download
     // has its own temp name, so leaving them would pile up in the temp folder)
