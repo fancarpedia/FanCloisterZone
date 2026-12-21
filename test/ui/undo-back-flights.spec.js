@@ -184,4 +184,15 @@ describe('MeepleLayer', () => {
     expect(MeepleLayer.methods.flownHere.call(bridges, 'donkey')).toBe(true)
     document.body.innerHTML = ''
   })
+
+  it('a figure in flight is hidden on the board in both layers (the Donkey is drawn by both)', async () => {
+    const main = { $el: null }
+    const bridges = { $el: null }
+    const computed = MeepleLayer.computed.neutralFlying
+    const flight = MeepleLayer.methods.flyNeutral.call({ ...main, $nextTick: () => Promise.resolve(), movedByMe: () => true }, 'donkey', null)
+    expect(computed.call(main)).toContain('donkey')
+    expect(computed.call(bridges)).toContain('donkey')
+    await flight
+    expect(computed.call(bridges)).not.toContain('donkey')
+  })
 })

@@ -40,13 +40,13 @@ describe('dev Step Back in Save', () => {
     expect(action).not.toContain('not-possible-in-online-mode')
     expect(action).toContain('if (!state.id || !state.gameMessages || !state.gameMessages.length) return')
     // the online-history refusal is skipped, the copy replays locally, this player takes the human seats
-    expect(game).toContain("if (rootState.networking.connectionType === 'online' && !rootState.runningTests && !forceLocal) {")
+    expect(game).toContain("if (rootState.networking.connectionType === 'online' && !rootState.runningTests && !forceLocal && !replayMode) {")
     expect(game).toContain('local: !!sg.test || rootState.runningTests || forceLocal')
-    expect(game).toContain('slots.forEach(s => { if (sg.test || !s.ai) s.clientId = rootState.settings.clientId })')
+    expect(game).toContain('slots.forEach(s => { if (sg.test || replayMode || !s.ai) s.clientId = rootState.settings.clientId })')
   })
 
   it('load takes an in-memory save instead of a file', () => {
-    expect(game).toContain('{ file: filePath, setupOnly = false, saved = null, forceLocal = false } = {}')
+    expect(game).toContain('{ file: filePath, setupOnly = false, saved = null, forceLocal = false, replayMode = false } = {}')
     expect(game).toContain('if (!filePath && !saved) {')
     expect(game).toContain('const data = saved ? JSON.stringify(saved) : await fs.promises.readFile(filePath)')
   })

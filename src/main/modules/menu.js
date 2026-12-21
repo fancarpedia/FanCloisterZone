@@ -224,6 +224,10 @@ async function createMenu (win, messages) {
         // draw order bringing that tile next
         { id: 'dev-pick-next-tile', label: $t('dev.pick-next-tile') || 'Pick Next Tile', click () { targetWin().webContents.send('menu.dev-pick-next-tile') } },
         { type: 'separator' },
+        // open a saved game at its start and play its recorded moves one by one (e.g. to watch how
+        // the AI played an AI-only game); always available
+        { id: 'dev-replay-saved-game', label: $t('dev.replay-saved-game') || 'Replay Saved Game…', click () { targetWin().webContents.send('menu.dev-replay-saved-game') } },
+        { type: 'separator' },
         { label: $t('dev.reload-add-ons') || 'Reload Add-ons', click () { targetWin().webContents.send('menu.reload-addons') } },
         { id: 'theme-inspector', label: $t('dev.theme-inspector') || 'Theme Inspector', click () { targetWin().webContents.send('menu.theme-inspector') } }
       ]

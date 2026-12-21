@@ -8,6 +8,7 @@ import Vue from 'vue'
 
 import { queueAnimation } from '@/utils/animation-queue'
 import { followPlace, rememberedPlace, screenBox } from '@/utils/dragon-flight'
+import { noMotion } from '@/utils/quiet'
 
 // the board pieces flying there now (TokenLayer placeOnBoard: their data-place-anchor keys, e.g.
 // 'rp-3,4'): hidden on the board till they land, and what they score is shown only then (ScoreLayer)
@@ -30,8 +31,8 @@ export function placementFlightMs (pause) {
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+// no animation: reduced motion, or a quiet move (utils/quiet)
+const reducedMotion = noMotion
 
 // a screen box as a transform of the overlay (of `size`, centred on cx, cy)
 const toward = (box, size, cx, cy) => `translate(${box.x - cx}px, ${box.y - cy}px) scale(${Math.max(box.w, box.h) / size})`

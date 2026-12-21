@@ -4,6 +4,7 @@
 // it), from one screen box to the other, rising in an arc and growing a little on the way.
 
 import { queueAnimation } from '@/utils/animation-queue'
+import { noMotion } from '@/utils/quiet'
 
 const NEUTRAL_SVG = require('~/assets/neutral.svg')
 const NEUTRAL_SVG_URL = NEUTRAL_SVG?.default ? NEUTRAL_SVG.default : NEUTRAL_SVG
@@ -17,8 +18,8 @@ const MIDDLE_SIZE = 0.28
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+// no animation: reduced motion, or a quiet move (utils/quiet)
+const reducedMotion = noMotion
 
 // an element's screen box: { x, y (its middle), w, h }, or null when not shown
 export const screenBox = el => {

@@ -173,6 +173,7 @@ import TilePlacementConfirmPhaseAction from '@/components/game/actions/TilePlace
 import TowerCapturePhaseAction from '@/components/game/actions/TowerCapturePhaseAction.vue'
 import { isWeb } from '@/utils/version'
 import { bus } from '@/utils/event-bus'
+import { isQuiet } from '@/utils/quiet'
 
 const MAPPING = {
   AbbeyEndGamePhase: TilePhaseAction,
@@ -460,7 +461,7 @@ export default {
 
     async onPlayerActivated () {
       this.$store.commit('board/pointsExpression', null)
-      if (this.beep) {
+      if (this.beep && !isQuiet()) {
         this.$refs.beep.play()
       }
       const visible = await ipcRenderer.invoke('win.isVisible')

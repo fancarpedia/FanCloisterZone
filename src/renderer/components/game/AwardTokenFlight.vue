@@ -11,6 +11,7 @@ import { playMiniJump } from '@/utils/sheep-sound'
 import { addInFlight, awardFlights, commonSupplyElement, flightKey } from '@/utils/award-flight'
 import { queueAnimation } from '@/utils/animation-queue'
 import { PASSED_ON_TOKENS, TRADE_GOODS, awardSources, flightGroups, goodsFromKey, previousHolder } from '@/utils/award-holder'
+import { isQuiet, noMotion } from '@/utils/quiet'
 
 // An award received live flies into the player's supply in their player panel, where it is shown
 // from then on: it grows to the middle of the window with a glow (as a revealed token does,
@@ -180,8 +181,8 @@ export default {
       if (this.destroyed) return
       // the board anchors of the new state are drawn first (TokenLayer)
       await this.$nextTick()
-      const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      if (this.$store.state.settings.beep) {
+      const reduced = noMotion()
+      if (this.$store.state.settings.beep && !isQuiet()) {
         const sound = pieces.every(p => isMeeple(p.ev)) ? playMiniJump : playVictory
         // as the award reaches the middle: after its detour to the feature that won it
         const delay = !reduced && pieces.some(p => p.via) ? VIA_MS : 0

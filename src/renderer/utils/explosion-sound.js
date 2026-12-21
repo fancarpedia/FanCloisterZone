@@ -1,10 +1,13 @@
 // A meteorite's explosion (MeteoriteImpactLive): a low thump under a burst of noise that dies away,
 // synthesized with WebAudio (no recording needed). Silent where audio is missing or refused.
 
+import { isQuiet } from '@/utils/quiet'
+
 let ctx = null
 
 /** The explosion, once. */
 export function playExplosion () {
+  if (isQuiet()) return // a quiet move (utils/quiet)
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext
     if (!AudioCtx) return

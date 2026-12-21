@@ -491,6 +491,13 @@ export default {
     ipcRenderer.on('menu.dev-step-back-tile', () => {
       this.$store.commit('game/stepBackPicker', !this.$store.state.game.stepBackPicker)
     })
+    // Dev "Replay Saved Game": a saved game opened at its start, its moves played one by one
+    ipcRenderer.on('menu.dev-replay-saved-game', async () => {
+      const file = await this.$store.dispatch('game/chooseSaveFile')
+      if (!file) return
+      if (this.$windows.openGame({ kind: 'load', payload: { file, replayMode: true } })) return
+      this.$store.dispatch('game/load', { file, replayMode: true })
+    })
     ipcRenderer.on('menu.dev-pick-next-tile', () => {
       this.$store.commit('game/nextTilePicker', !this.$store.state.game.nextTilePicker)
     })
@@ -690,7 +697,7 @@ export default {
         } else if (kind === 'load') {
           // file: a saved game; saved: an in-memory one (dev "Step Back in Save" of an online game)
           const loaded = await this.$store.dispatch('game/load', payload.file
-            ? { file: payload.file }
+            ? { file: payload.file, replayMode: !!payload.replayMode }
             : payload.saved ? { saved: payload.saved, forceLocal: !!payload.forceLocal } : {})
           if (!loaded) this.$windows.closeSelf() // dialog cancelled / load failed
         } else if (kind === 'load-setup') {

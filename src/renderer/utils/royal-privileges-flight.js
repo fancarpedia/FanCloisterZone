@@ -2,6 +2,7 @@ import Vue, { set, del } from 'vue'
 
 import { playWhoosh } from '@/utils/royal-privileges-sound'
 import { commonSupplyElement } from '@/utils/award-flight'
+import { noMotion } from '@/utils/quiet'
 
 // Re-dealt Royal Privilege tokens (engine RoyalPrivilegesRedealtEvent, docs/HIGHLIGHTING.md rule
 // 11): in play, each dealt token flies face down from the common supply (utils/award-flight
@@ -66,7 +67,8 @@ export function dealOrder (piles) {
   return out
 }
 
-const reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+// no animation: reduced motion, or a quiet move (utils/quiet)
+const reducedMotion = noMotion
 const anchor = selector => document.querySelector(selector)
 const centre = el => {
   const r = el.getBoundingClientRect()

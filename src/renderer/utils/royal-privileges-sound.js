@@ -2,6 +2,8 @@
 // band-pass filter swept up and down, synthesized with WebAudio (no recording needed). Silent where
 // audio is missing or refused.
 
+import { isQuiet } from '@/utils/quiet'
+
 let ctx = null
 
 // the sweep: 400 → 2500 → 400 Hz over SWEEP_S seconds, the gain 0 → PEAK → 0
@@ -12,6 +14,7 @@ const PEAK = 0.35
 
 /** One whoosh. */
 export function playWhoosh () {
+  if (isQuiet()) return // a quiet move (utils/quiet)
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext
     if (!AudioCtx) return

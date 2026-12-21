@@ -106,6 +106,8 @@
       <ScoringBoard v-if="(showScoringBoard || scoreTrack) && !showGameStats" :markers="scoringBoardMarkers" :track="scoreTrack" :pile-anchors="royalPrivilegePiles ? PILE_PLACES : []" />
       <!-- a drawn tile that fits nowhere was discarded: tell the players -->
       <DiscardedTileNotice />
+      <!-- Dev "Replay Saved Game": play / pause / one move on -->
+      <ReplayBar />
       <!-- a player who left proposed to drop the time limit: accept / decline, or its outcome -->
       <TurnBasedProposal />
       <GameChat />
@@ -173,6 +175,7 @@ import TurnBasedProposal from '@/components/game/TurnBasedProposal'
 import ObserversPanel from '@/components/game/ObserversPanel'
 import PlayEvents from '@/components/game/PlayEvents.vue'
 import TestResult from '@/components/game/TestResult.vue'
+import ReplayBar from '@/components/game/ReplayBar.vue'
 import TilePackDialog from '@/components/game/dialogs/TilePackDialog.vue'
 import TilePackSize from '@/components/game/TilePackSize.vue'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
@@ -210,6 +213,7 @@ export default {
     PlayerPanel,
     PlayEvents,
     PreDrawHand,
+    ReplayBar,
     ScoringBoard,
     TestResult,
     TilePackDialog,

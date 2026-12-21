@@ -265,6 +265,7 @@
 </template>
 
 <script>
+import Vue from 'vue'
 import { mapGetters, mapState } from 'vuex'
 import groupBy from 'lodash/groupBy'
 import keyBy from 'lodash/keyBy'
@@ -291,6 +292,11 @@ const MEEPLES_SVG = require('~/assets/meeples.svg')
 const NEUTRAL_SVG = require('~/assets/neutral.svg')
 const NEUTRAL_FIGURES = ['count', 'mage', 'witch', 'bigtop', 'courier']
 
+// the neutral figures flying to their new place (flyNeutral): hidden on the board meanwhile — in
+// BOTH layers (the bridges' one too): a figure drawn by both (the Donkey, a Fairy on its own) is
+// flown by one of them only, and the other's would show it at its new place before it lands
+const neutralInFlight = Vue.observable({ figures: [] })
+
 export default {
   components: {
     FlockDetail
@@ -315,8 +321,6 @@ export default {
       bigTopFlying: false,
       // the Big Top is about to fly back into the common supply: still shown till it leaves
       bigTopLeaving: false,
-      // the neutral figures flying to their new place (flyNeutral): hidden on the board meanwhile
-      neutralFlying: [],
       // the meeples flying from their player's supply onto the board (placeMeeple), hidden there
       placingMeeples: [],
       // the dragon flies to a volcano (flyDragon): the board's own dragon is hidden meanwhile
@@ -325,6 +329,11 @@ export default {
   },
 
   computed: {
+    // the neutral figures flying now, hidden on the board (both layers: neutralInFlight)
+    neutralFlying () {
+      return neutralInFlight.figures
+    },
+
     // the Big Top as drawn: { placement } on its tile (the one it waits on, while held back)
     bigtop () {
       const position = this.bigTopHold || this.bigTopPlaced
@@ -756,13 +765,13 @@ export default {
     // (flyDragon) — by the layer that draws it there (the bridges' layer or the other). The player
     // who moved it has seen it: no stop in the middle; the others see it held there a moment.
     async flyNeutral (figure, from) {
-      this.neutralFlying.push(figure)
+      neutralInFlight.figures.push(figure)
       try {
         await this.$nextTick()
         const to = () => this.$el && this.$el.querySelector(`[data-neutral-anchor="${figure}"]`)
         if (to()) await flyDragon(from, to, { figure, pause: !this.movedByMe() })
       } finally {
-        this.neutralFlying = this.neutralFlying.filter(f => f !== figure)
+        neutralInFlight.figures = neutralInFlight.figures.filter(f => f !== figure)
       }
     },
 

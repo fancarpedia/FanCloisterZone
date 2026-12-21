@@ -1,6 +1,8 @@
 // Recorded sounds (Hills & Sheep, dragon, Mini Meeple, castle, Big Top), all mp3: see LICENSE-SOUNDS.md for
 // their sources and licenses.
 
+import { isQuiet } from '@/utils/quiet'
+
 // the sheep's bleat: a recording (assets/audio/universfield-sheep-bleat-122256.mp3)
 const BLEAT = require('~/assets/audio/universfield-sheep-bleat-122256.mp3')
 // Nuxt may hand the asset over as a module (at least in dev mode)
@@ -13,6 +15,7 @@ export function playBleat () {
 
 // a sound file, played once; silent where audio is missing or refused
 function play (url) {
+  if (isQuiet()) return // a quiet move (utils/quiet)
   try {
     const p = new Audio(url).play()
     if (p && p.catch) p.catch(() => {})
@@ -97,6 +100,7 @@ export function setWingsLoop (on) {
 
 // play an audio element; refused (no user gesture yet, no device): onFail
 function startAudio (audio, onFail) {
+  if (isQuiet()) return // a quiet move (utils/quiet)
   try {
     const p = audio.play()
     if (p && p.catch) p.catch(onFail)

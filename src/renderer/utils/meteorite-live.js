@@ -8,6 +8,7 @@
 import { bus } from '@/utils/event-bus'
 import { playExplosion } from '@/utils/explosion-sound'
 import { isMeteoriteImpact, meteoriteImpactPicture } from '@/utils/meteorite-history'
+import { noMotion } from '@/utils/quiet'
 
 const PAN_MS = 650
 export const METEOR_MS = 600
@@ -16,8 +17,8 @@ const BLAST_MS = 1100
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+// no animation: reduced motion, or a quiet move (utils/quiet)
+const reducedMotion = noMotion
 
 // every impact of a history, with its turn's events: [{ impact, siblings }]
 const impactsOf = history => {

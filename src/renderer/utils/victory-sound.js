@@ -1,6 +1,8 @@
 // A short victory fanfare for an award (AwardTokenFlight): a rising major arpeggio, synthesized with
 // WebAudio (no recording needed). Silent where audio is missing or refused.
 
+import { isQuiet } from '@/utils/quiet'
+
 let ctx = null
 
 // C5 E5 G5, then C6 held
@@ -13,6 +15,7 @@ const NOTES = [
 
 /** The fanfare, once. */
 export function playVictory () {
+  if (isQuiet()) return // a quiet move (utils/quiet)
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext
     if (!AudioCtx) return

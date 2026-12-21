@@ -15,7 +15,7 @@ const LINK_ATTRIBUTES = new Set(['href', 'xlink:href', 'src', 'action', 'formact
 const isScriptUrl = value => {
   // whitespace and control characters are ignored by the URL parser: java\nscript: is javascript:
   // eslint-disable-next-line no-control-regex
-  const compact = String(value).replace(/[\u0000-\u0020\u007f-\u009f]/g, '').toLowerCase()
+  const compact = String(value).replace(/[\u0000-\u0020\u007F-\u009F]/g, '').toLowerCase()
   return /^(javascript|vbscript|livescript):/.test(compact) ||
     (compact.startsWith('data:') && !/^data:image\/(png|jpe?g|gif|webp|avif);/.test(compact) && !compact.startsWith('data:image/svg+xml'))
 }

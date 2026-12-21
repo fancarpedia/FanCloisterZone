@@ -204,6 +204,7 @@ import { screenBox } from '@/utils/dragon-flight'
 import { bigTopReveal } from '@/utils/big-top-flight'
 import { queueAnimation } from '@/utils/animation-queue'
 import { FLYING_TOKENS, awardSources, goodsFromKey } from '@/utils/award-holder'
+import { noMotion } from '@/utils/quiet'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
 const GOLD_PNG = require('~/assets/figures/gold.png')
@@ -824,7 +825,7 @@ export default {
     async revealBigTop (reveal) {
       await this.$nextTick()
       const sound = () => { if (this.$store.state.settings.beep) playTadaa() }
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (noMotion()) {
         sound()
         return
       }
@@ -906,7 +907,7 @@ export default {
      */
     async flyReveal ({ anchor, axis = 'horizontal', deg, back, face, onShown = null, beforeDive = null, startEl = null, endEl = null }) {
       await this.$nextTick()
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+      if (noMotion()) return false
       const boxOf = (el, turned) => {
         if (!el) return null
         const rect = el.getBoundingClientRect()

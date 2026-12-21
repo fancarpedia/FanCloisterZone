@@ -2,6 +2,8 @@
 // moving, an award flying into a supply, a token revealed, a meteorite impact) waits for the ones
 // started before it, so what happened in one move plays in order instead of all at once.
 
+import { isQuiet, quietly } from '@/utils/quiet'
+
 let tail = Promise.resolve()
 
 /** Resolves once every animation queued so far has ended (also the ones they queue meanwhile). */
@@ -32,7 +34,8 @@ export const SUPPLY_PLACE_MS = 400
 /** Run `fn` (returning a promise) once every animation queued before it has ended. Resolves (or
  *  rejects) with `fn`'s outcome; a failed one does not stop the ones after it. */
 export function queueAnimation (fn) {
-  const run = tail.then(() => fn())
+  // queued during a quiet move (utils/quiet): it runs quietly too, whenever its turn comes
+  const run = isQuiet() ? tail.then(() => quietly(fn)) : tail.then(() => fn())
   tail = run.catch(() => {})
   return run
 }

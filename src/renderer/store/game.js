@@ -26,9 +26,22 @@ import { startAiAnswerClock, onlyAiPlayers } from '@/utils/ai-delay'
 import { awardSnapshot, newAwards } from '@/utils/award-holder'
 import { awardFlights, HOLD_MAX_MS } from '@/utils/award-flight'
 import { newMeteoriteImpacts, playMeteoriteImpacts } from '@/utils/meteorite-live'
-import { queueAnimation } from '@/utils/animation-queue'
+import { afterFlights, queueAnimation } from '@/utils/animation-queue'
+import { quietly } from '@/utils/quiet'
 import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
 import { appRoot } from '@/utils/app-root'
+
+// a replayed move is shown this long, once its animations have ended, before the next one
+export const REPLAY_STEP_MS = 700
+
+/** Where a replay at move `index` (that many made) goes back to: the start of the turn under way,
+ *  or of the turn before when it is at a turn's start already — a turn starts after a COMMIT. */
+export function replayTurnStart (messages, index) {
+  for (let i = index - 1; i > 0; i--) {
+    if (messages[i - 1] && messages[i - 1].type === 'COMMIT') return i
+  }
+  return 0
+}
 
 const getSavedGameFilters = () => {
   return [{ name: appRoot().$t('index.local.saved-game'), extensions: ['jcz'] }]
@@ -310,6 +323,10 @@ export const state = () => ({
   nextTilePicker: false,
   gameAnnotations: {},
   testScenario: null,
+  // Dev "Replay Saved Game": a saved game watched from its start, its recorded moves fed to the
+  // engine one by one as if played live (every animation shown) — nobody moves meanwhile: no AI
+  // asked, nothing auto-confirmed, no click sent. { messages, index, playing, autoStart, total }
+  replayer: null,
   testScenarioResult: null,
   lockUi: false,
   showGameStats: false
@@ -368,6 +385,7 @@ export const mutations = {
     state.nextTilePicker = false
     state.gameAnnotations = {}
     state.testScenario = null
+    state.replayer = null
     state.testScenarioResult = null
     state.lockUi = false
     state.showGameStats = false
@@ -545,6 +563,10 @@ export const mutations = {
 
   testScenario (state, value) {
     state.testScenario = value
+  },
+
+  replayer (state, value) {
+    state.replayer = value
   },
 
   testScenarioResult (state, value) {
@@ -813,6 +835,58 @@ export const actions = {
         resolve(null)
       }
     })
+  },
+
+  // Dev "Replay Saved Game": the next recorded move, played as if it came in live (the engine
+  // applies it, the board animates it). False once there is none left.
+  // `quiet` (the "Next move" button): no animation, no sound — the board simply shows the move
+  // made (utils/quiet), till the board has redrawn and its watchers have queued their flights
+  async replayStep ({ state, commit, dispatch }, { quiet = false } = {}) {
+    const r = state.replayer
+    if (!r || r.index >= r.messages.length) return false
+    const message = r.messages[r.index]
+    commit('replayer', { ...r, index: r.index + 1 })
+    const step = async () => {
+      await dispatch('handleEngineMessage', { ...message, seq: 1 + state.gameMessages.length })
+      if (quiet) await new Promise(resolve => setTimeout(resolve, 50))
+    }
+    await (quiet ? quietly(step) : step())
+    return true
+  },
+
+  // Play the replay on, a move at a time: each once the animations of the one before have ended
+  // and a moment has passed to see it — till it is paused, ends or the game is closed.
+  async replayPlay ({ state, commit, dispatch }) {
+    if (!state.replayer) return
+    const gameId = state.id
+    commit('replayer', { ...state.replayer, playing: true })
+    while (state.replayer && state.replayer.playing && state.id === gameId) {
+      if (!await dispatch('replayStep')) break
+      await afterFlights()
+      await new Promise(resolve => setTimeout(resolve, REPLAY_STEP_MS))
+    }
+    if (state.replayer) commit('replayer', { ...state.replayer, playing: false })
+  },
+
+  replayPause ({ state, commit }) {
+    if (state.replayer) commit('replayer', { ...state.replayer, playing: false })
+  },
+
+  // Back a turn: to the start of the turn under way, or — at a turn's start already — of the turn
+  // before (a turn ends with its COMMIT). In place: the game stays open (its window, its server);
+  // only its engine starts again, the moves before made at once as when a saved game is opened
+  // (handleStartMessage), and the board shows the game as it stood then. Paused there.
+  async replayBackTurn ({ state, commit, dispatch }) {
+    const r = state.replayer
+    if (!r || r.index <= 0) return
+    const target = replayTurnStart(r.messages, r.index)
+    console.log(`%c dev %c replay back a turn: move ${r.index} -> ${target}`, 'color: #888', '')
+    const replayed = r.messages.slice(0, target)
+    commit('replayer', { ...r, index: target, playing: false, autoStart: false })
+    commit('gameMessages', replayed)
+    this._vm.$engine.kill()
+    const last = replayed[replayed.length - 1]
+    await dispatch('handleStartMessage', { payload: {}, clock: last ? last.clock || 0 : 0 })
   },
 
   // Dev: the current game minus the last message of its history, reloaded through the regular
@@ -1118,7 +1192,7 @@ export const actions = {
   // `saved`: an in-memory save to load instead of a file (dev "Step Back in Save");
   // `forceLocal`: replay it on the embedded server even while connected online, with this player
   // in every human seat (a local copy of an online game)
-  async load ({ commit, dispatch, rootState }, { file: filePath, setupOnly = false, saved = null, forceLocal = false } = {}) {
+  async load ({ commit, dispatch, rootState }, { file: filePath, setupOnly = false, saved = null, forceLocal = false, replayMode = false } = {}) {
     return new Promise(async (resolve, reject) => {
       if (!filePath && !saved) {
         const { filePaths, canceled } = await ipcRenderer.invoke('open-load-game-dialog', {
@@ -1151,7 +1225,8 @@ export const actions = {
 
         // Loading a saved game into a live online game is not allowed (server-authoritative), but
         // the Test Runner replays scenarios locally — don't block it there.
-        if (rootState.networking.connectionType === 'online' && !rootState.runningTests && !forceLocal) {
+        // (a dev replay runs locally too)
+        if (rootState.networking.connectionType === 'online' && !rootState.runningTests && !forceLocal && !replayMode) {
           if (sg.test !== undefined) {
             const msg = [appRoot().$t('file.saved-game-contains-tests'), appRoot().$t('file.not-possible-in-online-mode')].join(' ')
             commit('errorMessage', { title: appRoot().$t('file.load-error'), content: msg }, { root: true })
@@ -1221,12 +1296,16 @@ export const actions = {
         return
       }
 
-      if (sg.test || forceLocal) {
-        // a test takes every seat; a local copy of an online game keeps the AI seats as AI
-        slots.forEach(s => { if (sg.test || !s.ai) s.clientId = rootState.settings.clientId })
+      if (sg.test || forceLocal || replayMode) {
+        // a test (and a replay) takes every seat; a local copy of an online game keeps the AI seats as AI
+        slots.forEach(s => { if (sg.test || replayMode || !s.ai) s.clientId = rootState.settings.clientId })
       }
 
       commit('game/clear', null, { root: true })
+      // Dev "Replay Saved Game": the game opens at its start, its moves to be played one by one; it
+      // starts playing by itself once the game is shown (ReplayBar, autoStart)
+      const recorded = replayMode ? (sg.replay || []) : null
+      if (replayMode) commit('replayer', { messages: recorded, index: 0, playing: false, autoStart: true, total: recorded.length })
       // (inside an async Promise executor a throw would be lost and this load would never settle —
       // the Test Runner then waited forever: every failure here must reject)
       let started
@@ -1241,12 +1320,12 @@ export const actions = {
           initialRandom: sg.initialRandom,
           gameAnnotations: sg.gameAnnotations || {},
           slots,
-          replay: sg.replay,
-          clock: sg.clock,
+          replay: replayMode ? [] : sg.replay,
+          clock: replayMode ? 0 : sg.clock,
           chat: sg.chat ?? null,
           // Test scenarios (and anything loaded while running tests) must replay on the embedded
           // server even if this window is connected online — otherwise it goes to the fan server.
-          local: !!sg.test || rootState.runningTests || forceLocal
+          local: !!sg.test || rootState.runningTests || forceLocal || replayMode
         }, { root: true })
       } catch (e) {
         started = { ok: false, error: (e && e.message) || String(e) }
@@ -1262,6 +1341,9 @@ export const actions = {
         commit('id', sg.gameId) // HACK, prevent clear when GAME message is received
         commit('testScenario', sg.test)
         dispatch('game/start', null, { root: true })
+      } else if (replayMode) {
+        commit('id', sg.gameId) // as a test: started at once, on the game page
+        dispatch('game/start', null, { root: true })
       }
       nextTick(() => {
         //        dispatch('settings/addRecentSave', { file: filePath, setup: sg.setup }, { root: true })
@@ -1269,7 +1351,7 @@ export const actions = {
       resolve(sg)
 
       if (!rootState.runningTests) {
-        if (sg.test) {
+        if (sg.test || replayMode) {
           this.$router.push('/game')
         } else if (window.location.pathname !== '/open-game') { // don't redirect if loaded from bookmark tab
           this.$router.push('/open-game')
@@ -1519,8 +1601,9 @@ export const actions = {
           // A game with moves, or whose setup already holds the turned start, plays the start
           // exactly as the setup has it (old saves included).
           // Test scenarios keep their start as written (their assertions name positions).
+          // A replay (dev) neither: its recorded moves were made on the start as saved.
           randomStartRotation: !state.gameMessages?.length && !state.setup.startRotated &&
-          !state.testScenario && !rootState.runningTests
+          !state.testScenario && !rootState.runningTests && !state.replayer
         }
       }
 
@@ -1638,6 +1721,8 @@ export const actions = {
     if (state.lockUi && !force) {
       return
     }
+    // a replay only shows the recorded moves: nothing is sent (no click, no auto-confirm)
+    if (state.replayer) return
     const { $connection } = this._vm
     const id = randomId()
     const message = {
@@ -1808,6 +1893,7 @@ export const actions = {
   // draw is re-seeded by the next random-carrying message, so the AI's look-ahead does not make
   // this engine drift from the other players'.
   async aiEngineRequest ({ state, commit, dispatch }) {
+    if (state.replayer) return // a replay plays the AI's recorded moves, never new ones
     const player = state.action?.player
     if (player === undefined || player === null) return
     if (state.resignation) return // a resigned game is over: no more moves
