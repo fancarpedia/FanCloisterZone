@@ -46,5 +46,6 @@ process.on('SIGINT', handleProcessExit);
 process.on('SIGQUIT', handleProcessExit);
 process.on('SIGTERM', handleProcessExit);
 
-// Require `main` process to boot app
-require('../index')
+// Boot the `main` process. An ES import runs before this file's own code; that is fine: src/main/index.js
+// only registers handlers here and starts the app on app.whenReady() (vite.main.config.mjs builds it).
+import '../index'

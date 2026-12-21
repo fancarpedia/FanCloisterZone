@@ -1,77 +1,148 @@
+// The Electron app's build pipeline, run by `yarn dev` (dev.js) and `yarn build` (build.js):
+//  - main process: Vite, vite.main.config.mjs → dist/main/index.js
+//  - renderer: Vite, vite.renderer.config.mjs → the dev server on SERVER_PORT, or dist/renderer
+// `yarn dev` also starts Electron and restarts it after each rebuild of the main process, and when
+// the app exits with ELECTRON_RELAUNCH_CODE (the dev menu's "Relaunch electron", Ctrl+E).
+// Packaging is not done here: `yarn package` and the CI action run electron-builder afterwards.
+// (Until 2026-12-21 this was @xpda-dev's pipeline with webpack 5 for the main process.)
 const path = require('path')
-// The main process is bundled by @xpda-dev/webpack-step 0.2 with ITS OWN webpack 5 (the renderer is
-// built by Vite): plugins for the main bundle must come from that same webpack.
-const webpack = require(require.resolve('webpack', { paths: [path.dirname(require.resolve('@xpda-dev/webpack-step'))] }))
-const electron = require('electron')
-
-const { Pipeline, Logger } = require('@xpda-dev/core')
-const { ElectronLauncher } = require('@xpda-dev/electron-launcher')
-const { Webpack } = require('@xpda-dev/webpack-step')
-const resourcesPath = require('./resources-path-provider')
-const { DIST_DIR, MAIN_PROCESS_DIR, SERVER_HOST, SERVER_PORT } = require('./config')
-// The renderer: Vite (vite.renderer.config.mjs, docs/VITE_MIGRATION.md)
-const ViteApp = require('./renderer/ViteApp')
+const { spawn, spawnSync } = require('child_process')
+const electronPath = require('electron')
+const { PROJECT_ROOT, DIST_DIR, ELECTRON_RELAUNCH_CODE, ELECTRON_INSPECTION_PORT } = require('./config')
 
 const isDev = process.env.NODE_ENV === 'development'
+const MAIN_CONFIG = path.join(PROJECT_ROOT, 'vite.main.config.mjs')
+const RENDERER_CONFIG = path.join(PROJECT_ROOT, 'vite.renderer.config.mjs')
+const MAIN_ENTRY = path.join(DIST_DIR, 'main', 'index.js')
 
-const electronLogger = new Logger('Electron', 'teal')
-electronLogger.ignore(text => text.includes('nhdogjmejiglipccpnnnanhbledajbpd')) // Clear vue devtools errors
+// Electron output lines not worth showing
+const IGNORED_OUTPUT = [
+  // the Vue devtools extension's errors and notices
+  'nhdogjmejiglipccpnnnanhbledajbpd',
+  'Manifest version 2 is deprecated',
+  "Permission 'contextMenus' is unknown",
+  'source: chrome-devtools://devtools/bundled/shell.js'
+]
 
-const launcher = new ElectronLauncher({
-  logger: electronLogger,
-  electronPath: electron,
-  entryFile: path.join(DIST_DIR, 'main/index.js')
-})
-
-// `yarn build` only compiles the app (main process + renderer) into dist/. Packaging is done once,
-// afterwards, by electron-builder itself: `yarn package` locally, and in CI the
-// action-electron-builder step (which runs `yarn build` first, then its own electron-builder).
-// The pipeline used to end in electron-builder too, so every package was built twice (and on a
-// tag in CI published twice). The pipeline needs a builder in production: this one does nothing.
-const builder = {
-  logger: new Logger('Builder', 'purple'),
-  build: () => Promise.resolve()
+function info (text) {
+  console.log(`[FanCloisterZone] ${text}`)
 }
 
-const webpackConfig = Webpack.getBaseConfig({
-  entry: isDev
-    ? path.join(MAIN_PROCESS_DIR, 'boot/index.dev.js')
-    : path.join(MAIN_PROCESS_DIR, 'boot/index.prod.js'),
-  output: {
-    filename: 'index.js',
-    path: path.join(DIST_DIR, 'main')
-  },
-  plugins: [
-    // `ws` (the local server's v8 and discord-rpc's v7) optionally requires these native speedups
-    // inside try/catch; they are not installed, so ws falls back to its JS code. Ignored, every
-    // require site throws "Cannot find module" itself. (As externals they were ONE webpack module:
-    // webpack 4 caches a module even when loading it throws, so the second ws copy got an empty
-    // {} instead of an error and crashed with "t.unmask is not a function".)
-    new webpack.IgnorePlugin({ resourceRegExp: /^(bufferutil|utf-8-validate)$/ }),
-    new webpack.DefinePlugin({
-      'process.resourcesPath': resourcesPath.mainProcess(),
-      'process.env.DEV_SERVER_URL': `'${SERVER_HOST}:${SERVER_PORT}'`
-    })
-  ]
+// Electron's stdout and stderr, line by line, prefixed
+function pipeOutput (stream) {
+  let rest = ''
+  stream.setEncoding('utf8')
+  stream.on('data', chunk => {
+    const lines = (rest + chunk).split(/\r?\n/)
+    rest = lines.pop()
+    for (const line of lines) {
+      if (!IGNORED_OUTPUT.some(text => line.includes(text))) console.log(`Electron │ ${line}`)
+    }
+  })
+}
+
+// --- dev: Electron, restarted after each main-process rebuild ---
+
+let electron = null
+let stopping = false
+let stop = async () => {}
+
+function startElectron () {
+  const child = spawn(electronPath, [`--inspect=${ELECTRON_INSPECTION_PORT}`, MAIN_ENTRY, '--auto-detect=false', '--no-proxy-server'], {
+    cwd: PROJECT_ROOT,
+    env: process.env
+  })
+  electron = child
+  pipeOutput(child.stdout)
+  pipeOutput(child.stderr)
+  child.on('exit', code => {
+    if (child !== electron) return // stopped for a restart
+    electron = null
+    if (code === ELECTRON_RELAUNCH_CODE) {
+      info('Relaunching Electron')
+      startElectron()
+    } else {
+      info(`Electron closed (code ${code}), stopping`)
+      stop(0)
+    }
+  })
+}
+
+// Electron with its GPU, renderer and utility processes
+function killElectron (child) {
+  return new Promise(resolve => {
+    if (child.exitCode !== null || child.signalCode !== null) return resolve()
+    child.once('exit', () => resolve())
+    if (process.platform === 'win32') {
+      spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' })
+    } else {
+      child.kill('SIGTERM') // index.dev.js exits the app on SIGTERM
+    }
+  })
+}
+
+async function restartElectron () {
+  const old = electron
+  electron = null
+  if (old) {
+    info('Restarting Electron')
+    await killElectron(old)
+  }
+  if (!stopping) startElectron()
+}
+
+async function dev () {
+  const { createServer, build } = await import('vite')
+
+  const server = await createServer({ configFile: RENDERER_CONFIG })
+  await server.listen()
+  server.printUrls()
+
+  // resolves at once; the main process is built now and again after each change of its sources
+  const watcher = await build({
+    configFile: MAIN_CONFIG,
+    mode: 'development',
+    build: { watch: { buildDelay: 300 } }
+  })
+  watcher.on('event', event => {
+    if (event.code === 'BUNDLE_END') {
+      info(`Main process built in ${event.duration} ms`)
+      event.result.close()
+    } else if (event.code === 'END') {
+      restartElectron()
+    } else if (event.code === 'ERROR') {
+      console.error(`[FanCloisterZone] Main process build failed: ${event.error.message}`)
+      if (event.result) event.result.close()
+    }
+  })
+
+  stop = async code => {
+    if (stopping) return
+    stopping = true
+    const child = electron
+    electron = null
+    if (child) await killElectron(child)
+    await watcher.close()
+    await server.close()
+    process.exit(code)
+  }
+  process.on('SIGINT', () => stop(0))
+  process.on('SIGTERM', () => stop(0))
+  info('Waiting for file changes ...')
+}
+
+// --- production: dist/main and dist/renderer ---
+
+async function production () {
+  const { build } = await import('vite')
+  info('Building the main process')
+  await build({ configFile: MAIN_CONFIG, mode: 'production' })
+  info('Building the renderer')
+  await build({ configFile: RENDERER_CONFIG })
+  info('Build completed (dist/main, dist/renderer)')
+}
+
+;(isDev ? dev() : production()).catch(error => {
+  console.error('[FanCloisterZone] Build failed:', error)
+  process.exit(1)
 })
-
-// webpack 5 leaves older files in dist/main (a chunk of an earlier build would be packaged too)
-webpackConfig.output.clean = true
-
-const webpackMain = new Webpack({
-  logger: new Logger('Main', 'olive'),
-  webpackConfig,
-  launcher // need to restart launcher after compilation
-})
-
-const renderer = new ViteApp(new Logger('Vite', 'green'))
-
-const pipe = new Pipeline({
-  title: 'FanCloisterZone',
-  isDevelopment: isDev,
-  steps: [webpackMain, renderer],
-  launcher,
-  builder
-})
-
-pipe.run()
