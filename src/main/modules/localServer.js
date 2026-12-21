@@ -51,6 +51,13 @@ class GameServer {
     this.errorHandler = err => { console.error(err) }
   }
 
+  // Dev "Step Back": the game's moves cut to the first `count` (the client rewinds in place), its
+  // clock going on from `clock`, the time of the last move kept
+  rewind (count, clock) {
+    this.replay = this.replay.slice(0, count)
+    this.startedAt = Date.now() - (clock || 0)
+  }
+
   dump () {
     return {
       gameStatus: this.status,
@@ -695,6 +702,13 @@ export default function () {
     servers.set(wcId, gameServer)
     const boundPort = await gameServer.start(0) // 0 = OS picks a free port (per window)
     return { port: boundPort }
+  })
+
+  ipcMain.handle('localserver.rewind', (event, { count, clock }) => {
+    const gameServer = servers.get(event.sender.id)
+    if (!gameServer) return false
+    gameServer.rewind(count, clock)
+    return true
   })
 
   ipcMain.handle('localserver.dump', event => {

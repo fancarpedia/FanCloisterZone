@@ -2,6 +2,7 @@ import Vue, { set, del } from 'vue'
 
 import { playWhoosh } from '@/utils/royal-privileges-sound'
 import { commonSupplyElement } from '@/utils/award-flight'
+import { commonSupplyItem } from '@/utils/supply-departures'
 import { noMotion } from '@/utils/quiet'
 
 // Re-dealt Royal Privilege tokens (engine RoyalPrivilegesRedealtEvent, docs/HIGHLIGHTING.md rule
@@ -84,9 +85,15 @@ export function canFlyRedeal () {
 // a point on the quadratic Bézier from a over c to b at t
 const bezier = (a, c, b, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * c + t * t * b
 
-// one token from the common supply to the pile at `place`; resolves when it has landed
+/** The Royal Privileges' own stack in the common supply (else the whole strip): where their
+ *  flights start and end. */
+export function royalPrivilegeSupply () {
+  return commonSupplyItem('ROYAL_PRIVILEGE') || commonSupplyElement()
+}
+
+// one token from its stack in the common supply to the pile at `place`; resolves when it has landed
 async function flyOne (place) {
-  const from = commonSupplyElement()
+  const from = royalPrivilegeSupply()
   const to = anchor(`[data-award-to="rp-pile-${place}"]`)
   if (!from || !to) return
   const a = centre(from)

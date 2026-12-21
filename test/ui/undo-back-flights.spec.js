@@ -173,6 +173,30 @@ describe('MeepleLayer', () => {
     document.body.innerHTML = ''
   })
 
+  it('a shepherd the wolf took flies home once, after the wolf has landed — not when it left the board', async () => {
+    document.body.innerHTML = '<div data-token-anchor="0-Shepherd"><svg class="meeple"></svg></div>'
+    const layer = document.createElement('div')
+    layer.innerHTML = '<g data-meeple-anchor="s1"></g>'
+    layer.querySelector('g').getBoundingClientRect = () => ({ left: 10, top: 10, width: 20, height: 20 })
+    const shepherd = { id: 's1', type: 'Shepherd', player: 0 }
+    const ghosts = [{ key: '3:1', leaving: false, meeples: [shepherd] }]
+    const c = { $el: layer, colorCssClass: () => 'color color-0', $nextTick: () => Promise.resolve(), $store: { state: { board: { wolfGhosts: ghosts } } } }
+    c.supplyFigure = MeepleLayer.methods.supplyFigure
+    c.meeplesReturned = MeepleLayer.methods.meeplesReturned.bind(c)
+    // it left the board as the wolf was drawn: kept there, no flight
+    expect(await c.meeplesReturned([shepherd])).toBeUndefined()
+    // the wolf has landed: it flies home now
+    const fly = vi.spyOn(c, 'meeplesReturned')
+    MeepleLayer.watch['$store.state.board.wolfGhosts'].call(c, [{ ...ghosts[0], leaving: true }], ghosts)
+    expect(fly).toHaveBeenCalledWith([shepherd], { now: true })
+    await expect(fly.mock.results[0].value).resolves.toHaveLength(1)
+    // removed afterwards: no second flight
+    fly.mockClear()
+    MeepleLayer.watch['$store.state.board.wolfGhosts'].call(c, [], [{ ...ghosts[0], leaving: true }])
+    expect(fly).not.toHaveBeenCalled()
+    document.body.innerHTML = ''
+  })
+
   it('a figure drawn by both layers (the Donkey) is flown by the main layer only, from its own drawing', () => {
     document.body.innerHTML = '<svg><g id="meeple-layer"><g data-neutral-anchor="donkey"></g></g><g id="meeple-layer-bridges"><g data-neutral-anchor="donkey"></g></g></svg>'
     const bridges = { deployedOnBridge: true, $el: document.getElementById('meeple-layer-bridges') }
@@ -194,5 +218,19 @@ describe('MeepleLayer', () => {
     expect(computed.call(bridges)).toContain('donkey')
     await flight
     expect(computed.call(bridges)).not.toContain('donkey')
+  })
+
+  it('a Builder double turn granted in play: the builder hops (once, for the new one only)', () => {
+    const builderTurn = { type: 'double-turn', cause: 'builder', player: 0, tile: [1, 0], builder: { position: [0, 0], feature: 'Road', location: 'N' } }
+    const before = [{ events: [{ type: 'tile-placed' }] }]
+    const now = [{ events: [{ type: 'tile-placed' }, builderTurn] }]
+    const ctx = { builderHop: vi.fn(), historyGrowth: 0 }
+    MeepleLayer.watch['$store.state.game.history'].call(ctx, now, before)
+    expect(ctx.builderHop).toHaveBeenCalledTimes(1)
+    expect(ctx.builderHop.mock.calls[0][0]).toMatchObject({ cause: 'builder', tile: [1, 0] })
+    // already known: no hop again; a game loaded (many turns at once): none
+    MeepleLayer.watch['$store.state.game.history'].call(ctx, now, now)
+    MeepleLayer.watch['$store.state.game.history'].call(ctx, [...now, {}, {}], [])
+    expect(ctx.builderHop).toHaveBeenCalledTimes(1)
   })
 })

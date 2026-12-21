@@ -673,10 +673,13 @@ aside.shrink-3 .player-clock.row-clock
       background: map-get($theme, 'player-panel-count-bg')
       color: map-get($theme, 'player-panel-count-text')
 
+  // an award's number: in the middle of its token's height (each shrink level sets that height),
+  // its square behind it, centred too
   span.size
     display: inline-flex
     justify-content: center
-    align-items: top
+    align-items: center
+    vertical-align: top
     font-weight: bold
     font-size: 20px
 
@@ -684,7 +687,7 @@ aside.shrink-3 .player-clock.row-clock
     z-index: 1
     width: auto
     left: 0
-    padding: 5px 5px 0 5px
+    padding: 0 5px
 
     +theme using ($theme)
       color: map-get($theme, 'player-panel-size-text')
@@ -695,6 +698,9 @@ aside.shrink-3 .player-clock.row-clock
 
     .v-icon
       position: absolute
+      top: 50%
+      left: 50%
+      transform: translate(-50%, -50%)
 
       +theme using ($theme)
         color: map-get($theme, 'player-panel-size-icon')
@@ -816,6 +822,9 @@ aside.shrink-0
       top: -10px
       margin-right: -6px
 
+    span.size
+      height: 34px
+
 aside.shrink-1
   section
     padding-top: 10px
@@ -862,6 +871,13 @@ aside.shrink-1
       left: -11px
       top: -6px
       margin-right: -14px
+
+    // an award's number (King, Robber Baron, Serf, Cleric): shrinks as the counts do
+    span.size
+      height: 26px
+      transform: scale(0.765)
+      transform-origin: left center
+      margin-right: -7px
 
 aside.shrink-2
   .player-tokens
@@ -913,6 +929,12 @@ aside.shrink-2, aside.shrink-3
       left: -12px
       top: -4px
       margin-right: -18px
+
+    span.size
+      height: 20px
+      transform: scale(0.588)
+      transform-origin: left center
+      margin-right: -12px
 
 aside.shrink-3
   section

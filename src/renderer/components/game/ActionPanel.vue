@@ -68,6 +68,7 @@
       :is="actionComponent"
       v-if="action && !resignation"
       v-show="!stepBackPicker && !pointsExpression && !notifyConnectionClosed && !returnedMeeplePanel && !awardedMeeplePanel && !returnedTokenPanel && !diceRollPanel && !placementPanel"
+      :class="{ 'idle-shake': $store.state.board.idle }"
       :action="action"
       :phase="phase"
       :local="local && !ai"
@@ -175,6 +176,11 @@ import { isWeb } from '@/utils/version'
 import { bus } from '@/utils/event-bus'
 import { isQuiet } from '@/utils/quiet'
 
+// how long the player on this computer may let their move wait before its choices pulse on the
+// board (board/idle), and what counts as doing something
+export const IDLE_PULSE_MS = 10000
+const IDLE_RESET_EVENTS = ['pointermove', 'pointerdown', 'keydown', 'wheel']
+
 const MAPPING = {
   AbbeyEndGamePhase: TilePhaseAction,
   ChangeFerriesPhase: FerryPhaseAction,
@@ -242,6 +248,11 @@ export default {
   },
 
   computed: {
+    // the move this computer's player is to make (its action), else null: waited for (idle pulse)
+    idleWatch () {
+      return this.action && this.local && !this.ai && !this.$store.state.game.replayer ? this.action : null
+    },
+
     ...mapGetters({
       colorCssClass: 'game/colorCssClass',
       local: 'game/isActionLocal',
@@ -344,6 +355,12 @@ export default {
   },
 
   watch: {
+    // a new move to wait for (or none): the idle wait starts again
+    idleWatch: {
+      handler () { this.restartIdle() },
+      immediate: false
+    },
+
     // the action is back: measure it, in case it changed size while the stand-in was shown
     standInShown (shown) {
       if (!shown) this.$nextTick(() => this.publishHeight())
@@ -360,6 +377,8 @@ export default {
 
   mounted () {
     window.addEventListener('keydown', this.onKeyDown)
+    for (const type of IDLE_RESET_EVENTS) window.addEventListener(type, this.restartIdle, { passive: true })
+    this.restartIdle()
     if (this.local) {
       this.onPlayerActivated()
     }
@@ -400,6 +419,9 @@ export default {
 
   beforeDestroy () {
     window.removeEventListener('keydown', this.onKeyDown)
+    for (const type of IDLE_RESET_EVENTS) window.removeEventListener(type, this.restartIdle)
+    clearTimeout(this.idleTimer)
+    this.$store.commit('board/idle', false)
     ipcRenderer.off('win.restore', this._restored)
     ipcRenderer.off('win.show', this._restored)
     ipcRenderer.off('win.focus', this._restored)
@@ -414,6 +436,15 @@ export default {
   },
 
   methods: {
+    // the idle wait, again from now: the pulse stops; it starts once the player on this computer
+    // (not an AI) has let their move wait IDLE_PULSE_MS — not while a saved game is replayed
+    restartIdle () {
+      clearTimeout(this.idleTimer)
+      if (this.$store.state.board.idle) this.$store.commit('board/idle', false)
+      if (!this.idleWatch) return
+      this.idleTimer = setTimeout(() => this.$store.commit('board/idle', true), IDLE_PULSE_MS)
+    },
+
     publishHeight () {
       // A hovered history event's panel (scoring expression, dice, placement, …) stands in for the
       // action only for the hover, and may be taller. Publishing that height moved the history
@@ -488,6 +519,33 @@ export default {
 </script>
 
 <style lang="sass">
+// the player on this computer let their move wait a while (board/idle, restartIdle): what they
+// can do in the panel shakes now and then — the tile to place, the items to place, the buttons —
+// in every phase (the texts stay still; the rows of the action phase and the bazaar supply are
+// containers: their items shake), as its choices pulse on the board
+$idle-shakers: '.idle-shake > :not(.text):not(.items-row-wrap):not(.buttons-row):not(.bazaar-supply):not(.forbidden-reasons), .idle-shake .items-inner > :not(.text-with-icons):not(.text), .idle-shake .buttons-row > *, .idle-shake .bazaar-supply > *'
+
+.action-panel
+  #{$idle-shakers}
+    animation: idle-shake 2.4s ease-in-out infinite
+
+@keyframes idle-shake
+  0%, 20%, 100%
+    transform: translateX(0) rotate(0)
+  4%
+    transform: translateX(-4px) rotate(-3deg)
+  8%
+    transform: translateX(4px) rotate(3deg)
+  12%
+    transform: translateX(-3px) rotate(-2deg)
+  16%
+    transform: translateX(2px) rotate(1deg)
+
+@media (prefers-reduced-motion: reduce)
+  .action-panel
+    #{$idle-shakers}
+      animation: none
+
 .action-panel
   position: absolute
   top: 0

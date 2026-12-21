@@ -22,6 +22,7 @@ import { mapGetters } from 'vuex'
 
 import TokenImage from '@/components/game/TokenImage'
 import { causeTitle, withCause } from '@/utils/placement-cause'
+import { tilesPlacedAfter } from '@/utils/meteorite-history'
 import { towerReachEmphasis } from '@/utils/tower-reach'
 import { tunnelRoadThenAndNow } from '@/utils/tunnel-road'
 
@@ -89,6 +90,16 @@ export default {
         this.$store.commit('board/scoreTrack', { player: this.player, ...this.ev.scoreTrack })
       }
       this.$store.commit('board/placementPanel', panel)
+      // a Royal Privilege: its plus range outlined, the tiles placed in it by then lit (as its score
+      // shows it, board/showRoyalPrivilege)
+      if (this.ev.token === 'ROYAL_PRIVILEGE' && Array.isArray(this.ev.to)) {
+        this.$store.dispatch('board/showRoyalPrivilege', {
+          kind: 'placed',
+          position: this.ev.to,
+          later: tilesPlacedAfter(this.ev, this.$store.state.game.history)
+        })
+        return
+      }
       // a tunnel token: its whole road as it was when the token was placed (solid outline in the
       // token's colour) and as it is now (the rest, dashed) — and a circle around the token itself
       const tunnel = this.tunnelEmphasis()
@@ -223,6 +234,7 @@ export default {
     onMouseLeave () {
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })
+      this.$store.dispatch('board/hideLayerDebounced', { layer: 'RoyalPrivilegeRangeLayer' })
       this.$store.commit('board/placementPanel', null)
       this.$store.commit('board/scoreTrack', null)
     }

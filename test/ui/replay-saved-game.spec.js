@@ -75,20 +75,48 @@ describe('the replay in the store', () => {
     expect(replayTurnStart(messages, 1)).toBe(0)
   })
 
-  it('back a turn, in place: the engine starts again with the moves before made at once, paused there', async () => {
+  it('back a turn, in place: paused at the turn\'s start, the game rewound there', async () => {
     const messages = [{ type: 'PLACE_TILE', clock: 1 }, { type: 'COMMIT', clock: 2 }, { type: 'PLACE_TILE', clock: 3 }]
     const state = { replayer: { messages, index: 3, total: 3, playing: false }, gameMessages: messages }
     const commit = vi.fn((type, value) => { if (type === 'replayer') state.replayer = value })
     const dispatch = vi.fn()
-    const kill = vi.fn()
-    await actions.replayBackTurn.call({ _vm: { $engine: { kill } } }, { state, commit, dispatch })
+    await actions.replayBackTurn({ state, commit, dispatch })
     expect(state.replayer).toMatchObject({ index: 2, playing: false })
-    expect(commit).toHaveBeenCalledWith('gameMessages', messages.slice(0, 2))
-    expect(kill).toHaveBeenCalled()
-    expect(dispatch).toHaveBeenCalledWith('handleStartMessage', { payload: {}, clock: 2 })
+    expect(dispatch).toHaveBeenCalledWith('rewindInPlace', messages.slice(0, 2))
     // the game is not closed, nor loaded again
     expect(dispatch).not.toHaveBeenCalledWith('close', expect.anything())
     expect(dispatch).not.toHaveBeenCalledWith('load', expect.anything())
+  })
+
+  it('rewound in place: the engine starts again with those moves made at once', async () => {
+    const messages = [{ type: 'PLACE_TILE', clock: 1 }, { type: 'COMMIT', clock: 2 }]
+    const commit = vi.fn()
+    const dispatch = vi.fn()
+    const kill = vi.fn()
+    await actions.rewindInPlace.call({ _vm: { $engine: { kill } } }, { commit, dispatch }, messages)
+    expect(commit).toHaveBeenCalledWith('gameMessages', messages)
+    expect(kill).toHaveBeenCalled()
+    expect(dispatch).toHaveBeenCalledWith('handleStartMessage', { payload: {}, clock: 2 })
+  })
+
+  it('dev Step Back in a local game: its server rewound too, then in place', async () => {
+    const messages = [{ clock: 1 }, { clock: 2 }, { clock: 3 }]
+    const state = { gameMessages: messages, replayer: null }
+    const rootState = { networking: { connectionType: 'local' } }
+    const dispatch = vi.fn()
+    const rewind = vi.fn(async () => true)
+    const done = await actions.stepBackInPlace.call({ _vm: { $server: { rewind } } }, { state, dispatch, rootState }, 2)
+    expect(done).toBe(true)
+    expect(rewind).toHaveBeenCalledWith(2, 2)
+    expect(dispatch).toHaveBeenCalledWith('rewindInPlace', messages.slice(0, 2))
+  })
+
+  it('dev Step Back in an online game: not in place (its moves live on the online server)', async () => {
+    const state = { gameMessages: [{}, {}], replayer: null }
+    const rewind = vi.fn(async () => true)
+    const done = await actions.stepBackInPlace.call({ _vm: { $server: { rewind } } }, { state, dispatch: vi.fn(), rootState: { networking: { connectionType: 'online' } } }, 1)
+    expect(done).toBe(false)
+    expect(rewind).not.toHaveBeenCalled()
   })
 
   it('"Next move" is quiet: the move made with no animation and no sound', async () => {

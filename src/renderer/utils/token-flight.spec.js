@@ -70,3 +70,54 @@ describe('followPlace: the board zoomed, panned or turned during a flight', () =
     delete globalThis.cancelAnimationFrame
   })
 })
+
+describe('flyToken: a ferry turned as it lies (turn, line)', () => {
+  afterEach(() => { delete HTMLElement.prototype.animate })
+
+  it('upright in the middle, turned to its road on the board; scaled by its length', async () => {
+    const calls = []
+    HTMLElement.prototype.animate = function (frames, options) {
+      calls.push({ frames, options })
+      return { finished: Promise.resolve() }
+    }
+    // a north–south ferry: a vertical line, 0 wide
+    await flyToken(() => element(0, 0, 20, 20), () => element(400, 300, 0, 48), document.createElement('img'),
+      { pause: false, turn: { to: () => 90 }, line: true })
+    const [start, middle, end] = calls[0].frames.map(f => f.transform)
+    expect(start).toMatch(/rotate\(0deg\)$/)
+    expect(middle).toBe('scale(1) rotate(0deg)')
+    expect(end).toMatch(/rotate\(90deg\)$/)
+    const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * 0.3)
+    expect(end).toContain(`scale(${48 / size})`)
+  })
+})
+
+describe('flyToken: always lands turned as its piece is drawn there', () => {
+  afterEach(() => { delete HTMLElement.prototype.animate })
+
+  it('its place turned on the screen (the board rotated): the landing turned the same', async () => {
+    const calls = []
+    HTMLElement.prototype.animate = function (frames, options) {
+      calls.push({ frames, options })
+      return { finished: Promise.resolve() }
+    }
+    // a token on a board turned a quarter: its screen matrix rotates by 90°
+    const place = { ...element(400, 300, 40, 40), getScreenCTM: () => ({ a: 0, b: 1, c: -1, d: 0 }) }
+    await flyToken(() => element(0, 0, 20, 20), () => place, document.createElement('img'), { pause: false })
+    const [start, middle, end] = calls[0].frames.map(f => f.transform)
+    expect(start).toMatch(/rotate\(0deg\)$/)
+    expect(middle).toBe('scale(1) rotate(0deg)')
+    expect(end).toMatch(/rotate\(90deg\)$/)
+  })
+
+  it('an upright place (a meeple, the supplies): no turn at all', async () => {
+    const calls = []
+    HTMLElement.prototype.animate = function (frames, options) {
+      calls.push({ frames, options })
+      return { finished: Promise.resolve() }
+    }
+    const place = { ...element(400, 300, 40, 40), getScreenCTM: () => ({ a: 1, b: 0, c: 0, d: 1 }) }
+    await flyToken(() => element(0, 0, 20, 20), () => place, document.createElement('img'), { pause: false })
+    expect(calls[0].frames.map(f => f.transform).join(' ')).not.toContain('rotate')
+  })
+})

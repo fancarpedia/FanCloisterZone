@@ -13,16 +13,16 @@ import { courierGhosts } from '@/utils/courier-ghosts'
 const DIR = path.dirname(fileURLToPath(import.meta.url))
 const CR = String.fromCharCode(13)
 const src = fs.readFileSync(path.join(DIR, 'PointsEvent.vue'), 'utf8').split(CR).join('')
-const branch = src.slice(src.indexOf("if (name.startsWith('courier.')) {"))
+const branch = src.slice(src.indexOf("if (name === 'courier' || name.startsWith('courier.')) {"))
 const branchBody = branch.slice(0, branch.indexOf('return\n') + 'return'.length)
 
 describe('the PointsEvent courier hover branch', () => {
   it('exists', () => {
-    expect(src).toContain("if (name.startsWith('courier.')) {")
+    expect(src).toContain("if (name === 'courier' || name.startsWith('courier.')) {")
   })
 
   it('runs before the generic branch that draws every listed meeple', () => {
-    expect(src.indexOf("name.startsWith('courier.')")).toBeLessThan(src.indexOf('if (meeples && meeples.length) {'))
+    expect(src.indexOf("name === 'courier' || name.startsWith('courier.')")).toBeLessThan(src.indexOf('if (meeples && meeples.length) {'))
   })
 
   it('highlights the scored feature', () => {

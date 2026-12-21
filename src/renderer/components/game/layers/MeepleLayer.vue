@@ -61,16 +61,18 @@
         :class="[colorCssClass(meeple.player), { placing: placingMeeples.includes(meeple.id) }]"
         :data-meeple-anchor="meeple.id"
       >
-        <!-- a shepherd taken by the wolf (board/wolfGhosts): shaken, then shrinks and fades -->
-        <g :class="{ 'taken-by-wolf': meeple.leaving }">
+        <!-- a shepherd taken by the wolf (board/wolfGhosts): its flock shaken, then shrinks and
+             fades; the shepherd itself flies home (wolfGhosts watcher) -->
+        <g>
           <FlockDetail
             v-if="meeple.type === 'Shepherd'"
+            :class="{ 'taken-by-wolf': meeple.leaving }"
             :meeple="meeple"
             :ghost-tokens="meeple.ghostTokens || null"
             :transform="`translate(${BASE_SIZE * 0.13} -${BASE_SIZE * 0.13})`"
           />
           <use
-            :class="{meeple: true, 'rot-90': meeple.rotate90}"
+            :class="{meeple: true, 'rot-90': meeple.rotate90, 'gone-home': meeple.leaving}"
             :x="-MEEPLE_SIZE / 2"
             :y="-MEEPLE_SIZE / 2"
             :width="MEEPLE_SIZE"
@@ -291,6 +293,14 @@ import { isMyPlayer, justUndone, movedByMe } from '@/utils/local-move'
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 const NEUTRAL_SVG = require('~/assets/neutral.svg')
 const NEUTRAL_FIGURES = ['count', 'mage', 'witch', 'bigtop', 'courier']
+
+// the Builder double turns in a history (engine `double-turn`, cause `builder`), and a key for each:
+// the turn part and the tile that granted it
+const builderTurnKey = ev => `${ev.turnIndex}:${ev.tile}`
+const builderTurnEvents = history => (history || []).flatMap((turn, turnIndex) => (turn.events || [])
+  .filter(e => e.type === 'double-turn' && e.cause === 'builder')
+  .map(e => ({ ...e, turnIndex })))
+const builderTurns = history => builderTurnEvents(history).map(builderTurnKey)
 
 // the neutral figures flying to their new place (flyNeutral): hidden on the board meanwhile — in
 // BOTH layers (the bridges' one too): a figure drawn by both (the Donkey, a Fairy on its own) is
@@ -549,6 +559,16 @@ export default {
   },
 
   watch: {
+    // Shepherds the wolf took (board/wolfGhosts, TokenLayer) stay on the board until it has landed:
+    // then they fly home to their supplies — only then (meeplesReturned leaves them out)
+    '$store.state.board.wolfGhosts' (now, before) {
+      if (this.deployedOnBridge) return
+      const wasLeaving = new Set((before || []).filter(g => g.leaving).map(g => g.key))
+      for (const g of (now || [])) {
+        if (g.leaving && !wasLeaving.has(g.key)) this.meeplesReturned(g.meeples, { now: true })
+      }
+    },
+
     meepleSelect (val) {
       this.mouseOver = null
     },
@@ -557,6 +577,13 @@ export default {
     // most; a game loaded or replayed sets many at once
     '$store.state.game.history' (now, before) {
       this.historyGrowth = (now || []).length - (before || []).length
+      // a Builder's double turn granted in play: the builder hops up and back onto its spot
+      if (before && this.historyGrowth >= 0 && this.historyGrowth <= 1) {
+        const known = new Set(builderTurns(before))
+        for (const ev of builderTurnEvents(now)) {
+          if (!known.has(builderTurnKey(ev))) this.builderHop(ev)
+        }
+      }
     },
 
     // the dragon roars at every step of its flight (sounds on: the beep setting) — a move to a
@@ -809,14 +836,23 @@ export default {
     // players' supplies, once the animations before have ended (a meeple placed this turn lands
     // on its feature first). The supply shows a kind back with none there before once it lands
     // (PlayerSupplyItem).
-    meeplesReturned (meeples) {
-      const flights = meeples.map(meeple => ({
+    // Shepherds the wolf took stay on the board as it flies (board/wolfGhosts, set by TokenLayer's
+    // watcher, maybe after this one: looked at a tick later) and fly home once it has landed
+    // (`now`: their flight then, not queued behind the wolf's).
+    async meeplesReturned (meeples, { now = false } = {}) {
+      let flights = meeples.map(meeple => ({
         meeple,
         from: screenBox(this.$el && this.$el.querySelector && this.$el.querySelector(`[data-meeple-anchor="${meeple.id}"]`))
       })).filter(({ from }) => from)
+      if (!now && flights.some(({ meeple }) => meeple.type === 'Shepherd')) {
+        await this.$nextTick()
+        const taken = new Set((this.$store.state.board.wolfGhosts || []).flatMap(g => g.meeples.map(m => m.id)))
+        flights = flights.filter(({ meeple }) => !taken.has(meeple.id))
+      }
       if (!flights.length) return
-      return queueAnimation(() => Promise.all(flights.map(({ meeple, from }) => flyBack(from, () => this.supplyFigure(meeple),
-        spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' })))))
+      const all = () => Promise.all(flights.map(({ meeple, from }) => flyBack(from, () => this.supplyFigure(meeple),
+        spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' }))))
+      return now ? all() : queueAnimation(all)
     },
 
     // a meeple now held as a prisoner (Tower): it went to its captor, not back to its supply (the
@@ -824,6 +860,28 @@ export default {
     isCaptured (meeple) {
       return (this.$store.state.game.players || []).some(p => (p.captured || []).some(c =>
         c.id === meeple.id || (c.player === meeple.player && c.type === meeple.type)))
+    },
+
+    // A Builder granting a double turn: it flies up from its spot, through the middle of the window,
+    // and lands back on it — as a move to the same place (by the layer that draws it). The player
+    // who placed the tile has seen it: no stop in the middle; the others see it held there.
+    builderHop (ev) {
+      const b = ev.builder
+      const meeple = b && (this.$store.state.game.deployedMeeples || []).find(m =>
+        m.player === ev.player && m.position && m.position[0] === b.position[0] && m.position[1] === b.position[1] &&
+        m.feature === b.feature && m.location === b.location)
+      const anchor = () => meeple && this.$el && this.$el.querySelector && this.$el.querySelector(`[data-meeple-anchor="${meeple.id}"]`)
+      if (!anchor()) return
+      const content = spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' })
+      // from where it stands when its turn comes (the animations before may have moved the board);
+      // the board's own hidden only then
+      let from = null
+      const onStart = () => {
+        from = screenBox(anchor())
+        this.placingMeeples.push(meeple.id)
+      }
+      return flyToken(() => from, anchor, content, { pause: !this.placedByMe(ev.player), onStart })
+        .finally(() => { this.placingMeeples = this.placingMeeples.filter(id => id !== meeple.id) })
     },
 
     // a meeple's figure in its player's supply (else the player's panel)
@@ -972,7 +1030,11 @@ export default {
 .fairy, .courier
   opacity: 0.9
 
-// a shepherd taken by the wolf, its flock with it: shaken, then shrinks away and fades
+// a shepherd taken by the wolf: it has flown home (its flight in its place)
+.gone-home
+  visibility: hidden
+
+// the flock of a shepherd taken by the wolf: shaken, then shrinks away and fades
 // (WOLF_TAKEN_MS in TokenLayer)
 .taken-by-wolf
   transform-box: fill-box

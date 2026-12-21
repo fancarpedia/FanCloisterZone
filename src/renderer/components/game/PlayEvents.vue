@@ -205,7 +205,12 @@ export default {
               item.rows[0].events[0].type === 'points') {
             item.rows.unshift({ events: [], height: 41 })
           }
-          item.rows[0].events.push({ type: 'current-action' })
+          // the marker carries the colour strip of the player it waits for — the turn's, or another
+          // (a Royal Privilege earned by someone else's score) (PlayEvent)
+          const actionPlayer = this.$store.state.game.action?.player
+          item.rows[0].events.push(actionPlayer != null
+            ? { type: 'current-action', player: actionPlayer }
+            : { type: 'current-action' })
         }
         if (!item.rows.length) {
           // A turn with no events produced no rows (e.g. an immediately-over game whose only

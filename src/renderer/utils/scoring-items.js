@@ -88,5 +88,10 @@ export const scoringItemLabel = (name, vm) => {
   if (sheep) return vm.$t('game.feature.sheep') + ' ×' + sheep[1]
   // flowers.FLOWERS_BLUE, …: the colour is shown by the icon
   if (name.startsWith('flowers.')) return vm.$t(ITEM_LABEL_KEYS.flowers)
+  // a Courier score's row, courier.<feature expression>: the feature it scored
+  if (name.startsWith('courier.')) {
+    const feature = name.split('.')[1]
+    return vm.$te(`game.feature.${feature}`) ? vm.$t(`game.feature.${feature}`) : feature
+  }
   return name
 }

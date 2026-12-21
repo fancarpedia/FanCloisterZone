@@ -34,8 +34,14 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 // no animation: reduced motion, or a quiet move (utils/quiet)
 const reducedMotion = noMotion
 
-// a screen box as a transform of the overlay (of `size`, centred on cx, cy)
-const toward = (box, size, cx, cy) => `translate(${box.x - cx}px, ${box.y - cy}px) scale(${Math.max(box.w, box.h) / size})`
+// a screen box as a transform of the overlay (of `size`, centred on cx, cy); turned by `deg` (a
+// number) when given. A line (a ferry) is measured without its stroke, turned in its box: its
+// length is the diagonal.
+const toward = (box, size, cx, cy, { deg = null, line = false } = {}) =>
+  `translate(${box.x - cx}px, ${box.y - cy}px) scale(${(line ? Math.hypot(box.w, box.h) : Math.max(box.w, box.h)) / size})` +
+  (deg === null ? '' : ` rotate(${deg}deg)`)
+// a flight that turns its piece: every frame names its turn, so they turn smoothly from one to the next
+const upright = (scale, turning) => (turning ? `${scale} rotate(0deg)` : scale)
 
 const href = asset => (asset && asset.default ? asset.default : asset)
 
@@ -71,10 +77,43 @@ export function spriteContent (asset, id, { boxClass = '', svgClass = '' } = {})
  * (utils/animation-queue). Resolves once it has landed (at once with reduced motion).
  * `pause: false`: through the middle without stopping there — one smooth flight (a Royal Privilege).
  */
-export function flyToken (from, to, content, { pause = true } = {}) {
+// `turn`: the piece as it lies at its start and at its end, turned there ({ from, to }: functions
+// giving degrees, read when needed — the board may turn meanwhile; upright in the middle), and
+// `line`: its place is a line (a ferry), measured by its length. `onStart`: called as the flight
+// starts (its turn in the queue has come), e.g. to hide the board's own piece only then
+export function flyToken (from, to, content, { pause = true, turn = {}, line = false, onStart = null } = {}) {
   // where it lands: its place looked up then, or where it was now (gone meanwhile: scored, …)
   const place = rememberedPlace(to)
-  return queueAnimation(() => (pause ? fly(from, place, content) : flyThrough(from, place, content)))
+  const look = { turn, line, toEl: to }
+  return queueAnimation(() => {
+    if (onStart) onStart()
+    return pause ? fly(from, place, content, look) : flyThrough(from, place, content, look)
+  })
+}
+
+// the start / end transform of a flight: the box, turned as the piece lies there (a turning flight)
+const lying = (box, size, cx, cy, deg, line, turning) => toward(box, size, cx, cy, { deg: turning ? (deg ? deg() || 0 : 0) : null, line })
+
+/** An element's turn on the screen, in degrees: its SVG transforms (the board's rotation, its own);
+ *  0 for anything else (the supplies, the panels). */
+export function screenAngle (el) {
+  const m = el && el.getScreenCTM ? el.getScreenCTM() : null
+  return m ? Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI) : 0
+}
+
+// the element a place function gives (else null: a screen box, nothing)
+const elementOf = place => {
+  const v = place ? place() : null
+  return v && v.getBoundingClientRect ? v : null
+}
+
+// How a flight turns its piece: as it lies where it starts (`source`, read at the start) and where
+// it lands (`toEl()`, read live: the board may turn meanwhile) — given (`turn`), else as drawn
+// there on the screen (screenAngle). { from, to, turning }: turning when either is turned.
+const turnsOf = (turn, source, toEl) => {
+  const startDeg = turn.from ? turn.from() : screenAngle(source && source.getBoundingClientRect ? source : null)
+  const to = turn.to || (() => screenAngle(elementOf(toEl)))
+  return { from: () => startDeg, to, turning: !!(turn.from || turn.to) || startDeg !== 0 || to() !== 0 }
 }
 
 /**
@@ -86,6 +125,8 @@ export async function flyBack (from, to, content) {
   if (reducedMotion() || typeof document === 'undefined') return
   // an element, or its screen box read earlier (it may be gone from the board by now)
   const start = from && from.getBoundingClientRect ? screenBox(from) : from
+  // turned as it lay there (the board's rotation, its own), upright where it is kept
+  const startDeg = screenAngle(from && from.getBoundingClientRect ? from : null)
   // where it goes, read every frame (followPlace): an element, or a screen box
   const place = () => {
     const target = to ? to() : null
@@ -108,9 +149,10 @@ export async function flyBack (from, to, content) {
   document.body.appendChild(box)
   try {
     if (!box.animate) return
+    const turned = startDeg !== 0
     const framesFor = e => [
-      { transform: 'none', opacity: 1 },
-      e ? { transform: toward(e, size, start.x, start.y), opacity: 0.9 } : { transform: 'scale(0.05)', opacity: 0 }
+      { transform: turned ? `rotate(${startDeg}deg)` : 'none', opacity: 1 },
+      e ? { transform: toward(e, size, start.x, start.y, { deg: turned ? 0 : null }), opacity: 0.9 } : { transform: upright('scale(0.05)', turned), opacity: 0 }
     ]
     await followPlace(box.animate(framesFor(end), { duration: BACK_MS, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' }), place, framesFor)
   } finally {
@@ -120,13 +162,15 @@ export async function flyBack (from, to, content) {
 
 // through the middle of the window without stopping there: one smooth flight from where it was
 // kept, growing and glowing on the way through the middle, onto its place
-async function flyThrough (from, to, content) {
+async function flyThrough (from, to, content, { turn = {}, line = false, toEl = null } = {}) {
   if (reducedMotion() || typeof document === 'undefined') return
   const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
   const cx = window.innerWidth / 2
   const cy = window.innerHeight / 2
   const source = from ? from() : null
   const start = source && source.getBoundingClientRect ? screenBox(source) : source
+  // turned as it lies where it starts and where it lands
+  const { from: fromDeg, to: toDeg, turning } = turnsOf(turn, source, toEl)
   // its place when it starts (rememberedPlace: a box), followed while it flies (followPlace)
   const end = to()
   const box = content
@@ -147,9 +191,9 @@ async function flyThrough (from, to, content) {
     if (!box.animate) return
     // its place followed while it flies: the board zoomed, panned or turned meanwhile
     const framesFor = e => [
-      start ? { transform: toward(start, size, cx, cy), filter: noGlow, opacity: 1 } : { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
-      { transform: 'scale(1)', filter: glow, opacity: 1 },
-      { transform: e ? toward(e, size, cx, cy) : 'scale(0.05)', filter: noGlow, opacity: e ? 1 : 0 }
+      start ? { transform: lying(start, size, cx, cy, fromDeg, line, turning), filter: noGlow, opacity: 1 } : { transform: upright('scale(0.05)', turning), filter: noGlow, opacity: 0 },
+      { transform: upright('scale(1)', turning), filter: glow, opacity: 1 },
+      { transform: e ? lying(e, size, cx, cy, toDeg, line, turning) : upright('scale(0.05)', turning), filter: noGlow, opacity: e ? 1 : 0 }
     ]
     await followPlace(box.animate(framesFor(end), { duration: THROUGH_MS, easing: 'ease-in-out', fill: 'forwards' }), to, framesFor)
   } finally {
@@ -157,7 +201,7 @@ async function flyThrough (from, to, content) {
   }
 }
 
-async function fly (from, to, content) {
+async function fly (from, to, content, { turn = {}, line = false, toEl = null } = {}) {
   if (reducedMotion() || typeof document === 'undefined') return
   const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
   const cx = window.innerWidth / 2
@@ -180,16 +224,18 @@ async function fly (from, to, content) {
     if (!box.animate) return
     const source = from ? from() : null
     const start = source && source.getBoundingClientRect ? screenBox(source) : source
+    // turned as it lies where it starts and where it lands
+    const { from: fromDeg, to: toDeg, turning } = turnsOf(turn, source, toEl)
     await box.animate([
-      start ? { transform: toward(start, size, cx, cy), filter: noGlow, opacity: 1 } : { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
-      { transform: 'scale(1)', filter: glow, opacity: 1 }
+      start ? { transform: lying(start, size, cx, cy, fromDeg, line, turning), filter: noGlow, opacity: 1 } : { transform: upright('scale(0.05)', turning), filter: noGlow, opacity: 0 },
+      { transform: upright('scale(1)', turning), filter: glow, opacity: 1 }
     ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
     await sleep(SHOWN_MS)
     const end = to()
     // its place followed while it lands: the board zoomed, panned or turned meanwhile
     const framesFor = e => [
-      { transform: 'scale(1)', filter: glow, opacity: 1 },
-      { transform: e ? toward(e, size, cx, cy) : 'scale(0.05)', filter: noGlow, opacity: e ? 1 : 0 }
+      { transform: upright('scale(1)', turning), filter: glow, opacity: 1 },
+      { transform: e ? lying(e, size, cx, cy, toDeg, line, turning) : upright('scale(0.05)', turning), filter: noGlow, opacity: e ? 1 : 0 }
     ]
     await followPlace(box.animate(framesFor(end), { duration: LAND_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }), to, framesFor)
   } finally {

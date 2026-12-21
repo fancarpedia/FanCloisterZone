@@ -44,7 +44,7 @@ describe('courier move hover', () => {
   })
 
   it('collects the courier.* scoring that follows the move, up to the next courier move', () => {
-    expect(moved).toContain("if ((p.name || '').startsWith('courier.')) out.push(p)")
+    expect(moved).toContain("if (p.name === 'courier' || (p.name || '').startsWith('courier.')) out.push(p)")
     expect(moved).toContain("if (e.type === 'neutral-moved' && (e.figure || '').startsWith('courier')) break")
   })
 
@@ -68,7 +68,7 @@ describe('courier move hover', () => {
 
 describe('courier points show where the courier stood', () => {
   const points = read('PointsEvent.vue')
-  const branch = points.slice(points.indexOf("if (name.startsWith('courier.')) {"))
+  const branch = points.slice(points.indexOf("if (name === 'courier' || name.startsWith('courier.')) {"))
   const body = branch.slice(0, branch.indexOf('return'))
 
   it('ghost the courier at the destination of the move before them, beside its meeple, once it has moved on', () => {
@@ -98,7 +98,7 @@ describe('courier points show where the courier stood', () => {
 describe('courier points of a range feature', () => {
   const points = read('PointsEvent.vue')
   it('light the tiles that earned them', () => {
-    const branch = points.slice(points.indexOf("if (name.startsWith('courier.')) {"))
+    const branch = points.slice(points.indexOf("if (name === 'courier' || name.startsWith('courier.')) {"))
     expect(branch.slice(0, 800)).toContain('this.showTiles(ptr.positions, extraPoints)')
   })
 })

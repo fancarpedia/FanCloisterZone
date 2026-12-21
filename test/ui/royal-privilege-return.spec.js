@@ -9,7 +9,7 @@ vi.mock('electron', () => import('./electron-stub.js'))
 vi.mock('@/utils/token-flight', async importOriginal => ({ ...(await importOriginal()), flyBack: vi.fn(() => Promise.resolve()) }))
 
 const { flyBack } = await import('@/utils/token-flight')
-const { commonSupplyElement } = await import('@/utils/award-flight')
+const { royalPrivilegeSupply } = await import('@/utils/royal-privileges-flight')
 const TokenLayer = (await import('@/components/game/layers/TokenLayer.vue')).default
 
 describe('TokenLayer: a revealed Royal Privilege goes back to the common supply', () => {
@@ -28,7 +28,8 @@ describe('TokenLayer: a revealed Royal Privilege goes back to the common supply'
     expect(flyBack).toHaveBeenCalledTimes(1)
     const [from, to, content] = flyBack.mock.calls[0]
     expect(from).toBe(anchor)
-    expect(to).toBe(commonSupplyElement)
+    // to the Royal Privileges' own stack in the common supply
+    expect(to).toBe(royalPrivilegeSupply)
     // a copy of the face, in an svg of its own
     expect(content.tagName).toBe('svg')
     expect(content.firstChild.getAttribute('data-reveal-face')).toBe('k1')

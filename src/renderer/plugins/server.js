@@ -41,6 +41,12 @@ export default ({ app }, inject) => {
 
     async dump () {
       return await ipcRenderer.invoke('localserver.dump')
+    },
+
+    // Dev "Step Back": the game's moves on this window's server cut to the first `count`; false
+    // when there is no server to rewind
+    async rewind (count, clock) {
+      return !!(running && await ipcRenderer.invoke('localserver.rewind', { count, clock }))
     }
   }
 }

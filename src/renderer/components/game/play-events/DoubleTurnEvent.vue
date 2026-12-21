@@ -33,9 +33,10 @@ import { isMeepleOffSpot } from '@/utils/meeple-spot'
 // enters the game), so its placer plays the first tile of the main deck too. Shown as that lake
 // tile; hovering explains it and lights the lake up.
 //
-// cause `builder` — the second part of a Builder double turn (engine history `double-turn`, cause `builder`):
-// { player, builder: { meeple, position, feature, location }, tile: [x, y] } — where the builder
-// stood and the tile of the first part that extended its feature.
+// cause `builder` — a Builder double turn, shown the moment it is granted, in the turn part that
+// granted it: { player, builder: { meeple, position, feature, location }, tile: [x, y],
+// secondTile?: [x, y], secondDiscarded?: true } — where the builder stood, the tile that extended
+// its feature, and (once placed) the tile of the second part, or its discard.
 //
 // Hovering it says why the player got another turn (PlacementPanel, kind 'double-turn'), lights up
 // the extended feature with that tile and the builder's spot, and draws the builder back, pulsing,
@@ -49,9 +50,7 @@ export default {
   props: {
     ev: { type: Object, required: true },
     // the turn's player (PlayEvent passes it to every event); the builder's owner is ev.player
-    player: { type: Number, default: null },
-    // all events of this (second) turn part — the tile placed in it
-    siblings: { type: Array, default: () => [] }
+    player: { type: Number, default: null }
   },
 
   computed: {
@@ -65,16 +64,15 @@ export default {
       return (this.ev.builder && this.ev.builder.meeple) || 'Builder'
     },
 
-    // where the tile of the second part was placed (it starts this entry), or null
+    // where the tile of the second part was placed, or null (not yet)
     secondTile () {
-      const ev = this.siblings.find(e => e.type === 'tile-placed')
-      return ev ? ev.position : null
+      return this.ev.secondTile || null
     },
 
     // the second part is being played right now and its tile is not placed yet: the tile on turn
     // (the action's tile to place), as { id, rotation } — shown unturned
     pendingTile () {
-      if (this.secondTile || this.siblings.some(e => e.type === 'tile-discarded')) return null
+      if (this.secondTile || this.ev.secondDiscarded) return null
       const action = this.$store.state.game.action
       const item = action && (action.items || []).find(i => i.type === 'TilePlacement' && i.tileId)
       return item ? { id: item.tileId, rotation: 0 } : null

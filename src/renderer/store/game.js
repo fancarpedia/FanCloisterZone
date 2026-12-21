@@ -881,12 +881,30 @@ export const actions = {
     if (!r || r.index <= 0) return
     const target = replayTurnStart(r.messages, r.index)
     console.log(`%c dev %c replay back a turn: move ${r.index} -> ${target}`, 'color: #888', '')
-    const replayed = r.messages.slice(0, target)
     commit('replayer', { ...r, index: target, playing: false, autoStart: false })
-    commit('gameMessages', replayed)
+    await dispatch('rewindInPlace', r.messages.slice(0, target))
+  },
+
+  // The game as it stood after `messages` (its first moves), in place: the window, its server and
+  // the board stay; only the engine starts again, the moves made at once as when a saved game is
+  // opened (handleStartMessage). The replay's "Back a turn" and dev Step Back.
+  async rewindInPlace ({ commit, dispatch }, messages) {
+    commit('gameMessages', messages)
     this._vm.$engine.kill()
-    const last = replayed[replayed.length - 1]
+    const last = messages[messages.length - 1]
     await dispatch('handleStartMessage', { payload: {}, clock: last ? last.clock || 0 : 0 })
+  },
+
+  // Dev Step Back in a local game: its server's moves cut to the first `count` too, then the game
+  // rewound in place (rewindInPlace) — smooth, as the replay's "Back a turn". False when it cannot
+  // be (an online game: its moves live on the online server; no local server to rewind).
+  async stepBackInPlace ({ state, dispatch, rootState }, count) {
+    if (rootState.networking.connectionType === 'online' || state.replayer) return false
+    const messages = state.gameMessages.slice(0, count)
+    const last = messages[messages.length - 1]
+    if (!this._vm.$server || !await this._vm.$server.rewind(count, last ? last.clock || 0 : 0)) return false
+    await dispatch('rewindInPlace', messages)
+    return true
   },
 
   // Dev: the current game minus the last message of its history, reloaded through the regular
@@ -903,6 +921,8 @@ export const actions = {
     const last = content.replay[content.replay.length - 1]
     content.clock = last && last.clock ? last.clock : 0
     console.log(`%c dev %c step back: ${state.gameMessages.length} -> ${content.replay.length} messages`, 'color: #888', '')
+    // a local game: in place, smooth (as the replay's "Back a turn")
+    if (await dispatch('stepBackInPlace', content.replay.length)) return
     // An online game is left running: the stepped-back copy opens in a new local game window.
     // Turning the online game's own window into a local game would tear down its online connection,
     // and a game window closes itself once that connection is gone.
@@ -928,6 +948,7 @@ export const actions = {
     const last = content.replay[content.replay.length - 1]
     content.clock = last && last.clock ? last.clock : 0
     console.log(`%c dev %c step back to message ${index + 1}: ${state.gameMessages.length} -> ${content.replay.length} messages`, 'color: #888', '')
+    if (await dispatch('stepBackInPlace', content.replay.length)) return
     if (online && this._vm.$windows && this._vm.$windows.openGame({ kind: 'load', payload: { saved: content, forceLocal: true } }, { force: true })) {
       return
     }

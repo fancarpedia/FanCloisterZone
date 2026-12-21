@@ -1,12 +1,15 @@
 <template>
   <div
-    :class="`${ev.type === 'points' || ev.type === 'token-received' ? 'score-event' : 'play-event'} ev-${ev.type}`"
+    :class="[`${ev.type === 'points' || ev.type === 'token-received' ? 'score-event' : 'play-event'} ev-${ev.type}`, { 'by-other': byOther }]"
   >
+    <!-- done (or awaited) by another player than the turn's — a Royal Privilege laid by whoever
+         earned it: their colour strip before it -->
+    <div v-if="byOther" :class="['other-player-strip', colorCssClass(ev.player), 'color-bg']" />
     <component
       :is="component"
       v-if="component"
       :ev="ev"
-      :player="player"
+      :player="byOther ? ev.player : player"
       v-bind="extraProps"
     />
     <div v-else-if="ev.type === 'current-action'" class="current-action" />
@@ -15,6 +18,8 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex'
+
 import CastleCreatedEvent from '@/components/game/play-events/CastleCreatedEvent'
 import CoopGameLostEvent from '@/components/game/play-events/CoopGameLostEvent'
 import DragonBlockedEvent from '@/components/game/play-events/DragonBlockedEvent'
@@ -107,20 +112,29 @@ export default {
   },
 
   computed: {
+    ...mapGetters({ colorCssClass: 'game/colorCssClass' }),
+
+    // the colour strip of the player who made it, when not the turn's player (a Royal Privilege
+    // laid on someone else's score); the move waited for always carries the strip of its player
+    byOther () {
+      if (this.ev.type === 'current-action') return this.ev.player != null
+      return this.ev.player != null && this.player != null && this.ev.player !== this.player &&
+        this.ev.type === 'token-placed'
+    },
+
     component () {
       return MAPPING[this.ev.type] || null
     },
 
     // a courier move shows the points it scored; courier points show where the courier stood
     extraProps () {
-      // (a builder's double turn shows the tile placed in the second part, from its own turn's events)
       // (a dragon move / a meeple it ate show the whole flight: its path and everything it ate)
       // (a bazaar tile tells whether it was the last one, handed out without an auction)
       // (a City of Carcassonne deployment draws the meeples of the scores that allowed it)
       // (a co-op loss shows the tile placed in the turn that lost it)
       // (a refused La Porxada swap shows the follower removed for it)
       // (a meteorite impact / what it removed show the whole impact: its squares and what it removed)
-      return [NeutralMovedEvent, PointsEvent, DoubleTurnEvent, DragonMovedEvent, DragonBlockedEvent, MeepleReturnedEvent, TileAuctionedEvent, MeepleDeployedEvent, CoopGameLostEvent, LaPorxadaRefusedEvent, DiceSixRollEvent, FlierDiceRollEvent, TokenRemovedEvent].includes(this.component)
+      return [NeutralMovedEvent, PointsEvent, DragonMovedEvent, DragonBlockedEvent, MeepleReturnedEvent, TileAuctionedEvent, MeepleDeployedEvent, CoopGameLostEvent, LaPorxadaRefusedEvent, DiceSixRollEvent, FlierDiceRollEvent, TokenRemovedEvent].includes(this.component)
         ? { siblings: this.siblings }
         : {}
     }
@@ -156,6 +170,18 @@ export default {
     box-sizing: content-box
     margin-bottom: -1px
     padding-bottom: 1px
+
+.play-event.by-other
+  position: relative
+
+.other-player-strip
+  position: absolute
+  left: 0
+  top: 0
+  bottom: 0
+  width: 4px
+  margin: 0 !important
+  padding: 0 !important
 
 .play-event.ev-current-action
   background: transparent !important

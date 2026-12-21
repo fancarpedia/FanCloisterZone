@@ -167,11 +167,15 @@ export default {
       // draw every follower that was on it back where it stood, ringed as counted.
       // Where the courier came from is shown on its move bullet, not here; only where it stood
       // when these points were scored is.
-      if (name.startsWith('courier.')) {
+      if (name === 'courier' || name.startsWith('courier.')) {
         // the courier's spot also gets a circle in the dimming, as on its move bullet
         const at = this.courierPosition()
         const extraPoints = at ? [at] : []
-        if (ptr && ptr.positions) {
+        if (points.parts && points.parts.length) {
+          // one score for every feature it scored: all of them lit, a range feature (monastery,
+          // garden, …) by its own feature
+          this.emphasizeFeatures(points.parts.map(part => part.ptr && this.featureOn(part.ptr.featurePointer || part.ptr)), extraPoints)
+        } else if (ptr && ptr.positions) {
           // a range feature (monastery, garden, …): the tiles around it earned the points
           this.showTiles(ptr.positions, extraPoints)
         } else if (ptr) {

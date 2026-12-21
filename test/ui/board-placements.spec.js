@@ -45,7 +45,9 @@ describe('TokenLayer: pieces put on the board', () => {
     expect(ctx.placeOnBoard.mock.calls[3][1]()).toBe(pile)
     // through the middle of the window without stopping there
     expect(ctx.placeOnBoard.mock.calls[3][3]).toEqual({ pause: false })
-    expect(ctx.placeOnBoard.mock.calls[0][3]).toEqual({ pause: true }) // a ferry: another player's move stops in the middle
+    // a ferry: another player's move stops in the middle; turned to lie as on the board (a line)
+    expect(ctx.placeOnBoard.mock.calls[0][3]).toMatchObject({ pause: true, line: true })
+    expect(typeof ctx.placeOnBoard.mock.calls[0][3].turn.to).toBe('function')
   })
 
   it("a Little Building from its builder's supply", () => {

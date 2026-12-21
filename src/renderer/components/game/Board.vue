@@ -2,7 +2,7 @@
   <svg
     ref="svg"
     class="board"
-    :class="{ 'overlay': overlay }"
+    :class="{ 'overlay': overlay, idle: $store.state.board.idle }"
     draggable
     @wheel.passive="onWheel"
     @pointerdown="onPointerDown"
@@ -825,6 +825,30 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+// the player on this computer has let their move wait a while (board/idle, ActionPanel): what they
+// can choose now on the board pulses, whatever the step (a tile's spots, a feature, a ferry, …)
+.board.idle :deep(#tile-placement-layer),
+.board.idle :deep(#tile-select-layer),
+.board.idle :deep(#feature-select-layer),
+.board.idle :deep(#ferry-change-layer),
+.board.idle :deep(#castle-base-select-layer),
+.board.idle :deep(#dragon-move-layer),
+.board.idle :deep(#bridge-select-layer),
+.board.idle :deep(#tower-select-layer),
+.board.idle :deep(#tunnel-select-layer),
+.board.idle :deep(#wagon-phase-layer)
+  animation: idle-pulse 1.6s ease-in-out infinite
+
+@keyframes idle-pulse
+  0%, 100%
+    opacity: 1
+  50%
+    opacity: 0.35
+
+@media (prefers-reduced-motion: reduce)
+  .board.idle :deep(*)
+    animation: none
+
 .board
   user-select: none
   // Claim touch gestures for the board. Without this the browser consumes a drag as a page scroll

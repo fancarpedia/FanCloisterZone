@@ -22,9 +22,11 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const reducedMotion = noMotion
 
 // an element's screen box: { x, y (its middle), w, h }, or null when not shown
+// A box with no width but a height is a place too: an SVG line is measured without its stroke, so
+// a north–south ferry (a vertical line) is 0 wide — only an element not drawn at all (0 × 0) is not.
 export const screenBox = el => {
   const rect = el ? el.getBoundingClientRect() : null
-  return rect && rect.width ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, w: rect.width, h: rect.height } : null
+  return rect && (rect.width || rect.height) ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, w: rect.width, h: rect.height } : null
 }
 
 // a place as a screen box: an element (read now) or a screen box already

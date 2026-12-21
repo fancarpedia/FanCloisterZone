@@ -497,8 +497,10 @@ export default {
                   // (black-)fairy.turn (turn start) vs .completed (scored-feature bonus)
                   addItem(cat, name, idx, points)
                 } else if (cat === 'courier') {
-                  // courier.<feature expression> — group by the scored feature
-                  addItem(cat, 'feature.' + (name.split('.')[1] || 'other'), idx, points)
+                  // group by the scored feature: one score with a courier.<feature> row per feature
+                  // (older: one courier.<feature> score per feature)
+                  const rows = name === 'courier' ? (items || []) : [{ name, points }]
+                  rows.forEach(it => addItem(cat, 'feature.' + ((it.name || '').split('.')[1] || 'other'), idx, it.points))
                 } else if (cat === 'royal-privilege') {
                   // royal-privilege.placed (token laid) vs royal-privilege.<kind> (token turned over)
                   addItem(cat, name === 'royal-privilege.placed' ? name : 'royal-privilege.revealed', idx, points)

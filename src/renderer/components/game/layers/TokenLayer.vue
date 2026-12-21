@@ -197,9 +197,10 @@ import AnimalToken from '@/components/game/tokens/AnimalToken'
 import { playBleat, playHowl, playTadaa } from '@/utils/sheep-sound'
 import { revealAxis } from '@/utils/royal-privileges'
 import { commonSupplyElement } from '@/utils/award-flight'
+import { royalPrivilegeSupply } from '@/utils/royal-privileges-flight'
 import { commonSupplyItem, commonSupplyStart, takeDeparture } from '@/utils/supply-departures'
 import { justUndone, movedByMe } from '@/utils/local-move'
-import { flyBack, flyToken, imageContent, placingOnBoard } from '@/utils/token-flight'
+import { flyBack, flyToken, imageContent, placingOnBoard, screenAngle } from '@/utils/token-flight'
 import { screenBox } from '@/utils/dragon-flight'
 import { bigTopReveal } from '@/utils/big-top-flight'
 import { queueAnimation } from '@/utils/animation-queue'
@@ -209,6 +210,8 @@ import { noMotion } from '@/utils/quiet'
 const TOKENS_SVG = require('~/assets/tokens.svg')
 const GOLD_PNG = require('~/assets/figures/gold.png')
 const FERRY_PNG = require('~/assets/figures/ferry.png')
+// a ferry's road, as drawn (ferryTransform): the angle of its line
+const FERRY_ANGLES = { WE: 0, NS: 90, NW: -45, SW: 45, NE: 45, SE: -45 }
 const ROYAL_PRIVILEGE_PNG = require('~/assets/figures/royal_privilege.png')
 const LB_SHED_PNG = require('~/assets/figures/lb_shed.png')
 const LB_HOUSE_PNG = require('~/assets/figures/lb_house.png')
@@ -407,7 +410,8 @@ export default {
       const knownFerries = new Set((before.FERRY || []).map(f => this.ferryKey(f)))
       for (const ferry of now.FERRY || []) {
         // the ferry as the action panel shows it (FerryPhaseAction)
-        if (!knownFerries.has(this.ferryKey(ferry))) this.placeOnBoard(this.ferryKey(ferry), fromSupply('FERRY'), () => imageContent(FERRY_PNG), { pause })
+        // turned on its way to lie as the ferry does on the board (its road, the board's turn)
+        if (!knownFerries.has(this.ferryKey(ferry))) this.placeOnBoard(this.ferryKey(ferry), fromSupply('FERRY'), () => imageContent(FERRY_PNG), { pause, turn: { to: () => this.ferryAngle(ferry.location) }, line: true })
       }
       const goldBefore = new Map((before.GOLD || []).map(g => [posKey(g.position), g.count]))
       for (const gold of now.GOLD || []) {
@@ -447,7 +451,7 @@ export default {
         // the pile that lost a token (else the common supply: the scoring board is not shown)
         const piles = now.ROYAL_PRIVILEGE_PILES || {}
         const pile = Object.keys(piles).find(place => piles[place] < ((before.ROYAL_PRIVILEGE_PILES || {})[place] || 0))
-        const from = () => (pile !== undefined && document.querySelector(`[data-award-to="rp-pile-${pile}"]`)) || commonSupplyElement()
+        const from = () => (pile !== undefined && document.querySelector(`[data-award-to="rp-pile-${pile}"]`)) || royalPrivilegeSupply()
         // its score's highlight once it has landed
         // from the scoring board through the middle (no stop there) to its place, the place marked
         for (const p of added) this.placeOnBoard('rp-' + posKey(p), from, () => imageContent(ROYAL_PRIVILEGE_PNG), { pause: false }).then(() => this.highlightPlaced(p))
@@ -634,7 +638,7 @@ export default {
       const anchor = this.$el && this.$el.querySelector(`[data-reveal="${shown.key}"]`)
       const content = face ? revealedFaceContent(face) : null
       this.revealing = this.revealing.filter(x => x !== shown)
-      if (content && anchor) flyBack(anchor, commonSupplyElement, content)
+      if (content && anchor) flyBack(anchor, royalPrivilegeSupply, content)
     },
 
     // A Gambler's Luck shield just rolled: the shield comes out of the common supply
@@ -673,7 +677,10 @@ export default {
       const toSupply = id => () => commonSupplyItem(id) || commonSupplyElement()
       const nowFerries = new Set((now.FERRY || []).map(f => this.ferryKey(f)))
       for (const ferry of before.FERRY || []) {
-        if (!nowFerries.has(this.ferryKey(ferry))) back(this.ferryKey(ferry), toSupply('FERRY'), FERRY_PNG)
+        // turned back upright on its way, from lying as it did on the board
+        if (!nowFerries.has(this.ferryKey(ferry))) {
+          this.pieceBack(this.ferryKey(ferry), toSupply('FERRY'), () => imageContent(FERRY_PNG), { turn: { from: () => this.ferryAngle(ferry.location) }, line: true })
+        }
       }
       const goldNow = new Map((now.GOLD || []).map(g => [posKey(g.position), g.count]))
       for (const gold of before.GOLD || []) {
@@ -707,19 +714,22 @@ export default {
       const pile = Object.keys(piles).find(place => piles[place] > ((before.ROYAL_PRIVILEGE_PILES || {})[place] || 0))
       for (const p of before.ROYAL_PRIVILEGE || []) {
         if (!rpNow.has(posKey(p))) {
-          back('rp-' + posKey(p), () => (pile !== undefined && document.querySelector(`[data-award-to="rp-pile-${pile}"]`)) || commonSupplyElement(), ROYAL_PRIVILEGE_PNG)
+          back('rp-' + posKey(p), () => (pile !== undefined && document.querySelector(`[data-award-to="rp-pile-${pile}"]`)) || royalPrivilegeSupply(), ROYAL_PRIVILEGE_PNG)
         }
       }
     },
 
     // a piece off the board (key: its data-place-anchor) flies from its place, read now, to `to()`
     // — through the middle, no stop there for the player who did it (utils/local-move)
-    async pieceBack (key, to, content) {
-      const from = screenBox(this.$el && this.$el.querySelector(`[data-place-anchor="${key}"]`))
+    async pieceBack (key, to, content, look = {}) {
+      const el = this.$el && this.$el.querySelector(`[data-place-anchor="${key}"]`)
+      const from = screenBox(el)
       if (!from) return
+      // turned as it lay on the board (read now: it is gone once the board is redrawn)
+      const deg = screenAngle(el)
       const pause = !movedByMe(this.$store)
       await this.$nextTick()
-      await flyToken(() => from, to, content(), { pause })
+      await flyToken(() => from, to, content(), { pause, ...look, turn: { from: () => deg, ...(look.turn || {}) } })
     },
 
     // a piece put on the board (key: its data-place-anchor) flies there from `from()`, shown in
@@ -1074,6 +1084,11 @@ export default {
     isUnderPlacement (position) {
       const over = this.placementMouseOver && this.placementMouseOver[0]
       return !!over && over[0] === position[0] && over[1] === position[1]
+    },
+
+    // a ferry's angle on the screen: its road's (ferryTransform) and the board's turn
+    ferryAngle (location) {
+      return (FERRY_ANGLES[location] || 0) + (this.$store.state.board.rotate || 0)
     },
 
     ferryTransform (location) {

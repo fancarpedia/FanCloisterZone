@@ -32,6 +32,9 @@ export const state = () => ({
   // Monastery token: AWARD_TOKENS, marked data-award-item): the board focuses its highlight as for
   // a hovered history event (Board: pan, zoomed out to fit)
   focusHover: false,
+  // the player on this computer has let their move wait a while (ActionPanel): the board's choices
+  // for it pulse (Board)
+  idle: false,
   layers: {},
   tilePlacementMouseOver: null, // select tile from TilePlacementLayer must be drawn together with regular tils by TileLayer
   // the red-crossed spot under the pointer (TilePlacementLayer): the engine's reasons why the tile
@@ -95,6 +98,10 @@ export const mutations = {
 
   historyHover (state, value) {
     state.historyHover = !!value
+  },
+
+  idle (state, value) {
+    state.idle = !!value
   },
 
   focusHover (state, value) {
@@ -219,9 +226,10 @@ export const actions = {
   // with the token's own cell. The whole range is outlined in red as the Wagon's move range, and every
   // follower it counted is ringed where it stood (it may have left the board since). `pulse`: the
   // followers also swell, to catch the eye at the reveal.
-  showRoyalPrivilege ({ dispatch, rootState }, { kind, position, meeples, littleBuildings = false, pulse = false }) {
+  // `later`: the tiles placed after the moment shown (a hovered placement): not lit, not there yet.
+  showRoyalPrivilege ({ dispatch, rootState }, { kind, position, meeples, littleBuildings = false, pulse = false, later = [] }) {
     const { placedTiles, tokens } = rootState.game
-    const tiles = placedTiles || []
+    const tiles = (placedTiles || []).filter(({ position: p }) => !later.some(l => l[0] === p[0] && l[1] === p[1]))
     const has = ([x, y]) => tiles.some(({ position: p }) => p[0] === x && p[1] === y)
     let cells
     let revealed = null

@@ -17,6 +17,7 @@
 </template>
 
 <script>
+import { afterFlights } from '@/utils/animation-queue'
 import { bus } from '@/utils/event-bus'
 
 export default {
@@ -60,8 +61,15 @@ export default {
       }
     },
 
-    hideLayer () {
-      this.$store.dispatch('board/hideLayer', { layer: 'FerryChangeLayer' })
+    // The positions stay shown till the placed ferry has landed (its flight, TokenLayer) — and
+    // are left alone if another ferry choice has shown its own meanwhile.
+    async hideLayer () {
+      const options = layer => layer && layer.options
+      const shown = options(this.$store.state.board.layers.FerryChangeLayer)
+      await afterFlights()
+      if (options(this.$store.state.board.layers.FerryChangeLayer) === shown) {
+        this.$store.dispatch('board/hideLayer', { layer: 'FerryChangeLayer' })
+      }
     },
 
     async onSelect (opt) {

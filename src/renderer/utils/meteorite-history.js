@@ -48,16 +48,15 @@ const ptrPosition = ptr => {
   return fp.position || null
 }
 
-// the tiles placed after `impact` (later in its turn or in a later turn): not on the board then
-const tilesPlacedAfter = (impact, history) => {
+// the tiles placed after the history event `event` (later in its turn or in a later turn): not on
+// the board then. The event is the history's own object, or its dev-mode copy (historyKey).
+export const tilesPlacedAfter = (event, history) => {
   const out = []
   let seen = false
-  for (const turn of history || []) {
-    for (const e of turn.events || []) {
-      if (e === impact) seen = true
-      else if (seen && e.type === 'tile-placed' && e.position) out.push(e.position)
-    }
-  }
+  ;(history || []).forEach((turn, t) => (turn.events || []).forEach((e, i) => {
+    if (e === event || (event && event.historyKey === `history[${t}].events[${i}]`)) seen = true
+    else if (seen && e.type === 'tile-placed' && e.position) out.push(e.position)
+  }))
   return out
 }
 

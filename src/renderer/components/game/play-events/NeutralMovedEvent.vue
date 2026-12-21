@@ -253,7 +253,7 @@ export default {
         if (e.type === 'neutral-moved' && (e.figure || '').startsWith('courier')) break
         if (e.type !== 'points') continue
         for (const p of e.points || []) {
-          if ((p.name || '').startsWith('courier.')) out.push(p)
+          if (p.name === 'courier' || (p.name || '').startsWith('courier.')) out.push(p)
         }
       }
       return out
