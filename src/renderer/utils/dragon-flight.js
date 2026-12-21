@@ -26,6 +26,20 @@ export const screenBox = el => {
   return rect && rect.width ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, w: rect.width, h: rect.height } : null
 }
 
+// a place as a screen box: an element (read now) or a screen box already
+const boxOf = place => (place && place.getBoundingClientRect ? screenBox(place) : place) || null
+
+/**
+ * The place a flight lands on, `to()` looked up when it lands (the board may have moved) — or,
+ * once it is gone (e.g. the follower was scored and returned while earlier animations played:
+ * confirm pressed quickly), where it was when the flight was asked for, read now. So a flight
+ * always lands where its piece was put, never fading out in the middle.
+ */
+export function rememberedPlace (to) {
+  const known = to ? boxOf(to()) : null
+  return () => (to ? boxOf(to()) : null) || known
+}
+
 /**
  * Fly the dragon from the screen box `from` to the element `to()` (looked up once the board has
  * moved it there). `figure`: the neutral.svg symbol (dragon), also its class, so it has the board's
@@ -37,11 +51,12 @@ export const screenBox = el => {
  * reduced motion, or when either end is not on screen).
  */
 export function flyDragon (from, to, options = {}) {
-  return queueAnimation(() => fly(from, to, options))
+  const place = rememberedPlace(to)
+  return queueAnimation(() => fly(from, place, options))
 }
 
 async function fly (from, to, { figure = 'dragon', middle = true, pause = true } = {}) {
-  const end = screenBox(to())
+  const end = to()
   if (!from || !end || reducedMotion() || typeof document === 'undefined') return
   const box = document.createElement('div')
   Object.assign(box.style, {

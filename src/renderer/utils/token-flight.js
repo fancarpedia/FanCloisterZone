@@ -7,7 +7,7 @@
 import Vue from 'vue'
 
 import { queueAnimation } from '@/utils/animation-queue'
-import { screenBox } from '@/utils/dragon-flight'
+import { rememberedPlace, screenBox } from '@/utils/dragon-flight'
 
 // the board pieces flying there now (TokenLayer placeOnBoard: their data-place-anchor keys, e.g.
 // 'rp-3,4'): hidden on the board till they land, and what they score is shown only then (ScoreLayer)
@@ -71,7 +71,9 @@ export function spriteContent (asset, id, { boxClass = '', svgClass = '' } = {})
  * `pause: false`: through the middle without stopping there — one smooth flight (a Royal Privilege).
  */
 export function flyToken (from, to, content, { pause = true } = {}) {
-  return queueAnimation(() => (pause ? fly(from, to, content) : flyThrough(from, to, content)))
+  // where it lands: its place looked up then, or where it was now (gone meanwhile: scored, …)
+  const place = rememberedPlace(to)
+  return queueAnimation(() => (pause ? fly(from, place, content) : flyThrough(from, place, content)))
 }
 
 /**
@@ -81,7 +83,8 @@ export function flyToken (from, to, content, { pause = true } = {}) {
  */
 export async function flyBack (from, to, content) {
   if (reducedMotion() || typeof document === 'undefined') return
-  const start = screenBox(from)
+  // an element, or its screen box read earlier (it may be gone from the board by now)
+  const start = from && from.getBoundingClientRect ? screenBox(from) : from
   const target = to ? to() : null
   const end = target && target.getBoundingClientRect ? screenBox(target) : target
   if (!start) return
@@ -118,8 +121,8 @@ async function flyThrough (from, to, content) {
   const cy = window.innerHeight / 2
   const source = from ? from() : null
   const start = source && source.getBoundingClientRect ? screenBox(source) : source
-  // the place is read now: it does not move during the short flight
-  const end = screenBox(to())
+  // the place is read now: it does not move during the short flight (rememberedPlace: a box)
+  const end = to()
   const box = content
   Object.assign(box.style, {
     position: 'fixed',
@@ -174,7 +177,7 @@ async function fly (from, to, content) {
       { transform: 'scale(1)', filter: glow, opacity: 1 }
     ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
     await sleep(SHOWN_MS)
-    const end = screenBox(to())
+    const end = to()
     await box.animate([
       { transform: 'scale(1)', filter: glow, opacity: 1 },
       { transform: end ? toward(end, size, cx, cy) : 'scale(0.05)', filter: noGlow, opacity: end ? 1 : 0 }

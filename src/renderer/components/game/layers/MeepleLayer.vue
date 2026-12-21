@@ -282,7 +282,8 @@ import { isDragonStep } from '@/utils/dragon-history'
 import { commonSupplyElement } from '@/utils/award-flight'
 import { flyDragon, screenBox } from '@/utils/dragon-flight'
 import { bigTopReveal, bigTopScoredAtEnd } from '@/utils/big-top-flight'
-import { flyToken, spriteContent } from '@/utils/token-flight'
+import { flyBack, flyToken, spriteContent } from '@/utils/token-flight'
+import { queueAnimation } from '@/utils/animation-queue'
 import { commonSupplyItem, commonSupplyStart, takeDeparture } from '@/utils/supply-departures'
 import { isMyPlayer, justUndone, movedByMe } from '@/utils/local-move'
 
@@ -641,10 +642,15 @@ export default {
     // its place.
     '$store.state.game.deployedMeeples' (now, before) {
       if (!Array.isArray(now) || !Array.isArray(before)) return
-      // an undo: the meeples it took off the board fly back to their supplies
-      if (justUndone(this.$store)) {
-        const ids = new Set(now.map(m => m.id))
-        for (const meeple of before.filter(m => !ids.has(m.id))) this.meepleBackToSupply(meeple)
+      // meeples off the board fly back to their supplies: taken off by an undo (as they came,
+      // through the middle), or returned in play — a feature scored, eaten by the dragon, … (all
+      // together, straight; not a prisoner: it stays with its captor)
+      const ids = new Set(now.map(m => m.id))
+      const gone = before.filter(m => !ids.has(m.id))
+      if (gone.length && justUndone(this.$store)) {
+        for (const meeple of gone) this.meepleBackToSupply(meeple)
+      } else if (gone.length && this.historyGrowth >= 0 && this.historyGrowth <= 1) {
+        this.meeplesReturned(gone.filter(m => !this.isCaptured(m)))
       }
       if (this.historyGrowth < 0 || this.historyGrowth > 1) return
       const known = new Set(before.map(m => m.id))
@@ -789,15 +795,40 @@ export default {
     // An undo took a meeple off the board: it flies back from its place (still drawn: watchers run
     // before the board is redrawn — and only in the layer that drew it) to its figure in its
     // player's supply, as it came.
+    // Meeples returned in play (a feature scored, …): all together, straight from where they stood
+    // (read now: still drawn — and only by the layer that drew them) to their figures in their
+    // players' supplies, once the animations before have ended (a meeple placed this turn lands
+    // on its feature first). The supply shows a kind back with none there before once it lands
+    // (PlayerSupplyItem).
+    meeplesReturned (meeples) {
+      const flights = meeples.map(meeple => ({
+        meeple,
+        from: screenBox(this.$el && this.$el.querySelector && this.$el.querySelector(`[data-meeple-anchor="${meeple.id}"]`))
+      })).filter(({ from }) => from)
+      if (!flights.length) return
+      return queueAnimation(() => Promise.all(flights.map(({ meeple, from }) => flyBack(from, () => this.supplyFigure(meeple),
+        spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' })))))
+    },
+
+    // a meeple now held as a prisoner (Tower): it went to its captor, not back to its supply (the
+    // engine lists prisoners grouped by owner and type, with the first one's id)
+    isCaptured (meeple) {
+      return (this.$store.state.game.players || []).some(p => (p.captured || []).some(c =>
+        c.id === meeple.id || (c.player === meeple.player && c.type === meeple.type)))
+    },
+
+    // a meeple's figure in its player's supply (else the player's panel)
+    supplyFigure (meeple) {
+      const item = document.querySelector(`[data-token-anchor="${meeple.player}-${meeple.type}"]`)
+      return (item && (item.querySelector('svg.meeple') || item)) || document.querySelector(`[data-player-panel="${meeple.player}"]`)
+    },
+
     async meepleBackToSupply (meeple) {
       const from = screenBox(this.$el && this.$el.querySelector(`[data-meeple-anchor="${meeple.id}"]`))
       if (!from) return
       const pause = !this.movedByMe()
       await this.$nextTick()
-      const to = () => {
-        const item = document.querySelector(`[data-token-anchor="${meeple.player}-${meeple.type}"]`)
-        return (item && (item.querySelector('svg.meeple') || item)) || document.querySelector(`[data-player-panel="${meeple.player}"]`)
-      }
+      const to = () => this.supplyFigure(meeple)
       const content = spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' })
       await flyToken(() => from, to, content, { pause })
     },

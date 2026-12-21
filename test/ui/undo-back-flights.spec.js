@@ -140,14 +140,37 @@ describe('MeepleLayer', () => {
     expect(loaded.flyBackToSupply).not.toHaveBeenCalled()
   })
 
-  it('an undo flies a meeple back to its supply; a meeple scored (no undo) does not', () => {
+  it('an undo flies a meeple back through the middle; one scored flies back straight, with the others; a prisoner does not', () => {
     const m = { id: 'm1', type: 'SmallFollower', player: 0 }
+    const prisoner = { id: 'm2', type: 'Abbot', player: 1 }
     const undone = ctx({ undoneAt: Date.now() }, -1)
+    undone.meeplesReturned = vi.fn()
     MeepleLayer.watch['$store.state.game.deployedMeeples'].call(undone, [], [m])
     expect(undone.meepleBackToSupply).toHaveBeenCalledWith(m)
-    const scored = ctx({})
-    MeepleLayer.watch['$store.state.game.deployedMeeples'].call(scored, [], [m])
+    expect(undone.meeplesReturned).not.toHaveBeenCalled()
+    const scored = ctx({ players: [{}, {}, { captured: [{ id: 'm9', type: 'Abbot', player: 1, count: 2 }] }] })
+    scored.meeplesReturned = vi.fn()
+    scored.isCaptured = MeepleLayer.methods.isCaptured
+    MeepleLayer.watch['$store.state.game.deployedMeeples'].call(scored, [], [m, prisoner])
     expect(scored.meepleBackToSupply).not.toHaveBeenCalled()
+    expect(scored.meeplesReturned).toHaveBeenCalledWith([m])
+    // a game loaded: nothing flies
+    const loaded = ctx({}, 7)
+    loaded.meeplesReturned = vi.fn()
+    MeepleLayer.watch['$store.state.game.deployedMeeples'].call(loaded, [], [m])
+    expect(loaded.meeplesReturned).not.toHaveBeenCalled()
+  })
+
+  it('meeples returned fly together, straight, once the animations before have ended', async () => {
+    document.body.innerHTML = '<div data-token-anchor="0-SmallFollower"><svg class="meeple"></svg></div>'
+    const layer = document.createElement('div')
+    layer.innerHTML = '<g data-meeple-anchor="m1"></g><g data-meeple-anchor="m2"></g>'
+    for (const g of layer.querySelectorAll('g')) g.getBoundingClientRect = () => ({ left: 10, top: 10, width: 20, height: 20 })
+    const c = { $el: layer, colorCssClass: () => 'color color-0' }
+    c.supplyFigure = MeepleLayer.methods.supplyFigure
+    const done = MeepleLayer.methods.meeplesReturned.call(c, [{ id: 'm1', type: 'SmallFollower', player: 0 }, { id: 'm2', type: 'SmallFollower', player: 0 }, { id: 'gone', type: 'Abbot', player: 0 }])
+    await expect(done).resolves.toHaveLength(2) // the one not drawn here: not flown
+    document.body.innerHTML = ''
   })
 
   it('a figure drawn by both layers (the Donkey) is flown by the main layer only, from its own drawing', () => {

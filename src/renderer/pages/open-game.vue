@@ -72,6 +72,10 @@
       </template>
 
       <template #main>
+        <!-- a fixed tile draw order (dev mode of the host): every player sees it before the game starts -->
+        <div v-if="forcedDraw" class="forced-draw-notice">
+          {{ $t('dev.tile-draw-order-is-predefined') }}
+        </div>
         <div v-if="preDraw" class="predraw-notice">{{ $t('predraw.one-seat-notice') }}</div>
         <div class="slots">
           <PlayerSlot
@@ -247,12 +251,20 @@ export default {
       slots: state => state.game.slots,
       isOwner: state => state.game.owner === state.settings.clientId,
       sessionId: state => state.networking.sessionId,
-      online: state => state.networking.connectionType === 'online'
+      online: state => state.networking.connectionType === 'online',
+      gameAnnotations: state => state.game.gameAnnotations
     }),
 
     ...mapGetters({
       loaded: 'loaded'
     }),
+
+    // the host fixed the order in which the tiles come, or the tile at which the game ends
+    // (gameAnnotations, the dev mode's draw order panel): told to every player in the lobby
+    forcedDraw () {
+      const { drawOrder, endTurn } = this.gameAnnotations || {}
+      return !!((Array.isArray(drawOrder) && drawOrder.length) || endTurn)
+    },
 
     // Rematch: the game reuses a fixed setup + roster. Locks the setup, the seats (no
     // add/remove players), seating randomization, and the public-game / hide-tiles options.
@@ -650,6 +662,16 @@ export default {
 
 *
   user-select: none
+
+.forced-draw-notice
+  margin: 0 0 12px 0
+  padding: 8px 12px
+  border-radius: 6px
+  font-size: 13px
+  font-weight: 600
+  text-align: center
+  color: white
+  background-color: #AD1457
 
 .predraw-notice
   margin: 0 0 12px 0
