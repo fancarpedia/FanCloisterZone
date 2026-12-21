@@ -3437,11 +3437,9 @@ __metadata:
     paper: "npm:^0.17.0"
     random-bigint: "npm:^0.0.1"
     randombytes: "npm:2.1.0"
-    roboto-fontface: "npm:0.10.0"
     sass: "npm:~1.109.0"
     semver: "npm:^7.8.6"
     sha256-file: "npm:^1.0.0"
-    sort-json-keys: "npm:^1.0.3"
     tiny-emitter: "npm:^2.1.0"
     unzipper: "npm:^0.12.5"
     vite: "npm:^7.3.8"
@@ -5910,13 +5908,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"roboto-fontface@npm:0.10.0":
-  version: 0.10.0
-  resolution: "roboto-fontface@npm:0.10.0"
-  checksum: 10c0/175b3190d67f87b062e63d5fabe5aac10aaf8bc143854a2afd6beeac942302c62846de2de617dd202f76fb55a31e89e062e72be8c7ca7316caa9ba87cbafc9e1
-  languageName: node
-  linkType: hard
-
 "rollup@npm:^4.43.0":
   version: 4.71.1
   resolution: "rollup@npm:4.71.1"
@@ -6238,15 +6229,6 @@ __metadata:
   dependencies:
     semver: "npm:^7.5.3"
   checksum: 10c0/2a00bd03bfbcbf8a737c47ab230d7920f8bfb92d1159d421bdd194479f6d01ebc995d13fbe13d45dace23066a78a3dc6642999b4e3b38b847e6664191575b20c
-  languageName: node
-  linkType: hard
-
-"sort-json-keys@npm:^1.0.3":
-  version: 1.0.3
-  resolution: "sort-json-keys@npm:1.0.3"
-  bin:
-    sort-json-keys: index.js
-  checksum: 10c0/ea174105bafa7d254ba7a46fbefaf83e465322fa2b3a8670686b8be4cc269c782e2d07f7762c267f7367338ea44dae7f914c8eba997fe8e226288471b326e26d
   languageName: node
   linkType: hard
 
