@@ -7,7 +7,7 @@
 import Vue from 'vue'
 
 import { queueAnimation } from '@/utils/animation-queue'
-import { rememberedPlace, screenBox } from '@/utils/dragon-flight'
+import { followPlace, rememberedPlace, screenBox } from '@/utils/dragon-flight'
 
 // the board pieces flying there now (TokenLayer placeOnBoard: their data-place-anchor keys, e.g.
 // 'rp-3,4'): hidden on the board till they land, and what they score is shown only then (ScoreLayer)
@@ -85,8 +85,12 @@ export async function flyBack (from, to, content) {
   if (reducedMotion() || typeof document === 'undefined') return
   // an element, or its screen box read earlier (it may be gone from the board by now)
   const start = from && from.getBoundingClientRect ? screenBox(from) : from
-  const target = to ? to() : null
-  const end = target && target.getBoundingClientRect ? screenBox(target) : target
+  // where it goes, read every frame (followPlace): an element, or a screen box
+  const place = () => {
+    const target = to ? to() : null
+    return target && target.getBoundingClientRect ? screenBox(target) : target
+  }
+  const end = place()
   if (!start) return
   const size = Math.max(start.w, start.h)
   const box = content
@@ -103,10 +107,11 @@ export async function flyBack (from, to, content) {
   document.body.appendChild(box)
   try {
     if (!box.animate) return
-    await box.animate([
+    const framesFor = e => [
       { transform: 'none', opacity: 1 },
-      end ? { transform: toward(end, size, start.x, start.y), opacity: 0.9 } : { transform: 'scale(0.05)', opacity: 0 }
-    ], { duration: BACK_MS, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' }).finished
+      e ? { transform: toward(e, size, start.x, start.y), opacity: 0.9 } : { transform: 'scale(0.05)', opacity: 0 }
+    ]
+    await followPlace(box.animate(framesFor(end), { duration: BACK_MS, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' }), place, framesFor)
   } finally {
     box.remove()
   }
@@ -121,7 +126,7 @@ async function flyThrough (from, to, content) {
   const cy = window.innerHeight / 2
   const source = from ? from() : null
   const start = source && source.getBoundingClientRect ? screenBox(source) : source
-  // the place is read now: it does not move during the short flight (rememberedPlace: a box)
+  // its place when it starts (rememberedPlace: a box), followed while it flies (followPlace)
   const end = to()
   const box = content
   Object.assign(box.style, {
@@ -139,11 +144,13 @@ async function flyThrough (from, to, content) {
   const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0))'
   try {
     if (!box.animate) return
-    await box.animate([
+    // its place followed while it flies: the board zoomed, panned or turned meanwhile
+    const framesFor = e => [
       start ? { transform: toward(start, size, cx, cy), filter: noGlow, opacity: 1 } : { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
       { transform: 'scale(1)', filter: glow, opacity: 1 },
-      { transform: end ? toward(end, size, cx, cy) : 'scale(0.05)', filter: noGlow, opacity: end ? 1 : 0 }
-    ], { duration: THROUGH_MS, easing: 'ease-in-out', fill: 'forwards' }).finished
+      { transform: e ? toward(e, size, cx, cy) : 'scale(0.05)', filter: noGlow, opacity: e ? 1 : 0 }
+    ]
+    await followPlace(box.animate(framesFor(end), { duration: THROUGH_MS, easing: 'ease-in-out', fill: 'forwards' }), to, framesFor)
   } finally {
     box.remove()
   }
@@ -178,10 +185,12 @@ async function fly (from, to, content) {
     ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
     await sleep(SHOWN_MS)
     const end = to()
-    await box.animate([
+    // its place followed while it lands: the board zoomed, panned or turned meanwhile
+    const framesFor = e => [
       { transform: 'scale(1)', filter: glow, opacity: 1 },
-      { transform: end ? toward(end, size, cx, cy) : 'scale(0.05)', filter: noGlow, opacity: end ? 1 : 0 }
-    ], { duration: LAND_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
+      { transform: e ? toward(e, size, cx, cy) : 'scale(0.05)', filter: noGlow, opacity: e ? 1 : 0 }
+    ]
+    await followPlace(box.animate(framesFor(end), { duration: LAND_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }), to, framesFor)
   } finally {
     box.remove()
   }

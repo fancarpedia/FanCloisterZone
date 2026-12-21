@@ -40,6 +40,35 @@ export function rememberedPlace (to) {
   return () => (to ? boxOf(to()) : null) || known
 }
 
+const moved = (a, b) => !!a && !!b &&
+  (Math.abs(a.x - b.x) > 0.5 || Math.abs(a.y - b.y) > 0.5 || Math.abs(a.w - b.w) > 0.5 || Math.abs(a.h - b.h) > 0.5)
+
+/**
+ * Keep a running flight (`animation`, a Web Animation) heading for its place while the board is
+ * zoomed, panned or turned: every frame its place (`to()`, a screen box) is read again and, moved,
+ * its keyframes become `framesFor(place)` — the flight goes on from where it is, at the same point
+ * of its timing — and `onMove(place)` (e.g. the overlay re-anchored on it) runs first. Resolves
+ * when the animation has finished.
+ */
+export function followPlace (animation, to, framesFor, onMove) {
+  let last = to()
+  let frame = null
+  const hasFrames = typeof requestAnimationFrame === 'function'
+  const step = () => {
+    const now = to()
+    if (moved(now, last)) {
+      last = now
+      if (onMove) onMove(now)
+      if (animation.effect && animation.effect.setKeyframes) animation.effect.setKeyframes(framesFor(now))
+    }
+    frame = requestAnimationFrame(step)
+  }
+  if (hasFrames) frame = requestAnimationFrame(step)
+  return Promise.resolve(animation.finished).finally(() => {
+    if (hasFrames && frame !== null) cancelAnimationFrame(frame)
+  })
+}
+
 /**
  * Fly the dragon from the screen box `from` to the element `to()` (looked up once the board has
  * moved it there). `figure`: the neutral.svg symbol (dragon), also its class, so it has the board's
@@ -79,41 +108,47 @@ async function fly (from, to, { figure = 'dragon', middle = true, pause = true }
   svg.appendChild(use)
   box.appendChild(svg)
   document.body.appendChild(box)
-  // relative to its landing box: where it starts, and the top of the arc half way
-  const dx = from.x - end.x
-  const dy = from.y - end.y
-  const scale0 = Math.max(0.2, Math.max(from.w, from.h) / Math.max(end.w, end.h))
-  const lift = Math.min(260, Math.hypot(dx, dy) * 0.35)
+  // The overlay sits on the landing box; every frame is relative to it: where it starts, the
+  // middle of the window, the top of the arc. The board zoomed, panned or turned during the
+  // flight: the overlay moves onto the new landing box and the frames are recomputed for it
+  // (followPlace) — the start and the middle stay where they are on the screen.
+  const anchor = e => Object.assign(box.style, {
+    left: `${e.x - e.w / 2}px`, top: `${e.y - e.h / 2}px`, width: `${e.w}px`, height: `${e.h}px`
+  })
+  const startOf = e => `translate(${from.x - e.x}px, ${from.y - e.y}px) scale(${Math.max(0.2, Math.max(from.w, from.h) / Math.max(e.w, e.h))})`
+  const midOf = e => {
+    const size = Math.min(window.innerWidth, window.innerHeight) * MIDDLE_SIZE
+    return `translate(${window.innerWidth / 2 - e.x}px, ${window.innerHeight / 2 - e.y}px) scale(${size / Math.max(e.w, e.h)})`
+  }
+  const landed = { transform: 'translate(0px, 0px) scale(1)' }
+  const run = (framesFor, options) => followPlace(box.animate(framesFor(to() || end), options), () => to() || end, framesFor, anchor)
   try {
     if (!box.animate) return
     if (middle) {
-      const size = Math.min(window.innerWidth, window.innerHeight) * MIDDLE_SIZE
-      const mid = `translate(${window.innerWidth / 2 - end.x}px, ${window.innerHeight / 2 - end.y}px) scale(${size / Math.max(end.w, end.h)})`
       if (!pause) {
         // one smooth flight through the middle
-        await box.animate([
-          { transform: `translate(${dx}px, ${dy}px) scale(${scale0})` },
-          { transform: mid },
-          { transform: 'translate(0px, 0px) scale(1)' }
-        ], { duration: 2 * MIDDLE_FLY_MS, easing: 'ease-in-out', fill: 'forwards' }).finished
+        await run(e => [{ transform: startOf(e) }, { transform: midOf(e) }, landed],
+          { duration: 2 * MIDDLE_FLY_MS, easing: 'ease-in-out', fill: 'forwards' })
         return
       }
-      await box.animate([
-        { transform: `translate(${dx}px, ${dy}px) scale(${scale0})` },
-        { transform: mid }
-      ], { duration: MIDDLE_FLY_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
+      await run(e => [{ transform: startOf(e) }, { transform: midOf(e) }],
+        { duration: MIDDLE_FLY_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' })
       await sleep(MIDDLE_SHOWN_MS)
-      await box.animate([
-        { transform: mid },
-        { transform: 'translate(0px, 0px) scale(1)' }
-      ], { duration: MIDDLE_FLY_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
+      // shown in the middle: still there whatever the board did meanwhile
+      await run(e => [{ transform: midOf(e) }, landed],
+        { duration: MIDDLE_FLY_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' })
       return
     }
-    await box.animate([
-      { transform: `translate(${dx}px, ${dy}px) scale(${scale0})` },
-      { transform: `translate(${dx / 2}px, ${dy / 2 - lift}px) scale(1.5)`, offset: 0.5 },
-      { transform: 'translate(0px, 0px) scale(1)' }
-    ], { duration: DRAGON_FLY_MS, easing: 'ease-in-out', fill: 'forwards' }).finished
+    await run(e => {
+      const dx = from.x - e.x
+      const dy = from.y - e.y
+      const lift = Math.min(260, Math.hypot(dx, dy) * 0.35)
+      return [
+        { transform: startOf(e) },
+        { transform: `translate(${dx / 2}px, ${dy / 2 - lift}px) scale(1.5)`, offset: 0.5 },
+        landed
+      ]
+    }, { duration: DRAGON_FLY_MS, easing: 'ease-in-out', fill: 'forwards' })
   } finally {
     box.remove()
   }

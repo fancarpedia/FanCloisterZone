@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // A Royal Privilege from the scoring board (`pause: false`): one smooth flight through the middle
 // of the window — no stop there — onto its place.
-import { describe, it, expect, afterEach } from 'vitest'
+import { describe, it, expect, afterEach, vi } from 'vitest'
 
 import { flyToken, THROUGH_MS } from '@/utils/token-flight'
 
@@ -44,5 +44,29 @@ describe('flyToken: its place gone before it lands (the feature scored, the foll
     const last = calls[0].frames[2]
     expect(last.opacity).toBe(1)
     expect(last.transform).not.toBe('scale(0.05)')
+  })
+})
+
+describe('followPlace: the board zoomed, panned or turned during a flight', () => {
+  it('the flight heads for where its place is now, from where it is (same point of its timing)', async () => {
+    const { followPlace } = await import('@/utils/dragon-flight')
+    const frames = []
+    globalThis.requestAnimationFrame = fn => { frames.push(fn); return frames.length }
+    globalThis.cancelAnimationFrame = () => {}
+    let end
+    const animation = { effect: { setKeyframes: vi.fn() }, finished: new Promise(resolve => { end = resolve }) }
+    let place = { x: 100, y: 100, w: 20, h: 20 }
+    const moves = []
+    const done = followPlace(animation, () => place, p => ['frames for', p.x], p => moves.push(p.x))
+    frames.shift()() // a frame: nothing moved
+    expect(animation.effect.setKeyframes).not.toHaveBeenCalled()
+    place = { x: 160, y: 100, w: 30, h: 30 } // zoomed in, panned
+    frames.shift()()
+    expect(animation.effect.setKeyframes).toHaveBeenCalledWith(['frames for', 160])
+    expect(moves).toEqual([160])
+    end()
+    await done
+    delete globalThis.requestAnimationFrame
+    delete globalThis.cancelAnimationFrame
   })
 })
