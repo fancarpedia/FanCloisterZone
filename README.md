@@ -298,9 +298,10 @@ appRoot().$t('index.local.saved-game')
 ### Build tooling
 
 The renderer is built by Vite (`vite.renderer.config.mjs`; the browser build:
-`web-build/vite.config.web.mjs`), the main process by webpack 5 (`build-scripts/electron/index.js`).
-There is no Babel: Vite and webpack 5 both read modern syntax in packages as it is, so a new
-package needs no transpiling setup. How the renderer moved off Nuxt 2:
+`web-build/vite.config.web.mjs`), the main process by Vite too (`vite.main.config.mjs`); the
+pipeline of `yarn dev` / `yarn build` is `build-scripts/electron/index.js`. There is no Babel and
+no webpack: Vite reads modern syntax in packages as it is, so a new package needs no transpiling
+setup. How the renderer moved off Nuxt 2:
 `docs/VITE_MIGRATION.md`.
 
 Lint: ESLint 10 with a flat config, `eslint.config.mjs` (neostandard, eslint-plugin-vue's Vue 2

@@ -1,8 +1,8 @@
 # Renderer: Nuxt 2 + webpack 4 → Vite (plan, for approval)
 
 Status: **phase 5 done** 2026-12-19: Nuxt 2 and webpack 4 are gone. The Electron app (`yarn dev`,
-`yarn build`, `yarn package`) and the web build (`yarn build:web`) are built by Vite, the main
-process by webpack 5. Phase 6 (optional) not started. Vue 2.7, Vuetify 2.7, Vuex 3, vue-i18n 8 and every
+`yarn build`, `yarn package`) and the web build (`yarn build:web`) are built by Vite, and since
+2026-12-21 the main process too (webpack 5 gone, see the last "After phase 5" section). Phase 6 (optional) not started. Vue 2.7, Vuetify 2.7, Vuex 3, vue-i18n 8 and every
 component stay as they are; only what builds, starts and wires the renderer changes.
 
 2026-12-21: the build pipeline folder `.electron-nuxt/` (named after the electron-nuxt template the
@@ -224,6 +224,34 @@ Small steps that need no Vue 3 yet but would have to be done for it; each one sh
   - `<nuxt />` -> `<router-view />`; the layout's `head()` dropped (`updateTitle()` already sets
     `document.title`, and no Nuxt head overwrites it any more);
   - the plugin context and `inject()` moved to `boot/plugin-context.js`.
+
+## After phase 5: the main process on Vite, no webpack (2026-12-21)
+
+- **One packaging per build:** `yarn build` used to end in electron-builder, so `yarn package` and
+  the CI action (which runs `yarn build`, then its own electron-builder) packaged twice, and on a
+  tag published every file twice. `yarn build` now only writes `dist/`.
+- **`.electron-nuxt/` -> `build-scripts/electron/`:** the folder was named after the electron-nuxt
+  template; no Nuxt was left in it. The log says "FanCloisterZone".
+- **The main process built by Vite:** `vite.main.config.mjs` builds `src/main/boot/index.dev.js` or
+  `index.prod.js` into one CommonJS file, `dist/main/index.js`, every npm package bundled (the
+  package ships no node_modules) and only electron and Node's built-ins external. What webpack did:
+  - `DefinePlugin` -> `define`: `process.env.NODE_ENV`, `DEV_SERVER_URL`, and in dev
+    `process.resourcesPath` (the source tree's extraResources);
+  - `IgnorePlugin` for `ws`'s optional `bufferutil` / `utf-8-validate` -> left as plain
+    `require()`s inside ws's try/catch (both ws copies, v8 and v7, stay separate modules);
+  - the boot files end in `import '../index'` instead of `require('../index')` (src/main/index.js
+    only registers handlers and starts on `app.whenReady()`, so running it first is the same).
+  The production bundle is not minified (2.0 MB, readable stack traces in logs); it requires the
+  same Node built-ins as webpack's did.
+- **Our own pipeline instead of @xpda-dev:** `build-scripts/electron/index.js` runs the renderer's
+  Vite dev server and the main build in watch mode, starts Electron, restarts it after each
+  rebuild or when the app exits with `ELECTRON_RELAUNCH_CODE` (dev menu, Ctrl+E), and stops
+  everything when Electron closes or on Ctrl+C. `@xpda-dev/core`, `electron-builder`,
+  `electron-launcher` and `webpack-step` removed, with webpack 5 (49 packages; the ts-loader /
+  typescript peer notes of `yarn install` went with them).
+- Checked: lint, the whole test suite, `yarn rebuild`, `yarn dev` (start, restart after an edit of
+  src/main, shutdown when Electron closes), `yarn package` (electron-builder once), and the
+  packaged app starting with the renderer and the embedded game server.
 
 ## Phases (the app keeps working after each one)
 
