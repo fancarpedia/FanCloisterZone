@@ -186,8 +186,9 @@ plugin resolved `~` against the component's folder in dev); CSS `url('~assets/â€
 - Lint comments naming a style rule need its `@stylistic/` name now (settings.js `quote-props`,
   FerryChangeLayer.vue `object-property-newline`); ESLint 10 also refuses a rule configured twice
   by comments in one file (store/game.js).
-- `yarn lint` names the formatter file (`eslint-friendly-formatter/index.js`): ESLint 10 loads
-  formatters as ES modules, which cannot import a folder.
+- `yarn lint` named the formatter file (`eslint-friendly-formatter/index.js`): ESLint 10 loads
+  formatters as ES modules, which cannot import a folder. (2026-12-21: eslint-friendly-formatter,
+  last released 2018, removed; `yarn lint` uses ESLint's own `stylish` output.)
 - Deprecated packages 7 -> 3 (eslint 8, @humanwhocodes/config-array, @humanwhocodes/object-schema,
   rimraf 3 gone).
 
@@ -249,6 +250,12 @@ Small steps that need no Vue 3 yet but would have to be done for it; each one sh
   everything when Electron closes or on Ctrl+C. `@xpda-dev/core`, `electron-builder`,
   `electron-launcher` and `webpack-step` removed, with webpack 5 (49 packages; the ts-loader /
   typescript peer notes of `yarn install` went with them).
+- **Fewer small packages (2026-12-21):** replaced by Node or what the app already has:
+  `sha256-file` (utils/sha256-file.js; the web build's fs stub serves `readFileSync` from memory),
+  `moment` (an unused date filter), `random-bigint` (an unused function), `tiny-emitter` (mitt),
+  `compare-versions` (utils/version-compare.js on semver), `dotenv` (`process.loadEnvFile`),
+  `axios` (Node's fetch in the installer download) and `eslint-friendly-formatter`. `fs-extra` stays:
+  installing an add-on moves a folder across partitions on Linux (EXDEV fallback in addons.js).
 - Checked: lint, the whole test suite, `yarn rebuild`, `yarn dev` (start, restart after an edit of
   src/main, shutdown when Electron closes), `yarn package` (electron-builder once), and the
   packaged app starting with the renderer and the embedded game server.

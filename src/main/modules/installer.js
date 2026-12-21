@@ -1,14 +1,14 @@
 import fs from 'fs'
 import path from 'path'
+import { Readable, Transform } from 'stream'
+import { pipeline } from 'stream/promises'
 import { exec } from 'child_process'
 import { ipcMain, app } from 'electron'
-// axios 1: its ready-made Node build (CommonJS, ES2019). The package's `module` entry, which
-// webpack 4 would pick for the main bundle, is the ESM source with newer syntax.
-import axios from 'axios/dist/node/axios.cjs'
 
 export default function () {
   console.log('[installer] Module initialized')
 
+  // Node's own fetch (was axios): it follows redirects, and the body streams into the file
   ipcMain.on('installer.download-file', async (event, payload) => {
     console.log('[installer] Download request received:', payload)
 
@@ -20,54 +20,31 @@ export default function () {
     console.log('[installer] Starting download:', { url, id, fileName, downloadPath })
 
     try {
-      const response = await axios({
-        method: 'GET',
-        url,
-        responseType: 'stream',
-        maxRedirects: 5, // Follow up to 5 redirects
-        onDownloadProgress: progressEvent => {
-          if (progressEvent.total) {
-            const percent = (progressEvent.loaded / progressEvent.total) * 100
+      const response = await fetch(url, { redirect: 'follow' })
+      console.log('[installer] Got response, status:', response.status)
+      if (!response.ok || !response.body) {
+        throw new Error(`Request failed with status code ${response.status}`)
+      }
+
+      const totalBytes = parseInt(response.headers.get('content-length'), 10)
+      let receivedBytes = 0
+      const progress = new Transform({
+        transform (chunk, encoding, callback) {
+          receivedBytes += chunk.length
+          if (totalBytes) {
+            const percent = (receivedBytes / totalBytes) * 100
             console.log('[installer] Progress:', percent.toFixed(1) + '%')
             win.send('download-progress', { id, percent })
           }
+          callback(null, chunk)
         }
       })
 
-      console.log('[installer] Got response, status:', response.status)
-
-      const totalBytes = parseInt(response.headers['content-length'], 10)
-      let receivedBytes = 0
-
-      const writer = fs.createWriteStream(downloadPath)
-
-      response.data.on('data', chunk => {
-        receivedBytes += chunk.length
-        if (totalBytes) {
-          const percent = (receivedBytes / totalBytes) * 100
-          console.log('[installer] Progress:', percent.toFixed(1) + '%')
-          win.send('download-progress', { id, percent })
-        }
-      })
-
-      response.data.pipe(writer)
-
-      writer.on('finish', () => {
-        console.log('[installer] Download complete:', downloadPath)
-        win.send('download-complete', { id, filePath: downloadPath })
-      })
-
-      writer.on('error', err => {
-        console.error('[installer] Write error:', err)
-        fs.unlink(downloadPath, () => {})
-        win.send('download-error', { id, errorMessage: err.message })
-      })
+      await pipeline(Readable.fromWeb(response.body), progress, fs.createWriteStream(downloadPath))
+      console.log('[installer] Download complete:', downloadPath)
+      win.send('download-complete', { id, filePath: downloadPath })
     } catch (err) {
-      console.error('[installer] Axios error:', err.message)
-      if (err.response) {
-        console.error('[installer] Response status:', err.response.status)
-        console.error('[installer] Response headers:', err.response.headers)
-      }
+      console.error('[installer] Download error:', err.message)
       fs.unlink(downloadPath, () => {})
       win.send('download-error', { id, errorMessage: err.message })
     }

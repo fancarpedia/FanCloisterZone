@@ -5,7 +5,7 @@ import http from 'node:http'
 
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 
-// The installer download (src/main/modules/installer.js) with the real axios against a local
+// The installer download (src/main/modules/installer.js) with Node's fetch against a local
 // server: it follows a redirect, streams the file into Downloads, reports progress and then
 // completion; an HTTP error becomes a download error and leaves no file behind.
 
@@ -60,7 +60,7 @@ function download (url) {
   })
 }
 
-describe('installer download (axios)', () => {
+describe('installer download (fetch)', () => {
   let logs
   beforeAll(() => {
     // the module logs every step on purpose; keep it out of the test output
