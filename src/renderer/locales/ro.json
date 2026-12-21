@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.42-ai",
+  "@version": "0.15.42",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -590,7 +590,7 @@
       "yaga-hut": "Coliba Babei Iaga"
     },
     "mini-follower": {
-      "not-usable": "Câștigat în această tură — poate fi plasat din tura următoare"
+      "not-usable": "Câștigat tura aceasta — poate fi plasat din tura următoare"
     },
     "observers": {
       "watching": "Urmărește"
@@ -602,8 +602,8 @@
       "bazaar-last-tile": "Ultimul cartonaș, rămas lui {player} pe gratis",
       "bazaar-sold-plural": "Vândut de {player} lui {bidder} pentru 0 puncte | Vândut de {player} lui {bidder} pentru 1 punct | Vândut de {player} lui {bidder} pentru {points} puncte",
       "city-of-carcassonne": "A plasat un meeple în orașul Carcassonne – {district}",
-      "cleric-for-cloisters-plural": "Pentru 0 mănăstiri evaluate | Pentru 1 mănăstire evaluată | Pentru {count} mănăstiri evaluate | Pentru {count} de mănăstiri evaluate",
-      "cloister-token-for-monasteries-plural": "Pentru 0 mănăstiri finalizate fără meeple-ul lor | Pentru 1 mănăstire finalizată fără meeple-ul ei | Pentru {count} mănăstiri finalizate fără meeple-ul lor | Pentru {count} de mănăstiri finalizate fără meeple-ul lor",
+      "cleric-for-cloisters-plural": "Pentru 0 mănăstiri evaluate | Pentru 1 mănăstire evaluată | Pentru {count} mănăstiri evaluate",
+      "cloister-token-for-monasteries-plural": "Pentru 0 mănăstiri finalizate fără supusul lor | Pentru 1 mănăstire evaluată finalizată fără supusul său | Pentru {count} mănăstiri evaluate finalizate fără supusul lor",
       "converted-by": "Convertit de {player}",
       "deployed-by": "Depus de {player}",
       "deployed-through-portal-by": "Depus prin coridorul fermecat de {player}",
@@ -671,14 +671,14 @@
       }
     },
     "placement-forbidden": {
-      "bards-lute": "Niciun teritoriu nu ar rămâne liber pentru o notă de-a barzilor.",
-      "default": "O regulă a unei extensii interzice plasarea cartonașului aici.",
+      "bards-lute": "Niciun teritoriu nu ar rămâne liber pentru o notă de bard.",
+      "default": "O regulă de extensie interzice plasarea cartonașului aici.",
       "donkey": "Ar finaliza teritoriul cu măgarul.",
-      "families": "Ar uni orașe ale unor familii diferite.",
+      "families": "Ar alipi orașe ale unor familii diferite.",
       "kingdom-palace": "Acest oraș este deja o capitală.",
-      "river": "Râul nu poate continua: s-ar întoarce în el însuși sau ar da într-o altă ramură.",
-      "river-flow": "Apa ar curge în direcția greșită.",
-      "shrine": "O mănăstire și un lăcaș de cult se pot duela doar unu la unu."
+      "river": "Râul nu mai poate continua: ar coti înapoi în sine însuși sau să dea în altă ramură.",
+      "river-flow": "Apa ar curge în sensul greșit.",
+      "shrine": "O mănăstire și un lăcaș de cult se pot provoca reciproc numai unu la unu."
     },
     "ransom": {
       "already-paid": "A fost deja răscumpărat un meeple în această tură — unul singur pe tură",
@@ -1238,7 +1238,7 @@
     "join-game": "Alătură-te unei partide",
     "leave-game": "Părăsește partida",
     "load-setup": "Încarcă configurație",
-    "mute-sound": "Dezactivează sunetul",
+    "mute-sound": "Amuțește sonorul",
     "new-game": "Partidă nouă",
     "new-game-against-ai": "Partidă nouă împotriva IA",
     "new-local-game": "Partidă locală nouă",
