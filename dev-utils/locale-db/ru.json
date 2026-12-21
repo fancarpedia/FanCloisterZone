@@ -1464,6 +1464,46 @@
     "value": "Наблюдают",
     "source": "manual"
   },
+  "game.placement-forbidden.bards-lute": {
+    "en": "No feature would be left free for a Bard's note.",
+    "value": "Не останется свободного объекта для ноты барда.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.default": {
+    "en": "An expansion rule forbids placing the tile here.",
+    "value": "Правило дополнения запрещает выкладывать тайл сюда.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.donkey": {
+    "en": "It would complete the feature with the Donkey.",
+    "value": "Это завершило бы объект с Ослом.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.families": {
+    "en": "It would join cities of different families.",
+    "value": "Это соединило бы города разных семей.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.kingdom-palace": {
+    "en": "This city is already a capital.",
+    "value": "Этот город уже является столицей.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river": {
+    "en": "The river can't go on: it would turn back on itself or run into another branch.",
+    "value": "Река не может продолжаться: она повернула бы на себя или упёрлась бы в другой рукав.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river-flow": {
+    "en": "The water would flow the wrong way.",
+    "value": "Вода потекла бы не в ту сторону.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.shrine": {
+    "en": "A monastery and a shrine may only challenge each other one to one.",
+    "value": "Монастырь и капище могут соревноваться только один на один.",
+    "source": "ai-claude"
+  },
   "game.placement.bazaar-bought-from-plural": {
     "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
     "value": "Купил {player}, заплатив {bidder} 0 очков | Купил {player}, заплатив {bidder} {points} очко | Купил {player}, заплатив {bidder} {points} очка | Купил {player}, заплатив {bidder} {points} очков",

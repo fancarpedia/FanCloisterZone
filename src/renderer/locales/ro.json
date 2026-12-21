@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41-ai",
+  "@version": "0.15.42-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -236,7 +236,7 @@
     "butterfly-tiles-description": "16 cartonașe cu configurații noi care lipsesc din jocul de bază și extensii. Nu se introduc funcții noi.",
     "cathars": "Catarii",
     "cleric-and-serf": "Clericul și iobagul",
-    "cleric-and-serf-description": "Clericul se duce la jucătorul cu cele mai multe mănăstiri evaluate, iobagul la cea mai bună moșie sau fermă; finalizează mănăstirile altora pentru a strânge jetoane de mănăstire.",
+    "cleric-and-serf-description": "Clericul se duce la jucătorul cu cele mai multe mănăstiri evaluare, iobagul la cea mai bună moșie sau fermă; finalizează mănăstirile altora pentru a strânge jetoane de mănăstire.",
     "cliffs-and-waterfalls": "Faleze și cascade",
     "cliffs-and-waterfalls-description": "Adaugă o nouă profunzime tactică pe măsură ce construiești în jurul falnicelor stânci și a învolburatelor cascade. Stâncile împart câmpurile, adăugând profunzime tactică și noi căi de a îți păcăli adversarii.",
     "corn-circles": "Cercuri în lan",
@@ -669,6 +669,16 @@
         "tile-placed": "Cartonaș plasat",
         "tile-placed-from-bazaar": "Cartonașul de la bazar a fost plasat"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "Niciun teritoriu nu ar rămâne liber pentru o notă de-a barzilor.",
+      "default": "O regulă a unei extensii interzice plasarea cartonașului aici.",
+      "donkey": "Ar finaliza teritoriul cu măgarul.",
+      "families": "Ar uni orașe ale unor familii diferite.",
+      "kingdom-palace": "Acest oraș este deja o capitală.",
+      "river": "Râul nu poate continua: s-ar întoarce în el însuși sau ar da într-o altă ramură.",
+      "river-flow": "Apa ar curge în direcția greșită.",
+      "shrine": "O mănăstire și un lăcaș de cult se pot duela doar unu la unu."
     },
     "ransom": {
       "already-paid": "A fost deja răscumpărat un meeple în această tură — unul singur pe tură",

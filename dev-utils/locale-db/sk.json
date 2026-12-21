@@ -1434,6 +1434,46 @@
     "value": "Sledujú",
     "source": "manual"
   },
+  "game.placement-forbidden.bards-lute": {
+    "en": "No feature would be left free for a Bard's note.",
+    "value": "Pre notu bardov by nezostalo žiadne voľné územie.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.default": {
+    "en": "An expansion rule forbids placing the tile here.",
+    "value": "Pravidlo rozšírenia zakazuje priložiť kartičku sem.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.donkey": {
+    "en": "It would complete the feature with the Donkey.",
+    "value": "Dokončilo by sa tým územie so Somárom.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.families": {
+    "en": "It would join cities of different families.",
+    "value": "Spojili by sa tým mestá rôznych rodín.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.kingdom-palace": {
+    "en": "This city is already a capital.",
+    "value": "Toto mesto už je hlavným mestom.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river": {
+    "en": "The river can't go on: it would turn back on itself or run into another branch.",
+    "value": "Rieka nemôže pokračovať: stočila by sa späť do seba alebo by narazila na iné rameno.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river-flow": {
+    "en": "The water would flow the wrong way.",
+    "value": "Voda by tiekla nesprávnym smerom.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.shrine": {
+    "en": "A monastery and a shrine may only challenge each other one to one.",
+    "value": "Kláštor a svätyňa sa môžu vyzvať len jeden na jedného.",
+    "source": "ai-claude"
+  },
   "game.placement.bazaar-bought-from-plural": {
     "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
     "value": "Kúpil {player}, ktorý zaplatil {bidder} 0 bodov | Kúpil {player}, ktorý zaplatil {bidder} 1 bod | Kúpil {player}, ktorý zaplatil {bidder} {points} body | Kúpil {player}, ktorý zaplatil {bidder} {points} bodov",

@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41-ai",
+  "@version": "0.15.42-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -669,6 +669,16 @@
         "tile-placed": "Plättchen gelegt",
         "tile-placed-from-bazaar": "Basarplättchen gelegt"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "Es bliebe kein Gebiet für eine Barden-Note frei.",
+      "default": "Eine Erweiterungsregel verbietet, das Plättchen hier zu legen.",
+      "donkey": "Das Gebiet mit dem Esel würde fertiggestellt.",
+      "families": "Es würde Städte verschiedener Familien verbinden.",
+      "kingdom-palace": "Diese Stadt ist bereits eine Hauptstadt.",
+      "river": "Der Fluss kann nicht weiterfließen: Er würde zu sich selbst zurückkehren oder auf einen anderen Arm treffen.",
+      "river-flow": "Das Wasser würde in die falsche Richtung fließen.",
+      "shrine": "Ein Kloster und eine Kultstätte dürfen sich nur eins zu eins herausfordern."
     },
     "ransom": {
       "already-paid": "In diesem Zug wurde schon ein Meeple freigekauft — nur einer pro Zug",

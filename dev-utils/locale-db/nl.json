@@ -1464,6 +1464,46 @@
     "value": "Kijkt mee",
     "source": "manual"
   },
+  "game.placement-forbidden.bards-lute": {
+    "en": "No feature would be left free for a Bard's note.",
+    "value": "Er zou geen gebied vrij blijven voor een Bardennoot.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.default": {
+    "en": "An expansion rule forbids placing the tile here.",
+    "value": "Een uitbreidingsregel verbiedt het aanleggen van de tegel hier.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.donkey": {
+    "en": "It would complete the feature with the Donkey.",
+    "value": "Dit zou het project met de Ezel afbouwen.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.families": {
+    "en": "It would join cities of different families.",
+    "value": "Dit zou steden van verschillende families verbinden.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.kingdom-palace": {
+    "en": "This city is already a capital.",
+    "value": "Deze stad is al een hoofdstad.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river": {
+    "en": "The river can't go on: it would turn back on itself or run into another branch.",
+    "value": "De rivier kan niet verder: ze zou in zichzelf terugkeren of op een andere tak uitkomen.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river-flow": {
+    "en": "The water would flow the wrong way.",
+    "value": "Het water zou de verkeerde kant op stromen.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.shrine": {
+    "en": "A monastery and a shrine may only challenge each other one to one.",
+    "value": "Een klooster en een cultusplaats mogen elkaar alleen één op één uitdagen.",
+    "source": "ai-claude"
+  },
   "game.placement.bazaar-bought-from-plural": {
     "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
     "value": "Gekocht door {player}, die {bidder} 0 punten betaalde | Gekocht door {player}, die {bidder} 1 punt betaalde | Gekocht door {player}, die {bidder} {points} punten betaalde",

@@ -1634,6 +1634,46 @@
     "value": "Stebi",
     "source": "manual"
   },
+  "game.placement-forbidden.bards-lute": {
+    "en": "No feature would be left free for a Bard's note.",
+    "value": "Neliktų laisvo objekto Bardų natai.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.default": {
+    "en": "An expansion rule forbids placing the tile here.",
+    "value": "Papildymo taisyklė draudžia dėti kortelę čia.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.donkey": {
+    "en": "It would complete the feature with the Donkey.",
+    "value": "Tai užbaigtų objektą su Asilu.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.families": {
+    "en": "It would join cities of different families.",
+    "value": "Tai sujungtų skirtingų šeimų miestus.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.kingdom-palace": {
+    "en": "This city is already a capital.",
+    "value": "Šis miestas jau yra sostinė.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river": {
+    "en": "The river can't go on: it would turn back on itself or run into another branch.",
+    "value": "Upė negali tęstis: ji apsisuktų atgal arba įsiremtų į kitą atšaką.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river-flow": {
+    "en": "The water would flow the wrong way.",
+    "value": "Vanduo tekėtų neteisinga kryptimi.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.shrine": {
+    "en": "A monastery and a shrine may only challenge each other one to one.",
+    "value": "Vienuolynas ir šventovė gali mesti iššūkį tik vienas prieš vieną.",
+    "source": "ai-claude"
+  },
   "game.placement.bazaar-bought-from-plural": {
     "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
     "value": "Nupirko {player} ir sumokėjo žaidėjui {bidder} 0 taškų | Nupirko {player} ir sumokėjo žaidėjui {bidder} {points} tašką | Nupirko {player} ir sumokėjo žaidėjui {bidder} {points} taškus | Nupirko {player} ir sumokėjo žaidėjui {bidder} {points} taškų",

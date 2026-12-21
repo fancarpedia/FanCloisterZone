@@ -1464,6 +1464,46 @@
     "value": "Observando",
     "source": "manual"
   },
+  "game.placement-forbidden.bards-lute": {
+    "en": "No feature would be left free for a Bard's note.",
+    "value": "No quedaría ningún elemento libre para una nota de los bardos.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.default": {
+    "en": "An expansion rule forbids placing the tile here.",
+    "value": "Una regla de expansión prohíbe colocar la loseta aquí.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.donkey": {
+    "en": "It would complete the feature with the Donkey.",
+    "value": "Completaría la zona con el Burro.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.families": {
+    "en": "It would join cities of different families.",
+    "value": "Uniría ciudades de familias diferentes.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.kingdom-palace": {
+    "en": "This city is already a capital.",
+    "value": "Esta ciudad ya es una capital.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river": {
+    "en": "The river can't go on: it would turn back on itself or run into another branch.",
+    "value": "El río no puede continuar: volvería sobre sí mismo o chocaría con otro ramal.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river-flow": {
+    "en": "The water would flow the wrong way.",
+    "value": "El agua fluiría en sentido contrario.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.shrine": {
+    "en": "A monastery and a shrine may only challenge each other one to one.",
+    "value": "Un monasterio y un santuario solo pueden retarse uno contra uno.",
+    "source": "ai-claude"
+  },
   "game.placement.bazaar-bought-from-plural": {
     "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
     "value": "Comprada por {player}, que pagó a {bidder} 0 puntos | Comprada por {player}, que pagó a {bidder} 1 punto | Comprada por {player}, que pagó a {bidder} {points} puntos",

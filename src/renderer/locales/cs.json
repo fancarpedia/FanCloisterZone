@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41-ai",
+  "@version": "0.15.42-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -669,6 +669,16 @@
         "tile-placed": "Položená kartička",
         "tile-placed-from-bazaar": "Položená kartička z bazaru"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "Pro notu bardů by nezbylo žádné volné území.",
+      "default": "Pravidlo rozšíření zde zakazuje přiložit kartičku.",
+      "donkey": "Dokončilo by se tím území s Oslem.",
+      "families": "Spojila by se tím města různých rodů.",
+      "kingdom-palace": "Toto město už je hlavním městem.",
+      "river": "Řeka nemůže pokračovat: stočila by se zpět do sebe nebo by narazila na jinou větev.",
+      "river-flow": "Voda by tekla špatným směrem.",
+      "shrine": "Klášter a svatyně se mohou vyzvat jen jeden na jednoho."
     },
     "ransom": {
       "already-paid": "V tomto tahu už byl jeden družiník vykoupen — jen jeden za tah",

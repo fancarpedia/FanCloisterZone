@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41-ai",
+  "@version": "0.15.42-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -669,6 +669,16 @@
         "tile-placed": "Peça col·locada",
         "tile-placed-from-bazaar": "Peça del basar col·locada"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "No quedaria cap element lliure per a una nota dels bards.",
+      "default": "Una regla d'una expansió prohibeix col·locar la peça aquí.",
+      "donkey": "Completaria l'element amb l'ase.",
+      "families": "Uniria ciutats de famílies diferents.",
+      "kingdom-palace": "Aquesta ciutat ja és una capital.",
+      "river": "El riu no pot continuar: tornaria sobre si mateix o xocaria amb un altre braç.",
+      "river-flow": "L'aigua fluiria en sentit contrari.",
+      "shrine": "Un monestir i un santuari només es poden desafiar d'un a un."
     },
     "ransom": {
       "already-paid": "Ja s'ha rescatat un seguidor aquest torn — només un per torn",

@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41-ai",
+  "@version": "0.15.42-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -669,6 +669,16 @@
         "tile-placed": "Loseta colocada",
         "tile-placed-from-bazaar": "Loseta del bazar colocada"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "No quedaría ningún elemento libre para una nota de los bardos.",
+      "default": "Una regla de expansión prohíbe colocar la loseta aquí.",
+      "donkey": "Completaría la zona con el Burro.",
+      "families": "Uniría ciudades de familias diferentes.",
+      "kingdom-palace": "Esta ciudad ya es una capital.",
+      "river": "El río no puede continuar: volvería sobre sí mismo o chocaría con otro ramal.",
+      "river-flow": "El agua fluiría en sentido contrario.",
+      "shrine": "Un monasterio y un santuario solo pueden retarse uno contra uno."
     },
     "ransom": {
       "already-paid": "Ya se rescató un seguidor este turno — solo uno por turno",

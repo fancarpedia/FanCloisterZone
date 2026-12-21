@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41-ai",
+  "@version": "0.15.42-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -669,6 +669,16 @@
         "tile-placed": "Ploščica položena",
         "tile-placed-from-bazaar": "Ploščica z bazarja položena"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "Nobena značilnost ne bi ostala prosta za noto bardov.",
+      "default": "Pravilo razširitve prepoveduje postavitev ploščice sem.",
+      "donkey": "Dokončala bi značilnost z Oslom.",
+      "families": "Združila bi mesta različnih družin.",
+      "kingdom-palace": "To mesto je že prestolnica.",
+      "river": "Reka se ne more nadaljevati: obrnila bi se vase ali zadela v drug rokav.",
+      "river-flow": "Voda bi tekla v napačno smer.",
+      "shrine": "Samostan in svetišče se lahko izzivata le eden proti enemu."
     },
     "ransom": {
       "already-paid": "V tej potezi je bil človeček že odkupljen — le eden na potezo",

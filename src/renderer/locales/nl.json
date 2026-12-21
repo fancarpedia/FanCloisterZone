@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41-ai",
+  "@version": "0.15.42-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -669,6 +669,16 @@
         "tile-placed": "Tegel gelegd",
         "tile-placed-from-bazaar": "Bazaartegel gelegd"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "Er zou geen gebied vrij blijven voor een Bardennoot.",
+      "default": "Een uitbreidingsregel verbiedt het aanleggen van de tegel hier.",
+      "donkey": "Dit zou het project met de Ezel afbouwen.",
+      "families": "Dit zou steden van verschillende families verbinden.",
+      "kingdom-palace": "Deze stad is al een hoofdstad.",
+      "river": "De rivier kan niet verder: ze zou in zichzelf terugkeren of op een andere tak uitkomen.",
+      "river-flow": "Het water zou de verkeerde kant op stromen.",
+      "shrine": "Een klooster en een cultusplaats mogen elkaar alleen één op één uitdagen."
     },
     "ransom": {
       "already-paid": "Deze beurt is al een meeple vrijgekocht — slechts één per beurt",

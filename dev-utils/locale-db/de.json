@@ -1459,6 +1459,46 @@
     "value": "Zuschauer",
     "source": "manual"
   },
+  "game.placement-forbidden.bards-lute": {
+    "en": "No feature would be left free for a Bard's note.",
+    "value": "Es bliebe kein Gebiet für eine Barden-Note frei.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.default": {
+    "en": "An expansion rule forbids placing the tile here.",
+    "value": "Eine Erweiterungsregel verbietet, das Plättchen hier zu legen.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.donkey": {
+    "en": "It would complete the feature with the Donkey.",
+    "value": "Das Gebiet mit dem Esel würde fertiggestellt.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.families": {
+    "en": "It would join cities of different families.",
+    "value": "Es würde Städte verschiedener Familien verbinden.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.kingdom-palace": {
+    "en": "This city is already a capital.",
+    "value": "Diese Stadt ist bereits eine Hauptstadt.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river": {
+    "en": "The river can't go on: it would turn back on itself or run into another branch.",
+    "value": "Der Fluss kann nicht weiterfließen: Er würde zu sich selbst zurückkehren oder auf einen anderen Arm treffen.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.river-flow": {
+    "en": "The water would flow the wrong way.",
+    "value": "Das Wasser würde in die falsche Richtung fließen.",
+    "source": "ai-claude"
+  },
+  "game.placement-forbidden.shrine": {
+    "en": "A monastery and a shrine may only challenge each other one to one.",
+    "value": "Ein Kloster und eine Kultstätte dürfen sich nur eins zu eins herausfordern.",
+    "source": "ai-claude"
+  },
   "game.placement.bazaar-bought-from-plural": {
     "en": "Bought by {player}, who paid {bidder} 0 points | Bought by {player}, who paid {bidder} 1 point | Bought by {player}, who paid {bidder} {points} points",
     "value": "Gekauft von {player}, der {bidder} 0 Punkte zahlte | Gekauft von {player}, der {bidder} 1 Punkt zahlte | Gekauft von {player}, der {bidder} {points} Punkte zahlte",

@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41-ai",
+  "@version": "0.15.42-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -669,6 +669,16 @@
         "tile-placed": "Płytka położona",
         "tile-placed-from-bazaar": "Płytka z bazaru położona"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "Nie zostałby żaden wolny obszar na nutę bardów.",
+      "default": "Zasada rozszerzenia zabrania położenia tu płytki.",
+      "donkey": "Ukończyłoby to obszar z Osłem.",
+      "families": "Połączyłoby to miasta różnych rodów.",
+      "kingdom-palace": "To miasto jest już stolicą.",
+      "river": "Rzeka nie może płynąć dalej: zawróciłaby na siebie lub wpadła na inną odnogę.",
+      "river-flow": "Woda płynęłaby w złą stronę.",
+      "shrine": "Klasztor i Siedziba Kultu mogą rzucać sobie wyzwanie tylko jeden na jeden."
     },
     "ransom": {
       "already-paid": "W tej turze wykupiono już podwładnego — tylko jednego na turę",

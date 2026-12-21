@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41-ai",
+  "@version": "0.15.42-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -669,6 +669,16 @@
         "tile-placed": "Položená kartička",
         "tile-placed-from-bazaar": "Položená kartička z bazáru"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "Pre notu bardov by nezostalo žiadne voľné územie.",
+      "default": "Pravidlo rozšírenia zakazuje priložiť kartičku sem.",
+      "donkey": "Dokončilo by sa tým územie so Somárom.",
+      "families": "Spojili by sa tým mestá rôznych rodín.",
+      "kingdom-palace": "Toto mesto už je hlavným mestom.",
+      "river": "Rieka nemôže pokračovať: stočila by sa späť do seba alebo by narazila na iné rameno.",
+      "river-flow": "Voda by tiekla nesprávnym smerom.",
+      "shrine": "Kláštor a svätyňa sa môžu vyzvať len jeden na jedného."
     },
     "ransom": {
       "already-paid": "V tomto ťahu už bol jeden spoločník vykúpený — len jeden za ťah",

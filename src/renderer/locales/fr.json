@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41-ai",
+  "@version": "0.15.42-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -669,6 +669,16 @@
         "tile-placed": "Tuile posée",
         "tile-placed-from-bazaar": "Tuile du bazar posée"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "Aucune zone ne resterait libre pour une note des bardes.",
+      "default": "Une règle d’extension interdit de poser la tuile ici.",
+      "donkey": "Cela achèverait la zone où se trouve l’âne.",
+      "families": "Cela relierait des villes de familles différentes.",
+      "kingdom-palace": "Cette ville est déjà une capitale.",
+      "river": "La rivière ne peut pas continuer : elle reviendrait sur elle-même ou rejoindrait un autre bras.",
+      "river-flow": "L’eau coulerait dans le mauvais sens.",
+      "shrine": "Une abbaye et un lieu de culte ne peuvent se défier qu’à un contre un."
     },
     "ransom": {
       "already-paid": "Un meeple a déjà été racheté ce tour — un seul par tour",

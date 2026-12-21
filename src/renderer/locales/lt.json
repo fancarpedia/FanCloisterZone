@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41-ai",
+  "@version": "0.15.42-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -669,6 +669,16 @@
         "tile-placed": "Padėta kortelė",
         "tile-placed-from-bazaar": "Padėta turgaus kortelė"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "Neliktų laisvo objekto Bardų natai.",
+      "default": "Papildymo taisyklė draudžia dėti kortelę čia.",
+      "donkey": "Tai užbaigtų objektą su Asilu.",
+      "families": "Tai sujungtų skirtingų šeimų miestus.",
+      "kingdom-palace": "Šis miestas jau yra sostinė.",
+      "river": "Upė negali tęstis: ji apsisuktų atgal arba įsiremtų į kitą atšaką.",
+      "river-flow": "Vanduo tekėtų neteisinga kryptimi.",
+      "shrine": "Vienuolynas ir šventovė gali mesti iššūkį tik vienas prieš vieną."
     },
     "ransom": {
       "already-paid": "Šį ėjimą Miplas jau išpirktas — tik vienas per ėjimą",

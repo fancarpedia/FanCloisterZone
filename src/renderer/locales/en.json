@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.41",
+  "@version": "0.15.42",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -669,6 +669,16 @@
         "tile-placed": "Tile placed",
         "tile-placed-from-bazaar": "Bazaar tile placed"
       }
+    },
+    "placement-forbidden": {
+      "bards-lute": "No feature would be left free for a Bard's note.",
+      "default": "An expansion rule forbids placing the tile here.",
+      "donkey": "It would complete the feature with the Donkey.",
+      "families": "It would join cities of different families.",
+      "kingdom-palace": "This city is already a capital.",
+      "river": "The river can't go on: it would turn back on itself or run into another branch.",
+      "river-flow": "The water would flow the wrong way.",
+      "shrine": "A monastery and a shrine may only challenge each other one to one."
     },
     "ransom": {
       "already-paid": "A meeple was already bought back this turn — one per turn",
