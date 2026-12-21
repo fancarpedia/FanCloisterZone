@@ -46,6 +46,9 @@ describe.each(THEMES)('Common supply strip, %s theme', (name, dark) => {
     const wrapper = mountUi(CommonSupply, { dark, store: supplyStore([{ kind: 'token', id: 'FERRY', count: 8 }]) })
     await settle()
     expect(wrapper.find('[data-supply-item="FERRY"] img').exists()).toBe(true)
+    // the ferry at 30% of its former width (26 px high: 61 px wide)
+    expect(wrapper.find('[data-supply-item="FERRY"] img').attributes('width')).toBe('18')
+    expect(wrapper.find('[data-supply-item="FERRY"]').classes()).toContain('common-supply-item')
     expect(wrapper.find('[data-supply-item="FERRY"] .count').text()).toBe('8')
     wrapper.destroy()
     expect(takeVueProblems()).toEqual([])
@@ -58,6 +61,34 @@ describe.each(THEMES)('Common supply strip, %s theme', (name, dark) => {
       expect(wrapper.find('.common-supply').exists()).toBe(false)
       wrapper.destroy()
     }
+    expect(takeVueProblems()).toEqual([])
+  })
+
+  it('the last piece of a kind taken: its place kept, empty, till the animations end, then it closes; one back stays unseen till then', async () => {
+    const store = supplyStore([
+      { kind: 'token', id: 'KING', count: 1 },
+      { kind: 'figure', id: 'fairy', count: 1 },
+      { kind: 'token', id: 'WINE', count: 2 }
+    ])
+    const wrapper = mountUi(CommonSupply, { dark, store })
+    await settle()
+    // the fairy placed (its flight queued), the King back
+    let land
+    const { queueAnimation } = await import('@/utils/animation-queue')
+    queueAnimation(() => new Promise(resolve => { land = resolve }))
+    store.commit('game/update', { commonSupply: [{ kind: 'token', id: 'KING', count: 1 }, { kind: 'token', id: 'WINE', count: 2 }, { kind: 'token', id: 'ROBBER', count: 1 }] })
+    await settle(10)
+    const ids = () => wrapper.findAll('[data-supply-item]').wrappers.map(w => w.attributes('data-supply-item'))
+    expect(ids()).toEqual(['KING', 'fairy', 'WINE', 'ROBBER'])
+    expect(wrapper.find('[data-supply-item="fairy"]').classes()).toContain('leaving')
+    expect(wrapper.find('[data-supply-item="ROBBER"]').classes()).toContain('arriving')
+    land()
+    await settle(10)
+    expect(wrapper.find('[data-supply-item="fairy"]').classes()).toContain('closing')
+    expect(wrapper.find('[data-supply-item="ROBBER"]').classes()).not.toContain('arriving')
+    await settle(500)
+    expect(ids()).toEqual(['KING', 'WINE', 'ROBBER'])
+    wrapper.destroy()
     expect(takeVueProblems()).toEqual([])
   })
 })

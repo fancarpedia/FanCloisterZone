@@ -78,6 +78,17 @@ describe('flyDragon', () => {
     expect(toPlace[1]).toBe('translate(0px, 0px) scale(1)')
   })
 
+  it('pause: false (the player who moved it): one smooth flight through the middle, no stop', async () => {
+    const place = document.createElement('div')
+    place.getBoundingClientRect = () => ({ left: 500, top: 400, width: 100, height: 50 })
+    await flyDragon({ x: 25, y: 25, w: 50, h: 50 }, () => place, { figure: 'fairy', pause: false })
+    expect(animate).toHaveBeenCalledTimes(1)
+    const frames = animate.mock.calls[0][0].map(f => f.transform)
+    expect(frames).toHaveLength(3)
+    expect(frames[1]).toContain('scale(') // the middle of the window
+    expect(frames[2]).toBe('translate(0px, 0px) scale(1)')
+  })
+
   it('nothing to fly when the volcano is not on screen', async () => {
     await flyDragon({ x: 0, y: 0, w: 10, h: 10 }, () => null)
     expect(animate).not.toHaveBeenCalled()
