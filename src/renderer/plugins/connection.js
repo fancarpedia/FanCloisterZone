@@ -10,6 +10,12 @@ import { getSystemLocale } from '@/utils/system-locale'
 const isDev = process.env.NODE_ENV === 'development'
 const HEARTBEAT_INTERVAL = 9 * 1000
 const HEARTBEAT_TIMEOUT = 9 * 1000
+// The app tells the server it is alive: an empty frame at least this often, whatever arrives.
+// (The heartbeat above only speaks after 9 s of silence, and the server pings more often than
+// that - so the app never sent a frame while idle, and the server could not tell a player who
+// only watches from a client that is gone. Announced in HELLO as the 'heartbeat' feature: the
+// server drops such a client when no frame came for a while - SECURITY_AUDIT S10.)
+export const KEEP_ALIVE_INTERVAL = 20 * 1000
 // ERR codes the server sends DURING a game (answers to a move), handed to the store like any other
 // message — every other ERR is a connection rejection
 const IN_GAME_ERR_CODES = new Set(['abbey-passed'])
@@ -22,6 +28,8 @@ class ConnectionPlugin extends EventsBase {
     this.recentlyUsedSourceHash = null
     this.pingTimeout = null
     this.pongTimeout = null
+    this.keepAliveTimer = null
+    this.lastKeepAliveAt = 0
 
     this.callbacks = null
     this.connectCallbacks = null
@@ -57,6 +65,28 @@ class ConnectionPlugin extends EventsBase {
         this.debugDelay.push(this.debugDelay[0])
       }
     }
+  }
+
+  // An empty frame to the server when the last one is KEEP_ALIVE_INTERVAL old. Called by a timer and
+  // on every message that arrives: a hidden browser tab runs its timers once a minute at best, but
+  // it still handles the server's pings as they come.
+  keepAlive = () => {
+    if (this.ws?.readyState !== 1) return
+    const now = Date.now()
+    if (now - this.lastKeepAliveAt < KEEP_ALIVE_INTERVAL) return
+    this.lastKeepAliveAt = now
+    this.ws.send('')
+  }
+
+  startKeepAlive () {
+    this.stopKeepAlive()
+    this.lastKeepAliveAt = Date.now() // the HELLO just sent is a frame
+    this.keepAliveTimer = setInterval(this.keepAlive, KEEP_ALIVE_INTERVAL)
+  }
+
+  stopKeepAlive () {
+    clearInterval(this.keepAliveTimer)
+    this.keepAliveTimer = null
   }
 
   heartbeat = () => {
@@ -110,14 +140,18 @@ class ConnectionPlugin extends EventsBase {
         // what this app can do that older ones cannot: 'ready' = the Ready button on the slot page
         // (the server records it on a taken seat as canReady, so an older app never holds up Start)
         // 'turn-based' = can answer a proposal to drop a game's time limit, and stops counting it
-        features: ['ready', 'turn-based']
+        // 'heartbeat' = sends an empty frame every KEEP_ALIVE_INTERVAL, so the server may drop it
+        // when none came for a while
+        features: ['ready', 'turn-based', 'heartbeat']
       }
     }))
+    this.startKeepAlive()
     this.heartbeat()
   }
 
   onMessage (ev) {
     this.heartbeat()
+    this.keepAlive()
     if (ev.data === '') {
       if (isDev) {
         console.log('%c client %c received empty message (pong)', CONSOLE_CLIENT_COLOR, '')
@@ -179,6 +213,7 @@ class ConnectionPlugin extends EventsBase {
   afterClose (code, ev) {
     clearTimeout(this.pingTimeout)
     clearTimeout(this.pongTimeout)
+    this.stopKeepAlive()
     if (this.ws) {
       this.connectCallbacks?.reject(ev)
       this.emit('close', ev)
@@ -252,6 +287,7 @@ class ConnectionPlugin extends EventsBase {
       this.recentlyUsedSourceHash = null
       clearTimeout(this.pingTimeout)
       clearTimeout(this.pongTimeout)
+      this.stopKeepAlive()
       ws.close()
     }
   }
