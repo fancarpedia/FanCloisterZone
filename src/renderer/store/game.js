@@ -247,6 +247,9 @@ export const state = () => ({
   key: null,
   name: null,
   lastMessageId: null,
+  // when the last UNDO was applied (Date.now()): the board then flies what it took back (pieces
+  // gone from the board fly back to where they came from), see utils/local-move.js
+  undoneAt: null,
   owner: null,
   ai: null,
   setup: null,
@@ -337,6 +340,7 @@ export const mutations = {
     state.pendingAiLevels = {}
     state.observers = []
     state.players = null
+    state.undoneAt = null
     state.clock = null
     state.timedOut = null
     state.timedOutSec = null
@@ -525,6 +529,7 @@ export const mutations = {
   appendMessage (state, msg) {
     if (msg.type === 'UNDO') {
       state.gameMessages.pop()
+      state.undoneAt = Date.now()
     } else {
       state.gameMessages.push(msg)
     }

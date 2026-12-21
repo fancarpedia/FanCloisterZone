@@ -113,7 +113,8 @@
 
         <use
           v-if="fairy && fairy.placement.meepleId === meeple.id"
-          class="fairy"
+          :class="['fairy', { flying: neutralFlying.includes('fairy') }]"
+          data-neutral-anchor="fairy"
           :x="-BASE_SIZE * 0.1"
           :y="-BASE_SIZE * 0.24"
           :width="BASE_SIZE * 0.42"
@@ -225,7 +226,8 @@
     <g
       v-if="fairy && !fairy.placement.meepleId"
       :transform="lonelyFairyTransform() + ' ' + upright(BASE_SIZE * 0.21, BASE_SIZE * 0.21)"
-      class="fairy"
+      :class="['fairy', { flying: neutralFlying.includes('fairy') }]"
+      data-neutral-anchor="fairy"
     >
       <use
         :width="BASE_SIZE * 0.42"
@@ -250,7 +252,8 @@
     <g
       v-if="donkey"
       :transform="donkeyTransform() + ' ' + upright(BASE_SIZE * 0.21, BASE_SIZE * 0.21)"
-      class="donkey"
+      :class="['donkey', { flying: neutralFlying.includes('donkey') }]"
+      data-neutral-anchor="donkey"
     >
       <use
         :width="BASE_SIZE * 0.42"
@@ -280,6 +283,8 @@ import { commonSupplyElement } from '@/utils/award-flight'
 import { flyDragon, screenBox } from '@/utils/dragon-flight'
 import { bigTopReveal, bigTopScoredAtEnd } from '@/utils/big-top-flight'
 import { flyToken, spriteContent } from '@/utils/token-flight'
+import { commonSupplyItem, commonSupplyStart, takeDeparture } from '@/utils/supply-departures'
+import { isMyPlayer, justUndone, movedByMe } from '@/utils/local-move'
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 const NEUTRAL_SVG = require('~/assets/neutral.svg')
@@ -556,16 +561,27 @@ export default {
       }
       const moved = now && now.position && (!before || !before.position ||
         before.position[0] !== now.position[0] || before.position[1] !== now.position[1])
-      if (moved && this.historyGrowth >= 0 && this.historyGrowth <= 1) this.flyVolcano(before)
+      const inPlay = this.historyGrowth >= 0 && this.historyGrowth <= 1
+      if (moved && inPlay) this.flyVolcano(before)
+      // off the board in play (the volcano tile undone): back to the common supply
+      if (before && before.position && !(now && now.position) && this.backInPlay()) {
+        this.flyBackToSupply('dragon', this.$el && this.$el.querySelector('[data-dragon-anchor]'))
+      }
     },
 
     // The Big Top in play (no sound): the first circus tile placed, it flies out of the common
     // supply onto it; scored during the game, it waits on its old tile till its animal token is
     // revealed (TokenLayer), then flies to its new circus tile.
     bigTopPlaced (now, before) {
-      if (this.deployedOnBridge || !now || this.historyGrowth < 0 || this.historyGrowth > 1) return
+      if (this.deployedOnBridge) return
+      // off the board in play (its circus tile undone): back to the common supply
+      if (!now) {
+        if (before && this.backInPlay()) this.flyBackToSupply('bigtop', this.bigTopElement(), 'big-top')
+        return
+      }
+      if (this.historyGrowth < 0 || this.historyGrowth > 1) return
       if (!before) {
-        this.flyBigTop(screenBox(commonSupplyElement()))
+        this.flyBigTop(commonSupplyStart('bigtop'))
       } else if (before[0] !== now[0] || before[1] !== now[1]) {
         this.moveBigTopAfterReveal(before)
       }
@@ -587,41 +603,60 @@ export default {
       }
     },
 
+    // The Donkey moved in play: as the other neutral figures (flyNeutral).
+    donkey (now, before) {
+      this.neutralChanged('donkey', now, before)
+    },
+
     // The courier, every move in play: it flies from where it stood (or out of the common supply,
     // placed the first time), shown in the middle of the window, to its new place.
     courier (now, before) {
-      if (!this.movedInPlay(now, before)) return
-      this.flyNeutral('courier', this.neutralStart('courier', before))
+      this.neutralChanged('courier', now, before)
     },
 
     // The mage and the witch, every move in play: as the courier.
     mage (now, before) {
-      if (!this.movedInPlay(now, before)) return
-      this.flyNeutral('mage', this.neutralStart('mage', before))
+      this.neutralChanged('mage', now, before)
     },
 
     witch (now, before) {
-      if (!this.movedInPlay(now, before)) return
-      this.flyNeutral('witch', this.neutralStart('witch', before))
+      this.neutralChanged('witch', now, before)
+    },
+
+    // The Fairy moved in play: as the Black Fairy (flyNeutral), from where it stood (or out of the
+    // common supply), shown in the middle of the window, then onto its follower.
+    fairy (now, before) {
+      this.neutralChanged('fairy', now, before)
     },
 
     // The Black Fairy placed in play: as the Big Top, from where it stood (or out of the common
     // supply), shown in the middle of the window, then onto its follower.
     blackFairy (now, before) {
-      if (!this.movedInPlay(now, before)) return
-      this.flyNeutral('black-fairy', this.neutralStart('black-fairy', before))
+      this.neutralChanged('black-fairy', now, before)
     },
 
     // A meeple placed in play from its player's supply (a new one on the board): as a castle
     // established, it leaves the supply (read now: the supply is redrawn without it), is shown in
-    // the middle of the window, then lands on its place.
+    // the middle of the window (a moment only for another player's, placeMeeple), then lands on
+    // its place.
     '$store.state.game.deployedMeeples' (now, before) {
-      if (!Array.isArray(now) || !Array.isArray(before) || this.historyGrowth < 0 || this.historyGrowth > 1) return
+      if (!Array.isArray(now) || !Array.isArray(before)) return
+      // an undo: the meeples it took off the board fly back to their supplies
+      if (justUndone(this.$store)) {
+        const ids = new Set(now.map(m => m.id))
+        for (const meeple of before.filter(m => !ids.has(m.id))) this.meepleBackToSupply(meeple)
+      }
+      if (this.historyGrowth < 0 || this.historyGrowth > 1) return
       const known = new Set(before.map(m => m.id))
       for (const meeple of now.filter(m => !known.has(m.id))) {
-        const supply = document.querySelector(`[data-token-anchor="${meeple.player}-${meeple.type}"]`) ||
+        // from the figure itself in the supply (not its item, which holds the count too): where it
+        // stood when it left (the panel may be redrawn already: the last of its kind is gone), else
+        // where it stands now, else the panel
+        const key = `${meeple.player}-${meeple.type}`
+        const item = document.querySelector(`[data-token-anchor="${key}"]`)
+        const supply = (item && (item.querySelector('svg.meeple') || item)) ||
           document.querySelector(`[data-player-panel="${meeple.player}"]`)
-        this.placeMeeple(meeple, screenBox(supply))
+        this.placeMeeple(meeple, takeDeparture(key) || screenBox(supply))
       }
     }
   },
@@ -644,7 +679,7 @@ export default {
     async flyVolcano (before) {
       const from = before && before.position
         ? screenBox(this.$el && this.$el.querySelector('[data-dragon-anchor]'))
-        : screenBox(commonSupplyElement())
+        : commonSupplyStart('dragon')
       if (!from) return
       if (this.$store.state.settings.beep) playWings()
       this.dragonFlying = true
@@ -656,34 +691,78 @@ export default {
       }
     },
 
+    // A neutral figure changed in play: placed or moved, it flies to its new place (flyNeutral);
+    // gone from the board (e.g. its placement undone, so it was not on the board before), it flies
+    // back to its place in the common supply.
+    neutralChanged (figure, now, before) {
+      if (!this.flownHere(figure)) return
+      // off the board first: a figure taken off may still be listed, with no placement
+      if (before && before.placement && !(now && now.placement)) {
+        if (this.backInPlay()) this.flyBackToSupply(figure, this.$el && this.$el.querySelector(`[data-neutral-anchor="${figure}"]`))
+      } else if (this.movedInPlay(now, before)) {
+        this.flyNeutral(figure, this.neutralStart(figure, before))
+      }
+    },
+
+    // a piece gone from the board is flown back in play: an undo (the history shrinks by a turn,
+    // or not at all within a turn), or a move — not a game loaded or replayed
+    backInPlay () {
+      return justUndone(this.$store) || (this.historyGrowth >= 0 && this.historyGrowth <= 1)
+    },
+
+    // a figure gone from the board flies from `element` (`symbol`: its neutral.svg symbol, when it
+    // differs from its common supply id: the Big Top) (where it stood: still drawn, watchers run
+    // before the board is redrawn — and only in the layer that drew it) to its place in the common
+    // supply strip (shown there again once redrawn). As every figure flight: no stop in the middle
+    // for the player who did it.
+    async flyBackToSupply (figure, element, symbol = figure) {
+      const from = element && screenBox(element)
+      if (!from) return
+      const pause = !this.movedByMe()
+      await this.$nextTick()
+      await flyDragon(from, () => commonSupplyItem(figure) || commonSupplyElement(), { figure: symbol, pause })
+    },
+
     // a neutral figure moved in play (not loaded, not the same place)
     movedInPlay (now, before) {
       return !!now && this.historyGrowth >= 0 && this.historyGrowth <= 1 &&
         JSON.stringify(now.placement) !== JSON.stringify(before && before.placement)
     },
 
-    // where a neutral figure's flight starts: where it stood (still drawn: watchers run before the
-    // board is redrawn; in either layer), else the common supply
+    // where a neutral figure's flight starts: exactly where it stood — on the board (still drawn:
+    // watchers run before the board is redrawn; in either layer), else its place in the common
+    // supply strip (utils/supply-departures)
     neutralStart (figure, before) {
-      const old = before && document.querySelector(`[data-neutral-anchor="${figure}"]`)
-      return screenBox(old || commonSupplyElement())
+      // this layer's own drawing first: the other layer may have been redrawn at the new place already
+      const old = before && ((this.$el && this.$el.querySelector && this.$el.querySelector(`[data-neutral-anchor="${figure}"]`)) ||
+        document.querySelector(`[data-neutral-anchor="${figure}"]`))
+      return (old && screenBox(old)) || commonSupplyStart(figure)
+    },
+
+    // a figure drawn by both layers (the Donkey, a Fairy on its own, …) is flown by the main one
+    // only — never twice; one drawn by the bridges' layer alone, by that one
+    flownHere (figure) {
+      if (!this.deployedOnBridge) return true
+      return !document.querySelector(`#meeple-layer [data-neutral-anchor="${figure}"]`)
     },
 
     // fly a neutral figure from the screen box `from` to its new place, by the middle of the window
-    // (flyDragon) — by the layer that draws it there (the bridges' layer or the other)
+    // (flyDragon) — by the layer that draws it there (the bridges' layer or the other). The player
+    // who moved it has seen it: no stop in the middle; the others see it held there a moment.
     async flyNeutral (figure, from) {
       this.neutralFlying.push(figure)
       try {
         await this.$nextTick()
         const to = () => this.$el && this.$el.querySelector(`[data-neutral-anchor="${figure}"]`)
-        if (to()) await flyDragon(from, to, { figure })
+        if (to()) await flyDragon(from, to, { figure, pause: !this.movedByMe() })
       } finally {
         this.neutralFlying = this.neutralFlying.filter(f => f !== figure)
       }
     },
 
     // fly a meeple from the screen box `from` (its player's supply) onto its place — by the layer
-    // that draws it
+    // that draws it. The player who placed it here (on this computer, not an AI) has seen it
+    // already: through the middle without stopping there; another player's stops there a moment.
     async placeMeeple (meeple, from) {
       this.placingMeeples.push(meeple.id)
       try {
@@ -691,10 +770,36 @@ export default {
         const to = () => this.$el && this.$el.querySelector(`[data-meeple-anchor="${meeple.id}"]`)
         if (!to()) return
         const content = spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' })
-        await flyToken(() => from, to, content)
+        await flyToken(() => from, to, content, { pause: !this.placedByMe(meeple.player) })
       } finally {
         this.placingMeeples = this.placingMeeples.filter(id => id !== meeple.id)
       }
+    },
+
+    // the move just made was this computer's player's (not an AI's): utils/local-move
+    movedByMe () {
+      return movedByMe(this.$store)
+    },
+
+    // a player playing on this computer (not an AI)
+    placedByMe (player) {
+      return isMyPlayer(this.$store, player)
+    },
+
+    // An undo took a meeple off the board: it flies back from its place (still drawn: watchers run
+    // before the board is redrawn — and only in the layer that drew it) to its figure in its
+    // player's supply, as it came.
+    async meepleBackToSupply (meeple) {
+      const from = screenBox(this.$el && this.$el.querySelector(`[data-meeple-anchor="${meeple.id}"]`))
+      if (!from) return
+      const pause = !this.movedByMe()
+      await this.$nextTick()
+      const to = () => {
+        const item = document.querySelector(`[data-token-anchor="${meeple.player}-${meeple.type}"]`)
+        return (item && (item.querySelector('svg.meeple') || item)) || document.querySelector(`[data-player-panel="${meeple.player}"]`)
+      }
+      const content = spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' })
+      await flyToken(() => from, to, content, { pause })
     },
 
     // the Big Top on the board (data-neutral-anchor), or null
@@ -708,8 +813,9 @@ export default {
       this.bigTopFlying = true
       try {
         await this.$nextTick()
-        // shown in the middle of the window, then onto its circus tile
-        await flyDragon(from, () => this.bigTopElement(), { figure: 'big-top' })
+        // shown in the middle of the window (no stop there for the player who moved), then onto
+        // its circus tile — as every neutral figure (flyNeutral)
+        await flyDragon(from, () => this.bigTopElement(), { figure: 'big-top', pause: !this.movedByMe() })
       } finally {
         this.bigTopFlying = false
       }
@@ -734,7 +840,7 @@ export default {
         await bigTopReveal.pending
         const from = screenBox(this.bigTopElement())
         this.bigTopFlying = true
-        if (from) await flyDragon(from, commonSupplyElement, { figure: 'big-top' })
+        if (from) await flyDragon(from, () => commonSupplyItem('bigtop') || commonSupplyElement(), { figure: 'big-top', pause: !this.movedByMe() })
       } finally {
         this.bigTopLeaving = false
         this.bigTopFlying = false
@@ -860,7 +966,7 @@ export default {
 // the Big Top flying (flyBigTop), or back in the common supply after the final scoring; the
 // courier, the mage, the witch and the Black Fairy flying (flyNeutral); a meeple flying from its
 // supply (placeMeeple)
-.bigtop.flying, .courier.flying, .mage.flying, .witch.flying, .black-fairy.flying, .placing
+.bigtop.flying, .courier.flying, .mage.flying, .witch.flying, .fairy.flying, .black-fairy.flying, .donkey.flying, .placing
   visibility: hidden
 
   text

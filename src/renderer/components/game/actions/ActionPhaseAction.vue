@@ -341,9 +341,11 @@ export default {
       }
     },
 
-    selectNext () {
+    // a right click, Tab: the next option; Shift+Tab: the previous one
+    selectNext (ev) {
       if (this.local) {
-        this.select((this.selected + 1) % this.items.length)
+        const step = ev && ev.shiftKey ? this.items.length - 1 : 1
+        this.select((this.selected + step) % this.items.length)
       }
     }
   }

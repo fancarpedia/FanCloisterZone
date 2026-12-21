@@ -86,6 +86,8 @@
     <g
       v-for="pointer in (tokens.BARDS_NOTE || [])"
       :key="'bards-note-' + pointerAsKey(pointer)"
+      :class="{ placing: placing().includes('note-' + pointerAsKey(pointer)) }"
+      :data-place-anchor="'note-' + pointerAsKey(pointer)"
       :transform="transformPoint(pointer) + ' translate(-166.5 -172.5) ' + upright(166.5, 172.5)"
     >
       <!-- 111×115 image at 3×, tilted around its own centre — so it sits centred on the point -->
@@ -95,6 +97,8 @@
     <g
       v-for="pointer in (tokens.CURD_CHEESE || [])"
       :key="'curd-cheese-' + pointerAsKey(pointer)"
+      :class="{ placing: placing().includes('cheese-' + pointerAsKey(pointer)) }"
+      :data-place-anchor="'cheese-' + pointerAsKey(pointer)"
       :transform="transformPoint(pointer) + ' translate(-120 -150) ' + upright(120, 150)"
     >
       <!-- 80×100 artwork (a stack of 5 cheeses) at 3×, centred on the point -->
@@ -112,12 +116,14 @@
       :data-place-anchor="'rp-' + positionAsKey(position)"
     >
       <image href="~/assets/figures/royal_privilege.png" x="240" y="240" width="420" height="420" />
+      <!-- while it flies here: its place, marked -->
+      <circle v-if="placing().includes('rp-' + positionAsKey(position))" class="landing-mark" cx="450" cy="450" r="250" />
     </g>
     <!-- a token just revealed (its rotation confirmed): it flies up from its tile to the middle of
          the window, turns over there and flies back (revealOnScreen, drawn above the board in HTML).
          Here it is only the anchor the flight starts and ends at; once it has landed, its face
-         stays on the tile laid over it for a moment, then fades out. The face is turned with the
-         board, not upright: it points at its area. -->
+         stays on the tile laid over it for a moment, then flies back to the common supply
+         (returnRevealed). The face is turned with the board, not upright: it points at its area. -->
     <g
       v-for="r in revealing"
       :key="'royal-privilege-revealed-' + r.key"
@@ -125,7 +131,7 @@
       :class="['royal-privilege', 'revealed', { landed: r.landed }]"
     >
       <rect :data-reveal="r.key" x="240" y="240" width="420" height="420" fill="none" />
-      <RoyalPrivilegeFace :type="r.type" :rotation="r.rotation" x="240" y="240" width="420" height="420" />
+      <RoyalPrivilegeFace :data-reveal-face="r.key" :type="r.type" :rotation="r.rotation" x="240" y="240" width="420" height="420" />
     </g>
     <!-- a die just rolled (not a Gambler's Luck one, which turns into its shield): only the anchor
          its flight starts and ends at (revealDice), upright in the middle of the rolled tile -->
@@ -191,7 +197,9 @@ import AnimalToken from '@/components/game/tokens/AnimalToken'
 import { playBleat, playHowl, playTadaa } from '@/utils/sheep-sound'
 import { revealAxis } from '@/utils/royal-privileges'
 import { commonSupplyElement } from '@/utils/award-flight'
-import { flyToken, imageContent, placingOnBoard } from '@/utils/token-flight'
+import { commonSupplyItem, commonSupplyStart, takeDeparture } from '@/utils/supply-departures'
+import { justUndone, movedByMe } from '@/utils/local-move'
+import { flyBack, flyToken, imageContent, placingOnBoard } from '@/utils/token-flight'
 import { screenBox } from '@/utils/dragon-flight'
 import { bigTopReveal } from '@/utils/big-top-flight'
 import { queueAnimation } from '@/utils/animation-queue'
@@ -204,6 +212,8 @@ const ROYAL_PRIVILEGE_PNG = require('~/assets/figures/royal_privilege.png')
 const LB_SHED_PNG = require('~/assets/figures/lb_shed.png')
 const LB_HOUSE_PNG = require('~/assets/figures/lb_house.png')
 const LB_TOWER_PNG = require('~/assets/figures/lb_tower.png')
+const BARDS_NOTE_PNG = require('~/assets/figures/bards_note.png')
+const CURD_CHEESE_SVG = require('~/assets/figures/curd_cheese.svg')
 const TOKEN_BACK_SRC = require('~/assets/figures/royal_privilege.png')
 // Gambler's Luck: the shield token per die result
 const SHIELD_SRC = {
@@ -225,8 +235,20 @@ const RETURN_MS = 380
 // the area and the followers it counted, highlighted on the board from the dive on: through the
 // dive and this long after the landing
 const HIGHLIGHT_AFTER_LANDING_MS = 2000
-// how long its face then stays on the tile (the fade is the last part of it)
+// how long its face then stays on the tile, before it flies back to the common supply
 const LANDED_MS = 1500
+
+// a revealed token's face, as drawn on its tile, for its flight back (flyBack): a copy in an svg
+// of its own (the 420×420 face)
+function revealedFaceContent (face) {
+  const svgNs = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(svgNs, 'svg')
+  svg.setAttribute('viewBox', '240 240 420 420')
+  svg.setAttribute('width', '100%')
+  svg.setAttribute('height', '100%')
+  svg.appendChild(face.cloneNode(true))
+  return svg
+}
 // a token just laid: how long the cells and followers its placement scored stay highlighted
 const PLACED_HIGHLIGHT_MS = 2000
 // the wolf drawn: how long the shepherds it took take to leave once it has landed (the
@@ -373,16 +395,28 @@ export default {
     // or the scoring board pile it was taken from (a Royal Privilege token), shown in the middle of the window on the way (placeOnBoard). A game loaded
     // or replayed shows them at once.
     tokens (now, before) {
-      if (!this.inPlay() || !now || !before) return
+      if (!now || !before) return
+      if (justUndone(this.$store)) this.tokensBack(now, before)
+      if (!this.inPlay()) return
       const posKey = p => this.positionAsKey(p)
+      // as every neutral figure: from exactly where it lay in the common supply, through the middle
+      // (no stop there for the player who placed it)
+      const fromSupply = id => () => commonSupplyStart(id)
+      const pause = !movedByMe(this.$store)
       const knownFerries = new Set((before.FERRY || []).map(f => this.ferryKey(f)))
       for (const ferry of now.FERRY || []) {
         // the ferry as the action panel shows it (FerryPhaseAction)
-        if (!knownFerries.has(this.ferryKey(ferry))) this.placeOnBoard(this.ferryKey(ferry), commonSupplyElement, () => imageContent(FERRY_PNG))
+        if (!knownFerries.has(this.ferryKey(ferry))) this.placeOnBoard(this.ferryKey(ferry), fromSupply('FERRY'), () => imageContent(FERRY_PNG), { pause })
       }
       const goldBefore = new Map((before.GOLD || []).map(g => [posKey(g.position), g.count]))
       for (const gold of now.GOLD || []) {
-        if (gold.count > (goldBefore.get(posKey(gold.position)) || 0)) this.placeOnBoard('gold-' + posKey(gold.position), commonSupplyElement, () => imageContent(GOLD_PNG))
+        if (gold.count > (goldBefore.get(posKey(gold.position)) || 0)) this.placeOnBoard('gold-' + posKey(gold.position), fromSupply('GOLD'), () => imageContent(GOLD_PNG), { pause })
+      }
+      // a Bard's note put on a feature
+      const knownNotes = new Set((before.BARDS_NOTE || []).map(p => this.pointerAsKey(p)))
+      for (const note of now.BARDS_NOTE || []) {
+        const key = 'note-' + this.pointerAsKey(note)
+        if (!knownNotes.has(this.pointerAsKey(note))) this.placeOnBoard(key, fromSupply('BARDS_NOTE'), () => imageContent(BARDS_NOTE_PNG), { pause })
       }
       // a Little Building: from the supply of the player who built it (the turn player)
       const builder = this.$store.state.game.turnPlayer
@@ -394,9 +428,17 @@ export default {
           // the supply item may be gone once it is redrawn: its place is read now
           if (!known.has(posKey(p))) {
             const from = screenBox(builderSupply(token)())
-            this.placeOnBoard(`lb-${short}-${posKey(p)}`, () => from, () => imageContent(image))
+            this.placeOnBoard(`lb-${short}-${posKey(p)}`, () => from, () => imageContent(image), { pause })
           }
         }
+      }
+      // the Curd Cheese: from exactly where it lay in its player's supply (PlayerSupplyItem: read
+      // before the panel redraws without it, utils/supply-departures)
+      const knownCheeses = new Set((before.CURD_CHEESE || []).map(p => this.pointerAsKey(p)))
+      for (const cheese of now.CURD_CHEESE || []) {
+        if (knownCheeses.has(this.pointerAsKey(cheese))) continue
+        const from = takeDeparture(`${builder}-CURD_CHEESE`) || screenBox(builderSupply('CURD_CHEESE')())
+        this.placeOnBoard('cheese-' + this.pointerAsKey(cheese), () => from, () => imageContent(CURD_CHEESE_SVG), { pause })
       }
       const rpBefore = new Set((before.ROYAL_PRIVILEGE || []).map(posKey))
       const added = (now.ROYAL_PRIVILEGE || []).filter(p => !rpBefore.has(posKey(p)))
@@ -406,7 +448,8 @@ export default {
         const pile = Object.keys(piles).find(place => piles[place] < ((before.ROYAL_PRIVILEGE_PILES || {})[place] || 0))
         const from = () => (pile !== undefined && document.querySelector(`[data-award-to="rp-pile-${pile}"]`)) || commonSupplyElement()
         // its score's highlight once it has landed
-        for (const p of added) this.placeOnBoard('rp-' + posKey(p), from, () => imageContent(ROYAL_PRIVILEGE_PNG)).then(() => this.highlightPlaced(p))
+        // from the scoring board through the middle (no stop there) to its place, the place marked
+        for (const p of added) this.placeOnBoard('rp-' + posKey(p), from, () => imageContent(ROYAL_PRIVILEGE_PNG), { pause: false }).then(() => this.highlightPlaced(p))
       }
     },
 
@@ -533,9 +576,7 @@ export default {
           .catch(() => {})
           .then(() => {
             shown.landed = true
-            setTimeout(() => {
-              this.revealing = this.revealing.filter(x => x !== shown)
-            }, LANDED_MS)
+            setTimeout(() => this.returnRevealed(shown), LANDED_MS)
           })
       }
     }
@@ -585,6 +626,16 @@ export default {
       if (landed && highlight !== null) setTimeout(() => this.hideHighlight(highlight), HIGHLIGHT_AFTER_LANDING_MS)
     },
 
+    // A revealed token, shown on its tile a while: back to the common supply (not hidden). Its
+    // face flies there (a copy, the board's one goes at once).
+    returnRevealed (shown) {
+      const face = this.$el && this.$el.querySelector(`[data-reveal-face="${shown.key}"]`)
+      const anchor = this.$el && this.$el.querySelector(`[data-reveal="${shown.key}"]`)
+      const content = face ? revealedFaceContent(face) : null
+      this.revealing = this.revealing.filter(x => x !== shown)
+      if (content && anchor) flyBack(anchor, commonSupplyElement, content)
+    },
+
     // A Gambler's Luck shield just rolled: the shield comes out of the common supply
     // (utils/award-flight) to the middle of the window, then dives onto its city. Upright, as the
     // shield on the board.
@@ -612,15 +663,73 @@ export default {
       return `ferry-${this.positionAsKey(ferry.position)}-${ferry.location}`
     },
 
+    // An undo took pieces off the board: each flies back from its place (still drawn: watchers run
+    // before the board is redrawn) to where it came from — a ferry, gold, a Bard's note to the
+    // common supply, a Little Building to its builder's supply, a Royal Privilege to its pile.
+    tokensBack (now, before) {
+      const posKey = p => this.positionAsKey(p)
+      const back = (key, to, image) => this.pieceBack(key, to, () => imageContent(image))
+      const toSupply = id => () => commonSupplyItem(id) || commonSupplyElement()
+      const nowFerries = new Set((now.FERRY || []).map(f => this.ferryKey(f)))
+      for (const ferry of before.FERRY || []) {
+        if (!nowFerries.has(this.ferryKey(ferry))) back(this.ferryKey(ferry), toSupply('FERRY'), FERRY_PNG)
+      }
+      const goldNow = new Map((now.GOLD || []).map(g => [posKey(g.position), g.count]))
+      for (const gold of before.GOLD || []) {
+        if (gold.count > (goldNow.get(posKey(gold.position)) || 0)) back('gold-' + posKey(gold.position), toSupply('GOLD'), GOLD_PNG)
+      }
+      const notesNow = new Set((now.BARDS_NOTE || []).map(p => this.pointerAsKey(p)))
+      for (const note of before.BARDS_NOTE || []) {
+        if (!notesNow.has(this.pointerAsKey(note))) back('note-' + this.pointerAsKey(note), toSupply('BARDS_NOTE'), BARDS_NOTE_PNG)
+      }
+      const builder = this.$store.state.game.turnPlayer
+      for (const [token, short, image] of [['LB_SHED', 'shed', LB_SHED_PNG], ['LB_HOUSE', 'house', LB_HOUSE_PNG], ['LB_TOWER', 'tower', LB_TOWER_PNG]]) {
+        const still = new Set((now[token] || []).map(posKey))
+        for (const p of before[token] || []) {
+          if (!still.has(posKey(p))) {
+            back(`lb-${short}-${posKey(p)}`, () => document.querySelector(`[data-token-anchor="${builder}-${token}"]`) ||
+              document.querySelector(`[data-player-panel="${builder}"]`), image)
+          }
+        }
+      }
+      // the Curd Cheese back to its player's supply (only an undo: a follower entering its city
+      // takes it otherwise)
+      const cheesesNow = new Set((now.CURD_CHEESE || []).map(p => this.pointerAsKey(p)))
+      for (const cheese of before.CURD_CHEESE || []) {
+        if (!cheesesNow.has(this.pointerAsKey(cheese))) {
+          back('cheese-' + this.pointerAsKey(cheese), () => document.querySelector(`[data-token-anchor="${builder}-CURD_CHEESE"]`) ||
+            document.querySelector(`[data-player-panel="${builder}"]`), CURD_CHEESE_SVG)
+        }
+      }
+      const rpNow = new Set((now.ROYAL_PRIVILEGE || []).map(posKey))
+      const piles = now.ROYAL_PRIVILEGE_PILES || {}
+      const pile = Object.keys(piles).find(place => piles[place] > ((before.ROYAL_PRIVILEGE_PILES || {})[place] || 0))
+      for (const p of before.ROYAL_PRIVILEGE || []) {
+        if (!rpNow.has(posKey(p))) {
+          back('rp-' + posKey(p), () => (pile !== undefined && document.querySelector(`[data-award-to="rp-pile-${pile}"]`)) || commonSupplyElement(), ROYAL_PRIVILEGE_PNG)
+        }
+      }
+    },
+
+    // a piece off the board (key: its data-place-anchor) flies from its place, read now, to `to()`
+    // — through the middle, no stop there for the player who did it (utils/local-move)
+    async pieceBack (key, to, content) {
+      const from = screenBox(this.$el && this.$el.querySelector(`[data-place-anchor="${key}"]`))
+      if (!from) return
+      const pause = !movedByMe(this.$store)
+      await this.$nextTick()
+      await flyToken(() => from, to, content(), { pause })
+    },
+
     // a piece put on the board (key: its data-place-anchor) flies there from `from()`, shown in
     // the middle on the way (utils/token-flight); the board's own is hidden till it lands
     // (placingOnBoard, also read by ScoreLayer: its score shows then)
-    async placeOnBoard (key, from, content) {
+    async placeOnBoard (key, from, content, options) {
       if (placingOnBoard.keys.includes(key)) return
       placingOnBoard.keys.push(key)
       try {
         await this.$nextTick()
-        await flyToken(from, () => this.$el && this.$el.querySelector(`[data-place-anchor="${key}"]`), content())
+        await flyToken(from, () => this.$el && this.$el.querySelector(`[data-place-anchor="${key}"]`), content(), options)
       } finally {
         placingOnBoard.keys = placingOnBoard.keys.filter(k => k !== key)
       }
@@ -983,6 +1092,21 @@ export default {
 .placing
   visibility: hidden
 
+  // the place it flies to, marked till it lands
+  .landing-mark
+    visibility: visible
+    fill: rgba(255, 210, 90, 0.18)
+    stroke: #ffd54f
+    stroke-width: 28px
+    stroke-dasharray: 60 40
+    animation: landing-mark-pulse 0.9s ease-in-out infinite alternate
+
+@keyframes landing-mark-pulse
+  from
+    opacity: 0.45
+  to
+    opacity: 1
+
 .royal-privilege
   pointer-events: none
   transition: opacity 0.15s
@@ -990,21 +1114,16 @@ export default {
   &.under-placement
     opacity: 0.65
 
-  // hidden while it flies (revealOnScreen); once landed, held, then faded out over the last half
-  // second of LANDED_MS
+  // hidden while it flies (revealOnScreen); once landed, held till it flies back to the common
+  // supply (returnRevealed)
   &.revealed
     opacity: 0
 
     &.landed
-      animation: royal-privilege-revealed 1.5s linear forwards
+      opacity: 1
 
 // Gambler's Luck: a shield still flying (revealShield) shows on the board once it has landed
 .gamblers-luck-shield.flying
   opacity: 0
 
-@keyframes royal-privilege-revealed
-  0%, 67%
-    opacity: 1
-  100%
-    opacity: 0
 </style>

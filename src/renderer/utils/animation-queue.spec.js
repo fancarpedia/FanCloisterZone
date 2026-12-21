@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { queueAnimation } from '@/utils/animation-queue'
+import { afterAnimations, queueAnimation } from '@/utils/animation-queue'
 
 describe('queueAnimation', () => {
   it('one at a time, in the order queued; a failed one does not stop the next', async () => {
@@ -16,5 +16,17 @@ describe('queueAnimation', () => {
     await expect(failed).rejects.toThrow('x')
     await last
     expect(log).toEqual(['first starts', 'failed starts', 'last starts'])
+  })
+
+  it('afterAnimations: once every one queued so far has ended, also one queued meanwhile', async () => {
+    const log = []
+    let endFirst
+    queueAnimation(() => new Promise(resolve => { endFirst = resolve }))
+    const idle = afterAnimations().then(() => log.push('idle'))
+    await Promise.resolve()
+    queueAnimation(async () => { log.push('second') })
+    endFirst()
+    await idle
+    expect(log).toEqual(['second', 'idle'])
   })
 })

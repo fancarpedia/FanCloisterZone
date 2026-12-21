@@ -232,10 +232,16 @@ export default {
       return this.bounds.height * this.tileSize
     },
 
-    // While the pointer is over the event history: the middle of the hovered event's spot on the
-    // board (tile units), taken from the highlight the event shows; null otherwise.
+    // a history event, or an award item in a player's supply (board/focusHover), is hovered: the
+    // board shows its highlight in view (historyHoverCenter)
+    focusHovered () {
+      return this.$store.state.board.historyHover || this.$store.state.board.focusHover
+    },
+
+    // While the pointer is over the event history (or an award item): the middle of the hovered
+    // spot on the board (tile units), taken from the highlight it shows; null otherwise.
     historyHoverCenter () {
-      if (!this.$store.state.board.historyHover) return null
+      if (!this.focusHovered) return null
       return emphasisCenter(this.layers.EmphasizeLayer?.emphasis)
     }
   },
@@ -264,8 +270,8 @@ export default {
       })
     },
 
-    // Leaving the history puts the board back where the player had it.
-    '$store.state.board.historyHover' (value) {
+    // Leaving the history (or an award item) puts the board back where the player had it.
+    focusHovered (value) {
       if (!value && this.panBeforeHover) {
         const back = this.panBeforeHover
         this.panBeforeHover = null

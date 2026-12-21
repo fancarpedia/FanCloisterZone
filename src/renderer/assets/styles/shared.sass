@@ -27,3 +27,37 @@ $donkey-color: #a0a0a0
 $courier-color: #308099
 
 @import './themes.scss'
+
+// A place in a supply while a piece comes or goes (PlayerSupplyItem, CommonSupplyItem): 'leaving'
+// (the last of its kind flying off: kept, empty), 'closing' (its flight ended: the empty place
+// closes, the rest slides along), 'arriving' (back with none there before: the place opens at
+// once, empty, the piece shows once it has landed). $width: the widest such place.
+=supply-item-states($width)
+  &.leaving, &.closing, &.arriving
+    overflow: hidden
+    pointer-events: none
+
+    > *
+      visibility: hidden
+
+  &.closing
+    animation: supply-item-close 0.4s ease-in-out forwards
+
+  &.arriving
+    animation: supply-item-open 0.4s ease-in-out
+
+  @keyframes supply-item-close
+    from
+      max-width: $width
+    to
+      max-width: 0
+      margin-left: 0
+      margin-right: 0
+      padding-left: 0
+      padding-right: 0
+
+  @keyframes supply-item-open
+    from
+      max-width: 0
+    to
+      max-width: $width

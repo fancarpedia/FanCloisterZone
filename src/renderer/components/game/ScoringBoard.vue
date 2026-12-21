@@ -27,6 +27,17 @@
       />
 
       <!-- markers ("new stuff" on a scoring place): any number per place, none by default -->
+      <!-- the Royal Privilege token about to be placed (the player is choosing its spot): its pile
+           coloured in the player's colour, under the token -->
+      <rect
+        v-if="pendingPile"
+        :class="['pending-pile', 'color-fill', colorCssClass(pendingPile.player)]"
+        :x="pendingPile.x"
+        :y="pendingPile.y"
+        :width="pendingPile.size"
+        :height="pendingPile.size"
+        :rx="pendingPile.size * 0.2"
+      />
       <g class="markers">
         <g v-for="(m, i) in markerItems" :key="'m' + i" :class="{ stacked: m.stackCount > 1 }">
           <title v-if="m.marker.title">{{ m.stackCount > 1 ? `${m.marker.title} (${m.stackCount})` : m.marker.title }}</title>
@@ -228,6 +239,22 @@ export default {
       }
     },
 
+    // the pile whose top Royal Privilege token the player is placing now (the engine's
+    // RoyalPrivilege action): its marker's box, a bit larger, and the player
+    pendingPile () {
+      const action = this.$store.state.game.action
+      const item = action && (action.items || []).find(i => i.type === 'RoyalPrivilege')
+      if (!item || item.pile === undefined || item.pile === null) return null
+      const top = this.expanded ? MARKER_TOP : COLLAPSED_MARKER_TOP
+      const pad = MARKER_SIZE * 0.25
+      return {
+        player: action.player,
+        x: placeX(boardPlace(item.pile)) - MARKER_SIZE / 2 - pad,
+        y: top - pad,
+        size: MARKER_SIZE + 2 * pad
+      }
+    },
+
     // the landing anchors of the piles: where a pile's top marker stands
     pileAnchorItems () {
       const top = this.expanded ? MARKER_TOP : COLLAPSED_MARKER_TOP
@@ -317,6 +344,17 @@ export default {
   .pile-anchor
     fill: none
     pointer-events: none
+
+  // the pile of the token about to be placed: the player's colour, pulsing
+  .pending-pile
+    opacity: 0.75
+    animation: pending-pile-pulse 0.9s ease-in-out infinite alternate
+
+  @keyframes pending-pile-pulse
+    from
+      opacity: 0.4
+    to
+      opacity: 0.9
 
   // a pile of tokens: each one's edge shows under the next
   .markers .stacked image

@@ -31,7 +31,8 @@ export const screenBox = el => {
  * moved it there). `figure`: the neutral.svg symbol (dragon), also its class, so it has the board's
  * colour (layouts/default.vue: svg.dragon, svg.big-top, …). `middle` (the default: every figure
  * move, the owner's rule 2026-12-20): first to the middle of the window, shown there big, then on
- * to its place; false: straight there in an arc. Waits for
+ * to its place; false: straight there in an arc. `pause` (the default) holds it in the middle a
+ * moment; false: through the middle without stopping there (the player who moved it). Waits for
  * the animations before it (utils/animation-queue). Resolves once it has landed (at once with
  * reduced motion, or when either end is not on screen).
  */
@@ -39,7 +40,7 @@ export function flyDragon (from, to, options = {}) {
   return queueAnimation(() => fly(from, to, options))
 }
 
-async function fly (from, to, { figure = 'dragon', middle = true } = {}) {
+async function fly (from, to, { figure = 'dragon', middle = true, pause = true } = {}) {
   const end = screenBox(to())
   if (!from || !end || reducedMotion() || typeof document === 'undefined') return
   const box = document.createElement('div')
@@ -73,6 +74,15 @@ async function fly (from, to, { figure = 'dragon', middle = true } = {}) {
     if (middle) {
       const size = Math.min(window.innerWidth, window.innerHeight) * MIDDLE_SIZE
       const mid = `translate(${window.innerWidth / 2 - end.x}px, ${window.innerHeight / 2 - end.y}px) scale(${size / Math.max(end.w, end.h)})`
+      if (!pause) {
+        // one smooth flight through the middle
+        await box.animate([
+          { transform: `translate(${dx}px, ${dy}px) scale(${scale0})` },
+          { transform: mid },
+          { transform: 'translate(0px, 0px) scale(1)' }
+        ], { duration: 2 * MIDDLE_FLY_MS, easing: 'ease-in-out', fill: 'forwards' }).finished
+        return
+      }
       await box.animate([
         { transform: `translate(${dx}px, ${dy}px) scale(${scale0})` },
         { transform: mid }

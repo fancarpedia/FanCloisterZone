@@ -28,8 +28,16 @@ export const state = () => ({
   // the pointer is over the event history: the board centres on the hovered event's spot and
   // goes back to where it was when the pointer leaves (Board.vue)
   historyHover: false,
+  // the pointer is over an award item in a player's supply (King, Robber Baron, Serf, Cleric,
+  // Monastery token: AWARD_TOKENS, marked data-award-item): the board focuses its highlight as for
+  // a hovered history event (Board: pan, zoomed out to fit)
+  focusHover: false,
   layers: {},
   tilePlacementMouseOver: null, // select tile from TilePlacementLayer must be drawn together with regular tils by TileLayer
+  // the red-crossed spot under the pointer (TilePlacementLayer): the engine's reasons why the tile
+  // may not go there ({ position, reasons }, the current rotation's reason first), shown in the
+  // action panel
+  forbiddenPlacementOver: null,
   zoom: DEFAULT_ZOOM,
   rotate: 0
 })
@@ -89,6 +97,10 @@ export const mutations = {
     state.historyHover = !!value
   },
 
+  focusHover (state, value) {
+    state.focusHover = !!value
+  },
+
   showLayer (state, { layer, props }) {
     const { layers } = state
     if (!layers[layer]) {
@@ -112,6 +124,10 @@ export const mutations = {
 
   tilePlacementMouseOver (state, value) {
     state.tilePlacementMouseOver = value
+  },
+
+  forbiddenPlacementOver (state, value) {
+    state.forbiddenPlacementOver = value
   },
 
   resetZoom (state) {
@@ -144,6 +160,7 @@ export const mutations = {
     state.scoreTrack = null
     state.layers = {}
     state.tilePlacementMouseOver = null
+    state.forbiddenPlacementOver = null
     state.zoom = DEFAULT_ZOOM
     state.rotate = 0
   }

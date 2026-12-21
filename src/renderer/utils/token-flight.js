@@ -18,6 +18,15 @@ const SIZE = 0.3
 export const GROW_MS = 650
 export const SHOWN_MS = 1100
 export const LAND_MS = 550
+// the flight through the middle without stopping there (`pause: false`): one smooth move
+export const THROUGH_MS = 1500
+// back off the board into where it is kept (flyBack)
+export const BACK_MS = 900
+
+/** How long a piece's flight onto the board takes (flyToken): stopping in the middle, or not. */
+export function placementFlightMs (pause) {
+  return pause ? GROW_MS + SHOWN_MS + LAND_MS : THROUGH_MS
+}
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
@@ -59,9 +68,82 @@ export function spriteContent (asset, id, { boxClass = '', svgClass = '' } = {})
  * kept: an element, or its screen box read earlier; null: it grows from nothing) to the middle, then onto `to()` (its place on the board,
  * looked up then: the board may have moved meanwhile). Waits for the animations before it
  * (utils/animation-queue). Resolves once it has landed (at once with reduced motion).
+ * `pause: false`: through the middle without stopping there — one smooth flight (a Royal Privilege).
  */
-export function flyToken (from, to, content) {
-  return queueAnimation(() => fly(from, to, content))
+export function flyToken (from, to, content, { pause = true } = {}) {
+  return queueAnimation(() => (pause ? fly(from, to, content) : flyThrough(from, to, content)))
+}
+
+/**
+ * A piece going back off the board: straight from `from` (an element) into `to()` (where it is
+ * kept, e.g. the common supply), shrinking on the way. Not queued: it ends what has been shown.
+ * Resolves once it has arrived (at once with reduced motion).
+ */
+export async function flyBack (from, to, content) {
+  if (reducedMotion() || typeof document === 'undefined') return
+  const start = screenBox(from)
+  const target = to ? to() : null
+  const end = target && target.getBoundingClientRect ? screenBox(target) : target
+  if (!start) return
+  const size = Math.max(start.w, start.h)
+  const box = content
+  Object.assign(box.style, {
+    position: 'fixed',
+    left: `${start.x - size / 2}px`,
+    top: `${start.y - size / 2}px`,
+    width: `${size}px`,
+    height: `${size}px`,
+    zIndex: 1000,
+    pointerEvents: 'none',
+    willChange: 'transform, opacity'
+  })
+  document.body.appendChild(box)
+  try {
+    if (!box.animate) return
+    await box.animate([
+      { transform: 'none', opacity: 1 },
+      end ? { transform: toward(end, size, start.x, start.y), opacity: 0.9 } : { transform: 'scale(0.05)', opacity: 0 }
+    ], { duration: BACK_MS, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' }).finished
+  } finally {
+    box.remove()
+  }
+}
+
+// through the middle of the window without stopping there: one smooth flight from where it was
+// kept, growing and glowing on the way through the middle, onto its place
+async function flyThrough (from, to, content) {
+  if (reducedMotion() || typeof document === 'undefined') return
+  const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
+  const cx = window.innerWidth / 2
+  const cy = window.innerHeight / 2
+  const source = from ? from() : null
+  const start = source && source.getBoundingClientRect ? screenBox(source) : source
+  // the place is read now: it does not move during the short flight
+  const end = screenBox(to())
+  const box = content
+  Object.assign(box.style, {
+    position: 'fixed',
+    left: `${cx - size / 2}px`,
+    top: `${cy - size / 2}px`,
+    width: `${size}px`,
+    height: `${size}px`,
+    zIndex: 1000,
+    pointerEvents: 'none',
+    willChange: 'transform, filter, opacity'
+  })
+  document.body.appendChild(box)
+  const glow = 'drop-shadow(0 0 28px rgba(255, 210, 90, 0.85))'
+  const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0))'
+  try {
+    if (!box.animate) return
+    await box.animate([
+      start ? { transform: toward(start, size, cx, cy), filter: noGlow, opacity: 1 } : { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
+      { transform: 'scale(1)', filter: glow, opacity: 1 },
+      { transform: end ? toward(end, size, cx, cy) : 'scale(0.05)', filter: noGlow, opacity: end ? 1 : 0 }
+    ], { duration: THROUGH_MS, easing: 'ease-in-out', fill: 'forwards' }).finished
+  } finally {
+    box.remove()
+  }
 }
 
 async function fly (from, to, content) {

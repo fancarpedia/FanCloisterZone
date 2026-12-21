@@ -64,9 +64,11 @@
     <!-- the clock's own row: only where the name (and its clock) is hidden — the smallest panels -->
     <PlayerClock v-if="timer" :player="index" class="row-clock" />
     <div ref="resources" class="resources">
-      <div
-        v-for="({ follower, count, flying }) in followers"
+      <PlayerSupplyItem
+        v-for="({ follower, count, flying, place, closeMs }) in followers"
         :key="follower"
+        :state="place"
+        :close-ms="closeMs"
         :class="['item', 'item-follower', color, { 'in-flight': flying }]"
         :data-token-anchor="index + '-' + follower"
       >
@@ -81,13 +83,16 @@
         >
           fas fa-ban
         </v-icon>
-      </div>
+      </PlayerSupplyItem>
 
-      <div
-        v-for="({ token, count, size, fp }) in tokens"
+      <PlayerSupplyItem
+        v-for="({ token, count, size, fp, place, closeMs }) in tokens"
         :key="token"
+        :state="place"
+        :close-ms="closeMs"
         :class="['item', 'item-token', { 'in-flight': count === 0 }]"
         :data-token-anchor="index + '-' + token"
+        :data-award-item="isAward(token) ? token : null"
       >
         <TokenImage
           :token="token" :player="index"
@@ -101,7 +106,7 @@
         />
         <span v-if="(count > 1 && stackTwo(token)) || count > 2" class="count">{{ count }}</span>
         <span v-if="size != null" class="size"><span class="value">{{ size }}</span> <v-icon class="color-overlay">fas fa-square</v-icon></span>
-      </div>
+      </PlayerSupplyItem>
 
       <div
         v-for="cap in player.captured"
@@ -168,11 +173,21 @@ import { FOLLOWER_ORDERING, TOKEN_ORDERING } from '@/constants/ordering'
 import { AWARD_TOKENS, awardInvolvedPlaces, awardPanel, barnAwardLayers, cloisterTokenPositions, laPorxadaLayers, laPorxadaPanel, latestAward, placesAsThen, placesOfFeatures } from '@/utils/award-holder'
 import { flightKey, landedCount } from '@/utils/award-flight'
 import { aiLevelOf } from '@/utils/ai-support'
+import { recordDeparture } from '@/utils/supply-departures'
+import PlayerSupplyItem from '@/components/game/PlayerSupplyItem'
+import { afterFlights, animationsSoFar } from '@/utils/animation-queue'
+import { placementFlightMs } from '@/utils/token-flight'
+import { movedByMe } from '@/utils/local-move'
+
+// the key of a token kind in departing / closing / arriving (the figures: their type)
+const TOKEN = 'token:'
+const tokenCount = (tokens, token) => (tokens && tokens[token] && tokens[token].count) || 0
 
 export default {
   components: {
     Meeple,
     PlayerClock,
+    PlayerSupplyItem,
     StandaloneTileImage,
     TokenImage
   },
@@ -180,6 +195,20 @@ export default {
   props: {
     index: { type: Number, required: true },
     player: { type: Object, required: true }
+  },
+
+  data () {
+    return {
+      // the kinds of figure whose last one just left the supply: their place stays a moment,
+      // empty, and closes smoothly (no jump of the rest of the supply)
+      departing: [],
+      // ... and those flying: their place closing, in as long as the flight takes (closeDurations)
+      closing: [],
+      closeDurations: {},
+      // the kinds of figure back in the supply with none there before (e.g. a meeple's placement
+      // undone): their place opens at once, the figure shows once its flight has landed
+      arriving: []
+    }
   },
 
   computed: {
@@ -242,8 +271,11 @@ export default {
       const followers = Object.entries(this.player.meeples).map(([held, [all]]) => {
         // without a Mini Meeple still flying in (AwardTokenFlight); its place kept while it flies
         const count = landedCount(flightKey(this.index, held), all)
-        return { follower: held, count, flying: count < all && count === 0, ordering: FOLLOWER_ORDERING[held] }
+        return { follower: held, count, flying: count < all && count === 0, place: this.arriving.includes(held) ? 'arriving' : null, ordering: FOLLOWER_ORDERING[held] }
       })
+      for (const held of this.departing) {
+        if (!held.startsWith(TOKEN) && !this.player.meeples[held]) followers.push({ follower: held, count: 0, place: this.closing.includes(held) ? 'closing' : 'leaving', closeMs: this.closeDurations[held], ordering: FOLLOWER_ORDERING[held] })
+      }
       followers.sort((a, b) => a.ordering - b.ordering)
       return followers
     },
@@ -258,8 +290,15 @@ export default {
           // holder's own since
           const won = token === 'SERF' ? latestAward(this.$store.state.game.history, this.index, token) : null
           const size = won && won.wonWith != null ? won.wonWith : (settings.size ?? null)
-          return { token, count, size, fp: settings.fp ?? null, ordering: TOKEN_ORDERING[token] }
+          return { token, count, size, fp: settings.fp ?? null, place: this.arriving.includes(TOKEN + token) ? 'arriving' : null, ordering: TOKEN_ORDERING[token] }
         })
+      // the last token of a kind just put on the board (e.g. the Curd Cheese): its place kept
+      for (const key of this.departing) {
+        const token = key.startsWith(TOKEN) ? key.slice(TOKEN.length) : null
+        if (token && !tokenCount(this.player.tokens, token)) {
+          tokens.push({ token, count: 1, size: null, fp: null, place: this.closing.includes(key) ? 'closing' : 'leaving', closeMs: this.closeDurations[key], ordering: TOKEN_ORDERING[token] })
+        }
+      }
       tokens.sort((a, b) => a.ordering - b.ordering)
       return tokens
     },
@@ -279,7 +318,73 @@ export default {
     }
   },
 
+  watch: {
+    // a token leaving the supply (e.g. the Curd Cheese put on the board), or back with none there
+    // before (an undo): as the figures (player.meeples below); its key: 'token:<TOKEN>'
+    'player.tokens' (now, before) {
+      if (!before || !this.$el) return
+      const back = Object.keys(now || {}).filter(token => tokenCount(now, token) && !tokenCount(before, token) && !this.arriving.includes(TOKEN + token))
+      if (back.length) {
+        this.arriving.push(...back.map(token => TOKEN + token))
+        this.showAfterAnimations(back.map(token => TOKEN + token))
+      }
+      for (const token of Object.keys(before)) {
+        if (tokenCount(now, token) >= tokenCount(before, token)) continue
+        const item = this.$el.querySelector(`[data-token-anchor="${this.index}-${token}"]`)
+        recordDeparture(`${this.index}-${token}`, item && (item.querySelector('img, svg') || item))
+        if (!tokenCount(now, token) && !this.departing.includes(TOKEN + token)) {
+          this.departing.push(TOKEN + token)
+          this.closeAfterFlights(TOKEN + token)
+        }
+      }
+    },
+
+    // a figure leaving the supply (placed on the board): where it stood, recorded before the panel
+    // redraws without it, so its flight starts exactly there (MeepleLayer, utils/supply-departures)
+    'player.meeples' (now, before) {
+      if (!before || !this.$el) return
+      // a kind back with none before: its place ready, the figure shown after the flights
+      const back = Object.keys(now || {}).filter(held => !before[held] && !this.arriving.includes(held))
+      if (back.length) {
+        this.arriving.push(...back)
+        this.showAfterAnimations(back)
+      }
+      for (const [held, [all]] of Object.entries(before)) {
+        if (((now && now[held]) || [0])[0] >= all) continue
+        const item = this.$el.querySelector(`[data-token-anchor="${this.index}-${held}"]`)
+        recordDeparture(`${this.index}-${held}`, item && (item.querySelector('svg.meeple') || item))
+        // the last one of its kind: its place kept, empty, while it flies; then it closes smoothly
+        if (!(now && now[held]) && !this.departing.includes(held)) {
+          this.departing.push(held)
+          this.closeAfterFlights(held)
+        }
+      }
+    }
+  },
+
   methods: {
+    // once the flights of this update have been queued (a macrotask later: after the board's
+    // watchers and their next ticks) and have ended, the kinds back show
+    async showAfterAnimations (kinds) {
+      await afterFlights()
+      this.arriving = this.arriving.filter(k => !kinds.includes(k))
+    },
+
+    // The last figure (or token) of a kind gone: its empty place is kept till its flight onto the
+    // board starts (after the animations queued before it), then closes as long as that flight
+    // takes — the gap is gone as it lands (PlayerSupplyItem). Read now: the flight is queued after.
+    async closeAfterFlights (held) {
+      const before = animationsSoFar()
+      const ms = placementFlightMs(!movedByMe(this.$store))
+      await before
+      this.closeDurations = { ...this.closeDurations, [held]: ms }
+      this.closing.push(held)
+      setTimeout(() => {
+        this.departing = this.departing.filter(h => h !== held)
+        this.closing = this.closing.filter(h => h !== held)
+      }, ms)
+    },
+
     // tooltip explaining the prisoner's buy-back state
     ransomTitle (owner) {
       return this.$t('game.ransom.' + this.ransomStatus(owner))
@@ -300,7 +405,14 @@ export default {
       return !token.startsWith('TUNNEL_')
     },
 
+    // an award item (AWARD_TOKENS: King, Robber Baron, Serf, Cleric, Monastery token): hovered, the
+    // board brings what it was won with into view, as for a history event (board/focusHover)
+    isAward (token) {
+      return AWARD_TOKENS.includes(token)
+    },
+
     onMouseEnterToken (token, fp) {
+      if (this.isAward(token)) this.$store.commit('board/focusHover', true)
       // the panel: who got it, what it was won with, from whom (as its History entry says)
       const award = AWARD_TOKENS.includes(token) && latestAward(this.$store.state.game.history, this.index, token)
       if (award) {
@@ -402,6 +514,7 @@ export default {
     },
 
     onMouseLeaveToken (token) {
+      if (this.isAward(token)) this.$store.commit('board/focusHover', false)
       if (AWARD_TOKENS.includes(token) || token === 'LA_PORXADA') this.$store.commit('board/placementPanel', null)
       this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
       if (token === 'SERF' || token === 'LA_PORXADA') this.$store.dispatch('board/hideLayerDebounced', { layer: 'EventMeeplesLayer' })

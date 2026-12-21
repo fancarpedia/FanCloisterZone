@@ -52,7 +52,9 @@ describe('hovering the history moves the board', () => {
     expect(events).toContain('@mouseleave="setHistoryHover(false)"')
     const board = read('../components/game/Board.vue')
     expect(board).toContain('return emphasisCenter(this.layers.EmphasizeLayer?.emphasis)')
-    expect(board).toContain("'$store.state.board.historyHover' (value) {")
+    // leaving the history (or an award item in a supply: board/focusHover) slides it back
+    expect(board).toContain('focusHovered (value) {')
+    expect(board).toContain('return this.$store.state.board.historyHover || this.$store.state.board.focusHover')
     expect(board).toContain('this.animatePan(back)')
     // grabbing the board keeps it where the player leaves it
     expect(board).toMatch(/onPointerDown \(ev\) \{[\s\S]{0,300}this\.panBeforeHover = null/)

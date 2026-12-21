@@ -18,6 +18,9 @@ const getNextRotation = r => {
   return r + 90
 }
 
+// backwards (Shift+Tab)
+const getPreviousRotation = r => (r + 270) % 360
+
 export default {
   components: {
     StandaloneTileImage
@@ -28,6 +31,8 @@ export default {
   props: {
     tileId: { type: String, required: true },
     options: { type: Array, required: true },
+    // the spots a rule forbids, with the engine's reasons (red crosses)
+    forbidden: { type: Array, default: () => [] },
     active: { type: Boolean },
     local: { type: Boolean },
     // Engine message dispatched on placement. Defaults to a normal draw placement; pre-draw uses
@@ -50,6 +55,7 @@ export default {
         tileId: this.tileId,
         rotation: this.rotation,
         options: this.options,
+        forbidden: this.forbidden,
         local: this.local
       }]]
     }
@@ -69,9 +75,10 @@ export default {
   },
 
   mounted () {
+    // a right click, Tab: the next rotation; Shift+Tab: the previous one
     this.onRightClick = ev => {
       if (this.local) {
-        this.onClick()
+        this.onClick(ev && ev.shiftKey ? getPreviousRotation : getNextRotation)
       }
     }
     this.onRotate = r => {
@@ -102,7 +109,7 @@ export default {
         })
       }
     },
-    onClick () {
+    onClick (step = getNextRotation) {
       const mouseOver = this.$store.state.board.tilePlacementMouseOver
       console.log(mouseOver)
       if (mouseOver) {
@@ -110,14 +117,14 @@ export default {
         const rotations = this.options.find(({ position: p }) => p[0] === pos[0] && p[1] === pos[1])?.rotations
         if (rotations?.length) {
           while (true) {
-            this.rotation = getNextRotation(this.rotation)
+            this.rotation = step(this.rotation)
             if (rotations.includes(this.rotation)) {
               return
             }
           }
         }
       }
-      this.rotation = getNextRotation(this.rotation)
+      this.rotation = step(this.rotation)
     }
   }
 }

@@ -4,6 +4,31 @@
 
 let tail = Promise.resolve()
 
+/** Resolves once every animation queued so far has ended (also the ones they queue meanwhile). */
+export async function afterAnimations () {
+  let seen
+  do {
+    seen = tail
+    await seen
+  } while (seen !== tail)
+}
+
+/** Resolves once the animations queued until now have ended (not the ones queued after): read
+ *  before a flight is queued, when that flight starts. */
+export function animationsSoFar () {
+  return tail.then(() => {}, () => {})
+}
+
+/** Resolves once the flights of the update being shown have been queued (a macrotask later:
+ *  after the board's watchers and their next ticks) and have all ended. */
+export async function afterFlights () {
+  await new Promise(resolve => setTimeout(resolve, 0))
+  await afterAnimations()
+}
+
+/** How long a supply place takes to close or open (shared.sass supply-item-states). */
+export const SUPPLY_PLACE_MS = 400
+
 /** Run `fn` (returning a promise) once every animation queued before it has ended. Resolves (or
  *  rejects) with `fn`'s outcome; a failed one does not stop the ones after it. */
 export function queueAnimation (fn) {

@@ -35,6 +35,7 @@
         :key="pl.tileId"
         :tile-id="pl.tileId"
         :options="pl.options"
+        :forbidden="pl.forbidden || []"
         active
         :local="local"
         :class="{ chosen: placements.length > 1 }"
@@ -50,6 +51,14 @@
         @click="local && chooseSupplyTile(pl.tileId)"
       />
     </template>
+    <!-- a red-crossed spot under the pointer: why the tile may not go there (the engine's reasons;
+         the one of the tile's current rotation first) -->
+    <div v-if="forbiddenReasons.length" class="forbidden-reasons">
+      <div v-for="reason in forbiddenReasons" :key="reason" class="forbidden-reason">
+        <v-icon color="red" small>fa-times</v-icon>
+        {{ forbiddenText(reason) }}
+      </div>
+    </div>
     <!-- Pre-draw: the engine allows no pass here (tiles come from the secret hand), so skipping the
          offered supply tile(s) is the server's pass — it deals the held-back tile, and the passed
          abbey / palace leaves this panel. Outside pre-draw the regular pass button below does it. -->
@@ -67,6 +76,7 @@
 </template>
 
 <script>
+import kebabCase from 'lodash/kebabCase'
 import TilePlacementItem from '@/components/game/actions/items/TilePlacementItem.vue'
 import ActionButton from '@/components/game/actions/ActionButton'
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
@@ -112,6 +122,11 @@ export default {
       if (!(els && els['pre-draw'])) return false
       return this.placements.some(i => i.tileId === 'AM/A' || isKingdomPalace(i.tileId))
     },
+    // the reasons of the red-crossed spot under the pointer (TilePlacementLayer puts the tile's
+    // current rotation's first)
+    forbiddenReasons () {
+      return this.$store.state.board.forbiddenPlacementOver?.reasons || []
+    },
     // the tile the local player picked from the pre-draw hand — placed from this panel
     preDrawTile () {
       return this.local ? this.$store.state.predraw.selected : null
@@ -138,6 +153,12 @@ export default {
 
     onChooseFromHand (tileId) {
       if (this.local && this.placements.some(i => i.tileId === tileId)) this.chooseSupplyTile(tileId)
+    },
+
+    // the engine's reason is a capability name (River, BardsLute …): its text, or a general one
+    forbiddenText (reason) {
+      const key = `game.placement-forbidden.${kebabCase(reason)}`
+      return this.$te(key) ? this.$t(key) : this.$t('game.placement-forbidden.default')
     },
 
     skipSupply () {
@@ -168,6 +189,15 @@ export default {
   outline-offset: 2px
   border-radius: 2px
   margin: 0 10px
+
+.forbidden-reasons
+  margin-top: 6px
+  font-size: 15px
+
+.forbidden-reason
+  display: flex
+  align-items: center
+  gap: 6px
 
 .alt-tile
   margin: 0 10px

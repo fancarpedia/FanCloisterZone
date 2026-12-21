@@ -14,6 +14,27 @@
       />
     </g>
 
+    <!-- Red crosses: the spots where the tile fits by its edges but a rule forbids it (the
+         engine's action.items[].forbidden, with the reasons per rotation). Under the tokens, so a
+         Royal Privilege lying there stays visible; hovering one shows the reasons in the panel. -->
+    <g
+      v-for="spot in forbidden"
+      :key="'forbidden-' + positionAsKey(spot.position)"
+      :transform="transformPosition(spot.position)"
+      class="forbidden-spot"
+    >
+      <path
+        class="forbidden-cross"
+        :d="`M ${BASE_SIZE * 0.18} ${BASE_SIZE * 0.18} L ${BASE_SIZE * 0.82} ${BASE_SIZE * 0.82} M ${BASE_SIZE * 0.82} ${BASE_SIZE * 0.18} L ${BASE_SIZE * 0.18} ${BASE_SIZE * 0.82}`"
+      />
+      <rect
+        :x="0" :y="0" :width="BASE_SIZE" :height="BASE_SIZE"
+        :style="{'pointer-events': 'all', fill: 'none'}"
+        @mouseenter="forbiddenOver = spot"
+        @mouseleave="forbiddenOver = null"
+      />
+    </g>
+
     <g
       v-for="{ position: pos, rotations, bridges, bridgeMode } in optionViews"
       :key="positionAsKey(pos)"
@@ -67,11 +88,13 @@ export default {
     tileId: { type: String, required: true },
     rotation: { type: Number, required: true },
     options: { type: Array, required: true },
+    // the spots a rule forbids: [{ position, reasons, rotations: { <rotation>: reason } }]
+    forbidden: { type: Array, default: () => [] },
     local: { type: Boolean }
   },
 
   data () {
-    return { BASE_SIZE }
+    return { BASE_SIZE, forbiddenOver: null }
   },
 
   computed: {
@@ -111,6 +134,17 @@ export default {
     // or null. Only the shown rotation's bridge is previewed so the ghost always matches the
     // tile ghost — rotations that need no bridge show none. (The badge still marks the square as
     // bridge-capable.) Shape matches BridgeLayer: { position, location }.
+    // the hovered red cross's reasons for the panel, the tile's current rotation's first
+    forbiddenReasons () {
+      const spot = this.forbiddenOver
+      if (!spot) return null
+      const current = spot.rotations?.[this.rotation]
+      return {
+        position: spot.position,
+        reasons: current ? [current, ...spot.reasons.filter(r => r !== current)] : spot.reasons
+      }
+    },
+
     previewBridge () {
       if (!this.mouseOver) return null
       const [pos, rot] = this.mouseOver
@@ -121,12 +155,20 @@ export default {
   },
 
   watch: {
+    forbiddenReasons (value) {
+      this.$store.commit('board/forbiddenPlacementOver', value)
+    },
+
     rotation () {
       if (this.mouseOver) {
         const opt = this.options.find(({ position }) => position === this.mouseOver[0])
         opt && this.$store.commit('board/tilePlacementMouseOver', [this.mouseOver[0], this.getForcedRotation(opt.rotations)])
       }
     }
+  },
+
+  beforeDestroy () {
+    if (this.forbiddenOver) this.$store.commit('board/forbiddenPlacementOver', null)
   },
 
   methods: {
@@ -181,6 +223,14 @@ export default {
 
     &.local
       stroke: map-get($theme, 'tile-placement-local')
+
+// a spot the tile may not go to: a big red cross (translucent, so the board under it still reads)
+.forbidden-cross
+  stroke: #e53935
+  stroke-width: 70px
+  stroke-linecap: round
+  opacity: 0.8
+  fill: none
 
 // Ghost of the bridge a hovered rotation would place: same shape as BridgeLayer, but dashed and
 // translucent so it clearly reads as a preview rather than an already-placed bridge.

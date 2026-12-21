@@ -539,10 +539,31 @@ export default {
         this.scheduleCheckOverflow()
       } else if (availableHeight > height && this.shrink > 0) {
         const target = this.shrink - 1
-        if (sizes[target] == null || sizes[target] <= availableHeight) {
+        if (sizes[target] != null && sizes[target] <= availableHeight) {
           this.shrink = target
           this.scheduleCheckOverflow()
+        } else if (sizes[target] == null) {
+          this.tryLooser(target, availableHeight)
         }
+      }
+    },
+
+    // A looser level not measured yet (the panels' content changed, e.g. the last figure of a kind
+    // left a supply): tried and measured before the browser paints — the DOM update and the
+    // measuring are microtasks — and taken back at once if it overflows. Switching to it on trial
+    // for a frame made every panel blink.
+    async tryLooser (target, availableHeight) {
+      const { aside } = this.$refs
+      const from = this.shrink
+      this.shrink = target
+      await this.$nextTick()
+      if (!aside || this.shrink !== target) return
+      const height = aside.scrollHeight
+      this.shrinkSizes[target] = height
+      if (height > availableHeight) {
+        this.shrink = from
+      } else {
+        this.scheduleCheckOverflow()
       }
     }
   }
