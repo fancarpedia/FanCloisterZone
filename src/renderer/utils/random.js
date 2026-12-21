@@ -1,4 +1,3 @@
-import random from 'random-bigint'
 // A random (version 4) UUID. crypto.randomUUID() exists only in a secure context (Electron's
 // file:/app pages, localhost, https); a web build served over plain http falls back to
 // crypto.getRandomValues, which is available everywhere, Node's main process included.
@@ -14,10 +13,6 @@ export function uuidv4 () {
 
 export function randomId () {
   return uuidv4().replaceAll('-', '')
-}
-
-export function randomLong () {
-  return random(64) - 9223372036854775808n
 }
 
 export function randomInt (min, max) {

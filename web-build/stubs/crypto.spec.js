@@ -24,7 +24,7 @@ describe('createHash', () => {
     }
   })
 
-  it('hashes bytes and several updates (sha256-file hashes a downloaded add-on)', () => {
+  it('hashes bytes and several updates (utils/sha256-file.js hashes a downloaded add-on)', () => {
     const bytes = nodeCrypto.randomBytes(200000)
     expect(createHash('sha256').update(Buffer.from(bytes)).digest('hex')).toBe(node('sha256', bytes))
     expect(createHash('SHA256').update(bytes.subarray(0, 7)).update(new Uint8Array(bytes.subarray(7))).digest('hex'))
@@ -48,7 +48,7 @@ describe('randomBytes', () => {
     expect(big.subarray(70000).some(b => b !== 0)).toBe(true)
   })
 
-  it('answers through a callback too (random-bigint uses both forms)', async () => {
+  it('answers through a callback too (both forms, as in Node)', async () => {
     const bytes = await new Promise((resolve, reject) => randomBytes(8, (err, b) => err ? reject(err) : resolve(b)))
     expect(bytes.length).toBe(8)
   })

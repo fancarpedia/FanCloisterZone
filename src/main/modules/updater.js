@@ -3,7 +3,7 @@ import { autoUpdater } from 'electron-updater'
 // electron-log 5: the main-process logger itself (the package root picks main / renderer / node
 // at run time and would bundle all three)
 import electronLogger from 'electron-log/main'
-import { compareVersions } from 'compare-versions'
+import { compareVersions } from '../../renderer/utils/version-compare'
 
 import { renderReleaseNotes } from './releaseNotes'
 

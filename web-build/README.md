@@ -215,8 +215,7 @@ and caches them — a returning user loads from cache in ~1s with no re-download
 | --- | --- |
 | `megajs` | the real **browser build** — Mega's API *and* storage nodes send CORS (their own web client is browser-based), so the same link works. Verified: 30.1 MB, HTTP 206, `type: "cors"`. Uses megajs' **streaming `download()`** (not `downloadBuffer`, which only resolves once the whole file has arrived) so the progress bar tracks the real transfer. |
 | `unzipper` | **JSZip** (already a dependency) writing entries into IndexedDB |
-| `fs` | `/resources/**` → manifest + `fetch`; `/userdata/**` → **IndexedDB** (read *and* write) |
-| `sha256-file` | synchronous sha256 over the bytes just written (the app verifies the checksum synchronously) |
+| `fs` | `/resources/**` → manifest + `fetch`; `/userdata/**` → **IndexedDB** (read *and* write); `readFileSync` serves the bytes of a file written this session, for the synchronous add-on checksum (`utils/sha256-file.js`) |
 | `https` | `fetch` |
 
 `sw.js` (Service Worker) serves `/vfs/userdata/**` out of IndexedDB, so the artwork loader's

@@ -57,8 +57,9 @@ const triggerDownload = (p, data) => {
   return name
 }
 
-// Buffers of files written this session, keyed by path. sha256-file needs a SYNCHRONOUS read of the
-// .jca it just downloaded, which async storage cannot do — so keep the bytes until it is unlinked.
+// Buffers of files written this session, keyed by path. The add-on checksum (utils/sha256-file.js)
+// needs a SYNCHRONOUS read of the .jca just downloaded, which async storage cannot do — so keep the
+// bytes until it is unlinked; readFileSync serves them.
 const memory = new Map()
 export const _memory = memory
 
@@ -303,7 +304,15 @@ export const readdirSync = () => []
 export const mkdirSync = () => {}
 const boom = (n) => () => { throw new Error('[web-build] fs.' + n + ' (sync) is not available in the browser') }
 export const statSync = boom('statSync')
-export const readFileSync = boom('readFileSync')
+// only a file written in this session (its bytes are kept in memory): the add-on checksum
+export const readFileSync = (p) => {
+  const bytes = memory.get(opfs.norm(p))
+  if (!bytes) {
+    throw new Error('[web-build] fs.readFileSync: ' + p + ' was not written this session, ' +
+      'so its bytes are not in memory and cannot be read synchronously.')
+  }
+  return Buffer.from(bytes)
+}
 export const writeFileSync = boom('writeFileSync')
 
 export default {

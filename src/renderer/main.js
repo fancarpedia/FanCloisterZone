@@ -16,7 +16,7 @@ import { vuetifyOptions } from '@/boot/vuetify-options'
 import { createPluginContext, runPlugins } from '@/boot/plugin-context'
 import { setAppRoot } from '@/utils/app-root'
 
-// The plugins, in the order Nuxt ran them (icons and date-format only have side effects;
+// The plugins, in the order Nuxt ran them (icons only has side effects;
 // vuei18n's plural rules are already in createI18n)
 import engine from '@/plugins/engine'
 import server from '@/plugins/server'
@@ -27,7 +27,6 @@ import tiles from '@/plugins/tiles'
 import theme from '@/plugins/theme'
 import '@/plugins/icons'
 import routerPatch from '@/plugins/router-patch'
-import '@/plugins/date-format'
 import i18nPlugin from '@/plugins/i18n'
 
 const PLUGINS = [engine, server, connection, windowing, addons, tiles, theme, routerPatch, i18nPlugin]

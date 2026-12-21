@@ -103,7 +103,7 @@ describe('SAVED_GAME_COMPATIBILITY', () => {
 
   it('does not lock out saves written by this very build', async () => {
     const { SAVED_GAME_COMPATIBILITY } = await import('@/constants/versions')
-    const { compare } = await import('compare-versions')
+    const { compare } = await import('@/utils/version-compare')
     const fs = await import('node:fs')
     const url = await import('node:url')
     const appVersion = JSON.parse(
@@ -114,7 +114,7 @@ describe('SAVED_GAME_COMPATIBILITY', () => {
 
   it('still refuses saves from before the rotation protocol', async () => {
     const { SAVED_GAME_COMPATIBILITY } = await import('@/constants/versions')
-    const { compare } = await import('compare-versions')
+    const { compare } = await import('@/utils/version-compare')
     for (const old of ['6.2.1', '6.3.0', '7.0.0', '7.2.0']) {
       expect(compare(old, SAVED_GAME_COMPATIBILITY, '<')).toBe(true)
     }

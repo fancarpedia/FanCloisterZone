@@ -23,11 +23,10 @@ function load () {
   if (loaded) return
   loaded = true
   try {
-    // quiet: dotenv v17 prints a banner on every load, which would land in the middle of these
-    // scripts' output (and in the webpack build log, where it is read as a warning).
-    require('dotenv').config({ path: path.join(ROOT, '.env'), quiet: true })
+    // Node's own .env loader (was dotenv): a variable already set in the environment wins
+    process.loadEnvFile(path.join(ROOT, '.env'))
   } catch (e) {
-    // dotenv missing (or .env unreadable) is not fatal — the fallback below still applies.
+    // no .env (a fresh clone, or CI) is not fatal — the fallback below still applies.
   }
 }
 

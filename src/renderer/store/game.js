@@ -1,7 +1,6 @@
 import fs from 'fs'
 import { extname, parse } from 'path'
 import { ipcRenderer } from 'electron'
-import { compare } from 'compare-versions'
 
 import difference from 'lodash/difference'
 import sortBy from 'lodash/sortBy'
@@ -10,6 +9,7 @@ import zip from 'lodash/zip'
 import isNil from 'lodash/isNil'
 import groupBy from 'lodash/groupBy'
 import { set, nextTick, del } from 'vue'
+import { compare } from '@/utils/version-compare'
 
 import { SAVED_GAME_COMPATIBILITY } from '@/constants/versions'
 import Location from '@/models/Location'

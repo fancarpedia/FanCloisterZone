@@ -34,7 +34,6 @@ const STUBBED = {
   megajs: stub('megajs.js'),
   // JSZip instead of Node-stream unzipper
   unzipper: stub('unzipper.js'),
-  'sha256-file': stub('sha256-file.js'),
   // https.get() over fetch (add-on hosts other than Mega)
   https: stub('https.js'),
   // the os polyfill has no userInfo(), which settings.js needs

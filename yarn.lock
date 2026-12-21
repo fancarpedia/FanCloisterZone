@@ -2309,13 +2309,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"compare-versions@npm:^6.1.1":
-  version: 6.1.1
-  resolution: "compare-versions@npm:6.1.1"
-  checksum: 10c0/415205c7627f9e4f358f571266422980c9fe2d99086be0c9a48008ef7c771f32b0fbe8e97a441ffedc3910872f917a0675fe0fe3c3b6d331cda6d8690be06338
-  languageName: node
-  linkType: hard
-
 "concat-map@npm:0.0.1":
   version: 0.0.1
   resolution: "concat-map@npm:0.0.1"
@@ -2636,15 +2629,6 @@ __metadata:
   version: 16.6.1
   resolution: "dotenv@npm:16.6.1"
   checksum: 10c0/15ce56608326ea0d1d9414a5c8ee6dcf0fffc79d2c16422b4ac2268e7e2d76ff5a572d37ffe747c377de12005f14b3cc22361e79fc7f1061cce81f77d2c973dc
-  languageName: node
-  linkType: hard
-
-"dotenv@npm:^18.0.10":
-  version: 18.0.10
-  resolution: "dotenv@npm:18.0.10"
-  bin:
-    dotenv: dist/cli.cjs
-  checksum: 10c0/f07945aeb35f78fe54495025fb10c155cbefa15bdd04a4063aba8519d2756c647ce43f3e0cacbab1e5a7200376f740cbe3e4e7432571ecf4d99eeade7c1dd3a7
   languageName: node
   linkType: hard
 
@@ -3407,11 +3391,9 @@ __metadata:
     "@vue/test-utils": "npm:1.3.6"
     "@xmldom/xmldom": "npm:0.9.12"
     axios: "npm:1.22.0"
-    compare-versions: "npm:^6.1.1"
     create-hash: "npm:1.2.0"
     cross-env: "npm:10.1.0"
     discord-rpc: "npm:^4.0.1"
-    dotenv: "npm:^18.0.10"
     electron: "npm:45.8.2"
     electron-builder: "npm:26.18.1"
     electron-devtools-installer: "npm:^4.0.0"
@@ -3431,16 +3413,12 @@ __metadata:
     markdown-it: "npm:15.1.1"
     megajs: "npm:1.3.10"
     mitt: "npm:^3.0.1"
-    moment: "npm:^2.31.0"
     neostandard: "npm:0.14.2"
     ohm-js: "npm:^17.5.0"
     paper: "npm:^0.17.0"
-    random-bigint: "npm:^0.0.1"
     randombytes: "npm:2.1.0"
     sass: "npm:~1.109.0"
     semver: "npm:^7.8.6"
-    sha256-file: "npm:^1.0.0"
-    tiny-emitter: "npm:^2.1.0"
     unzipper: "npm:^0.12.5"
     vite: "npm:^7.3.8"
     vite-plugin-electron-renderer: "npm:0.14.7"
@@ -4950,13 +4928,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"moment@npm:^2.31.0":
-  version: 2.31.0
-  resolution: "moment@npm:2.31.0"
-  checksum: 10c0/3755b186b8ff62c565685ce69dde55bf46003c0329139be5c8dd7845cd567bfd7d02be3a13e379a25acb9e98f6b87136c4776745e440615a4f5ca8dd9a8815b9
-  languageName: node
-  linkType: hard
-
 "ms@npm:2.1.2":
   version: 2.1.2
   resolution: "ms@npm:2.1.2"
@@ -5693,13 +5664,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"random-bigint@npm:^0.0.1":
-  version: 0.0.1
-  resolution: "random-bigint@npm:0.0.1"
-  checksum: 10c0/c2e669db8fa90849cdf3b151593d3fbdedb4808d8f7461b95a44b6a7ecc05bdd3315629df610e23fe0b048276baa0dda715ab5d7476bba93b5ba8da2957a55ca
-  languageName: node
-  linkType: hard
-
 "randombytes@npm:2.1.0":
   version: 2.1.0
   resolution: "randombytes@npm:2.1.0"
@@ -6145,13 +6109,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sha256-file@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "sha256-file@npm:1.0.0"
-  checksum: 10c0/336640e143f368292f80a564697212ba85750b53fc7d8d27b228abfb6b0be3dee648117710cf4bb093eb4ddac1404f3c82b968fda123760bd66684022c506bd4
-  languageName: node
-  linkType: hard
-
 "shebang-command@npm:^2.0.0":
   version: 2.0.0
   resolution: "shebang-command@npm:2.0.0"
@@ -6487,13 +6444,6 @@ __metadata:
   dependencies:
     semver: "npm:^5.5.0"
   checksum: 10c0/bbdece69f596f16d1a7b0df7fe451fe959c6f26af283d8919154f59abf8a853b3da1aea8d10e49e7af5b039a38a3d8b4ca0c044b59dcf19a93d63c6ee7e36507
-  languageName: node
-  linkType: hard
-
-"tiny-emitter@npm:^2.1.0":
-  version: 2.1.0
-  resolution: "tiny-emitter@npm:2.1.0"
-  checksum: 10c0/459c0bd6e636e80909898220eb390e1cba2b15c430b7b06cec6ac29d87acd29ef618b9b32532283af749f5d37af3534d0e3bde29fdf6bcefbf122784333c953d
   languageName: node
   linkType: hard
 
