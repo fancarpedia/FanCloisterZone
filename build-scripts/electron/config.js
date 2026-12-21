@@ -1,6 +1,6 @@
 const path = require('path')
 
-const PROJECT_ROOT = path.join(__dirname, '..')
+const PROJECT_ROOT = path.join(__dirname, '..', '..')
 const SRC_DIR = path.join(PROJECT_ROOT, 'src')
 
 const config = {

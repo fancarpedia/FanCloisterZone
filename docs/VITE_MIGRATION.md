@@ -5,6 +5,11 @@ Status: **phase 5 done** 2026-12-19: Nuxt 2 and webpack 4 are gone. The Electron
 process by webpack 5. Phase 6 (optional) not started. Vue 2.7, Vuetify 2.7, Vuex 3, vue-i18n 8 and every
 component stay as they are; only what builds, starts and wires the renderer changes.
 
+2026-12-21: the build pipeline folder `.electron-nuxt/` (named after the electron-nuxt template the
+app started from; no Nuxt left in it) moved to `build-scripts/electron/`, and `yarn build` no longer
+ends in electron-builder (packaging is done once, by `yarn package` or the CI action). The paths
+below are as they were at the time.
+
 ## Why
 
 Nuxt 2 (end of life June 2024) pins the renderer to webpack 4, sass-loader 10 and Babel 7, and
@@ -95,8 +100,9 @@ plugin resolved `~` against the component's folder in dev); CSS `url('~assets/â€
     ES module ("Multiple instances of Vue detected", "Vuetify is not properly initialized"). The
     build aliases `vue` to `vue.runtime.esm.js` and `require('vue')` returns its default export.
 - Checked in the packaged app: 664 tiles, 74 sets, 21 add-ons, the lobby online, no errors.
-- `yarn package` runs electron-builder twice (`yarn build`'s pipeline, then the script's own
-  `electron-builder`), as it did with Nuxt: the installer is written twice per package.
+- `yarn package` ran electron-builder twice (`yarn build`'s pipeline, then the script's own
+  `electron-builder`), as it did with Nuxt; CI also published each file twice. Fixed 2026-12-21:
+  `yarn build` only compiles into `dist/`, packaging is done once by electron-builder.
 - esbuild's CSS minifier reports `dislay: flex` in `pages/open-game.vue` (a typo that never
   applied; left as it is).
 

@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url)
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
 const RENDERER = path.join(ROOT, 'src', 'renderer')
 const RESOURCES = path.join(ROOT, 'src', 'extraResources')
-const { SERVER_PORT } = require('./.electron-nuxt/config')
+const { SERVER_PORT } = require('./build-scripts/electron/config')
 const pkg = require('./package.json')
 const VUE_ESM = path.join(path.dirname(require.resolve('vue/package.json')), 'dist', 'vue.runtime.esm.js')
 

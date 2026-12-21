@@ -6,7 +6,6 @@ const electron = require('electron')
 
 const { Pipeline, Logger } = require('@xpda-dev/core')
 const { ElectronLauncher } = require('@xpda-dev/electron-launcher')
-const { ElectronBuilder } = require('@xpda-dev/electron-builder')
 const { Webpack } = require('@xpda-dev/webpack-step')
 const resourcesPath = require('./resources-path-provider')
 const { DIST_DIR, MAIN_PROCESS_DIR, SERVER_HOST, SERVER_PORT } = require('./config')
@@ -24,16 +23,15 @@ const launcher = new ElectronLauncher({
   entryFile: path.join(DIST_DIR, 'main/index.js')
 })
 
-function hasConfigArgument (array) {
-  for (const el of array) if (el === '--config' || el === '-c') return true
-  return false
+// `yarn build` only compiles the app (main process + renderer) into dist/. Packaging is done once,
+// afterwards, by electron-builder itself: `yarn package` locally, and in CI the
+// action-electron-builder step (which runs `yarn build` first, then its own electron-builder).
+// The pipeline used to end in electron-builder too, so every package was built twice (and on a
+// tag in CI published twice). The pipeline needs a builder in production: this one does nothing.
+const builder = {
+  logger: new Logger('Builder', 'purple'),
+  build: () => Promise.resolve()
 }
-const argumentsArray = process.argv.slice(2)
-if (!hasConfigArgument(argumentsArray)) argumentsArray.push('--config', 'builder.config.js')
-
-const builder = new ElectronBuilder({
-  processArgv: argumentsArray
-})
 
 const webpackConfig = Webpack.getBaseConfig({
   entry: isDev
@@ -69,7 +67,7 @@ const webpackMain = new Webpack({
 const renderer = new ViteApp(new Logger('Vite', 'green'))
 
 const pipe = new Pipeline({
-  title: 'Electron-nuxt',
+  title: 'FanCloisterZone',
   isDevelopment: isDev,
   steps: [webpackMain, renderer],
   launcher,

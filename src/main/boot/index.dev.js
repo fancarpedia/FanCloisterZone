@@ -2,7 +2,7 @@
 import { Menu, MenuItem, app, session } from 'electron'
 import { VUEJS_DEVTOOLS } from 'electron-devtools-installer';
 import { downloadChromeExtension } from 'electron-devtools-installer/dist/downloadChromeExtension';
-import { ELECTRON_RELAUNCH_CODE } from '../../../.electron-nuxt/config'
+import { ELECTRON_RELAUNCH_CODE } from '../../../build-scripts/electron/config'
 process.env.ELECTRON_DISABLE_SECURITY_WARNINGS = 'true'
 
 app.once('browser-window-created', (_, browserWindow) => {

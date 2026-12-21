@@ -1,6 +1,6 @@
 const path = require('path')
 
-const VITE_CONFIG = path.join(__dirname, '..', '..', 'vite.renderer.config.mjs')
+const VITE_CONFIG = path.join(__dirname, '..', '..', '..', 'vite.renderer.config.mjs')
 
 /**
  * The renderer step of the build pipeline (docs/VITE_MIGRATION.md): the Vite dev server on

@@ -298,7 +298,7 @@ appRoot().$t('index.local.saved-game')
 ### Build tooling
 
 The renderer is built by Vite (`vite.renderer.config.mjs`; the browser build:
-`web-build/vite.config.web.mjs`), the main process by webpack 5 (`.electron-nuxt/index.js`).
+`web-build/vite.config.web.mjs`), the main process by webpack 5 (`build-scripts/electron/index.js`).
 There is no Babel: Vite and webpack 5 both read modern syntax in packages as it is, so a new
 package needs no transpiling setup. How the renderer moved off Nuxt 2:
 `docs/VITE_MIGRATION.md`.
@@ -320,7 +320,7 @@ keys each locale has no text for (`yarn extract --all` lists them).
 
 #### Try to build to test installation
 
-  `yarn build`
+  `yarn package` (`yarn build` alone only compiles the app into `dist/`, without an installer)
 
 #### Update package.json for current app version
 

@@ -2,7 +2,7 @@
   This module cannot contain any external libraries!
  */
 
-const {engines} = require('../package');
+const {engines} = require('../../package');
 
 const RESET = "\x1b[0m";
 const FG_RED = "\x1b[31m";
@@ -14,7 +14,7 @@ function checkNodeVersion(){
   if(compare(requiredMinVersion, installedVersion) === 1){
 
     console.log(FG_RED);
-    console.log(`\tYou are running version v${installedVersion} of Node.js, which is not supported by Electron-nuxt.`);
+    console.log(`\tYou are running version v${installedVersion} of Node.js, which is not supported by FanCloisterZone.`);
     console.log(`\tThe official Node.js version that is supported is ${requiredMinVersion} or greater.`);
     console.log(RESET);
     console.log('\n\tPlease visit https://nodejs.org/en/ to find instructions on how to update Node.js.\n')
@@ -29,7 +29,7 @@ function disallowNpm() {
   if(!execPath.includes('yarn')){
 
     console.log(FG_RED);
-    console.log(`\tElectron-nuxt supports only Yarn package manager.`);
+    console.log(`\tFanCloisterZone supports only Yarn package manager.`);
     console.log(RESET);
     console.log('\n\tPlease visit https://legacy.yarnpkg.com/en/docs/install to find instructions on how to install Yarn.\n')
 
