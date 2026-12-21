@@ -10,6 +10,7 @@ import { GameElement } from '@/models/elements'
 import { EventsBase } from '@/utils/events'
 import { registerKingdomPalaces } from '@/utils/kingdom-palace'
 import { SLOT_COLORS } from '@/utils/player-colors'
+import { sanitizeSvg, safeViewBox, escapeAttribute } from '@/utils/svg-sanitize'
 
 const SIDES = ['N', 'E', 'S', 'W']
 const EDGE_CODE = {
@@ -638,7 +639,9 @@ export class Tiles extends EventsBase {
         // the elements it only allows — for the AI stages, NOT impliesAllowed (they stay off by default)
         exp.allowedElements = allowedElements
         if (svgIcon) {
-          symbols.push(`<symbol id="expansion-${name}" viewBox="${svgIcon.getAttribute('viewBox')}">${svgIcon.innerHTML}</symbol>`)
+          // an add-on's icon: cleaned, and its name and viewBox cannot break out of their attributes
+          sanitizeSvg(svgIcon)
+          symbols.push(`<symbol id="expansion-${escapeAttribute(name)}" viewBox="${safeViewBox(svgIcon.getAttribute('viewBox'))}">${svgIcon.innerHTML}</symbol>`)
           exp.svgIcon = true
         }
         if (addon) {

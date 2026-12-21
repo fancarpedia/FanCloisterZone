@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import { shell } from 'electron'
+import { openExternal } from '@/utils/safe-url'
 
 export default {
   props: {
@@ -76,7 +76,7 @@ export default {
 
   methods: {
     open () {
-      shell.openExternal(this.href)
+      openExternal(this.href) // a web address only: the link of an add-on comes from its XML
     }
   }
 }

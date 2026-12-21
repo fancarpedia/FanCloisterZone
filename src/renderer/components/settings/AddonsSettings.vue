@@ -120,11 +120,12 @@
 
 <script>
 import path from 'path'
-import { shell, ipcRenderer, webUtils } from 'electron'
+import { ipcRenderer, webUtils } from 'electron'
 import AddonBox from '@/components/settings/AddonBox'
 import AddonsReloadObserverMixin from '@/components/AddonsReloadObserverMixin'
 import { addonTitle } from '@/utils/display-names'
 import { sortByName } from '@/utils/natural-sort'
+import { openExternal } from '@/utils/safe-url'
 
 const JCA_FILTERS = [{ name: 'JCloisterZone add-on ', extensions: ['jca'] }]
 
@@ -269,7 +270,7 @@ export default {
     },
 
     openLink (ev) {
-      shell.openExternal(ev.target.href)
+      openExternal(ev.target.href)
     },
 
     afterAddonsReloaded () {

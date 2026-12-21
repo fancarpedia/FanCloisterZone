@@ -304,7 +304,13 @@ if (typeof window !== 'undefined') {
   })
 }
 
-export const shell = { openExternal: (url) => window.open(url, '_blank') }
+// only a web address, and the opened page gets no handle on this one (SECURITY_AUDIT C7)
+export const shell = {
+  openExternal: (url) => {
+    if (typeof url !== 'string' || !/^https?:\/\//i.test(url.trim())) return
+    window.open(url.trim(), '_blank', 'noopener,noreferrer')
+  }
+}
 export const clipboard = { writeText: (t) => navigator.clipboard && navigator.clipboard.writeText(t) }
 
 // Zoom: browsers have no webFrame. No-ops — the browser's own zoom still works.

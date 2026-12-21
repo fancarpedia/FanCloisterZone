@@ -464,7 +464,7 @@ export const actions = {
       try {
         const { port } = await $server.start(game)
         // Connect to the per-window embedded server on the port it was assigned.
-        await dispatch('connect', { host: 'localhost:' + port, connectionType: 'direct' })
+        await dispatch('connect', { host: '127.0.0.1:' + port, connectionType: 'direct' })
         return { ok: true }
       } catch (err) {
         console.error(err)

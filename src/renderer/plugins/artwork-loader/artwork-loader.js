@@ -9,6 +9,7 @@ import { PaperScope } from 'paper/dist/paper-core'
 import { grammar, createSemantics } from '@/plugins/ohm/path-template'
 import { assetDirUrl } from '@/utils/asset-url'
 import { BASE_SIZE } from '@/constants/ui'
+import { sanitizeSvg, safeViewBox } from '@/utils/svg-sanitize'
 
 const FEATURE_PATTERN = /([^[]+)(?:\[([^\]]+)\])/
 const EMPTY_PATH = 'M0 0 Z'
@@ -154,6 +155,8 @@ export default class ArtworkLoader {
         el.setAttribute('href', abs)
         el.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', abs)
       })
+      // an add-on's file: nothing in it may run (utils/svg-sanitize)
+      sanitizeSvg(doc.documentElement)
       document.getElementById('theme-resources').innerHTML += doc.documentElement.outerHTML
     }
 
@@ -217,9 +220,10 @@ export default class ArtworkLoader {
     artwork.elements = mapValues(artwork.elements, value => {
       if (value.startsWith('<svg')) {
         const doc = parser.parseFromString(value, 'image/svg+xml')
+        sanitizeSvg(doc.documentElement) // shown with v-html (ExpressionItem)
         return {
           tag: 'svg',
-          viewBox: doc.documentElement.getAttribute('viewBox'),
+          viewBox: safeViewBox(doc.documentElement.getAttribute('viewBox')),
           content: doc.documentElement.innerHTML
         }
       }

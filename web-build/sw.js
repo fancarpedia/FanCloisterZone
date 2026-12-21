@@ -66,7 +66,12 @@ async function fromStore (pathname) {
     headers: {
       'Content-Type': MIME[ext] || 'application/octet-stream',
       'Content-Length': String(row.blob.size),
-      'Cache-Control': 'no-cache'
+      'Cache-Control': 'no-cache',
+      // These files come from an add-on. Used as a picture they are drawn; opened as a page of
+      // their own (an SVG is a document) they would run with the app's storage - the player's
+      // identity. `sandbox` gives such a page an origin of its own and no scripts (SECURITY_AUDIT C9).
+      'Content-Security-Policy': "sandbox; default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'",
+      'X-Content-Type-Options': 'nosniff'
     }
   })
 }

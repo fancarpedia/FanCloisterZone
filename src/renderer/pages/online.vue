@@ -399,7 +399,8 @@
               v-for="link in getAlertMessageLinks"
               :key="link.url"
             >
-              <div><a :href="link.url" target="_blank">{{ link.title }}</a></div>
+              <!-- a link of a server message: opened in the browser, and only a web address -->
+              <div><a :href="safeAlertLink(link.url)" rel="noopener noreferrer" @click.prevent="openAlertLink(link.url)">{{ link.title }}</a></div>
             </div>
           </v-container>
         </v-card-text>
@@ -461,6 +462,7 @@ import { resignDialogTexts } from '@/store/game'
 import { getAppVersion, getBuildBadge, isWeb } from '@/utils/version'
 import { protocolMismatch, sortByCompatibility, OWN_PROTOCOL } from '@/utils/protocol-compat'
 import { bus } from '@/utils/event-bus'
+import { isSafeExternalUrl, openExternal } from '@/utils/safe-url'
 
 const MISMATCH_ICONS = {
   older: 'fas fa-arrow-circle-down',
@@ -522,7 +524,11 @@ export default {
     }),
 
     getAlertMessageLinks () {
-      return this.alertMessage && this.alertMessage.message.links ? this.alertMessage.message.links : []
+      // from the server: only entries that are a web address with a title are shown
+      const links = this.alertMessage && this.alertMessage.message ? this.alertMessage.message.links : null
+      return Array.isArray(links)
+        ? links.filter(link => link && isSafeExternalUrl(link.url) && typeof link.title === 'string')
+        : []
     },
     getAlertMessageText () {
       return this.alertMessage && this.alertMessage.message.message ? this.alertMessage.message.message : ''
@@ -677,6 +683,15 @@ export default {
   },
 
   methods: {
+    // a link of a server message never opens inside the app (SECURITY_AUDIT C4)
+    safeAlertLink (url) {
+      return isSafeExternalUrl(url) ? url : '#'
+    },
+
+    openAlertLink (url) {
+      openExternal(url)
+    },
+
     // what of this game this app cannot show (no tile images), as readable names - null when all is fine
     unsupportedText (setup) {
       const support = clientSupport(setup, this.$tiles, { web: isWeb(), hasClassicAddon: this.$store.state.hasClassicAddon })

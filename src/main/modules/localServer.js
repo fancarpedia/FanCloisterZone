@@ -12,6 +12,16 @@ import { nextAiName } from './ai-name'
 
 const HEARTBEAT_INTERVAL = 10 * 1000
 
+// SECURITY_AUDIT C6: the server listens on the network, so what a client sends is checked.
+// The messages a client may send besides the engine's moves - the handler is looked up in this
+// list only (before, any `handle...` method could be called by its name, past the checks).
+const CLIENT_MESSAGES = new Set([
+  'HELLO', 'GAME_FINISHED', 'SYNC_GAME', 'UPDATE_GAME_SETUP', 'TAKE_SLOT', 'AI_SLOT',
+  'CHANGE_SLOT_TO_AI', 'UPDATE_SLOT', 'LEAVE_SLOT', 'START', 'GAME_OPTION'
+])
+const MAX_MESSAGE_BYTES = 1024 * 1024 // a setup or a move is a few kB
+const MAX_REMEMBERED_IDS = 20000
+
 const isDev = process.env.NODE_ENV === 'development'
 
 class GameServer {
@@ -97,7 +107,11 @@ class GameServer {
       this.clients = []
       this.wss = new WebSocketServer({
         port,
-        perMessageDeflate
+        // this computer only (SECURITY_AUDIT C6): a local game is played in this app's own
+        // windows; before, the server was open to the whole network, for a solo game too
+        host: '127.0.0.1',
+        perMessageDeflate,
+        maxPayload: MAX_MESSAGE_BYTES
       }, () => {
         // port may be 0 (OS-assigned) so each game window gets its own free port — read it back.
         const boundPort = this.wss.address().port
@@ -153,11 +167,22 @@ class GameServer {
 
     let helloExpected = true
     ws.on('message', async data => {
+      try {
+        await onMessage(data)
+      } catch (e) {
+        // a message the handlers cannot read (no payload, a field of another type) is dropped
+        console.warn('embedded server %c dropped a message: ' + (e && e.message))
+      }
+    })
+    const onMessage = async data => {
       if (data.length === 0) { // data has Buffer type!
         ws.send('')
         return
       }
       const message = JSON.parse(data)
+      if (!message || typeof message !== 'object' || typeof message.type !== 'string') {
+        return
+      }
       if (isDev) {
         console.log('embedded server %c received message')
         console.log(message)
@@ -167,10 +192,26 @@ class GameServer {
         console.warn(`Dropping already received message ${data}"`)
         return
       }
+      if (this.receivedMessageIds.size >= MAX_REMEMBERED_IDS) {
+        this.receivedMessageIds.clear()
+      }
       this.receivedMessageIds.add(id)
       if (ENGINE_MESSAGES.has(type)) {
+        if (helloExpected) {
+          await this.send(ws, { type: 'ERR', code: 'unexpected-message', message: 'Unexpected message' })
+          ws.close()
+          return
+        }
         if (this.status !== 'started') {
           this.send(ws, { type: 'ERR', code: 'illegal-game-state', message: 'Game is not started' })
+          return
+        }
+        // a move comes from the client that holds the seat it is sent for. `player` is the seat's
+        // place among the taken seats by their order (the orders can have gaps: a seat left before
+        // the start keeps its number free); an AI seat is held by the client that runs it
+        const seat = this.game.slots.filter(s => s.order).sort((a, b) => a.order - b.order)[message.player]
+        if (type !== 'AI' && !(Number.isInteger(message.player) && seat && seat.sessionId && seat.sessionId === ws.sessionId)) {
+          this.send(ws, { type: 'ERR', code: 'slot-owner', message: 'This move is not for one of your seats' })
           return
         }
         if (this.replay.length + 1 !== message.seq) {
@@ -192,14 +233,14 @@ class GameServer {
         if (type === 'START') {
           this.expectedParentId = message.id
         }
-        const handler = this[camelCase('handle_' + type)]
+        const handler = CLIENT_MESSAGES.has(type) ? this[camelCase('handle_' + type)] : null
         if (handler) {
           handler.call(this, ws, message)
         } else {
           console.error('Unknown handler for ' + type)
         }
       }
-    })
+    }
     ws.on('close', code => {
       console.log('embedded server %c websocket connection closed ' + code)
       if (this.clients === null) {

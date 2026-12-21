@@ -1,7 +1,7 @@
 import path from 'path'
 
 import fs from 'fs'
-import { app, BrowserWindow, ipcMain, powerMonitor, dialog as dialogElectron } from 'electron'
+import { app, BrowserWindow, ipcMain, powerMonitor, shell, dialog as dialogElectron } from 'electron'
 import { autoUpdater } from 'electron-updater'
 // electron-log 5: the main-process logger itself (the package root picks main / renderer / node
 // at run time and would bundle all three)
@@ -213,6 +213,48 @@ function applyTaskbarModeAll (mode = getTaskbarMode()) {
 if (process.platform === 'linux') {
   app.commandLine.appendSwitch('no-sandbox')
 }
+
+// SECURITY_AUDIT C1 (step 1): a window of the app shows only the app. The renderer has Node access,
+// so a page from anywhere else, loaded into a window or opened as a new one (which would take over
+// the opener's settings), could run any program. Nothing in the app opens a window from the page or
+// leaves its own address, so both are refused; a web address asked for that way opens in the
+// player's browser instead.
+const isAppUrl = url => {
+  try {
+    const target = new URL(url)
+    if (process.env.NODE_ENV === 'development') {
+      return target.origin === new URL(process.env.DEV_SERVER_URL).origin
+    }
+    return target.protocol === 'app:'
+  } catch (e) {
+    return false
+  }
+}
+
+const isWebUrl = url => {
+  try {
+    const { protocol, hostname, username, password } = new URL(url)
+    return (protocol === 'https:' || protocol === 'http:') && !!hostname && !username && !password
+  } catch (e) {
+    return false
+  }
+}
+
+app.on('web-contents-created', (event, contents) => {
+  contents.setWindowOpenHandler(({ url }) => {
+    if (isWebUrl(url)) shell.openExternal(url)
+    return { action: 'deny' }
+  })
+  const stayInApp = (ev, url) => {
+    if (isAppUrl(url)) return
+    ev.preventDefault()
+    console.log('[security] navigation away from the app refused:', String(url).slice(0, 200))
+  }
+  contents.on('will-navigate', stayInApp)
+  contents.on('will-redirect', stayInApp)
+  // no <webview> anywhere in the app
+  contents.on('will-attach-webview', ev => ev.preventDefault())
+})
 
 function buildWindow ({ role = 'main', hidden = false, route = null } = {}) {
   const win = new BrowserWindow({

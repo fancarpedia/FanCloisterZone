@@ -24,7 +24,7 @@
 </template>
 
 <script>
-import { shell } from 'electron'
+import { openExternal } from '@/utils/safe-url'
 import { mapState } from 'vuex'
 
 import { isWeb } from '@/utils/version'
@@ -45,7 +45,7 @@ export default {
 
   methods: {
     openLink (href) {
-      shell.openExternal(href)
+      openExternal(href)
     }
   }
 }
