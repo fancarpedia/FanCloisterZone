@@ -1,5 +1,4 @@
 import fs from 'fs'
-import path from 'path'
 
 import Vue from 'vue'
 import sortBy from 'lodash/sortBy'
@@ -11,6 +10,7 @@ import { EventsBase } from '@/utils/events'
 import { registerKingdomPalaces } from '@/utils/kingdom-palace'
 import { SLOT_COLORS } from '@/utils/player-colors'
 import { sanitizeSvg, safeViewBox, escapeAttribute } from '@/utils/svg-sanitize'
+import { addonFilePath } from '@/utils/addon-paths'
 
 const SIDES = ['N', 'E', 'S', 'W']
 const EDGE_CODE = {
@@ -689,7 +689,8 @@ export class Tiles extends EventsBase {
       addon.expansions = []
       if (addon.error) continue
       for (const relPath of (addon.json.expansions || [])) {
-        const fullPath = path.join(addon.folder, relPath)
+        const fullPath = addonFilePath(addon.folder, relPath) // a file of the add-on only
+        if (!fullPath) continue
         await parseXml(fullPath, addon)
       }
     }

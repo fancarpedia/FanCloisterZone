@@ -19,6 +19,12 @@ import { assetFileUrl } from '@/utils/asset-url'
 import { EventsBase } from '@/utils/events'
 import { appRoot } from '@/utils/app-root'
 import { fetchCatalogueAddons, isValidAddonKey, versionRefusal } from '@/utils/addon-catalogue'
+import { addonFilePath } from '@/utils/addon-paths'
+
+// An add-on unpacked: no more than this (the classic artwork, the largest, is far below it). A
+// package that claims more is refused before anything is written (a zip bomb fills the disk).
+const MAX_UNPACKED_BYTES = 1024 * 1024 * 1024
+const MAX_UNPACKED_FILES = 50000
 
 // `fetch` here is the renderer's own (Chromium's). It downloads from hosts that send no CORS header
 // (GitHub release assets): that works because the app's windows have `webSecurity: false`
@@ -161,7 +167,8 @@ class Addons extends EventsBase {
       }
       addon.artworks = []
       for (const relPath of (addon.json.artworks || [])) {
-        const fullPath = path.join(addon.folder, relPath)
+        const fullPath = addonFilePath(addon.folder, relPath) // a file of the add-on only
+        if (!fullPath) continue
         const artwork = await this._readArtwork(addon.id + '/' + path.basename(fullPath), fullPath)
         addon.artworks.push(artwork)
       }
@@ -364,6 +371,15 @@ class Addons extends EventsBase {
     let destPath
 
     try {
+      // the sizes the package declares, before anything is unpacked (the web build's unzipper
+      // has no directory reader: there the package is read into memory as a whole anyway)
+      if (unzipper.Open && unzipper.Open.file) {
+        const directory = await unzipper.Open.file(filePath)
+        const total = directory.files.reduce((sum, f) => sum + (Number(f.uncompressedSize) || 0), 0)
+        if (directory.files.length > MAX_UNPACKED_FILES || total > MAX_UNPACKED_BYTES) {
+          throw new Error(this._t('file.file-is-not-valid'))
+        }
+      }
       await fs.createReadStream(filePath)
         .pipe(unzipper.Extract({ path: tmpFolder }))
         .promise()
@@ -527,8 +543,8 @@ class Addons extends EventsBase {
         } else {
           // Download via HTTPS
           let downloadedBytes = 0
-          const agent = new https.Agent({ rejectUnauthorized: false })
-          https.get(link, { agent }, response => {
+          // (the server's certificate is checked, as for any https download)
+          https.get(link, {}, response => {
             const total = parseInt(response.headers['content-length'])
             this.ctx.app.store.commit('downloadSize', total)
             response.on('data', chunk => {

@@ -10,6 +10,7 @@ import { grammar, createSemantics } from '@/plugins/ohm/path-template'
 import { assetDirUrl } from '@/utils/asset-url'
 import { BASE_SIZE } from '@/constants/ui'
 import { sanitizeSvg, safeViewBox } from '@/utils/svg-sanitize'
+import { addonFilePath } from '@/utils/addon-paths'
 
 const FEATURE_PATTERN = /([^[]+)(?:\[([^\]]+)\])/
 const EMPTY_PATH = 'M0 0 Z'
@@ -136,7 +137,9 @@ export default class ArtworkLoader {
         console.error('Only SVG resources are allowed')
         continue
       }
-      const content = await fs.promises.readFile(path.join(folder, res))
+      const resPath = addonFilePath(folder, res) // a file of the artwork only
+      if (!resPath) continue
+      const content = await fs.promises.readFile(resPath)
       const parser = new DOMParser()
       const doc = parser.parseFromString(content, 'image/svg+xml')
       doc.querySelectorAll('symbol').forEach(el => {
@@ -161,7 +164,9 @@ export default class ArtworkLoader {
     }
 
     for (const fname of json.pathsInclude || []) {
-      const content = JSON.parse(await fs.promises.readFile(path.join(folder, fname)))
+      const includePath = addonFilePath(folder, fname) // a file of the artwork only
+      if (!includePath) continue
+      const content = JSON.parse(await fs.promises.readFile(includePath))
       Object.entries(content).forEach(([id, value]) => {
         if (this.vars[id]) {
           console.error(`Path ${id} is already defined`)
@@ -171,7 +176,9 @@ export default class ArtworkLoader {
     }
 
     for (const fname of json.featuresInclude || []) {
-      const content = JSON.parse(await fs.promises.readFile(path.join(folder, fname)))
+      const includePath = addonFilePath(folder, fname) // a file of the artwork only
+      if (!includePath) continue
+      const content = JSON.parse(await fs.promises.readFile(includePath))
       Object.entries(content).forEach(([featureId, data]) => {
         const m = FEATURE_PATTERN.exec(featureId)
         if (m) {
@@ -213,7 +220,9 @@ export default class ArtworkLoader {
     }
 
     for (const fname of json.elementsInclude || []) {
-      const content = JSON.parse(await fs.promises.readFile(path.join(folder, fname)))
+      const includePath = addonFilePath(folder, fname) // a file of the artwork only
+      if (!includePath) continue
+      const content = JSON.parse(await fs.promises.readFile(includePath))
       Object.assign(artwork.elements, content)
     }
     const parser = new DOMParser()
@@ -232,7 +241,9 @@ export default class ArtworkLoader {
     })
 
     for (const fname of json.tilesInclude || []) {
-      const content = JSON.parse(await fs.promises.readFile(path.join(folder, fname)))
+      const includePath = addonFilePath(folder, fname) // a file of the artwork only
+      if (!includePath) continue
+      const content = JSON.parse(await fs.promises.readFile(includePath))
       Object.entries(content).forEach(([tileId, data]) => this.processTile(artwork, tileId, data))
     }
 
