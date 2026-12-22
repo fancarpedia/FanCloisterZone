@@ -280,7 +280,8 @@ import LayerMixin from '@/components/game/layers/LayerMixin'
 import { BASE_SIZE } from '@/constants/ui'
 import { FOLLOWER_ORDERING } from '@/constants/ordering'
 import { bus } from '@/utils/event-bus'
-import { playRoar, playWings, setWingsLoop } from '@/utils/sheep-sound'
+import { setWingsLoop } from '@/utils/sheep-sound'
+import { eventSetting, loopSoundUrl, playEventSound, variantKey } from '@/utils/event-fx'
 import { isDragonStep } from '@/utils/dragon-history'
 import { commonSupplyElement } from '@/utils/award-flight'
 import { flyDragon, screenBox } from '@/utils/dragon-flight'
@@ -593,7 +594,7 @@ export default {
       // the dragon is drawn in both layers (also the bridges' one): its sounds and flight once
       if (this.deployedOnBridge) return
       if (isDragonStep(before, now)) {
-        if (this.$store.state.settings.beep) playRoar()
+        if (this.$store.state.settings.beep) playEventSound('dragon-moved')
         return
       }
       const moved = now && now.position && (!before || !before.position ||
@@ -636,7 +637,12 @@ export default {
     waitingForDragon: {
       immediate: true,
       handler (on) {
-        if (!this.deployedOnBridge) setWingsLoop(on && !!this.$store.state.settings.beep)
+        if (this.deployedOnBridge) return
+        if (!on || !this.$store.state.settings.beep) return setWingsLoop(false)
+        // the sound chosen for the wait (event 'dragon-waiting'), repeated: the wings at once,
+        // another one once its file is read
+        if (eventSetting('dragon-waiting').sound === 'wings') return setWingsLoop(true)
+        loopSoundUrl('dragon-waiting').then(url => setWingsLoop(this.waitingForDragon && !!url, url))
       }
     },
 
@@ -686,7 +692,8 @@ export default {
       if (gone.length && justUndone(this.$store)) {
         for (const meeple of gone) this.meepleBackToSupply(meeple)
       } else if (gone.length && this.historyGrowth >= 0 && this.historyGrowth <= 1) {
-        this.meeplesReturned(gone.filter(m => !this.isCaptured(m)))
+        // a prisoner (Tower) flies to its captor's prison, the others home
+        this.meeplesReturned(gone)
       }
       if (this.historyGrowth < 0 || this.historyGrowth > 1) return
       const known = new Set(before.map(m => m.id))
@@ -723,11 +730,11 @@ export default {
         ? screenBox(this.$el && this.$el.querySelector('[data-dragon-anchor]'))
         : commonSupplyStart('dragon')
       if (!from) return
-      if (this.$store.state.settings.beep) playWings()
+      if (this.$store.state.settings.beep) playEventSound('dragon-moved.volcano')
       this.dragonFlying = true
       try {
         await this.$nextTick()
-        await flyDragon(from, () => this.$el && this.$el.querySelector('[data-dragon-anchor]'))
+        await flyDragon(from, () => this.$el && this.$el.querySelector('[data-dragon-anchor]'), { event: 'dragon-moved.volcano' })
       } finally {
         this.dragonFlying = false
       }
@@ -762,7 +769,7 @@ export default {
       if (!from) return
       const pause = !this.movedByMe()
       await this.$nextTick()
-      await flyDragon(from, () => commonSupplyItem(figure) || commonSupplyElement(), { figure: symbol, pause })
+      await flyDragon(from, () => commonSupplyItem(figure) || commonSupplyElement(), { figure: symbol, pause, event: variantKey('neutral-returned', figure) })
     },
 
     // a neutral figure moved in play (not loaded, not the same place)
@@ -796,7 +803,7 @@ export default {
       try {
         await this.$nextTick()
         const to = () => this.$el && this.$el.querySelector(`[data-neutral-anchor="${figure}"]`)
-        if (to()) await flyDragon(from, to, { figure, pause: !this.movedByMe() })
+        if (to()) await flyDragon(from, to, { figure, pause: !this.movedByMe(), event: figure === 'dragon' ? 'dragon-moved' : variantKey('neutral-moved', figure) })
       } finally {
         neutralInFlight.figures = neutralInFlight.figures.filter(f => f !== figure)
       }
@@ -812,7 +819,7 @@ export default {
         const to = () => this.$el && this.$el.querySelector(`[data-meeple-anchor="${meeple.id}"]`)
         if (!to()) return
         const content = spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' })
-        await flyToken(() => from, to, content, { pause: !this.placedByMe(meeple.player) })
+        await flyToken(() => from, to, content, { pause: !this.placedByMe(meeple.player), event: variantKey('meeple-deployed', meeple.type) })
       } finally {
         this.placingMeeples = this.placingMeeples.filter(id => id !== meeple.id)
       }
@@ -850,16 +857,36 @@ export default {
         flights = flights.filter(({ meeple }) => !taken.has(meeple.id))
       }
       if (!flights.length) return
-      const all = () => Promise.all(flights.map(({ meeple, from }) => flyBack(from, () => this.supplyFigure(meeple),
-        spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' }))))
+      const all = () => Promise.all(flights.map(({ meeple, from }) => {
+        const captor = this.captorOf(meeple)
+        const to = captor == null ? () => this.supplyFigure(meeple) : () => this.prisonOf(captor, meeple)
+        const event = variantKey(captor == null ? 'meeple-returned' : 'meeple-captured', meeple.type)
+        return flyBack(from, to, spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' }), { event })
+      }))
       return now ? all() : queueAnimation(all)
     },
 
     // a meeple now held as a prisoner (Tower): it went to its captor, not back to its supply (the
     // engine lists prisoners grouped by owner and type, with the first one's id)
     isCaptured (meeple) {
-      return (this.$store.state.game.players || []).some(p => (p.captured || []).some(c =>
-        c.id === meeple.id || (c.player === meeple.player && c.type === meeple.type)))
+      return this.captorOf(meeple) != null
+    },
+
+    // the player holding a meeple as a prisoner (its id first: the list groups prisoners by owner
+    // and type, with the first one's id), else null
+    captorOf (meeple) {
+      const players = this.$store.state.game.players || []
+      const has = test => players.findIndex(p => (p.captured || []).some(test))
+      const byId = has(c => c.id === meeple.id)
+      if (byId >= 0) return byId
+      const byKind = has(c => c.player === meeple.player && c.type === meeple.type)
+      return byKind >= 0 ? byKind : null
+    },
+
+    // where a prisoner is kept: its kind in its captor's prison (PlayerPanel), else the captor's panel
+    prisonOf (captor, meeple) {
+      return document.querySelector(`[data-prisoner-anchor="${captor}-${meeple.player}-${meeple.type}"]`) ||
+        document.querySelector(`[data-player-panel="${captor}"]`)
     },
 
     // A Builder granting a double turn: it flies up from its spot, through the middle of the window,
@@ -880,7 +907,7 @@ export default {
         from = screenBox(anchor())
         this.placingMeeples.push(meeple.id)
       }
-      return flyToken(() => from, anchor, content, { pause: !this.placedByMe(ev.player), onStart })
+      return flyToken(() => from, anchor, content, { pause: !this.placedByMe(ev.player), onStart, event: 'double-turn' })
         .finally(() => { this.placingMeeples = this.placingMeeples.filter(id => id !== meeple.id) })
     },
 
@@ -897,7 +924,7 @@ export default {
       await this.$nextTick()
       const to = () => this.supplyFigure(meeple)
       const content = spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' })
-      await flyToken(() => from, to, content, { pause })
+      await flyToken(() => from, to, content, { pause, event: variantKey('meeple-deployed', meeple.type) })
     },
 
     // the Big Top on the board (data-neutral-anchor), or null
@@ -913,7 +940,7 @@ export default {
         await this.$nextTick()
         // shown in the middle of the window (no stop there for the player who moved), then onto
         // its circus tile — as every neutral figure (flyNeutral)
-        await flyDragon(from, () => this.bigTopElement(), { figure: 'big-top', pause: !this.movedByMe() })
+        await flyDragon(from, () => this.bigTopElement(), { figure: 'big-top', pause: !this.movedByMe(), event: variantKey('neutral-moved', 'bigtop') })
       } finally {
         this.bigTopFlying = false
       }
@@ -938,7 +965,7 @@ export default {
         await bigTopReveal.pending
         const from = screenBox(this.bigTopElement())
         this.bigTopFlying = true
-        if (from) await flyDragon(from, () => commonSupplyItem('bigtop') || commonSupplyElement(), { figure: 'big-top', pause: !this.movedByMe() })
+        if (from) await flyDragon(from, () => commonSupplyItem('bigtop') || commonSupplyElement(), { figure: 'big-top', pause: !this.movedByMe(), event: variantKey('neutral-returned', 'bigtop') })
       } finally {
         this.bigTopLeaving = false
         this.bigTopFlying = false

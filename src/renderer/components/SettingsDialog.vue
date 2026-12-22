@@ -14,6 +14,9 @@
             <v-list-item :value="1">
               <v-list-item-title>{{ $t('settings.game-interface.title') }}</v-list-item-title>
             </v-list-item>
+            <v-list-item :value="5">
+              <v-list-item-title>{{ $t('settings.sounds.title') }}</v-list-item-title>
+            </v-list-item>
             <v-list-item :value="2">
               <v-list-item-title>{{ $t('settings.appearance.title') }}</v-list-item-title>
             </v-list-item>
@@ -33,10 +36,16 @@
           <ApperanceSettings v-else-if="section === 2" />
           <AddonsSettings v-else-if="section === 3" />
           <SystemSettings v-else-if="section === 4" ref="systemSettings" />
+          <SoundsSettings v-else-if="section === 5" />
         </div>
       </div>
     </v-card-text>
     <v-card-actions>
+      <!-- every setting to a file (with the uploaded sounds) and back (utils/settings-transfer) -->
+      <SettingsTransferButtons
+        :export-title="$t('settings.transfer.export-title')"
+        :import-title="$t('settings.transfer.import-title')"
+      />
       <v-spacer />
       <v-btn text @click="$emit('close')">{{ $t('button.close') }}</v-btn>
     </v-card-actions>
@@ -49,6 +58,8 @@ import AddonsSettings from '@/components/settings/AddonsSettings'
 import ApperanceSettings from '@/components/settings/ApperanceSettings'
 import GameInterfaceSettings from '@/components/settings/GameInterfaceSettings'
 import PlayerSettings from '@/components/settings/PlayerSettings'
+import SettingsTransferButtons from '@/components/settings/SettingsTransferButtons'
+import SoundsSettings from '@/components/settings/SoundsSettings'
 import SystemSettings from '@/components/settings/SystemSettings'
 
 export default {
@@ -57,6 +68,8 @@ export default {
     ApperanceSettings,
     GameInterfaceSettings,
     PlayerSettings,
+    SettingsTransferButtons,
+    SoundsSettings,
     SystemSettings
   },
 
@@ -66,7 +79,6 @@ export default {
       isWeb: isWeb()
     }
   }
-
 }
 
 </script>

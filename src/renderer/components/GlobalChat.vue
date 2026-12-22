@@ -59,8 +59,6 @@
         </button>
       </div>
     </div>
-
-    <audio ref="beep" :src="BEEP_URL" />
   </div>
 </template>
 
@@ -72,6 +70,7 @@ import CountryFlag from '@/components/CountryFlag'
 import ChatBulletDragMixin from '@/components/ChatBulletDragMixin'
 import keepInputScroll from '@/utils/keep-input-scroll'
 import { bus } from '@/utils/event-bus'
+import { playEventSound } from '@/utils/event-fx'
 
 export default {
   directives: { keepInputScroll },
@@ -90,7 +89,6 @@ export default {
   },
 
   data () {
-    const src = require('~/assets/audio/universfield-interface-soft-click-131438.mp3')
     return {
       // the launcher steps aside from the pre-draw hand box (ChatBulletDragMixin)
       bulletAvoidTargets: [['global-chat', '.gc-launcher']],
@@ -98,8 +96,7 @@ export default {
       boxAvoidTargets: [['global-chat-box', '.gc-panel']],
       open: false,
       newMessage: '',
-      readCount: 0,
-      BEEP_URL: src?.default ? src.default : src // Nuxt may wrap assets in a module object
+      readCount: 0
     }
   },
 
@@ -229,14 +226,9 @@ export default {
       })
     },
 
+    // a message: its sound (Settings > Sounds & animations; off with Mute sound)
     playBeep () {
-      if (!this.beepEnabled || !this.$refs.beep) return
-      try {
-        const p = this.$refs.beep.play()
-        if (p && p.catch) p.catch(() => {}) // ignore interrupted-play/autoplay rejections
-      } catch (e) {
-        // ignore
-      }
+      if (this.beepEnabled) playEventSound('global-chat-message')
     }
   }
 }

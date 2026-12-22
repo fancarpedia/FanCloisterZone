@@ -32,7 +32,7 @@ describe('only one chat open at a time', () => {
     const c = read('game/GameChat.vue')
     expect(c).toContain('v-show="!open || anchored"')
     expect(c).toContain('@click="onLauncherClick"')
-    expect(c).toContain('anchored: isWeb(),')
+    expect(c).toContain('anchored: isWeb()')
     expect(c).toContain('if (this.anchored) return // sits above its launcher')
     expect(c).toMatch(/&\.anchored\n {4}right: calc\(var\(--aside-width-plus-gap\) \+ 16px\)\n {4}bottom: 88px/)
   })

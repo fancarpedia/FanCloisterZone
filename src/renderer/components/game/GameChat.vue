@@ -81,8 +81,6 @@
         </button>
       </div>
     </div>
-
-    <audio ref="beep" :src="BEEP_URL" />
   </div>
 </template>
 
@@ -98,13 +96,13 @@ import keepInputScroll from '@/utils/keep-input-scroll'
 import { isWeb } from '@/utils/version'
 import { systemChatText } from '@/utils/chat-system'
 import { bus } from '@/utils/event-bus'
+import { playEventSound } from '@/utils/event-fx'
 
 export default {
   directives: { keepInputScroll },
   mixins: [ChatBulletDragMixin],
 
   data () {
-    const src = require('~/assets/audio/beep.mp3')
     return {
       // the launcher steps aside from the pre-draw hand box (ChatBulletDragMixin)
       bulletAvoidTargets: [['game-chat', '.chat-launcher']],
@@ -128,8 +126,7 @@ export default {
       sentMessage: null,
       // web build: the chat opens above its launcher instead of a free-floating, draggable box
       // (the global chat's launcher sits beside it in the game, both stay visible)
-      anchored: isWeb(),
-      BEEP_URL: src?.default ? src.default : src // hack, Nuxt doesn't convert asset to string directly (at least in dev mode)
+      anchored: isWeb()
     }
   },
 
@@ -320,14 +317,9 @@ export default {
       this.open = false
       this.leaveMessage()
     },
+    // a message from someone else: its sound (Settings > Sounds & animations; off with Mute sound)
     beep () {
-      if (this.beepEnabled && this.$refs.beep) {
-        try {
-          this.$refs.beep.currentTime = 0
-          const p = this.$refs.beep.play()
-          if (p && p.catch) p.catch(() => {})
-        } catch (e) { /* ignore playback errors */ }
-      }
+      if (this.beepEnabled) playEventSound('chat-message')
     },
     joinMessage () {
       this.$store.commit('gameChatEdit', true)

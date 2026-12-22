@@ -43,16 +43,6 @@
       />
     </div>
 
-    <h4>{{ $t('settings.game-interface.beep') }}</h4>
-    <em>{{ $t('settings.game-interface.beep-description') }}</em>
-    <div class="checkboxes-wrapper">
-      <v-checkbox
-        v-model="beep"
-        dense hide-details
-        :label="$t('settings.game-interface.enable-beep')"
-      />
-    </div>
-
     <h4>{{ $t('settings.game-interface.active-player-indication') }}</h4>
     <em>{{ $t('settings.game-interface.multiple-indicators-are-allowed') }}</em>
     <div class="checkboxes-wrapper">
@@ -126,11 +116,6 @@ export default {
     confirmTower: {
       get () { return this.$store.state.settings['confirm.tower'] },
       set (val) { this.$store.dispatch('settings/update', { 'confirm.tower': val }) }
-    },
-
-    beep: {
-      get () { return this.$store.state.settings.beep },
-      set (val) { this.$store.dispatch('settings/updateShared', { beep: val }) } // = Game > Mute sound
     },
 
     activePlayerIndicatorBgColor: {

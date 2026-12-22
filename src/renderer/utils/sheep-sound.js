@@ -2,6 +2,7 @@
 // their sources and licenses.
 
 import { isQuiet } from '@/utils/quiet'
+import { audioAtVolume } from '@/utils/sound-volume'
 
 // the sheep's bleat: a recording (assets/audio/universfield-sheep-bleat-122256.mp3)
 const BLEAT = require('~/assets/audio/universfield-sheep-bleat-122256.mp3')
@@ -17,7 +18,7 @@ export function playBleat () {
 function play (url) {
   if (isQuiet()) return // a quiet move (utils/quiet)
   try {
-    const p = new Audio(url).play()
+    const p = audioAtVolume(url).play()
     if (p && p.catch) p.catch(() => {})
   } catch (e) {
     // no audio here: silent
@@ -74,14 +75,15 @@ let wingsLoop = null
 let wingsWanted = false
 
 /**
- * Keep the wings flapping (on) or stop them (off). Off never cuts the sound: the playback under
+ * Keep the wings flapping (on; `url`: the sound repeated, Settings > Sounds & animations) or stop
+ * them (off). Off never cuts the sound: the playback under
  * way finishes, and only then the repeating stops.
  */
-export function setWingsLoop (on) {
-  wingsWanted = !!on
+export function setWingsLoop (on, url = WINGS_URL) {
+  wingsWanted = !!on && !!url
   if (!wingsWanted || wingsLoop) return
   try {
-    const audio = new Audio(WINGS_URL)
+    const audio = audioAtVolume(url)
     wingsLoop = audio
     audio.addEventListener('ended', () => {
       if (wingsWanted) {

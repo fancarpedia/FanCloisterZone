@@ -14,7 +14,7 @@
     }"
   >
     <div :class="'name-box '+ color">
-      <div class="points" :title="showFinalPoints ? $t('core-messages.potential-final-score') : null">
+      <div class="points" :data-player-points="index" :title="showFinalPoints ? $t('core-messages.potential-final-score') : null">
         <div><span class="stack"><span class="pts">{{ player.points }}</span><span v-if="showFinalPoints" class="final">{{ player.finalPoints }}</span></span></div>
       </div>
       <div class="player-tokens">
@@ -118,6 +118,7 @@
           'can-pay': canPayRansom(cap.player)
         }"
         :title="ransomTitle(cap.player)"
+        :data-prisoner-anchor="index + '-' + cap.player + '-' + cap.type"
         @click="payRansom(cap.player, cap.id)"
       >
         <Meeple :type="cap.type" />

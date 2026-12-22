@@ -45,6 +45,13 @@ export const state = () => ({
   'confirm.field': true,
   'confirm.tower': true,
   beep: true,
+  // the volume level, 1–3 (utils/sound-volume); muted: beep false
+  soundLevel: 3,
+  // Settings > Sounds & animations (utils/event-fx): per game event { sound, anim }; an event not
+  // listed keeps its default. The sounds the player uploaded: [{ id, name }], their files in
+  // IndexedDB (utils/uploaded-sounds)
+  eventFx: {},
+  uploadedSounds: [],
   activePlayerIndicatorBgColor: true,
   activePlayerIndicatorTriangle: true,
   playerListRotate: 'none', // none | active-on-top | local-on-top

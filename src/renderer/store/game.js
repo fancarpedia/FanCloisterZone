@@ -26,6 +26,9 @@ import { startAiAnswerClock, onlyAiPlayers } from '@/utils/ai-delay'
 import { awardSnapshot, newAwards } from '@/utils/award-holder'
 import { awardFlights, HOLD_MAX_MS } from '@/utils/award-flight'
 import { newMeteoriteImpacts, playMeteoriteImpacts } from '@/utils/meteorite-live'
+import { playBazaarSounds, playHistorySounds } from '@/utils/event-fx'
+import { rollNewDice } from '@/utils/dice-roll'
+import { flyScoresAndPrisoners } from '@/utils/score-flights'
 import { afterFlights, queueAnimation } from '@/utils/animation-queue'
 import { quietly } from '@/utils/quiet'
 import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
@@ -1849,6 +1852,15 @@ export const actions = {
       dispatch('apply', { type: autoCommitType, payload: { gameId: state.id }, force: true })
     } else {
       const gameFinished = state.phase !== response.phase && response.phase === 'GameOverPhase'
+      // the sounds of the events this move added (Settings > Sounds & animations; those timed with
+      // their animation are played there) and the bazaar's choices and bids; a die rolled tumbles
+      // in the middle; points fly to the scores, prisoners home (read before the prisons empty)
+      if (allowAutoCommit) {
+        playHistorySounds(state.history, response.history)
+        playBazaarSounds(state.bazaar, response.bazaar)
+        rollNewDice(state.history, response.history)
+        flyScoresAndPrisoners(state, response, getters.colorCssClass)
+      }
       // An award token received in a move played now (King, Robber Baron, Cleric, Serf, a cloister
       // token) flies into its player's supply (AwardTokenFlight) before the next turn shows: the
       // new state is applied at once, but the turn stays with the player who scored, with no action

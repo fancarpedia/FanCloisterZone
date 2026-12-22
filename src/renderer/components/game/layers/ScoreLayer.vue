@@ -14,6 +14,7 @@
         :key="s.id"
         class="points"
         :class="{[colorCssClass(s.player)]: true, 'in-game': s.inGame}"
+        :data-score-anchor="s.id + '/' + s.player"
         :transform="transformStack(idx, scores.length)"
       >
         <rect

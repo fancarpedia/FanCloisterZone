@@ -9,6 +9,7 @@ import Vue from 'vue'
 import { queueAnimation } from '@/utils/animation-queue'
 import { followPlace, rememberedPlace, screenBox } from '@/utils/dragon-flight'
 import { noMotion } from '@/utils/quiet'
+import { animStyle } from '@/utils/event-fx'
 
 // the board pieces flying there now (TokenLayer placeOnBoard: their data-place-anchor keys, e.g.
 // 'rp-3,4'): hidden on the board till they land, and what they score is shown only then (ScoreLayer)
@@ -80,14 +81,18 @@ export function spriteContent (asset, id, { boxClass = '', svgClass = '' } = {})
 // `turn`: the piece as it lies at its start and at its end, turned there ({ from, to }: functions
 // giving degrees, read when needed — the board may turn meanwhile; upright in the middle), and
 // `line`: its place is a line (a ferry), measured by its length. `onStart`: called as the flight
-// starts (its turn in the queue has come), e.g. to hide the board's own piece only then
-export function flyToken (from, to, content, { pause = true, turn = {}, line = false, onStart = null } = {}) {
+// starts (its turn in the queue has come), e.g. to hide the board's own piece only then.
+// `event`: the game event it shows (utils/event-fx): its animation style — off (no flight), quick
+// (no stop in the middle) or full (as asked)
+export function flyToken (from, to, content, { pause = true, turn = {}, line = false, onStart = null, event = null } = {}) {
   // where it lands: its place looked up then, or where it was now (gone meanwhile: scored, …)
   const place = rememberedPlace(to)
   const look = { turn, line, toEl: to }
+  const style = animStyle(event)
   return queueAnimation(() => {
     if (onStart) onStart()
-    return pause ? fly(from, place, content, look) : flyThrough(from, place, content, look)
+    if (style === 'off') return
+    return pause && style !== 'quick' ? fly(from, place, content, look) : flyThrough(from, place, content, look)
   })
 }
 
@@ -117,12 +122,41 @@ const turnsOf = (turn, source, toEl) => {
 }
 
 /**
+ * Several pieces flying at once (e.g. the prisoners of an exchange): side by side in the middle,
+ * each from its `from()` to its `to()` — one turn in the queue. `flights`: [{ from, to, content }];
+ * `event`: their game event (utils/event-fx: off — none; quick — no stop in the middle).
+ */
+export function flyTogether (flights, { pause = true, event = null } = {}) {
+  const style = animStyle(event)
+  const list = flights.map(f => ({ ...f, place: rememberedPlace(f.to) }))
+  return queueAnimation(() => {
+    if (style === 'off' || !list.length) return
+    const size = typeof window === 'undefined' ? 0 : Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
+    return Promise.all(list.map((f, i) => {
+      const look = { toEl: f.to, dx: (i - (list.length - 1) / 2) * size * 1.15 }
+      return pause && style !== 'quick' ? fly(f.from, f.place, f.content, look) : flyThrough(f.from, f.place, f.content, look)
+    }))
+  })
+}
+
+/** A points chip ("+3") in a player's colour (`colorClass`), to fly as a piece. */
+export function pointsContent (text, colorClass) {
+  const box = document.createElement('div')
+  box.className = 'flying-points'
+  const chip = document.createElement('div')
+  chip.className = `flying-points-chip ${colorClass} color-bg`
+  chip.textContent = text
+  box.appendChild(chip)
+  return box
+}
+
+/**
  * A piece going back off the board: straight from `from` (an element) into `to()` (where it is
  * kept, e.g. the common supply), shrinking on the way. Not queued: it ends what has been shown.
  * Resolves once it has arrived (at once with reduced motion).
  */
-export async function flyBack (from, to, content) {
-  if (reducedMotion() || typeof document === 'undefined') return
+export async function flyBack (from, to, content, { event = null } = {}) {
+  if (animStyle(event) === 'off' || typeof document === 'undefined') return
   // an element, or its screen box read earlier (it may be gone from the board by now)
   const start = from && from.getBoundingClientRect ? screenBox(from) : from
   // turned as it lay there (the board's rotation, its own), upright where it is kept
@@ -162,10 +196,10 @@ export async function flyBack (from, to, content) {
 
 // through the middle of the window without stopping there: one smooth flight from where it was
 // kept, growing and glowing on the way through the middle, onto its place
-async function flyThrough (from, to, content, { turn = {}, line = false, toEl = null } = {}) {
+async function flyThrough (from, to, content, { turn = {}, line = false, toEl = null, dx = 0 } = {}) {
   if (reducedMotion() || typeof document === 'undefined') return
   const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
-  const cx = window.innerWidth / 2
+  const cx = window.innerWidth / 2 + dx
   const cy = window.innerHeight / 2
   const source = from ? from() : null
   const start = source && source.getBoundingClientRect ? screenBox(source) : source
@@ -201,10 +235,11 @@ async function flyThrough (from, to, content, { turn = {}, line = false, toEl = 
   }
 }
 
-async function fly (from, to, content, { turn = {}, line = false, toEl = null } = {}) {
+// `dx`: shown that far right of the window's middle (side by side with others, flyTogether)
+async function fly (from, to, content, { turn = {}, line = false, toEl = null, dx = 0 } = {}) {
   if (reducedMotion() || typeof document === 'undefined') return
   const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
-  const cx = window.innerWidth / 2
+  const cx = window.innerWidth / 2 + dx
   const cy = window.innerHeight / 2
   const box = content
   Object.assign(box.style, {

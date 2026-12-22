@@ -22,7 +22,7 @@ import { mapGetters } from 'vuex'
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import { BASE_SIZE } from '@/constants/ui'
 import { flyCastle } from '@/utils/castle-flight'
-import { playBrassFanfare } from '@/utils/sheep-sound'
+import { playEventSound } from '@/utils/event-fx'
 
 const CASTLE_WIDTH = 846
 const CASTLE_HEIGHT = 684
@@ -74,7 +74,7 @@ export default {
       const key = this.castleKey(castle)
       this.flying.push(key)
       try {
-        if (this.$store.state.settings.beep) playBrassFanfare()
+        if (this.$store.state.settings.beep) playEventSound('castle-created')
         await this.$nextTick()
         const player = castle.player
         await flyCastle(

@@ -12,5 +12,5 @@ const CASTLE_PNG = require('~/assets/figures/castle.png')
  */
 export function flyCastle (from, to) {
   if (typeof document === 'undefined') return Promise.resolve()
-  return flyToken(from, to, imageContent(CASTLE_PNG))
+  return flyToken(from, to, imageContent(CASTLE_PNG), { event: 'castle-created' })
 }

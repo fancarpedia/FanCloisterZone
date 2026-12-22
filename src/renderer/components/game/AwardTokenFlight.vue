@@ -6,12 +6,11 @@
 <script>
 import kebabCase from 'lodash/kebabCase'
 
-import { playVictory } from '@/utils/victory-sound'
-import { playMiniJump } from '@/utils/sheep-sound'
+import { animStyle, eventKey, playEventSound } from '@/utils/event-fx'
 import { addInFlight, awardFlights, commonSupplyElement, flightKey } from '@/utils/award-flight'
 import { queueAnimation } from '@/utils/animation-queue'
 import { PASSED_ON_TOKENS, TRADE_GOODS, awardSources, flightGroups, goodsFromKey, previousHolder } from '@/utils/award-holder'
-import { isQuiet, noMotion } from '@/utils/quiet'
+import { isQuiet } from '@/utils/quiet'
 
 // An award received live flies into the player's supply in their player panel, where it is shown
 // from then on: it grows to the middle of the window with a glow (as a revealed token does,
@@ -181,9 +180,12 @@ export default {
       if (this.destroyed) return
       // the board anchors of the new state are drawn first (TokenLayer)
       await this.$nextTick()
-      const reduced = noMotion()
+      // a Mini Meeple earned, or an award (Settings > Sounds & animations)
+      // (the award's own choice, e.g. the King's, else the event's)
+      const key = pieces.every(p => isMeeple(p.ev)) ? 'meeple-awarded' : eventKey(pieces[0].ev)
+      const reduced = animStyle(key) === 'off'
       if (this.$store.state.settings.beep && !isQuiet()) {
-        const sound = pieces.every(p => isMeeple(p.ev)) ? playMiniJump : playVictory
+        const sound = () => playEventSound(key)
         // as the award reaches the middle: after its detour to the feature that won it
         const delay = !reduced && pieces.some(p => p.via) ? VIA_MS : 0
         if (delay) setTimeout(() => { if (!this.destroyed) sound() }, delay)

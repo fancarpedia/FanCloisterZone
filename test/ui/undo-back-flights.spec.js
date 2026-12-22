@@ -140,7 +140,7 @@ describe('MeepleLayer', () => {
     expect(loaded.flyBackToSupply).not.toHaveBeenCalled()
   })
 
-  it('an undo flies a meeple back through the middle; one scored flies back straight, with the others; a prisoner does not', () => {
+  it('an undo flies a meeple back through the middle; one scored flies back straight, with the others (a prisoner too: to its prison)', () => {
     const m = { id: 'm1', type: 'SmallFollower', player: 0 }
     const prisoner = { id: 'm2', type: 'Abbot', player: 1 }
     const undone = ctx({ undoneAt: Date.now() }, -1)
@@ -153,12 +153,32 @@ describe('MeepleLayer', () => {
     scored.isCaptured = MeepleLayer.methods.isCaptured
     MeepleLayer.watch['$store.state.game.deployedMeeples'].call(scored, [], [m, prisoner])
     expect(scored.meepleBackToSupply).not.toHaveBeenCalled()
-    expect(scored.meeplesReturned).toHaveBeenCalledWith([m])
+    expect(scored.meeplesReturned).toHaveBeenCalledWith([m, prisoner])
     // a game loaded: nothing flies
     const loaded = ctx({}, 7)
     loaded.meeplesReturned = vi.fn()
     MeepleLayer.watch['$store.state.game.deployedMeeples'].call(loaded, [], [m])
     expect(loaded.meeplesReturned).not.toHaveBeenCalled()
+  })
+
+  it('a meeple captured (Tower) flies to its captor\'s prison, not home', async () => {
+    document.body.innerHTML = '<div data-token-anchor="1-Abbot"><svg class="meeple"></svg></div><div data-prisoner-anchor="2-1-Abbot"></div>'
+    const layer = document.createElement('div')
+    layer.innerHTML = '<g data-meeple-anchor="m2"></g>'
+    layer.querySelector('g').getBoundingClientRect = () => ({ left: 10, top: 10, width: 20, height: 20 })
+    const c = {
+      $el: layer,
+      colorCssClass: () => 'color color-1',
+      $store: { state: { game: { players: [{}, {}, { captured: [{ id: 'm2', type: 'Abbot', player: 1, count: 1 }] }] } } }
+    }
+    c.supplyFigure = MeepleLayer.methods.supplyFigure
+    c.captorOf = () => null
+    c.captorOf = MeepleLayer.methods.captorOf
+    c.prisonOf = MeepleLayer.methods.prisonOf
+    expect(c.captorOf({ id: 'm2', type: 'Abbot', player: 1 })).toBe(2)
+    expect(c.prisonOf(2, { type: 'Abbot', player: 1 })).toBe(document.querySelector('[data-prisoner-anchor="2-1-Abbot"]'))
+    expect(c.captorOf({ id: 'm1', type: 'SmallFollower', player: 0 })).toBe(null)
+    document.body.innerHTML = ''
   })
 
   it('meeples returned fly together, straight, once the animations before have ended', async () => {
@@ -168,6 +188,7 @@ describe('MeepleLayer', () => {
     for (const g of layer.querySelectorAll('g')) g.getBoundingClientRect = () => ({ left: 10, top: 10, width: 20, height: 20 })
     const c = { $el: layer, colorCssClass: () => 'color color-0' }
     c.supplyFigure = MeepleLayer.methods.supplyFigure
+    c.captorOf = () => null
     const done = MeepleLayer.methods.meeplesReturned.call(c, [{ id: 'm1', type: 'SmallFollower', player: 0 }, { id: 'm2', type: 'SmallFollower', player: 0 }, { id: 'gone', type: 'Abbot', player: 0 }])
     await expect(done).resolves.toHaveLength(2) // the one not drawn here: not flown
     document.body.innerHTML = ''
@@ -182,6 +203,7 @@ describe('MeepleLayer', () => {
     const ghosts = [{ key: '3:1', leaving: false, meeples: [shepherd] }]
     const c = { $el: layer, colorCssClass: () => 'color color-0', $nextTick: () => Promise.resolve(), $store: { state: { board: { wolfGhosts: ghosts } } } }
     c.supplyFigure = MeepleLayer.methods.supplyFigure
+    c.captorOf = () => null
     c.meeplesReturned = MeepleLayer.methods.meeplesReturned.bind(c)
     // it left the board as the wolf was drawn: kept there, no flight
     expect(await c.meeplesReturned([shepherd])).toBeUndefined()

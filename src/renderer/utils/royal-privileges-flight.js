@@ -1,9 +1,8 @@
 import Vue, { set, del } from 'vue'
 
-import { playWhoosh } from '@/utils/royal-privileges-sound'
+import { animStyle, playEventSound } from '@/utils/event-fx'
 import { commonSupplyElement } from '@/utils/award-flight'
 import { commonSupplyItem } from '@/utils/supply-departures'
-import { noMotion } from '@/utils/quiet'
 
 // Re-dealt Royal Privilege tokens (engine RoyalPrivilegesRedealtEvent, docs/HIGHLIGHTING.md rule
 // 11): in play, each dealt token flies face down from the common supply (utils/award-flight
@@ -68,8 +67,6 @@ export function dealOrder (piles) {
   return out
 }
 
-// no animation: reduced motion, or a quiet move (utils/quiet)
-const reducedMotion = noMotion
 const anchor = selector => document.querySelector(selector)
 const centre = el => {
   const r = el.getBoundingClientRect()
@@ -78,7 +75,7 @@ const centre = el => {
 
 /** Can the re-deal fly now: motion allowed, the common supply and the piles on screen. */
 export function canFlyRedeal () {
-  if (typeof document === 'undefined' || reducedMotion()) return false
+  if (typeof document === 'undefined' || animStyle('royal-privileges-redealt') === 'off') return false
   return !!commonSupplyElement() && PILE_PLACES.every(p => anchor(`[data-award-to="rp-pile-${p}"]`))
 }
 
@@ -134,7 +131,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
 // fly held tokens (already counted in pilesInFlight) one after another; each lands on its pile
 async function flyOrder (order, sound) {
-  if (sound && order.length) playWhoosh()
+  if (sound && order.length) playEventSound('royal-privileges-redealt')
   await Promise.all(order.map(async (place, i) => {
     await sleep(i * DEAL_GAP_MS)
     try {
@@ -166,7 +163,7 @@ const START_POLL_MS = 100
  * lands. Nothing with reduced motion. `waitMs`: the wait for the game page (specs shorten it).
  */
 export async function flyStartDeal (piles, { sound = false, waitMs = START_WAIT_MS } = {}) {
-  if (typeof document === 'undefined' || reducedMotion()) return
+  if (typeof document === 'undefined' || animStyle('royal-privileges-redealt') === 'off') return
   const order = dealOrder(piles)
   if (!order.length) return
   order.forEach(place => addInFlight(place, 1))

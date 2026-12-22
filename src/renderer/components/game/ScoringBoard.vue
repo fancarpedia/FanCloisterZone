@@ -130,6 +130,7 @@
           v-for="m in meepleItems"
           :key="'t' + m.player"
           class="hit"
+          :data-score-pawn="m.player"
           :x="m.x"
           :y="m.y"
           :width="m.size"

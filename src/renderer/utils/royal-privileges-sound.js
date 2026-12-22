@@ -3,6 +3,7 @@
 // audio is missing or refused.
 
 import { isQuiet } from '@/utils/quiet'
+import { volumeOutput } from '@/utils/sound-volume'
 
 let ctx = null
 
@@ -44,7 +45,7 @@ export function playWhoosh () {
 
     noise.connect(filter)
     filter.connect(gain)
-    gain.connect(ctx.destination)
+    gain.connect(volumeOutput(ctx))
     noise.start(start)
     noise.stop(end)
   } catch (e) {

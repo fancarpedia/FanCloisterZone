@@ -6,9 +6,8 @@
 // away. The next turn is held till it is over, as for the award flights.
 
 import { bus } from '@/utils/event-bus'
-import { playExplosion } from '@/utils/explosion-sound'
+import { animStyle, playEventSound } from '@/utils/event-fx'
 import { isMeteoriteImpact, meteoriteImpactPicture } from '@/utils/meteorite-history'
-import { noMotion } from '@/utils/quiet'
 
 const PAN_MS = 650
 export const METEOR_MS = 600
@@ -16,9 +15,6 @@ const BLAST_TO_CLEAR_MS = 300
 const BLAST_MS = 1100
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
-
-// no animation: reduced motion, or a quiet move (utils/quiet)
-const reducedMotion = noMotion
 
 // every impact of a history, with its turn's events: [{ impact, siblings }]
 const impactsOf = history => {
@@ -108,8 +104,8 @@ export async function flyMeteorite (to) {
 export async function playMeteoriteImpacts (impacts, board, { sound }) {
   for (const item of impacts) {
     const crater = craterOf(item)
-    if (reducedMotion()) {
-      if (sound) playExplosion()
+    if (animStyle('meteorite-impact') === 'off') {
+      if (sound) playEventSound('meteorite-impact')
       continue
     }
     const { emphasis, meeples, ghosts } = meteoriteImpactPicture(item.impact, item.siblings, board)
@@ -123,7 +119,7 @@ export async function playMeteoriteImpacts (impacts, board, { sound }) {
     board.show('MeteoriteBlastLayer', { position: crater, positions: item.impact.positions, blastKey: 0 })
     await sleep(PAN_MS)
     await flyMeteorite(typeof document === 'undefined' ? null : document.querySelector('[data-meteorite-crater]'))
-    if (sound) playExplosion()
+    if (sound) playEventSound('meteorite-impact')
     board.show('MeteoriteBlastLayer', { position: crater, positions: item.impact.positions, blastKey: Date.now() })
     await sleep(BLAST_TO_CLEAR_MS)
     board.hide('EventMeeplesLayer')

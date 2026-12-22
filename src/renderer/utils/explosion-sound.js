@@ -2,6 +2,7 @@
 // synthesized with WebAudio (no recording needed). Silent where audio is missing or refused.
 
 import { isQuiet } from '@/utils/quiet'
+import { volumeOutput } from '@/utils/sound-volume'
 
 let ctx = null
 
@@ -14,6 +15,7 @@ export function playExplosion () {
     ctx = ctx || new AudioCtx()
     if (ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(() => {})
     const start = ctx.currentTime + 0.02
+    const out = volumeOutput(ctx)
     const LEN = 1.6
 
     // the blast: white noise, its rumble darkening as it fades
@@ -30,7 +32,7 @@ export function playExplosion () {
     noiseGain.gain.setValueAtTime(0, start)
     noiseGain.gain.linearRampToValueAtTime(0.5, start + 0.015)
     noiseGain.gain.exponentialRampToValueAtTime(0.001, start + LEN)
-    noise.connect(filter).connect(noiseGain).connect(ctx.destination)
+    noise.connect(filter).connect(noiseGain).connect(out)
     noise.start(start)
     noise.stop(start + LEN)
 
@@ -43,7 +45,7 @@ export function playExplosion () {
     oscGain.gain.setValueAtTime(0, start)
     oscGain.gain.linearRampToValueAtTime(0.6, start + 0.01)
     oscGain.gain.exponentialRampToValueAtTime(0.001, start + 0.8)
-    osc.connect(oscGain).connect(ctx.destination)
+    osc.connect(oscGain).connect(out)
     osc.start(start)
     osc.stop(start + 0.85)
   } catch (e) {

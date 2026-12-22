@@ -5,6 +5,7 @@
 
 import { queueAnimation } from '@/utils/animation-queue'
 import { noMotion } from '@/utils/quiet'
+import { animStyle } from '@/utils/event-fx'
 
 const NEUTRAL_SVG = require('~/assets/neutral.svg')
 const NEUTRAL_SVG_URL = NEUTRAL_SVG?.default ? NEUTRAL_SVG.default : NEUTRAL_SVG
@@ -84,7 +85,11 @@ export function followPlace (animation, to, framesFor, onMove) {
  */
 export function flyDragon (from, to, options = {}) {
   const place = rememberedPlace(to)
-  return queueAnimation(() => fly(from, place, options))
+  // `event`: the game event it shows (utils/event-fx): off — no flight; quick — no stop in the middle
+  const style = animStyle(options.event)
+  if (style === 'off') return queueAnimation(() => {})
+  const look = style === 'quick' ? { ...options, pause: false } : options
+  return queueAnimation(() => fly(from, place, look))
 }
 
 async function fly (from, to, { figure = 'dragon', middle = true, pause = true } = {}) {

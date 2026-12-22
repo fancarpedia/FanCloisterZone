@@ -206,6 +206,7 @@ import HeaderMessage from '@/components/game-setup/HeaderMessage'
 import OpenGameChat from '@/components/game-setup/OpenGameChat'
 import PlayerSlot from '@/components/game-setup/PlayerSlot'
 import { aiAllowedIn } from '@/utils/ai-support'
+import { soundVolume } from '@/utils/sound-volume'
 
 const LOCAL_PLAYERS_LIMIT = 4
 // how long the owner's last change stays highlighted (the highlight fades out over it)
@@ -588,6 +589,7 @@ export default {
       if (!this.$store.state.settings.beep || !this.$refs.beep) return
       try {
         this.$refs.beep.currentTime = 0
+        this.$refs.beep.volume = soundVolume()
         const p = this.$refs.beep.play()
         if (p && p.catch) p.catch(() => {})
       } catch (e) { /* ignore playback errors */ }

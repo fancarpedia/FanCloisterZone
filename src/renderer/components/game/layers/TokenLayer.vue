@@ -194,7 +194,7 @@ import LayerMixin from '@/components/game/layers/LayerMixin'
 import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 import Dice from '@/components/game/tokens/Dice'
 import AnimalToken from '@/components/game/tokens/AnimalToken'
-import { playBleat, playHowl, playTadaa } from '@/utils/sheep-sound'
+import { animStyle, playEventSound, variantKey } from '@/utils/event-fx'
 import { revealAxis } from '@/utils/royal-privileges'
 import { commonSupplyElement } from '@/utils/award-flight'
 import { royalPrivilegeSupply } from '@/utils/royal-privileges-flight'
@@ -205,7 +205,6 @@ import { screenBox } from '@/utils/dragon-flight'
 import { bigTopReveal } from '@/utils/big-top-flight'
 import { queueAnimation } from '@/utils/animation-queue'
 import { FLYING_TOKENS, awardSources, goodsFromKey } from '@/utils/award-holder'
-import { noMotion } from '@/utils/quiet'
 
 const TOKENS_SVG = require('~/assets/tokens.svg')
 const GOLD_PNG = require('~/assets/figures/gold.png')
@@ -258,6 +257,15 @@ const PLACED_HIGHLIGHT_MS = 2000
 // the wolf drawn: how long the shepherds it took take to leave once it has landed (the
 // taken-by-wolf animation in MeepleLayer)
 const WOLF_TAKEN_MS = 800
+
+// the token a piece on the board is (by its data-place-anchor key), for its event's choice of
+// animation (utils/event-fx)
+const ANCHOR_TOKENS = [['ferry-', 'FERRY'], ['gold-', 'GOLD'], ['note-', 'BARDS_NOTE'], ['lb-shed-', 'LB_SHED'],
+  ['lb-house-', 'LB_HOUSE'], ['lb-tower-', 'LB_TOWER'], ['cheese-', 'CURD_CHEESE'], ['rp-', 'ROYAL_PRIVILEGE']]
+function tokenOfAnchor (key) {
+  const hit = ANCHOR_TOKENS.find(([prefix]) => String(key).startsWith(prefix))
+  return hit ? hit[1] : null
+}
 
 // Hills & Sheep: the token drawn from the bag
 const SHEEP_SRC = {
@@ -638,7 +646,7 @@ export default {
       const anchor = this.$el && this.$el.querySelector(`[data-reveal="${shown.key}"]`)
       const content = face ? revealedFaceContent(face) : null
       this.revealing = this.revealing.filter(x => x !== shown)
-      if (content && anchor) flyBack(anchor, royalPrivilegeSupply, content)
+      if (content && anchor) flyBack(anchor, royalPrivilegeSupply, content, { event: variantKey('token-removed', 'ROYAL_PRIVILEGE') })
     },
 
     // A Gambler's Luck shield just rolled: the shield comes out of the common supply
@@ -729,7 +737,7 @@ export default {
       const deg = screenAngle(el)
       const pause = !movedByMe(this.$store)
       await this.$nextTick()
-      await flyToken(() => from, to, content(), { pause, ...look, turn: { from: () => deg, ...(look.turn || {}) } })
+      await flyToken(() => from, to, content(), { pause, event: variantKey('token-placed', tokenOfAnchor(key)), ...look, turn: { from: () => deg, ...(look.turn || {}) } })
     },
 
     // a piece put on the board (key: its data-place-anchor) flies there from `from()`, shown in
@@ -740,7 +748,7 @@ export default {
       placingOnBoard.keys.push(key)
       try {
         await this.$nextTick()
-        await flyToken(from, () => this.$el && this.$el.querySelector(`[data-place-anchor="${key}"]`), content(), options)
+        await flyToken(from, () => this.$el && this.$el.querySelector(`[data-place-anchor="${key}"]`), content(), { event: variantKey('token-placed', tokenOfAnchor(key)), ...options })
       } finally {
         placingOnBoard.keys = placingOnBoard.keys.filter(k => k !== key)
       }
@@ -812,8 +820,7 @@ export default {
       const sound = () => {
         if (sounded) return
         sounded = true
-        if (draw.token === 'WOLF') playHowl()
-        else playBleat()
+        playEventSound(draw.token === 'WOLF' ? 'token-placed.wolf' : 'token-placed.sheep')
       }
       const shepherd = () => this.shepherdElement(draw)
       await this.flyReveal({
@@ -823,7 +830,8 @@ export default {
         face: { src: SHEEP_SRC[draw.token] },
         onShown: sound,
         startEl: shepherd,
-        endEl: shepherd
+        endEl: shepherd,
+        event: draw.token === 'WOLF' ? 'token-placed.wolf' : 'token-placed.sheep'
       })
       sound()
     },
@@ -834,8 +842,8 @@ export default {
     // away in the middle.
     async revealBigTop (reveal) {
       await this.$nextTick()
-      const sound = () => { if (this.$store.state.settings.beep) playTadaa() }
-      if (noMotion()) {
+      const sound = () => { if (this.$store.state.settings.beep) playEventSound('token-placed.big-top') }
+      if (animStyle('token-placed.big-top') === 'off') {
         sound()
         return
       }
@@ -915,9 +923,10 @@ export default {
      * Resolves true once landed, false when skipped (motion reduced, the anchor not on screen, the
      * board gone).
      */
-    async flyReveal ({ anchor, axis = 'horizontal', deg, back, face, onShown = null, beforeDive = null, startEl = null, endEl = null }) {
+    // `event`: the game event it shows (utils/event-fx): its animation off — skipped
+    async flyReveal ({ anchor, axis = 'horizontal', deg, back, face, onShown = null, beforeDive = null, startEl = null, endEl = null, event = null }) {
       await this.$nextTick()
-      if (noMotion()) return false
+      if (animStyle(event) === 'off') return false
       const boxOf = (el, turned) => {
         if (!el) return null
         const rect = el.getBoundingClientRect()

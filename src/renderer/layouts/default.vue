@@ -1086,6 +1086,22 @@ export default {
 @import '~/assets/styles/player-colors.scss'
 @import '~/assets/styles/rotation.sass'
 
+// a points chip flying to its player's score (utils/token-flight pointsContent)
+.flying-points
+  display: flex
+  align-items: center
+  justify-content: center
+
+.flying-points-chip
+  font-weight: bold
+  font-size: 32px
+  line-height: 1
+  padding: 8px 18px
+  border-radius: 999px
+  color: white
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6)
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35)
+
 .scenario-path
   display: block
   margin-top: 8px

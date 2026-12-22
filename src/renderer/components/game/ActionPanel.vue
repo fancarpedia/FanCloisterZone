@@ -127,11 +127,6 @@
            cut off at the svg's edges -->
       <polygon points="1.5,1.5 40.5,1.5 40.5,40.5" />
     </svg>
-
-    <audio
-      ref="beep"
-      :src="BEEP_URL"
-    />
   </div>
 </template>
 
@@ -174,7 +169,7 @@ import TilePlacementConfirmPhaseAction from '@/components/game/actions/TilePlace
 import TowerCapturePhaseAction from '@/components/game/actions/TowerCapturePhaseAction.vue'
 import { isWeb } from '@/utils/version'
 import { bus } from '@/utils/event-bus'
-import { isQuiet } from '@/utils/quiet'
+import { playEventSound } from '@/utils/event-fx'
 
 // how long the player on this computer may let their move wait before its choices pulse on the
 // board (board/idle), and what counts as doing something
@@ -236,14 +231,12 @@ export default {
   },
 
   data () {
-    const src = require('~/assets/audio/beep.mp3')
     return {
       selected: 0,
       // the action items took a line of their own above the buttons (ActionPhaseAction)
       twoLines: false,
       // the web build's burger button sits over the bar's right end on small screens
-      isWeb: isWeb(),
-      BEEP_URL: src?.default ? src.default : src // hack, Nuxt doesn't convert asset to string directly (at least in dev mode)
+      isWeb: isWeb()
     }
   },
 
@@ -272,7 +265,6 @@ export default {
       returnedTokenPanel: state => state.board.returnedTokenPanel,
       placementPanel: state => state.board.placementPanel,
       stepBackPicker: state => state.game.stepBackPicker,
-      beep: state => state.settings.beep,
       activePlayerIndicatorTriangle: state => state.settings.activePlayerIndicatorTriangle
     }),
 
@@ -492,9 +484,8 @@ export default {
 
     async onPlayerActivated () {
       this.$store.commit('board/pointsExpression', null)
-      if (this.beep && !isQuiet()) {
-        this.$refs.beep.play()
-      }
+      // your turn: its sound (Settings > Sounds & animations; off with Mute sound)
+      if (this.$store.state.settings.beep) playEventSound('your-turn')
       const visible = await ipcRenderer.invoke('win.isVisible')
       if (!visible) {
         this.setupProgress()

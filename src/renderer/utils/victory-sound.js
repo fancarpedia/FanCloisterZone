@@ -2,6 +2,7 @@
 // WebAudio (no recording needed). Silent where audio is missing or refused.
 
 import { isQuiet } from '@/utils/quiet'
+import { volumeOutput } from '@/utils/sound-volume'
 
 let ctx = null
 
@@ -22,6 +23,7 @@ export function playVictory () {
     ctx = ctx || new AudioCtx()
     if (ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(() => {})
     const start = ctx.currentTime + 0.02
+    const out = volumeOutput(ctx)
     for (const { freq, at, len } of NOTES) {
       const osc = ctx.createOscillator()
       const gain = ctx.createGain()
@@ -31,7 +33,7 @@ export function playVictory () {
       gain.gain.setValueAtTime(0, start + at)
       gain.gain.linearRampToValueAtTime(0.18, start + at + 0.02)
       gain.gain.exponentialRampToValueAtTime(0.001, start + at + len)
-      osc.connect(gain).connect(ctx.destination)
+      osc.connect(gain).connect(out)
       osc.start(start + at)
       osc.stop(start + at + len + 0.05)
     }
