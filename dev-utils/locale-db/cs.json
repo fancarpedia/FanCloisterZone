@@ -249,6 +249,36 @@
     "value": "Odebrat z pořadí tažení",
     "source": "ai-claude"
   },
+  "dev.replay": {
+    "en": "Replay",
+    "value": "Přehrávání",
+    "source": "ai-claude"
+  },
+  "dev.replay-back-turn": {
+    "en": "Back a turn",
+    "value": "O tah zpět",
+    "source": "ai-claude"
+  },
+  "dev.replay-pause": {
+    "en": "Pause",
+    "value": "Pozastavit",
+    "source": "ai-claude"
+  },
+  "dev.replay-play": {
+    "en": "Play",
+    "value": "Přehrát",
+    "source": "ai-claude"
+  },
+  "dev.replay-saved-game": {
+    "en": "Replay Saved Game…",
+    "value": "Přehrát uloženou hru…",
+    "source": "ai-claude"
+  },
+  "dev.replay-step": {
+    "en": "Next move",
+    "value": "Další tah",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Krok zpět v uložené hře",
@@ -1368,6 +1398,201 @@
     "en": "Standard Meeple",
     "value": "Normální družiník",
     "source": "manual"
+  },
+  "game.element.white-tower": {
+    "en": "White Tower",
+    "value": "Bílá věž",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-bid": {
+    "en": "Bazaar: bid",
+    "value": "Bazar: příhoz",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-tile-selected": {
+    "en": "Bazaar: tile chosen for auction",
+    "value": "Bazar: kartička vybrána do dražby",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-tile-won": {
+    "en": "Bazaar: tile won",
+    "value": "Bazar: kartička vydražena",
+    "source": "ai-claude"
+  },
+  "game.event-type.castle-created": {
+    "en": "Castle established",
+    "value": "Založení hradu",
+    "source": "ai-claude"
+  },
+  "game.event-type.chat-message": {
+    "en": "Chat message",
+    "value": "Zpráva v chatu",
+    "source": "ai-claude"
+  },
+  "game.event-type.coop-lost": {
+    "en": "Cooperative game lost",
+    "value": "Prohraná kooperativní hra",
+    "source": "ai-claude"
+  },
+  "game.event-type.dicesix-roll": {
+    "en": "Die rolled",
+    "value": "Hod kostkou",
+    "source": "ai-claude"
+  },
+  "game.event-type.double-turn": {
+    "en": "Builder's double turn",
+    "value": "Druhý tah díky staviteli",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-blocked": {
+    "en": "Dragon blocked",
+    "value": "Drak zablokován",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-moved": {
+    "en": "Dragon step",
+    "value": "Krok draka",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-moved-volcano": {
+    "en": "Dragon flies to a volcano",
+    "value": "Drak letí na sopku",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-waiting": {
+    "en": "Waiting for the dragon's moves",
+    "value": "Čekání na tahy draka",
+    "source": "ai-claude"
+  },
+  "game.event-type.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Hod létajícího stroje",
+    "source": "ai-claude"
+  },
+  "game.event-type.flierdice-roll": {
+    "en": "Flier die roll",
+    "value": "Hod kostkou létajícího stroje",
+    "source": "ai-claude"
+  },
+  "game.event-type.global-chat-message": {
+    "en": "Global chat message",
+    "value": "Zpráva v globálním chatu",
+    "source": "ai-claude"
+  },
+  "game.event-type.la-porxada-option": {
+    "en": "La Porxada choice",
+    "value": "Volba La Porxada",
+    "source": "ai-claude"
+  },
+  "game.event-type.la-porxada-refused": {
+    "en": "La Porxada refused",
+    "value": "La Porxada odmítnuta",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-awarded": {
+    "en": "Mini Meeple earned",
+    "value": "Získaný mini družiník",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-captured": {
+    "en": "Meeple captured",
+    "value": "Zajatý družiník",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-deployed": {
+    "en": "Meeple placed",
+    "value": "Umístěný družiník",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-returned": {
+    "en": "Meeple returned",
+    "value": "Vrácený družiník",
+    "source": "ai-claude"
+  },
+  "game.event-type.meteorite-impact": {
+    "en": "Meteorite impact",
+    "value": "Dopad meteoritu",
+    "source": "ai-claude"
+  },
+  "game.event-type.neutral-moved": {
+    "en": "Neutral figure moved",
+    "value": "Přesun neutrální figurky",
+    "source": "ai-claude"
+  },
+  "game.event-type.neutral-returned": {
+    "en": "Neutral figure returned",
+    "value": "Návrat neutrální figurky",
+    "source": "ai-claude"
+  },
+  "game.event-type.points": {
+    "en": "Points scored",
+    "value": "Získané body",
+    "source": "ai-claude"
+  },
+  "game.event-type.prisoners-exchange": {
+    "en": "Prisoners exchanged",
+    "value": "Výměna zajatců",
+    "source": "ai-claude"
+  },
+  "game.event-type.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Zaplacené výkupné",
+    "source": "ai-claude"
+  },
+  "game.event-type.royal-privileges-redealt": {
+    "en": "Royal Privileges dealt",
+    "value": "Rozdání Královských výsad",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-auctioned": {
+    "en": "Tile auctioned",
+    "value": "Vydražená kartička",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-discarded": {
+    "en": "Tile discarded",
+    "value": "Vyřazená kartička",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-placed": {
+    "en": "Tile placed",
+    "value": "Položená kartička",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed": {
+    "en": "Token placed",
+    "value": "Umístěný žeton",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-big-top": {
+    "en": "Animal revealed under the Big Top",
+    "value": "Zvíře odhalené pod šapitó",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-sheep": {
+    "en": "Sheep drawn",
+    "value": "Vytažená ovce",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-wolf": {
+    "en": "Wolf drawn",
+    "value": "Vytažený vlk",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-received": {
+    "en": "Award received (King, Robber Baron, …)",
+    "value": "Získané ocenění (Král, Loupeživý rytíř, …)",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-removed": {
+    "en": "Token removed",
+    "value": "Odstraněný žeton",
+    "source": "ai-claude"
+  },
+  "game.event-type.your-turn": {
+    "en": "Your turn",
+    "value": "Jste na tahu",
+    "source": "ai-claude"
   },
   "game.event.double-turn-builder": {
     "en": "2nd turn: extended a feature with the builder",
@@ -2494,6 +2719,216 @@
     "value": "Zobrazit bodovací stupnici ve spodní části hry",
     "source": "ai-claude"
   },
+  "settings.sounds.anim-full": {
+    "en": "Full",
+    "value": "Plná",
+    "source": "ai-claude"
+  },
+  "settings.sounds.anim-off": {
+    "en": "Off",
+    "value": "Vypnuto",
+    "source": "ai-claude"
+  },
+  "settings.sounds.anim-quick": {
+    "en": "Quick",
+    "value": "Rychlá",
+    "source": "ai-claude"
+  },
+  "settings.sounds.animation": {
+    "en": "Animation",
+    "value": "Animace",
+    "source": "ai-claude"
+  },
+  "settings.sounds.event": {
+    "en": "Event",
+    "value": "Událost",
+    "source": "ai-claude"
+  },
+  "settings.sounds.events": {
+    "en": "Events",
+    "value": "Události",
+    "source": "ai-claude"
+  },
+  "settings.sounds.events-description": {
+    "en": "Choose the sound and the animation of each game event. Quick: no stop in the middle of the screen. Full: as the game shows it, held a moment for other players' moves.",
+    "value": "Zvolte zvuk a animaci každé herní události. Rychlá: bez zastavení uprostřed obrazovky. Plná: tak, jak ji hra zobrazuje, s krátkým pozdržením u tahů ostatních hráčů.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.export-title": {
+    "en": "Export sounds & animations",
+    "value": "Export zvuků a animací",
+    "source": "ai-claude"
+  },
+  "settings.sounds.import-title": {
+    "en": "Import sounds & animations",
+    "value": "Import zvuků a animací",
+    "source": "ai-claude"
+  },
+  "settings.sounds.level-mute": {
+    "en": "Mute",
+    "value": "Ztlumit",
+    "source": "ai-claude"
+  },
+  "settings.sounds.level-n": {
+    "en": "Volume {n}",
+    "value": "Hlasitost {n}",
+    "source": "ai-claude"
+  },
+  "settings.sounds.no-uploads": {
+    "en": "No sounds uploaded yet.",
+    "value": "Zatím nebyly nahrány žádné zvuky.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.none": {
+    "en": "None",
+    "value": "Žádný",
+    "source": "ai-claude"
+  },
+  "settings.sounds.not-audio": {
+    "en": "This file is not a sound.",
+    "value": "Tento soubor není zvuk.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.play": {
+    "en": "Play",
+    "value": "Přehrát",
+    "source": "ai-claude"
+  },
+  "settings.sounds.remove": {
+    "en": "Remove",
+    "value": "Odstranit",
+    "source": "ai-claude"
+  },
+  "settings.sounds.reset": {
+    "en": "Reset to defaults",
+    "value": "Obnovit výchozí",
+    "source": "ai-claude"
+  },
+  "settings.sounds.same-as-event": {
+    "en": "Same as the event",
+    "value": "Stejně jako událost",
+    "source": "ai-claude"
+  },
+  "settings.sounds.share": {
+    "en": "Share with another player",
+    "value": "Sdílet s jiným hráčem",
+    "source": "ai-claude"
+  },
+  "settings.sounds.share-description": {
+    "en": "Export the sounds and animations chosen above, with your uploaded sounds, to a file. Another player imports it to try them; their own other settings stay.",
+    "value": "Exportujte výše zvolené zvuky a animace spolu s nahranými zvuky do souboru. Jiný hráč si jej importuje, aby je vyzkoušel; jeho ostatní nastavení zůstanou.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.show-kinds": {
+    "en": "Each kind of piece",
+    "value": "Každý druh figurky",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound": {
+    "en": "Sound",
+    "value": "Zvuk",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-beep": {
+    "en": "Beep",
+    "value": "Pípnutí",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-bleat": {
+    "en": "Sheep bleat",
+    "value": "Bečení ovce",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-click": {
+    "en": "Click",
+    "value": "Kliknutí",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-explosion": {
+    "en": "Explosion",
+    "value": "Výbuch",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-fanfare": {
+    "en": "Brass fanfare",
+    "value": "Žesťová fanfára",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-howl": {
+    "en": "Wolf howl",
+    "value": "Vytí vlka",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-mini-jump": {
+    "en": "Jump",
+    "value": "Skok",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-roar": {
+    "en": "Dragon roar",
+    "value": "Řev draka",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-tadaa": {
+    "en": "Tadaa",
+    "value": "Tadá",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-victory": {
+    "en": "Victory fanfare",
+    "value": "Vítězná fanfára",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-whoosh": {
+    "en": "Whoosh",
+    "value": "Svist",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-wings": {
+    "en": "Dragon wings",
+    "value": "Dračí křídla",
+    "source": "ai-claude"
+  },
+  "settings.sounds.title": {
+    "en": "Sounds & animations",
+    "value": "Zvuky a animace",
+    "source": "ai-claude"
+  },
+  "settings.sounds.too-large": {
+    "en": "This file is too large (2 MB at most).",
+    "value": "Tento soubor je příliš velký (nejvýše 2 MB).",
+    "source": "ai-claude"
+  },
+  "settings.sounds.upload": {
+    "en": "Upload sound",
+    "value": "Nahrát zvuk",
+    "source": "ai-claude"
+  },
+  "settings.sounds.upload-failed": {
+    "en": "The sound could not be saved.",
+    "value": "Zvuk se nepodařilo uložit.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.uploaded": {
+    "en": "Your sounds",
+    "value": "Vaše zvuky",
+    "source": "ai-claude"
+  },
+  "settings.sounds.uploaded-description": {
+    "en": "Sounds you upload are kept on this computer and only you hear them.",
+    "value": "Zvuky, které nahrajete, zůstávají v tomto počítači a slyšíte je pouze vy.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.volume": {
+    "en": "Volume",
+    "value": "Hlasitost",
+    "source": "ai-claude"
+  },
+  "settings.sounds.volume-description": {
+    "en": "Every sound of the app plays at this volume. Mute silences them all (also Game > Mute Sound).",
+    "value": "Všechny zvuky aplikace se přehrávají s touto hlasitostí. Ztlumení je všechny vypne (také Hra > Ztlumit zvuk).",
+    "source": "ai-claude"
+  },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",
     "value": "Seskupit okna (aktivní hru vynést do popředí, když jste na tahu)",
@@ -2513,5 +2948,55 @@
     "en": "Windows taskbar",
     "value": "Hlavní panel Windows",
     "source": "manual"
+  },
+  "settings.transfer.export": {
+    "en": "Export",
+    "value": "Exportovat",
+    "source": "ai-claude"
+  },
+  "settings.transfer.export-title": {
+    "en": "Export settings",
+    "value": "Export nastavení",
+    "source": "ai-claude"
+  },
+  "settings.transfer.exported": {
+    "en": "Settings exported.",
+    "value": "Nastavení exportováno.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.exported-sounds-plural": {
+    "en": "Settings exported, with {count} sounds. | Settings exported, with 1 sound. | Settings exported, with {count} sounds.",
+    "value": "Nastavení exportováno, s 0 zvuky. | Nastavení exportováno, s 1 zvukem. | Nastavení exportováno, s {count} zvuky. | Nastavení exportováno, s {count} zvuky.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.failed": {
+    "en": "The settings could not be saved or read.",
+    "value": "Nastavení se nepodařilo uložit nebo načíst.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.import": {
+    "en": "Import",
+    "value": "Importovat",
+    "source": "ai-claude"
+  },
+  "settings.transfer.import-title": {
+    "en": "Import settings",
+    "value": "Import nastavení",
+    "source": "ai-claude"
+  },
+  "settings.transfer.imported": {
+    "en": "Settings imported.",
+    "value": "Nastavení importováno.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.imported-skipped-plural": {
+    "en": "Settings imported; {count} files were not usable sounds and were skipped. | Settings imported; 1 file was not a usable sound and was skipped. | Settings imported; {count} files were not usable sounds and were skipped.",
+    "value": "Nastavení importováno; žádný soubor nebyl přeskočen. | Nastavení importováno; 1 soubor nebyl použitelný zvuk a byl přeskočen. | Nastavení importováno; {count} soubory nebyly použitelné zvuky a byly přeskočeny. | Nastavení importováno; {count} souborů nebylo použitelnými zvuky a bylo přeskočeno.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.not-settings": {
+    "en": "This is not a settings file of this app.",
+    "value": "Toto není soubor nastavení této aplikace.",
+    "source": "ai-claude"
   }
 }

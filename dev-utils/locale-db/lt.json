@@ -299,6 +299,36 @@
     "value": "Pašalinti iš traukimo eilės",
     "source": "ai-claude"
   },
+  "dev.replay": {
+    "en": "Replay",
+    "value": "Peržiūra",
+    "source": "ai-claude"
+  },
+  "dev.replay-back-turn": {
+    "en": "Back a turn",
+    "value": "Ėjimu atgal",
+    "source": "ai-claude"
+  },
+  "dev.replay-pause": {
+    "en": "Pause",
+    "value": "Pristabdyti",
+    "source": "ai-claude"
+  },
+  "dev.replay-play": {
+    "en": "Play",
+    "value": "Leisti",
+    "source": "ai-claude"
+  },
+  "dev.replay-saved-game": {
+    "en": "Replay Saved Game…",
+    "value": "Peržiūrėti išsaugotą žaidimą…",
+    "source": "ai-claude"
+  },
+  "dev.replay-step": {
+    "en": "Next move",
+    "value": "Kitas ėjimas",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Žingsnis atgal išsaugotame žaidime",
@@ -1554,6 +1584,201 @@
     "value": "Standartinis Miplas",
     "source": "manual"
   },
+  "game.element.white-tower": {
+    "en": "White Tower",
+    "value": "Baltasis bokštas",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-bid": {
+    "en": "Bazaar: bid",
+    "value": "Turgus: statymas",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-tile-selected": {
+    "en": "Bazaar: tile chosen for auction",
+    "value": "Turgus: aukcionui pasirinkta kortelė",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-tile-won": {
+    "en": "Bazaar: tile won",
+    "value": "Turgus: laimėta kortelė",
+    "source": "ai-claude"
+  },
+  "game.event-type.castle-created": {
+    "en": "Castle established",
+    "value": "Įkurta pilis",
+    "source": "ai-claude"
+  },
+  "game.event-type.chat-message": {
+    "en": "Chat message",
+    "value": "Pokalbio žinutė",
+    "source": "ai-claude"
+  },
+  "game.event-type.coop-lost": {
+    "en": "Cooperative game lost",
+    "value": "Bendras žaidimas pralaimėtas",
+    "source": "ai-claude"
+  },
+  "game.event-type.dicesix-roll": {
+    "en": "Die rolled",
+    "value": "Mestas kauliukas",
+    "source": "ai-claude"
+  },
+  "game.event-type.double-turn": {
+    "en": "Builder's double turn",
+    "value": "Statybininko dvigubas ėjimas",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-blocked": {
+    "en": "Dragon blocked",
+    "value": "Drakonas užblokuotas",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-moved": {
+    "en": "Dragon step",
+    "value": "Drakono žingsnis",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-moved-volcano": {
+    "en": "Dragon flies to a volcano",
+    "value": "Drakonas skrenda prie ugnikalnio",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-waiting": {
+    "en": "Waiting for the dragon's moves",
+    "value": "Laukiama drakono ėjimų",
+    "source": "ai-claude"
+  },
+  "game.event-type.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Skraidančios mašinos metimas",
+    "source": "ai-claude"
+  },
+  "game.event-type.flierdice-roll": {
+    "en": "Flier die roll",
+    "value": "Skraidančios mašinos kauliuko metimas",
+    "source": "ai-claude"
+  },
+  "game.event-type.global-chat-message": {
+    "en": "Global chat message",
+    "value": "Bendrojo pokalbio žinutė",
+    "source": "ai-claude"
+  },
+  "game.event-type.la-porxada-option": {
+    "en": "La Porxada choice",
+    "value": "La Porxada pasirinkimas",
+    "source": "ai-claude"
+  },
+  "game.event-type.la-porxada-refused": {
+    "en": "La Porxada refused",
+    "value": "La Porxada atsisakyta",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-awarded": {
+    "en": "Mini Meeple earned",
+    "value": "Gautas Mini Miplas",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-captured": {
+    "en": "Meeple captured",
+    "value": "Miplas paimtas į nelaisvę",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-deployed": {
+    "en": "Meeple placed",
+    "value": "Padėtas Miplas",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-returned": {
+    "en": "Meeple returned",
+    "value": "Miplas grąžintas",
+    "source": "ai-claude"
+  },
+  "game.event-type.meteorite-impact": {
+    "en": "Meteorite impact",
+    "value": "Meteorito smūgis",
+    "source": "ai-claude"
+  },
+  "game.event-type.neutral-moved": {
+    "en": "Neutral figure moved",
+    "value": "Neutrali figūrėlė perkelta",
+    "source": "ai-claude"
+  },
+  "game.event-type.neutral-returned": {
+    "en": "Neutral figure returned",
+    "value": "Neutrali figūrėlė grąžinta",
+    "source": "ai-claude"
+  },
+  "game.event-type.points": {
+    "en": "Points scored",
+    "value": "Gauti taškai",
+    "source": "ai-claude"
+  },
+  "game.event-type.prisoners-exchange": {
+    "en": "Prisoners exchanged",
+    "value": "Apsikeista kaliniais",
+    "source": "ai-claude"
+  },
+  "game.event-type.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Išpirka sumokėta",
+    "source": "ai-claude"
+  },
+  "game.event-type.royal-privileges-redealt": {
+    "en": "Royal Privileges dealt",
+    "value": "Karališkosios privilegijos išdalytos",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-auctioned": {
+    "en": "Tile auctioned",
+    "value": "Kortelė parduota aukcione",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-discarded": {
+    "en": "Tile discarded",
+    "value": "Kortelė išmesta",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-placed": {
+    "en": "Tile placed",
+    "value": "Padėta kortelė",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed": {
+    "en": "Token placed",
+    "value": "Padėtas žetonas",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-big-top": {
+    "en": "Animal revealed under the Big Top",
+    "value": "Po Šapito atverstas gyvūnas",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-sheep": {
+    "en": "Sheep drawn",
+    "value": "Ištraukta avis",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-wolf": {
+    "en": "Wolf drawn",
+    "value": "Ištrauktas vilkas",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-received": {
+    "en": "Award received (King, Robber Baron, …)",
+    "value": "Gautas apdovanojimas (Karalius, Plėšikų Baronas, …)",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-removed": {
+    "en": "Token removed",
+    "value": "Žetonas pašalintas",
+    "source": "ai-claude"
+  },
+  "game.event-type.your-turn": {
+    "en": "Your turn",
+    "value": "Jūsų ėjimas",
+    "source": "ai-claude"
+  },
   "game.event.double-turn-builder": {
     "en": "2nd turn: extended a feature with the builder",
     "value": "2-as ėjimas: statybininku išplėtė vietovę",
@@ -2729,6 +2954,216 @@
     "value": "Rodyti taškų lentą žaidimo apačioje",
     "source": "ai-claude"
   },
+  "settings.sounds.anim-full": {
+    "en": "Full",
+    "value": "Pilna",
+    "source": "ai-claude"
+  },
+  "settings.sounds.anim-off": {
+    "en": "Off",
+    "value": "Išjungta",
+    "source": "ai-claude"
+  },
+  "settings.sounds.anim-quick": {
+    "en": "Quick",
+    "value": "Greita",
+    "source": "ai-claude"
+  },
+  "settings.sounds.animation": {
+    "en": "Animation",
+    "value": "Animacija",
+    "source": "ai-claude"
+  },
+  "settings.sounds.event": {
+    "en": "Event",
+    "value": "Įvykis",
+    "source": "ai-claude"
+  },
+  "settings.sounds.events": {
+    "en": "Events",
+    "value": "Įvykiai",
+    "source": "ai-claude"
+  },
+  "settings.sounds.events-description": {
+    "en": "Choose the sound and the animation of each game event. Quick: no stop in the middle of the screen. Full: as the game shows it, held a moment for other players' moves.",
+    "value": "Pasirinkite kiekvieno žaidimo įvykio garsą ir animaciją. Greita: be sustojimo ekrano viduryje. Pilna: kaip rodo žaidimas, trumpam sulaikoma kitų žaidėjų ėjimams.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.export-title": {
+    "en": "Export sounds & animations",
+    "value": "Eksportuoti garsus ir animacijas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.import-title": {
+    "en": "Import sounds & animations",
+    "value": "Importuoti garsus ir animacijas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.level-mute": {
+    "en": "Mute",
+    "value": "Nutildyta",
+    "source": "ai-claude"
+  },
+  "settings.sounds.level-n": {
+    "en": "Volume {n}",
+    "value": "Garsumas {n}",
+    "source": "ai-claude"
+  },
+  "settings.sounds.no-uploads": {
+    "en": "No sounds uploaded yet.",
+    "value": "Dar neįkelta jokių garsų.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.none": {
+    "en": "None",
+    "value": "Nėra",
+    "source": "ai-claude"
+  },
+  "settings.sounds.not-audio": {
+    "en": "This file is not a sound.",
+    "value": "Šis failas nėra garsas.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.play": {
+    "en": "Play",
+    "value": "Leisti",
+    "source": "ai-claude"
+  },
+  "settings.sounds.remove": {
+    "en": "Remove",
+    "value": "Pašalinti",
+    "source": "ai-claude"
+  },
+  "settings.sounds.reset": {
+    "en": "Reset to defaults",
+    "value": "Atstatyti numatytuosius",
+    "source": "ai-claude"
+  },
+  "settings.sounds.same-as-event": {
+    "en": "Same as the event",
+    "value": "Kaip įvykio",
+    "source": "ai-claude"
+  },
+  "settings.sounds.share": {
+    "en": "Share with another player",
+    "value": "Dalytis su kitu žaidėju",
+    "source": "ai-claude"
+  },
+  "settings.sounds.share-description": {
+    "en": "Export the sounds and animations chosen above, with your uploaded sounds, to a file. Another player imports it to try them; their own other settings stay.",
+    "value": "Eksportuokite aukščiau pasirinktus garsus ir animacijas kartu su savo įkeltais garsais į failą. Kitas žaidėjas jį importuoja, kad juos išbandytų; kiti jo nustatymai lieka nepakeisti.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.show-kinds": {
+    "en": "Each kind of piece",
+    "value": "Kiekviena figūrėlių rūšis",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound": {
+    "en": "Sound",
+    "value": "Garsas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-beep": {
+    "en": "Beep",
+    "value": "Pyptelėjimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-bleat": {
+    "en": "Sheep bleat",
+    "value": "Avies bliovimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-click": {
+    "en": "Click",
+    "value": "Spragtelėjimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-explosion": {
+    "en": "Explosion",
+    "value": "Sprogimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-fanfare": {
+    "en": "Brass fanfare",
+    "value": "Trimitų fanfaros",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-howl": {
+    "en": "Wolf howl",
+    "value": "Vilko staugimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-mini-jump": {
+    "en": "Jump",
+    "value": "Šuolis",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-roar": {
+    "en": "Dragon roar",
+    "value": "Drakono riaumojimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-tadaa": {
+    "en": "Tadaa",
+    "value": "Ta-daa",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-victory": {
+    "en": "Victory fanfare",
+    "value": "Pergalės fanfaros",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-whoosh": {
+    "en": "Whoosh",
+    "value": "Švilptelėjimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-wings": {
+    "en": "Dragon wings",
+    "value": "Drakono sparnai",
+    "source": "ai-claude"
+  },
+  "settings.sounds.title": {
+    "en": "Sounds & animations",
+    "value": "Garsai ir animacijos",
+    "source": "ai-claude"
+  },
+  "settings.sounds.too-large": {
+    "en": "This file is too large (2 MB at most).",
+    "value": "Šis failas per didelis (daugiausia 2 MB).",
+    "source": "ai-claude"
+  },
+  "settings.sounds.upload": {
+    "en": "Upload sound",
+    "value": "Įkelti garsą",
+    "source": "ai-claude"
+  },
+  "settings.sounds.upload-failed": {
+    "en": "The sound could not be saved.",
+    "value": "Garso išsaugoti nepavyko.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.uploaded": {
+    "en": "Your sounds",
+    "value": "Jūsų garsai",
+    "source": "ai-claude"
+  },
+  "settings.sounds.uploaded-description": {
+    "en": "Sounds you upload are kept on this computer and only you hear them.",
+    "value": "Jūsų įkelti garsai saugomi šiame kompiuteryje ir juos girdite tik jūs.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.volume": {
+    "en": "Volume",
+    "value": "Garsumas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.volume-description": {
+    "en": "Every sound of the app plays at this volume. Mute silences them all (also Game > Mute Sound).",
+    "value": "Visi programos garsai grojami šiuo garsumu. „Nutildyta“ nutildo juos visus (taip pat Žaidimas > Nutildyti garsą).",
+    "source": "ai-claude"
+  },
   "settings.system.folder-does-not-exists": {
     "en": "Folder does not exists",
     "value": "Aplankas neegzistuoja",
@@ -2763,6 +3198,56 @@
     "en": "Test Runner Folder",
     "value": "Testų vykdymo aplankas",
     "source": "manual"
+  },
+  "settings.transfer.export": {
+    "en": "Export",
+    "value": "Eksportuoti",
+    "source": "ai-claude"
+  },
+  "settings.transfer.export-title": {
+    "en": "Export settings",
+    "value": "Eksportuoti nustatymus",
+    "source": "ai-claude"
+  },
+  "settings.transfer.exported": {
+    "en": "Settings exported.",
+    "value": "Nustatymai eksportuoti.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.exported-sounds-plural": {
+    "en": "Settings exported, with {count} sounds. | Settings exported, with 1 sound. | Settings exported, with {count} sounds.",
+    "value": "Nustatymai eksportuoti, be garsų. | Nustatymai eksportuoti, su {count} garsu. | Nustatymai eksportuoti, su {count} garsais. | Nustatymai eksportuoti, su {count} garsų.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.failed": {
+    "en": "The settings could not be saved or read.",
+    "value": "Nustatymų nepavyko išsaugoti arba nuskaityti.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.import": {
+    "en": "Import",
+    "value": "Importuoti",
+    "source": "ai-claude"
+  },
+  "settings.transfer.import-title": {
+    "en": "Import settings",
+    "value": "Importuoti nustatymus",
+    "source": "ai-claude"
+  },
+  "settings.transfer.imported": {
+    "en": "Settings imported.",
+    "value": "Nustatymai importuoti.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.imported-skipped-plural": {
+    "en": "Settings imported; {count} files were not usable sounds and were skipped. | Settings imported; 1 file was not a usable sound and was skipped. | Settings imported; {count} files were not usable sounds and were skipped.",
+    "value": "Nustatymai importuoti; nepraleistas nė vienas failas. | Nustatymai importuoti; {count} failas nebuvo tinkamas garsas ir buvo praleistas. | Nustatymai importuoti; {count} failai nebuvo tinkami garsai ir buvo praleisti. | Nustatymai importuoti; {count} failų nebuvo tinkami garsai ir buvo praleista.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.not-settings": {
+    "en": "This is not a settings file of this app.",
+    "value": "Tai nėra šios programos nustatymų failas.",
+    "source": "ai-claude"
   },
   "tile-set.under-the-big-top-c1-release": {
     "en": "The tenth major expansion, released in 2017. C1 Art made by PresetM carcassonne-forum.de member.",

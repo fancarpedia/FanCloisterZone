@@ -264,6 +264,36 @@
     "value": "Quitar del orden de robo",
     "source": "ai-claude"
   },
+  "dev.replay": {
+    "en": "Replay",
+    "value": "Repetición",
+    "source": "ai-claude"
+  },
+  "dev.replay-back-turn": {
+    "en": "Back a turn",
+    "value": "Retroceder un turno",
+    "source": "ai-claude"
+  },
+  "dev.replay-pause": {
+    "en": "Pause",
+    "value": "Pausar",
+    "source": "ai-claude"
+  },
+  "dev.replay-play": {
+    "en": "Play",
+    "value": "Reproducir",
+    "source": "ai-claude"
+  },
+  "dev.replay-saved-game": {
+    "en": "Replay Saved Game…",
+    "value": "Reproducir partida guardada…",
+    "source": "ai-claude"
+  },
+  "dev.replay-step": {
+    "en": "Next move",
+    "value": "Siguiente jugada",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Un paso atrás en la partida guardada",
@@ -1393,6 +1423,201 @@
     "en": "Standard Meeple",
     "value": "Seguidor estándar",
     "source": "manual"
+  },
+  "game.element.white-tower": {
+    "en": "White Tower",
+    "value": "Torre Blanca",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-bid": {
+    "en": "Bazaar: bid",
+    "value": "Bazar: puja",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-tile-selected": {
+    "en": "Bazaar: tile chosen for auction",
+    "value": "Bazar: loseta elegida para la subasta",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-tile-won": {
+    "en": "Bazaar: tile won",
+    "value": "Bazar: loseta ganada",
+    "source": "ai-claude"
+  },
+  "game.event-type.castle-created": {
+    "en": "Castle established",
+    "value": "Castillo fundado",
+    "source": "ai-claude"
+  },
+  "game.event-type.chat-message": {
+    "en": "Chat message",
+    "value": "Mensaje del chat",
+    "source": "ai-claude"
+  },
+  "game.event-type.coop-lost": {
+    "en": "Cooperative game lost",
+    "value": "Partida cooperativa perdida",
+    "source": "ai-claude"
+  },
+  "game.event-type.dicesix-roll": {
+    "en": "Die rolled",
+    "value": "Dado lanzado",
+    "source": "ai-claude"
+  },
+  "game.event-type.double-turn": {
+    "en": "Builder's double turn",
+    "value": "Segundo turno gracias al constructor",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-blocked": {
+    "en": "Dragon blocked",
+    "value": "Dragón bloqueado",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-moved": {
+    "en": "Dragon step",
+    "value": "Paso del dragón",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-moved-volcano": {
+    "en": "Dragon flies to a volcano",
+    "value": "El dragón vuela a un volcán",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-waiting": {
+    "en": "Waiting for the dragon's moves",
+    "value": "Esperando los movimientos del dragón",
+    "source": "ai-claude"
+  },
+  "game.event-type.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Tirada de la máquina voladora",
+    "source": "ai-claude"
+  },
+  "game.event-type.flierdice-roll": {
+    "en": "Flier die roll",
+    "value": "Tirada del dado de la máquina voladora",
+    "source": "ai-claude"
+  },
+  "game.event-type.global-chat-message": {
+    "en": "Global chat message",
+    "value": "Mensaje del chat global",
+    "source": "ai-claude"
+  },
+  "game.event-type.la-porxada-option": {
+    "en": "La Porxada choice",
+    "value": "Elección de La Porxada",
+    "source": "ai-claude"
+  },
+  "game.event-type.la-porxada-refused": {
+    "en": "La Porxada refused",
+    "value": "La Porxada rechazada",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-awarded": {
+    "en": "Mini Meeple earned",
+    "value": "Seguidor mini obtenido",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-captured": {
+    "en": "Meeple captured",
+    "value": "Seguidor capturado",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-deployed": {
+    "en": "Meeple placed",
+    "value": "Seguidor colocado",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-returned": {
+    "en": "Meeple returned",
+    "value": "Seguidor devuelto",
+    "source": "ai-claude"
+  },
+  "game.event-type.meteorite-impact": {
+    "en": "Meteorite impact",
+    "value": "Impacto de meteorito",
+    "source": "ai-claude"
+  },
+  "game.event-type.neutral-moved": {
+    "en": "Neutral figure moved",
+    "value": "Figura neutral movida",
+    "source": "ai-claude"
+  },
+  "game.event-type.neutral-returned": {
+    "en": "Neutral figure returned",
+    "value": "Figura neutral devuelta",
+    "source": "ai-claude"
+  },
+  "game.event-type.points": {
+    "en": "Points scored",
+    "value": "Puntos obtenidos",
+    "source": "ai-claude"
+  },
+  "game.event-type.prisoners-exchange": {
+    "en": "Prisoners exchanged",
+    "value": "Intercambio de prisioneros",
+    "source": "ai-claude"
+  },
+  "game.event-type.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Rescate pagado",
+    "source": "ai-claude"
+  },
+  "game.event-type.royal-privileges-redealt": {
+    "en": "Royal Privileges dealt",
+    "value": "Privilegios Reales repartidos",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-auctioned": {
+    "en": "Tile auctioned",
+    "value": "Loseta subastada",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-discarded": {
+    "en": "Tile discarded",
+    "value": "Loseta descartada",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-placed": {
+    "en": "Tile placed",
+    "value": "Loseta colocada",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed": {
+    "en": "Token placed",
+    "value": "Ficha colocada",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-big-top": {
+    "en": "Animal revealed under the Big Top",
+    "value": "Animal revelado bajo la Carpa",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-sheep": {
+    "en": "Sheep drawn",
+    "value": "Oveja robada",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-wolf": {
+    "en": "Wolf drawn",
+    "value": "Lobo robado",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-received": {
+    "en": "Award received (King, Robber Baron, …)",
+    "value": "Premio recibido (Rey, El Ladrón, …)",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-removed": {
+    "en": "Token removed",
+    "value": "Ficha retirada",
+    "source": "ai-claude"
+  },
+  "game.event-type.your-turn": {
+    "en": "Your turn",
+    "value": "Tu turno",
+    "source": "ai-claude"
   },
   "game.event.double-turn-builder": {
     "en": "2nd turn: extended a feature with the builder",
@@ -2549,6 +2774,216 @@
     "value": "Mostrar el tablero de puntuación en la parte inferior de la partida",
     "source": "ai-claude"
   },
+  "settings.sounds.anim-full": {
+    "en": "Full",
+    "value": "Completa",
+    "source": "ai-claude"
+  },
+  "settings.sounds.anim-off": {
+    "en": "Off",
+    "value": "Desactivada",
+    "source": "ai-claude"
+  },
+  "settings.sounds.anim-quick": {
+    "en": "Quick",
+    "value": "Rápida",
+    "source": "ai-claude"
+  },
+  "settings.sounds.animation": {
+    "en": "Animation",
+    "value": "Animación",
+    "source": "ai-claude"
+  },
+  "settings.sounds.event": {
+    "en": "Event",
+    "value": "Evento",
+    "source": "ai-claude"
+  },
+  "settings.sounds.events": {
+    "en": "Events",
+    "value": "Eventos",
+    "source": "ai-claude"
+  },
+  "settings.sounds.events-description": {
+    "en": "Choose the sound and the animation of each game event. Quick: no stop in the middle of the screen. Full: as the game shows it, held a moment for other players' moves.",
+    "value": "Elige el sonido y la animación de cada evento de la partida. Rápida: sin parada en el centro de la pantalla. Completa: tal como la muestra el juego, con una breve pausa en las jugadas de otros jugadores.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.export-title": {
+    "en": "Export sounds & animations",
+    "value": "Exportar sonidos y animaciones",
+    "source": "ai-claude"
+  },
+  "settings.sounds.import-title": {
+    "en": "Import sounds & animations",
+    "value": "Importar sonidos y animaciones",
+    "source": "ai-claude"
+  },
+  "settings.sounds.level-mute": {
+    "en": "Mute",
+    "value": "Silencio",
+    "source": "ai-claude"
+  },
+  "settings.sounds.level-n": {
+    "en": "Volume {n}",
+    "value": "Volumen {n}",
+    "source": "ai-claude"
+  },
+  "settings.sounds.no-uploads": {
+    "en": "No sounds uploaded yet.",
+    "value": "Aún no se ha subido ningún sonido.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.none": {
+    "en": "None",
+    "value": "Ninguno",
+    "source": "ai-claude"
+  },
+  "settings.sounds.not-audio": {
+    "en": "This file is not a sound.",
+    "value": "Este archivo no es un sonido.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.play": {
+    "en": "Play",
+    "value": "Reproducir",
+    "source": "ai-claude"
+  },
+  "settings.sounds.remove": {
+    "en": "Remove",
+    "value": "Remover",
+    "source": "ai-claude"
+  },
+  "settings.sounds.reset": {
+    "en": "Reset to defaults",
+    "value": "Restablecer valores por defecto",
+    "source": "ai-claude"
+  },
+  "settings.sounds.same-as-event": {
+    "en": "Same as the event",
+    "value": "Igual que el evento",
+    "source": "ai-claude"
+  },
+  "settings.sounds.share": {
+    "en": "Share with another player",
+    "value": "Compartir con otro jugador",
+    "source": "ai-claude"
+  },
+  "settings.sounds.share-description": {
+    "en": "Export the sounds and animations chosen above, with your uploaded sounds, to a file. Another player imports it to try them; their own other settings stay.",
+    "value": "Exporta a un fichero los sonidos y animaciones elegidos arriba, con tus sonidos subidos. Otro jugador lo importa para probarlos; sus demás ajustes se mantienen.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.show-kinds": {
+    "en": "Each kind of piece",
+    "value": "Cada tipo de pieza",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound": {
+    "en": "Sound",
+    "value": "Sonido",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-beep": {
+    "en": "Beep",
+    "value": "Pitido",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-bleat": {
+    "en": "Sheep bleat",
+    "value": "Balido de oveja",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-click": {
+    "en": "Click",
+    "value": "Clic",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-explosion": {
+    "en": "Explosion",
+    "value": "Explosión",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-fanfare": {
+    "en": "Brass fanfare",
+    "value": "Fanfarria de metales",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-howl": {
+    "en": "Wolf howl",
+    "value": "Aullido de lobo",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-mini-jump": {
+    "en": "Jump",
+    "value": "Salto",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-roar": {
+    "en": "Dragon roar",
+    "value": "Rugido del dragón",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-tadaa": {
+    "en": "Tadaa",
+    "value": "Tachán",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-victory": {
+    "en": "Victory fanfare",
+    "value": "Fanfarria de victoria",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-whoosh": {
+    "en": "Whoosh",
+    "value": "Zumbido",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-wings": {
+    "en": "Dragon wings",
+    "value": "Alas del dragón",
+    "source": "ai-claude"
+  },
+  "settings.sounds.title": {
+    "en": "Sounds & animations",
+    "value": "Sonidos y animaciones",
+    "source": "ai-claude"
+  },
+  "settings.sounds.too-large": {
+    "en": "This file is too large (2 MB at most).",
+    "value": "Este fichero es demasiado grande (2 MB como máximo).",
+    "source": "ai-claude"
+  },
+  "settings.sounds.upload": {
+    "en": "Upload sound",
+    "value": "Subir sonido",
+    "source": "ai-claude"
+  },
+  "settings.sounds.upload-failed": {
+    "en": "The sound could not be saved.",
+    "value": "No se pudo guardar el sonido.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.uploaded": {
+    "en": "Your sounds",
+    "value": "Tus sonidos",
+    "source": "ai-claude"
+  },
+  "settings.sounds.uploaded-description": {
+    "en": "Sounds you upload are kept on this computer and only you hear them.",
+    "value": "Los sonidos que subes se guardan en este ordenador y solo tú los oyes.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.volume": {
+    "en": "Volume",
+    "value": "Volumen",
+    "source": "ai-claude"
+  },
+  "settings.sounds.volume-description": {
+    "en": "Every sound of the app plays at this volume. Mute silences them all (also Game > Mute Sound).",
+    "value": "Todos los sonidos de la aplicación suenan a este volumen. Silencio los apaga todos (también Partida > Silenciar sonido).",
+    "source": "ai-claude"
+  },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",
     "value": "Agrupar ventanas (traer al frente la partida activa cuando sea tu turno)",
@@ -2568,5 +3003,55 @@
     "en": "Windows taskbar",
     "value": "Barra de tareas de Windows",
     "source": "manual"
+  },
+  "settings.transfer.export": {
+    "en": "Export",
+    "value": "Exportar",
+    "source": "ai-claude"
+  },
+  "settings.transfer.export-title": {
+    "en": "Export settings",
+    "value": "Exportar ajustes",
+    "source": "ai-claude"
+  },
+  "settings.transfer.exported": {
+    "en": "Settings exported.",
+    "value": "Ajustes exportados.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.exported-sounds-plural": {
+    "en": "Settings exported, with {count} sounds. | Settings exported, with 1 sound. | Settings exported, with {count} sounds.",
+    "value": "Ajustes exportados, con 0 sonidos. | Ajustes exportados, con 1 sonido. | Ajustes exportados, con {count} sonidos.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.failed": {
+    "en": "The settings could not be saved or read.",
+    "value": "No se pudieron guardar o leer los ajustes.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.import": {
+    "en": "Import",
+    "value": "Importar",
+    "source": "ai-claude"
+  },
+  "settings.transfer.import-title": {
+    "en": "Import settings",
+    "value": "Importar ajustes",
+    "source": "ai-claude"
+  },
+  "settings.transfer.imported": {
+    "en": "Settings imported.",
+    "value": "Ajustes importados.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.imported-skipped-plural": {
+    "en": "Settings imported; {count} files were not usable sounds and were skipped. | Settings imported; 1 file was not a usable sound and was skipped. | Settings imported; {count} files were not usable sounds and were skipped.",
+    "value": "Ajustes importados; 0 ficheros no eran sonidos utilizables y se omitieron. | Ajustes importados; 1 fichero no era un sonido utilizable y se omitió. | Ajustes importados; {count} ficheros no eran sonidos utilizables y se omitieron.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.not-settings": {
+    "en": "This is not a settings file of this app.",
+    "value": "Este no es un fichero de ajustes de esta aplicación.",
+    "source": "ai-claude"
   }
 }

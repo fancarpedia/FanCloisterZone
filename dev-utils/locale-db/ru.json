@@ -264,6 +264,36 @@
     "value": "Убрать из порядка тайлов",
     "source": "ai-claude"
   },
+  "dev.replay": {
+    "en": "Replay",
+    "value": "Повтор",
+    "source": "ai-claude"
+  },
+  "dev.replay-back-turn": {
+    "en": "Back a turn",
+    "value": "На ход назад",
+    "source": "ai-claude"
+  },
+  "dev.replay-pause": {
+    "en": "Pause",
+    "value": "Пауза",
+    "source": "ai-claude"
+  },
+  "dev.replay-play": {
+    "en": "Play",
+    "value": "Воспроизвести",
+    "source": "ai-claude"
+  },
+  "dev.replay-saved-game": {
+    "en": "Replay Saved Game…",
+    "value": "Повтор сохранённой игры…",
+    "source": "ai-claude"
+  },
+  "dev.replay-step": {
+    "en": "Next move",
+    "value": "Следующий ход",
+    "source": "ai-claude"
+  },
   "dev.step-back-in-save": {
     "en": "Step Back in Save",
     "value": "Шаг назад в сохранённой игре",
@@ -1393,6 +1423,201 @@
     "en": "Standard Meeple",
     "value": "Обычный мипл",
     "source": "manual"
+  },
+  "game.element.white-tower": {
+    "en": "White Tower",
+    "value": "Белая башня",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-bid": {
+    "en": "Bazaar: bid",
+    "value": "Базар: ставка",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-tile-selected": {
+    "en": "Bazaar: tile chosen for auction",
+    "value": "Базар: тайл выбран для аукциона",
+    "source": "ai-claude"
+  },
+  "game.event-type.bazaar-tile-won": {
+    "en": "Bazaar: tile won",
+    "value": "Базар: тайл выигран",
+    "source": "ai-claude"
+  },
+  "game.event-type.castle-created": {
+    "en": "Castle established",
+    "value": "Замок основан",
+    "source": "ai-claude"
+  },
+  "game.event-type.chat-message": {
+    "en": "Chat message",
+    "value": "Сообщение в чате",
+    "source": "ai-claude"
+  },
+  "game.event-type.coop-lost": {
+    "en": "Cooperative game lost",
+    "value": "Кооперативная игра проиграна",
+    "source": "ai-claude"
+  },
+  "game.event-type.dicesix-roll": {
+    "en": "Die rolled",
+    "value": "Бросок кубика",
+    "source": "ai-claude"
+  },
+  "game.event-type.double-turn": {
+    "en": "Builder's double turn",
+    "value": "Двойной ход строителя",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-blocked": {
+    "en": "Dragon blocked",
+    "value": "Дракон заблокирован",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-moved": {
+    "en": "Dragon step",
+    "value": "Шаг дракона",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-moved-volcano": {
+    "en": "Dragon flies to a volcano",
+    "value": "Дракон летит на вулкан",
+    "source": "ai-claude"
+  },
+  "game.event-type.dragon-waiting": {
+    "en": "Waiting for the dragon's moves",
+    "value": "Ожидание ходов дракона",
+    "source": "ai-claude"
+  },
+  "game.event-type.flier-roll": {
+    "en": "Flying machine roll",
+    "value": "Бросок для летательного аппарата",
+    "source": "ai-claude"
+  },
+  "game.event-type.flierdice-roll": {
+    "en": "Flier die roll",
+    "value": "Бросок кубика полёта",
+    "source": "ai-claude"
+  },
+  "game.event-type.global-chat-message": {
+    "en": "Global chat message",
+    "value": "Сообщение в общем чате",
+    "source": "ai-claude"
+  },
+  "game.event-type.la-porxada-option": {
+    "en": "La Porxada choice",
+    "value": "Выбор La Porxada",
+    "source": "ai-claude"
+  },
+  "game.event-type.la-porxada-refused": {
+    "en": "La Porxada refused",
+    "value": "Отказ от La Porxada",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-awarded": {
+    "en": "Mini Meeple earned",
+    "value": "Мини-мипл получен",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-captured": {
+    "en": "Meeple captured",
+    "value": "Мипл захвачен",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-deployed": {
+    "en": "Meeple placed",
+    "value": "Мипл выставлен",
+    "source": "ai-claude"
+  },
+  "game.event-type.meeple-returned": {
+    "en": "Meeple returned",
+    "value": "Мипл возвращён",
+    "source": "ai-claude"
+  },
+  "game.event-type.meteorite-impact": {
+    "en": "Meteorite impact",
+    "value": "Падение метеорита",
+    "source": "ai-claude"
+  },
+  "game.event-type.neutral-moved": {
+    "en": "Neutral figure moved",
+    "value": "Нейтральная фигура перемещена",
+    "source": "ai-claude"
+  },
+  "game.event-type.neutral-returned": {
+    "en": "Neutral figure returned",
+    "value": "Нейтральная фигура возвращена",
+    "source": "ai-claude"
+  },
+  "game.event-type.points": {
+    "en": "Points scored",
+    "value": "Очки начислены",
+    "source": "ai-claude"
+  },
+  "game.event-type.prisoners-exchange": {
+    "en": "Prisoners exchanged",
+    "value": "Обмен пленными",
+    "source": "ai-claude"
+  },
+  "game.event-type.ransom-paid": {
+    "en": "Ransom paid",
+    "value": "Выкуп уплачен",
+    "source": "ai-claude"
+  },
+  "game.event-type.royal-privileges-redealt": {
+    "en": "Royal Privileges dealt",
+    "value": "Королевские привилегии розданы",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-auctioned": {
+    "en": "Tile auctioned",
+    "value": "Тайл выставлен на аукцион",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-discarded": {
+    "en": "Tile discarded",
+    "value": "Тайл сброшен",
+    "source": "ai-claude"
+  },
+  "game.event-type.tile-placed": {
+    "en": "Tile placed",
+    "value": "Тайл выложен",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed": {
+    "en": "Token placed",
+    "value": "Жетон размещён",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-big-top": {
+    "en": "Animal revealed under the Big Top",
+    "value": "Животное открыто под цирковым куполом",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-sheep": {
+    "en": "Sheep drawn",
+    "value": "Вытянута овца",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-placed-wolf": {
+    "en": "Wolf drawn",
+    "value": "Вытянут волк",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-received": {
+    "en": "Award received (King, Robber Baron, …)",
+    "value": "Награда получена (Король, Грабитель-барон, …)",
+    "source": "ai-claude"
+  },
+  "game.event-type.token-removed": {
+    "en": "Token removed",
+    "value": "Жетон убран",
+    "source": "ai-claude"
+  },
+  "game.event-type.your-turn": {
+    "en": "Your turn",
+    "value": "Ваш ход",
+    "source": "ai-claude"
   },
   "game.event.double-turn-builder": {
     "en": "2nd turn: extended a feature with the builder",
@@ -2549,6 +2774,216 @@
     "value": "Показывать табло очков внизу экрана игры",
     "source": "ai-claude"
   },
+  "settings.sounds.anim-full": {
+    "en": "Full",
+    "value": "Полная",
+    "source": "ai-claude"
+  },
+  "settings.sounds.anim-off": {
+    "en": "Off",
+    "value": "Выкл.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.anim-quick": {
+    "en": "Quick",
+    "value": "Быстрая",
+    "source": "ai-claude"
+  },
+  "settings.sounds.animation": {
+    "en": "Animation",
+    "value": "Анимация",
+    "source": "ai-claude"
+  },
+  "settings.sounds.event": {
+    "en": "Event",
+    "value": "Событие",
+    "source": "ai-claude"
+  },
+  "settings.sounds.events": {
+    "en": "Events",
+    "value": "События",
+    "source": "ai-claude"
+  },
+  "settings.sounds.events-description": {
+    "en": "Choose the sound and the animation of each game event. Quick: no stop in the middle of the screen. Full: as the game shows it, held a moment for other players' moves.",
+    "value": "Выберите звук и анимацию для каждого игрового события. Быстрая: без остановки в центре экрана. Полная: как показывает игра, с короткой задержкой на ходах других игроков.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.export-title": {
+    "en": "Export sounds & animations",
+    "value": "Экспорт звуков и анимаций",
+    "source": "ai-claude"
+  },
+  "settings.sounds.import-title": {
+    "en": "Import sounds & animations",
+    "value": "Импорт звуков и анимаций",
+    "source": "ai-claude"
+  },
+  "settings.sounds.level-mute": {
+    "en": "Mute",
+    "value": "Без звука",
+    "source": "ai-claude"
+  },
+  "settings.sounds.level-n": {
+    "en": "Volume {n}",
+    "value": "Громкость {n}",
+    "source": "ai-claude"
+  },
+  "settings.sounds.no-uploads": {
+    "en": "No sounds uploaded yet.",
+    "value": "Звуки ещё не загружены.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.none": {
+    "en": "None",
+    "value": "Нет",
+    "source": "ai-claude"
+  },
+  "settings.sounds.not-audio": {
+    "en": "This file is not a sound.",
+    "value": "Этот файл не является звуком.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.play": {
+    "en": "Play",
+    "value": "Воспроизвести",
+    "source": "ai-claude"
+  },
+  "settings.sounds.remove": {
+    "en": "Remove",
+    "value": "Удалить",
+    "source": "ai-claude"
+  },
+  "settings.sounds.reset": {
+    "en": "Reset to defaults",
+    "value": "Сбросить к значениям по умолчанию",
+    "source": "ai-claude"
+  },
+  "settings.sounds.same-as-event": {
+    "en": "Same as the event",
+    "value": "Как у события",
+    "source": "ai-claude"
+  },
+  "settings.sounds.share": {
+    "en": "Share with another player",
+    "value": "Поделиться с другим игроком",
+    "source": "ai-claude"
+  },
+  "settings.sounds.share-description": {
+    "en": "Export the sounds and animations chosen above, with your uploaded sounds, to a file. Another player imports it to try them; their own other settings stay.",
+    "value": "Экспортируйте выбранные выше звуки и анимации вместе с загруженными вами звуками в файл. Другой игрок импортирует его, чтобы их попробовать; остальные его настройки сохранятся.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.show-kinds": {
+    "en": "Each kind of piece",
+    "value": "Каждый вид фигур",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound": {
+    "en": "Sound",
+    "value": "Звук",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-beep": {
+    "en": "Beep",
+    "value": "Звуковой сигнал",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-bleat": {
+    "en": "Sheep bleat",
+    "value": "Блеяние овцы",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-click": {
+    "en": "Click",
+    "value": "Щелчок",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-explosion": {
+    "en": "Explosion",
+    "value": "Взрыв",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-fanfare": {
+    "en": "Brass fanfare",
+    "value": "Духовые фанфары",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-howl": {
+    "en": "Wolf howl",
+    "value": "Вой волка",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-mini-jump": {
+    "en": "Jump",
+    "value": "Прыжок",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-roar": {
+    "en": "Dragon roar",
+    "value": "Рёв дракона",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-tadaa": {
+    "en": "Tadaa",
+    "value": "Та-дам",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-victory": {
+    "en": "Victory fanfare",
+    "value": "Победные фанфары",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-whoosh": {
+    "en": "Whoosh",
+    "value": "Свист",
+    "source": "ai-claude"
+  },
+  "settings.sounds.sound-wings": {
+    "en": "Dragon wings",
+    "value": "Крылья дракона",
+    "source": "ai-claude"
+  },
+  "settings.sounds.title": {
+    "en": "Sounds & animations",
+    "value": "Звуки и анимации",
+    "source": "ai-claude"
+  },
+  "settings.sounds.too-large": {
+    "en": "This file is too large (2 MB at most).",
+    "value": "Этот файл слишком большой (не более 2 МБ).",
+    "source": "ai-claude"
+  },
+  "settings.sounds.upload": {
+    "en": "Upload sound",
+    "value": "Загрузить звук",
+    "source": "ai-claude"
+  },
+  "settings.sounds.upload-failed": {
+    "en": "The sound could not be saved.",
+    "value": "Не удалось сохранить звук.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.uploaded": {
+    "en": "Your sounds",
+    "value": "Ваши звуки",
+    "source": "ai-claude"
+  },
+  "settings.sounds.uploaded-description": {
+    "en": "Sounds you upload are kept on this computer and only you hear them.",
+    "value": "Загруженные вами звуки хранятся на этом компьютере, и слышите их только вы.",
+    "source": "ai-claude"
+  },
+  "settings.sounds.volume": {
+    "en": "Volume",
+    "value": "Громкость",
+    "source": "ai-claude"
+  },
+  "settings.sounds.volume-description": {
+    "en": "Every sound of the app plays at this volume. Mute silences them all (also Game > Mute Sound).",
+    "value": "Все звуки приложения воспроизводятся с этой громкостью. «Без звука» отключает их все (также Игра > Выключить звук).",
+    "source": "ai-claude"
+  },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",
     "value": "Группировать окна (выводить активную игру вперёд, когда ваш ход)",
@@ -2568,5 +3003,55 @@
     "en": "Windows taskbar",
     "value": "Панель задач Windows",
     "source": "manual"
+  },
+  "settings.transfer.export": {
+    "en": "Export",
+    "value": "Экспорт",
+    "source": "ai-claude"
+  },
+  "settings.transfer.export-title": {
+    "en": "Export settings",
+    "value": "Экспорт настроек",
+    "source": "ai-claude"
+  },
+  "settings.transfer.exported": {
+    "en": "Settings exported.",
+    "value": "Настройки экспортированы.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.exported-sounds-plural": {
+    "en": "Settings exported, with {count} sounds. | Settings exported, with 1 sound. | Settings exported, with {count} sounds.",
+    "value": "Настройки экспортированы, без звуков. | Настройки экспортированы, с {count} звуком. | Настройки экспортированы, с {count} звуками. | Настройки экспортированы, с {count} звуками.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.failed": {
+    "en": "The settings could not be saved or read.",
+    "value": "Не удалось сохранить или прочитать настройки.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.import": {
+    "en": "Import",
+    "value": "Импорт",
+    "source": "ai-claude"
+  },
+  "settings.transfer.import-title": {
+    "en": "Import settings",
+    "value": "Импорт настроек",
+    "source": "ai-claude"
+  },
+  "settings.transfer.imported": {
+    "en": "Settings imported.",
+    "value": "Настройки импортированы.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.imported-skipped-plural": {
+    "en": "Settings imported; {count} files were not usable sounds and were skipped. | Settings imported; 1 file was not a usable sound and was skipped. | Settings imported; {count} files were not usable sounds and were skipped.",
+    "value": "Настройки импортированы; пропущенных файлов нет. | Настройки импортированы; {count} файл не был пригодным звуком и был пропущен. | Настройки импортированы; {count} файла не были пригодными звуками и были пропущены. | Настройки импортированы; {count} файлов не были пригодными звуками и были пропущены.",
+    "source": "ai-claude"
+  },
+  "settings.transfer.not-settings": {
+    "en": "This is not a settings file of this app.",
+    "value": "Это не файл настроек этого приложения.",
+    "source": "ai-claude"
   }
 }
