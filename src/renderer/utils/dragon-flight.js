@@ -5,7 +5,7 @@
 
 import { queueAnimation } from '@/utils/animation-queue'
 import { noMotion } from '@/utils/quiet'
-import { animStyle } from '@/utils/event-fx'
+import { animStyle, stepMs, stopMs } from '@/utils/event-fx'
 
 const NEUTRAL_SVG = require('~/assets/neutral.svg')
 const NEUTRAL_SVG_URL = NEUTRAL_SVG?.default ? NEUTRAL_SVG.default : NEUTRAL_SVG
@@ -85,14 +85,23 @@ export function followPlace (animation, to, framesFor, onMove) {
  */
 export function flyDragon (from, to, options = {}) {
   const place = rememberedPlace(to)
-  // `event`: the game event it shows (utils/event-fx): off — no flight; quick — no stop in the middle
-  const style = animStyle(options.event)
-  if (style === 'off') return queueAnimation(() => {})
-  const look = style === 'quick' ? { ...options, pause: false } : options
-  return queueAnimation(() => fly(from, place, look))
+  // `event`: the game event it shows (utils/event-fx): its steps' times — every step off, no flight
+  const event = options.event || null
+  if (animStyle(event) === 'off') return queueAnimation(() => {})
+  // `undo`: a move taken back, by the event's Return step
+  const pause = options.pause !== false
+  const undo = !!options.undo
+  const times = {
+    fromMs: stepMs(event, undo ? 'back' : 'from', MIDDLE_FLY_MS),
+    shownMs: stopMs(event, !pause, MIDDLE_SHOWN_MS),
+    toMs: stepMs(event, undo ? 'back' : 'to', MIDDLE_FLY_MS)
+  }
+  times.arcMs = Math.round(DRAGON_FLY_MS * (times.fromMs + times.toMs) / (2 * MIDDLE_FLY_MS))
+  return queueAnimation(() => fly(from, place, { ...options, times }))
 }
 
-async function fly (from, to, { figure = 'dragon', middle = true, pause = true } = {}) {
+async function fly (from, to, { figure = 'dragon', middle = true, times = null } = {}) {
+  const { fromMs, shownMs, toMs, arcMs } = times || { fromMs: MIDDLE_FLY_MS, shownMs: MIDDLE_SHOWN_MS, toMs: MIDDLE_FLY_MS, arcMs: DRAGON_FLY_MS }
   const end = to()
   if (!from || !end || reducedMotion() || typeof document === 'undefined') return
   const box = document.createElement('div')
@@ -133,18 +142,18 @@ async function fly (from, to, { figure = 'dragon', middle = true, pause = true }
   try {
     if (!box.animate) return
     if (middle) {
-      if (!pause) {
+      if (!shownMs) {
         // one smooth flight through the middle
         await run(e => [{ transform: startOf(e) }, { transform: midOf(e) }, landed],
-          { duration: 2 * MIDDLE_FLY_MS, easing: 'ease-in-out', fill: 'forwards' })
+          { duration: fromMs + toMs, easing: 'ease-in-out', fill: 'forwards' })
         return
       }
       await run(e => [{ transform: startOf(e) }, { transform: midOf(e) }],
-        { duration: MIDDLE_FLY_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' })
-      await sleep(MIDDLE_SHOWN_MS)
+        { duration: fromMs, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' })
+      await sleep(shownMs)
       // shown in the middle: still there whatever the board did meanwhile
       await run(e => [{ transform: midOf(e) }, landed],
-        { duration: MIDDLE_FLY_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' })
+        { duration: toMs, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' })
       return
     }
     await run(e => {
@@ -156,7 +165,7 @@ async function fly (from, to, { figure = 'dragon', middle = true, pause = true }
         { transform: `translate(${dx / 2}px, ${dy / 2 - lift}px) scale(1.5)`, offset: 0.5 },
         landed
       ]
-    }, { duration: DRAGON_FLY_MS, easing: 'ease-in-out', fill: 'forwards' })
+    }, { duration: arcMs, easing: 'ease-in-out', fill: 'forwards' })
   } finally {
     box.remove()
   }

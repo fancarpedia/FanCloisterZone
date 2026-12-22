@@ -4,7 +4,7 @@
 // animation style (Settings > Sounds & animations, utils/event-fx): off — no die.
 
 import { queueAnimation } from '@/utils/animation-queue'
-import { animStyle, newHistoryEvents } from '@/utils/event-fx'
+import { animStyle, newHistoryEvents, stepMs } from '@/utils/event-fx'
 
 const TUMBLE_MS = 900
 const FACE_MS = 90
@@ -68,15 +68,16 @@ export function rollDie ({ key, value, faces = 6 }) {
     })
     document.body.appendChild(box)
     try {
-      // tumbling: a random face (not the same twice), turning — quick: no tumble, the result at once
-      if (animStyle(key) !== 'quick') {
+      // tumbling: a random face (not the same twice), turning — its Roll step (off: the result at once)
+      const tumbleMs = stepMs(key, 'roll', TUMBLE_MS)
+      if (tumbleMs > 0) {
         const tumble = box.animate && box.animate([
           { transform: 'scale(0.3) rotate(0deg)', opacity: 0 },
           { transform: 'scale(1.1) rotate(240deg)', opacity: 1, offset: 0.4 },
           { transform: 'scale(1) rotate(720deg)', opacity: 1 }
-        ], { duration: TUMBLE_MS, easing: 'ease-out', fill: 'forwards' })
+        ], { duration: tumbleMs, easing: 'ease-out', fill: 'forwards' })
         let face = 0
-        for (let t = 0; t < TUMBLE_MS; t += FACE_MS) {
+        for (let t = 0; t < tumbleMs; t += FACE_MS) {
           let next = 1 + Math.floor(Math.random() * faces)
           if (next === face) next = (next % faces) + 1
           face = next
@@ -86,7 +87,8 @@ export function rollDie ({ key, value, faces = 6 }) {
         if (tumble && tumble.finished) await tumble.finished.catch(() => {})
       }
       box.innerHTML = faceSvg(value)
-      await sleep(SHOWN_MS)
+      // shown: its Stop step
+      await sleep(stepMs(key, 'stop', SHOWN_MS))
       if (box.animate) {
         await box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, fill: 'forwards' }).finished.catch(() => {})
       }

@@ -46,49 +46,80 @@
         <span />
         <span>{{ $t('settings.sounds.animation') }}</span>
       </div>
-      <!-- an event, and below it (opened) a row for each kind of piece: its own choice, or the same
-           as the event's -->
-      <div
-        v-for="row in rows"
-        :key="row.key"
-        :class="['event-row', { variant: row.variant }]"
-        :data-event="row.key"
-      >
-        <span class="event-name">
-          <v-btn
-            v-if="row.variants"
-            icon x-small
-            class="kinds-toggle"
-            :title="$t('settings.sounds.show-kinds')"
-            @click="toggle(row.key)"
-          >
-            <v-icon x-small>{{ opened.includes(row.key) ? 'fas fa-chevron-down' : 'fas fa-chevron-right' }}</v-icon>
-          </v-btn>
-          {{ $t(row.label) }}
-        </span>
-        <v-select
-          :value="soundValue(row)"
-          :items="row.variant ? kindSoundItems : soundItems"
-          dense hide-details
-          @change="setSound(row.key, $event)"
-        />
-        <v-btn
-          icon small
-          :disabled="!setting(row.key).sound"
-          :title="$t('settings.sounds.play')"
-          @click="preview(setting(row.key).sound)"
+      <!-- the groups (Common, Game, Expansions) and their subgroups; an event, and below it
+           (opened) a row for each kind of piece: its own choice, or the same as the event's -->
+      <template v-for="row in rows">
+        <div
+          v-if="row.heading"
+          :key="row.key"
+          :class="['group-heading', 'level-' + row.heading]"
+          :data-group="row.key"
         >
-          <v-icon small>fas fa-play</v-icon>
-        </v-btn>
-        <v-select
-          v-if="row.anim"
-          :value="animValue(row)"
-          :items="row.variant ? kindAnimItems : animItems"
-          dense hide-details
-          @change="setAnim(row.key, $event)"
-        />
-        <span v-else class="no-anim">—</span>
-      </div>
+          {{ $t(row.label) }}
+        </div>
+        <!-- an event's animation steps (opened), each off / short / middle / long, a kind's also
+             "same as the event" -->
+        <div
+          v-else-if="row.stepsOf"
+          :key="row.key"
+          class="steps-row"
+          :data-steps="row.stepsOf.key"
+        >
+          <div v-for="step in row.stepsOf.steps" :key="step" class="step" :data-step="step">
+            <span class="step-name">{{ $t('settings.sounds.step-' + step) }}</span>
+            <v-select
+              :value="stepValue(row.stepsOf, step)"
+              :items="row.stepsOf.variant ? kindTimingItems : timingItems"
+              dense hide-details
+              @change="setStep(row.stepsOf.key, step, $event)"
+            />
+          </div>
+        </div>
+        <div
+          v-else
+          :key="row.key"
+          :class="['event-row', { variant: row.variant }]"
+          :data-event="row.key"
+        >
+          <span class="event-name">
+            <v-btn
+              v-if="row.variants"
+              icon x-small
+              class="kinds-toggle"
+              :title="$t('settings.sounds.show-kinds')"
+              @click="toggle(row.key)"
+            >
+              <v-icon x-small>{{ opened.includes(row.key) ? 'fas fa-chevron-down' : 'fas fa-chevron-right' }}</v-icon>
+            </v-btn>
+            {{ $t(row.label) }}
+          </span>
+          <v-select
+            :value="soundValue(row)"
+            :items="row.variant ? kindSoundItems : soundItems"
+            dense hide-details
+            @change="setSound(row.key, $event)"
+          />
+          <v-btn
+            icon small
+            :disabled="!setting(row.key).sound"
+            :title="$t('settings.sounds.play')"
+            @click="preview(setting(row.key).sound)"
+          >
+            <v-icon small>fas fa-play</v-icon>
+          </v-btn>
+          <v-btn
+            v-if="row.steps"
+            text small
+            class="steps-toggle"
+            :title="$t('settings.sounds.show-steps')"
+            @click="toggleSteps(row.key)"
+          >
+            <v-icon x-small left>{{ stepsOpened.includes(row.key) ? 'fas fa-chevron-down' : 'fas fa-chevron-right' }}</v-icon>
+            <span class="steps-summary">{{ stepsSummary(row) }}</span>
+          </v-btn>
+          <span v-else class="no-anim">—</span>
+        </div>
+      </template>
     </div>
     <v-btn small class="mt-3" @click="reset">{{ $t('settings.sounds.reset') }}</v-btn>
 
@@ -106,7 +137,9 @@
 </template>
 
 <script>
-import { ANIM_STYLES, EVENTS, SOUNDS, VARIANTS, eventSetting, ownSetting, playSound } from '@/utils/event-fx'
+import kebabCase from 'lodash/kebabCase'
+import { STEPS, STEP_TIMINGS, EVENTS, EVENT_GROUPS, EXPANSION_GROUPS, SOUNDS, VARIANTS, eventLabel, eventSetting, ownSetting, playSound } from '@/utils/event-fx'
+import { Expansion } from '@/models/expansions'
 import { addUploadedSound, removeUploadedSound } from '@/utils/uploaded-sounds'
 import { SOUND_LEVELS } from '@/utils/sound-volume'
 import { SOUNDS_AND_ANIMATIONS } from '@/utils/settings-transfer'
@@ -125,8 +158,9 @@ export default {
       SOUND_LEVELS,
       SOUNDS_AND_ANIMATIONS,
       uploadError: null,
-      // the events opened to show their kinds of piece
-      opened: []
+      // the events opened to show their kinds of piece, and those showing their animation's steps
+      opened: [],
+      stepsOpened: []
     }
   },
 
@@ -161,26 +195,57 @@ export default {
       ]
     },
 
-    animItems () {
-      return ANIM_STYLES.map(a => ({ value: a, text: this.$t('settings.sounds.anim-' + a) }))
+    timingItems () {
+      return STEP_TIMINGS.map(t => ({ value: t, text: this.$t('settings.sounds.timing-' + t) }))
     },
 
     kindSoundItems () {
       return [{ value: SAME, text: this.$t('settings.sounds.same-as-event') }, ...this.soundItems]
     },
 
-    kindAnimItems () {
-      return [{ value: SAME, text: this.$t('settings.sounds.same-as-event') }, ...this.animItems]
+    kindTimingItems () {
+      return [{ value: SAME, text: this.$t('settings.sounds.same-as-event') }, ...this.timingItems]
     },
 
-    // the rows shown: every event, an opened one followed by its kinds of piece
+    // the expansions' subgroups: as the game lists its expansions (Expansion.all()), the fan ones
+    // (an addon's, a fan element) after them by their name in this language
+    expansionSubgroups () {
+      const all = Expansion.all()
+      const order = id => all.findIndex(e => e.name === id && !e.fan)
+      const ids = [...new Set(EVENTS.map(e => e.group).filter(g => g.startsWith('expansion.')).map(g => g.slice('expansion.'.length)))]
+      const label = id => EXPANSION_GROUPS[id] || 'expansion.' + kebabCase(id)
+      return ids
+        .map(id => ({ id: 'expansion.' + id, label: label(id), order: order(id) }))
+        .sort((a, b) => {
+          if (a.order >= 0 && b.order >= 0) return a.order - b.order
+          if (a.order >= 0 || b.order >= 0) return a.order >= 0 ? -1 : 1
+          return this.collate(this.$t(a.label), this.$t(b.label))
+        })
+    },
+
+    // the rows shown: each group and subgroup with a heading, then its events, an opened one
+    // followed by its kinds of piece (by their name in this language)
     rows () {
       const rows = []
-      for (const ev of EVENTS) {
-        rows.push({ key: ev.key, label: 'game.event-type.' + ev.key.replace('.', '-'), anim: !!ev.anim, variants: ev.variants || null })
-        if (ev.variants && this.opened.includes(ev.key)) {
-          for (const [kind, label] of Object.entries(VARIANTS[ev.variants])) {
-            rows.push({ key: `${ev.key}.${kind}`, label, anim: !!ev.anim, variant: true })
+      for (const group of EVENT_GROUPS) {
+        const subgroups = group.id === 'expansion'
+          ? this.expansionSubgroups
+          : group.subgroups.map(([id, label]) => ({ id: `${group.id}.${id}`, label }))
+        const listed = subgroups.map(s => ({ ...s, events: EVENTS.filter(e => e.group === s.id) })).filter(s => s.events.length)
+        if (!listed.length) continue
+        rows.push({ key: 'group:' + group.id, label: group.label, heading: 1 })
+        for (const sub of listed) {
+          rows.push({ key: 'group:' + sub.id, label: sub.label, heading: 2 })
+          for (const ev of sub.events) {
+            // its steps, in the order they run
+            const steps = ev.steps ? STEPS.filter(s => s in ev.steps) : null
+            this.pushEventRow(rows, { key: ev.key, label: eventLabel(ev), steps, variants: ev.variants || null })
+            if (ev.variants && this.opened.includes(ev.key)) {
+              Object.entries(VARIANTS[ev.variants])
+                .map(([kind, label]) => ({ key: `${ev.key}.${kind}`, label, steps, variant: true }))
+                .sort((a, b) => this.collate(this.$t(a.label), this.$t(b.label)))
+                .forEach(row => this.pushEventRow(rows, row))
+            }
           }
         }
       }
@@ -189,6 +254,17 @@ export default {
   },
 
   methods: {
+    // an event's row, and below it (opened) its steps
+    pushEventRow (rows, row) {
+      rows.push(row)
+      if (row.steps && this.stepsOpened.includes(row.key)) rows.push({ key: row.key + ':steps', stepsOf: row })
+    },
+
+    // names compared as this language sorts them
+    collate (a, b) {
+      return String(a).localeCompare(String(b), this.$i18n && this.$i18n.locale)
+    },
+
     // the event's choice now
     setting (key) {
       return eventSetting(key, this.$store.state.settings)
@@ -200,9 +276,22 @@ export default {
       return this.setting(row.key).sound || NONE
     },
 
-    animValue (row) {
-      if (row.variant && ownSetting(row.key, this.$store.state.settings).anim === undefined) return SAME
-      return this.setting(row.key).anim
+    // a step's timing as set; a kind without its own, "same as the event"
+    stepValue (row, step) {
+      const own = ownSetting(row.key, this.$store.state.settings)
+      if (row.variant && (own.steps || {})[step] === undefined && own.anim === undefined) return SAME
+      return (this.setting(row.key).steps || {})[step]
+    },
+
+    // the steps that run, by their short names (none: off)
+    stepsSummary (row) {
+      const steps = this.setting(row.key).steps || {}
+      const on = row.steps.filter(s => steps[s] && steps[s] !== 'off')
+      return on.length ? on.map(s => this.$t('settings.sounds.step-short-' + s)).join(' · ') : this.$t('settings.sounds.timing-off')
+    },
+
+    toggleSteps (key) {
+      this.stepsOpened = this.stepsOpened.includes(key) ? this.stepsOpened.filter(k => k !== key) : [...this.stepsOpened, key]
     },
 
     toggle (key) {
@@ -224,8 +313,23 @@ export default {
       this.patch(key, 'sound', value === NONE ? null : value)
     },
 
-    setAnim (key, value) {
-      this.patch(key, 'anim', value)
+    // a step's timing set, or (SAME) dropped: the kind follows its event's again. An old choice of
+    // the whole animation (anim) becomes the steps it meant.
+    setStep (key, step, value) {
+      const own = { ...(this.eventFx[key] || {}) }
+      let steps = { ...(own.steps || {}) }
+      if (own.anim !== undefined) {
+        steps = { ...(this.setting(key).steps || {}), ...steps }
+        delete own.anim
+      }
+      if (value === SAME) delete steps[step]
+      else steps[step] = value
+      if (Object.keys(steps).length) own.steps = steps
+      else delete own.steps
+      const eventFx = { ...this.eventFx }
+      if (Object.keys(own).length) eventFx[key] = own
+      else delete eventFx[key]
+      this.$store.dispatch('settings/updateShared', { eventFx })
     },
 
     reset () {
@@ -299,6 +403,17 @@ export default {
 .events
   margin-top: 8px
 
+// Common / Game / Expansions, and their subgroups (Meeples, The Tower, …)
+.group-heading
+  font-weight: bold
+  &.level-1
+    margin-top: 14px
+    font-size: 1.05em
+    border-bottom: 1px solid currentColor
+  &.level-2
+    margin-top: 6px
+    opacity: 0.8
+
 .event-row
   display: grid
   grid-template-columns: minmax(180px, 1.3fr) minmax(140px, 1fr) 36px minmax(110px, 0.7fr)
@@ -323,4 +438,32 @@ export default {
 .no-anim
   opacity: 0.5
   text-align: center
+
+.steps-toggle
+  justify-content: flex-start
+  text-transform: none
+  letter-spacing: normal
+  min-width: 0
+
+.steps-summary
+  overflow: hidden
+  text-overflow: ellipsis
+
+// an event's steps, below it: a timing per step
+.steps-row
+  display: flex
+  flex-wrap: wrap
+  gap: 4px 16px
+  padding: 2px 0 8px 28px
+
+.step
+  display: flex
+  align-items: center
+  gap: 6px
+  min-width: 220px
+
+.step-name
+  flex: 0 0 auto
+  font-size: 0.9em
+  opacity: 0.85
 </style>

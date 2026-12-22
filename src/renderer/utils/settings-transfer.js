@@ -14,7 +14,7 @@
 // to one of them (test/ui/settings-transfer.spec.js fails otherwise).
 
 import { putUploadedSound, uploadedSoundRecords } from '@/utils/uploaded-sounds'
-import { ANIM_STYLES } from '@/utils/event-fx'
+import { STEPS, STEP_TIMINGS } from '@/utils/event-fx'
 import { LOCALES } from '@/constants/locales'
 
 export const SETTINGS_FORMAT = 'fcz-settings'
@@ -58,7 +58,11 @@ function mySetup (entry) {
   return { size: entry.size, setup: entry.setup }
 }
 
-// the events' choices: { <event key>: { sound: a text or null, anim: a style } }, nothing else
+// an old saved choice of a whole animation (before its steps)
+const OLD_ANIM_STYLES = ['off', 'quick', 'full']
+
+// the events' choices: { <event key>: { sound: a text or null, steps: { step: timing }, anim: an old
+// style } }, nothing else
 function eventFx (value) {
   if (!isObject(value)) return undefined
   const out = {}
@@ -66,7 +70,12 @@ function eventFx (value) {
     if (!/^[\w.-]{1,80}$/.test(key) || key === '__proto__' || !isObject(fx)) continue
     const own = {}
     if (fx.sound === null || (typeof fx.sound === 'string' && fx.sound.length <= 80)) own.sound = fx.sound
-    if (ANIM_STYLES.includes(fx.anim)) own.anim = fx.anim
+    if (OLD_ANIM_STYLES.includes(fx.anim)) own.anim = fx.anim
+    if (isObject(fx.steps)) {
+      const steps = {}
+      for (const step of STEPS) if (STEP_TIMINGS.includes(fx.steps[step])) steps[step] = fx.steps[step]
+      if (Object.keys(steps).length) own.steps = steps
+    }
     if (Object.keys(own).length) out[key] = own
   }
   return out

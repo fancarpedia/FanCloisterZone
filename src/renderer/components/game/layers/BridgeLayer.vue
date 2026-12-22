@@ -2,10 +2,13 @@
   <g id="bridge-layer">
     <g
       v-for="bridge in bridges"
+      v-show="!placingOnBoard.keys.includes(bridgeKey(bridge.position, bridge.location))"
       :key="positionAsKey(bridge.position)"
       :transform="transformPosition(bridge.position)"
     >
+      <!-- data-place-anchor: where a bridge just placed lands (utils/piece-flights); hidden till then -->
       <path
+        :data-place-anchor="bridgeKey(bridge.position, bridge.location)"
         d="M 0 540 L 0 360 L 900 360 L 900 540 L 765 540 C 765 392 135 392 135 540 Z"
         :fill="fillColor(bridge)"
         fill-opacity="0.75"
@@ -20,9 +23,15 @@
 <script>
 import { mapState } from 'vuex'
 import LayerMixin from '@/components/game/layers/LayerMixin'
+import { bridgeKey } from '@/utils/piece-flights'
+import { placingOnBoard } from '@/utils/token-flight'
 
 export default {
   mixins: [LayerMixin],
+
+  data () {
+    return { placingOnBoard }
+  },
 
   computed: mapState({
     emphasis: state => state.board.layers.EmphasizeLayer?.emphasis,
@@ -30,6 +39,8 @@ export default {
   }),
 
   methods: {
+    bridgeKey,
+
     // The bridge's own colour, and nothing else's business. Highlighting must not touch it:
     // different kinds of bridge are coming, each with its own colour, and repainting the fill
     // would throw that away exactly when the player is looking at it. A kind-specific colour

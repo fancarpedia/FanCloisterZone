@@ -9,7 +9,7 @@ import Vue from 'vue'
 import { queueAnimation } from '@/utils/animation-queue'
 import { followPlace, rememberedPlace, screenBox } from '@/utils/dragon-flight'
 import { noMotion } from '@/utils/quiet'
-import { animStyle } from '@/utils/event-fx'
+import { animStyle, stepMs, stopMs } from '@/utils/event-fx'
 
 // the board pieces flying there now (TokenLayer placeOnBoard: their data-place-anchor keys, e.g.
 // 'rp-3,4'): hidden on the board till they land, and what they score is shown only then (ScoreLayer)
@@ -28,6 +28,18 @@ export const BACK_MS = 900
 /** How long a piece's flight onto the board takes (flyToken): stopping in the middle, or not. */
 export function placementFlightMs (pause) {
   return pause ? GROW_MS + SHOWN_MS + LAND_MS : THROUGH_MS
+}
+
+// A flight's times by its event's steps (utils/event-fx): flying from where it was, stopping in
+// the middle (`pause`: another player's move; else the stop for the player's own), landing — and
+// an undo (`undo`): its Return step instead of both flights. No stop: one smooth flight through
+// the middle, its time by the two flights'.
+export function flightTimes (event, { pause = true, undo = false } = {}) {
+  const fromMs = undo ? stepMs(event, 'back', GROW_MS) : stepMs(event, 'from', GROW_MS)
+  const toMs = undo ? stepMs(event, 'back', LAND_MS) : stepMs(event, 'to', LAND_MS)
+  const shownMs = stopMs(event, !pause, SHOWN_MS)
+  const throughMs = Math.round(THROUGH_MS * (fromMs + toMs) / (GROW_MS + LAND_MS))
+  return { fromMs, shownMs, toMs, throughMs }
 }
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
@@ -84,15 +96,17 @@ export function spriteContent (asset, id, { boxClass = '', svgClass = '' } = {})
 // starts (its turn in the queue has come), e.g. to hide the board's own piece only then.
 // `event`: the game event it shows (utils/event-fx): its animation style — off (no flight), quick
 // (no stop in the middle) or full (as asked)
-export function flyToken (from, to, content, { pause = true, turn = {}, line = false, onStart = null, event = null } = {}) {
+// `undo`: a piece taken back by an undo, by the event's Return step
+export function flyToken (from, to, content, { pause = true, turn = {}, line = false, onStart = null, event = null, undo = false } = {}) {
   // where it lands: its place looked up then, or where it was now (gone meanwhile: scored, …)
   const place = rememberedPlace(to)
-  const look = { turn, line, toEl: to }
+  const times = flightTimes(event, { pause, undo })
+  const look = { turn, line, toEl: to, times }
   const style = animStyle(event)
   return queueAnimation(() => {
     if (onStart) onStart()
     if (style === 'off') return
-    return pause && style !== 'quick' ? fly(from, place, content, look) : flyThrough(from, place, content, look)
+    return times.shownMs > 0 ? fly(from, place, content, look) : flyThrough(from, place, content, look)
   })
 }
 
@@ -128,13 +142,14 @@ const turnsOf = (turn, source, toEl) => {
  */
 export function flyTogether (flights, { pause = true, event = null } = {}) {
   const style = animStyle(event)
+  const times = flightTimes(event, { pause })
   const list = flights.map(f => ({ ...f, place: rememberedPlace(f.to) }))
   return queueAnimation(() => {
     if (style === 'off' || !list.length) return
     const size = typeof window === 'undefined' ? 0 : Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
     return Promise.all(list.map((f, i) => {
-      const look = { toEl: f.to, dx: (i - (list.length - 1) / 2) * size * 1.15 }
-      return pause && style !== 'quick' ? fly(f.from, f.place, f.content, look) : flyThrough(f.from, f.place, f.content, look)
+      const look = { toEl: f.to, dx: (i - (list.length - 1) / 2) * size * 1.15, times }
+      return times.shownMs > 0 ? fly(f.from, f.place, f.content, look) : flyThrough(f.from, f.place, f.content, look)
     }))
   })
 }
@@ -155,8 +170,10 @@ export function pointsContent (text, colorClass) {
  * kept, e.g. the common supply), shrinking on the way. Not queued: it ends what has been shown.
  * Resolves once it has arrived (at once with reduced motion).
  */
+// (its time: the event's two flights, from where it was and to where it goes)
 export async function flyBack (from, to, content, { event = null } = {}) {
   if (animStyle(event) === 'off' || typeof document === 'undefined') return
+  const backMs = Math.round(BACK_MS * (stepMs(event, 'from', 1000) + stepMs(event, 'to', 1000)) / 2000)
   // an element, or its screen box read earlier (it may be gone from the board by now)
   const start = from && from.getBoundingClientRect ? screenBox(from) : from
   // turned as it lay there (the board's rotation, its own), upright where it is kept
@@ -188,7 +205,7 @@ export async function flyBack (from, to, content, { event = null } = {}) {
       { transform: turned ? `rotate(${startDeg}deg)` : 'none', opacity: 1 },
       e ? { transform: toward(e, size, start.x, start.y, { deg: turned ? 0 : null }), opacity: 0.9 } : { transform: upright('scale(0.05)', turned), opacity: 0 }
     ]
-    await followPlace(box.animate(framesFor(end), { duration: BACK_MS, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' }), place, framesFor)
+    await followPlace(box.animate(framesFor(end), { duration: backMs, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' }), place, framesFor)
   } finally {
     box.remove()
   }
@@ -196,7 +213,7 @@ export async function flyBack (from, to, content, { event = null } = {}) {
 
 // through the middle of the window without stopping there: one smooth flight from where it was
 // kept, growing and glowing on the way through the middle, onto its place
-async function flyThrough (from, to, content, { turn = {}, line = false, toEl = null, dx = 0 } = {}) {
+async function flyThrough (from, to, content, { turn = {}, line = false, toEl = null, dx = 0, times = null } = {}) {
   if (reducedMotion() || typeof document === 'undefined') return
   const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
   const cx = window.innerWidth / 2 + dx
@@ -229,14 +246,15 @@ async function flyThrough (from, to, content, { turn = {}, line = false, toEl = 
       { transform: upright('scale(1)', turning), filter: glow, opacity: 1 },
       { transform: e ? lying(e, size, cx, cy, toDeg, line, turning) : upright('scale(0.05)', turning), filter: noGlow, opacity: e ? 1 : 0 }
     ]
-    await followPlace(box.animate(framesFor(end), { duration: THROUGH_MS, easing: 'ease-in-out', fill: 'forwards' }), to, framesFor)
+    await followPlace(box.animate(framesFor(end), { duration: times ? times.throughMs : THROUGH_MS, easing: 'ease-in-out', fill: 'forwards' }), to, framesFor)
   } finally {
     box.remove()
   }
 }
 
 // `dx`: shown that far right of the window's middle (side by side with others, flyTogether)
-async function fly (from, to, content, { turn = {}, line = false, toEl = null, dx = 0 } = {}) {
+async function fly (from, to, content, { turn = {}, line = false, toEl = null, dx = 0, times = null } = {}) {
+  const { fromMs, shownMs, toMs } = times || { fromMs: GROW_MS, shownMs: SHOWN_MS, toMs: LAND_MS }
   if (reducedMotion() || typeof document === 'undefined') return
   const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
   const cx = window.innerWidth / 2 + dx
@@ -264,15 +282,15 @@ async function fly (from, to, content, { turn = {}, line = false, toEl = null, d
     await box.animate([
       start ? { transform: lying(start, size, cx, cy, fromDeg, line, turning), filter: noGlow, opacity: 1 } : { transform: upright('scale(0.05)', turning), filter: noGlow, opacity: 0 },
       { transform: upright('scale(1)', turning), filter: glow, opacity: 1 }
-    ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
-    await sleep(SHOWN_MS)
+    ], { duration: fromMs, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
+    await sleep(shownMs)
     const end = to()
     // its place followed while it lands: the board zoomed, panned or turned meanwhile
     const framesFor = e => [
       { transform: upright('scale(1)', turning), filter: glow, opacity: 1 },
       { transform: e ? lying(e, size, cx, cy, toDeg, line, turning) : upright('scale(0.05)', turning), filter: noGlow, opacity: e ? 1 : 0 }
     ]
-    await followPlace(box.animate(framesFor(end), { duration: LAND_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }), to, framesFor)
+    await followPlace(box.animate(framesFor(end), { duration: toMs, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }), to, framesFor)
   } finally {
     box.remove()
   }

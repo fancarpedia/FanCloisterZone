@@ -6,7 +6,7 @@
 // away. The next turn is held till it is over, as for the award flights.
 
 import { bus } from '@/utils/event-bus'
-import { animStyle, playEventSound } from '@/utils/event-fx'
+import { animStyle, playEventSound, stepMs } from '@/utils/event-fx'
 import { isMeteoriteImpact, meteoriteImpactPicture } from '@/utils/meteorite-history'
 
 const PAN_MS = 650
@@ -91,7 +91,7 @@ export async function flyMeteorite (to) {
     await box.animate([
       { transform: `translate(${-x}px, ${-y}px) scale(0.6)` },
       { transform: 'translate(0px, 0px) scale(1)' }
-    ], { duration: METEOR_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
+    ], { duration: stepMs('meteorite-impact', 'from', METEOR_MS), easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
   } finally {
     box.remove()
   }
@@ -121,11 +121,13 @@ export async function playMeteoriteImpacts (impacts, board, { sound }) {
     await flyMeteorite(typeof document === 'undefined' ? null : document.querySelector('[data-meteorite-crater]'))
     if (sound) playEventSound('meteorite-impact')
     board.show('MeteoriteBlastLayer', { position: crater, positions: item.impact.positions, blastKey: Date.now() })
-    await sleep(BLAST_TO_CLEAR_MS)
+    // the blast: its Explode step
+    const blastMs = stepMs('meteorite-impact', 'explode', BLAST_MS)
+    await sleep(Math.round(blastMs * BLAST_TO_CLEAR_MS / BLAST_MS))
     board.hide('EventMeeplesLayer')
     board.hide('NeutralFigureGhostLayer')
     board.show('EmphasizeLayer', { emphasis: { ...emphasis, golds: [] } })
-    await sleep(BLAST_MS - BLAST_TO_CLEAR_MS)
+    await sleep(blastMs - Math.round(blastMs * BLAST_TO_CLEAR_MS / BLAST_MS))
     board.hide('MeteoriteBlastLayer')
     board.hide('EmphasizeLayer')
   }

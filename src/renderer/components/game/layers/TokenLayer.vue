@@ -194,7 +194,7 @@ import LayerMixin from '@/components/game/layers/LayerMixin'
 import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 import Dice from '@/components/game/tokens/Dice'
 import AnimalToken from '@/components/game/tokens/AnimalToken'
-import { animStyle, playEventSound, variantKey } from '@/utils/event-fx'
+import { animStyle, playEventSound, stepMs, variantKey } from '@/utils/event-fx'
 import { revealAxis } from '@/utils/royal-privileges'
 import { commonSupplyElement } from '@/utils/award-flight'
 import { royalPrivilegeSupply } from '@/utils/royal-privileges-flight'
@@ -628,6 +628,7 @@ export default {
         deg: this.boardRotation || 0,
         back: { src: TOKEN_BACK_SRC },
         face: { component: RoyalPrivilegeFace, props: { type: shown.type, rotation: shown.rotation } },
+        event: variantKey('token-placed', 'ROYAL_PRIVILEGE'),
         beforeDive: () => {
           highlight = this.showHighlight({
             kind: shown.type,
@@ -661,7 +662,8 @@ export default {
         deg: 0,
         back: roll ? { component: Dice, props: { value: roll.value } } : null,
         face: { src: SHIELD_SRC[shield.token] },
-        startEl: commonSupplyElement
+        startEl: commonSupplyElement,
+        event: 'dicesix-roll'
       })
     },
 
@@ -737,7 +739,8 @@ export default {
       const deg = screenAngle(el)
       const pause = !movedByMe(this.$store)
       await this.$nextTick()
-      await flyToken(() => from, to, content(), { pause, event: variantKey('token-placed', tokenOfAnchor(key)), ...look, turn: { from: () => deg, ...(look.turn || {}) } })
+      // an undo: the placement's Return step (utils/event-fx)
+      await flyToken(() => from, to, content(), { pause, event: variantKey('token-placed', tokenOfAnchor(key)), undo: true, ...look, turn: { from: () => deg, ...(look.turn || {}) } })
     },
 
     // a piece put on the board (key: its data-place-anchor) flies there from `from()`, shown in
@@ -767,7 +770,8 @@ export default {
         axis: Math.random() < 0.5 ? 'horizontal' : 'vertical',
         deg: 0,
         back: { component: Dice, props: { value: 0 } },
-        face: { component: Dice, props: { value: roll.value } }
+        face: { component: Dice, props: { value: roll.value } },
+        event: 'dicesix-roll'
       })
     },
 
@@ -859,8 +863,8 @@ export default {
       await shown.box.animate([
         rect && rect.width ? { transform: at(rect), filter: noGlow } : { transform: 'scale(0.05)', filter: noGlow },
         { transform: 'translate(0px, 0px) scale(1)', filter: glow }
-      ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
-      await sleep(SHOWN_MS)
+      ], { duration: stepMs('token-placed.big-top', 'from', GROW_MS), easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
+      await sleep(stepMs('token-placed.big-top', 'stop', SHOWN_MS))
       if (this._isDestroyed) return
       // one copy into each scorer's points (wherever their panel is now)
       const targets = reveal.scorers
@@ -871,7 +875,7 @@ export default {
         await shown.box.animate([
           { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
           { transform: 'translate(0px, 0px) scale(0.6)', opacity: 0 }
-        ], { duration: RETURN_MS, easing: 'ease-in', fill: 'forwards' }).finished
+        ], { duration: stepMs('token-placed.big-top', 'to', RETURN_MS), easing: 'ease-in', fill: 'forwards' }).finished
         this.removeOverlay(shown)
         return
       }
@@ -880,7 +884,7 @@ export default {
       await Promise.all(copies.map((copy, i) => copy.box.animate([
         { transform: 'translate(0px, 0px) scale(1)', filter: glow, opacity: 1 },
         { transform: at(targets[i]), filter: noGlow, opacity: 1 }
-      ], { duration: RETURN_MS * 1.5, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished))
+      ], { duration: stepMs('token-placed.big-top', 'to', RETURN_MS * 1.5), easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished))
       for (const copy of copies) this.removeOverlay(copy)
     },
 
@@ -950,7 +954,7 @@ export default {
       await overlay.box.animate([
         { transform: atAnchor(start), filter: noGlow },
         { transform: 'translate(0px, 0px) scale(1)', filter: glow }
-      ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
+      ], { duration: stepMs(event, 'from', GROW_MS), easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
       if (this._isDestroyed) return false
 
       // turned over: on the screen's axis, whatever the board's turn
@@ -959,13 +963,13 @@ export default {
         await overlay.back.animate([
           { transform: `rotate(${-deg}deg) ${flip}(1)` },
           { transform: `rotate(${-deg}deg) ${flip}(0)` }
-        ], { duration: FOLD_MS, easing: 'ease-in', fill: 'forwards' }).finished
+        ], { duration: stepMs(event, 'turn', FOLD_MS), easing: 'ease-in', fill: 'forwards' }).finished
         await overlay.face.animate([
           { transform: `rotate(${-deg}deg) ${flip}(0) rotate(${deg}deg)` },
           { transform: `rotate(${-deg}deg) ${flip}(1) rotate(${deg}deg)` }
-        ], { duration: FOLD_MS, easing: 'ease-out', fill: 'forwards' }).finished
+        ], { duration: stepMs(event, 'turn', FOLD_MS), easing: 'ease-out', fill: 'forwards' }).finished
       }
-      await sleep(SHOWN_MS)
+      await sleep(stepMs(event, 'stop', SHOWN_MS))
       if (this._isDestroyed) return false
 
       if (beforeDive) beforeDive()
@@ -975,7 +979,7 @@ export default {
       await overlay.box.animate([
         { transform: 'translate(0px, 0px) scale(1)', filter: glow },
         { transform: atAnchor(end), filter: 'drop-shadow(0 0 0 rgba(255, 210, 90, 0)) blur(1.5px)' }
-      ], { duration: RETURN_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
+      ], { duration: stepMs(event, 'to', RETURN_MS), easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
       this.removeOverlay(overlay)
       return true
     },

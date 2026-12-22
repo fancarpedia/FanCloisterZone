@@ -29,6 +29,8 @@ import { newMeteoriteImpacts, playMeteoriteImpacts } from '@/utils/meteorite-liv
 import { playBazaarSounds, playHistorySounds } from '@/utils/event-fx'
 import { rollNewDice } from '@/utils/dice-roll'
 import { flyScoresAndPrisoners } from '@/utils/score-flights'
+import { flyPlacedPieces } from '@/utils/piece-flights'
+import { movedByMe } from '@/utils/local-move'
 import { afterFlights, queueAnimation } from '@/utils/animation-queue'
 import { quietly } from '@/utils/quiet'
 import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
@@ -1854,12 +1856,14 @@ export const actions = {
       const gameFinished = state.phase !== response.phase && response.phase === 'GameOverPhase'
       // the sounds of the events this move added (Settings > Sounds & animations; those timed with
       // their animation are played there) and the bazaar's choices and bids; a die rolled tumbles
-      // in the middle; points fly to the scores, prisoners home (read before the prisons empty)
+      // in the middle; points fly to the scores, prisoners home (read before the prisons empty);
+      // tower pieces, bridges and followers out of the City of Carcassonne onto the board
       if (allowAutoCommit) {
         playHistorySounds(state.history, response.history)
         playBazaarSounds(state.bazaar, response.bazaar)
         rollNewDice(state.history, response.history)
         flyScoresAndPrisoners(state, response, getters.colorCssClass)
+        flyPlacedPieces(state, response, getters.colorCssClass, movedByMe(this))
       }
       // An award token received in a move played now (King, Robber Baron, Cleric, Serf, a cloister
       // token) flies into its player's supply (AwardTokenFlight) before the next turn shows: the

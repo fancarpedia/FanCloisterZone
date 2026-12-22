@@ -112,7 +112,8 @@ describe('sounds by what happened', () => {
     setEventFxSettings({ eventFx: { 'points': { sound: 'howl' }, 'points.city': { sound: 'roar' } } })
     expect(eventSetting('points.city').sound).toBe('roar')
     expect(eventSetting('points.road').sound).toBe('howl')
-    expect(eventSetting('points.road').anim).toBe('quick')
+    // the scorings' default: no stop in the middle
+    expect(eventSetting('points.road').steps).toEqual({ from: 'middle', stop: 'off', to: 'middle' })
   })
 
   it('the bazaar: a tile chosen, a bid, a tile won — each its sound', () => {

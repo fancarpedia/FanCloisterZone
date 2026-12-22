@@ -1,6 +1,6 @@
 import Vue, { set, del } from 'vue'
 
-import { animStyle, playEventSound } from '@/utils/event-fx'
+import { animStyle, playEventSound, stepMs } from '@/utils/event-fx'
 import { commonSupplyElement } from '@/utils/award-flight'
 import { commonSupplyItem } from '@/utils/supply-departures'
 
@@ -119,7 +119,9 @@ async function flyOne (place) {
     frames.push({ transform: `translate(${x}px, ${y}px) scale(${0.6 + 0.4 * t})` })
   }
   try {
-    await img.animate(frames, { duration: DEAL_FLY_MS, easing: 'ease-in-out', fill: 'forwards' }).finished
+    // its time: the event's two flights, from the common supply and onto its pile
+    const dealMs = Math.round((stepMs('royal-privileges-redealt', 'from', DEAL_FLY_MS) + stepMs('royal-privileges-redealt', 'to', DEAL_FLY_MS)) / 2)
+    await img.animate(frames, { duration: dealMs, easing: 'ease-in-out', fill: 'forwards' }).finished
   } catch (e) {
     // cancelled: it lands at once
   } finally {

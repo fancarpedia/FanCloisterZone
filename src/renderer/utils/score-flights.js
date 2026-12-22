@@ -16,7 +16,7 @@ const MEEPLES_SVG = require('~/assets/meeples.svg')
 // at most this many chips of one scoring at once (the final scoring scores a lot)
 const MAX_CHIPS = 6
 
-/** The events a move added, with their place in the history: [{ turn, idx, ev }]. */
+/** The events a move added, with their place in the history and their turn's player: [{ turn, idx, ev, player }]. */
 export function newTurnEvents (before, after) {
   if (!Array.isArray(before) || !Array.isArray(after) || !before.length) return []
   const grown = after.length - before.length
@@ -26,7 +26,7 @@ export function newTurnEvents (before, after) {
     const h = after[t]
     const was = (before[t] && before[t].events) || []
     const now = (h && h.events) || []
-    for (let i = was.length; i < now.length; i++) out.push({ turn: h.turn, idx: i, ev: now[i] })
+    for (let i = was.length; i < now.length; i++) out.push({ turn: h.turn, idx: i, ev: now[i], player: h.player })
   }
   return out
 }

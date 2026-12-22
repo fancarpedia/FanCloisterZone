@@ -6,7 +6,7 @@
 <script>
 import kebabCase from 'lodash/kebabCase'
 
-import { animStyle, eventKey, playEventSound } from '@/utils/event-fx'
+import { animStyle, eventKey, playEventSound, stepMs } from '@/utils/event-fx'
 import { addInFlight, awardFlights, commonSupplyElement, flightKey } from '@/utils/award-flight'
 import { queueAnimation } from '@/utils/animation-queue'
 import { PASSED_ON_TOKENS, TRADE_GOODS, awardSources, flightGroups, goodsFromKey, previousHolder } from '@/utils/award-holder'
@@ -187,14 +187,14 @@ export default {
       if (this.$store.state.settings.beep && !isQuiet()) {
         const sound = () => playEventSound(key)
         // as the award reaches the middle: after its detour to the feature that won it
-        const delay = !reduced && pieces.some(p => p.via) ? VIA_MS : 0
+        const delay = !reduced && pieces.some(p => p.via) ? stepMs(key, 'from', VIA_MS) : 0
         if (delay) setTimeout(() => { if (!this.destroyed) sound() }, delay)
         else sound()
       }
       if (reduced) return
       const n = pieces.length
       const size = Math.round(Math.min(Math.min(window.innerWidth, window.innerHeight) * SIZE, window.innerWidth * 0.9 / (n * GAP)))
-      await Promise.all(pieces.map((piece, i) => this.flyPiece(piece, size, (i - (n - 1) / 2) * size * GAP)))
+      await Promise.all(pieces.map((piece, i) => this.flyPiece(piece, size, (i - (n - 1) / 2) * size * GAP, key)))
     },
 
     // a meeple in its player's colour (player-colors: .color-N .meeple), as the panel draws it
@@ -215,8 +215,8 @@ export default {
     },
 
     // from where it starts (or from nothing), by the feature that won it (via), to the middle,
-    // shifted by dx, then into the supply
-    async flyPiece ({ ev, from, via }, size, dx) {
+    // shifted by dx, then into the supply — each part by its step of the event `key` (utils/event-fx)
+    async flyPiece ({ ev, from, via }, size, dx, key = null) {
       const cx = window.innerWidth / 2 + dx
       const cy = window.innerHeight / 2
       const box = isMeeple(ev) ? this.meepleBox(ev) : document.createElement('img')
@@ -245,7 +245,7 @@ export default {
           await box.animate([
             start ? { transform: start, filter: noGlow, opacity: 1 } : { transform: by, filter: noGlow, opacity: 0 },
             { transform: by, filter: noGlow, opacity: 1 }
-          ], { duration: VIA_MS, easing: 'ease-in-out', fill: 'forwards' }).finished
+          ], { duration: stepMs(key, 'from', VIA_MS), easing: 'ease-in-out', fill: 'forwards' }).finished
           if (this.destroyed) return
           start = by
         }
@@ -253,15 +253,15 @@ export default {
         await box.animate([
           start ? { transform: start, filter: noGlow, opacity: 1 } : { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
           { transform: 'scale(1)', filter: glow, opacity: 1 }
-        ], { duration: GROW_MS, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
-        await sleep(SHOWN_MS)
+        ], { duration: stepMs(key, 'from', GROW_MS), easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
+        await sleep(stepMs(key, 'stop', SHOWN_MS))
         if (this.destroyed) return
         // into the supply: wherever the panel is now (it may have scrolled meanwhile)
         const to = this.toward(this.target(ev), size, cx, cy)
         await box.animate([
           { transform: 'scale(1)', filter: glow, opacity: 1 },
           { transform: to || 'scale(0.05)', filter: noGlow, opacity: to ? 1 : 0 }
-        ], { duration: FLY_MS, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
+        ], { duration: stepMs(key, 'to', FLY_MS), easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
       } finally {
         box.remove()
         this.overlays = this.overlays.filter(o => o !== box)

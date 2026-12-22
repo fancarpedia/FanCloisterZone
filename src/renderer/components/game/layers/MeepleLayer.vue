@@ -58,7 +58,7 @@
         v-for="meeple in group.meeples"
         :key="meeple.id"
         :transform="`translate(${meeple.x} ${meeple.y})`"
-        :class="[colorCssClass(meeple.player), { placing: placingMeeples.includes(meeple.id) }]"
+        :class="[colorCssClass(meeple.player), { placing: placingMeeples.includes(meeple.id) || placingOnBoard.keys.includes(meepleKey(meeple.id)) }]"
         :data-meeple-anchor="meeple.id"
       >
         <!-- a shepherd taken by the wolf (board/wolfGhosts): its flock shaken, then shrinks and
@@ -286,7 +286,8 @@ import { isDragonStep } from '@/utils/dragon-history'
 import { commonSupplyElement } from '@/utils/award-flight'
 import { flyDragon, screenBox } from '@/utils/dragon-flight'
 import { bigTopReveal, bigTopScoredAtEnd } from '@/utils/big-top-flight'
-import { flyBack, flyToken, spriteContent } from '@/utils/token-flight'
+import { flyBack, flyToken, placingOnBoard, spriteContent } from '@/utils/token-flight'
+import { meepleKey } from '@/utils/piece-flights'
 import { queueAnimation } from '@/utils/animation-queue'
 import { commonSupplyItem, commonSupplyStart, takeDeparture } from '@/utils/supply-departures'
 import { isMyPlayer, justUndone, movedByMe } from '@/utils/local-move'
@@ -321,6 +322,8 @@ export default {
 
   data () {
     return {
+      // followers flying in from the City of Carcassonne (utils/piece-flights): hidden till they land
+      placingOnBoard,
       MEEPLES_SVG,
       NEUTRAL_SVG,
       BASE_SIZE,
@@ -721,6 +724,8 @@ export default {
   },
 
   methods: {
+    meepleKey,
+
     // The dragon placed on a volcano, in play: it flies there from where it stood (still drawn
     // there: this runs before the board is redrawn), or out of the common supply when it was not on
     // the board yet, with its wings flapping (sounds on: the beep setting) — played to the end, the
@@ -769,7 +774,10 @@ export default {
       if (!from) return
       const pause = !this.movedByMe()
       await this.$nextTick()
-      await flyDragon(from, () => commonSupplyItem(figure) || commonSupplyElement(), { figure: symbol, pause, event: variantKey('neutral-returned', figure) })
+      // an undo: the figure's move taken back (its Return step); else returned in play
+      const undo = justUndone(this.$store)
+      const event = undo ? variantKey('neutral-moved', figure) : variantKey('neutral-returned', figure)
+      await flyDragon(from, () => commonSupplyItem(figure) || commonSupplyElement(), { figure: symbol, pause, event, undo })
     },
 
     // a neutral figure moved in play (not loaded, not the same place)
@@ -924,7 +932,8 @@ export default {
       await this.$nextTick()
       const to = () => this.supplyFigure(meeple)
       const content = spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' })
-      await flyToken(() => from, to, content, { pause, event: variantKey('meeple-deployed', meeple.type) })
+      // an undo: the placement's Return step (utils/event-fx)
+      await flyToken(() => from, to, content, { pause, event: variantKey('meeple-deployed', meeple.type), undo: true })
     },
 
     // the Big Top on the board (data-neutral-anchor), or null

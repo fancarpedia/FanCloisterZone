@@ -1,12 +1,16 @@
 <template>
   <g id="tower-layer">
+    <!-- data-place-anchor: where a tower piece just placed lands (utils/piece-flights); till
+         then the tower shows its height before -->
     <g
       v-for="({ height, tile, point, rotation, transform, fill, textColor, stroke, outline }) in towerItems"
+      v-show="height > 0"
       :key="positionAsKey(tile.position)"
       :transform="`${transformPosition(tile.position)} ${transformRotation(rotation)} ${transform} translate(${point[0]} ${point[1]}) rotate(${-rotation} 0 0) ${upright()}`"
     >
       <rect
         class="tower"
+        :data-place-anchor="towerKey(tile.position)"
         x="-170" y="-170" width="340" height="340"
         :stroke="stroke" stroke-width="40" stroke-opacity="0.8" stroke-dasharray="38"
         :fill="fill" fill-opacity="0.65"
@@ -20,6 +24,8 @@
 import { mapState } from 'vuex'
 
 import LayerMixin from '@/components/game/layers/LayerMixin'
+import { towerKey } from '@/utils/piece-flights'
+import { placingOnBoard } from '@/utils/token-flight'
 
 export default {
   mixins: [LayerMixin],
@@ -46,8 +52,10 @@ export default {
           stroke = 'white'
           outline = false
         }
+        // a piece still flying here (utils/piece-flights): the height before it
+        const flying = placingOnBoard.keys.includes(towerKey(t.places[0]))
         return {
-          height: t.height,
+          height: flying ? t.height - 1 : t.height,
           tile,
           point,
           rotation,
@@ -59,6 +67,10 @@ export default {
         }
       })
     }
+  },
+
+  methods: {
+    towerKey
   }
 }
 </script>

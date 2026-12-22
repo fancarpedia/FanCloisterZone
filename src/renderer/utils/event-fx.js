@@ -3,17 +3,16 @@
 // EVENTS lists every event the board can show: each history event type, plus the moments that
 // have a sound of their own (a sheep or the wolf drawn, the dragon flying to a volcano, a
 // meteorite's impact, your turn, a chat message). Each has a sound (a built-in one, a sound the
-// player uploaded — utils/uploaded-sounds — or none) and, where it flies, an animation style:
-//   off   — no flight: the piece is simply where it goes
-//   quick — through the middle without stopping there
-//   full  — as the game shows it: held a moment in the middle for another player's move
-// The defaults are what the game did before the page existed.
+// player uploaded — utils/uploaded-sounds — or none) and, where it is animated, the steps of its
+// animation (STEPS: from where it was, the stop in the middle, turned over, …), each off / short /
+// middle / long. The defaults are what the game did before the page existed.
 //
 // The sound setting (beep: Game > Mute sound) still silences every sound, and a quiet move
 // (utils/quiet) or the system's reduced motion still has no sound / no animation.
 
 import { appRoot } from '@/utils/app-root'
 import { isQuiet, noMotion } from '@/utils/quiet'
+import { isDistrict } from '@/utils/coc-districts'
 import { uploadedSoundUrl } from '@/utils/uploaded-sounds'
 import { audioAtVolume, withSoundLevel } from '@/utils/sound-volume'
 import * as recorded from '@/utils/sheep-sound'
@@ -41,51 +40,106 @@ export const SOUNDS = {
   'whoosh': { play: () => whoosh.playWhoosh() }
 }
 
-export const ANIM_STYLES = ['off', 'quick', 'full']
+// An animation's steps, in the order they run (each event lists those it has, EVENTS steps):
+//   from     — flies from its original position (a supply, the board, a prison, its holder, off screen)
+//   stop     — stops in the middle of the window, another player's move
+//   stop-own — the same, the move of the player on this computer
+//   roll     — a die tumbles · turn — turned over to its face · explode — a blast where it lands
+//   to       — flies to its final position (the board, a supply, a prison, a score)
+//   back     — an undo: flies back to where it came from
+// Each step: off (none: at once) or short / middle / long; middle is how the game has always shown
+// it, short half of it, long one and a half. Every step off: no animation.
+export const STEPS = ['from', 'stop', 'stop-own', 'roll', 'turn', 'explode', 'to', 'back']
+export const STEP_TIMINGS = ['off', 'short', 'middle', 'long']
+const FACTORS = { off: 0, short: 0.5, middle: 1, long: 1.5 }
 
-// key: the history event type (a variant after a dot); sound: its default; anim: it flies;
+// the default steps (what the game did before they were settings)
+const M = 'middle'
+const FLY = { from: M, to: M }
+const SHOWN = { from: M, stop: M, to: M }
+// a piece placed: the player who placed it has seen it, no stop for them
+const PLACED = { 'from': M, 'stop': M, 'stop-own': 'off', 'to': M }
+
+// key: the history event type (a variant after a dot); sound: its default; steps: its animation's
+// steps with their default timing (none: no animation);
 // site: its sound is played where its animation runs (timed with it), not by playHistorySounds;
-// variants: its sub-rows, one per kind of piece (VARIANTS)
+// variants: its sub-rows, one per kind of piece (VARIANTS); group: where the settings page lists it
+// (EVENT_GROUPS: '<group>.<subgroup>'; 'expansion.<id>': under its expansion, EXPANSION_GROUPS);
+// label: its name when not game.event-type.<key, its dot a dash>
 export const EVENTS = [
-  { key: 'your-turn', sound: 'beep', site: true },
-  { key: 'chat-message', sound: 'beep', site: true },
-  { key: 'global-chat-message', sound: 'click', site: true },
-  { key: 'tile-placed', sound: null },
-  { key: 'tile-discarded', sound: null },
-  { key: 'bazaar-tile-selected', sound: null, site: true },
-  { key: 'bazaar-bid', sound: null, site: true },
-  { key: 'bazaar-tile-won', sound: null, site: true },
-  { key: 'tile-auctioned', sound: null },
-  { key: 'meeple-deployed', sound: null, anim: true, variants: 'meeple' },
-  { key: 'meeple-returned', sound: null, anim: true, variants: 'meeple' },
-  { key: 'meeple-captured', sound: null, anim: true, variants: 'meeple' },
-  { key: 'prisoners-exchange', sound: null, anim: true },
-  { key: 'ransom-paid', sound: null, anim: true },
-  { key: 'meeple-awarded', sound: 'mini-jump', anim: true, site: true },
-  { key: 'neutral-moved', sound: null, anim: true, variants: 'figure' },
-  { key: 'neutral-returned', sound: null, anim: true, variants: 'figure' },
-  { key: 'dragon-moved', sound: 'roar', anim: true, site: true },
-  { key: 'dragon-moved.volcano', sound: 'wings', anim: true, site: true },
-  { key: 'dragon-waiting', sound: 'wings', site: true },
-  { key: 'dragon-blocked', sound: null },
-  { key: 'token-placed', sound: null, anim: true, variants: 'token' },
-  { key: 'token-removed', sound: null, anim: true, variants: 'token' },
-  { key: 'token-placed.sheep', sound: 'bleat', anim: true, site: true },
-  { key: 'token-placed.wolf', sound: 'howl', anim: true, site: true },
-  { key: 'token-placed.big-top', sound: 'tadaa', anim: true, site: true },
-  { key: 'token-received', sound: 'victory', anim: true, site: true, variants: 'award' },
-  { key: 'meteorite-impact', sound: 'explosion', anim: true, site: true },
-  { key: 'royal-privileges-redealt', sound: 'whoosh', anim: true, site: true },
-  { key: 'castle-created', sound: 'fanfare', anim: true, site: true },
-  { key: 'double-turn', sound: null, anim: true },
-  { key: 'points', sound: null, anim: 'quick', variants: 'score' },
-  { key: 'dicesix-roll', sound: null, anim: true },
-  { key: 'flier-roll', sound: null, anim: true },
-  { key: 'flierdice-roll', sound: null, anim: true },
-  { key: 'la-porxada-option', sound: null },
-  { key: 'la-porxada-refused', sound: null },
-  { key: 'coop-lost', sound: null }
+  { key: 'your-turn', sound: 'beep', site: true, group: 'common.turn' },
+  { key: 'chat-message', sound: 'beep', site: true, group: 'common.chat' },
+  { key: 'global-chat-message', sound: 'click', site: true, group: 'common.chat' },
+  { key: 'tile-placed', sound: null, group: 'game.turn' },
+  { key: 'tile-discarded', sound: null, group: 'game.turn' },
+  { key: 'bazaar-tile-selected', sound: null, site: true, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS' },
+  { key: 'bazaar-bid', sound: null, site: true, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS' },
+  { key: 'bazaar-tile-won', sound: null, site: true, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS' },
+  { key: 'tile-auctioned', sound: null, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS' },
+  { key: 'meeple-deployed', sound: null, steps: { ...PLACED, back: M }, variants: 'meeple', group: 'game.meeples' },
+  { key: 'meeple-deployed.city-of-carcassonne', sound: null, steps: PLACED, group: 'expansion.COUNT', label: 'game.event-type.meeple-deployed-city-of-carcassonne' },
+  { key: 'meeple-returned', sound: null, steps: FLY, variants: 'meeple', group: 'game.meeples' },
+  { key: 'meeple-captured', sound: null, steps: FLY, variants: 'meeple', group: 'expansion.TOWER' },
+  { key: 'prisoners-exchange', sound: null, steps: SHOWN, group: 'expansion.TOWER' },
+  { key: 'ransom-paid', sound: null, steps: SHOWN, group: 'expansion.TOWER' },
+  { key: 'meeple-awarded', sound: 'mini-jump', steps: SHOWN, site: true, group: 'expansion.MINI_MEEPLE' },
+  { key: 'neutral-moved', sound: null, steps: { ...PLACED, back: M }, variants: 'figure', group: 'game.meeples' },
+  { key: 'neutral-returned', sound: null, steps: PLACED, variants: 'figure', group: 'game.meeples' },
+  { key: 'dragon-moved', sound: 'roar', steps: PLACED, site: true, group: 'expansion.PRINCESS_AND_DRAGON' },
+  { key: 'dragon-moved.volcano', sound: 'wings', steps: SHOWN, site: true, group: 'expansion.PRINCESS_AND_DRAGON' },
+  { key: 'dragon-waiting', sound: 'wings', site: true, group: 'expansion.PRINCESS_AND_DRAGON' },
+  { key: 'dragon-blocked', sound: null, group: 'expansion.PRINCESS_AND_DRAGON' },
+  { key: 'token-placed', sound: null, steps: { ...PLACED, back: M }, variants: 'token', group: 'game.tokens' },
+  { key: 'token-removed', sound: null, steps: FLY, variants: 'token', group: 'game.tokens' },
+  { key: 'token-placed.TOWER_PIECE', sound: null, steps: PLACED, group: 'expansion.TOWER', label: 'game.event-type.tower-piece-placed' },
+  { key: 'token-placed.BRIDGE', sound: null, steps: PLACED, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS', label: 'game.event-type.bridge-placed' },
+  { key: 'token-placed.sheep', sound: 'bleat', steps: SHOWN, site: true, group: 'expansion.HILLS_AND_SHEEP' },
+  { key: 'token-placed.wolf', sound: 'howl', steps: SHOWN, site: true, group: 'expansion.HILLS_AND_SHEEP' },
+  { key: 'token-placed.big-top', sound: 'tadaa', steps: SHOWN, site: true, group: 'expansion.UNDER_THE_BIG_TOP' },
+  { key: 'token-received', sound: 'victory', steps: SHOWN, site: true, variants: 'award', group: 'game.tokens' },
+  { key: 'meteorite-impact', sound: 'explosion', steps: { from: M, explode: M }, site: true, group: 'expansion.METEORITES' },
+  { key: 'royal-privileges-redealt', sound: 'whoosh', steps: FLY, site: true, group: 'expansion.ROYAL_PRIVILEGES' },
+  { key: 'castle-created', sound: 'fanfare', steps: SHOWN, site: true, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS' },
+  { key: 'double-turn', sound: null, steps: PLACED, group: 'expansion.TRADERS_AND_BUILDERS' },
+  { key: 'points', sound: null, steps: { from: M, stop: 'off', to: M }, variants: 'score', group: 'game.turn' },
+  { key: 'dicesix-roll', sound: null, steps: { roll: M, from: M, turn: M, stop: M, to: M }, group: 'expansion.GAMBLERS_LUCK' },
+  { key: 'flier-roll', sound: null, steps: { roll: M, stop: M }, group: 'expansion.FLIER' },
+  { key: 'flierdice-roll', sound: null, steps: { roll: M, stop: M }, group: 'expansion.THE_FLYING_MACHINES_2' },
+  { key: 'la-porxada-option', sound: null, group: 'expansion.LA_PORXADA' },
+  { key: 'la-porxada-refused', sound: null, group: 'expansion.LA_PORXADA' },
+  { key: 'coop-lost', sound: null, group: 'game.turn' }
 ]
+
+// The settings page's groups, in order, each with its subgroups (id: name); the expansions' own
+// subgroups follow (EXPANSION_GROUPS).
+export const EVENT_GROUPS = [
+  { id: 'common', label: 'settings.sounds.group-common', subgroups: [['turn', 'settings.sounds.group-turn'], ['chat', 'chat.chat']] },
+  { id: 'game', label: 'menu.game', subgroups: [['meeples', 'game-setup.components.followers'], ['tokens', 'game-setup.components.tokens'], ['turn', 'settings.sounds.group-turn']] },
+  { id: 'expansion', label: 'settings.sounds.group-expansions', subgroups: [] }
+]
+
+// The expansions an event belongs to: { id (an Expansion's name, models/expansions): its name }.
+// Listed as the game's expansions are (Expansion.all()); the fan ones (an addon's, or a fan
+// element without an expansion of its own) after them, by their name.
+export const EXPANSION_GROUPS = {
+  TRADERS_AND_BUILDERS: 'expansion.traders-and-builders',
+  PRINCESS_AND_DRAGON: 'expansion.princess-and-dragon',
+  TOWER: 'expansion.tower',
+  BRIDGES_CASTLES_AND_BAZAARS: 'expansion.bridges-castles-and-bazaars',
+  HILLS_AND_SHEEP: 'expansion.hills-and-sheep',
+  UNDER_THE_BIG_TOP: 'expansion.under-the-big-top',
+  COUNT: 'expansion.count',
+  FLIER: 'expansion.flier',
+  GAMBLERS_LUCK: 'expansion.gamblers-luck',
+  METEORITES: 'expansion.meteorites',
+  THE_FLYING_MACHINES_2: 'expansion.the-flying-machines-2',
+  LA_PORXADA: 'expansion.la-porxada',
+  ROYAL_PRIVILEGES: 'game.element.royal-privileges',
+  MINI_MEEPLE: 'game.element.mini-follower'
+}
+
+/** An event's name on the settings page (a locale key). */
+export const eventLabel = ev => ev.label || 'game.event-type.' + ev.key.replace('.', '-')
 
 // The kinds of piece an event may have its own choice for: { id (as in the event key): its name
 // (existing locale keys where there are; settings.sounds.* else) }. A kind's choice falls back to
@@ -122,11 +176,9 @@ export const VARIANTS = {
   },
   token: {
     GOLD: element('gold'),
-    BRIDGE: element('bridge'),
     CASTLE: element('castle'),
     FERRY: element('ferry'),
     TUNNEL: element('tunnel'),
-    TOWER_PIECE: element('tower'),
     BLACK_TOWER_PIECE: element('black-tower'),
     WHITE_TOWER_PIECE: element('white-tower'),
     LB_SHED: 'game.scoring.item-shed',
@@ -218,6 +270,8 @@ export function scoringOf (ev) {
 /** A history event's key (with its kind of piece, where it has one). */
 export function eventKey (ev) {
   if (!ev || !ev.type) return null
+  // a follower placed from the City of Carcassonne (Count): a row of its own
+  if (ev.type === 'meeple-deployed' && ev.from && isDistrict(ev.from.location)) return 'meeple-deployed.city-of-carcassonne'
   if (ev.type.startsWith('meeple-')) return variantKey(ev.type, ev.meeple)
   if (ev.type.startsWith('neutral-')) return variantKey(ev.type, ev.figure)
   if (ev.type.startsWith('token-')) return variantKey(ev.type, ev.token)
@@ -238,9 +292,28 @@ export function setEventFxSettings (value) {
   override = value
 }
 
-/** An event's choice: { sound: a built-in id | 'upload:<id>' | null, anim: off | quick | full }
- *  (`from`: the settings to read; the store's by default). A kind of piece without a row of its
- *  own (meeple-deployed.Builder) takes its event's choice where it has none. */
+/** An event's steps as set: { step: timing } for the steps it has (EVENTS; null: no animation).
+ *  An old saved choice (anim: off — every step off; quick — no stop in the middle) still counts. */
+function stepsOf (key, from) {
+  const fx = (from && from.eventFx) || {}
+  const own = fx[key] || {}
+  const base = baseOf(key)
+  const listed = BY_KEY[key]
+  // a kind of piece: its event's steps, its own where it has them
+  const defaults = listed ? (listed.steps || null) : (base !== key ? stepsOf(base, from) : null)
+  if (!defaults) return null
+  const out = { ...defaults }
+  if (own.anim === 'off') for (const step of Object.keys(out)) out[step] = 'off'
+  else if (own.anim === 'quick') for (const step of ['stop', 'stop-own']) if (step in out) out[step] = 'off'
+  for (const [step, timing] of Object.entries(own.steps || {})) {
+    if (step in out && STEP_TIMINGS.includes(timing)) out[step] = timing
+  }
+  return out
+}
+
+/** An event's choice: { sound: a built-in id | 'upload:<id>' | null, steps: { step: timing } | null
+ *  (no animation) } (`from`: the settings to read; the store's by default). A kind of piece
+ *  without a row of its own (meeple-deployed.Builder) takes its event's choice where it has none. */
 export function eventSetting (key, from = settings()) {
   const fx = (from && from.eventFx) || {}
   const own = fx[key] || {}
@@ -248,9 +321,7 @@ export function eventSetting (key, from = settings()) {
   const listed = BY_KEY[key]
   const parent = !listed && base !== key ? eventSetting(base, from) : null
   const sound = own.sound !== undefined ? own.sound : (listed ? listed.sound : (parent ? parent.sound : null))
-  // (an event may list its own default style: `anim: 'quick'`)
-  const anim = ANIM_STYLES.includes(own.anim) ? own.anim : (listed && ANIM_STYLES.includes(listed.anim) ? listed.anim : (parent ? parent.anim : 'full'))
-  return { sound, anim }
+  return { sound, steps: stepsOf(key, from) }
 }
 
 /** The choice saved for exactly this key ({} : none, it falls back), for the settings page. */
@@ -258,10 +329,31 @@ export function ownSetting (key, from = settings()) {
   return ((from && from.eventFx) || {})[key] || {}
 }
 
-/** How the event's flight goes now: off (also reduced motion or a quiet move), quick or full. */
+/** How long a step of the event's animation runs: `ms` (its time as the game has always shown it)
+ *  by its timing — 0 when off, with reduced motion or a quiet move. An event without the step
+ *  (or no event): as it was. */
+export function stepMs (key, step, ms) {
+  if (noMotion()) return 0
+  const steps = key ? eventSetting(key).steps : null
+  if (!steps || !(step in steps)) return ms
+  return Math.round(ms * FACTORS[steps[step]])
+}
+
+/** How long the piece stops in the middle (`ms`: as the game has always shown it): another
+ *  player's move by the Stop step, the player's own by Stop (your move) — none when the event has
+ *  no such step (or there is no event): their own move was never held there. */
+export function stopMs (key, own, ms) {
+  if (!own) return stepMs(key, 'stop', ms)
+  const steps = key ? eventSetting(key).steps : null
+  return steps && 'stop-own' in steps ? stepMs(key, 'stop-own', ms) : 0
+}
+
+/** Does the event's animation run now: off (every step off, reduced motion or a quiet move) or on. */
 export function animStyle (key) {
   if (noMotion()) return 'off'
-  return key ? eventSetting(key).anim : 'full'
+  const steps = key ? eventSetting(key).steps : null
+  if (!steps) return 'full'
+  return Object.values(steps).some(t => t !== 'off') ? 'full' : 'off'
 }
 
 /** The url of a sound (a recording, an uploaded one; null: synthesized or none). */
