@@ -30,7 +30,8 @@ import { playBazaarSounds, playHistorySounds } from '@/utils/event-fx'
 import { rollNewDice } from '@/utils/dice-roll'
 import { flyScoresAndPrisoners } from '@/utils/score-flights'
 import { flyPlacedPieces } from '@/utils/piece-flights'
-import { movedByMe } from '@/utils/local-move'
+import { justUndone, movedByMe } from '@/utils/local-move'
+import { flyUndone } from '@/utils/undo-flights'
 import { afterFlights, queueAnimation } from '@/utils/animation-queue'
 import { quietly } from '@/utils/quiet'
 import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
@@ -1865,6 +1866,8 @@ export const actions = {
         flyScoresAndPrisoners(state, response, getters.colorCssClass)
         flyPlacedPieces(state, response, getters.colorCssClass, movedByMe(this))
       }
+      // an undo: what it took back flies back where it came from (read before the board changes)
+      if (justUndone(this)) flyUndone(state, response, getters.colorCssClass, true)
       // An award token received in a move played now (King, Robber Baron, Cleric, Serf, a cloister
       // token) flies into its player's supply (AwardTokenFlight) before the next turn shows: the
       // new state is applied at once, but the turn stays with the player who scored, with no action

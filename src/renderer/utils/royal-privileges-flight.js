@@ -10,7 +10,7 @@ import { commonSupplyItem } from '@/utils/supply-departures'
 // ScoringBoard), one after another in deal order, on a curve arching over the straight line. A
 // pile shows a token only once it has landed (pilesInFlight). A new game deals its 15 tokens the
 // same way as it starts (flyStartDeal). No flight on a loaded or replayed game (store/game.js),
-// with reduced motion, or when the scoring board is not shown.
+// on a quiet move, or when the scoring board is not shown.
 
 export const PILE_PLACES = [0, 10, 20, 30, 40]
 // one token's flight, and the gap between two starts
@@ -162,7 +162,7 @@ const START_POLL_MS = 100
  * A new game in play: its tokens (`piles`, { place: count }) are dealt from the common supply
  * onto the scoring board like a re-deal. Call before the first state is shown: the piles stay
  * empty until the game page is up (at most START_WAIT_MS — else they simply appear) and each token
- * lands. Nothing with reduced motion. `waitMs`: the wait for the game page (specs shorten it).
+ * lands. Nothing on a quiet move. `waitMs`: the wait for the game page (specs shorten it).
  */
 export async function flyStartDeal (piles, { sound = false, waitMs = START_WAIT_MS } = {}) {
   if (typeof document === 'undefined' || animStyle('royal-privileges-redealt') === 'off') return

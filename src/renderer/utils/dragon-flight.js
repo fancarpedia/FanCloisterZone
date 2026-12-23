@@ -19,7 +19,7 @@ const MIDDLE_SIZE = 0.28
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-// no animation: reduced motion, or a quiet move (utils/quiet)
+// no animation: a quiet move (utils/quiet)
 const reducedMotion = noMotion
 
 // an element's screen box: { x, y (its middle), w, h }, or null when not shown
@@ -81,7 +81,7 @@ export function followPlace (animation, to, framesFor, onMove) {
  * to its place; false: straight there in an arc. `pause` (the default) holds it in the middle a
  * moment; false: through the middle without stopping there (the player who moved it). Waits for
  * the animations before it (utils/animation-queue). Resolves once it has landed (at once with
- * reduced motion, or when either end is not on screen).
+ * a quiet move, or when either end is not on screen).
  */
 export function flyDragon (from, to, options = {}) {
   const place = rememberedPlace(to)

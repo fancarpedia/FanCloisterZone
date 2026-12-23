@@ -700,7 +700,10 @@ export default {
       }
       if (this.historyGrowth < 0 || this.historyGrowth > 1) return
       const known = new Set(before.map(m => m.id))
+      const undo = justUndone(this.$store)
       for (const meeple of now.filter(m => !known.has(m.id))) {
+        // already flying back from a prison (an undo, utils/undo-flights)
+        if (placingOnBoard.keys.includes(meepleKey(meeple.id))) continue
         // from the figure itself in the supply (not its item, which holds the count too): where it
         // stood when it left (the panel may be redrawn already: the last of its kind is gone), else
         // where it stands now, else the panel
@@ -708,7 +711,8 @@ export default {
         const item = document.querySelector(`[data-token-anchor="${key}"]`)
         const supply = (item && (item.querySelector('svg.meeple') || item)) ||
           document.querySelector(`[data-player-panel="${meeple.player}"]`)
-        this.placeMeeple(meeple, takeDeparture(key) || screenBox(supply))
+        // an undo: a meeple returned is taken back onto the board (its Return step)
+        this.placeMeeple(meeple, takeDeparture(key) || screenBox(supply), undo)
       }
     }
   },
@@ -811,7 +815,8 @@ export default {
       try {
         await this.$nextTick()
         const to = () => this.$el && this.$el.querySelector(`[data-neutral-anchor="${figure}"]`)
-        if (to()) await flyDragon(from, to, { figure, pause: !this.movedByMe(), event: figure === 'dragon' ? 'dragon-moved' : variantKey('neutral-moved', figure) })
+        // an undo: the move taken back, by its Return step
+        if (to()) await flyDragon(from, to, { figure, pause: !this.movedByMe(), event: figure === 'dragon' ? 'dragon-moved' : variantKey('neutral-moved', figure), undo: justUndone(this.$store) })
       } finally {
         neutralInFlight.figures = neutralInFlight.figures.filter(f => f !== figure)
       }
@@ -820,14 +825,15 @@ export default {
     // fly a meeple from the screen box `from` (its player's supply) onto its place — by the layer
     // that draws it. The player who placed it here (on this computer, not an AI) has seen it
     // already: through the middle without stopping there; another player's stops there a moment.
-    async placeMeeple (meeple, from) {
+    async placeMeeple (meeple, from, undo = false) {
       this.placingMeeples.push(meeple.id)
       try {
         await this.$nextTick()
         const to = () => this.$el && this.$el.querySelector(`[data-meeple-anchor="${meeple.id}"]`)
         if (!to()) return
         const content = spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' })
-        await flyToken(() => from, to, content, { pause: !this.placedByMe(meeple.player), event: variantKey('meeple-deployed', meeple.type) })
+        const event = undo ? variantKey('meeple-returned', meeple.type) : variantKey('meeple-deployed', meeple.type)
+        await flyToken(() => from, to, content, { pause: !this.placedByMe(meeple.player), event, undo })
       } finally {
         this.placingMeeples = this.placingMeeples.filter(id => id !== meeple.id)
       }

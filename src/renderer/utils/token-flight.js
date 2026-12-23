@@ -44,7 +44,7 @@ export function flightTimes (event, { pause = true, undo = false } = {}) {
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-// no animation: reduced motion, or a quiet move (utils/quiet)
+// no animation: a quiet move (utils/quiet)
 const reducedMotion = noMotion
 
 // a screen box as a transform of the overlay (of `size`, centred on cx, cy); turned by `deg` (a
@@ -87,7 +87,7 @@ export function spriteContent (asset, id, { boxClass = '', svgClass = '' } = {})
  * Fly a piece (`content`, an element: imageContent / spriteContent): from `from()` (where it was
  * kept: an element, or its screen box read earlier; null: it grows from nothing) to the middle, then onto `to()` (its place on the board,
  * looked up then: the board may have moved meanwhile). Waits for the animations before it
- * (utils/animation-queue). Resolves once it has landed (at once with reduced motion).
+ * (utils/animation-queue). Resolves once it has landed (at once for a quiet move).
  * `pause: false`: through the middle without stopping there — one smooth flight (a Royal Privilege).
  */
 // `turn`: the piece as it lies at its start and at its end, turned there ({ from, to }: functions
@@ -140,9 +140,10 @@ const turnsOf = (turn, source, toEl) => {
  * each from its `from()` to its `to()` — one turn in the queue. `flights`: [{ from, to, content }];
  * `event`: their game event (utils/event-fx: off — none; quick — no stop in the middle).
  */
-export function flyTogether (flights, { pause = true, event = null } = {}) {
+// `undo`: taken back by an undo, by the event's Return step
+export function flyTogether (flights, { pause = true, event = null, undo = false } = {}) {
   const style = animStyle(event)
-  const times = flightTimes(event, { pause })
+  const times = flightTimes(event, { pause, undo })
   const list = flights.map(f => ({ ...f, place: rememberedPlace(f.to) }))
   return queueAnimation(() => {
     if (style === 'off' || !list.length) return
@@ -168,7 +169,7 @@ export function pointsContent (text, colorClass) {
 /**
  * A piece going back off the board: straight from `from` (an element) into `to()` (where it is
  * kept, e.g. the common supply), shrinking on the way. Not queued: it ends what has been shown.
- * Resolves once it has arrived (at once with reduced motion).
+ * Resolves once it has arrived (at once for a quiet move).
  */
 // (its time: the event's two flights, from where it was and to where it goes)
 export async function flyBack (from, to, content, { event = null } = {}) {

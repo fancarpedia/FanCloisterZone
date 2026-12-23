@@ -29,8 +29,9 @@ export const bridgeKey = (position, location) => `bridge-${posKey(position)}-${l
 /** The board's key of a follower (MeepleLayer). */
 export const meepleKey = id => 'meeple-' + id
 
-// a copy of the piece as its player's supply draws it (PlayerPanel), and where it stands there
-function fromSupply (player, token) {
+/** A copy of the piece as its player's supply draws it (PlayerPanel), and where it stands there
+ *  ({ from: its screen box, content: null when the supply has none of it now }). */
+export function fromSupply (player, token) {
   const item = document.querySelector(`[data-token-anchor="${player}-${token}"]`)
   const image = item && (item.querySelector('.token-image') || item.firstElementChild)
   const from = screenBox(image || item || document.querySelector(`[data-player-panel="${player}"]`))
@@ -43,12 +44,12 @@ function fromSupply (player, token) {
   return { from, content }
 }
 
-// fly a piece onto the board's `key` place (`to()`: else its data-place-anchor), hiding the
-// board's own till it lands
-function place (key, from, content, pause, event, to = () => document.querySelector(`[data-place-anchor="${key}"]`)) {
+/** Fly a piece onto the board's `key` place (`to()`: else its data-place-anchor), hiding the
+ *  board's own till it lands (`undo`: taken back there by an undo, utils/undo-flights). */
+export function place (key, from, content, pause, event, to = () => document.querySelector(`[data-place-anchor="${key}"]`), undo = false) {
   if (placingOnBoard.keys.includes(key)) return
   placingOnBoard.keys.push(key)
-  return flyToken(() => from, to, content, { pause, event })
+  return flyToken(() => from, to, content, { pause, event, undo })
     .finally(() => { placingOnBoard.keys = placingOnBoard.keys.filter(k => k !== key) })
 }
 

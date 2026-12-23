@@ -751,7 +751,10 @@ export default {
       placingOnBoard.keys.push(key)
       try {
         await this.$nextTick()
-        await flyToken(from, () => this.$el && this.$el.querySelector(`[data-place-anchor="${key}"]`), content(), { event: variantKey('token-placed', tokenOfAnchor(key)), ...options })
+        // an undo: a token taken off is put back (the removal's Return step)
+        const undo = justUndone(this.$store)
+        const event = variantKey(undo ? 'token-removed' : 'token-placed', tokenOfAnchor(key))
+        await flyToken(from, () => this.$el && this.$el.querySelector(`[data-place-anchor="${key}"]`), content(), { event, undo, ...options })
       } finally {
         placingOnBoard.keys = placingOnBoard.keys.filter(k => k !== key)
       }

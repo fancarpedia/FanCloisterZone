@@ -31,4 +31,17 @@ describe('quiet', () => {
     await loud
     expect(seen).toEqual([true, false])
   })
+
+  it('the system\'s reduced motion (Windows: Animation effects off, any system) does not stop the animations', async () => {
+    const had = Object.prototype.hasOwnProperty.call(globalThis, 'window')
+    const before = globalThis.window
+    globalThis.window = { matchMedia: () => ({ matches: true }) }
+    try {
+      expect(noMotion()).toBe(false)
+      await quietly(() => expect(noMotion()).toBe(true))
+    } finally {
+      if (had) globalThis.window = before
+      else delete globalThis.window
+    }
+  })
 })

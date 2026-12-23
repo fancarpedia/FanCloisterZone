@@ -116,8 +116,8 @@ describe('utils/event-fx', () => {
     expect(eventSetting('neutral-moved.donkey')).toEqual({ sound: 'roar', steps: { ...placed, from: 'short', to: 'long' } })
     // an old choice of the whole animation: quick — no stop in the middle; off — every step off
     setEventFxSettings({ eventFx: { 'castle-created': { anim: 'quick' }, 'meeple-captured': { anim: 'off' } } })
-    expect(eventSetting('castle-created').steps).toEqual({ from: 'middle', stop: 'off', to: 'middle' })
-    expect(eventSetting('meeple-captured').steps).toEqual({ from: 'off', to: 'off' })
+    expect(eventSetting('castle-created').steps).toEqual({ from: 'middle', stop: 'off', to: 'middle', back: 'middle' })
+    expect(eventSetting('meeple-captured').steps).toEqual({ from: 'off', to: 'off', back: 'off' })
     // a row of its own (the sheep) keeps its default sound
     expect(eventSetting('token-placed.sheep').sound).toBe('bleat')
   })
@@ -244,7 +244,7 @@ describe.each(THEMES)('Sounds & animations page, %s theme', (name, dark) => {
     store.state.settings.eventFx = { 'token-placed.sheep': { sound: 'upload:u1', steps: { stop: 'long' } }, 'castle-created': { anim: 'quick' } }
     wrapper.vm.setStep('castle-created', 'to', 'long')
     expect(send).toHaveBeenCalledWith('broadcast-settings-update', {
-      eventFx: { 'token-placed.sheep': { sound: 'upload:u1', steps: { stop: 'long' } }, 'castle-created': { steps: { from: 'middle', stop: 'off', to: 'long' } } }
+      eventFx: { 'token-placed.sheep': { sound: 'upload:u1', steps: { stop: 'long' } }, 'castle-created': { steps: { from: 'middle', stop: 'off', to: 'long', back: 'middle' } } }
     })
 
     send.mockClear()

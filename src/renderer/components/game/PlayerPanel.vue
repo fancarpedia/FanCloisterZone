@@ -15,7 +15,7 @@
   >
     <div :class="'name-box '+ color">
       <div class="points" :data-player-points="index" :title="showFinalPoints ? $t('core-messages.potential-final-score') : null">
-        <div><span class="stack"><span class="pts">{{ player.points }}</span><span v-if="showFinalPoints" class="final">{{ player.finalPoints }}</span></span></div>
+        <div><span class="stack"><span class="pts">{{ shownPoints(index, player.points) }}</span><span v-if="showFinalPoints" class="final">{{ player.finalPoints }}</span></span></div>
       </div>
       <div class="player-tokens">
         <div
@@ -179,6 +179,7 @@ import PlayerSupplyItem from '@/components/game/PlayerSupplyItem'
 import { afterFlights, animationsSoFar } from '@/utils/animation-queue'
 import { placementFlightMs } from '@/utils/token-flight'
 import { movedByMe } from '@/utils/local-move'
+import { shownPoints } from '@/utils/score-flights'
 
 // the key of a token kind in departing / closing / arriving (the figures: their type)
 const TOKEN = 'token:'
@@ -364,6 +365,9 @@ export default {
   },
 
   methods: {
+    // the points as shown: a scoring of the move not yet flown in (utils/score-flights)
+    shownPoints,
+
     // once the flights of this update have been queued (a macrotask later: after the board's
     // watchers and their next ticks) and have ended, the kinds back show
     async showAfterAnimations (kinds) {

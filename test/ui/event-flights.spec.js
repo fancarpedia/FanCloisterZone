@@ -17,7 +17,7 @@ const { playHowl, playTadaa, playRoar } = await import('@/utils/sheep-sound')
 const { flyTogether } = await import('@/utils/token-flight')
 const { queueAnimation } = await import('@/utils/animation-queue')
 const { newDice, rollDie, faceSvg } = await import('@/utils/dice-roll')
-const { flyScoresAndPrisoners, newTurnEvents, scoreTarget } = await import('@/utils/score-flights')
+const { flyScoresAndPrisoners, newTurnEvents, scoreFlights, scoreTarget, shownPoints } = await import('@/utils/score-flights')
 
 afterEach(() => {
   setEventFxSettings(null)
@@ -51,7 +51,7 @@ describe('a die rolled', () => {
 })
 
 describe('points and prisoners', () => {
-  it('a scoring\'s chips fly from its score on the board to the scores', () => {
+  it('a scoring\'s chips fly from its score on the board to the scores — last, its points shown as they land', async () => {
     setEventFxSettings({})
     const before = { players: [{ points: 0 }, { points: 0 }], history: [{ turn: 3, events: [] }] }
     const after = {
@@ -61,7 +61,13 @@ describe('points and prisoners', () => {
     expect(newTurnEvents(before.history, after.history)).toEqual([{ turn: 3, idx: 0, ev: after.history[0].events[0] }])
     document.body.innerHTML = '<g data-score-anchor="3/0/0"></g><div data-player-points="0"></div>'
     flyScoresAndPrisoners(before, after, color)
-    expect(flyTogether).toHaveBeenCalledTimes(1)
+    // after every other animation: its score off the board, its points not yet the player's
+    expect(flyTogether).not.toHaveBeenCalled()
+    expect(scoreFlights.waiting).toEqual(['3/0'])
+    expect(shownPoints(0, 4)).toBe(0)
+    await vi.waitFor(() => expect(flyTogether).toHaveBeenCalledTimes(1))
+    expect(scoreFlights.waiting).toEqual([])
+    await vi.waitFor(() => expect(shownPoints(0, 4)).toBe(4))
     const [flights, opts] = flyTogether.mock.calls[0]
     expect(opts).toEqual({ event: 'points.city' })
     expect(flights[0].from()).toBe(document.querySelector('[data-score-anchor]'))
@@ -71,7 +77,9 @@ describe('points and prisoners', () => {
     vi.clearAllMocks()
     setEventFxSettings({ eventFx: { 'points.city': { anim: 'off' } } })
     flyScoresAndPrisoners(before, after, color)
+    await new Promise(resolve => setTimeout(resolve, 20))
     expect(flyTogether).not.toHaveBeenCalled()
+    expect(shownPoints(0, 4)).toBe(4)
   })
 
   it('the pawn on the scoring board, when shown, takes the points', () => {

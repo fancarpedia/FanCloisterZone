@@ -532,11 +532,6 @@ $idle-shakers: '.idle-shake > :not(.text):not(.items-row-wrap):not(.buttons-row)
   16%
     transform: translateX(2px) rotate(1deg)
 
-@media (prefers-reduced-motion: reduce)
-  .action-panel
-    #{$idle-shakers}
-      animation: none
-
 .action-panel
   position: absolute
   top: 0

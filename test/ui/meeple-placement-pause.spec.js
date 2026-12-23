@@ -33,15 +33,15 @@ describe('MeepleLayer: a meeple placed, paused in the middle only for other play
 
   it('my own: no stop in the middle', async () => {
     await MeepleLayer.methods.placeMeeple.call(ctx([0], [{}, {}]), meeple(0), { x: 0, y: 0, w: 10, h: 10 })
-    expect(flyToken.mock.calls[0][3]).toEqual({ pause: false, event: expect.stringMatching(/^meeple-deployed\./) })
+    expect(flyToken.mock.calls[0][3]).toEqual({ pause: false, event: expect.stringMatching(/^meeple-deployed\./), undo: false })
   })
 
   it('a remote player\'s, or an AI\'s on this computer: stops there', async () => {
     await MeepleLayer.methods.placeMeeple.call(ctx([0], [{}, {}]), meeple(1), null)
     await MeepleLayer.methods.placeMeeple.call(ctx([0, 1], [{}, { ai: true }]), meeple(1), null)
     expect(flyToken.mock.calls.map(c => c[3])).toEqual([
-      { pause: true, event: expect.stringMatching(/^meeple-deployed\./) },
-      { pause: true, event: expect.stringMatching(/^meeple-deployed\./) }
+      { pause: true, event: expect.stringMatching(/^meeple-deployed\./), undo: false },
+      { pause: true, event: expect.stringMatching(/^meeple-deployed\./), undo: false }
     ])
   })
 })

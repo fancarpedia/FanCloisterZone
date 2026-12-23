@@ -719,12 +719,6 @@ export default {
       const center = this.visibleCenter()
       const origin = { x: this.offsetX, y: this.offsetY }
 
-      if (this.prefersReducedMotion()) {
-        this.applyRotation(from, 90, center, origin)
-        this.adjustAfterMove()
-        return
-      }
-
       this.rotateTarget = (from + 90) % 360
       const start = performance.now()
       const step = now => {
@@ -782,17 +776,11 @@ export default {
       }
     },
 
-    // Slide the board to the given offsets (or jump, with reduced motion).
+    // Slide the board to the given offsets.
     // to: { offsetX, offsetY, zoom? } — the zoom (when given) changes along with the pan
     animatePan (to) {
       this.stopPanAnimation()
       const zoomTo = to.zoom === undefined ? null : to.zoom
-      if (this.prefersReducedMotion()) {
-        if (zoomTo !== null) this.$store.commit('board/setZoom', zoomTo)
-        this.offsetX = to.offsetX
-        this.offsetY = to.offsetY
-        return
-      }
       const from = { offsetX: this.offsetX, offsetY: this.offsetY, zoom: this.$store.state.board.zoom }
       const start = performance.now()
       const step = now => {
@@ -813,11 +801,6 @@ export default {
         cancelAnimationFrame(this.panAnimation)
         this.panAnimation = null
       }
-    },
-
-    prefersReducedMotion () {
-      return typeof window !== 'undefined' && !!window.matchMedia &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
     }
 
   }
@@ -844,10 +827,6 @@ export default {
     opacity: 1
   50%
     opacity: 0.35
-
-@media (prefers-reduced-motion: reduce)
-  .board.idle :deep(*)
-    animation: none
 
 .board
   user-select: none

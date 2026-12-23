@@ -6,15 +6,44 @@
 //   through the middle, back to their owners' supply;
 // - a ransom paid: the prisoner flies home, and the ransom's points from the payer to the jailer.
 // Each event's animation style (Settings > Sounds & animations, utils/event-fx): off — none.
+//
+// The scorings come last (utils/animation-queue queueLast: after every other animation of the
+// move, a Gambler's Luck shield landing on its city first), one scoring after another. Till its
+// turn comes a scoring's points wait off the board (ScoreLayer: scoreFlights.waiting) and out of
+// the players' points: a player's points (PlayerPanel, ScoringBoard: shownPoints) go up by each
+// scoring as its chips land (owner's rule 2026-12-23).
 
+import Vue from 'vue'
 import kebabCase from 'lodash/kebabCase'
 import { animStyle, eventKey } from '@/utils/event-fx'
+import { queueLast } from '@/utils/animation-queue'
 import { flyTogether, pointsContent, spriteContent } from '@/utils/token-flight'
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 
 // at most this many chips of one scoring at once (the final scoring scores a lot)
 const MAX_CHIPS = 6
+
+// the scorings still to be shown: their board scores (`<turn>/<index>`, ScoreLayer hides them) and
+// the points held back from each player (by player index)
+export const scoreFlights = Vue.observable({ waiting: [], held: {} })
+
+/** A player's points as shown: those held back for the scorings still to fly taken off. */
+export function shownPoints (player, points) {
+  const held = scoreFlights.held[player] || 0
+  return typeof points === 'number' ? points - held : points
+}
+
+/** Hold back `points` ({ player: points }) from the players' points as shown — `sign` -1: let
+ *  them go again (as the chips carrying them land). */
+export function holdPoints (points, sign = 1) {
+  const held = { ...scoreFlights.held }
+  for (const [player, n] of Object.entries(points)) {
+    held[player] = (held[player] || 0) + sign * n
+    if (!held[player]) delete held[player]
+  }
+  scoreFlights.held = held
+}
 
 /** The events a move added, with their place in the history and their turn's player: [{ turn, idx, ev, player }]. */
 export function newTurnEvents (before, after) {
@@ -75,13 +104,23 @@ export function flyScoresAndPrisoners (before, after, colorClass) {
   const players = before.players || []
   for (const { turn, idx, ev } of newTurnEvents(before.history, after.history)) {
     if (ev.type === 'points' && animStyle(eventKey(ev)) !== 'off') {
-      const items = (ev.points || []).filter(p => p.ptr && p.points).slice(0, MAX_CHIPS)
+      const all = (ev.points || []).filter(p => p.ptr && p.points)
+      const items = all.slice(0, MAX_CHIPS)
       if (!items.length) continue
-      flyTogether(items.map(p => ({
-        from: () => document.querySelector(`[data-score-anchor="${turn}/${idx}/${p.player}"]`),
-        to: () => scoreTarget(p.player),
-        content: pointsContent(`+${p.points}`, colorClass(p.player))
-      })), { event: eventKey(ev) })
+      // all it scored, held back till its chips land (the ones over MAX_CHIPS too)
+      const scored = {}
+      for (const p of all) scored[p.player] = (scored[p.player] || 0) + p.points
+      const id = `${turn}/${idx}`
+      holdPoints(scored)
+      scoreFlights.waiting = [...scoreFlights.waiting, id]
+      queueLast(() => {
+        scoreFlights.waiting = scoreFlights.waiting.filter(w => w !== id)
+        return flyTogether(items.map(p => ({
+          from: () => document.querySelector(`[data-score-anchor="${id}/${p.player}"]`),
+          to: () => scoreTarget(p.player),
+          content: pointsContent(`+${p.points}`, colorClass(p.player))
+        })), { event: eventKey(ev) })
+      }).catch(() => {}).then(() => holdPoints(scored, -1))
     } else if (ev.type === 'prisoners-exchange' && animStyle('prisoners-exchange') !== 'off') {
       const freed = (ev.followers || []).filter(f => f && f.type != null && f.player != null)
       if (!freed.length) continue
@@ -96,7 +135,10 @@ export function flyScoresAndPrisoners (before, after, colorClass) {
       const payerBox = boxOf(scoreTarget(ev.prisoner))
       const flights = [{ from: () => from, to: supplyOf(ev.prisoner, ev.follower), content: meepleContent(ev.prisoner, ev.follower, colorClass) }]
       if (paid > 0) flights.push({ from: () => payerBox, to: () => scoreTarget(ev.jailer), content: pointsContent(String(paid), colorClass(ev.prisoner)) })
-      flyTogether(flights, { event: 'ransom-paid' })
+      // the ransom changes hands as it lands: the payer's points still shown, the jailer's not yet
+      const moved = paid > 0 ? { [ev.prisoner]: -paid, [ev.jailer]: paid } : {}
+      holdPoints(moved)
+      flyTogether(flights, { event: 'ransom-paid' }).catch(() => {}).then(() => holdPoints(moved, -1))
     }
   }
 }

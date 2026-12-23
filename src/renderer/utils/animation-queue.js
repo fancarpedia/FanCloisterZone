@@ -31,6 +31,34 @@ export async function afterFlights () {
 /** How long a supply place takes to close or open (shared.sass supply-item-states). */
 export const SUPPLY_PLACE_MS = 400
 
+// the starts waiting for the queue to settle (queueLast), one after another
+let lastTail = Promise.resolve()
+
+// every animation queued has ended, also those queued meanwhile — a chain of reveals queues its
+// next flight only once the one before has ended (a macrotask lets such chains queue theirs)
+async function settled () {
+  let seen
+  do {
+    seen = tail
+    await seen
+    await new Promise(resolve => setTimeout(resolve, 0))
+  } while (seen !== tail)
+}
+
+/** Start `start()` (it queues its own flights, queueAnimation) once every animation queued until
+ *  then has ended — also the ones queued meanwhile: what a move scored is shown after everything
+ *  else it did (owner's rule 2026-12-23: scorings always last). In order with the other
+ *  queueLast calls; resolves with `start()`'s outcome. */
+export function queueLast (start) {
+  const quiet = isQuiet()
+  const run = lastTail.then(async () => {
+    await settled()
+    return quiet ? quietly(start) : start()
+  })
+  lastTail = run.catch(() => {})
+  return run
+}
+
 /** Run `fn` (returning a promise) once every animation queued before it has ended. Resolves (or
  *  rejects) with `fn`'s outcome; a failed one does not stop the ones after it. */
 export function queueAnimation (fn) {

@@ -8,7 +8,8 @@
 // middle / long. The defaults are what the game did before the page existed.
 //
 // The sound setting (beep: Game > Mute sound) still silences every sound, and a quiet move
-// (utils/quiet) or the system's reduced motion still has no sound / no animation.
+// (utils/quiet) still has no sound / no animation. The system's reduced motion is not followed
+// (utils/quiet noMotion).
 
 import { appRoot } from '@/utils/app-root'
 import { isQuiet, noMotion } from '@/utils/quiet'
@@ -77,11 +78,11 @@ export const EVENTS = [
   { key: 'bazaar-tile-won', sound: null, site: true, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS' },
   { key: 'tile-auctioned', sound: null, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS' },
   { key: 'meeple-deployed', sound: null, steps: { ...PLACED, back: M }, variants: 'meeple', group: 'game.meeples' },
-  { key: 'meeple-deployed.city-of-carcassonne', sound: null, steps: PLACED, group: 'expansion.COUNT', label: 'game.event-type.meeple-deployed-city-of-carcassonne' },
-  { key: 'meeple-returned', sound: null, steps: FLY, variants: 'meeple', group: 'game.meeples' },
-  { key: 'meeple-captured', sound: null, steps: FLY, variants: 'meeple', group: 'expansion.TOWER' },
+  { key: 'meeple-deployed.city-of-carcassonne', sound: null, steps: { ...PLACED, back: M }, group: 'expansion.COUNT', label: 'game.event-type.meeple-deployed-city-of-carcassonne' },
+  { key: 'meeple-returned', sound: null, steps: { ...FLY, back: M }, variants: 'meeple', group: 'game.meeples' },
+  { key: 'meeple-captured', sound: null, steps: { ...FLY, back: M }, variants: 'meeple', group: 'expansion.TOWER' },
   { key: 'prisoners-exchange', sound: null, steps: SHOWN, group: 'expansion.TOWER' },
-  { key: 'ransom-paid', sound: null, steps: SHOWN, group: 'expansion.TOWER' },
+  { key: 'ransom-paid', sound: null, steps: { ...SHOWN, back: M }, group: 'expansion.TOWER' },
   { key: 'meeple-awarded', sound: 'mini-jump', steps: SHOWN, site: true, group: 'expansion.MINI_MEEPLE' },
   { key: 'neutral-moved', sound: null, steps: { ...PLACED, back: M }, variants: 'figure', group: 'game.meeples' },
   { key: 'neutral-returned', sound: null, steps: PLACED, variants: 'figure', group: 'game.meeples' },
@@ -90,16 +91,16 @@ export const EVENTS = [
   { key: 'dragon-waiting', sound: 'wings', site: true, group: 'expansion.PRINCESS_AND_DRAGON' },
   { key: 'dragon-blocked', sound: null, group: 'expansion.PRINCESS_AND_DRAGON' },
   { key: 'token-placed', sound: null, steps: { ...PLACED, back: M }, variants: 'token', group: 'game.tokens' },
-  { key: 'token-removed', sound: null, steps: FLY, variants: 'token', group: 'game.tokens' },
-  { key: 'token-placed.TOWER_PIECE', sound: null, steps: PLACED, group: 'expansion.TOWER', label: 'game.event-type.tower-piece-placed' },
-  { key: 'token-placed.BRIDGE', sound: null, steps: PLACED, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS', label: 'game.event-type.bridge-placed' },
+  { key: 'token-removed', sound: null, steps: { ...FLY, back: M }, variants: 'token', group: 'game.tokens' },
+  { key: 'token-placed.TOWER_PIECE', sound: null, steps: { ...PLACED, back: M }, group: 'expansion.TOWER', label: 'game.event-type.tower-piece-placed' },
+  { key: 'token-placed.BRIDGE', sound: null, steps: { ...PLACED, back: M }, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS', label: 'game.event-type.bridge-placed' },
   { key: 'token-placed.sheep', sound: 'bleat', steps: SHOWN, site: true, group: 'expansion.HILLS_AND_SHEEP' },
   { key: 'token-placed.wolf', sound: 'howl', steps: SHOWN, site: true, group: 'expansion.HILLS_AND_SHEEP' },
   { key: 'token-placed.big-top', sound: 'tadaa', steps: SHOWN, site: true, group: 'expansion.UNDER_THE_BIG_TOP' },
   { key: 'token-received', sound: 'victory', steps: SHOWN, site: true, variants: 'award', group: 'game.tokens' },
   { key: 'meteorite-impact', sound: 'explosion', steps: { from: M, explode: M }, site: true, group: 'expansion.METEORITES' },
   { key: 'royal-privileges-redealt', sound: 'whoosh', steps: FLY, site: true, group: 'expansion.ROYAL_PRIVILEGES' },
-  { key: 'castle-created', sound: 'fanfare', steps: SHOWN, site: true, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS' },
+  { key: 'castle-created', sound: 'fanfare', steps: { ...SHOWN, back: M }, site: true, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS' },
   { key: 'double-turn', sound: null, steps: PLACED, group: 'expansion.TRADERS_AND_BUILDERS' },
   { key: 'points', sound: null, steps: { from: M, stop: 'off', to: M }, variants: 'score', group: 'game.turn' },
   { key: 'dicesix-roll', sound: null, steps: { roll: M, from: M, turn: M, stop: M, to: M }, group: 'expansion.GAMBLERS_LUCK' },
@@ -330,7 +331,7 @@ export function ownSetting (key, from = settings()) {
 }
 
 /** How long a step of the event's animation runs: `ms` (its time as the game has always shown it)
- *  by its timing — 0 when off, with reduced motion or a quiet move. An event without the step
+ *  by its timing — 0 when off, or for a quiet move. An event without the step
  *  (or no event): as it was. */
 export function stepMs (key, step, ms) {
   if (noMotion()) return 0
@@ -348,7 +349,7 @@ export function stopMs (key, own, ms) {
   return steps && 'stop-own' in steps ? stepMs(key, 'stop-own', ms) : 0
 }
 
-/** Does the event's animation run now: off (every step off, reduced motion or a quiet move) or on. */
+/** Does the event's animation run now: off (every step off, or a quiet move) or on. */
 export function animStyle (key) {
   if (noMotion()) return 'off'
   const steps = key ? eventSetting(key).steps : null

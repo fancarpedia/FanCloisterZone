@@ -9,8 +9,10 @@
       :key="key"
       :transform="transformPointer(scores[0].ptr) + ' ' + counterBoardRotation() + liftOff(scores[0].ptr)"
     >
+      <!-- a scoring of the move waits for its turn (utils/score-flights: scorings come last) -->
       <g
         v-for="(s, idx) in scores"
+        v-show="!scoreFlights.waiting.includes(s.id)"
         :key="s.id"
         class="points"
         :class="{[colorCssClass(s.player)]: true, 'in-game': s.inGame}"
@@ -41,6 +43,7 @@ import groupBy from 'lodash/groupBy'
 
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import { placingOnBoard } from '@/utils/token-flight'
+import { scoreFlights } from '@/utils/score-flights'
 import { BASE_SIZE } from '@/constants/ui'
 
 // Royal Privileges: a score on a face-down token's spot sits above the token (drawn 420 high
@@ -59,7 +62,8 @@ export default {
 
   data () {
     return {
-      selected: null
+      selected: null,
+      scoreFlights
     }
   },
 

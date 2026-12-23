@@ -147,6 +147,7 @@
 import { mapGetters, mapState } from 'vuex'
 
 import Meeple from '@/components/game/Meeple'
+import { shownPoints } from '@/utils/score-flights'
 import {
   BOARD_WIDTH, BOARD_HEIGHT, NUMBERS_BOTTOM, COLLAPSED_BAND, COLLAPSED_MARKER_TOP, MARKER_TOP,
   FIRST_EDGE, PITCH, PLACES, MARKER_SIZE, boardPlace, placeX, meeplesByPlace, stackLayout, collapsedLayout, markerLayout
@@ -193,7 +194,8 @@ export default {
 
   computed: {
     ...mapState({
-      players: state => state.game.players
+      // each player's points as shown: a scoring still to fly not yet in (utils/score-flights)
+      players: state => (state.game.players || []).map((p, i) => (p ? { ...p, points: shownPoints(i, p.points) } : p))
     }),
 
     ...mapGetters({

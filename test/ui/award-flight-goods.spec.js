@@ -8,6 +8,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
 import { createStore, defaultMocks, mountUi, serviceStub, settle, takeVueProblems } from './mount-ui.js'
+import { setEventFxSettings } from '@/utils/event-fx'
 import AwardTokenFlight from '@/components/game/AwardTokenFlight.vue'
 import { COMMON_SUPPLY, awardFlights, flightKey, inFlight } from '@/utils/award-flight'
 import { playVictory } from '@/utils/victory-sound'
@@ -33,15 +34,14 @@ function gameStore () {
 const tiles = { 'TB/C1': { resource: 'WINE' }, 'TB/C2': { resource: 'CLOTH' } }
 
 describe.each(THEMES)('Award flights of trade goods and gold, %s theme', (name, dark) => {
-  let matchMedia
   beforeEach(() => {
-    matchMedia = window.matchMedia
-    window.matchMedia = () => ({ matches: true }) // prefers-reduced-motion
+    // the awards' animation off (Settings > Sounds & animations): no flights, the sounds still
+    setEventFxSettings({ beep: true, eventFx: { 'token-received': { anim: 'off' }, 'meeple-awarded': { anim: 'off' } } })
     playVictory.mockClear()
     playMiniJump.mockClear()
   })
   afterEach(() => {
-    window.matchMedia = matchMedia
+    setEventFxSettings(null)
   })
 
   it("one fanfare for a city's goods, one for gold; counts held until landed", async () => {

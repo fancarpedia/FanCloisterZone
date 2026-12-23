@@ -1,6 +1,6 @@
 // Quiet: a move applied with no animation and no sound — the dev replay's "Next move" step
 // (store game/replayStep). Window-local, never a setting: the sound setting (beep) is shared by
-// every window. Every flight treats quiet as reduced motion (it ends at once: the piece is simply
+// every window. Every flight treats quiet as no motion (it ends at once: the piece is simply
 // where it goes) and every sound player stays silent. A flight queued while quiet stays quiet
 // when it runs later (utils/animation-queue).
 
@@ -21,8 +21,9 @@ export async function quietly (fn) {
   }
 }
 
-/** Reduced motion (the system setting), or quiet: no animation. */
+/** No animation now: a quiet move. The system's reduced motion (Windows: Animation effects off)
+ *  is not followed — the game's animations are set in Settings > Sounds & animations (owner's
+ *  rule 2026-12-23: a player with animations off in Windows saw none and took it for a bug). */
 export function noMotion () {
-  return isQuiet() || (typeof window !== 'undefined' && !!window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  return isQuiet()
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { afterAnimations, queueAnimation } from '@/utils/animation-queue'
+import { afterAnimations, queueAnimation, queueLast } from '@/utils/animation-queue'
 
 describe('queueAnimation', () => {
   it('one at a time, in the order queued; a failed one does not stop the next', async () => {
@@ -28,5 +28,21 @@ describe('queueAnimation', () => {
     endFirst()
     await idle
     expect(log).toEqual(['second', 'idle'])
+  })
+
+  it('queueLast: after every other animation, also a chain that queues its next one only after the one before', async () => {
+    const log = []
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+    // a chain of reveals (TokenLayer revealQueue): the second is queued once the first has ended
+    let chain = Promise.resolve()
+    for (const name of ['die', 'shield']) {
+      chain = chain.then(() => queueAnimation(async () => { await sleep(5); log.push(name) }))
+    }
+    const scored = queueLast(() => queueAnimation(async () => { log.push('points 1') }))
+    queueLast(() => queueAnimation(async () => { log.push('points 2') }))
+    await scored
+    await afterAnimations()
+    await sleep(10)
+    expect(log).toEqual(['die', 'shield', 'points 1', 'points 2'])
   })
 })
