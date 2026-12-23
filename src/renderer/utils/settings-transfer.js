@@ -14,7 +14,7 @@
 // to one of them (test/ui/settings-transfer.spec.js fails otherwise).
 
 import { putUploadedSound, uploadedSoundRecords } from '@/utils/uploaded-sounds'
-import { STEPS, STEP_TIMINGS } from '@/utils/event-fx'
+import { SEVERAL, STEPS, STEP_TIMINGS } from '@/utils/event-fx'
 import { LOCALES } from '@/constants/locales'
 
 export const SETTINGS_FORMAT = 'fcz-settings'
@@ -61,8 +61,8 @@ function mySetup (entry) {
 // an old saved choice of a whole animation (before its steps)
 const OLD_ANIM_STYLES = ['off', 'quick', 'full']
 
-// the events' choices: { <event key>: { sound: a text or null, steps: { step: timing }, anim: an old
-// style } }, nothing else
+// the events' choices: { <event key>: { sound: a text or null, steps: { step: timing }, order: the
+// steps' order, several: together | sequence, anim: an old style } }, nothing else
 function eventFx (value) {
   if (!isObject(value)) return undefined
   const out = {}
@@ -76,6 +76,9 @@ function eventFx (value) {
       for (const step of STEPS) if (STEP_TIMINGS.includes(fx.steps[step])) steps[step] = fx.steps[step]
       if (Object.keys(steps).length) own.steps = steps
     }
+    // the steps' order: every step once
+    if (Array.isArray(fx.order) && fx.order.length === STEPS.length && STEPS.every(s => fx.order.includes(s))) own.order = [...fx.order]
+    if (SEVERAL.includes(fx.several)) own.several = fx.several
     if (Object.keys(own).length) out[key] = own
   }
   return out

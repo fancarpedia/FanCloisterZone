@@ -215,6 +215,23 @@ describe('settings export / import', () => {
     expect(back.patch.eventFx).toEqual({ 'tile-placed': { sound: 'upload:abc' } })
   })
 
+  it('an event\'s steps, their order and its several pieces come across; a broken order does not', async () => {
+    const order = ['to', 'from', 'stop', 'stop-own', 'roll', 'turn', 'explode', 'back']
+    const file = {
+      format: 'fcz-settings',
+      version: 1,
+      settings: {
+        eventFx: {
+          'points': { steps: { from: 'long', nope: 'long', to: 'forever' }, order, several: 'sequence' },
+          'castle-created': { order: ['to', 'from'], several: 'sideways' }
+        }
+      },
+      sounds: []
+    }
+    const { patch } = await importSettings(JSON.stringify(file), {})
+    expect(patch.eventFx).toEqual({ points: { steps: { from: 'long' }, order, several: 'sequence' } })
+  })
+
   it('refuses what is not a settings file of this app', async () => {
     for (const text of ['not json', '{}', JSON.stringify({ format: 'fcz-settings', version: 99, settings: {} }), JSON.stringify({ format: 'other', settings: {} })]) {
       await expect(importSettings(text), text).rejects.toMatchObject({ code: 'not-settings' })

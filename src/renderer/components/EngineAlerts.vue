@@ -24,8 +24,8 @@
 </template>
 
 <script>
-import { openExternal } from '@/utils/safe-url'
 import { mapState } from 'vuex'
+import { openExternal } from '@/utils/safe-url'
 
 import { isWeb } from '@/utils/version'
 

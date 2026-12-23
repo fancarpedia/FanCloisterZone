@@ -94,6 +94,8 @@ describe('points and prisoners', () => {
     setEventFxSettings({})
     document.body.innerHTML = '<div data-prisoner-anchor="1-0-SmallFollower"></div><div data-prisoner-anchor="0-1-Abbot"></div>' +
       '<div data-token-anchor="0-SmallFollower"></div><div data-token-anchor="1-Abbot"></div><div data-player-points="0"></div><div data-player-points="1"></div>'
+    // drawn: measured as a screen box where they are (the flights start there)
+    document.querySelectorAll('div').forEach((el, i) => { el.getBoundingClientRect = () => ({ left: 20 * i, top: 10, width: 16, height: 16 }) })
     const players = [{ points: 10, captured: [{ player: 1, type: 'Abbot' }] }, { points: 5, captured: [{ player: 0, type: 'SmallFollower' }] }]
     const before = { players, history: [{ turn: 1, events: [] }] }
     const exchange = { players, history: [{ turn: 1, events: [{ type: 'prisoners-exchange', followers: [{ type: 'SmallFollower', player: 0 }, { type: 'Abbot', player: 1 }] }] }] }
@@ -101,7 +103,7 @@ describe('points and prisoners', () => {
     const [flights, opts] = flyTogether.mock.calls[0]
     expect(opts).toEqual({ event: 'prisoners-exchange' })
     expect(flights.map(f => f.to().getAttribute('data-token-anchor'))).toEqual(['0-SmallFollower', '1-Abbot'])
-    expect(flights.every(f => f.from())).toBe(true)
+    expect(flights.map(f => f.from())).toEqual([{ x: 8, y: 18, w: 16, h: 16 }, { x: 28, y: 18, w: 16, h: 16 }])
     vi.clearAllMocks()
     const ransom = { players: [{ points: 7 }, { points: 8 }], history: [{ turn: 1, events: [{ type: 'ransom-paid', follower: 'SmallFollower', prisoner: 0, jailer: 1 }] }] }
     flyScoresAndPrisoners(before, ransom, color)
@@ -121,7 +123,7 @@ describe('sounds by what happened', () => {
     expect(eventSetting('points.city').sound).toBe('roar')
     expect(eventSetting('points.road').sound).toBe('howl')
     // the scorings' default: no stop in the middle
-    expect(eventSetting('points.road').steps).toEqual({ from: 'middle', stop: 'off', to: 'middle' })
+    expect(eventSetting('points.road').steps).toMatchObject({ from: 'middle', stop: 'off', to: 'middle', roll: 'off' })
   })
 
   it('the bazaar: a tile chosen, a bid, a tile won — each its sound', () => {

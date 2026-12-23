@@ -6,13 +6,17 @@
 // away. The next turn is held till it is over, as for the award flights.
 
 import { bus } from '@/utils/event-bus'
-import { animStyle, playEventSound, stepMs } from '@/utils/event-fx'
+import { playEventSound } from '@/utils/event-fx'
+import { playSteps, stepPlan } from '@/utils/animation'
 import { isMeteoriteImpact, meteoriteImpactPicture } from '@/utils/meteorite-history'
 
 const PAN_MS = 650
 export const METEOR_MS = 600
 const BLAST_TO_CLEAR_MS = 300
 const BLAST_MS = 1100
+const KEY = 'meteorite-impact'
+// its steps at Middle (utils/animation): shooting in, the blast
+const BASE = { from: METEOR_MS, explode: BLAST_MS }
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
@@ -41,12 +45,13 @@ export const craterOf = ({ impact, siblings }) => {
 
 /**
  * The meteorite: a glowing ball with a fiery tail, from the window's top left corner onto the
- * element `to` (the crater, MeteoriteBlastLayer's data-meteorite-crater). Resolves once it hits
- * (at once when the crater is not on screen).
+ * element `to` (the crater, MeteoriteBlastLayer's data-meteorite-crater), by its event's steps
+ * (`plan`, utils/animation: From — onto the crater, Explode — `explode(ms)`, the blast). Resolves
+ * once they have ended (at once when the crater is not on screen).
  */
-export async function flyMeteorite (to) {
+export async function flyMeteorite (to, plan = stepPlan(KEY, { base: BASE }), explode = null) {
   const rect = to ? to.getBoundingClientRect() : null
-  if (!rect || !rect.width || typeof document === 'undefined') return
+  if (!rect || !rect.width || typeof document === 'undefined' || !plan.length) return
   const x = rect.left + rect.width / 2
   const y = rect.top + rect.height / 2
   const size = Math.max(24, Math.round(rect.width * 0.6))
@@ -87,11 +92,13 @@ export async function flyMeteorite (to) {
   box.appendChild(ball)
   document.body.appendChild(box)
   try {
-    if (!box.animate) return
-    await box.animate([
-      { transform: `translate(${-x}px, ${-y}px) scale(0.6)` },
-      { transform: 'translate(0px, 0px) scale(1)' }
-    ], { duration: stepMs('meteorite-impact', 'from', METEOR_MS), easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
+    // its "middle" is the crater: it shoots in from the corner, explodes there
+    await playSteps(box, plan, {
+      start: `translate(${-x}px, ${-y}px) scale(0.6)`,
+      middle: 'translate(0px, 0px) scale(1)',
+      glowMiddle: false,
+      hooks: { explode: explode ? (at, ms) => explode(ms) : null }
+    })
   } finally {
     box.remove()
   }
@@ -104,7 +111,7 @@ export async function flyMeteorite (to) {
 export async function playMeteoriteImpacts (impacts, board, { sound }) {
   for (const item of impacts) {
     const crater = craterOf(item)
-    if (animStyle('meteorite-impact') === 'off') {
+    if (!stepPlan(KEY, { base: BASE }).length) {
       if (sound) playEventSound('meteorite-impact')
       continue
     }
@@ -118,16 +125,22 @@ export async function playMeteoriteImpacts (impacts, board, { sound }) {
     // the crater's anchor first (no blast yet), for the meteorite to aim at
     board.show('MeteoriteBlastLayer', { position: crater, positions: item.impact.positions, blastKey: 0 })
     await sleep(PAN_MS)
-    await flyMeteorite(typeof document === 'undefined' ? null : document.querySelector('[data-meteorite-crater]'))
-    if (sound) playEventSound('meteorite-impact')
-    board.show('MeteoriteBlastLayer', { position: crater, positions: item.impact.positions, blastKey: Date.now() })
-    // the blast: its Explode step
-    const blastMs = stepMs('meteorite-impact', 'explode', BLAST_MS)
-    await sleep(Math.round(blastMs * BLAST_TO_CLEAR_MS / BLAST_MS))
-    board.hide('EventMeeplesLayer')
-    board.hide('NeutralFigureGhostLayer')
-    board.show('EmphasizeLayer', { emphasis: { ...emphasis, golds: [] } })
-    await sleep(blastMs - Math.round(blastMs * BLAST_TO_CLEAR_MS / BLAST_MS))
+    // the blast: its Explode step — the explosion, then the impacted squares cleared
+    let blasted = false
+    const blast = async blastMs => {
+      blasted = true
+      if (sound) playEventSound('meteorite-impact')
+      board.show('MeteoriteBlastLayer', { position: crater, positions: item.impact.positions, blastKey: Date.now() })
+      await sleep(Math.round(blastMs * BLAST_TO_CLEAR_MS / BLAST_MS))
+      board.hide('EventMeeplesLayer')
+      board.hide('NeutralFigureGhostLayer')
+      board.show('EmphasizeLayer', { emphasis: { ...emphasis, golds: [] } })
+      await sleep(blastMs - Math.round(blastMs * BLAST_TO_CLEAR_MS / BLAST_MS))
+    }
+    const plan = stepPlan(KEY, { base: BASE })
+    await flyMeteorite(typeof document === 'undefined' ? null : document.querySelector('[data-meteorite-crater]'), plan, blast)
+    // the crater not on screen: the blast all the same (its Explode step off: cleared at once)
+    if (!blasted) await blast((plan.find(p => p.step === 'explode') || { ms: 0 }).ms)
     board.hide('MeteoriteBlastLayer')
     board.hide('EmphasizeLayer')
   }

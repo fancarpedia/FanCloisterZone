@@ -1,10 +1,11 @@
 // A die rolled in a move played now (Gambler's Luck, the flier, a meteorite's impact die): it
 // tumbles in the middle of the window, its faces changing, lands on the value rolled, is shown a
-// moment, then fades. In turn with the other animations (utils/animation-queue); each event's
-// animation style (Settings > Sounds & animations, utils/event-fx): off — no die.
+// moment, then fades. In turn with the other animations (utils/animation-queue); by each event's
+// steps (Settings > Sounds & animations, utils/animation): every one off — no die.
 
 import { queueAnimation } from '@/utils/animation-queue'
-import { animStyle, newHistoryEvents, stepMs } from '@/utils/event-fx'
+import { newHistoryEvents } from '@/utils/event-fx'
+import { middleSize, overlay, playSteps, stepPlan } from '@/utils/animation'
 
 const TUMBLE_MS = 900
 const FACE_MS = 90
@@ -48,47 +49,46 @@ export function newDice (before, after) {
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-/** Roll a die in the middle of the window (queued); resolves once it has faded. */
+// its steps at Middle (utils/animation): tumbling, shown
+const BASE = { roll: TUMBLE_MS, stop: SHOWN_MS }
+
+/** Roll a die in the middle of the window (queued), by its event's steps (utils/animation);
+ *  resolves once it has faded. */
 export function rollDie ({ key, value, faces = 6 }) {
-  if (animStyle(key) === 'off') return Promise.resolve()
+  if (!stepPlan(key, { base: BASE }).length) return Promise.resolve()
   return queueAnimation(async () => {
-    if (typeof document === 'undefined' || animStyle(key) === 'off') return
-    const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * SIZE)
+    const plan = stepPlan(key, { base: BASE })
+    if (typeof document === 'undefined' || !plan.length) return
+    const size = middleSize(SIZE)
     const box = document.createElement('div')
     box.className = 'rolling-die'
-    Object.assign(box.style, {
-      position: 'fixed',
-      left: `${window.innerWidth / 2 - size / 2}px`,
-      top: `${window.innerHeight / 2 - size / 2}px`,
-      width: `${size}px`,
-      height: `${size}px`,
-      zIndex: 1000,
-      pointerEvents: 'none',
-      filter: 'drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4))'
-    })
-    document.body.appendChild(box)
-    try {
-      // tumbling: a random face (not the same twice), turning — its Roll step (off: the result at once)
-      const tumbleMs = stepMs(key, 'roll', TUMBLE_MS)
-      if (tumbleMs > 0) {
-        const tumble = box.animate && box.animate([
-          { transform: 'scale(0.3) rotate(0deg)', opacity: 0 },
-          { transform: 'scale(1.1) rotate(240deg)', opacity: 1, offset: 0.4 },
-          { transform: 'scale(1) rotate(720deg)', opacity: 1 }
-        ], { duration: tumbleMs, easing: 'ease-out', fill: 'forwards' })
-        let face = 0
-        for (let t = 0; t < tumbleMs; t += FACE_MS) {
-          let next = 1 + Math.floor(Math.random() * faces)
-          if (next === face) next = (next % faces) + 1
-          face = next
-          box.innerHTML = faceSvg(face)
-          await sleep(FACE_MS)
-        }
-        if (tumble && tumble.finished) await tumble.finished.catch(() => {})
+    const die = document.createElement('div')
+    Object.assign(die.style, { width: '100%', height: '100%', filter: 'drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4))' })
+    die.innerHTML = faceSvg(value)
+    box.appendChild(die)
+    overlay(box, size, window.innerWidth / 2, window.innerHeight / 2)
+    // tumbling: a random face (not the same twice), turning; then the face rolled
+    const roll = async (at, ms) => {
+      const tumble = die.animate && die.animate([
+        { transform: 'scale(0.3) rotate(0deg)', opacity: 0 },
+        { transform: 'scale(1.1) rotate(240deg)', opacity: 1, offset: 0.4 },
+        { transform: 'scale(1) rotate(720deg)', opacity: 1 }
+      ], { duration: ms, easing: 'ease-out', fill: 'forwards' })
+      let face = 0
+      for (let t = 0; t < ms; t += FACE_MS) {
+        let next = 1 + Math.floor(Math.random() * faces)
+        if (next === face) next = (next % faces) + 1
+        face = next
+        die.innerHTML = faceSvg(face)
+        await sleep(FACE_MS)
       }
-      box.innerHTML = faceSvg(value)
-      // shown: its Stop step
-      await sleep(stepMs(key, 'stop', SHOWN_MS))
+      if (tumble && tumble.finished) await tumble.finished.catch(() => {})
+      die.innerHTML = faceSvg(value)
+    }
+    try {
+      // it is in the middle from the start (from nowhere else: From flies it in from nothing)
+      await playSteps(box, plan, { start: 'scale(1)', glowMiddle: false, nothing: 'scale(1)', hooks: { roll } })
+      die.innerHTML = faceSvg(value)
       if (box.animate) {
         await box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, fill: 'forwards' }).finished.catch(() => {})
       }

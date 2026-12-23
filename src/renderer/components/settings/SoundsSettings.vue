@@ -65,7 +65,26 @@
           class="steps-row"
           :data-steps="row.stepsOf.key"
         >
-          <div v-for="step in row.stepsOf.steps" :key="step" class="step" :data-step="step">
+          <!-- in the order they run: each moved earlier / later (any order: docs/ANIMATIONS.md) -->
+          <div v-for="(step, i) in setting(row.stepsOf.key).order" :key="step" class="step" :data-step="step">
+            <v-btn
+              icon x-small
+              class="step-earlier"
+              :disabled="i === 0"
+              :title="$t('settings.sounds.step-earlier')"
+              @click="moveStep(row.stepsOf, step, -1)"
+            >
+              <v-icon x-small>fas fa-arrow-up</v-icon>
+            </v-btn>
+            <v-btn
+              icon x-small
+              class="step-later"
+              :disabled="i === STEPS.length - 1"
+              :title="$t('settings.sounds.step-later')"
+              @click="moveStep(row.stepsOf, step, 1)"
+            >
+              <v-icon x-small>fas fa-arrow-down</v-icon>
+            </v-btn>
             <span class="step-name">{{ $t('settings.sounds.step-' + step) }}</span>
             <v-select
               :value="stepValue(row.stepsOf, step)"
@@ -74,6 +93,19 @@
               @change="setStep(row.stepsOf.key, step, $event)"
             />
           </div>
+          <!-- several pieces of one moment: together or one after another -->
+          <div v-if="setting(row.stepsOf.key).several" class="step several">
+            <span class="step-name">{{ $t('settings.sounds.several') }}</span>
+            <v-select
+              :value="severalValue(row.stepsOf)"
+              :items="row.stepsOf.variant ? kindSeveralItems : severalItems"
+              dense hide-details
+              @change="patch(row.stepsOf.key, 'several', $event)"
+            />
+          </div>
+          <v-btn text x-small class="default-order" @click="patch(row.stepsOf.key, 'order', SAME)">
+            {{ $t('settings.sounds.default-order') }}
+          </v-btn>
         </div>
         <div
           v-else
@@ -138,7 +170,7 @@
 
 <script>
 import kebabCase from 'lodash/kebabCase'
-import { STEPS, STEP_TIMINGS, EVENTS, EVENT_GROUPS, EXPANSION_GROUPS, SOUNDS, VARIANTS, eventLabel, eventSetting, ownSetting, playSound } from '@/utils/event-fx'
+import { SEVERAL, STEPS, STEP_TIMINGS, EVENTS, EVENT_GROUPS, EXPANSION_GROUPS, SOUNDS, VARIANTS, eventLabel, eventSetting, ownSetting, playSound } from '@/utils/event-fx'
 import { Expansion } from '@/models/expansions'
 import { addUploadedSound, removeUploadedSound } from '@/utils/uploaded-sounds'
 import { SOUND_LEVELS } from '@/utils/sound-volume'
@@ -155,6 +187,8 @@ export default {
   data () {
     return {
       NONE,
+      SAME,
+      STEPS,
       SOUND_LEVELS,
       SOUNDS_AND_ANIMATIONS,
       uploadError: null,
@@ -203,6 +237,14 @@ export default {
       return [{ value: SAME, text: this.$t('settings.sounds.same-as-event') }, ...this.soundItems]
     },
 
+    severalItems () {
+      return SEVERAL.map(s => ({ value: s, text: this.$t('settings.sounds.several-' + s) }))
+    },
+
+    kindSeveralItems () {
+      return [{ value: SAME, text: this.$t('settings.sounds.same-as-event') }, ...this.severalItems]
+    },
+
     kindTimingItems () {
       return [{ value: SAME, text: this.$t('settings.sounds.same-as-event') }, ...this.timingItems]
     },
@@ -237,8 +279,8 @@ export default {
         for (const sub of listed) {
           rows.push({ key: 'group:' + sub.id, label: sub.label, heading: 2 })
           for (const ev of sub.events) {
-            // its steps, in the order they run
-            const steps = ev.steps ? STEPS.filter(s => s in ev.steps) : null
+            // animated: every step may be used (docs/ANIMATIONS.md)
+            const steps = ev.steps ? STEPS : null
             this.pushEventRow(rows, { key: ev.key, label: eventLabel(ev), steps, variants: ev.variants || null })
             if (ev.variants && this.opened.includes(ev.key)) {
               Object.entries(VARIANTS[ev.variants])
@@ -283,11 +325,29 @@ export default {
       return (this.setting(row.key).steps || {})[step]
     },
 
-    // the steps that run, by their short names (none: off)
+    // the steps that run, in their order, by their short names (none: off)
     stepsSummary (row) {
-      const steps = this.setting(row.key).steps || {}
-      const on = row.steps.filter(s => steps[s] && steps[s] !== 'off')
+      const { steps = {}, order } = this.setting(row.key)
+      const on = (order || row.steps).filter(s => steps[s] && steps[s] !== 'off')
       return on.length ? on.map(s => this.$t('settings.sounds.step-short-' + s)).join(' · ') : this.$t('settings.sounds.timing-off')
+    },
+
+    // a kind's way with several pieces: "same as the event" till chosen
+    severalValue (row) {
+      if (row.variant && ownSetting(row.key, this.$store.state.settings).several === undefined) return SAME
+      return this.setting(row.key).several
+    },
+
+    // a step moved earlier (-1) or later (1) in its event's order; back to the default order (or
+    // the kind's event's): none of its own
+    moveStep (row, step, dir) {
+      const order = [...this.setting(row.key).order]
+      const i = order.indexOf(step)
+      const j = i + dir
+      if (i < 0 || j < 0 || j >= order.length) return
+      ;[order[i], order[j]] = [order[j], order[i]]
+      const fallback = row.variant ? this.setting(row.key.split('.')[0]).order : STEPS
+      this.patch(row.key, 'order', order.join() === fallback.join() ? SAME : order)
     },
 
     toggleSteps (key) {
@@ -319,8 +379,11 @@ export default {
       const own = { ...(this.eventFx[key] || {}) }
       let steps = { ...(own.steps || {}) }
       if (own.anim !== undefined) {
-        steps = { ...(this.setting(key).steps || {}), ...steps }
+        // only what it changed: the steps as it set them, against the event's without it
+        const now = this.setting(key).steps || {}
         delete own.anim
+        const plain = eventSetting(key, { ...this.$store.state.settings, eventFx: { ...this.eventFx, [key]: own } }).steps || {}
+        steps = { ...Object.fromEntries(Object.entries(now).filter(([s, t]) => plain[s] !== t)), ...steps }
       }
       if (value === SAME) delete steps[step]
       else steps[step] = value
@@ -449,18 +512,29 @@ export default {
   overflow: hidden
   text-overflow: ellipsis
 
-// an event's steps, below it: a timing per step
+// an event's steps, below it, in the order they run: a timing per step
 .steps-row
   display: flex
-  flex-wrap: wrap
-  gap: 4px 16px
+  flex-direction: column
+  align-items: flex-start
+  gap: 2px
   padding: 2px 0 8px 28px
 
 .step
   display: flex
   align-items: center
   gap: 6px
-  min-width: 220px
+  min-width: 360px
+
+  .step-name
+    min-width: 220px
+
+  &.several
+    padding-left: 56px
+
+.default-order
+  text-transform: none
+  letter-spacing: normal
 
 .step-name
   flex: 0 0 auto

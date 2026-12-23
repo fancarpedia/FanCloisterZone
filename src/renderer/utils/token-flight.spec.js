@@ -3,7 +3,7 @@
 // of the window — no stop there — onto its place.
 import { describe, it, expect, afterEach, vi } from 'vitest'
 
-import { flyToken, THROUGH_MS } from '@/utils/token-flight'
+import { flyToken } from '@/utils/token-flight'
 
 const element = (x, y, w, h) => ({ getBoundingClientRect: () => ({ left: x, top: y, width: w, height: h, right: x + w, bottom: y + h }) })
 
@@ -21,7 +21,7 @@ describe('flyToken, pause: false', () => {
     await flyToken(() => element(0, 0, 20, 20), () => element(400, 300, 40, 40), content, { pause: false })
     expect(Date.now() - started).toBeLessThan(500) // no SHOWN_MS wait in the middle
     expect(calls).toHaveLength(1)
-    expect(calls[0].options.duration).toBe(THROUGH_MS)
+    expect(calls[0].options.duration).toBe(1500) // both flights (650 + 550), a little longer
     expect(calls[0].frames.map(f => f.transform)[1]).toBe('scale(1)') // the middle of the window
     expect(calls[0].frames).toHaveLength(3)
     expect(document.body.contains(content)).toBe(false)

@@ -1,6 +1,7 @@
 import Vue, { set, del } from 'vue'
 
-import { animStyle, playEventSound, stepMs } from '@/utils/event-fx'
+import { playEventSound } from '@/utils/event-fx'
+import { animates, overlay, playSeveral, playSteps, stepPlan } from '@/utils/animation'
 import { commonSupplyElement } from '@/utils/award-flight'
 import { commonSupplyItem } from '@/utils/supply-departures'
 
@@ -16,6 +17,10 @@ export const PILE_PLACES = [0, 10, 20, 30, 40]
 // one token's flight, and the gap between two starts
 export const DEAL_FLY_MS = 550
 export const DEAL_GAP_MS = 120
+const KEY = 'royal-privileges-redealt'
+// its steps at Middle (utils/animation): from the supply up the curve, down onto its pile — one
+// smooth flight of DEAL_FLY_MS
+const BASE = { from: DEAL_FLY_MS / 2.5, to: DEAL_FLY_MS / 2.5 }
 // the curve's height above the straight line, as a part of its length
 const ARCH = 0.35
 
@@ -75,12 +80,9 @@ const centre = el => {
 
 /** Can the re-deal fly now: motion allowed, the common supply and the piles on screen. */
 export function canFlyRedeal () {
-  if (typeof document === 'undefined' || animStyle('royal-privileges-redealt') === 'off') return false
+  if (typeof document === 'undefined' || !animates(KEY, { base: BASE })) return false
   return !!commonSupplyElement() && PILE_PLACES.every(p => anchor(`[data-award-to="rp-pile-${p}"]`))
 }
-
-// a point on the quadratic Bézier from a over c to b at t
-const bezier = (a, c, b, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * c + t * t * b
 
 /** The Royal Privileges' own stack in the common supply (else the whole strip): where their
  *  flights start and end. */
@@ -88,40 +90,35 @@ export function royalPrivilegeSupply () {
   return commonSupplyItem('ROYAL_PRIVILEGE') || commonSupplyElement()
 }
 
-// one token from its stack in the common supply to the pile at `place`; resolves when it has landed
-async function flyOne (place) {
+// one token from its stack in the common supply to the pile at `place`, by the event's steps
+// (`plan`, utils/animation), its "middle" the top of a curve arching over the straight line;
+// resolves when it has landed
+async function flyOne (place, plan) {
   const from = royalPrivilegeSupply()
   const to = anchor(`[data-award-to="rp-pile-${place}"]`)
   if (!from || !to) return
   const a = centre(from)
   const b = centre(to)
   const size = Math.max(16, Math.round(b.size))
-  // the control point above the middle, the higher the longer the way
+  // the control point above the middle, the higher the longer the way; the curve's top halfway
   const c = { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - Math.hypot(b.x - a.x, b.y - a.y) * ARCH }
+  const top = { x: (a.x + 2 * c.x + b.x) / 4, y: (a.y + 2 * c.y + b.y) / 4 }
   const img = document.createElement('img')
   img.src = tokenSrc()
-  Object.assign(img.style, {
-    position: 'fixed',
-    left: '0px',
-    top: '0px',
-    width: size + 'px',
-    height: size + 'px',
-    pointerEvents: 'none',
-    zIndex: 1000,
-    filter: 'drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5))'
-  })
-  document.body.appendChild(img)
-  const frames = []
-  for (let i = 0; i <= 16; i++) {
-    const t = i / 16
-    const x = bezier(a.x, c.x, b.x, t) - size / 2
-    const y = bezier(a.y, c.y, b.y, t) - size / 2
-    frames.push({ transform: `translate(${x}px, ${y}px) scale(${0.6 + 0.4 * t})` })
-  }
+  img.style.filter = 'drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5))'
+  overlay(img, size, 0, 0)
+  const at = (p, scale) => `translate(${p.x}px, ${p.y}px) scale(${scale})`
   try {
-    // its time: the event's two flights, from the common supply and onto its pile
-    const dealMs = Math.round((stepMs('royal-privileges-redealt', 'from', DEAL_FLY_MS) + stepMs('royal-privileges-redealt', 'to', DEAL_FLY_MS)) / 2)
-    await img.animate(frames, { duration: dealMs, easing: 'ease-in-out', fill: 'forwards' }).finished
+    await playSteps(img, plan, {
+      start: at(a, 0.6),
+      middle: at(top, 0.8),
+      glowMiddle: false,
+      place: () => {
+        const el = anchor(`[data-award-to="rp-pile-${place}"]`)
+        return el ? { ...centre(el), w: 0, h: 0 } : null
+      },
+      end: e => at(e || b, 1)
+    })
   } catch (e) {
     // cancelled: it lands at once
   } finally {
@@ -129,19 +126,18 @@ async function flyOne (place) {
   }
 }
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
-
-// fly held tokens (already counted in pilesInFlight) one after another; each lands on its pile
+// fly held tokens (already counted in pilesInFlight): one after another (each a little after the
+// one before), or all at once (the event's Several pieces at once); each lands on its pile
 async function flyOrder (order, sound) {
-  if (sound && order.length) playEventSound('royal-privileges-redealt')
-  await Promise.all(order.map(async (place, i) => {
-    await sleep(i * DEAL_GAP_MS)
+  if (sound && order.length) playEventSound(KEY)
+  const plan = stepPlan(KEY, { base: BASE })
+  await playSeveral(KEY, order, async place => {
     try {
-      await flyOne(place)
+      await flyOne(place, plan)
     } finally {
       addInFlight(place, -1)
     }
-  }))
+  }, { gap: 0, stagger: DEAL_GAP_MS })
 }
 
 /**
@@ -154,6 +150,8 @@ export async function flyRedeals (events, { sound = false } = {}) {
   await flyOrder(order, sound)
 }
 
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+
 // how long a new game's deal waits for the game page (the common supply and the piles)
 const START_WAIT_MS = 5000
 const START_POLL_MS = 100
@@ -165,7 +163,7 @@ const START_POLL_MS = 100
  * lands. Nothing on a quiet move. `waitMs`: the wait for the game page (specs shorten it).
  */
 export async function flyStartDeal (piles, { sound = false, waitMs = START_WAIT_MS } = {}) {
-  if (typeof document === 'undefined' || animStyle('royal-privileges-redealt') === 'off') return
+  if (typeof document === 'undefined' || !animates(KEY, { base: BASE })) return
   const order = dealOrder(piles)
   if (!order.length) return
   order.forEach(place => addInFlight(place, 1))

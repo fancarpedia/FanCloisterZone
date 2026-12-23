@@ -76,9 +76,10 @@ describe.each(THEMES)('Big Top reveal, %s theme', (name, dark) => {
     await vi.runAllTimersAsync()
     await done
     expect(playTadaa).toHaveBeenCalledTimes(1)
-    // up to the middle, then one flight per scorer
-    expect(animate).toHaveBeenCalledTimes(3)
-    expect(animate.mock.calls[1][0][1].transform).toContain('translate(')
+    // a copy for each scorer, together on the same spot: up to the middle, then into its points
+    expect(animate).toHaveBeenCalledTimes(4)
+    const landings = animate.mock.calls.slice(2).map(c => c[0][1].transform)
+    expect(landings[0]).not.toBe(landings[1])
     expect(document.body.querySelectorAll('div[style*="position: fixed"]')).toHaveLength(0)
     wrapper.destroy()
     expect(takeVueProblems()).toEqual([])

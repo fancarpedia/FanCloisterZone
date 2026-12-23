@@ -194,7 +194,8 @@ import LayerMixin from '@/components/game/layers/LayerMixin'
 import RoyalPrivilegeFace from '@/components/game/RoyalPrivilegeFace'
 import Dice from '@/components/game/tokens/Dice'
 import AnimalToken from '@/components/game/tokens/AnimalToken'
-import { animStyle, playEventSound, stepMs, variantKey } from '@/utils/event-fx'
+import { playEventSound, variantKey } from '@/utils/event-fx'
+import { middleSize, playSeveral, playSteps, stepPlan } from '@/utils/animation'
 import { revealAxis } from '@/utils/royal-privileges'
 import { commonSupplyElement } from '@/utils/award-flight'
 import { royalPrivilegeSupply } from '@/utils/royal-privileges-flight'
@@ -235,6 +236,8 @@ const GROW_MS = 650
 const FOLD_MS = 280
 const SHOWN_MS = 1000
 const RETURN_MS = 380
+// a reveal's steps at Middle (utils/animation): up, turned over, shown, the dive back
+const REVEAL_BASE = { from: GROW_MS, turn: FOLD_MS * 2, stop: SHOWN_MS, to: RETURN_MS }
 // the area and the followers it counted, highlighted on the board from the dive on: through the
 // dive and this long after the landing
 const HIGHLIGHT_AFTER_LANDING_MS = 2000
@@ -663,7 +666,8 @@ export default {
         back: roll ? { component: Dice, props: { value: roll.value } } : null,
         face: { src: SHIELD_SRC[shield.token] },
         startEl: commonSupplyElement,
-        event: 'dicesix-roll'
+        event: 'dicesix-roll',
+        rolled: true
       })
     },
 
@@ -774,7 +778,8 @@ export default {
         deg: 0,
         back: { component: Dice, props: { value: 0 } },
         face: { component: Dice, props: { value: roll.value } },
-        event: 'dicesix-roll'
+        event: 'dicesix-roll',
+        rolled: true
       })
     },
 
@@ -850,45 +855,33 @@ export default {
     async revealBigTop (reveal) {
       await this.$nextTick()
       const sound = () => { if (this.$store.state.settings.beep) playEventSound('token-placed.big-top') }
-      if (animStyle('token-placed.big-top') === 'off') {
-        sound()
-        return
-      }
+      const key = 'token-placed.big-top'
+      const plan = stepPlan(key, { base: { ...REVEAL_BASE, to: RETURN_MS * 1.5 } })
+      sound()
+      if (!plan.length) return
       const el = this.$el && this.$el.querySelector(`[data-reveal="bigtop-${reveal.key}"]`)
       const rect = el ? el.getBoundingClientRect() : null
-      const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * REVEAL_SIZE)
+      const size = middleSize(REVEAL_SIZE)
       const face = { component: AnimalToken, props: { points: parseInt(reveal.token.split('_')[1], 10) } }
-      const at = r => `translate(${r.left + r.width / 2 - window.innerWidth / 2}px, ${r.top + r.height / 2 - window.innerHeight / 2}px) scale(${Math.max(r.width, r.height) / size})`
-      const glow = 'drop-shadow(0 0 28px rgba(255, 210, 90, 0.85))'
-      const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0))'
-      const shown = this.createOverlay(size, 0, null, face)
-      sound()
-      await shown.box.animate([
-        rect && rect.width ? { transform: at(rect), filter: noGlow } : { transform: 'scale(0.05)', filter: noGlow },
-        { transform: 'translate(0px, 0px) scale(1)', filter: glow }
-      ], { duration: stepMs('token-placed.big-top', 'from', GROW_MS), easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
-      await sleep(stepMs('token-placed.big-top', 'stop', SHOWN_MS))
-      if (this._isDestroyed) return
-      // one copy into each scorer's points (wherever their panel is now)
-      const targets = reveal.scorers
-        .map(p => document.querySelector(`[data-player-panel="${p}"] .points`) || document.querySelector(`[data-player-panel="${p}"]`))
-        .map(t => t && t.getBoundingClientRect())
-        .filter(r => r && r.width)
-      if (!targets.length) {
-        await shown.box.animate([
-          { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
-          { transform: 'translate(0px, 0px) scale(0.6)', opacity: 0 }
-        ], { duration: stepMs('token-placed.big-top', 'to', RETURN_MS), easing: 'ease-in', fill: 'forwards' }).finished
-        this.removeOverlay(shown)
-        return
-      }
-      const copies = targets.map(() => this.createOverlay(size, 0, null, face))
-      this.removeOverlay(shown)
-      await Promise.all(copies.map((copy, i) => copy.box.animate([
-        { transform: 'translate(0px, 0px) scale(1)', filter: glow, opacity: 1 },
-        { transform: at(targets[i]), filter: noGlow, opacity: 1 }
-      ], { duration: stepMs('token-placed.big-top', 'to', RETURN_MS * 1.5), easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished))
-      for (const copy of copies) this.removeOverlay(copy)
+      const at = r => `translate(${r.x - window.innerWidth / 2}px, ${r.y - window.innerHeight / 2}px) scale(${Math.max(r.w, r.h) / size})`
+      // into the points of each scorer (wherever their panel is now); scoring nobody, it fades in
+      // the middle — one copy for each, on the same spot (together), or one after another
+      const scorers = reveal.scorers.length ? reveal.scorers : [null]
+      await playSeveral(key, scorers, async player => {
+        const shown = this.createOverlay(size, 0, null, face)
+        try {
+          await playSteps(shown.box, plan, {
+            start: rect && rect.width ? at(screenBox(el)) : null,
+            middle: 'translate(0px, 0px) scale(1)',
+            place: () => (player === null ? null : screenBox(document.querySelector(`[data-player-panel="${player}"] .points`) || document.querySelector(`[data-player-panel="${player}"]`))),
+            end: e => (e ? at(e) : null),
+            nothing: 'translate(0px, 0px) scale(0.6)',
+            hooks: { gone: () => this._isDestroyed }
+          })
+        } finally {
+          this.removeOverlay(shown)
+        }
+      }, { gap: 0 })
     },
 
     // the shepherd a sheep token was drawn for, as MeepleLayer draws it (data-meeple-anchor): the
@@ -930,59 +923,66 @@ export default {
      * Resolves true once landed, false when skipped (motion reduced, the anchor not on screen, the
      * board gone).
      */
-    // `event`: the game event it shows (utils/event-fx): its animation off — skipped
-    async flyReveal ({ anchor, axis = 'horizontal', deg, back, face, onShown = null, beforeDive = null, startEl = null, endEl = null, event = null }) {
+    // `event`: the game event it shows (utils/event-fx): its steps (utils/animation), every one
+    // off — skipped. `rolled`: its die already rolled in the middle (utils/dice-roll) — no Roll here.
+    async flyReveal ({ anchor, axis = 'horizontal', deg, back, face, onShown = null, beforeDive = null, startEl = null, endEl = null, event = null, rolled = false }) {
       await this.$nextTick()
-      if (animStyle(event) === 'off') return false
+      const plan = stepPlan(event, { base: REVEAL_BASE })
+      if (!plan.length) return false
       const boxOf = (el, turned) => {
         if (!el) return null
         const rect = el.getBoundingClientRect()
         // a turned square: its screen box is wider than the square
         const rad = turned * Math.PI / 180
         const side = rect.width / (Math.abs(Math.cos(rad)) + Math.abs(Math.sin(rad)))
-        return side > 0 ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, side } : null
+        return side > 0 ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, w: side, h: side, side } : null
       }
       const anchorBox = () => boxOf(this.$el && this.$el.querySelector(`[data-reveal="${anchor}"]`), deg)
       const start = (startEl && boxOf(startEl(), 0)) || anchorBox()
       if (!start || start.side <= 0) return false
 
-      const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * REVEAL_SIZE)
+      const size = middleSize(REVEAL_SIZE)
       const overlay = this.createOverlay(size, deg, back, face)
       const atAnchor = box => `translate(${box.x - window.innerWidth / 2}px, ${box.y - window.innerHeight / 2}px) scale(${box.side / size})`
-      const glow = 'drop-shadow(0 0 28px rgba(255, 210, 90, 0.85)) blur(0px)'
-      const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0)) blur(0px)'
 
-      // up, with a little overshoot (onShown as it starts: the token is in view at once)
-      if (onShown) onShown()
-      await overlay.box.animate([
-        { transform: atAnchor(start), filter: noGlow },
-        { transform: 'translate(0px, 0px) scale(1)', filter: glow }
-      ], { duration: stepMs(event, 'from', GROW_MS), easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
-      if (this._isDestroyed) return false
-
-      // turned over: on the screen's axis, whatever the board's turn
-      if (overlay.back) {
-        const flip = axis === 'horizontal' ? 'scaleX' : 'scaleY'
+      // turned over: on the screen's axis, whatever the board's turn (the back folds, the face opens)
+      const flip = axis === 'horizontal' ? 'scaleX' : 'scaleY'
+      let turned = !overlay.back
+      const turn = async (at, ms) => {
+        if (turned) return
+        turned = true
         await overlay.back.animate([
           { transform: `rotate(${-deg}deg) ${flip}(1)` },
           { transform: `rotate(${-deg}deg) ${flip}(0)` }
-        ], { duration: stepMs(event, 'turn', FOLD_MS), easing: 'ease-in', fill: 'forwards' }).finished
+        ], { duration: ms / 2, easing: 'ease-in', fill: 'forwards' }).finished
         await overlay.face.animate([
           { transform: `rotate(${-deg}deg) ${flip}(0) rotate(${deg}deg)` },
           { transform: `rotate(${-deg}deg) ${flip}(1) rotate(${deg}deg)` }
-        ], { duration: stepMs(event, 'turn', FOLD_MS), easing: 'ease-out', fill: 'forwards' }).finished
+        ], { duration: ms / 2, easing: 'ease-out', fill: 'forwards' }).finished
       }
-      await sleep(stepMs(event, 'stop', SHOWN_MS))
+      // its Turn over off (or not reached yet): face up at once before it lands
+      const faceUp = () => (turned ? null : turn(null, 0))
+
+      // onShown as it starts: the token is in view at once
+      if (onShown) onShown()
+      await playSteps(overlay.box, plan, {
+        start: atAnchor(start),
+        middle: 'translate(0px, 0px) scale(1)',
+        // back down onto the anchor, wherever the board has been moved to meanwhile
+        place: () => (endEl && boxOf(endEl(), 0)) || anchorBox() || start,
+        end: e => atAnchor(e || start),
+        hooks: {
+          turn: overlay.back ? turn : null,
+          roll: rolled ? () => null : null,
+          beforeTo: () => {
+            faceUp()
+            if (beforeDive) beforeDive()
+          },
+          gone: () => this._isDestroyed
+        }
+      })
       if (this._isDestroyed) return false
-
-      if (beforeDive) beforeDive()
-
-      // vzuuum: back down onto the anchor, wherever the board has been moved to meanwhile
-      const end = (endEl && boxOf(endEl(), 0)) || anchorBox() || start
-      await overlay.box.animate([
-        { transform: 'translate(0px, 0px) scale(1)', filter: glow },
-        { transform: atAnchor(end), filter: 'drop-shadow(0 0 0 rgba(255, 210, 90, 0)) blur(1.5px)' }
-      ], { duration: stepMs(event, 'to', RETURN_MS), easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
+      await faceUp()
       this.removeOverlay(overlay)
       return true
     },

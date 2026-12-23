@@ -11,8 +11,9 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { createStore, mountUi, settle, takeVueProblems } from './mount-ui.js'
 import { ipcRenderer } from './electron-stub.js'
 import SoundsSettings from '@/components/settings/SoundsSettings.vue'
-import { EVENTS, EVENT_GROUPS, stepMs, stopMs, EXPANSION_GROUPS, VARIANTS, animStyle, eventLabel, eventKey, eventSetting, playEventSound, playHistorySounds, setEventFxSettings } from '@/utils/event-fx'
+import { EVENTS, EVENT_GROUPS, EXPANSION_GROUPS, VARIANTS, eventLabel, eventKey, eventSetting, playEventSound, playHistorySounds, setEventFxSettings } from '@/utils/event-fx'
 import { flyToken } from '@/utils/token-flight'
+import { animates, stepPlan } from '@/utils/animation'
 import { quietly } from '@/utils/quiet'
 
 vi.mock('electron', () => import('./electron-stub.js'))
@@ -31,9 +32,18 @@ afterEach(() => {
 describe('utils/event-fx', () => {
   it('the defaults are the sounds the game played before', () => {
     setEventFxSettings({ beep: true })
-    expect(eventSetting('token-placed.sheep')).toEqual({ sound: 'bleat', steps: { from: 'middle', stop: 'middle', to: 'middle' } })
+    const off = { 'from': 'off', 'stop': 'off', 'stop-own': 'off', 'roll': 'off', 'turn': 'off', 'explode': 'off', 'to': 'off', 'back': 'off' }
+    // every step listed: those it did not use off; in the default order; not several pieces
+    expect(eventSetting('token-placed.sheep')).toEqual({
+      sound: 'bleat',
+      steps: { ...off, from: 'middle', stop: 'middle', to: 'middle' },
+      order: ['from', 'stop', 'stop-own', 'roll', 'turn', 'explode', 'to', 'back'],
+      several: null
+    })
+    expect(eventSetting('prisoners-exchange').several).toBe('together')
+    expect(eventSetting('royal-privileges-redealt').several).toBe('sequence')
     // a placement: no stop for the player's own move; an undo flies back
-    expect(eventSetting('meeple-deployed').steps).toEqual({ 'from': 'middle', 'stop': 'middle', 'stop-own': 'off', 'to': 'middle', 'back': 'middle' })
+    expect(eventSetting('meeple-deployed').steps).toMatchObject({ 'from': 'middle', 'stop': 'middle', 'stop-own': 'off', 'to': 'middle', 'back': 'middle', 'turn': 'off' })
     expect(eventSetting('tile-placed').steps).toBe(null)
     expect(eventSetting('token-placed.wolf').sound).toBe('howl')
     expect(eventSetting('your-turn').sound).toBe('beep')
@@ -112,12 +122,17 @@ describe('utils/event-fx', () => {
   it('a kind of piece without a choice of its own takes its event\'s; its own wins', () => {
     setEventFxSettings({ eventFx: { 'neutral-moved': { sound: 'click', steps: { from: 'short' } }, 'neutral-moved.donkey': { sound: 'roar', steps: { to: 'long' } } } })
     const placed = { 'from': 'middle', 'stop': 'middle', 'stop-own': 'off', 'to': 'middle', 'back': 'middle' }
-    expect(eventSetting('neutral-moved.mage')).toEqual({ sound: 'click', steps: { ...placed, from: 'short' } })
-    expect(eventSetting('neutral-moved.donkey')).toEqual({ sound: 'roar', steps: { ...placed, from: 'short', to: 'long' } })
+    expect(eventSetting('neutral-moved.mage')).toMatchObject({ sound: 'click', steps: { ...placed, from: 'short' } })
+    expect(eventSetting('neutral-moved.donkey')).toMatchObject({ sound: 'roar', steps: { ...placed, from: 'short', to: 'long' } })
+    // a step the event did not use, added; an order of its own; a kind follows its event's order
+    const order = ['to', 'from', 'stop', 'stop-own', 'roll', 'turn', 'explode', 'back']
+    setEventFxSettings({ eventFx: { 'neutral-moved': { steps: { turn: 'short' }, order }, 'neutral-moved.mage': { order: ['bad'] } } })
+    expect(eventSetting('neutral-moved').steps.turn).toBe('short')
+    expect(eventSetting('neutral-moved.mage').order).toEqual(order)
     // an old choice of the whole animation: quick — no stop in the middle; off — every step off
     setEventFxSettings({ eventFx: { 'castle-created': { anim: 'quick' }, 'meeple-captured': { anim: 'off' } } })
-    expect(eventSetting('castle-created').steps).toEqual({ from: 'middle', stop: 'off', to: 'middle', back: 'middle' })
-    expect(eventSetting('meeple-captured').steps).toEqual({ from: 'off', to: 'off', back: 'off' })
+    expect(eventSetting('castle-created').steps).toMatchObject({ from: 'middle', stop: 'off', to: 'middle', back: 'middle' })
+    expect(Object.values(eventSetting('meeple-captured').steps).every(t => t === 'off')).toBe(true)
     // a row of its own (the sheep) keeps its default sound
     expect(eventSetting('token-placed.sheep').sound).toBe('bleat')
   })
@@ -146,25 +161,29 @@ describe('utils/event-fx', () => {
 
   it('a step\'s time by its timing; the stop for the player\'s own move only where the event has it', () => {
     setEventFxSettings({ eventFx: { 'meeple-deployed': { steps: { from: 'short', to: 'long', stop: 'off' } } } })
-    expect(stepMs('meeple-deployed', 'from', 1000)).toBe(500)
-    expect(stepMs('meeple-deployed', 'to', 1000)).toBe(1500)
-    expect(stepMs('meeple-deployed', 'back', 1000)).toBe(1000)
-    expect(stopMs('meeple-deployed', false, 1000)).toBe(0)
-    expect(stopMs('meeple-deployed', true, 1000)).toBe(0)
+    const base = { 'from': 1000, 'to': 1000, 'stop': 1000, 'stop-own': 1000 }
+    const ms = (key, step, own) => (stepPlan(key, { own, base }).find(p => p.step === step) || {}).ms
+    expect(ms('meeple-deployed', 'from')).toBe(500)
+    expect(ms('meeple-deployed', 'to')).toBe(1500)
+    expect(ms('meeple-deployed', 'stop')).toBe(0)
+    expect(ms('meeple-deployed', 'stop-own', true)).toBe(0)
+    // another player's move: no Stop (your move) in its plan; the own: no Stop
+    expect(stepPlan('meeple-deployed', { base }).map(p => p.step)).not.toContain('stop-own')
+    expect(stepPlan('meeple-deployed', { own: true, base }).map(p => p.step)).not.toContain('stop')
     setEventFxSettings({ eventFx: { 'meeple-deployed': { steps: { 'stop-own': 'short' } } } })
-    expect(stopMs('meeple-deployed', true, 1000)).toBe(500)
-    // no such step (or no event): as it was; an own move never stopped
-    expect(stepMs('castle-created', 'roll', 700)).toBe(700)
-    expect(stopMs('castle-created', true, 1000)).toBe(0)
-    expect(stopMs(null, false, 1000)).toBe(1000)
+    expect(ms('meeple-deployed', 'stop-own', true)).toBe(500)
+    // a step the event does not use: off; no event: from, a stop, to
+    expect(ms('castle-created', 'roll')).toBe(0)
+    expect(stepPlan(null, { base }).filter(p => p.ms).map(p => p.step)).toEqual(['from', 'stop', 'to'])
   })
 
   it('a flight\'s times: from, the stop (another player\'s or the own), to; an undo by its Return step', async () => {
-    const { flightTimes, GROW_MS, SHOWN_MS, LAND_MS } = await import('@/utils/token-flight')
     setEventFxSettings({ eventFx: { 'token-placed': { steps: { 'from': 'long', 'back': 'short', 'stop-own': 'middle' } } } })
-    expect(flightTimes('token-placed.GOLD', { pause: true })).toMatchObject({ fromMs: GROW_MS * 1.5, shownMs: SHOWN_MS, toMs: LAND_MS })
-    expect(flightTimes('token-placed.GOLD', { pause: false }).shownMs).toBe(SHOWN_MS)
-    expect(flightTimes('token-placed.GOLD', { undo: true })).toMatchObject({ fromMs: GROW_MS / 2, toMs: Math.round(LAND_MS / 2) })
+    const plan = options => Object.fromEntries(stepPlan('token-placed.GOLD', options).filter(p => p.ms).map(p => [p.step, p.ms]))
+    expect(plan({})).toEqual({ from: 975, stop: 1100, to: 550 })
+    expect(plan({ own: true })).toEqual({ 'from': 975, 'stop-own': 1100, 'to': 550 })
+    // an undo: backwards, its flights by the Return step
+    expect(plan({ undo: true })).toEqual({ from: 325, stop: 1100, to: 275 })
   })
 
   it('an animation off skips the flight; quick flies through the middle without stopping there', async () => {
@@ -176,7 +195,7 @@ describe('utils/event-fx', () => {
     const box = (x, y) => ({ getBoundingClientRect: () => ({ left: x, top: y, width: 20, height: 20 }) })
     try {
       setEventFxSettings({ eventFx: { 'meeple-deployed': { anim: 'off' } } })
-      expect(animStyle('meeple-deployed')).toBe('off')
+      expect(animates('meeple-deployed')).toBe(false)
       const onStart = vi.fn()
       await flyToken(() => box(0, 0), () => box(300, 300), document.createElement('div'), { event: 'meeple-deployed', onStart })
       expect(calls).toHaveLength(0)
@@ -203,7 +222,9 @@ describe.each(THEMES)('Sounds & animations page, %s theme', (name, dark) => {
     expect(sheep.find('.steps-summary').text()).toBe('From · Stop · To')
     await sheep.find('.steps-toggle').trigger('click')
     const steps = wrapper.find('[data-steps="token-placed.sheep"]')
-    expect(steps.findAll('.step').wrappers.map(w => w.attributes('data-step'))).toEqual(['from', 'stop', 'to'])
+    // every step, in its order
+    expect(steps.findAll('.step').wrappers.map(w => w.attributes('data-step'))).toEqual(['from', 'stop', 'stop-own', 'roll', 'turn', 'explode', 'to', 'back'])
+    expect(steps.find('[data-step="from"] .step-earlier').attributes('disabled')).toBe('disabled')
     expect(steps.text()).toContain('Stop in the middle (other players)')
     expect(wrapper.find('[data-event="meteorite-impact"] .steps-summary').text()).toBe('From · Explode')
     expect(wrapper.find('[data-event="tile-placed"] .no-anim').exists()).toBe(true)
@@ -233,7 +254,7 @@ describe.each(THEMES)('Sounds & animations page, %s theme', (name, dark) => {
     await settle()
     expect(wrapper.text()).toContain('My moo')
     // the page shows the choices saved
-    expect(wrapper.vm.setting('token-placed.sheep')).toEqual({ sound: 'upload:u1', steps: { from: 'middle', stop: 'long', to: 'middle' } })
+    expect(wrapper.vm.setting('token-placed.sheep')).toMatchObject({ sound: 'upload:u1', steps: { from: 'middle', stop: 'long', to: 'middle' } })
 
     wrapper.vm.setStep('meeple-deployed', 'from', 'short')
     expect(send).toHaveBeenCalledWith('broadcast-settings-update', {
@@ -244,7 +265,7 @@ describe.each(THEMES)('Sounds & animations page, %s theme', (name, dark) => {
     store.state.settings.eventFx = { 'token-placed.sheep': { sound: 'upload:u1', steps: { stop: 'long' } }, 'castle-created': { anim: 'quick' } }
     wrapper.vm.setStep('castle-created', 'to', 'long')
     expect(send).toHaveBeenCalledWith('broadcast-settings-update', {
-      eventFx: { 'token-placed.sheep': { sound: 'upload:u1', steps: { stop: 'long' } }, 'castle-created': { steps: { from: 'middle', stop: 'off', to: 'long', back: 'middle' } } }
+      eventFx: { 'token-placed.sheep': { sound: 'upload:u1', steps: { stop: 'long' } }, 'castle-created': { steps: { stop: 'off', to: 'long' } } }
     })
 
     send.mockClear()
@@ -253,6 +274,37 @@ describe.each(THEMES)('Sounds & animations page, %s theme', (name, dark) => {
       eventFx: { 'token-placed.sheep': { steps: { stop: 'long' } }, 'castle-created': { anim: 'quick' } },
       uploadedSounds: []
     })
+    send.mockRestore()
+    wrapper.destroy()
+    expect(takeVueProblems()).toEqual([])
+  })
+
+  it('a step moved earlier or later, back to the default order; several pieces together or one after another', async () => {
+    const send = vi.spyOn(ipcRenderer, 'send')
+    const store = createStore()
+    const wrapper = mountUi(SoundsSettings, { dark, store })
+    await settle()
+    await wrapper.find('[data-event="prisoners-exchange"] .steps-toggle').trigger('click')
+    await settle()
+    const steps = () => wrapper.find('[data-steps="prisoners-exchange"]')
+    expect(steps().find('.several').text()).toContain('Several pieces at once')
+    await steps().find('[data-step="to"] .step-earlier').trigger('click')
+    expect(send).toHaveBeenLastCalledWith('broadcast-settings-update', {
+      eventFx: { 'prisoners-exchange': { order: ['from', 'stop', 'stop-own', 'roll', 'turn', 'to', 'explode', 'back'] } }
+    })
+    store.state.settings.eventFx = send.mock.calls[send.mock.calls.length - 1][1].eventFx
+    await settle()
+    expect(steps().findAll('.step[data-step]').wrappers.map(w => w.attributes('data-step')).slice(5, 7)).toEqual(['to', 'explode'])
+    // moved back: the default order again, none of its own
+    await steps().find('[data-step="to"] .step-later').trigger('click')
+    expect(send).toHaveBeenLastCalledWith('broadcast-settings-update', { eventFx: {} })
+    store.state.settings.eventFx = {}
+    wrapper.vm.patch('prisoners-exchange', 'several', 'sequence')
+    expect(send).toHaveBeenLastCalledWith('broadcast-settings-update', { eventFx: { 'prisoners-exchange': { several: 'sequence' } } })
+    // an event never moving several pieces offers no such choice
+    await wrapper.find('[data-event="castle-created"] .steps-toggle').trigger('click')
+    await settle()
+    expect(wrapper.find('[data-steps="castle-created"] .several').exists()).toBe(false)
     send.mockRestore()
     wrapper.destroy()
     expect(takeVueProblems()).toEqual([])

@@ -50,16 +50,19 @@ describe('flyDragon', () => {
     delete HTMLElement.prototype.animate
   })
 
-  it('from a screen box to the dragon on the volcano, in an arc; the overlay goes once landed', async () => {
+  // the overlay in the middle of the window: a screen box as its transform
+  const at = (x, y) => `translate(${x - window.innerWidth / 2}px, ${y - window.innerHeight / 2}px)`
+
+  it('from a screen box to the dragon on the volcano; the overlay goes once landed', async () => {
     const supply = document.createElement('section')
     supply.setAttribute('data-award-from', COMMON_SUPPLY)
     supply.getBoundingClientRect = () => ({ left: 0, top: 0, width: 50, height: 50 })
     const volcano = document.createElement('div')
     volcano.getBoundingClientRect = () => ({ left: 500, top: 400, width: 100, height: 50 })
-    await flyDragon(screenBox(supply), () => volcano, { middle: false })
+    await flyDragon(screenBox(supply), () => volcano, { pause: false })
     const frames = animate.mock.calls[0][0].map(f => f.transform)
-    expect(frames[0]).toContain('translate(-525px, -400px)')
-    expect(frames[2]).toBe('translate(0px, 0px) scale(1)')
+    expect(frames[0]).toContain(at(25, 25))
+    expect(frames[2]).toContain(at(550, 425))
     expect(document.body.querySelectorAll('div[style*="position: fixed"]')).toHaveLength(0)
   })
 
@@ -73,9 +76,9 @@ describe('flyDragon', () => {
     vi.useRealTimers()
     expect(animate).toHaveBeenCalledTimes(2)
     const [toMiddle, toPlace] = animate.mock.calls.map(c => c[0].map(f => f.transform))
-    expect(toMiddle[0]).toContain('translate(-525px, -400px)')
+    expect(toMiddle[0]).toContain(at(25, 25))
     expect(toMiddle[1]).toBe(toPlace[0])
-    expect(toPlace[1]).toBe('translate(0px, 0px) scale(1)')
+    expect(toPlace[1]).toContain(at(550, 425))
   })
 
   it('pause: false (the player who moved it): one smooth flight through the middle, no stop', async () => {
@@ -86,7 +89,7 @@ describe('flyDragon', () => {
     const frames = animate.mock.calls[0][0].map(f => f.transform)
     expect(frames).toHaveLength(3)
     expect(frames[1]).toContain('scale(') // the middle of the window
-    expect(frames[2]).toBe('translate(0px, 0px) scale(1)')
+    expect(frames[2]).toContain(at(550, 425))
   })
 
   it('nothing to fly when the volcano is not on screen', async () => {

@@ -6,7 +6,9 @@
 <script>
 import kebabCase from 'lodash/kebabCase'
 
-import { animStyle, eventKey, playEventSound, stepMs } from '@/utils/event-fx'
+import { eventKey, eventSetting, playEventSound } from '@/utils/event-fx'
+import { middleSize, overlay, playSeveral, playSteps, stepPlan } from '@/utils/animation'
+import { screenBox } from '@/utils/dragon-flight'
 import { addInFlight, awardFlights, commonSupplyElement, flightKey } from '@/utils/award-flight'
 import { queueAnimation } from '@/utils/animation-queue'
 import { PASSED_ON_TOKENS, TRADE_GOODS, awardSources, flightGroups, goodsFromKey, previousHolder } from '@/utils/award-holder'
@@ -51,13 +53,11 @@ const IMAGES = {
 const SIZE = 0.3
 // the step between tokens flying together, in token sizes
 const GAP = 1.15
-const GROW_MS = 650
-const SHOWN_MS = 1100
-const FLY_MS = 550
+// its steps' times at Middle (utils/animation)
+const BASE = { from: 650, stop: 1100, to: 550 }
 
 const MEEPLES_SVG = require('~/assets/meeples.svg')
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const src = img => (img && img.default ? img.default : img)
 const isMeeple = ev => ev.type === 'meeple-awarded'
 // what an award puts in the supply: a token, or a meeple type (MiniFollower)
@@ -175,7 +175,8 @@ export default {
       return `translate(${rect.left + rect.width / 2 - cx}px, ${rect.top + rect.height / 2 - cy}px) scale(${Math.max(rect.width, rect.height) / size})`
     },
 
-    // the pieces of one group: one fanfare, then they all fly at once, side by side in the middle
+    // the pieces of one group: one fanfare, then they fly — side by side in the middle, or one
+    // after another (the event's Several pieces at once), each by the event's steps (utils/animation)
     async flyGroup (pieces) {
       if (this.destroyed) return
       // the board anchors of the new state are drawn first (TokenLayer)
@@ -183,18 +184,22 @@ export default {
       // a Mini Meeple earned, or an award (Settings > Sounds & animations)
       // (the award's own choice, e.g. the King's, else the event's)
       const key = pieces.every(p => isMeeple(p.ev)) ? 'meeple-awarded' : eventKey(pieces[0].ev)
-      const reduced = animStyle(key) === 'off'
-      if (this.$store.state.settings.beep && !isQuiet()) {
-        const sound = () => playEventSound(key)
-        // as the award reaches the middle: after its detour to the feature that won it
-        const delay = !reduced && pieces.some(p => p.via) ? stepMs(key, 'from', VIA_MS) : 0
-        if (delay) setTimeout(() => { if (!this.destroyed) sound() }, delay)
-        else sound()
+      const plan = stepPlan(key, { base: BASE })
+      let sounded = !this.$store.state.settings.beep || isQuiet()
+      const sound = () => {
+        if (sounded || this.destroyed) return
+        sounded = true
+        playEventSound(key)
       }
-      if (reduced) return
+      // as the award reaches the middle (after its detour to the feature that won it); at once
+      // when it does not fly there
+      if (!plan.some(p => p.step === 'from' && p.ms > 0)) sound()
+      if (!plan.length) return
       const n = pieces.length
-      const size = Math.round(Math.min(Math.min(window.innerWidth, window.innerHeight) * SIZE, window.innerWidth * 0.9 / (n * GAP)))
-      await Promise.all(pieces.map((piece, i) => this.flyPiece(piece, size, (i - (n - 1) / 2) * size * GAP, key)))
+      const several = eventSetting(key).several === 'sequence' ? 1 : n
+      const size = Math.round(Math.min(middleSize(SIZE), window.innerWidth * 0.9 / (several * GAP)))
+      await playSeveral(key, pieces, (piece, dx) => this.flyPiece(piece, size, dx, plan, sound), { gap: size * GAP })
+      sound()
     },
 
     // a meeple in its player's colour (player-colors: .color-N .meeple), as the panel draws it
@@ -215,53 +220,28 @@ export default {
     },
 
     // from where it starts (or from nothing), by the feature that won it (via), to the middle,
-    // shifted by dx, then into the supply — each part by its step of the event `key` (utils/event-fx)
-    async flyPiece ({ ev, from, via }, size, dx, key = null) {
+    // shifted by dx, then into the supply — by the steps of its event (`plan`, utils/animation);
+    // `onMiddle`: as it reaches the middle
+    async flyPiece ({ ev, from, via }, size, dx, plan, onMiddle = null) {
       const cx = window.innerWidth / 2 + dx
       const cy = window.innerHeight / 2
       const box = isMeeple(ev) ? this.meepleBox(ev) : document.createElement('img')
       if (!isMeeple(ev)) box.src = src(IMAGES[ev.token])
-      Object.assign(box.style, {
-        position: 'fixed',
-        left: `${cx - size / 2}px`,
-        top: `${cy - size / 2}px`,
-        width: `${size}px`,
-        height: `${size}px`,
-        objectFit: 'contain',
-        zIndex: 1000,
-        pointerEvents: 'none',
-        borderRadius: '6px',
-        willChange: 'transform, filter, opacity'
-      })
-      document.body.appendChild(box)
+      box.style.objectFit = 'contain'
+      box.style.borderRadius = '6px'
+      overlay(box, size, cx, cy)
       this.overlays.push(box)
-      const glow = 'drop-shadow(0 0 28px rgba(255, 210, 90, 0.85))'
-      const noGlow = 'drop-shadow(0 0 0 rgba(255, 210, 90, 0))'
       try {
-        let start = from ? this.toward(from(), size, cx, cy) : null
-        // a passed-on award: first from its holder (or the common supply) to the feature that won it
-        const by = via ? this.toward(via(), size, cx, cy) : null
-        if (by) {
-          await box.animate([
-            start ? { transform: start, filter: noGlow, opacity: 1 } : { transform: by, filter: noGlow, opacity: 0 },
-            { transform: by, filter: noGlow, opacity: 1 }
-          ], { duration: stepMs(key, 'from', VIA_MS), easing: 'ease-in-out', fill: 'forwards' }).finished
-          if (this.destroyed) return
-          start = by
-        }
-        // up to the middle (from nothing, or from the board), with a little overshoot
-        await box.animate([
-          start ? { transform: start, filter: noGlow, opacity: 1 } : { transform: 'scale(0.05)', filter: noGlow, opacity: 0 },
-          { transform: 'scale(1)', filter: glow, opacity: 1 }
-        ], { duration: stepMs(key, 'from', GROW_MS), easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'forwards' }).finished
-        await sleep(stepMs(key, 'stop', SHOWN_MS))
-        if (this.destroyed) return
-        // into the supply: wherever the panel is now (it may have scrolled meanwhile)
-        const to = this.toward(this.target(ev), size, cx, cy)
-        await box.animate([
-          { transform: 'scale(1)', filter: glow, opacity: 1 },
-          { transform: to || 'scale(0.05)', filter: noGlow, opacity: to ? 1 : 0 }
-        ], { duration: stepMs(key, 'to', FLY_MS), easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' }).finished
+        await playSteps(box, plan, {
+          start: from ? this.toward(from(), size, cx, cy) : null,
+          // a passed-on award: first from its holder (or the common supply) to the feature that won it
+          via: via ? this.toward(via(), size, cx, cy) : null,
+          viaShare: VIA_MS / BASE.from,
+          // into the supply: wherever the panel is now (it may have scrolled meanwhile)
+          place: () => screenBox(this.target(ev)),
+          end: e => (e ? `translate(${e.x - cx}px, ${e.y - cy}px) scale(${Math.max(e.w, e.h) / size})` : null),
+          hooks: { onMiddle, gone: () => this.destroyed }
+        })
       } finally {
         box.remove()
         this.overlays = this.overlays.filter(o => o !== box)

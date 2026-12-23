@@ -15,7 +15,9 @@
 
 import Vue from 'vue'
 import kebabCase from 'lodash/kebabCase'
-import { animStyle, eventKey } from '@/utils/event-fx'
+import { eventKey } from '@/utils/event-fx'
+import { animates } from '@/utils/animation'
+import { screenBox } from '@/utils/dragon-flight'
 import { queueLast } from '@/utils/animation-queue'
 import { flyTogether, pointsContent, spriteContent } from '@/utils/token-flight'
 
@@ -71,9 +73,7 @@ export function scoreTarget (player) {
 
 // a fixed box (a place that is redrawn away when the new state shows)
 function boxOf (el) {
-  if (!el || !el.getBoundingClientRect) return null
-  const r = el.getBoundingClientRect()
-  return { left: r.left, top: r.top, width: r.width, height: r.height }
+  return el && el.getBoundingClientRect ? screenBox(el) : null
 }
 
 // the player holding a prisoner (by owner and type), in a state's players
@@ -103,7 +103,7 @@ export function flyScoresAndPrisoners (before, after, colorClass) {
   if (typeof document === 'undefined') return
   const players = before.players || []
   for (const { turn, idx, ev } of newTurnEvents(before.history, after.history)) {
-    if (ev.type === 'points' && animStyle(eventKey(ev)) !== 'off') {
+    if (ev.type === 'points' && animates(eventKey(ev))) {
       const all = (ev.points || []).filter(p => p.ptr && p.points)
       const items = all.slice(0, MAX_CHIPS)
       if (!items.length) continue
@@ -121,14 +121,14 @@ export function flyScoresAndPrisoners (before, after, colorClass) {
           content: pointsContent(`+${p.points}`, colorClass(p.player))
         })), { event: eventKey(ev) })
       }).catch(() => {}).then(() => holdPoints(scored, -1))
-    } else if (ev.type === 'prisoners-exchange' && animStyle('prisoners-exchange') !== 'off') {
+    } else if (ev.type === 'prisoners-exchange' && animates('prisoners-exchange')) {
       const freed = (ev.followers || []).filter(f => f && f.type != null && f.player != null)
       if (!freed.length) continue
       flyTogether(freed.map(f => {
         const from = prisonBox(players, f.player, f.type)
         return { from: () => from, to: supplyOf(f.player, f.type), content: meepleContent(f.player, f.type, colorClass) }
       }), { event: 'prisoners-exchange' })
-    } else if (ev.type === 'ransom-paid' && animStyle('ransom-paid') !== 'off') {
+    } else if (ev.type === 'ransom-paid' && animates('ransom-paid')) {
       const from = prisonBox(players, ev.prisoner, ev.follower)
       const payer = players[ev.prisoner]
       const paid = payer && after.players && after.players[ev.prisoner] ? payer.points - after.players[ev.prisoner].points : 0

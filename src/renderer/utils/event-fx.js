@@ -9,10 +9,10 @@
 //
 // The sound setting (beep: Game > Mute sound) still silences every sound, and a quiet move
 // (utils/quiet) still has no sound / no animation. The system's reduced motion is not followed
-// (utils/quiet noMotion).
+// (utils/quiet noMotion). The animations themselves play by utils/animation (docs/ANIMATIONS.md).
 
 import { appRoot } from '@/utils/app-root'
-import { isQuiet, noMotion } from '@/utils/quiet'
+import { isQuiet } from '@/utils/quiet'
 import { isDistrict } from '@/utils/coc-districts'
 import { uploadedSoundUrl } from '@/utils/uploaded-sounds'
 import { audioAtVolume, withSoundLevel } from '@/utils/sound-volume'
@@ -52,7 +52,8 @@ export const SOUNDS = {
 // it, short half of it, long one and a half. Every step off: no animation.
 export const STEPS = ['from', 'stop', 'stop-own', 'roll', 'turn', 'explode', 'to', 'back']
 export const STEP_TIMINGS = ['off', 'short', 'middle', 'long']
-const FACTORS = { off: 0, short: 0.5, middle: 1, long: 1.5 }
+// several pieces of one moment: side by side in the middle, or one after another
+export const SEVERAL = ['together', 'sequence']
 
 // the default steps (what the game did before they were settings)
 const M = 'middle'
@@ -64,7 +65,8 @@ const PLACED = { 'from': M, 'stop': M, 'stop-own': 'off', 'to': M }
 // key: the history event type (a variant after a dot); sound: its default; steps: its animation's
 // steps with their default timing (none: no animation);
 // site: its sound is played where its animation runs (timed with it), not by playHistorySounds;
-// variants: its sub-rows, one per kind of piece (VARIANTS); group: where the settings page lists it
+// variants: its sub-rows, one per kind of piece (VARIANTS); several: it may move several pieces at
+// once — their default way (SEVERAL); group: where the settings page lists it
 // (EVENT_GROUPS: '<group>.<subgroup>'; 'expansion.<id>': under its expansion, EXPANSION_GROUPS);
 // label: its name when not game.event-type.<key, its dot a dash>
 export const EVENTS = [
@@ -81,9 +83,9 @@ export const EVENTS = [
   { key: 'meeple-deployed.city-of-carcassonne', sound: null, steps: { ...PLACED, back: M }, group: 'expansion.COUNT', label: 'game.event-type.meeple-deployed-city-of-carcassonne' },
   { key: 'meeple-returned', sound: null, steps: { ...FLY, back: M }, variants: 'meeple', group: 'game.meeples' },
   { key: 'meeple-captured', sound: null, steps: { ...FLY, back: M }, variants: 'meeple', group: 'expansion.TOWER' },
-  { key: 'prisoners-exchange', sound: null, steps: SHOWN, group: 'expansion.TOWER' },
-  { key: 'ransom-paid', sound: null, steps: { ...SHOWN, back: M }, group: 'expansion.TOWER' },
-  { key: 'meeple-awarded', sound: 'mini-jump', steps: SHOWN, site: true, group: 'expansion.MINI_MEEPLE' },
+  { key: 'prisoners-exchange', sound: null, steps: SHOWN, group: 'expansion.TOWER', several: 'together' },
+  { key: 'ransom-paid', sound: null, steps: { ...SHOWN, back: M }, group: 'expansion.TOWER', several: 'together' },
+  { key: 'meeple-awarded', sound: 'mini-jump', steps: SHOWN, site: true, group: 'expansion.MINI_MEEPLE', several: 'together' },
   { key: 'neutral-moved', sound: null, steps: { ...PLACED, back: M }, variants: 'figure', group: 'game.meeples' },
   { key: 'neutral-returned', sound: null, steps: PLACED, variants: 'figure', group: 'game.meeples' },
   { key: 'dragon-moved', sound: 'roar', steps: PLACED, site: true, group: 'expansion.PRINCESS_AND_DRAGON' },
@@ -97,12 +99,12 @@ export const EVENTS = [
   { key: 'token-placed.sheep', sound: 'bleat', steps: SHOWN, site: true, group: 'expansion.HILLS_AND_SHEEP' },
   { key: 'token-placed.wolf', sound: 'howl', steps: SHOWN, site: true, group: 'expansion.HILLS_AND_SHEEP' },
   { key: 'token-placed.big-top', sound: 'tadaa', steps: SHOWN, site: true, group: 'expansion.UNDER_THE_BIG_TOP' },
-  { key: 'token-received', sound: 'victory', steps: SHOWN, site: true, variants: 'award', group: 'game.tokens' },
+  { key: 'token-received', sound: 'victory', steps: SHOWN, site: true, variants: 'award', group: 'game.tokens', several: 'together' },
   { key: 'meteorite-impact', sound: 'explosion', steps: { from: M, explode: M }, site: true, group: 'expansion.METEORITES' },
-  { key: 'royal-privileges-redealt', sound: 'whoosh', steps: FLY, site: true, group: 'expansion.ROYAL_PRIVILEGES' },
+  { key: 'royal-privileges-redealt', sound: 'whoosh', steps: FLY, site: true, group: 'expansion.ROYAL_PRIVILEGES', several: 'sequence' },
   { key: 'castle-created', sound: 'fanfare', steps: { ...SHOWN, back: M }, site: true, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS' },
   { key: 'double-turn', sound: null, steps: PLACED, group: 'expansion.TRADERS_AND_BUILDERS' },
-  { key: 'points', sound: null, steps: { from: M, stop: 'off', to: M }, variants: 'score', group: 'game.turn' },
+  { key: 'points', sound: null, steps: { from: M, stop: 'off', to: M }, variants: 'score', group: 'game.turn', several: 'together' },
   { key: 'dicesix-roll', sound: null, steps: { roll: M, from: M, turn: M, stop: M, to: M }, group: 'expansion.GAMBLERS_LUCK' },
   { key: 'flier-roll', sound: null, steps: { roll: M, stop: M }, group: 'expansion.FLIER' },
   { key: 'flierdice-roll', sound: null, steps: { roll: M, stop: M }, group: 'expansion.THE_FLYING_MACHINES_2' },
@@ -306,15 +308,37 @@ function stepsOf (key, from) {
   const out = { ...defaults }
   if (own.anim === 'off') for (const step of Object.keys(out)) out[step] = 'off'
   else if (own.anim === 'quick') for (const step of ['stop', 'stop-own']) if (step in out) out[step] = 'off'
+  // (any step: one the event did not use before too, docs/ANIMATIONS.md)
   for (const [step, timing] of Object.entries(own.steps || {})) {
-    if (step in out && STEP_TIMINGS.includes(timing)) out[step] = timing
+    if (STEPS.includes(step) && STEP_TIMINGS.includes(timing)) out[step] = timing
   }
   return out
 }
 
-/** An event's choice: { sound: a built-in id | 'upload:<id>' | null, steps: { step: timing } | null
- *  (no animation) } (`from`: the settings to read; the store's by default). A kind of piece
- *  without a row of its own (meeple-deployed.Builder) takes its event's choice where it has none. */
+// the order its steps run in: the player's (every step once), else its kind's event's, else STEPS
+function orderOf (key, from) {
+  const own = (((from && from.eventFx) || {})[key] || {}).order
+  if (Array.isArray(own) && own.length === STEPS.length && STEPS.every(s => own.includes(s))) return [...own]
+  const base = baseOf(key)
+  return !BY_KEY[key] && base !== key ? orderOf(base, from) : [...STEPS]
+}
+
+// several pieces of one moment: together (side by side) or one after another (sequence); null:
+// the event never moves several at once
+function severalOf (key, from) {
+  const own = (((from && from.eventFx) || {})[key] || {}).several
+  const listed = BY_KEY[key]
+  const base = baseOf(key)
+  const fallback = listed ? (listed.several || null) : (base !== key ? severalOf(base, from) : null)
+  if (!fallback) return null
+  return SEVERAL.includes(own) ? own : fallback
+}
+
+/** An event's choice: { sound: a built-in id | 'upload:<id>' | null, steps: { step: timing } for
+ *  every step (STEPS; those it did not use start off) | null (no animation), order: its steps in the
+ *  order they run, several: its pieces of one moment together | in sequence | null (never several) } (`from`: the settings to read; the store's by
+ *  default). A kind of piece without a row of its own (meeple-deployed.Builder) takes its event's
+ *  choice where it has none. */
 export function eventSetting (key, from = settings()) {
   const fx = (from && from.eventFx) || {}
   const own = fx[key] || {}
@@ -322,39 +346,14 @@ export function eventSetting (key, from = settings()) {
   const listed = BY_KEY[key]
   const parent = !listed && base !== key ? eventSetting(base, from) : null
   const sound = own.sound !== undefined ? own.sound : (listed ? listed.sound : (parent ? parent.sound : null))
-  return { sound, steps: stepsOf(key, from) }
+  const used = stepsOf(key, from)
+  const steps = used ? { ...Object.fromEntries(STEPS.map(s => [s, 'off'])), ...used } : null
+  return { sound, steps, order: used ? orderOf(key, from) : null, several: used ? severalOf(key, from) : null }
 }
 
 /** The choice saved for exactly this key ({} : none, it falls back), for the settings page. */
 export function ownSetting (key, from = settings()) {
   return ((from && from.eventFx) || {})[key] || {}
-}
-
-/** How long a step of the event's animation runs: `ms` (its time as the game has always shown it)
- *  by its timing — 0 when off, or for a quiet move. An event without the step
- *  (or no event): as it was. */
-export function stepMs (key, step, ms) {
-  if (noMotion()) return 0
-  const steps = key ? eventSetting(key).steps : null
-  if (!steps || !(step in steps)) return ms
-  return Math.round(ms * FACTORS[steps[step]])
-}
-
-/** How long the piece stops in the middle (`ms`: as the game has always shown it): another
- *  player's move by the Stop step, the player's own by Stop (your move) — none when the event has
- *  no such step (or there is no event): their own move was never held there. */
-export function stopMs (key, own, ms) {
-  if (!own) return stepMs(key, 'stop', ms)
-  const steps = key ? eventSetting(key).steps : null
-  return steps && 'stop-own' in steps ? stepMs(key, 'stop-own', ms) : 0
-}
-
-/** Does the event's animation run now: off (every step off, or a quiet move) or on. */
-export function animStyle (key) {
-  if (noMotion()) return 'off'
-  const steps = key ? eventSetting(key).steps : null
-  if (!steps) return 'full'
-  return Object.values(steps).some(t => t !== 'off') ? 'full' : 'off'
 }
 
 /** The url of a sound (a recording, an uploaded one; null: synthesized or none). */

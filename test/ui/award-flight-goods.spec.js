@@ -123,7 +123,7 @@ describe.each(THEMES)('Passed-on awards, %s theme', (name, dark) => {
     expect(takeVueProblems()).toEqual([])
   }
 
-  // the first transform (where it starts) and the second (the city) of the first leg
+  // the first transform (where it starts) and the second (the city) of the first flight
   const firstLeg = () => animate.mock.calls[0][0].map(f => f.transform)
 
   it('a King nobody had yet: out of the common supply, by its city, to the middle', async () => {
@@ -136,8 +136,8 @@ describe.each(THEMES)('Passed-on awards, %s theme', (name, dark) => {
     expect(start).not.toBe(city)
     expect(start).toContain('translate(')
     expect(city).toContain('translate(')
-    // then on to the middle and into the supply
-    expect(animate.mock.calls.length).toBe(3)
+    // by the city on to the middle (one flight), then into the supply
+    expect(animate.mock.calls.length).toBe(2)
   })
 
   it('a trade good: out of the common supply, to its tile, then to the middle', async () => {
@@ -151,7 +151,7 @@ describe.each(THEMES)('Passed-on awards, %s theme', (name, dark) => {
     const [start, tile] = firstLeg()
     expect(start).toContain(`translate(${50 - cx}px, ${50 - cy}px)`)
     expect(tile).toContain(`translate(${450 - cx}px, ${350 - cy}px)`)
-    expect(animate.mock.calls.length).toBe(3)
+    expect(animate.mock.calls.length).toBe(2)
   })
 
   it("a King taken from another player starts at that player's panel", async () => {
