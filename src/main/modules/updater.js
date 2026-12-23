@@ -84,10 +84,6 @@ async function getLatestReleaseByChannel (channel, currentVersion) {
   if (SIMULATE_UPDATE === 'sample' || SIMULATE_UPDATE === '1') return sampleRelease()
   if (SIMULATE_VERSION) currentVersion = SIMULATE_VERSION
 
-  const isCurrentAlpha = /-alpha/i.test(currentVersion)
-  const isCurrentBeta = /-beta/i.test(currentVersion)
-  const isCurrentRc = /-rc/i.test(currentVersion)
-
   // Node's own fetch (the main process)
   const res = await fetch('https://api.github.com/repos/fancarpedia/FanCloisterZone/releases') /* Fan Edition */
   const releases = await res.json()
@@ -117,9 +113,23 @@ async function getLatestReleaseByChannel (channel, currentVersion) {
       }
     })
 
-  parsed.sort((a, b) => compareVersions(b.version, a.version))
+  return pickRelease(parsed, channel, currentVersion, process.platform)
+}
 
-  let candidate = null
+// the installer each platform downloads (assetUrl key; AppUpdateBox offers the same one)
+const PLATFORM_ASSET = { win32: 'exe', darwin: 'dmg', linux: 'appImage' }
+
+/**
+ * The release to offer: the newest one newer than `currentVersion`, of the channel (an alpha app
+ * looks at every release; a beta or rc app at least at betas), that has an installer for this
+ * `platform` (process.platform). A newest release without one (e.g. built only for another
+ * platform) is passed over: the next older one that has it is offered — still only one newer than
+ * this installation, never an outdated one. null: none.
+ */
+export function pickRelease (releases, channel, currentVersion, platform) {
+  const isCurrentAlpha = /-alpha/i.test(currentVersion)
+  const isCurrentBeta = /-beta/i.test(currentVersion)
+  const isCurrentRc = /-rc/i.test(currentVersion)
 
   // Adjust channel based on current version type
   if (isCurrentAlpha) {
@@ -129,30 +139,12 @@ async function getLatestReleaseByChannel (channel, currentVersion) {
     channel = 'beta'
   }
 
-  switch (channel) {
-  case 'dev':
-    // Show any version newer than current
-    candidate = parsed.find(v => compareVersions(v.version, currentVersion) > 0) || null
-    break
-
-  case 'beta':
-    // Show newest beta or stable (no alpha, no rc)
-    candidate = parsed.find(v =>
-      compareVersions(v.version, currentVersion) > 0 &&
-        (!v.prerelease || v.beta)
-    ) || null
-    break
-
-  case 'stable':
-  default:
-    // Show only stable releases (no pre-releases)
-    candidate = parsed.find(v =>
-      compareVersions(v.version, currentVersion) > 0 &&
-        !v.prerelease
-    ) || null
-    break
-  }
-  return candidate
+  // dev: any release; beta: betas and stable ones (no alpha, no rc); stable: no pre-releases
+  const inChannel = v => channel === 'dev' ? true : channel === 'beta' ? (!v.prerelease || v.beta) : !v.prerelease
+  const asset = PLATFORM_ASSET[platform]
+  const forPlatform = v => !asset || !!(v.assetUrl && v.assetUrl[asset])
+  const sorted = [...releases].sort((a, b) => compareVersions(b.version, a.version))
+  return sorted.find(v => compareVersions(v.version, currentVersion) > 0 && inChannel(v) && forPlatform(v)) || null
 }
 
 export default function (settings, appVersion) {

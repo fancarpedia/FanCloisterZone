@@ -72,3 +72,34 @@ describe('updater do-update (Linux)', () => {
     expect(logged).toHaveBeenCalled()
   })
 })
+
+describe('pickRelease: a release with an installer for this platform', () => {
+  // every installer unless given (null: none for that platform)
+  const release = (version, assets = {}) => ({
+    version,
+    prerelease: /-/.test(version),
+    beta: /-beta/.test(version),
+    assetUrl: { exe: 'a.exe', dmg: 'a.dmg', appImage: 'a.AppImage', ...assets }
+  })
+
+  it('the newest one has none for this platform: the next older one that has it', async () => {
+    const { pickRelease } = await import('./updater')
+    const releases = [release('7.6.0', { exe: null, dmg: null }), release('7.5.1', { exe: null }), release('7.5.0')]
+    expect(pickRelease(releases, 'stable', '7.4.0', 'win32').version).toBe('7.5.0')
+    expect(pickRelease(releases, 'stable', '7.4.0', 'darwin').version).toBe('7.5.1')
+    expect(pickRelease(releases, 'stable', '7.4.0', 'linux').version).toBe('7.6.0')
+  })
+
+  it('never an outdated one: none newer for this platform — nothing', async () => {
+    const { pickRelease } = await import('./updater')
+    const releases = [release('7.6.0', { exe: null }), release('7.4.0'), release('7.3.0')]
+    expect(pickRelease(releases, 'stable', '7.4.0', 'win32')).toBe(null)
+  })
+
+  it('the channel still decides: a stable app passes over a beta built for it', async () => {
+    const { pickRelease } = await import('./updater')
+    const releases = [release('7.6.0-beta.1'), release('7.5.0', { exe: null }), release('7.4.5')]
+    expect(pickRelease(releases, 'stable', '7.4.0', 'win32').version).toBe('7.4.5')
+    expect(pickRelease(releases, 'beta', '7.4.0', 'win32').version).toBe('7.6.0-beta.1')
+  })
+})
