@@ -1444,6 +1444,11 @@
     "value": "Bazaar: tegel gewonnen",
     "source": "ai-claude"
   },
+  "game.event-type.bridge-placed": {
+    "en": "Bridge placed",
+    "value": "Brug geplaatst",
+    "source": "ai-claude"
+  },
   "game.event-type.castle-created": {
     "en": "Castle established",
     "value": "Burcht gesticht",
@@ -1529,6 +1534,11 @@
     "value": "Meeple geplaatst",
     "source": "ai-claude"
   },
+  "game.event-type.meeple-deployed-city-of-carcassonne": {
+    "en": "Meeple placed from the City of Carcassonne",
+    "value": "Meeple geplaatst vanuit de stad Carcassonne",
+    "source": "ai-claude"
+  },
   "game.event-type.meeple-returned": {
     "en": "Meeple returned",
     "value": "Meeple teruggenomen",
@@ -1612,6 +1622,11 @@
   "game.event-type.token-removed": {
     "en": "Token removed",
     "value": "Fiche verwijderd",
+    "source": "ai-claude"
+  },
+  "game.event-type.tower-piece-placed": {
+    "en": "Tower piece placed",
+    "value": "Torendeel geplaatst",
     "source": "ai-claude"
   },
   "game.event-type.your-turn": {
@@ -2794,6 +2809,11 @@
     "value": "Animatie",
     "source": "ai-claude"
   },
+  "settings.sounds.default-order": {
+    "en": "Default order",
+    "value": "Standaardvolgorde",
+    "source": "ai-claude"
+  },
   "settings.sounds.event": {
     "en": "Event",
     "value": "Gebeurtenis",
@@ -2805,13 +2825,28 @@
     "source": "ai-claude"
   },
   "settings.sounds.events-description": {
-    "en": "Choose the sound and the animation of each game event. Quick: no stop in the middle of the screen. Full: as the game shows it, held a moment for other players' moves.",
-    "value": "Kies het geluid en de animatie van elke spelgebeurtenis. Snel: geen stop in het midden van het scherm. Volledig: zoals het spel het toont, even vastgehouden bij zetten van andere spelers.",
+    "en": "Choose the sound and the animation of each game event. An animation runs in steps, in an order you can change: from where the piece was, a stop in the middle of the screen (for other players' moves and for your own), rolled, turned over or exploding, to where it goes, and back on an undo. Each step can be off, short, middle or long; several pieces of one moment fly together or one after another.",
+    "value": "Kies het geluid en de animatie van elke spelgebeurtenis. Een animatie verloopt in stappen, in een volgorde die je kunt wijzigen: vanaf waar het speelstuk was, een stop in het midden van het scherm (voor zetten van andere spelers en voor je eigen zetten), rollen, omdraaien of exploderen, naar waar het heen gaat, en terug bij ongedaan maken. Elke stap kan uit, kort, middel of lang zijn; meerdere speelstukken van één moment vliegen samen of na elkaar.",
     "source": "ai-claude"
   },
   "settings.sounds.export-title": {
     "en": "Export sounds & animations",
     "value": "Geluiden & animaties exporteren",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-common": {
+    "en": "Common",
+    "value": "Algemeen",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-expansions": {
+    "en": "Expansions",
+    "value": "Uitbreidingen",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-turn": {
+    "en": "Turn",
+    "value": "Beurt",
     "source": "ai-claude"
   },
   "settings.sounds.import-title": {
@@ -2864,6 +2899,21 @@
     "value": "Zelfde als de gebeurtenis",
     "source": "ai-claude"
   },
+  "settings.sounds.several": {
+    "en": "Several pieces at once",
+    "value": "Meerdere speelstukken tegelijk",
+    "source": "ai-claude"
+  },
+  "settings.sounds.several-sequence": {
+    "en": "One after another",
+    "value": "Na elkaar",
+    "source": "ai-claude"
+  },
+  "settings.sounds.several-together": {
+    "en": "Together, side by side",
+    "value": "Samen, naast elkaar",
+    "source": "ai-claude"
+  },
   "settings.sounds.share": {
     "en": "Share with another player",
     "value": "Delen met een andere speler",
@@ -2877,6 +2927,11 @@
   "settings.sounds.show-kinds": {
     "en": "Each kind of piece",
     "value": "Elk soort speelstuk",
+    "source": "ai-claude"
+  },
+  "settings.sounds.show-steps": {
+    "en": "Show the animation's steps",
+    "value": "Stappen van de animatie tonen",
     "source": "ai-claude"
   },
   "settings.sounds.sound": {
@@ -2942,6 +2997,116 @@
   "settings.sounds.sound-wings": {
     "en": "Dragon wings",
     "value": "Drakenvleugels",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-back": {
+    "en": "Return (undo)",
+    "value": "Terugkeren (ongedaan maken)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-earlier": {
+    "en": "Earlier",
+    "value": "Eerder",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-explode": {
+    "en": "Explode",
+    "value": "Exploderen",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-from": {
+    "en": "Fly from where it was",
+    "value": "Vliegen vanaf waar het was",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-later": {
+    "en": "Later",
+    "value": "Later",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-roll": {
+    "en": "Roll",
+    "value": "Rollen",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-back": {
+    "en": "Return",
+    "value": "Terug",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-explode": {
+    "en": "Explode",
+    "value": "Exploderen",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-from": {
+    "en": "From",
+    "value": "Van",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-roll": {
+    "en": "Roll",
+    "value": "Rollen",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-stop": {
+    "en": "Stop",
+    "value": "Stop",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-stop-own": {
+    "en": "Stop (you)",
+    "value": "Stop (jij)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-to": {
+    "en": "To",
+    "value": "Naar",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-turn": {
+    "en": "Turn",
+    "value": "Omdraaien",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-stop": {
+    "en": "Stop in the middle (other players)",
+    "value": "Stop in het midden (andere spelers)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-stop-own": {
+    "en": "Stop in the middle (your move)",
+    "value": "Stop in het midden (jouw zet)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-to": {
+    "en": "Fly to where it goes",
+    "value": "Vliegen naar waar het heen gaat",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-turn": {
+    "en": "Turn over",
+    "value": "Omdraaien",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-long": {
+    "en": "Long",
+    "value": "Lang",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-middle": {
+    "en": "Middle",
+    "value": "Middel",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-off": {
+    "en": "Off",
+    "value": "Uit",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-short": {
+    "en": "Short",
+    "value": "Kort",
     "source": "ai-claude"
   },
   "settings.sounds.title": {

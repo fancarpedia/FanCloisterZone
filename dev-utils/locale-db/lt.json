@@ -1604,6 +1604,11 @@
     "value": "Turgus: laimėta kortelė",
     "source": "ai-claude"
   },
+  "game.event-type.bridge-placed": {
+    "en": "Bridge placed",
+    "value": "Padėtas tiltas",
+    "source": "ai-claude"
+  },
   "game.event-type.castle-created": {
     "en": "Castle established",
     "value": "Įkurta pilis",
@@ -1689,6 +1694,11 @@
     "value": "Padėtas Miplas",
     "source": "ai-claude"
   },
+  "game.event-type.meeple-deployed-city-of-carcassonne": {
+    "en": "Meeple placed from the City of Carcassonne",
+    "value": "Miplas padėtas iš Karkasonės miesto",
+    "source": "ai-claude"
+  },
   "game.event-type.meeple-returned": {
     "en": "Meeple returned",
     "value": "Miplas grąžintas",
@@ -1772,6 +1782,11 @@
   "game.event-type.token-removed": {
     "en": "Token removed",
     "value": "Žetonas pašalintas",
+    "source": "ai-claude"
+  },
+  "game.event-type.tower-piece-placed": {
+    "en": "Tower piece placed",
+    "value": "Padėta bokšto dalis",
     "source": "ai-claude"
   },
   "game.event-type.your-turn": {
@@ -2974,6 +2989,11 @@
     "value": "Animacija",
     "source": "ai-claude"
   },
+  "settings.sounds.default-order": {
+    "en": "Default order",
+    "value": "Numatytoji tvarka",
+    "source": "ai-claude"
+  },
   "settings.sounds.event": {
     "en": "Event",
     "value": "Įvykis",
@@ -2985,13 +3005,28 @@
     "source": "ai-claude"
   },
   "settings.sounds.events-description": {
-    "en": "Choose the sound and the animation of each game event. Quick: no stop in the middle of the screen. Full: as the game shows it, held a moment for other players' moves.",
-    "value": "Pasirinkite kiekvieno žaidimo įvykio garsą ir animaciją. Greita: be sustojimo ekrano viduryje. Pilna: kaip rodo žaidimas, trumpam sulaikoma kitų žaidėjų ėjimams.",
+    "en": "Choose the sound and the animation of each game event. An animation runs in steps, in an order you can change: from where the piece was, a stop in the middle of the screen (for other players' moves and for your own), rolled, turned over or exploding, to where it goes, and back on an undo. Each step can be off, short, middle or long; several pieces of one moment fly together or one after another.",
+    "value": "Pasirinkite kiekvieno žaidimo įvykio garsą ir animaciją. Animacija vyksta žingsniais, kurių tvarką galite keisti: iš ten, kur figūrėlė buvo, sustojimas ekrano viduryje (kitų žaidėjų ėjimams ir jūsų pačių), ridenimas, apvertimas arba sprogimas, į ten, kur ji keliauja, ir atgal atšaukus. Kiekvienas žingsnis gali būti išjungtas, trumpas, vidutinis arba ilgas; kelios vieno momento figūrėlės skrenda kartu arba viena po kitos.",
     "source": "ai-claude"
   },
   "settings.sounds.export-title": {
     "en": "Export sounds & animations",
     "value": "Eksportuoti garsus ir animacijas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-common": {
+    "en": "Common",
+    "value": "Bendri",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-expansions": {
+    "en": "Expansions",
+    "value": "Plėtiniai",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-turn": {
+    "en": "Turn",
+    "value": "Ėjimas",
     "source": "ai-claude"
   },
   "settings.sounds.import-title": {
@@ -3044,6 +3079,21 @@
     "value": "Kaip įvykio",
     "source": "ai-claude"
   },
+  "settings.sounds.several": {
+    "en": "Several pieces at once",
+    "value": "Kelios figūrėlės vienu metu",
+    "source": "ai-claude"
+  },
+  "settings.sounds.several-sequence": {
+    "en": "One after another",
+    "value": "Viena po kitos",
+    "source": "ai-claude"
+  },
+  "settings.sounds.several-together": {
+    "en": "Together, side by side",
+    "value": "Kartu, greta",
+    "source": "ai-claude"
+  },
   "settings.sounds.share": {
     "en": "Share with another player",
     "value": "Dalytis su kitu žaidėju",
@@ -3057,6 +3107,11 @@
   "settings.sounds.show-kinds": {
     "en": "Each kind of piece",
     "value": "Kiekviena figūrėlių rūšis",
+    "source": "ai-claude"
+  },
+  "settings.sounds.show-steps": {
+    "en": "Show the animation's steps",
+    "value": "Rodyti animacijos žingsnius",
     "source": "ai-claude"
   },
   "settings.sounds.sound": {
@@ -3122,6 +3177,116 @@
   "settings.sounds.sound-wings": {
     "en": "Dragon wings",
     "value": "Drakono sparnai",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-back": {
+    "en": "Return (undo)",
+    "value": "Grįžimas (atšaukus)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-earlier": {
+    "en": "Earlier",
+    "value": "Anksčiau",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-explode": {
+    "en": "Explode",
+    "value": "Sprogimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-from": {
+    "en": "Fly from where it was",
+    "value": "Skrydis iš ten, kur buvo",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-later": {
+    "en": "Later",
+    "value": "Vėliau",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-roll": {
+    "en": "Roll",
+    "value": "Ridenimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-back": {
+    "en": "Return",
+    "value": "Grįžimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-explode": {
+    "en": "Explode",
+    "value": "Sprogimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-from": {
+    "en": "From",
+    "value": "Iš",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-roll": {
+    "en": "Roll",
+    "value": "Ridenimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-stop": {
+    "en": "Stop",
+    "value": "Sustojimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-stop-own": {
+    "en": "Stop (you)",
+    "value": "Sustojimas (jūs)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-to": {
+    "en": "To",
+    "value": "Į",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-turn": {
+    "en": "Turn",
+    "value": "Apvertimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-stop": {
+    "en": "Stop in the middle (other players)",
+    "value": "Sustojimas viduryje (kiti žaidėjai)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-stop-own": {
+    "en": "Stop in the middle (your move)",
+    "value": "Sustojimas viduryje (jūsų ėjimas)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-to": {
+    "en": "Fly to where it goes",
+    "value": "Skrydis į ten, kur keliauja",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-turn": {
+    "en": "Turn over",
+    "value": "Apvertimas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-long": {
+    "en": "Long",
+    "value": "Ilgas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-middle": {
+    "en": "Middle",
+    "value": "Vidutinis",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-off": {
+    "en": "Off",
+    "value": "Išjungtas",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-short": {
+    "en": "Short",
+    "value": "Trumpas",
     "source": "ai-claude"
   },
   "settings.sounds.title": {

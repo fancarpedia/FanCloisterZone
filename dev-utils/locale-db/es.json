@@ -1444,6 +1444,11 @@
     "value": "Bazar: loseta ganada",
     "source": "ai-claude"
   },
+  "game.event-type.bridge-placed": {
+    "en": "Bridge placed",
+    "value": "Puente colocado",
+    "source": "ai-claude"
+  },
   "game.event-type.castle-created": {
     "en": "Castle established",
     "value": "Castillo fundado",
@@ -1529,6 +1534,11 @@
     "value": "Seguidor colocado",
     "source": "ai-claude"
   },
+  "game.event-type.meeple-deployed-city-of-carcassonne": {
+    "en": "Meeple placed from the City of Carcassonne",
+    "value": "Seguidor colocado desde la Ciudad de Carcassonne",
+    "source": "ai-claude"
+  },
   "game.event-type.meeple-returned": {
     "en": "Meeple returned",
     "value": "Seguidor devuelto",
@@ -1612,6 +1622,11 @@
   "game.event-type.token-removed": {
     "en": "Token removed",
     "value": "Ficha retirada",
+    "source": "ai-claude"
+  },
+  "game.event-type.tower-piece-placed": {
+    "en": "Tower piece placed",
+    "value": "Piso de torre colocado",
     "source": "ai-claude"
   },
   "game.event-type.your-turn": {
@@ -2794,6 +2809,11 @@
     "value": "Animación",
     "source": "ai-claude"
   },
+  "settings.sounds.default-order": {
+    "en": "Default order",
+    "value": "Orden por defecto",
+    "source": "ai-claude"
+  },
   "settings.sounds.event": {
     "en": "Event",
     "value": "Evento",
@@ -2805,13 +2825,28 @@
     "source": "ai-claude"
   },
   "settings.sounds.events-description": {
-    "en": "Choose the sound and the animation of each game event. Quick: no stop in the middle of the screen. Full: as the game shows it, held a moment for other players' moves.",
-    "value": "Elige el sonido y la animación de cada evento de la partida. Rápida: sin parada en el centro de la pantalla. Completa: tal como la muestra el juego, con una breve pausa en las jugadas de otros jugadores.",
+    "en": "Choose the sound and the animation of each game event. An animation runs in steps, in an order you can change: from where the piece was, a stop in the middle of the screen (for other players' moves and for your own), rolled, turned over or exploding, to where it goes, and back on an undo. Each step can be off, short, middle or long; several pieces of one moment fly together or one after another.",
+    "value": "Elige el sonido y la animación de cada evento del juego. Una animación se ejecuta por pasos, en un orden que puedes cambiar: desde donde estaba la pieza, una parada en el centro de la pantalla (para las jugadas de otros jugadores y para las tuyas), rodando, dándose la vuelta o explotando, hasta su destino, y de vuelta al deshacer. Cada paso puede estar desactivado o ser corto, medio o largo; varias piezas del mismo momento vuelan juntas o una tras otra.",
     "source": "ai-claude"
   },
   "settings.sounds.export-title": {
     "en": "Export sounds & animations",
     "value": "Exportar sonidos y animaciones",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-common": {
+    "en": "Common",
+    "value": "Comunes",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-expansions": {
+    "en": "Expansions",
+    "value": "Expansiones",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-turn": {
+    "en": "Turn",
+    "value": "Turno",
     "source": "ai-claude"
   },
   "settings.sounds.import-title": {
@@ -2864,6 +2899,21 @@
     "value": "Igual que el evento",
     "source": "ai-claude"
   },
+  "settings.sounds.several": {
+    "en": "Several pieces at once",
+    "value": "Varias piezas a la vez",
+    "source": "ai-claude"
+  },
+  "settings.sounds.several-sequence": {
+    "en": "One after another",
+    "value": "Una tras otra",
+    "source": "ai-claude"
+  },
+  "settings.sounds.several-together": {
+    "en": "Together, side by side",
+    "value": "Juntas, una al lado de otra",
+    "source": "ai-claude"
+  },
   "settings.sounds.share": {
     "en": "Share with another player",
     "value": "Compartir con otro jugador",
@@ -2877,6 +2927,11 @@
   "settings.sounds.show-kinds": {
     "en": "Each kind of piece",
     "value": "Cada tipo de pieza",
+    "source": "ai-claude"
+  },
+  "settings.sounds.show-steps": {
+    "en": "Show the animation's steps",
+    "value": "Mostrar los pasos de la animación",
     "source": "ai-claude"
   },
   "settings.sounds.sound": {
@@ -2942,6 +2997,116 @@
   "settings.sounds.sound-wings": {
     "en": "Dragon wings",
     "value": "Alas del dragón",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-back": {
+    "en": "Return (undo)",
+    "value": "Volver (deshacer)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-earlier": {
+    "en": "Earlier",
+    "value": "Antes",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-explode": {
+    "en": "Explode",
+    "value": "Explotar",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-from": {
+    "en": "Fly from where it was",
+    "value": "Volar desde donde estaba",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-later": {
+    "en": "Later",
+    "value": "Después",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-roll": {
+    "en": "Roll",
+    "value": "Rodar",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-back": {
+    "en": "Return",
+    "value": "Volver",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-explode": {
+    "en": "Explode",
+    "value": "Explotar",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-from": {
+    "en": "From",
+    "value": "Desde",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-roll": {
+    "en": "Roll",
+    "value": "Rodar",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-stop": {
+    "en": "Stop",
+    "value": "Parada",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-stop-own": {
+    "en": "Stop (you)",
+    "value": "Parada (tú)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-to": {
+    "en": "To",
+    "value": "Hasta",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-turn": {
+    "en": "Turn",
+    "value": "Voltear",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-stop": {
+    "en": "Stop in the middle (other players)",
+    "value": "Parada en el centro (otros jugadores)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-stop-own": {
+    "en": "Stop in the middle (your move)",
+    "value": "Parada en el centro (tu jugada)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-to": {
+    "en": "Fly to where it goes",
+    "value": "Volar hasta su destino",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-turn": {
+    "en": "Turn over",
+    "value": "Dar la vuelta",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-long": {
+    "en": "Long",
+    "value": "Largo",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-middle": {
+    "en": "Middle",
+    "value": "Medio",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-off": {
+    "en": "Off",
+    "value": "Desactivado",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-short": {
+    "en": "Short",
+    "value": "Corto",
     "source": "ai-claude"
   },
   "settings.sounds.title": {

@@ -1419,6 +1419,11 @@
     "value": "Bazar: kartička vydražena",
     "source": "ai-claude"
   },
+  "game.event-type.bridge-placed": {
+    "en": "Bridge placed",
+    "value": "Umístěný most",
+    "source": "ai-claude"
+  },
   "game.event-type.castle-created": {
     "en": "Castle established",
     "value": "Založení hradu",
@@ -1504,6 +1509,11 @@
     "value": "Umístěný družiník",
     "source": "ai-claude"
   },
+  "game.event-type.meeple-deployed-city-of-carcassonne": {
+    "en": "Meeple placed from the City of Carcassonne",
+    "value": "Družiník umístěný z města Carcassonne",
+    "source": "ai-claude"
+  },
   "game.event-type.meeple-returned": {
     "en": "Meeple returned",
     "value": "Vrácený družiník",
@@ -1587,6 +1597,11 @@
   "game.event-type.token-removed": {
     "en": "Token removed",
     "value": "Odstraněný žeton",
+    "source": "ai-claude"
+  },
+  "game.event-type.tower-piece-placed": {
+    "en": "Tower piece placed",
+    "value": "Umístěný dílek věže",
     "source": "ai-claude"
   },
   "game.event-type.your-turn": {
@@ -2739,6 +2754,11 @@
     "value": "Animace",
     "source": "ai-claude"
   },
+  "settings.sounds.default-order": {
+    "en": "Default order",
+    "value": "Výchozí pořadí",
+    "source": "ai-claude"
+  },
   "settings.sounds.event": {
     "en": "Event",
     "value": "Událost",
@@ -2750,13 +2770,28 @@
     "source": "ai-claude"
   },
   "settings.sounds.events-description": {
-    "en": "Choose the sound and the animation of each game event. Quick: no stop in the middle of the screen. Full: as the game shows it, held a moment for other players' moves.",
-    "value": "Zvolte zvuk a animaci každé herní události. Rychlá: bez zastavení uprostřed obrazovky. Plná: tak, jak ji hra zobrazuje, s krátkým pozdržením u tahů ostatních hráčů.",
+    "en": "Choose the sound and the animation of each game event. An animation runs in steps, in an order you can change: from where the piece was, a stop in the middle of the screen (for other players' moves and for your own), rolled, turned over or exploding, to where it goes, and back on an undo. Each step can be off, short, middle or long; several pieces of one moment fly together or one after another.",
+    "value": "Zvolte zvuk a animaci každé herní události. Animace probíhá v krocích, jejichž pořadí můžete změnit: z místa, kde figurka byla, zastavení uprostřed obrazovky (pro tahy ostatních hráčů a pro vaše vlastní), kutálení, otočení nebo výbuch, na místo, kam směřuje, a zpět při vrácení tahu. Každý krok může být vypnutý, krátký, střední nebo dlouhý; více figurek jednoho okamžiku letí společně nebo jedna po druhé.",
     "source": "ai-claude"
   },
   "settings.sounds.export-title": {
     "en": "Export sounds & animations",
     "value": "Export zvuků a animací",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-common": {
+    "en": "Common",
+    "value": "Společné",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-expansions": {
+    "en": "Expansions",
+    "value": "Rozšíření",
+    "source": "ai-claude"
+  },
+  "settings.sounds.group-turn": {
+    "en": "Turn",
+    "value": "Tah",
     "source": "ai-claude"
   },
   "settings.sounds.import-title": {
@@ -2809,6 +2844,21 @@
     "value": "Stejně jako událost",
     "source": "ai-claude"
   },
+  "settings.sounds.several": {
+    "en": "Several pieces at once",
+    "value": "Více figurek najednou",
+    "source": "ai-claude"
+  },
+  "settings.sounds.several-sequence": {
+    "en": "One after another",
+    "value": "Jedna po druhé",
+    "source": "ai-claude"
+  },
+  "settings.sounds.several-together": {
+    "en": "Together, side by side",
+    "value": "Společně, vedle sebe",
+    "source": "ai-claude"
+  },
   "settings.sounds.share": {
     "en": "Share with another player",
     "value": "Sdílet s jiným hráčem",
@@ -2822,6 +2872,11 @@
   "settings.sounds.show-kinds": {
     "en": "Each kind of piece",
     "value": "Každý druh figurky",
+    "source": "ai-claude"
+  },
+  "settings.sounds.show-steps": {
+    "en": "Show the animation's steps",
+    "value": "Zobrazit kroky animace",
     "source": "ai-claude"
   },
   "settings.sounds.sound": {
@@ -2887,6 +2942,116 @@
   "settings.sounds.sound-wings": {
     "en": "Dragon wings",
     "value": "Dračí křídla",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-back": {
+    "en": "Return (undo)",
+    "value": "Návrat (vrácení tahu)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-earlier": {
+    "en": "Earlier",
+    "value": "Dříve",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-explode": {
+    "en": "Explode",
+    "value": "Výbuch",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-from": {
+    "en": "Fly from where it was",
+    "value": "Let z původního místa",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-later": {
+    "en": "Later",
+    "value": "Později",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-roll": {
+    "en": "Roll",
+    "value": "Kutálení",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-back": {
+    "en": "Return",
+    "value": "Návrat",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-explode": {
+    "en": "Explode",
+    "value": "Výbuch",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-from": {
+    "en": "From",
+    "value": "Odkud",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-roll": {
+    "en": "Roll",
+    "value": "Kutálení",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-stop": {
+    "en": "Stop",
+    "value": "Zastavení",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-stop-own": {
+    "en": "Stop (you)",
+    "value": "Zastavení (vy)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-to": {
+    "en": "To",
+    "value": "Kam",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-short-turn": {
+    "en": "Turn",
+    "value": "Otočení",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-stop": {
+    "en": "Stop in the middle (other players)",
+    "value": "Zastavení uprostřed (ostatní hráči)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-stop-own": {
+    "en": "Stop in the middle (your move)",
+    "value": "Zastavení uprostřed (váš tah)",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-to": {
+    "en": "Fly to where it goes",
+    "value": "Let na cílové místo",
+    "source": "ai-claude"
+  },
+  "settings.sounds.step-turn": {
+    "en": "Turn over",
+    "value": "Otočení",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-long": {
+    "en": "Long",
+    "value": "Dlouhý",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-middle": {
+    "en": "Middle",
+    "value": "Střední",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-off": {
+    "en": "Off",
+    "value": "Vypnuto",
+    "source": "ai-claude"
+  },
+  "settings.sounds.timing-short": {
+    "en": "Short",
+    "value": "Krátký",
     "source": "ai-claude"
   },
   "settings.sounds.title": {
