@@ -1749,7 +1749,10 @@ export const actions = {
     }
   },
 
-  async apply ({ state }, { type, payload, force = false }) {
+  // `player`: whose move it is (the action's player by default; an auto-confirm gives the player of
+  // the confirmation it answers — the shown action may still be another player's, e.g. a castle
+  // offered to its builder in this player's turn, and the server refuses a move for another seat)
+  async apply ({ state }, { type, payload, force = false, player = state.action?.player }) {
     if (state.lockUi && !force) {
       return
     }
@@ -1762,7 +1765,7 @@ export const actions = {
       type,
       payload: { ...payload, gameId: state.id },
       seq: 1 + state.gameMessages.length,
-      player: state.action?.player
+      player
     }
     if (type === 'COMMIT') {
       const usedTiles = state.packSize - state.tilePack.size
@@ -1857,7 +1860,8 @@ export const actions = {
       }
     }
     if (autoCommit) {
-      dispatch('apply', { type: autoCommitType, payload: { gameId: state.id }, force: true })
+      // for the player confirming: the state shown is still the one before this move
+      dispatch('apply', { type: autoCommitType, payload: { gameId: state.id }, force: true, player: response.action.player })
     } else {
       const gameFinished = state.phase !== response.phase && response.phase === 'GameOverPhase'
       // the sounds of the events this move added (Settings > Sounds & animations; those timed with
