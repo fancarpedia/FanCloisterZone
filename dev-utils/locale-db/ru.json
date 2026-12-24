@@ -204,6 +204,11 @@
     "value": "Возможный итоговый счёт",
     "source": "manual"
   },
+  "core-messages.turn-points": {
+    "en": "Points this turn scores once confirmed",
+    "value": "Очки за этот ход — начислятся после подтверждения",
+    "source": "ai-claude"
+  },
   "dev.continue-game": {
     "en": "Continue game",
     "value": "Продолжить игру",

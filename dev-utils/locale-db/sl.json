@@ -204,6 +204,11 @@
     "value": "Možen končni izid",
     "source": "manual"
   },
+  "core-messages.turn-points": {
+    "en": "Points this turn scores once confirmed",
+    "value": "Točke te poteze, pripisane po potrditvi",
+    "source": "ai-claude"
+  },
   "dev.continue-game": {
     "en": "Continue game",
     "value": "Nadaljuj igro",

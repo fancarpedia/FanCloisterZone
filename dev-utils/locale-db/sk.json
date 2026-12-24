@@ -189,6 +189,11 @@
     "value": "Figúrky",
     "source": "manual"
   },
+  "core-messages.turn-points": {
+    "en": "Points this turn scores once confirmed",
+    "value": "Body, ktoré tento ťah získa po potvrdení",
+    "source": "ai-claude"
+  },
   "dev.continue-game": {
     "en": "Continue game",
     "value": "Pokračovať v hre",

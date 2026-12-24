@@ -229,6 +229,11 @@
     "value": "Galimas galutinis rezultatas",
     "source": "manual"
   },
+  "core-messages.turn-points": {
+    "en": "Points this turn scores once confirmed",
+    "value": "Taškai, kuriuos šis ėjimas pelnys patvirtinus",
+    "source": "ai-claude"
+  },
   "dev.continue-game": {
     "en": "Continue game",
     "value": "Tęsti žaidimą",

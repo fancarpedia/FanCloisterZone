@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.45-ai",
+  "@version": "0.15.46-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -127,7 +127,7 @@
     "choose": "Alege",
     "done": "Realizat",
     "engine-error": "Eroare de motor",
-    "error-versions": "Aplicație {app}, motor {engine}",
+    "error-versions": "Aplicația {app}, motorul {engine}",
     "field-is-required": "Este nevoie de {field}",
     "figures": "Pioni",
     "game-engine-not-available": "Motorul jocului nu este disponibil.",
@@ -141,6 +141,7 @@
     "the-biggest-city": "Cel mai mare oraș",
     "the-longest-road": "Cel mai lung drum",
     "tiles": "Cartonașe",
+    "turn-points": "Punctele încasate în această tură, după confirmare",
     "used-time": "Timp folosit"
   },
   "dev": {

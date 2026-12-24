@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.45-ai",
+  "@version": "0.15.46-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -141,6 +141,7 @@
     "the-biggest-city": "La plus grande ville",
     "the-longest-road": "La route la plus longue",
     "tiles": "Tuiles",
+    "turn-points": "Points marqués ce tour après confirmation",
     "used-time": "Temps utilisé"
   },
   "dev": {

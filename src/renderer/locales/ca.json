@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.45-ai",
+  "@version": "0.15.46-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -141,6 +141,7 @@
     "the-biggest-city": "La ciutat més gran",
     "the-longest-road": "El camí més llarg",
     "tiles": "Peces",
+    "turn-points": "Punts que aquest torn puntuarà un cop confirmat",
     "used-time": "Temps emprat"
   },
   "dev": {

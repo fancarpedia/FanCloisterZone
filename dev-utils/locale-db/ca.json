@@ -159,6 +159,11 @@
     "value": "Figures",
     "source": "manual"
   },
+  "core-messages.turn-points": {
+    "en": "Points this turn scores once confirmed",
+    "value": "Punts que aquest torn puntuarà un cop confirmat",
+    "source": "ai-claude"
+  },
   "dev.continue-game": {
     "en": "Continue game",
     "value": "Continua la partida",

@@ -204,6 +204,11 @@
     "value": "Puntuación final potencial",
     "source": "manual"
   },
+  "core-messages.turn-points": {
+    "en": "Points this turn scores once confirmed",
+    "value": "Puntos que suma este turno al confirmarlo",
+    "source": "ai-claude"
+  },
   "dev.continue-game": {
     "en": "Continue game",
     "value": "Continuar la partida",

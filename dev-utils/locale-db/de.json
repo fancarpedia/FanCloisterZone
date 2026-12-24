@@ -204,6 +204,11 @@
     "value": "Möglicher Endstand",
     "source": "manual"
   },
+  "core-messages.turn-points": {
+    "en": "Points this turn scores once confirmed",
+    "value": "Punkte, die dieser Zug nach dem Bestätigen bringt",
+    "source": "ai-claude"
+  },
   "dev.continue-game": {
     "en": "Continue game",
     "value": "Spiel fortsetzen",

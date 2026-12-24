@@ -2,7 +2,7 @@
   "@author": "ai",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.45-ai",
+  "@version": "0.15.46-ai",
   "about": {
     "author": "Автор",
     "configuration-file": "Файл конфігурації",
@@ -141,6 +141,7 @@
     "the-biggest-city": "Найбільше місто",
     "the-longest-road": "Найдовша дорога",
     "tiles": "Плитки",
+    "turn-points": "Очки, які цей хід принесе після підтвердження",
     "used-time": "Витрачений час"
   },
   "dev": {

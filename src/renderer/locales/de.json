@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.45-ai",
+  "@version": "0.15.46-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -141,6 +141,7 @@
     "the-biggest-city": "Die größte Stadt",
     "the-longest-road": "Die längste Straße",
     "tiles": "Plättchen",
+    "turn-points": "Punkte, die dieser Zug nach dem Bestätigen bringt",
     "used-time": "Genutzte Zeit"
   },
   "dev": {

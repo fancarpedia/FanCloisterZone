@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.45-ai",
+  "@version": "0.15.46-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -141,6 +141,7 @@
     "the-biggest-city": "De grootste stad",
     "the-longest-road": "De langste weg",
     "tiles": "Tegels",
+    "turn-points": "Punten die deze beurt oplevert na bevestiging",
     "used-time": "Gebruikte tijd"
   },
   "dev": {

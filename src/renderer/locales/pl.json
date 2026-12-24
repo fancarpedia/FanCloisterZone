@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.45-ai",
+  "@version": "0.15.46-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -141,6 +141,7 @@
     "the-biggest-city": "Największe miasto",
     "the-longest-road": "Najdłuższa droga",
     "tiles": "Płytki",
+    "turn-points": "Punkty za tę turę po potwierdzeniu",
     "used-time": "Wykorzystany czas"
   },
   "dev": {

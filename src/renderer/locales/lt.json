@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.45-ai",
+  "@version": "0.15.46-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -141,6 +141,7 @@
     "the-biggest-city": "Didžiausias Miestas",
     "the-longest-road": "Ilgiausias kelias",
     "tiles": "Kortelės",
+    "turn-points": "Taškai, kuriuos šis ėjimas pelnys patvirtinus",
     "used-time": "Pasirinktas laikas"
   },
   "dev": {

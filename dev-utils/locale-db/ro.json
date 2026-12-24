@@ -144,6 +144,11 @@
     "value": "Pioni",
     "source": "manual"
   },
+  "core-messages.turn-points": {
+    "en": "Points this turn scores once confirmed",
+    "value": "Punctele încasate în această tură, după confirmare",
+    "source": "ai-claude"
+  },
   "dev.continue-game": {
     "en": "Continue game",
     "value": "Continuă partida",
