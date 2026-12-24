@@ -334,7 +334,10 @@ export default ({ app }, inject) => {
 
     getEngineArgs () {
       const artifact = this.getEngineArtifact()
-      return artifact.endsWith('.jar') ? ['-jar', artifact] : [artifact]
+      // a bigger young generation for the engine's own thread: the AI makes short-lived objects
+      // by the million, and with V8's default a quarter of its time went to garbage collection.
+      // The same moves, about 15-20 % faster (AI round 24). Its helper threads set their own.
+      return artifact.endsWith('.jar') ? ['-jar', artifact] : ['--max-semi-space-size=64', artifact]
     },
 
     isRemote () {
