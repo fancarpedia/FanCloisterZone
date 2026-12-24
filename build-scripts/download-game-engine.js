@@ -1,7 +1,7 @@
 const https = require('https')
 const fs = require('fs')
 
-const ENGINE_VERSION = 'v7.4.0-alpha.25'
+const ENGINE_VERSION = 'v7.4.0-alpha.26'
 const ENGINE_FILE = 'jcz-engine.js'
 const VERSION_MARKER = '.engine-version'
 const RELEASE_URL = `https://github.com/fancarpedia/JCloisterZoneEngine/releases/download/${ENGINE_VERSION}/`
