@@ -12,7 +12,10 @@
       <v-progress-linear v-else indeterminate />
     </div>
     <div v-if="updateInfo" class="update-box">
+      <!-- the app's own files only (about 10 MB), when this release has them for this installation -->
+      <QuickUpdater v-if="updateInfo.quick && !fullInstaller" :quick="updateInfo.quick" @full-installer="fullInstaller = true" />
       <InstallerDownloader
+        v-else
         :file-u-r-l="isWin ? updateInfo.assetUrl.exe : isMac ? updateInfo.assetUrl.dmg : updateInfo.assetUrl.appImage"
         :title-text="$t('index.update.new-version-available')"
         :download-button-text="$t('index.update.download')"
@@ -36,19 +39,23 @@ import { shell } from 'electron'
 import { mapState } from 'vuex'
 
 import InstallerDownloader from '@/components/InstallerDownloader'
+import QuickUpdater from '@/components/QuickUpdater'
 
 const isMac = process.platform === 'darwin'
 const isWin = process.platform === 'win32'
 
 export default {
   components: {
-    InstallerDownloader
+    InstallerDownloader,
+    QuickUpdater
   },
 
   data () {
     return {
       isMac,
-      isWin
+      isWin,
+      // the player asked for the full installer although a quick update is offered
+      fullInstaller: false
     }
   },
 

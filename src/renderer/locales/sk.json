@@ -1264,6 +1264,12 @@
       "new-version-available": "K dispozícii je nová verzia FanCloisterZone.",
       "no-download-url": "Pre túto verziu nie je známa adresa na stiahnutie.",
       "no-downloaded-file": "Stiahnutý inštalátor sa nenašiel.",
+      "quick-downloading": "Sťahuje sa aktualizácia",
+      "quick-error": "Rýchla aktualizácia zlyhala",
+      "quick-full-installer": "Stiahnuť radšej celý inštalátor",
+      "quick-ready": "Aktualizácia je stiahnutá. Dokončíte ju reštartovaním FanCloisterZone.",
+      "quick-restart": "Reštartovať teraz",
+      "quick-update": "Rýchla aktualizácia ({size} MB)",
       "release-notes": "Poznámky k vydaniu",
       "starting": "Štartovanie",
       "update-to": "Aktualizovať na {version}"

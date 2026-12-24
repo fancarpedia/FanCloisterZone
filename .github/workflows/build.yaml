@@ -100,6 +100,97 @@ jobs:
           release: ${{ true }}
  
 
+  # --- Quick update (docs/QUICK_UPDATE.md) -------------------------------------------------------
+  # Beside the installers a release gets an "app pack": the app's own code and data without
+  # Electron (about 10 MB), which an installed app with the same Electron version downloads
+  # instead of the full installer. One pack serves Windows, macOS and Linux, so it is built once.
+  #
+  # ALPHA ONLY for now: delete the `if:` line of this job to build packs for beta and stable
+  # releases too. Nothing is built while src/loader/keys.js lists no public key.
+  pack:
+    if: contains(github.ref_name, 'alpha')
+    runs-on: ubuntu-latest
+    env:
+      FCZ_CHANNEL: ${{ contains(github.ref_name, 'alpha') && 'alpha' || '' }}
+    outputs:
+      enabled: ${{ steps.pack.outputs.enabled }}
+      base: ${{ steps.pack.outputs.base }}
+    steps:
+      - name: Check out Git repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # the same file the installers are built with
+      - name: Create Discord config
+        run: |
+          mkdir -p src/main/config
+          echo "export const DISCORD_CLIENT_ID = '${{ secrets.DISCORD_CLIENT_ID }}';" > src/main/config/discord.js
+
+      - name: Install dependencies
+        run: yarn install --immutable
+        env:
+          YARN_ENABLE_INLINE_BUILDS: 'true'
+
+      - name: Build the app
+        run: yarn run build
+
+      - name: Build the quick update pack
+        id: pack
+        run: node build-scripts/quick-update/build-pack.js
+
+      - name: Hand the pack to the signing job
+        if: steps.pack.outputs.enabled == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: quick-update-pack
+          path: build/quick-update/
+          if-no-files-found: error
+          retention-days: 3
+
+  # Signs the pack and adds it to the release. This job is kept apart on purpose: it is the only
+  # one that sees the private key. It installs nothing and runs no dependency's code (the signing
+  # script uses Node's built-ins only), its actions are GitHub's own and pinned to a commit, and
+  # the key is passed to the one signing step. Keep the secret QUICK_UPDATE_PRIVATE_KEY in the
+  # environment "quick-update-signing", limited to v* tags (repository Settings > Environments).
+  # It waits for the installers (`release`), whose first upload creates the draft release.
+  sign-pack:
+    needs: [release, pack]
+    if: ${{ !cancelled() && needs.pack.result == 'success' && needs.pack.outputs.enabled == 'true' }}
+    runs-on: ubuntu-latest
+    environment: quick-update-signing
+    permissions:
+      contents: write
+    steps:
+      - name: Check out Git repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Fetch the pack
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: quick-update-pack
+          path: pack
+
+      # fails, with the reason, when the secret is missing or is not the key of src/loader/keys.js
+      - name: Sign the pack's manifest
+        env:
+          QUICK_UPDATE_PRIVATE_KEY: ${{ secrets.QUICK_UPDATE_PRIVATE_KEY }}
+          BASE: ${{ needs.pack.outputs.base }}
+        run: node build-scripts/quick-update/sign-pack.js "pack/$BASE.json" "pack/$BASE.zip"
+
+      - name: Add the pack to the release
+        env:
+          GH_TOKEN: ${{ secrets.github_token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          BASE: ${{ needs.pack.outputs.base }}
+        run: gh release upload "$TAG" "pack/$BASE.zip" "pack/$BASE.json" "pack/$BASE.json.sig" --repo "$REPO" --clobber
+
   # An alpha build's GitHub release is titled "Development release vVERSION" (the tag, e.g.
   # "Development release v7.4.0-alpha.14"), and its notes start with a warning for players: a test
   # version, everyone online needs the same version, older saves may not open (the app's updater
@@ -107,9 +198,10 @@ jobs:
   # only and ignores releaseInfo.releaseName, so it is done here once the builds have uploaded.
   # Also when one of the platforms failed: the release exists with the others' files.
   # When all platforms built, the draft is also published as a pre-release (the alpha app's
-  # updater skips drafts); when one failed it stays a draft, to fix and publish by hand.
+  # updater skips drafts); when one failed, or the quick update pack could not be signed, it stays
+  # a draft, to fix and publish by hand.
   name-release:
-    needs: release
+    needs: [release, sign-pack]
     if: ${{ !cancelled() && contains(github.ref_name, 'alpha') }}
     runs-on: ubuntu-latest
     permissions:
@@ -121,6 +213,8 @@ jobs:
           TAG: ${{ github.ref_name }}
           REPO: ${{ github.repository }}
           BUILDS: ${{ needs.release.result }}
+          # success, or skipped (no quick update pack for this release); a failed one keeps the draft
+          PACK: ${{ needs.sign-pack.result }}
         run: |
           cat > warning.md <<'WARNING'
           > ⚠️ **This is a test version.** It may contain bugs and things may change before the final release.
@@ -138,8 +232,10 @@ jobs:
             cp notes.md body.md
           fi
           gh release edit "$TAG" --repo "$REPO" --title "Development release $TAG" --notes-file body.md
-          if [ "$BUILDS" = "success" ]; then
+          # a release is published with its quick update pack or not at all: an app that finds
+          # the release before its pack would download the full installer
+          if [ "$BUILDS" = "success" ] && { [ "$PACK" = "success" ] || [ "$PACK" = "skipped" ]; }; then
             gh release edit "$TAG" --repo "$REPO" --prerelease --draft=false
           else
-            echo "A platform build failed ($BUILDS): the release stays a draft."
+            echo "A platform build ($BUILDS) or the quick update pack ($PACK) failed: the release stays a draft."
           fi

@@ -20,6 +20,7 @@ import { EventsBase } from '@/utils/events'
 import { appRoot } from '@/utils/app-root'
 import { fetchCatalogueAddons, isValidAddonKey, versionRefusal } from '@/utils/addon-catalogue'
 import { addonFilePath } from '@/utils/addon-paths'
+import { resourcesDir } from '@/utils/resources-dir'
 
 // An add-on unpacked: no more than this (the classic artwork, the largest, is far below it). A
 // package that claims more is refused before anything is written (a zip bomb fills the disk).
@@ -153,7 +154,7 @@ class Addons extends EventsBase {
       }
     }
 
-    await readFolder(process.resourcesPath + '/addons/', { removable: false, hidden: true })
+    await readFolder(resourcesDir() + '/addons/', { removable: false, hidden: true })
     await readFolder(path.join(userDataPath, 'addons'), { removable: true, hidden: false })
 
     await this.updateOutdatedClassic(installedAddons)

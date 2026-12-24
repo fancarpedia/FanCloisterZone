@@ -1264,6 +1264,12 @@
       "new-version-available": "Nová verze FanCloisterZone připravena ke stažení.",
       "no-download-url": "Pro tuto verzi není známa adresa ke stažení.",
       "no-downloaded-file": "Stažený instalační soubor nebyl nalezen.",
+      "quick-downloading": "Downloading the update",
+      "quick-error": "The quick update failed",
+      "quick-full-installer": "Download the full installer instead",
+      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
+      "quick-restart": "Restart now",
+      "quick-update": "Quick update ({size} MB)",
       "release-notes": "Poznámky k vydání",
       "starting": "Startování",
       "update-to": "Aktualizovat na {version}"

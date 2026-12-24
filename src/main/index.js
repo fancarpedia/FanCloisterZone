@@ -17,6 +17,7 @@ import winevents from './modules/winevents'
 import settingsWatch from './modules/settingsWatch'
 import localServer from './modules/localServer'
 import installer from './modules/installer'
+import quickUpdate, { isQuickUpdateReady } from './modules/quickUpdate'
 
 autoUpdater.logger = electronLogger
 autoUpdater.logger.transports.file.level = 'info'
@@ -664,6 +665,24 @@ ipcMain.on('broadcast-disconnect', () => {
   }
 })
 
+// A quick update is unpacked (modules/quickUpdate.js): start the app again, on the new version.
+// Asks first when games are open, as closing the lobby does. No arguments from the window.
+ipcMain.handle('quick-update.restart', async event => {
+  if (!isQuickUpdateReady()) return false
+  const lobby = BrowserWindow.fromWebContents(event.sender)
+  const openGames = BrowserWindow.getAllWindows().filter(w =>
+    !w.isDestroyed() && isListableGameState(winState.get(w.webContents.id)))
+  if (openGames.length) {
+    const choice = await showCloseAllGamesDialog(lobby)
+    if (choice !== 0) return false
+  }
+  // an AppImage runs from a temporary mount: the file to start again is the AppImage itself
+  app.relaunch(process.env.APPIMAGE ? { execPath: process.env.APPIMAGE, args: process.argv.slice(1) } : undefined)
+  BrowserWindow.getAllWindows().forEach(w => { if (!w.isDestroyed()) w.destroy() })
+  app.exit(0)
+  return true
+})
+
 app.disableHardwareAcceleration()
 
 app.whenReady().then(() => {
@@ -684,6 +703,7 @@ app.whenReady().then(() => {
     const appVersion = getAppVersion()
     modules.push(updater(settings, appVersion))
     modules.push(installer())
+    modules.push(quickUpdate())
 
     createWindow()
   })

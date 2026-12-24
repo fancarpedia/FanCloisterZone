@@ -1264,6 +1264,12 @@
       "new-version-available": "Na voljo je nova verzija FanCloisterZone.",
       "no-download-url": "Za to različico ni znan naslov za prenos.",
       "no-downloaded-file": "Prenesenega namestitvenega programa ni mogoče najti.",
+      "quick-downloading": "Downloading the update",
+      "quick-error": "The quick update failed",
+      "quick-full-installer": "Download the full installer instead",
+      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
+      "quick-restart": "Restart now",
+      "quick-update": "Quick update ({size} MB)",
       "release-notes": "Opombe izdaje",
       "starting": "Zaganjanje",
       "update-to": "Posodobi na {version}"

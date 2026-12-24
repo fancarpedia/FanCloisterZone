@@ -6,6 +6,7 @@ import electronLogger from 'electron-log/main'
 import { compareVersions } from '../../renderer/utils/version-compare'
 
 import { renderReleaseNotes } from './releaseNotes'
+import { packAssetsOf, checkQuickUpdate } from './quickUpdate'
 
 let diffDown = {
   percent: 0,
@@ -109,6 +110,8 @@ async function getLatestReleaseByChannel (channel, currentVersion) {
           dmg: getAsset('.dmg'),
           appImage: getAsset('.AppImage')
         },
+        // the files of a quick update, if the release has them (quickUpdate.js)
+        packAssets: packAssetsOf(r.assets),
         releaseNotes: renderReleaseNotes(r.body, r.tag_name)
       }
     })
@@ -249,10 +252,15 @@ export default function (settings, appVersion) {
   // winCreated.
   function checkForUpdate () {
     getLatestReleaseByChannel(channel, appVersion)
-      .then(result => {
+      .then(async result => {
         if (!result) return
-        const isNew = !updateInfo || updateInfo.version !== result.version
-        updateInfo = result
+        // Can this release be had as a quick update (the app's own files only, quickUpdate.js)?
+        // null: no - the full installer is offered, as always. The pack's addresses stay here.
+        const { packAssets, ...info } = result
+        info.quick = await checkQuickUpdate({ version: result.version, packAssets }, appVersion)
+        const isNew = !updateInfo || updateInfo.version !== info.version ||
+          JSON.stringify(updateInfo.quick) !== JSON.stringify(info.quick)
+        updateInfo = info
         if (isNew) BrowserWindow.getAllWindows().forEach(sendUpdateTo)
       })
       .catch(err => console.error(err))

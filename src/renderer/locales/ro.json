@@ -1264,6 +1264,12 @@
       "new-version-available": "Este disponibilă o nouă versiune de FanCloisterZone.",
       "no-download-url": "Nu se cunoaște nicio adresă de descărcare pentru această versiune.",
       "no-downloaded-file": "Instalatorul descărcat nu a fost găsit.",
+      "quick-downloading": "Downloading the update",
+      "quick-error": "The quick update failed",
+      "quick-full-installer": "Download the full installer instead",
+      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
+      "quick-restart": "Restart now",
+      "quick-update": "Quick update ({size} MB)",
       "release-notes": "Note despre lansare",
       "starting": "Începe",
       "update-to": "Actualizare la {version}"

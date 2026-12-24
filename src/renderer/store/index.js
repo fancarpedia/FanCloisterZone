@@ -38,6 +38,7 @@ export const state = () => ({
   download: null,
   updateInfo: null,
   updateProgress: null,
+  quickUpdate: null, // a quick update's download: { status, percent, errorMessage }
   errorMessage: null,
   runningTests: false
 })
@@ -155,6 +156,10 @@ export const mutations = {
 
   updateProgress (state, value) {
     state.updateProgress = value
+  },
+
+  quickUpdate (state, value) {
+    state.quickUpdate = value
   },
 
   errorMessage (state, value) {

@@ -379,6 +379,10 @@ export default {
     ipcRenderer.on('update-progress', (event, progress) => {
       this.$store.commit('updateProgress', progress.percent)
     })
+    // a quick update's download: { status: 'downloading' | 'ready' | 'error', percent, errorMessage }
+    ipcRenderer.on('quick-update.state', (event, state) => {
+      this.$store.commit('quickUpdate', state)
+    })
 
     ipcRenderer.on('menu.playonline-connect', () => {
       this.$store.dispatch('networking/connectPlayOnlineFan')
@@ -514,6 +518,9 @@ export default {
 
   async mounted () {
     ipcRenderer.send('window.set-route', this.$route && this.$route.name)
+    // the app got as far as showing a window: a quick update just started is kept from now on
+    // (the loader goes back to the previous version when this never arrives, src/loader/core.js)
+    ipcRenderer.send('quick-update.app-ready')
     // the browser's own automatic dark mode repaints the page; flag it so the light player colours'
     // scoring bullets keep their black text (player-colors.scss)
     markAutoDark()

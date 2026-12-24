@@ -11,6 +11,7 @@ import { registerKingdomPalaces } from '@/utils/kingdom-palace'
 import { SLOT_COLORS } from '@/utils/player-colors'
 import { sanitizeSvg, safeViewBox, escapeAttribute } from '@/utils/svg-sanitize'
 import { addonFilePath } from '@/utils/addon-paths'
+import { resourcesDir } from '@/utils/resources-dir'
 
 const SIDES = ['N', 'E', 'S', 'W']
 const EDGE_CODE = {
@@ -676,7 +677,7 @@ export class Tiles extends EventsBase {
     }
 
     // load built-in expansions
-    const lookupFolder = process.resourcesPath + '/expansions/'
+    const lookupFolder = resourcesDir() + '/expansions/'
     const listing = await fs.promises.readdir(lookupFolder)
 
     for (const f of listing) {

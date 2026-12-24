@@ -135,7 +135,14 @@ module.exports = {
   //   productName → app.getName()/userData becomes "FanCloisterZone Alpha"
   // ALPHA ONLY: stable keeps name "fancloisterzone" so existing installs keep their
   // install dir and config folder.
-  ...(isAlpha ? { extraMetadata: { name: 'fancloisterzone-alpha', productName: 'FanCloisterZone Alpha' } } : {}),
+  //
+  // main: the packaged app starts with the loader (src/loader), which starts the newest verified
+  // quick update or else dist/main/index.js (docs/QUICK_UPDATE.md). The repository's package.json
+  // keeps dist/main/index.js as "main": `yarn dev` runs without the loader.
+  extraMetadata: {
+    main: './loader/index.js',
+    ...(isAlpha ? { name: 'fancloisterzone-alpha', productName: 'FanCloisterZone Alpha' } : {})
+  },
   directories: {
     output: 'build'
   },
@@ -145,6 +152,8 @@ module.exports = {
     // Node built-ins and electron), so the production node_modules electron-builder would copy
     // is never loaded: about 9,300 small files that made the install very slow. Leave it out.
     '!node_modules/**',
+    // the loader is copied as it is, not bundled: it must not depend on anything a quick update replaces
+    { from: 'src/loader/', to: 'loader/' },
     { from: 'dist/main/', to: 'dist/main/' },
     { from: 'dist/renderer', to: 'dist/renderer/' },
     { from: 'src/resources/', to: 'dist/resources/' }

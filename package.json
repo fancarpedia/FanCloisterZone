@@ -29,6 +29,7 @@
     "postinstall": "electron-builder install-app-deps && yarn run download-game-engine",
     "package": "yarn run build && electron-builder -c builder.config.js",
     "package:alpha": "cross-env FCZ_CHANNEL=alpha yarn run package",
+    "build-pack": "node build-scripts/quick-update/build-pack.js",
     "extract": "node dev-utils/check-locale-keys.js",
     "sync-locales": "node ./dev-utils/sync-locales.js",
     "update-locales-download": "node ./dev-utils/update-locales-download.js",

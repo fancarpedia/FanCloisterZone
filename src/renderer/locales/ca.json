@@ -1264,6 +1264,12 @@
       "new-version-available": "Hi ha una nova versió del FanCloisterZone disponible.",
       "no-download-url": "No es coneix cap adreça de descàrrega per a aquesta versió.",
       "no-downloaded-file": "No s'ha trobat l'instal·lador descarregat.",
+      "quick-downloading": "Downloading the update",
+      "quick-error": "The quick update failed",
+      "quick-full-installer": "Download the full installer instead",
+      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
+      "quick-restart": "Restart now",
+      "quick-update": "Quick update ({size} MB)",
       "release-notes": "Notes de la versió",
       "starting": "S'inicia",
       "update-to": "Actualitza a la versió {version}"

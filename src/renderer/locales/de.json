@@ -1264,6 +1264,12 @@
       "new-version-available": "Es ist eine neue Version von FanCloisterZone verfügbar.",
       "no-download-url": "Für diese Version ist keine Download-Adresse bekannt.",
       "no-downloaded-file": "Das heruntergeladene Installationsprogramm wurde nicht gefunden.",
+      "quick-downloading": "Downloading the update",
+      "quick-error": "The quick update failed",
+      "quick-full-installer": "Download the full installer instead",
+      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
+      "quick-restart": "Restart now",
+      "quick-update": "Quick update ({size} MB)",
       "release-notes": "Versionshinweise",
       "starting": "Start",
       "update-to": "Aktualisiere auf {version}"

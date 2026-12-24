@@ -1264,6 +1264,12 @@
       "new-version-available": "Nauja FanCloisterZone versija yra prieinama",
       "no-download-url": "Šiai versijai nežinomas atsisiuntimo adresas.",
       "no-downloaded-file": "Atsisiųsta diegimo programa nerasta.",
+      "quick-downloading": "Downloading the update",
+      "quick-error": "The quick update failed",
+      "quick-full-installer": "Download the full installer instead",
+      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
+      "quick-restart": "Restart now",
+      "quick-update": "Quick update ({size} MB)",
       "release-notes": "Pastabos",
       "starting": "Prasideda",
       "update-to": "Atnaujinti į {version}"
