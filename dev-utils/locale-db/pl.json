@@ -189,6 +189,11 @@
     "value": "ustawił minutnik na {value}",
     "source": "manual"
   },
+  "core-messages.error-versions": {
+    "en": "App {app}, engine {engine}",
+    "value": "Aplikacja {app}, silnik {engine}",
+    "source": "ai-claude"
+  },
   "core-messages.figures": {
     "en": "Figures",
     "value": "Pionki",

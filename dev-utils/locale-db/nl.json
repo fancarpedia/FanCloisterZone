@@ -189,6 +189,11 @@
     "value": "heeft de timer op {value} gezet",
     "source": "manual"
   },
+  "core-messages.error-versions": {
+    "en": "App {app}, engine {engine}",
+    "value": "App {app}, engine {engine}",
+    "source": "ai-claude"
+  },
   "core-messages.figures": {
     "en": "Figures",
     "value": "Speelstukken",

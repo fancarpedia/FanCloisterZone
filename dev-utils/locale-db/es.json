@@ -189,6 +189,11 @@
     "value": "ha establecido el temporizador en {value}",
     "source": "manual"
   },
+  "core-messages.error-versions": {
+    "en": "App {app}, engine {engine}",
+    "value": "App {app}, motor {engine}",
+    "source": "ai-claude"
+  },
   "core-messages.figures": {
     "en": "Figures",
     "value": "Figuras",

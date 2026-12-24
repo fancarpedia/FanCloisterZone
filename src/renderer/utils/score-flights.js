@@ -1,7 +1,7 @@
 // Pieces and points a move moves between the players (store game applyEngineResponse, a move in
 // play, BEFORE its state is shown — the prisons are read while they still hold the prisoners):
 // - points scored: a chip "+N" in the player's colour flies from the score on the board to the
-//   player's pawn on the scoring board (else their points in the player panel);
+//   player's current score in their player panel (else the panel);
 // - a prisoners' exchange (Tower): the prisoners fly together from the prisons, side by side
 //   through the middle, back to their owners' supply;
 // - a ransom paid: the prisoner flies home, and the ransom's points from the payer to the jailer.
@@ -28,7 +28,33 @@ const MAX_CHIPS = 6
 
 // the scorings still to be shown: their board scores (`<turn>/<index>`, ScoreLayer hides them) and
 // the points held back from each player (by player index)
-export const scoreFlights = Vue.observable({ waiting: [], held: {} })
+// the points held back from each player (by player index), and the scorings this turn still to
+// land for each player ({ player: { count, points } }: the player panel shows them as +N)
+export const scoreFlights = Vue.observable({ waiting: [], held: {}, scoring: {} })
+
+/** The points of a player's scorings still to land (+0 when they cancel out, e.g. a road and a
+ *  Black Fairy), null when none is left. */
+export function scoringHeld (player) {
+  const s = scoreFlights.scoring[player]
+  return s && s.count > 0 ? s.points : null
+}
+
+// a scoring's points ({ player: points }) waiting to land (`sign` 1), or landed (-1)
+function holdScoring (points, sign) {
+  const scoring = { ...scoreFlights.scoring }
+  for (const [player, n] of Object.entries(points)) {
+    const s = scoring[player] || { count: 0, points: 0 }
+    const next = { count: s.count + sign, points: s.points + sign * n }
+    if (next.count > 0) scoring[player] = next
+    else delete scoring[player]
+  }
+  scoreFlights.scoring = scoring
+}
+
+/** A points chip's text: +3, −3 (a Black Fairy's), +0. */
+export function pointsText (n) {
+  return n < 0 ? `\u2212${-n}` : `+${n}`
+}
 
 /** A player's points as shown: those held back for the scorings still to fly taken off. */
 export function shownPoints (player, points) {
@@ -62,12 +88,9 @@ export function newTurnEvents (before, after) {
   return out
 }
 
-// where a player's score is kept: their pawn on the scoring board when it is shown, else their
-// points in the player panel
+// where a player's score is kept: their current score in the player panel (else the panel), not
+// their pawn on the scoring board — the points flown there count up as they land (shownPoints)
 export function scoreTarget (player) {
-  const pawn = document.querySelector(`[data-score-pawn="${player}"]`)
-  const box = pawn && pawn.getBoundingClientRect && pawn.getBoundingClientRect()
-  if (box && box.width > 0 && box.height > 0) return pawn
   return document.querySelector(`[data-player-points="${player}"]`) || document.querySelector(`[data-player-panel="${player}"]`)
 }
 
@@ -112,15 +135,19 @@ export function flyScoresAndPrisoners (before, after, colorClass) {
       for (const p of all) scored[p.player] = (scored[p.player] || 0) + p.points
       const id = `${turn}/${idx}`
       holdPoints(scored)
+      holdScoring(scored, 1)
       scoreFlights.waiting = [...scoreFlights.waiting, id]
       queueLast(() => {
         scoreFlights.waiting = scoreFlights.waiting.filter(w => w !== id)
         return flyTogether(items.map(p => ({
           from: () => document.querySelector(`[data-score-anchor="${id}/${p.player}"]`),
           to: () => scoreTarget(p.player),
-          content: pointsContent(`+${p.points}`, colorClass(p.player))
+          content: pointsContent(pointsText(p.points), colorClass(p.player))
         })), { event: eventKey(ev) })
-      }).catch(() => {}).then(() => holdPoints(scored, -1))
+      }).catch(() => {}).then(() => {
+        holdPoints(scored, -1)
+        holdScoring(scored, -1)
+      })
     } else if (ev.type === 'prisoners-exchange' && animates('prisoners-exchange')) {
       const freed = (ev.followers || []).filter(f => f && f.type != null && f.player != null)
       if (!freed.length) continue

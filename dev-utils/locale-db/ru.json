@@ -189,6 +189,11 @@
     "value": "установил таймер на {value}",
     "source": "manual"
   },
+  "core-messages.error-versions": {
+    "en": "App {app}, engine {engine}",
+    "value": "Приложение {app}, движок {engine}",
+    "source": "ai-claude"
+  },
   "core-messages.figures": {
     "en": "Figures",
     "value": "Фигуры",

@@ -532,7 +532,12 @@ export const mutations = {
   update (state, data) {
     Object.entries(data).forEach(([key, value]) => {
       if (key === 'players') {
-        state.players = zip(state.players, data.players).map(([a, b]) => ({ ...a, ...b }))
+        // the engine's fields over the seat's own (name, slot, …); turnPoints only while the turn
+        // still scores something — gone from the engine's player once scored, so gone here too
+        state.players = zip(state.players, data.players).map(([a, b]) => {
+          const { turnPoints, ...seat } = a || {}
+          return { ...seat, ...b }
+        })
       } else {
         set(state, key, value)
       }

@@ -17,7 +17,7 @@ const { playHowl, playTadaa, playRoar } = await import('@/utils/sheep-sound')
 const { flyTogether } = await import('@/utils/token-flight')
 const { queueAnimation } = await import('@/utils/animation-queue')
 const { newDice, rollDie, faceSvg } = await import('@/utils/dice-roll')
-const { flyScoresAndPrisoners, newTurnEvents, scoreFlights, scoreTarget, shownPoints } = await import('@/utils/score-flights')
+const { flyScoresAndPrisoners, newTurnEvents, scoreFlights, scoreTarget, scoringHeld, shownPoints } = await import('@/utils/score-flights')
 
 afterEach(() => {
   setEventFxSettings(null)
@@ -65,9 +65,12 @@ describe('points and prisoners', () => {
     expect(flyTogether).not.toHaveBeenCalled()
     expect(scoreFlights.waiting).toEqual(['3/0'])
     expect(shownPoints(0, 4)).toBe(0)
+    // its +4 by the player's score till it lands
+    expect(scoringHeld(0)).toBe(4)
     await vi.waitFor(() => expect(flyTogether).toHaveBeenCalledTimes(1))
     expect(scoreFlights.waiting).toEqual([])
     await vi.waitFor(() => expect(shownPoints(0, 4)).toBe(4))
+    expect(scoringHeld(0)).toBe(null)
     const [flights, opts] = flyTogether.mock.calls[0]
     expect(opts).toEqual({ event: 'points.city' })
     expect(flights[0].from()).toBe(document.querySelector('[data-score-anchor]'))
@@ -82,12 +85,14 @@ describe('points and prisoners', () => {
     expect(shownPoints(0, 4)).toBe(4)
   })
 
-  it('the pawn on the scoring board, when shown, takes the points', () => {
-    document.body.innerHTML = '<div data-player-points="1"></div><svg><rect data-score-pawn="1"></rect></svg>'
+  it('the points land in the player\'s current score, not on the scoring board\'s pawn', () => {
+    document.body.innerHTML = '<div data-player-panel="1"><div data-player-points="1"></div></div><svg><rect data-score-pawn="1"></rect></svg>'
     const pawn = document.querySelector('[data-score-pawn]')
-    expect(scoreTarget(1)).toBe(document.querySelector('[data-player-points="1"]'))
     pawn.getBoundingClientRect = () => ({ left: 0, top: 0, width: 10, height: 10 })
-    expect(scoreTarget(1)).toBe(pawn)
+    expect(scoreTarget(1)).toBe(document.querySelector('[data-player-points="1"]'))
+    // no score shown: the player's panel
+    document.querySelector('[data-player-points]').remove()
+    expect(scoreTarget(1)).toBe(document.querySelector('[data-player-panel="1"]'))
   })
 
   it('an exchange flies both prisoners together from the prisons home; a ransom its points too', () => {

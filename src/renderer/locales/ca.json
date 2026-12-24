@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.44-ai",
+  "@version": "0.15.45-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -127,6 +127,7 @@
     "choose": "Tria",
     "done": "Fet",
     "engine-error": "Error del motor",
+    "error-versions": "Aplicació {app}, motor {engine}",
     "field-is-required": "Cal {field}",
     "figures": "Figures",
     "game-engine-not-available": "El motor del joc no està disponible.",

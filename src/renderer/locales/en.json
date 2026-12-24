@@ -2,7 +2,7 @@
   "@author": "farin & Scott",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.44",
+  "@version": "0.15.45",
   "about": {
     "author": "Author",
     "configuration-file": "Configuration file",
@@ -127,6 +127,7 @@
     "choose": "Choose",
     "done": "Done",
     "engine-error": "Engine error",
+    "error-versions": "App {app}, engine {engine}",
     "field-is-required": "{field} is required",
     "figures": "Figures",
     "game-engine-not-available": "Game engine not available.",
@@ -140,6 +141,7 @@
     "the-biggest-city": "The Biggest City",
     "the-longest-road": "The Longest Road",
     "tiles": "Tiles",
+    "turn-points": "Points this turn scores once confirmed",
     "used-time": "Used time"
   },
   "dev": {

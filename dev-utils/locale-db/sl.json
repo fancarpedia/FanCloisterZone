@@ -189,6 +189,11 @@
     "value": "je nastavil časovnik na {value}",
     "source": "manual"
   },
+  "core-messages.error-versions": {
+    "en": "App {app}, engine {engine}",
+    "value": "Aplikacija {app}, pogon {engine}",
+    "source": "ai-claude"
+  },
   "core-messages.figures": {
     "en": "Figures",
     "value": "Figure",

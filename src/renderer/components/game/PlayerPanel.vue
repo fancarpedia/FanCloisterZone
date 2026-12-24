@@ -15,7 +15,7 @@
   >
     <div :class="'name-box '+ color">
       <div class="points" :data-player-points="index" :title="showFinalPoints ? $t('core-messages.potential-final-score') : null">
-        <div><span class="stack"><span class="pts">{{ shownPoints(index, player.points) }}</span><span v-if="showFinalPoints" class="final">{{ player.finalPoints }}</span></span></div>
+        <div><span class="stack"><span class="pts">{{ shownPoints(index, player.points) }}<span v-if="showTurnPoints" class="turn" :title="$t('core-messages.turn-points')">{{ pointsText(turnPoints) }}</span></span><span v-if="showFinalPoints" class="final">{{ player.finalPoints }}</span></span></div>
       </div>
       <div class="player-tokens">
         <div
@@ -179,7 +179,7 @@ import PlayerSupplyItem from '@/components/game/PlayerSupplyItem'
 import { afterFlights, animationsSoFar } from '@/utils/animation-queue'
 import { placementFlightMs } from '@/utils/token-flight'
 import { movedByMe } from '@/utils/local-move'
-import { shownPoints } from '@/utils/score-flights'
+import { pointsText, scoringHeld, shownPoints } from '@/utils/score-flights'
 
 // the key of a token kind in departing / closing / arriving (the figures: their type)
 const TOKEN = 'token:'
@@ -263,6 +263,20 @@ export default {
     // "score/final" whenever the toggle is on
     showFinalPoints () {
       return this.showPotentialScore && this.player.finalPoints != null
+    },
+
+    // what this turn still scores: before it is confirmed (engine turnPoints), then its scorings
+    // till their chips land (each landing moves its points into the score) — beside the potential
+    // final score that already counts them: e.g. 14 +4 over 27; +0 when they cancel out
+    turnPoints () {
+      const held = scoringHeld(this.index)
+      const coming = this.player.turnPoints
+      if (held === null && (coming === undefined || coming === null)) return null
+      return (held || 0) + (coming || 0)
+    },
+
+    showTurnPoints () {
+      return this.showFinalPoints && this.turnPoints !== null
     },
 
     slot () {
@@ -367,6 +381,7 @@ export default {
   methods: {
     // the points as shown: a scoring of the move not yet flown in (utils/score-flights)
     shownPoints,
+    pointsText,
 
     // once the flights of this update have been queued (a macrotask later: after the board's
     // watchers and their next ticks) and have ended, the kinds back show
@@ -656,6 +671,13 @@ aside.shrink-3 .player-clock.row-clock
       font-weight: 500
       opacity: 0.7
       margin-top: -0.05em
+
+    .turn
+      font-size: 0.5em
+      font-weight: 500
+      opacity: 0.8
+      margin-left: 0.15em
+      vertical-align: super
 
 .resources
   display: flex

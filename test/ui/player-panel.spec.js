@@ -67,6 +67,77 @@ function finish (wrapper) {
 }
 
 describe.each(THEMES)('Player panel, %s theme', (name, dark) => {
+  it('the potential final score shown: what the turn still scores once confirmed, as +N by the score', async () => {
+    const store = gameStore()
+    const player = { ...PLAYERS[0], points: 14, finalPoints: 27, turnPoints: 4 }
+    const wrapper = mountUi(PlayerPanel, { dark, store, propsData: { index: 0, player } })
+    await settle()
+    // the potential final score off: neither
+    expect(wrapper.find('.points .turn').exists()).toBe(false)
+    store.state.showPotentialScore = true
+    await settle()
+    expect(wrapper.find('.points .pts').text()).toBe('14+4')
+    expect(wrapper.find('.points .turn').attributes('title')).toBe('Points this turn scores once confirmed')
+    expect(wrapper.find('.points .final').text()).toBe('27')
+    // nothing still to score: no +N
+    await wrapper.setProps({ player: { ...player, turnPoints: undefined } })
+    expect(wrapper.find('.points .turn').exists()).toBe(false)
+    finish(wrapper)
+  })
+
+  it('confirmed: the +N stays till its scorings land, each landing moving its points into the score; +0 when they cancel out', async () => {
+    const { scoreFlights } = await import('@/utils/score-flights')
+    const store = gameStore()
+    store.state.showPotentialScore = true
+    // confirmed: the engine scored a road (+3) and a city (+4) — 9, held back till the chips land
+    const player = { ...PLAYERS[0], points: 9, finalPoints: 20 }
+    scoreFlights.held = { 0: 7 }
+    scoreFlights.scoring = { 0: { count: 2, points: 7 } }
+    const wrapper = mountUi(PlayerPanel, { dark, store, propsData: { index: 0, player } })
+    await settle()
+    expect(wrapper.find('.points .pts').text()).toBe('2+7')
+    // the road's chips landed
+    scoreFlights.held = { 0: 4 }
+    scoreFlights.scoring = { 0: { count: 1, points: 4 } }
+    await settle()
+    expect(wrapper.find('.points .pts').text()).toBe('5+4')
+    // the road +3 and a Black Fairy −3: +0, still shown
+    scoreFlights.held = {}
+    scoreFlights.scoring = { 0: { count: 2, points: 0 } }
+    await settle()
+    expect(wrapper.find('.points .pts').text()).toBe('9+0')
+    scoreFlights.scoring = { 0: { count: 1, points: -3 } }
+    await settle()
+    expect(wrapper.find('.points .turn').text()).toBe('\u22123')
+    // all landed: no +N
+    scoreFlights.scoring = {}
+    await settle()
+    expect(wrapper.find('.points .pts').text()).toBe('9')
+    finish(wrapper)
+  })
+
+  it('the turn confirmed and scored: the +N goes (the engine no longer sends it, the store drops it)', async () => {
+    const store = gameStore()
+    store.state.showPotentialScore = true
+    // as in a save: the tile placed (2, potential 8), a follower on a city it completes
+    // (2 +4, potential 12), confirmed (6, potential 12)
+    store.commit('game/update', { players: [{ points: 0, finalPoints: 5 }, { points: 2, finalPoints: 8 }, { points: 0 }] })
+    const wrapper = mountUi(PlayerPanel, { dark, store, propsData: { index: 1, player: store.state.game.players[1] } })
+    await settle()
+    expect(wrapper.find('.points .pts').text()).toBe('2')
+    store.commit('game/update', { players: [{ points: 0, finalPoints: 5 }, { points: 2, finalPoints: 12, turnPoints: 4 }, { points: 0 }] })
+    await wrapper.setProps({ player: store.state.game.players[1] })
+    expect(wrapper.find('.points .pts').text()).toBe('2+4')
+    expect(wrapper.find('.points .final').text()).toBe('12')
+    store.commit('game/update', { players: [{ points: 0, finalPoints: 5 }, { points: 6, finalPoints: 12 }, { points: 0 }] })
+    await wrapper.setProps({ player: store.state.game.players[1] })
+    expect(wrapper.find('.points .pts').text()).toBe('6')
+    expect(wrapper.find('.points .turn').exists()).toBe(false)
+    // the seat's own fields are kept
+    expect(store.state.game.players[1].name).toBe('Bot')
+    finish(wrapper)
+  })
+
   it('shows the score, name, followers, tokens and a prisoner', async () => {
     const wrapper = mountUi(PlayerPanel, { dark, store: gameStore(), propsData: { index: 0, player: PLAYERS[0] } })
     await settle()

@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.44-ai",
+  "@version": "0.15.45-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -127,6 +127,7 @@
     "choose": "Izberi",
     "done": "Končano",
     "engine-error": "Napaka motorja",
+    "error-versions": "Aplikacija {app}, pogon {engine}",
     "field-is-required": "{field} je obvezno",
     "figures": "Figure",
     "game-engine-not-available": "Igralni pogon ni na voljo.",

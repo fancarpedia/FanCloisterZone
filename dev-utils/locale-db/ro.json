@@ -134,6 +134,11 @@
     "value": "a setat cronometrul la {value}",
     "source": "manual"
   },
+  "core-messages.error-versions": {
+    "en": "App {app}, engine {engine}",
+    "value": "Aplicație {app}, motor {engine}",
+    "source": "ai-claude"
+  },
   "core-messages.figures": {
     "en": "Figures",
     "value": "Pioni",

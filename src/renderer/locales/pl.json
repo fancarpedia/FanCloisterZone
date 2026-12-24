@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.44-ai",
+  "@version": "0.15.45-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -127,6 +127,7 @@
     "choose": "Wybierz",
     "done": "Gotowe",
     "engine-error": "Błąd silnika",
+    "error-versions": "Aplikacja {app}, silnik {engine}",
     "field-is-required": "{field} jest wymagane",
     "figures": "Pionki",
     "game-engine-not-available": "Silnik gry niedostępny.",

@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.44-ai",
+  "@version": "0.15.45-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -127,6 +127,7 @@
     "choose": "Vybrat",
     "done": "Hotovo",
     "engine-error": "Chyba programu",
+    "error-versions": "Aplikace {app}, engine {engine}",
     "field-is-required": "Povinné: {field}",
     "figures": "Figurky",
     "game-engine-not-available": "Herní engine nebyl nalezen.",

@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.44-ai",
+  "@version": "0.15.45-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -127,6 +127,7 @@
     "choose": "Elegir",
     "done": "Hecho",
     "engine-error": "Error de motor",
+    "error-versions": "App {app}, motor {engine}",
     "field-is-required": "{field} es requerido",
     "figures": "Figuras",
     "game-engine-not-available": "Motor de juego no disponible.",

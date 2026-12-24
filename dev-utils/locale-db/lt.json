@@ -209,6 +209,11 @@
     "value": "Variklio klaida",
     "source": "manual"
   },
+  "core-messages.error-versions": {
+    "en": "App {app}, engine {engine}",
+    "value": "Programa {app}, variklis {engine}",
+    "source": "ai-claude"
+  },
   "core-messages.field-is-required": {
     "en": "{field} is required",
     "value": "Būtina užpildyti: {field}",

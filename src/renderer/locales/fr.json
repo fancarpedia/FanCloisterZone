@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.44-ai",
+  "@version": "0.15.45-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -127,6 +127,7 @@
     "choose": "Choisir",
     "done": "Terminé",
     "engine-error": "Erreur du moteur",
+    "error-versions": "Application {app}, moteur {engine}",
     "field-is-required": "{field} est obligatoire",
     "figures": "Pions",
     "game-engine-not-available": "Moteur de jeu non disponible.",

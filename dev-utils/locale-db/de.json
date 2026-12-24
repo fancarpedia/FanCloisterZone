@@ -189,6 +189,11 @@
     "value": "hat den Timer auf {value} gesetzt",
     "source": "manual"
   },
+  "core-messages.error-versions": {
+    "en": "App {app}, engine {engine}",
+    "value": "App {app}, Engine {engine}",
+    "source": "ai-claude"
+  },
   "core-messages.figures": {
     "en": "Figures",
     "value": "Figuren",
