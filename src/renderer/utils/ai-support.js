@@ -1,10 +1,8 @@
 // Can this game setup be played by AI players?
 //
 // What the AI plays is decided by the ENGINE, not here: its AI is assembled from AiCapabilities, one
-// per game element (engine: src/main/ts/com/jcloisterzone/ai/capability/), each with its own levels
-// (numbered from 1; the capability says which level the easy, the medium and the hard AI play). The engine
-// publishes what they claim as a manifest - `jcz-engine --ai-capabilities`, released beside the
-// bundle as ai-capabilities.json - and ./ai-capabilities.json is that file for the pinned engine
+// per game element (engine: src/main/ts/com/jcloisterzone/ai/capability/). The engine publishes the
+// elements and rules they claim as a manifest, released beside the bundle as ai-capabilities.json, and ./ai-capabilities.json is that file for the pinned engine
 // version (build-scripts/download-game-engine.js refreshes it with the engine; never edit it by
 // hand). An element or rule becomes available to AI players when a capability of the engine
 // claims it, with no change here.
@@ -34,23 +32,12 @@ const AI_RULE_IDS = new Set(manifest.rules)
 // `ai: true` (an older client or server knows only `ai`, and plays such a seat as before), in
 // saved games and on the server, and goes to the engine as it is with every AI request.
 //
-// Which level of each AiCapability a player plays is written in the capability (the engine's
-// `players: { easy: 1, medium: 2, hard: 2 }`; ai-capabilities.json has it per capability).
+// The client only says easy, medium or hard. What each of them knows about a game element (the levels
+// of the AiCapabilities) is decided in the engine, and ai-capabilities.json does not have it.
 export const AI_LEVELS = ['easy', 'medium', 'hard']
 
 // A seat of a game set up before Easy / Medium / Hard: 'combo' was the strongest AI of then.
 const FORMER_AI_LEVELS = { combo: 'hard' }
-
-/**
- * The AiCapabilities of the engine that play this element (its id), each with the numbers of
- * the levels it defines and the level each AI player plays: [{ id, levels, players }].
- */
-export const aiCapabilitiesOf = item => {
-  const id = typeof item === 'string' ? item : item && item.id
-  return manifest.capabilities
-    .filter(c => c.supported && c.elements.includes(id))
-    .map(c => ({ id: c.id, levels: c.levels, players: c.players }))
-}
 
 /** The AI level of a seat / player (or of a level name): no or an unknown level is 'easy'. */
 export const aiLevelOf = item => {

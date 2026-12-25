@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 import { describe, it, expect } from 'vitest'
 
-import { AI_LEVELS, aiLevelOf, aiCapabilitiesOf } from './ai-support'
+import { AI_LEVELS, aiLevelOf } from './ai-support'
 import manifest from './ai-capabilities.json'
 
 const dir = path.dirname(fileURLToPath(import.meta.url))
@@ -35,17 +35,8 @@ describe('the AI levels of a seat', () => {
   })
 })
 
-describe('the levels of the AiCapabilities', () => {
-  it('every capability has level 1 and says which of its levels each AI player plays', () => {
-    for (const c of manifest.capabilities) {
-      expect(c.levels[0], c.id).toBe(1)
-      for (const level of AI_LEVELS) expect(c.levels, c.id + ' ' + level).toContain(c.players[level])
-      expect(c.players.easy, c.id).toBe(1)
-    }
-  })
-
-  it('of an element: the tower has a second level for medium and hard, the ferry one level for all', () => {
-    expect(aiCapabilitiesOf('tower')).toEqual([{ id: 'tower', levels: [1, 2], players: { easy: 1, medium: 2, hard: 2 } }])
-    expect(aiCapabilitiesOf('ferry')).toEqual([{ id: 'ferry', levels: [1], players: { easy: 1, medium: 1, hard: 1 } }])
+describe('ai-capabilities.json', () => {
+  it('says what the AI plays, and not how: the levels of the AiCapabilities are up to the engine', () => {
+    expect(Object.keys(manifest).sort()).toEqual(['elements', 'engine', 'levels', 'rules'])
   })
 })
