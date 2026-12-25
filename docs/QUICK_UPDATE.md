@@ -6,8 +6,8 @@ Electron, which rarely changes. A quick update downloads only the app's own code
 Windows, macOS and Linux.
 
 It is **off until two public keys are listed** in `src/loader/keys.js` (see "Setting it up"), and
-the release build makes packs **for alpha releases only** until the `if:` line of the `pack` job in
-`.github/workflows/build.yaml` is removed.
+the release build makes packs **for alpha releases only** until `QUICK_UPDATE_CHANNELS` at the top
+of `.github/workflows/build.yaml` is set to `all`.
 
 ## How it works
 
@@ -17,7 +17,7 @@ the release build makes packs **for alpha releases only** until the `if:` line o
 | Pack build | `build-scripts/quick-update/` | `build-pack.js` makes the zip and its manifest, `sign-pack.js` signs the manifest, `make-keys.js` creates a key pair. |
 | Download | `src/main/modules/quickUpdate.js` | Finds the pack of a release, downloads and unpacks it, tidies old packs. |
 | Update box | `src/renderer/components/QuickUpdater.vue` | "Quick update (10 MB)", progress, "Restart now"; the full installer stays one click away. |
-| Release build | `.github/workflows/build.yaml` | Jobs `pack` and `sign-pack` add three files to the release. |
+| Release build | `.github/workflows/build.yaml` | Job `plan` decides whether installers are needed; `pack` and `sign-pack` add three files to the release. |
 
 A release with a quick update has three more files:
 
@@ -100,13 +100,55 @@ quick updates.
 
 ## Releasing
 
-Nothing changes: push a `v*` tag. For an alpha tag the `pack` job builds the pack, `sign-pack`
-signs it and adds the three files to the draft release, and the release is published only when
-the installers and the pack are there. `sign-pack` is the only job that sees the private key: it
-installs nothing and runs only `sign-pack.js`, which uses Node's built-ins.
+Nothing changes in what you do: push a `v*` tag. The `plan` job
+(`build-scripts/quick-update/plan-release.js`) then decides what the release needs and prints why:
 
-When a release moves to a **new Electron version**, players download the full installer once; the
-pack of that release is then for the new Electron.
+- **Quick-only release**: the pack alone, no installers, done in a few minutes and without a
+  macOS runner. Chosen when an earlier release of the same app (alpha or not) and the same x.y
+  is published with the Windows and Linux installers and a pack (the macOS installer may still
+  be on its way), its app knows releases without installers,
+  and nothing of the "shell" changed since: Electron, electron-builder, `src/loader/`,
+  `builder.config.js`, `build/icons/`. That release is the **base**.
+- **Full release**: installers and the pack. Everything else: the first release of an x.y, a new
+  Electron, a changed loader or key list, a release while quick updates are off for its channel,
+  and whenever the job cannot decide. It becomes the new base.
+
+To get installers no matter what, put `[full build]` into the message of the tagged commit.
+
+The `plan` job also creates the draft release (for a quick-only release with a note that points
+new players to the base release). `sign-pack` signs the pack and adds its three files a few
+minutes after the tag, without waiting for the installers. It is
+the only job that sees the private key: it installs nothing and runs only `sign-pack.js`, which
+uses Node's built-ins. An alpha release is published once everything it needs is there.
+
+What the app does with it (`src/main/modules/updater.js`):
+
+- It looks at the newest release of its channel, with or without installers. If this
+  installation can take it as a quick update, that is offered. The newest release that has an
+  installer for the platform, if it is newer than the app, stays available as "Download the full
+  installer instead".
+- If it cannot (another Electron version, no loader, a pack that failed here), the newest release
+  **with** an installer is offered, as before quick updates. After installing it the app finds
+  the quick update to the newest release by itself.
+- A new player installs the base release and gets the rest as a quick update on the first start.
+
+Things to know:
+
+- An app from before this change (v7.4.0-alpha.100 and older) only looks at releases with
+  installers. So the first release after it is a full one (the `plan` job sees to that), and
+  players on older versions reach quick-only releases in two steps: the base first.
+- On Linux, versions older than v7.4.0-alpha.100 update through electron-updater, which reads
+  GitHub's newest release. While that is a quick-only release their in-app update fails, and they
+  have to download the AppImage of the base release by hand once.
+- GitHub's "latest release" can be one without installers. Its notes link to the base release;
+  link the download page of a website to the base as well.
+- A full release need not wait for its macOS build: **publish the draft by hand** once the
+  Windows and Linux installers and the pack are there. The macOS job adds its files to the
+  published release when it ends (electron-builder itself uploads only into a draft, so each
+  installer job has a step that adds what the release lacks). Until then Mac players with the
+  loader take the quick update; a new Mac installation has to wait for the .dmg.
+- Left alone, an alpha release is published by the build once every installer and the pack are
+  there.
 
 To try a pack by hand: `FCZ_CHANNEL=alpha yarn build && FCZ_CHANNEL=alpha yarn build-pack`, then
 `QUICK_UPDATE_PRIVATE_KEY="$(cat key.pem)" node build-scripts/quick-update/sign-pack.js <pack.json> <pack.zip>`.
@@ -117,6 +159,8 @@ To try a pack by hand: `FCZ_CHANNEL=alpha yarn build && FCZ_CHANNEL=alpha yarn b
   files, symlinks, a broken state file, which pack starts, going back.
 - `src/main/modules/quickUpdate.spec.js`: release files, offers, size limits, redirects, unpacking,
   tidying, against a local server and a throw-away key.
+- `test/quick-update-plan.spec.js`: installers or the pack alone, for the release build.
+- `src/main/modules/updater.spec.js`: which release is offered when the newest has no installers.
 
 The loader is the one part a quick update cannot fix. Change `src/loader/` only with care, and
 raise `LOADER_VERSION` in `core.js` (and `minLoader` of the packs that need it) when a pack

@@ -103,3 +103,39 @@ describe('pickRelease: a release with an installer for this platform', () => {
     expect(pickRelease(releases, 'beta', '7.4.0', 'win32').version).toBe('7.6.0-beta.1')
   })
 })
+
+describe('releases without installers (quick-only)', () => {
+  const urls = { exe: 'x.exe', dmg: 'x.dmg', appImage: 'x.AppImage' }
+  const none = { exe: null, dmg: null, appImage: null }
+  const rel = (version, assetUrl, packAssets = []) => ({ version, prerelease: /-/.test(version), alpha: /-alpha/.test(version), beta: false, rc: false, assetUrl, packAssets, releaseNotes: version })
+  const releases = [rel('7.4.0-alpha.101', urls, ['pack']), rel('7.4.0-alpha.102', none, ['pack']), rel('7.4.0-alpha.103', none, ['pack'])]
+
+  it('the latest release may have no installer; the installer comes from the newest that has one', async () => {
+    const { pickUpdate } = await import('./updater')
+    const found = pickUpdate(releases, 'dev', '7.4.0-alpha.73', 'win32')
+    expect(found.latest.version).toBe('7.4.0-alpha.103')
+    expect(found.installer.version).toBe('7.4.0-alpha.101')
+    const later = pickUpdate(releases, 'dev', '7.4.0-alpha.101', 'win32')
+    expect(later.latest.version).toBe('7.4.0-alpha.103')
+    expect(later.installer).toBe(null)
+    expect(pickUpdate(releases, 'dev', '7.4.0-alpha.103', 'win32')).toEqual({ latest: null, installer: null })
+  })
+
+  it('a quick update is offered for the latest release, with the installer as the way around', async () => {
+    const { pickUpdate, describeUpdate } = await import('./updater')
+    const quick = { size: 10, ready: false }
+    const fromOld = describeUpdate(pickUpdate(releases, 'dev', '7.4.0-alpha.100', 'linux'), quick)
+    expect(fromOld).toMatchObject({ version: '7.4.0-alpha.103', quick, assetUrl: urls, installerVersion: '7.4.0-alpha.101' })
+    expect(fromOld.packAssets).toBeUndefined() // the pack's addresses stay in the main process
+    const fromBase = describeUpdate(pickUpdate(releases, 'dev', '7.4.0-alpha.101', 'linux'), quick)
+    expect(fromBase).toMatchObject({ version: '7.4.0-alpha.103', quick, assetUrl: none, installerVersion: null })
+  })
+
+  it('no quick update: the newest release with an installer, or nothing', async () => {
+    const { pickUpdate, describeUpdate } = await import('./updater')
+    const old = describeUpdate(pickUpdate(releases, 'dev', '7.4.0-alpha.73', 'darwin'), null)
+    expect(old).toMatchObject({ version: '7.4.0-alpha.101', quick: null, assetUrl: urls, installerVersion: '7.4.0-alpha.101' })
+    expect(describeUpdate(pickUpdate(releases, 'dev', '7.4.0-alpha.101', 'darwin'), null)).toBe(null)
+    expect(describeUpdate({ latest: null, installer: null }, null)).toBe(null)
+  })
+})

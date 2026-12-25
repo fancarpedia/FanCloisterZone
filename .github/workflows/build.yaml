@@ -3,8 +3,66 @@ on:
   push:
     tags:
       - 'v*'
+# Which releases get a quick update pack (docs/QUICK_UPDATE.md): alpha, all, or empty for none.
+# ALPHA ONLY for now: set it to `all` to give beta and stable releases packs too.
+env:
+  QUICK_UPDATE_CHANNELS: alpha
+
 jobs:
+  # Installers, or the quick update pack alone? The installers take long (the macOS runners can
+  # be queued for half a day) and most releases change only what a pack carries, so a release is
+  # "quick-only" when an earlier release of the same x.y has installers with the same Electron
+  # and loader: build-scripts/quick-update/plan-release.js has the rule and prints its reason.
+  # Put [full build] into the tagged commit's message to get installers no matter what.
+  #
+  # It also creates the draft release, before anything is built, so every later job adds its
+  # files to the same release. (Left to electron-builder, the three installer jobs each looked
+  # for the draft and created it when missing, and the pack had to wait for them.)
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      full: ${{ steps.plan.outputs.full }}
+      pack: ${{ steps.plan.outputs.pack }}
+      base: ${{ steps.plan.outputs.base }}
+    steps:
+      - name: Check out Git repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Installers, or the quick update pack alone?
+        id: plan
+        env:
+          GH_TOKEN: ${{ secrets.github_token }}
+        run: node build-scripts/quick-update/plan-release.js
+
+      # Not when the release exists already (a rerun, or a release made by hand).
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ secrets.github_token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          FULL: ${{ steps.plan.outputs.full }}
+          BASE_RELEASE: ${{ steps.plan.outputs.base }}
+        run: |
+          if gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
+            echo "The release $TAG exists already."
+            exit 0
+          fi
+          : > notes.md
+          if [ "$FULL" = "false" ]; then
+            # a quick-only release: say so, and where a new player gets an installer
+            {
+              echo "**Quick update.** This version has no installers: FanCloisterZone updates itself from inside the app (about 10 MB)."
+              echo
+              echo "New installation: install [$BASE_RELEASE](https://github.com/$REPO/releases/tag/$BASE_RELEASE) first, then let the app update itself."
+            } > notes.md
+          fi
+          gh release create "$TAG" --repo "$REPO" --draft --verify-tag --title "${TAG#v}" --notes-file notes.md
+
   release:
+    needs: plan
+    if: needs.plan.outputs.full == 'true'
     runs-on: ${{ matrix.os }}
     # Only `-alpha` tags (e.g. v6.3.0-alpha.1) build the SEPARATE "FanCloisterZone Alpha"
     # app (distinct appId/productName/installer, installs alongside stable). Stable
@@ -98,17 +156,41 @@ jobs:
           args: "-c builder.config.js"
           github_token: ${{ secrets.github_token }}
           release: ${{ true }}
+
+      # electron-builder uploads only into a DRAFT release. When the release was published while
+      # this build was still waiting or running (the macOS runners can be queued for hours), it
+      # builds everything, uploads nothing and still ends green ("skipped publishing"). So: every
+      # installer file of this build that the release lacks is added here, draft or published.
+      - name: Add the installer to the release if it is not there (release published meanwhile)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.github_token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          shopt -s nullglob
+          have=$(gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name')
+          added=0
+          for file in build/*.exe build/*.exe.blockmap build/*.dmg build/*.dmg.blockmap build/*.AppImage build/latest*.yml; do
+            name=$(basename "$file")
+            if ! grep -qxF "$name" <<< "$have"; then
+              echo "Adding $name"
+              gh release upload "$TAG" "$file" --repo "$REPO"
+              added=$((added + 1))
+            fi
+          done
+          echo "Added $added file(s); the others were uploaded by electron-builder."
  
 
   # --- Quick update (docs/QUICK_UPDATE.md) -------------------------------------------------------
   # Beside the installers a release gets an "app pack": the app's own code and data without
   # Electron (about 10 MB), which an installed app with the same Electron version downloads
   # instead of the full installer. One pack serves Windows, macOS and Linux, so it is built once.
-  #
-  # ALPHA ONLY for now: delete the `if:` line of this job to build packs for beta and stable
-  # releases too. Nothing is built while src/loader/keys.js lists no public key.
+  # Built for the channels of QUICK_UPDATE_CHANNELS (top of this file), and only once
+  # src/loader/keys.js lists a public key: the `plan` job says so.
   pack:
-    if: contains(github.ref_name, 'alpha')
+    needs: plan
+    if: needs.plan.outputs.pack == 'true'
     runs-on: ubuntu-latest
     env:
       FCZ_CHANNEL: ${{ contains(github.ref_name, 'alpha') && 'alpha' || '' }}
@@ -156,9 +238,10 @@ jobs:
   # script uses Node's built-ins only), its actions are GitHub's own and pinned to a commit, and
   # the key is passed to the one signing step. Keep the secret QUICK_UPDATE_PRIVATE_KEY in the
   # environment "quick-update-signing", limited to v* tags (repository Settings > Environments).
-  # It waits for the installers (`release`), whose first upload creates the draft release.
+  # It does not wait for the installers: the pack is in the release minutes after the tag, so a
+  # release published before its last installer is built can be had as a quick update at once.
   sign-pack:
-    needs: [release, pack]
+    needs: [plan, pack]
     if: ${{ !cancelled() && needs.pack.result == 'success' && needs.pack.outputs.enabled == 'true' }}
     runs-on: ubuntu-latest
     environment: quick-update-signing
@@ -189,7 +272,8 @@ jobs:
           TAG: ${{ github.ref_name }}
           REPO: ${{ github.repository }}
           BASE: ${{ needs.pack.outputs.base }}
-        run: gh release upload "$TAG" "pack/$BASE.zip" "pack/$BASE.json" "pack/$BASE.json.sig" --repo "$REPO" --clobber
+        run: |
+          gh release upload "$TAG" "pack/$BASE.zip" "pack/$BASE.json" "pack/$BASE.json.sig" --repo "$REPO" --clobber
 
   # An alpha build's GitHub release is titled "Development release vVERSION" (the tag, e.g.
   # "Development release v7.4.0-alpha.14"), and its notes start with a warning for players: a test
@@ -200,8 +284,9 @@ jobs:
   # When all platforms built, the draft is also published as a pre-release (the alpha app's
   # updater skips drafts); when one failed, or the quick update pack could not be signed, it stays
   # a draft, to fix and publish by hand.
+  # A quick-only release (no installers, see `plan`) is published once its pack is there.
   name-release:
-    needs: [release, sign-pack]
+    needs: [plan, release, sign-pack]
     if: ${{ !cancelled() && contains(github.ref_name, 'alpha') }}
     runs-on: ubuntu-latest
     permissions:
@@ -213,6 +298,8 @@ jobs:
           TAG: ${{ github.ref_name }}
           REPO: ${{ github.repository }}
           BUILDS: ${{ needs.release.result }}
+          # false: a quick-only release, the installer builds were skipped on purpose
+          FULL: ${{ needs.plan.outputs.full }}
           # success, or skipped (no quick update pack for this release); a failed one keeps the draft
           PACK: ${{ needs.sign-pack.result }}
         run: |
@@ -234,7 +321,12 @@ jobs:
           gh release edit "$TAG" --repo "$REPO" --title "Development release $TAG" --notes-file body.md
           # a release is published with its quick update pack or not at all: an app that finds
           # the release before its pack would download the full installer
-          if [ "$BUILDS" = "success" ] && { [ "$PACK" = "success" ] || [ "$PACK" = "skipped" ]; }; then
+          if [ "$FULL" = "false" ]; then
+            COMPLETE=$([ "$BUILDS" = "skipped" ] && [ "$PACK" = "success" ] && echo yes || echo no)
+          else
+            COMPLETE=$([ "$BUILDS" = "success" ] && { [ "$PACK" = "success" ] || [ "$PACK" = "skipped" ]; } && echo yes || echo no)
+          fi
+          if [ "$COMPLETE" = "yes" ]; then
             gh release edit "$TAG" --repo "$REPO" --prerelease --draft=false
           else
             echo "A platform build ($BUILDS) or the quick update pack ($PACK) failed: the release stays a draft."

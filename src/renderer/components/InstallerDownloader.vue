@@ -12,7 +12,7 @@
     </v-btn>
 
     <div v-if="isLinux" class="update-action">
-      <v-btn v-if="!updating" color="secondary" @click="updateApp">{{ $t('index.update.update-to', { version: updateInfo ? updateInfo.version : '' }) }}</v-btn>
+      <v-btn v-if="!updating" color="secondary" @click="updateApp">{{ $t('index.update.update-to', { version: updateInfo ? (updateInfo.installerVersion || updateInfo.version) : '' }) }}</v-btn>
       <v-progress-linear v-else-if="updateProgress === null" indeterminate />
       <v-progress-linear v-else :value="updateProgress" />
     </div>

@@ -23,7 +23,7 @@
       <p v-if="status === 'error'" class="quick-error">
         {{ $t('index.update.quick-error') }}<span v-if="errorMessage">: {{ errorMessage }}</span>
       </p>
-      <div>
+      <div v-if="hasInstaller">
         <v-btn text small class="full-installer" @click="$emit('full-installer')">
           {{ $t('index.update.quick-full-installer') }}
         </v-btn>
@@ -41,7 +41,9 @@ export default {
 
   props: {
     // from the main process: { size (bytes of the download), ready (already unpacked) }
-    quick: { type: Object, required: true }
+    quick: { type: Object, required: true },
+    // is there a full installer to offer instead (not when the newer releases are quick-only)
+    hasInstaller: { type: Boolean, default: true }
   },
 
   data () {

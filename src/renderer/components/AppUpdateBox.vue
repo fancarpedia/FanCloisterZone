@@ -13,10 +13,15 @@
     </div>
     <div v-if="updateInfo" class="update-box">
       <!-- the app's own files only (about 10 MB), when this release has them for this installation -->
-      <QuickUpdater v-if="updateInfo.quick && !fullInstaller" :quick="updateInfo.quick" @full-installer="fullInstaller = true" />
+      <QuickUpdater
+        v-if="updateInfo.quick && !(fullInstaller && installerUrl)"
+        :quick="updateInfo.quick"
+        :has-installer="!!installerUrl"
+        @full-installer="fullInstaller = true"
+      />
       <InstallerDownloader
         v-else
-        :file-u-r-l="isWin ? updateInfo.assetUrl.exe : isMac ? updateInfo.assetUrl.dmg : updateInfo.assetUrl.appImage"
+        :file-u-r-l="installerUrl"
         :title-text="$t('index.update.new-version-available')"
         :download-button-text="$t('index.update.download')"
         :install-button-text="$t('index.update.install-new-version')"
@@ -64,6 +69,12 @@ export default {
       download: state => state.download,
       updateInfo: state => state.updateInfo
     }),
+
+    // this platform's installer: none when the newer releases are quick-only (pack only)
+    installerUrl () {
+      const urls = (this.updateInfo && this.updateInfo.assetUrl) || {}
+      return (isWin ? urls.exe : isMac ? urls.dmg : urls.appImage) || null
+    },
 
     percent () {
       const { progress, size } = this.download || {}

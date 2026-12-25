@@ -7,6 +7,7 @@ import { compareVersions } from '../../renderer/utils/version-compare'
 
 import { renderReleaseNotes } from './releaseNotes'
 import { packAssetsOf, checkQuickUpdate } from './quickUpdate'
+import { RELEASE_ASSETS } from './installer'
 
 let diffDown = {
   percent: 0,
@@ -82,7 +83,10 @@ function sampleRelease () {
  * @param {string} currentVersion - app.getVersion()
  */
 async function getLatestReleaseByChannel (channel, currentVersion) {
-  if (SIMULATE_UPDATE === 'sample' || SIMULATE_UPDATE === '1') return sampleRelease()
+  if (SIMULATE_UPDATE === 'sample' || SIMULATE_UPDATE === '1') {
+    const sample = sampleRelease()
+    return { latest: sample, installer: sample }
+  }
   if (SIMULATE_VERSION) currentVersion = SIMULATE_VERSION
 
   // Node's own fetch (the main process)
@@ -116,7 +120,43 @@ async function getLatestReleaseByChannel (channel, currentVersion) {
       }
     })
 
-  return pickRelease(parsed, channel, currentVersion, process.platform)
+  return pickUpdate(parsed, channel, currentVersion, process.platform)
+}
+
+/**
+ * The two releases an update can come from:
+ *   latest     the newest release of the channel, with or without installers. A release may be
+ *              "quick-only": just the quick update pack (docs/QUICK_UPDATE.md).
+ *   installer  the newest one that has an installer for this platform (pickRelease).
+ * Often they are the same release. Either may be null.
+ */
+export function pickUpdate (releases, channel, currentVersion, platform) {
+  return {
+    latest: pickRelease(releases, channel, currentVersion, null),
+    installer: pickRelease(releases, channel, currentVersion, platform)
+  }
+}
+
+/**
+ * What the update box is told, or null (nothing to offer).
+ *  - `quick` (from quickUpdate.js: this installation can take `latest` as a quick update): the
+ *    latest release is offered, with the newest installer, if there is one, as the way around.
+ *  - otherwise the newest release with an installer, as before quick updates. After installing
+ *    it the app finds the quick update to the latest release by itself.
+ * installerVersion: the version `assetUrl` installs (null: no installer newer than this app).
+ */
+export function describeUpdate ({ latest, installer }, quick) {
+  const withoutPack = ({ packAssets, ...release }) => release
+  if (latest && quick) {
+    return {
+      ...withoutPack(latest),
+      quick,
+      assetUrl: installer ? installer.assetUrl : { exe: null, dmg: null, appImage: null },
+      installerVersion: installer ? installer.version : null
+    }
+  }
+  if (installer) return { ...withoutPack(installer), quick: null, installerVersion: installer.version }
+  return null
 }
 
 // the installer each platform downloads (assetUrl key; AppUpdateBox offers the same one)
@@ -206,6 +246,12 @@ export default function (settings, appVersion) {
   ipcMain.on('do-update', async (event, payload) => {
     const id = payload && payload.id
     try {
+      // The release to install is the one the box offers (the newest WITH an installer), not
+      // simply GitHub's latest, which may be a quick-only release without an AppImage: read
+      // that release's own latest-linux.yml.
+      if (updateInfo && updateInfo.installerVersion) {
+        autoUpdater.setFeedURL({ provider: 'generic', url: `${RELEASE_ASSETS[0]}v${updateInfo.installerVersion}`, channel: 'latest' })
+      }
       const result = await autoUpdater.checkForUpdates()
       if (!result || !result.isUpdateAvailable) throw new Error('No update found')
       await autoUpdater.downloadUpdate()
@@ -252,12 +298,16 @@ export default function (settings, appVersion) {
   // winCreated.
   function checkForUpdate () {
     getLatestReleaseByChannel(channel, appVersion)
-      .then(async result => {
-        if (!result) return
-        // Can this release be had as a quick update (the app's own files only, quickUpdate.js)?
-        // null: no - the full installer is offered, as always. The pack's addresses stay here.
-        const { packAssets, ...info } = result
-        info.quick = await checkQuickUpdate({ version: result.version, packAssets }, appVersion)
+      .then(async found => {
+        if (!found || (!found.latest && !found.installer)) return
+        // Can the latest release be had as a quick update (the app's own files only,
+        // quickUpdate.js)? null: no - the newest release with an installer is offered, as always.
+        // The pack's addresses stay in this process.
+        const quick = found.latest
+          ? await checkQuickUpdate({ version: found.latest.version, packAssets: found.latest.packAssets }, appVersion)
+          : null
+        const info = describeUpdate(found, quick)
+        if (!info) return
         const isNew = !updateInfo || updateInfo.version !== info.version ||
           JSON.stringify(updateInfo.quick) !== JSON.stringify(info.quick)
         updateInfo = info
