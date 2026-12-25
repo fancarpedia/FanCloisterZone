@@ -61,8 +61,13 @@ if (haveCurrent) {
       const tmp = AI_MANIFEST_DEST + '.download'
       return download(RELEASE_URL + AI_MANIFEST_FILE, tmp)
         .then(() => {
-          JSON.parse(fs.readFileSync(tmp, 'utf8')) // a broken file must not replace a good one
-          fs.renameSync(tmp, AI_MANIFEST_DEST)
+          // a broken file must not replace a good one
+          const { engine, levels, elements, rules } = JSON.parse(fs.readFileSync(tmp, 'utf8'))
+          if (!Array.isArray(levels) || !Array.isArray(elements) || !Array.isArray(rules)) throw new TypeError('not an AI manifest')
+          // only what the client reads: engines up to v7.4.0-alpha.27 also list the levels of each
+          // AiCapability, which are the engine's own business
+          fs.writeFileSync(AI_MANIFEST_DEST, JSON.stringify({ engine, levels, elements, rules }, null, 2) + '\n')
+          fs.unlinkSync(tmp)
           console.log(`AI capabilities of engine ${ENGINE_VERSION} -> ${AI_MANIFEST_DEST}`)
         })
         .catch(err => {
