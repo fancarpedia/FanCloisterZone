@@ -60,6 +60,8 @@ jobs:
           fi
           gh release create "$TAG" --repo "$REPO" --draft --verify-tag --title "${TAG#v}" --notes-file notes.md
 
+  # The Windows and Linux installers. The macOS one is the job `release-mac` below, so that an
+  # alpha release can be published without waiting for a macOS runner (see `name-release`).
   release:
     needs: plan
     if: needs.plan.outputs.full == 'true'
@@ -74,8 +76,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, ubuntu-latest, windows-latest]
-    steps:
+        os: [ubuntu-latest, windows-latest]
+    # the same steps build the macOS installer: `release-mac` below repeats them by this anchor
+    steps: &installer-steps
       - name: Check out Git repository
         uses: actions/checkout@v4
       
@@ -180,7 +183,19 @@ jobs:
             fi
           done
           echo "Added $added file(s); the others were uploaded by electron-builder."
- 
+
+  # The macOS installer, with the steps of `release` above. A job of its own: the macOS runners
+  # can be queued for hours, and nothing waits for this one. An alpha release is published once
+  # the Windows and Linux installers and the quick update pack are there; this job then adds the
+  # .dmg to the published release with its last step.
+  release-mac:
+    needs: plan
+    if: needs.plan.outputs.full == 'true'
+    runs-on: macos-15
+    env:
+      FCZ_CHANNEL: ${{ contains(github.ref_name, 'alpha') && 'alpha' || '' }}
+    steps: *installer-steps
+
 
   # --- Quick update (docs/QUICK_UPDATE.md) -------------------------------------------------------
   # Beside the installers a release gets an "app pack": the app's own code and data without
@@ -280,10 +295,12 @@ jobs:
   # version, everyone online needs the same version, older saves may not open (the app's updater
   # shows the notes too). electron-builder 23 titles it with the version
   # only and ignores releaseInfo.releaseName, so it is done here once the builds have uploaded.
-  # Also when one of the platforms failed: the release exists with the others' files.
-  # When all platforms built, the draft is also published as a pre-release (the alpha app's
+  # Also when Windows or Linux failed: the release exists with the other's files.
+  # When Windows and Linux built, the draft is also published as a pre-release (the alpha app's
   # updater skips drafts); when one failed, or the quick update pack could not be signed, it stays
   # a draft, to fix and publish by hand.
+  # The macOS build (`release-mac`) is not waited for: it adds its files to the published release
+  # when it ends, and a failed one is rerun by hand.
   # A quick-only release (no installers, see `plan`) is published once its pack is there.
   name-release:
     needs: [plan, release, sign-pack]
@@ -329,5 +346,5 @@ jobs:
           if [ "$COMPLETE" = "yes" ]; then
             gh release edit "$TAG" --repo "$REPO" --prerelease --draft=false
           else
-            echo "A platform build ($BUILDS) or the quick update pack ($PACK) failed: the release stays a draft."
+            echo "The Windows or Linux build ($BUILDS) or the quick update pack ($PACK) failed: the release stays a draft."
           fi

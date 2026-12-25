@@ -119,7 +119,8 @@ The `plan` job also creates the draft release (for a quick-only release with a n
 new players to the base release). `sign-pack` signs the pack and adds its three files a few
 minutes after the tag, without waiting for the installers. It is
 the only job that sees the private key: it installs nothing and runs only `sign-pack.js`, which
-uses Node's built-ins. An alpha release is published once everything it needs is there.
+uses Node's built-ins. An alpha release is published once the Windows and Linux
+installers and the pack are there (see below).
 
 What the app does with it (`src/main/modules/updater.js`):
 
@@ -142,13 +143,16 @@ Things to know:
   have to download the AppImage of the base release by hand once.
 - GitHub's "latest release" can be one without installers. Its notes link to the base release;
   link the download page of a website to the base as well.
-- A full release need not wait for its macOS build: **publish the draft by hand** once the
-  Windows and Linux installers and the pack are there. The macOS job adds its files to the
-  published release when it ends (electron-builder itself uploads only into a draft, so each
-  installer job has a step that adds what the release lacks). Until then Mac players with the
-  loader take the quick update; a new Mac installation has to wait for the .dmg.
-- Left alone, an alpha release is published by the build once every installer and the pack are
-  there.
+- An alpha release does not wait for its macOS build. The macOS installer is a job of its own
+  (`release-mac`), and `name-release` titles and **publishes the release once the Windows and
+  Linux installers and the pack are there**. The macOS job adds its files to the published
+  release when it ends (electron-builder itself uploads only into a draft, so each installer job
+  has a step that adds what the release lacks). Until then Mac players with the loader take the
+  quick update; a new Mac installation has to wait for the .dmg.
+- When the Windows or Linux build fails, or the pack cannot be signed, the release stays a draft
+  to fix and publish by hand. A failed macOS build does not hold the release back: rerun that
+  job, and its files are added.
+- Stable and beta releases are not published by the build: they stay drafts, as before.
 
 To try a pack by hand: `FCZ_CHANNEL=alpha yarn build && FCZ_CHANNEL=alpha yarn build-pack`, then
 `QUICK_UPDATE_PRIVATE_KEY="$(cat key.pem)" node build-scripts/quick-update/sign-pack.js <pack.json> <pack.zip>`.
