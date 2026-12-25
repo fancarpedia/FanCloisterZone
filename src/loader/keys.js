@@ -11,4 +11,6 @@
 //
 // Never put a private key here.
 module.exports = [
+	'Sp5/bYc5AUWdgXkm+1m4xNLlO6/+q84qomRe2pzDkhc=',
+	'1vjTC7fm0uP0V00euOjIv3m9nMSI1qjWedS/X0OiasU='
 ]
