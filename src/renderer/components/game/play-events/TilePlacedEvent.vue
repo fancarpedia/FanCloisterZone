@@ -8,13 +8,23 @@
     :title="ev.historyKey"
     @mouseenter.native="onMouseEnter"
     @mouseleave.native="onMouseLeave"
+    @click.native="onClick"
   />
 </template>
 
 <script>
+import { ipcRenderer } from 'electron'
+
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
 import { auctionResult, bazaarAuctionOf } from '@/utils/bazaar-auction'
 import { withBoardRotation } from '@/utils/board-rotation'
+
+/** The message that placed this tile (the newest at its position: an undone placement may come
+ *  before it), from game/placedTileMessages (newest first) — or undefined. */
+export function placementMessage (placed, ev) {
+  const at = JSON.stringify(ev.position)
+  return (placed || []).find(t => t.tileId === ev.tile && JSON.stringify(t.position) === at)
+}
 
 export default {
   components: {
@@ -56,6 +66,23 @@ export default {
   },
 
   methods: {
+    // Dev: clicked, asks to step back in the save to this tile's placement — the game reopens with
+    // it as the last move (game/stepBackTo, as Dev > Step Back to Tile Placement in Save). The
+    // start tile and tiles placed by no message of the game are not offered. The same warning
+    // dialog as Resign: Step Back in Save, or Continue Playing.
+    async onClick () {
+      if (!this.$store.state.settings.devMode) return
+      const placed = placementMessage(this.$store.getters['game/placedTileMessages'], this.ev)
+      if (!placed) return
+      const ok = await ipcRenderer.invoke('confirm-resign-game', {
+        title: this.$t('dev.step-back-to-tile-placement'),
+        message: this.$t('dev.step-back-to-tile-confirm', { number: placed.index + 1, tile: this.ev.tile }),
+        confirm: this.$t('dev.step-back-in-save'),
+        cancel: this.$t('dialog.close-local-game.continue-playing')
+      })
+      if (ok) await this.$store.dispatch('game/stepBackTo', placed.index)
+    },
+
     playerName (idx) {
       const p = (this.$store.state.game.players || [])[idx]
       return p ? p.name : ''

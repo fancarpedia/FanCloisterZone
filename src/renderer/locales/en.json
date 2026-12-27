@@ -179,6 +179,7 @@
     "shapes": "Shapes",
     "size": "Size",
     "step-back-in-save": "Step Back in Save",
+    "step-back-to-tile-confirm": "Step back in the save to tile #{number} ({tile})? The game reopens with it as the last move.",
     "step-back-to-tile-placement": "Step back to tile placement",
     "step-back-to-tile-placement-hint": "Pick a placed tile: the game reopens with it as the last move",
     "step-back-to-tile-placement-in-save": "Step Back to Tile Placement in Save",
