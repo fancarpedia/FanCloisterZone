@@ -1,11 +1,12 @@
 <template>
   <g id="tower-layer">
     <!-- data-place-anchor: where a tower piece just placed lands (utils/piece-flights); till
-         then the tower shows its height before -->
+         then the tower shows its height before — the first piece's tower stays in place unseen
+         (not display: none — the flight needs where it is to land on the tile) -->
     <g
       v-for="({ height, tile, point, rotation, transform, fill, textColor, stroke, outline }) in towerItems"
-      v-show="height > 0"
       :key="positionAsKey(tile.position)"
+      :visibility="height > 0 ? null : 'hidden'"
       :transform="`${transformPosition(tile.position)} ${transformRotation(rotation)} ${transform} translate(${point[0]} ${point[1]}) rotate(${-rotation} 0 0) ${upright()}`"
     >
       <rect

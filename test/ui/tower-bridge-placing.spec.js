@@ -2,7 +2,8 @@
 //
 // A tower piece and a bridge placed in play (utils/piece-flights), in the light and the dark theme:
 // the board marks where they land (data-place-anchor); while one is flying there the board shows
-// the tower as it was (its height before) and no bridge yet.
+// the tower as it was (its height before; a tower's first piece: the tower in place, unseen, so the
+// piece lands on its tile) and no bridge yet.
 
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
@@ -48,6 +49,25 @@ describe.each(THEMES)('Tower pieces and bridges placed, %s theme', (name, dark) 
     placingOnBoard.keys = []
     await settle()
     expect(wrapper.text()).toContain('3')
+    wrapper.destroy()
+    expect(takeVueProblems()).toEqual([])
+  })
+
+  it("a tower's first piece lands on its tile: the tower stays in place, unseen, while it flies in", async () => {
+    const store = boardStore()
+    store.state.game.features = [{ type: 'Tower', height: 1, places: [[1, 2]] }]
+    placingOnBoard.keys.push(towerKey([1, 2]))
+    const wrapper = mountUi(Tower, { dark, store })
+    await settle()
+    const anchor = wrapper.find(`[data-place-anchor="${towerKey([1, 2])}"]`)
+    const group = anchor.element.parentNode
+    // not display: none — the flight reads where it is
+    expect(group.style.display).not.toBe('none')
+    expect(group.getAttribute('visibility')).toBe('hidden')
+    placingOnBoard.keys = []
+    await settle()
+    expect(group.getAttribute('visibility')).toBe(null)
+    expect(wrapper.text()).toContain('1')
     wrapper.destroy()
     expect(takeVueProblems()).toEqual([])
   })
