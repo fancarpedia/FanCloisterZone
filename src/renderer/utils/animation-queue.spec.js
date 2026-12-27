@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { afterAnimations, queueAnimation, queueLast } from '@/utils/animation-queue'
+import { afterAnimations, queueAfterScorings, queueAnimation, queueLast } from '@/utils/animation-queue'
 
 describe('queueAnimation', () => {
   it('one at a time, in the order queued; a failed one does not stop the next', async () => {
@@ -44,5 +44,20 @@ describe('queueAnimation', () => {
     await afterAnimations()
     await sleep(10)
     expect(log).toEqual(['die', 'shield', 'points 1', 'points 2'])
+  })
+
+  it('queueAfterScorings: the pieces a move sends home fly once its points have landed', async () => {
+    const log = []
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+    queueAnimation(async () => { await sleep(5); log.push('meeple placed') })
+    queueLast(() => queueAnimation(async () => { await sleep(5); log.push('points') }))
+    const home = queueAfterScorings(async () => { log.push('meeples home') })
+    await home
+    expect(log).toEqual(['meeple placed', 'points', 'meeples home'])
+    // no scoring waiting: in the queue at once, in order with the flights queued after it
+    log.length = 0
+    queueAfterScorings(async () => { log.push('home') })
+    await queueAnimation(async () => { log.push('next') })
+    expect(log).toEqual(['home', 'next'])
   })
 })

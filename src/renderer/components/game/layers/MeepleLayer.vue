@@ -288,7 +288,8 @@ import { flyDragon, screenBox } from '@/utils/dragon-flight'
 import { bigTopReveal, bigTopScoredAtEnd } from '@/utils/big-top-flight'
 import { flyBack, flyToken, placingOnBoard, spriteContent } from '@/utils/token-flight'
 import { meepleKey } from '@/utils/piece-flights'
-import { queueAnimation } from '@/utils/animation-queue'
+import { queueAfterScorings } from '@/utils/animation-queue'
+import { animates, overlay } from '@/utils/animation'
 import { commonSupplyItem, commonSupplyStart, takeDeparture } from '@/utils/supply-departures'
 import { isMyPlayer, justUndone, movedByMe } from '@/utils/local-move'
 
@@ -855,7 +856,8 @@ export default {
     // Meeples returned in play (a feature scored, …): all together, straight from where they stood
     // (read now: still drawn — and only by the layer that drew them) to their figures in their
     // players' supplies, once the animations before have ended (a meeple placed this turn lands
-    // on its feature first). The supply shows a kind back with none there before once it lands
+    // on its feature first) and the move's scorings have been shown (points first — they stand
+    // where they stood till then). The supply shows a kind back with none there before once it lands
     // (PlayerSupplyItem).
     // Shepherds the wolf took stay on the board as it flies (board/wolfGhosts, set by TokenLayer's
     // watcher, maybe after this one: looked at a tick later) and fly home once it has landed
@@ -871,13 +873,24 @@ export default {
         flights = flights.filter(({ meeple }) => !taken.has(meeple.id))
       }
       if (!flights.length) return
+      const content = meeple => spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' })
+      const eventOf = meeple => variantKey(this.captorOf(meeple) == null ? 'meeple-returned' : 'meeple-captured', meeple.type)
       const all = () => Promise.all(flights.map(({ meeple, from }) => {
         const captor = this.captorOf(meeple)
         const to = captor == null ? () => this.supplyFigure(meeple) : () => this.prisonOf(captor, meeple)
-        const event = variantKey(captor == null ? 'meeple-returned' : 'meeple-captured', meeple.type)
-        return flyBack(from, to, spriteContent(MEEPLES_SVG, kebabCase(meeple.type), { boxClass: this.colorCssClass(meeple.player), svgClass: 'meeple' }), { event })
+        return flyBack(from, to, content(meeple), { event: eventOf(meeple) })
       }))
-      return now ? all() : queueAnimation(all)
+      if (now) return all()
+      // after the move's scorings (its points land first); till then they stand where they stood
+      const held = typeof document === 'undefined'
+        ? []
+        : flights.filter(({ meeple }) => animates(eventOf(meeple)))
+          .map(({ meeple, from }) => overlay(content(meeple), Math.max(from.w, from.h), from.x, from.y))
+      const letGo = () => held.forEach(h => h.remove())
+      return queueAfterScorings(() => {
+        letGo()
+        return all()
+      }).finally(letGo)
     },
 
     // a meeple now held as a prisoner (Tower): it went to its captor, not back to its supply (the

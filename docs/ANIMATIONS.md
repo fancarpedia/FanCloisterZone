@@ -72,7 +72,8 @@ No `stop` (or it off): one smooth flight through the middle (`from` + `to` blend
 ### One runner
 
 `utils/animation.js` `animate(spec)`:
-- queued (utils/animation-queue), scorings in the last lane (queueLast);
+- queued (utils/animation-queue), scorings in the last lane (queueLast), the meeples and figures a
+  move sends home after them (queueAfterScorings: points first, then the pieces back to the supplies);
 - one overlay, one middle size, one glow, one easing set, one "follow the place" loop;
 - turned pieces: as they lie at `from` / `to`, upright in the middle (today's `turnsOf`);
 - the board's own piece hidden while it flies (placingOnBoard), released on landing;

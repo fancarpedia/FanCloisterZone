@@ -31,8 +31,10 @@ export async function afterFlights () {
 /** How long a supply place takes to close or open (shared.sass supply-item-states). */
 export const SUPPLY_PLACE_MS = 400
 
-// the starts waiting for the queue to settle (queueLast), one after another
+// the starts waiting for the queue to settle (queueLast), one after another — and how many of
+// them have not ended yet
 let lastTail = Promise.resolve()
+let lastWaiting = 0
 
 // every animation queued has ended, also those queued meanwhile — a chain of reveals queues its
 // next flight only once the one before has ended (a macrotask lets such chains queue theirs)
@@ -47,16 +49,27 @@ async function settled () {
 
 /** Start `start()` (it queues its own flights, queueAnimation) once every animation queued until
  *  then has ended — also the ones queued meanwhile: what a move scored is shown after everything
- *  else it did (owner's rule 2026-12-23: scorings always last). In order with the other
- *  queueLast calls; resolves with `start()`'s outcome. */
+ *  else it did (owner's rule 2026-12-23), but before the pieces it sends home (queueAfterScorings,
+ *  2026-12-27). In order with the other queueLast calls; resolves with `start()`'s outcome. */
 export function queueLast (start) {
   const quiet = isQuiet()
+  lastWaiting++
   const run = lastTail.then(async () => {
     await settled()
     return quiet ? quietly(start) : start()
   })
-  lastTail = run.catch(() => {})
+  lastTail = run.catch(() => {}).then(() => { lastWaiting-- })
   return run
+}
+
+/** Run `fn` as queueAnimation does, but after the scorings queued until now (queueLast) have been
+ *  shown: the meeples and figures a move sends home fly once its points have landed (owner's rule
+ *  2026-12-27: points first, then the pieces back to the supplies). None waiting: at once in the
+ *  queue, in order with the flights queued meanwhile. */
+export function queueAfterScorings (fn) {
+  if (!lastWaiting) return queueAnimation(fn)
+  const quiet = isQuiet()
+  return lastTail.then(() => (quiet ? quietly(() => queueAnimation(fn)) : queueAnimation(fn)))
 }
 
 /** Run `fn` (returning a promise) once every animation queued before it has ended. Resolves (or
