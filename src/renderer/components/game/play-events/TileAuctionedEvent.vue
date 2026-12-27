@@ -1,6 +1,7 @@
 <template>
   <!-- hovered: the action panel tells the auction result (PlacementPanel) — who got the tile, and
-       who paid whom how much; without bidding (the bazaar-no-auction rule) who chose it -->
+       who paid whom how much; without bidding (the bazaar-no-auction rule) who chose it — and the
+       board highlights where the tile was placed later -->
   <div
     :class="'tile-auctioned' + (noAuction ? ' no-auction' : '')"
     @mouseenter="onMouseEnter"
@@ -18,7 +19,7 @@
 import { mapGetters, mapState } from 'vuex'
 
 import StandaloneTileImage from '@/components/game/StandaloneTileImage'
-import { auctionResult } from '@/utils/bazaar-auction'
+import { auctionResult, bazaarPlacementOf } from '@/utils/bazaar-auction'
 
 export default {
   components: {
@@ -63,10 +64,19 @@ export default {
           ? this.$tc('game.placement.' + r.key, r.points, params)
           : this.$t('game.placement.' + r.key, params)
       })
+      // the board: where the tile was placed later (none while it waits in the supply)
+      const placed = bazaarPlacementOf(this.$store.state.game.history, this.ev, !!this.noAuction)
+      if (placed && placed.position) {
+        this.$store.dispatch('board/showLayer', {
+          layer: 'EmphasizeLayer',
+          props: { emphasis: { type: 'tile', position: placed.position } }
+        })
+      }
     },
 
     onMouseLeave () {
       this.$store.commit('board/placementPanel', null)
+      this.$store.dispatch('board/hideLayerDebounced', { layer: 'EmphasizeLayer' })
     }
   }
 }

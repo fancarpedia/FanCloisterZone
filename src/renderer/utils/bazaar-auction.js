@@ -56,3 +56,22 @@ export function bazaarAuctionOf (history, placedEv, player, noAuction = false) {
   }
   return null
 }
+
+// the same tile-auctioned event (the history strip may hand on a copy, e.g. with a dev historyKey)
+const sameAuction = (a, b) => a === b || (!!a && !!b && a.type === b.type && a.tile === b.tile &&
+  a.option === b.option && a.points === b.points && a.auctioneer === b.auctioneer && a.bidder === b.bidder)
+
+// Where the tile handed out at an auction (a tile-auctioned event) was later placed: the
+// tile-placed event (source 'bazaar') whose auction it is (bazaarAuctionOf), or null while it waits
+// in the supply (or when the history is cut short).
+export function bazaarPlacementOf (history, auctionEv, noAuction = false) {
+  if (!auctionEv) return null
+  for (const turn of history || []) {
+    for (const e of turn.events || []) {
+      if (e.type !== 'tile-placed' || e.source !== 'bazaar' || e.tile !== auctionEv.tile) continue
+      const auction = bazaarAuctionOf(history, e, turn.player, noAuction)
+      if (auction && sameAuction(auction.ev, auctionEv)) return e
+    }
+  }
+  return null
+}
