@@ -177,7 +177,8 @@ class ConnectionPlugin extends EventsBase {
       }
       if (msg.type === 'ERR') {
         this.connectCallbacks?.reject(msg)
-        this.emit('error', msg.payload)
+        // the embedded server puts the code and the message beside the type, not in a payload
+        this.emit('error', msg.payload || { code: msg.code, message: msg.message })
         return
       }
       if (msg.type === 'WELCOME') {

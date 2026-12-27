@@ -63,9 +63,10 @@
       <template #tiles-header-actions>
         <HeaderGameButton
           v-if="isOwner"
-          :title="$t('button.start')"
+          :title="starting ? $t('game-setup.open-game.starting') : $t('button.start')"
           :sets="sets"
           :disabled="!canStart"
+          :busy="starting"
           @click="startGame"
         />
         <HeaderLeaveGameButton :title="$t('menu.leave-game')" @click="leaveGame" />
@@ -309,6 +310,11 @@ export default {
       } else {
         return !!this.slots.find(slot => slot.sessionId)
       }
+    },
+
+    // Start was pressed and the board is not open yet
+    starting () {
+      return this.$store.state.game.starting
     },
 
     // the Start button's condition: the seats are assigned, and at least one of them is a human
@@ -582,6 +588,7 @@ export default {
   beforeDestroy () {
     this._onClose && this.$connection.off('close', this._onClose)
     clearTimeout(this._recentChangeTimer)
+    this.$store.commit('game/starting', false)
   },
 
   methods: {

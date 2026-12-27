@@ -1,7 +1,8 @@
 <template>
   <div class="header-game-button">
-    <v-btn :large="$vuetify.breakpoint.height > 768" color="primary" :disabled="!engine || !engine.ok || !containsCoreSet || startTileExcluded || disabled" @click="ev => $emit('click', ev)">
-      <v-icon left>fas fa-play</v-icon>
+    <v-btn :large="$vuetify.breakpoint.height > 768" color="primary" :disabled="!engine || !engine.ok || !containsCoreSet || startTileExcluded || disabled || busy" @click="ev => $emit('click', ev)">
+      <v-progress-circular v-if="busy" class="mr-2" indeterminate size="18" width="2" />
+      <v-icon v-else left>fas fa-play</v-icon>
       {{ title }}
     </v-btn>
   </div>
@@ -14,6 +15,8 @@ export default {
   props: {
     title: { type: String, required: true },
     disabled: { type: Boolean, default: false },
+    // what the button started is under way: a spinner, and no second click
+    busy: { type: Boolean, default: false },
     sets: { type: Object, required: true }
   },
 

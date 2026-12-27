@@ -79,6 +79,21 @@ describe.each(THEMES)('a game of AI players only, %s theme', (_name, dark) => {
     expect(takeVueProblems()).toEqual([])
   }, 60000)
 
+  it('shows that the game is starting once Start was pressed', async () => {
+    const store = aiOnlyGame('direct')
+    const wrapper = mountPage(store, dark)
+    await settle()
+    store.commit('game/starting', true)
+    await settle()
+    const button = wrapper.findComponent(HeaderGameButton)
+    expect(button.text()).toBe(wrapper.vm.$t('game-setup.open-game.starting'))
+    expect(button.find('.v-progress-circular').exists()).toBe(true)
+    expect(button.find('button').attributes('disabled')).toBeTruthy()
+    wrapper.destroy()
+    expect(store.state.game.starting).toBe(false)
+    expect(takeVueProblems()).toEqual([])
+  }, 60000)
+
   it('an online game still needs a human player', async () => {
     const store = aiOnlyGame('online')
     const wrapper = mountPage(store, dark)

@@ -173,9 +173,14 @@ class ConnectionHandler {
     } else if (type === 'SLOT') {
       await dispatch('game/handleSlotMessage', payload, { root: true })
     } else if (type === 'START') {
-      await dispatch('game/handleStartMessage', message, { root: true })
-      if (!rootState.runningTests) {
-        this.$router.push('/game')
+      try {
+        await dispatch('game/handleStartMessage', message, { root: true })
+        if (!rootState.runningTests) {
+          await this.$router.push('/game')
+        }
+      } finally {
+        // the board is open (or could not be opened): Start is no longer under way
+        commit('game/starting', false, { root: true })
       }
     } else if (type === 'RENAME_GAME') {
       if (payload.gameId === rootState.game.id) {

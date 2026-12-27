@@ -336,6 +336,8 @@ export const state = () => ({
   replayer: null,
   testScenarioResult: null,
   lockUi: false,
+  // Start was pressed: the game is on its way (the Start button shows it, a second click does nothing)
+  starting: false,
   showGameStats: false
 })
 
@@ -395,6 +397,7 @@ export const mutations = {
     state.replayer = null
     state.testScenarioResult = null
     state.lockUi = false
+    state.starting = false
     state.showGameStats = false
   },
 
@@ -583,6 +586,10 @@ export const mutations = {
 
   testScenarioResult (state, value) {
     state.testScenarioResult = value
+  },
+
+  starting (state, value) {
+    state.starting = !!value
   },
 
   lockUi (state, value) {
@@ -1461,17 +1468,32 @@ export const actions = {
     }
   },
 
-  async start ({ state, commit }) {
+  // `starting` stays set once the server has started the game: the slot page shows it until the board
+  // opens (networking.js START, which also takes it back when the game cannot be opened).
+  async start ({ state, commit, rootState }) {
+    if (state.starting) return
     const { $connection, $tiles, $engine } = this._vm
+    const gameId = state.id
+    commit('starting', true)
+    const failed = (title, content) => {
+      if (state.id !== gameId) return // the game was left meanwhile
+      commit('starting', false)
+      commit('errorMessage', { title, content }, { root: true })
+    }
     // A remote engine (dev: Use Remote Engine) that is not running: say so and do NOT start the game
     // on the server — once started there it can never be started again, and this window would be left
     // with no engine. Start works again as soon as the engine is up.
     const engineError = $engine && $engine.probe ? await $engine.probe() : null
     if (engineError) {
-      commit('errorMessage', { title: appRoot().$t('core-messages.engine-error'), content: engineError }, { root: true })
+      failed(appRoot().$t('core-messages.engine-error'), engineError)
       return
     }
-    const payload = { gameId: state.id }
+    // no connection: the message would be dropped without a word
+    if (rootState.networking.connectionStatus !== 'connected') {
+      failed(appRoot().$t('game-setup.open-game.start-failed'), appRoot().$t('game-setup.open-game.start-offline'))
+      return
+    }
+    const payload = { gameId }
     // Pre-draw: the secret deck is dealt by the (engine-less) server, so the owner sends the deck
     // tile list at start. The COMPOSITION is public (it's exactly what TilePackDialog shows — every
     // player already knows which tiles are in the game); only the server-side SHUFFLE/deal stays
@@ -1479,7 +1501,12 @@ export const actions = {
     if (state.setup?.elements && state.setup.elements['pre-draw']) {
       payload.deck = buildPreDrawDeck($tiles, state.setup)
     }
-    $connection.send({ type: 'START', payload })
+    const res = await $connection.sendAndAwait({ type: 'START', payload }, { expect: 'START' })
+    if (!res.ok) {
+      // refused (the server's own reason), or no answer at all
+      failed(appRoot().$t('game-setup.open-game.start-failed'),
+        res.error?.message || appRoot().$t('game-setup.open-game.start-no-answer'))
+    }
   },
 
   async rename ({ state }, name) {
@@ -1737,7 +1764,8 @@ export const actions = {
     const aiPlayer = state.players[state.action?.player]?.ai && rootState.networking.sessionId === state.players[state.action?.player]?.sessionId
 
     if (aiPlayer) {
-      await dispatch('aiEngineRequest', { })
+      // not awaited: the board opens once this action is done, and must not wait for the AI's move
+      dispatch('aiEngineRequest', { }).catch(err => console.error('AI move failed', err))
     }
   },
 
