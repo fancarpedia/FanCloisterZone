@@ -18,6 +18,7 @@ import settingsWatch from './modules/settingsWatch'
 import localServer from './modules/localServer'
 import installer from './modules/installer'
 import quickUpdate, { isQuickUpdateReady } from './modules/quickUpdate'
+import windowRecovery, { watchWindow } from './modules/window-recovery'
 
 autoUpdater.logger = electronLogger
 autoUpdater.logger.transports.file.level = 'info'
@@ -304,6 +305,8 @@ function buildWindow ({ role = 'main', hidden = false, route = null } = {}) {
   win.webContents.on('render-process-gone', (event, details) => {
     console.log(`[renderer ${wcId}] render-process-gone:`, JSON.stringify(details))
   })
+  // (e.g. after a hibernation) it loads again rather than staying white
+  watchWindow(win)
   win.webContents.on('unresponsive', () => console.log(`[renderer ${wcId}] unresponsive`))
 
   win.loadURL(process.env.NODE_ENV === 'development' ? process.env.DEV_SERVER_URL : 'app://./index.html')
@@ -834,6 +837,9 @@ powerMonitor.on('suspend', () => {
     discordRpc.clearActivity().catch(console.error)
   } catch (e) {}
 })
+
+// windows left white after a sleep / hibernation are repainted, or reloaded when their renderer died
+windowRecovery({ app, powerMonitor, BrowserWindow })
 
 powerMonitor.on('resume', () => {
   console.log('System is going to resume')
