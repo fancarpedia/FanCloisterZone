@@ -76,8 +76,9 @@
         v-bind="layers.EventMeeplesLayer"
         crowns-only
       />
+      <!-- not while a tile still flies under the one just placed (utils/hill-flight) -->
       <FeatureSelectLayer
-        v-if="layers.FeatureSelectLayer"
+        v-if="layers.FeatureSelectLayer && !tileLanding"
         v-bind="layers.FeatureSelectLayer"
       />
       <FerryChangeLayer
@@ -148,6 +149,7 @@ import TunnelSelectLayer from '@/components/game/layers/TunnelSelectLayer'
 import WagonPhaseLayer from '@/components/game/layers/WagonPhaseLayer'
 import { BASE_SIZE } from '@/constants/ui'
 import { bus } from '@/utils/event-bus'
+import { tileLanding } from '@/utils/hill-flight'
 
 const ACTION_PANEL_HEIGHT = 160
 const KEY_PRESSED_OFFSET = 30
@@ -203,6 +205,11 @@ export default {
   },
 
   computed: {
+    // a tile still flies under the one just placed (utils/hill-flight)
+    tileLanding () {
+      return tileLanding()
+    },
+
     ...mapState({
       layers: state => state.board.layers,
       dragging: state => state.board.dragging,
