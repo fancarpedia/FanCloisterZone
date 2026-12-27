@@ -45,8 +45,8 @@
          eg phantom action -->
           <div
             v-for="(item, idx) in items"
-            :key="action.phase + item.type + (item.meeple || item.figureId || item.token)"
-            :class="{'action-item': true, active: idx === selected && local }"
+            :key="action.phase + item.type + (item.meeple || item.figureId || item.token || item.kind)"
+            :class="{'action-item': true, active: idx === selected && local, spread: item.spreadIndex !== undefined && !item.imploding && !item.spreadKeep, imploding: item.imploding && !item.spreadKeep, gathered: item.type === 'TokenGroup' && item.kind === gathered }"
             @click="select(idx)"
           >
             <MeeplePlacementItem
@@ -125,6 +125,11 @@
               :options="item.options"
               :active="idx === selected && local"
             />
+            <TokenGroupItem
+              v-else-if="item.type == 'TokenGroup'"
+              :player="item.kind === 'Tunnel' ? action.player : null"
+              :tokens="item.members.map(m => m.token)"
+            />
             <div v-else>{{ item.type }}</div>
           </div>
         </div>
@@ -161,7 +166,13 @@ import ReturnMeepleItem from '@/components/game/actions/items/ReturnMeepleItem.v
 import ScoreAcrobatsItem from '@/components/game/actions/items/ScoreAcrobatsItem.vue'
 import TowerPieceItem from '@/components/game/actions/items/TowerPieceItem.vue'
 import TunnelItem from '@/components/game/actions/items/TunnelItem.vue'
+import TokenGroupItem from '@/components/game/actions/items/TokenGroupItem.vue'
 import { bus } from '@/utils/event-bus'
+
+// the token kinds stacked into one item while there are several of them
+const TOKEN_GROUPS = ['Tunnel', 'LittleBuilding']
+// how long a closing stack's tokens take to draw back (CSS token-implode)
+const IMPLODE_MS = 220
 
 export default {
   components: {
@@ -177,7 +188,8 @@ export default {
     ReturnMeepleItem,
     ScoreAcrobatsItem,
     TowerPieceItem,
-    TunnelItem
+    TunnelItem,
+    TokenGroupItem
   },
 
   props: {
@@ -190,6 +202,12 @@ export default {
     return {
       Expansion,
       selected: null,
+      // the token kind (Tunnel, LittleBuilding) spread out to choose one — the others one stack
+      // each; opening a stack closes the open one (`gathered`: it gathers back, animated)
+      expanded: null,
+      gathered: null,
+      // the stack closing: its tokens draw back into its middle before it is one stack again
+      closing: null,
       // items on a line of their own above the buttons (see measureLines)
       twoLines: false,
       // the scrolling items row has items out of view on that side (see updateScrollHints)
@@ -231,10 +249,8 @@ export default {
       // front; everything else keeps the engine's order). This differs from the player supply
       // (PlayerPanel), where the bridge intentionally stays after the meeples.
       const bridges = items.filter(i => i.type === 'Bridge')
-      if (bridges.length) {
-        return [...bridges, ...items.filter(i => i.type !== 'Bridge')]
-      }
-      return items
+      const ordered = bridges.length ? [...bridges, ...items.filter(i => i.type !== 'Bridge')] : items
+      return this.groupTokens(ordered)
     }
   },
 
@@ -247,7 +263,11 @@ export default {
     action: {
       immediate: true,
       handler () {
-        this.selected = this.defaultSelected
+        this.expanded = null
+        this.gathered = null
+        this.stopClosing()
+        this.selected = null
+        if (this.defaultSelected !== null) this.select(this.defaultSelected)
       }
     }
   },
@@ -269,6 +289,7 @@ export default {
   },
 
   beforeDestroy () {
+    this.stopClosing()
     bus.off('rclick', this.selectNext)
     if (this.resizeObserver) this.resizeObserver.disconnect()
     if (this.measureFrame) cancelAnimationFrame(this.measureFrame)
@@ -333,8 +354,67 @@ export default {
       }
     },
 
+    // Tunnel tokens and Little Buildings: several of a kind are one stack (in the stack's place,
+    // that of the first of them) till it is chosen
+    groupTokens (items) {
+      const out = []
+      for (const item of items) {
+        const kind = item.type
+        const several = items.filter(i => i.type === kind).length > 1
+        if (!TOKEN_GROUPS.includes(kind) || !several) {
+          out.push(item)
+          continue
+        }
+        if (this.expanded === kind || this.closing === kind) {
+          // its middle token keeps the stack's slot (spreadKeep), the others grow out of it to both
+          // sides (class spread) — and shrink back into it as it closes (class imploding): the row
+          // and the buttons glide, never jump
+          const index = out.filter(i => i.type === kind).length
+          const count = items.filter(i => i.type === kind).length
+          out.push({ ...item, spreadIndex: index, spreadKeep: index === Math.floor((count - 1) / 2), imploding: this.closing === kind })
+          continue
+        }
+        const group = out.find(i => i.type === 'TokenGroup' && i.kind === kind)
+        if (group) group.members.push(item)
+        else out.push({ type: 'TokenGroup', kind, members: [item] })
+      }
+      return out
+    },
+
+    // the open stack closes: its tokens draw back into its middle, then it is one stack again
+    // (gathering) — the chosen item keeps being chosen as the row shrinks
+    startClosing (kind) {
+      this.stopClosing()
+      this.closing = kind
+      this.closingTimer = setTimeout(() => {
+        const chosen = this.items[this.selected]
+        this.closing = null
+        this.closingTimer = null
+        this.gathered = kind
+        if (chosen) {
+          const idx = this.items.findIndex(i => i.type === chosen.type && i.token === chosen.token && i.meeple === chosen.meeple && i.figureId === chosen.figureId)
+          if (idx >= 0) this.selected = idx
+        }
+      }, IMPLODE_MS)
+    },
+
+    stopClosing () {
+      if (this.closingTimer) clearTimeout(this.closingTimer)
+      this.closingTimer = null
+      this.closing = null
+    },
+
     select (idx) {
       if (this.local) {
+        // a stack chosen: spread out, its first token chosen (it takes the stack's place); the
+        // stack open before closes
+        const item = this.items[idx]
+        if (item && item.type === 'TokenGroup') {
+          if (this.expanded) this.startClosing(this.expanded)
+          this.expanded = item.kind
+          const first = item.members[0]
+          idx = this.items.findIndex(i => i.type === first.type && i.token === first.token)
+        }
         this.selected = idx
       } else {
         this.selected = null
@@ -373,7 +453,8 @@ section
   .action-item
     --action-item-scale: 1.0
     --action-item-margin: -5px
-    width: calc(120px * var(--action-item-scale))
+    --action-item-width: calc(120px * var(--action-item-scale))
+    width: var(--action-item-width)
     height: calc(var(--action-bar-height) + 10px)
     transform: scale(var(--action-item-scale))
     margin: var(--action-item-margin)
@@ -387,6 +468,47 @@ section
       +theme using ($theme)
         background: rgba(map-get($theme, 'action-panel-active-bg'), 0.72)
         border-radius: 500px
+
+  // a stack opened: its tokens grow out of its middle to both sides; a stack closed: they shrink
+  // back into its middle, then it gathers back into one (the slots' widths change, so the rest of
+  // the row and the buttons glide along)
+  .action-item.spread
+    animation: token-spread 0.28s ease-out
+
+  .action-item.imploding
+    animation: token-implode 0.22s ease-in forwards
+    pointer-events: none
+
+  .action-item.gathered
+    animation: token-gather 0.24s ease-out
+
+@keyframes token-spread
+  from
+    width: 0
+    margin-left: 0
+    margin-right: 0
+    opacity: 0
+    transform: scale(calc(var(--action-item-scale) * 0.5))
+
+@keyframes token-implode
+  to
+    width: 0
+    margin-left: 0
+    margin-right: 0
+    opacity: 0
+    transform: scale(calc(var(--action-item-scale) * 0.5))
+
+@keyframes token-gather
+  from
+    opacity: 0.4
+    transform: scale(calc(var(--action-item-scale) * 1.15))
+  to
+    opacity: 1
+    transform: scale(var(--action-item-scale))
+
+@media (prefers-reduced-motion: reduce)
+  section .action-item.spread, section .action-item.gathered, section .action-item.imploding
+    animation: none
 
 section.local
   .action-item
@@ -475,7 +597,8 @@ section.local
   // at 80% so it sits within that circle with a margin. Fixed, never by item count.
   section .action-item
     --action-item-scale: 1
-    width: var(--action-bar-height)
+    --action-item-width: var(--action-bar-height)
+    width: var(--action-item-width)
     height: var(--action-bar-height)
     margin: 0 2px
     transform: none

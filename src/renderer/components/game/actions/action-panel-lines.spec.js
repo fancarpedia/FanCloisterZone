@@ -31,7 +31,7 @@ describe('action panel with many actions', () => {
 
   it('small screens: a round slot as tall as the bar, the item inside at 80%', () => {
     const small = phase.slice(phase.indexOf('@media (max-width: 960px)' + NL + '  section'), phase.indexOf('// --- wider screens'))
-    expect(small).toContain('    width: var(--action-bar-height)' + NL + '    height: var(--action-bar-height)')
+    expect(small).toContain('    --action-item-width: var(--action-bar-height)' + NL + '    width: var(--action-item-width)' + NL + '    height: var(--action-bar-height)')
     expect(small).toContain('    > *' + NL + '      transform: scale(0.8)')
   })
 

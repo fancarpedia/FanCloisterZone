@@ -3,7 +3,6 @@
     :token="token"
     :player="player"
     :height="$vuetify.breakpoint.height > 768 ? 74 : 50"
-    :inactive="!active"
   />
 </template>
 
