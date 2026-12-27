@@ -186,6 +186,7 @@ import PreDrawHand from '@/components/game/PreDrawHand.vue'
 import ScoringBoard from '@/components/game/ScoringBoard.vue'
 import { pileMarkers } from '@/utils/royal-privileges'
 import { PILE_PLACES, shownPiles } from '@/utils/royal-privileges-flight'
+import { deckCount, hillFlight } from '@/utils/hill-flight'
 
 const ROYAL_PRIVILEGE_SRC = require('~/assets/figures/royal_privilege.png')
 
@@ -249,7 +250,8 @@ export default {
       online: state => state.networking.connectionType === 'online',
       phase: state => state.game.phase,
       players: state => state.game.players,
-      tilePackSize: state => state.game.tilePack.size,
+      // the drawn tile counted till it is placed, the tiles of a hill flight till they land
+      tilePackSize: state => deckCount(state.game, hillFlight.held),
       removedTilesSize: state => state.game.discardedTiles.length,
       testScenarioResult: state => state.game.testScenarioResult,
       forcedDraw: state => {

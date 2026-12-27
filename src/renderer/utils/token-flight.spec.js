@@ -28,6 +28,23 @@ describe('flyToken, pause: false', () => {
   })
 })
 
+describe('flyToken, morph: as it sets off for where it lands (a bridge turning into the board\'s)', () => {
+  afterEach(() => { delete HTMLElement.prototype.animate })
+
+  it('called once, with its content, the place there and how long that flight takes', async () => {
+    HTMLElement.prototype.animate = function () { return { finished: Promise.resolve() } }
+    const content = document.createElement('div')
+    const placeEl = element(400, 300, 40, 40)
+    const morph = vi.fn()
+    await flyToken(() => element(0, 0, 20, 20), () => placeEl, content, { pause: false, morph })
+    await Promise.resolve()
+    expect(morph).toHaveBeenCalledTimes(1)
+    expect(morph.mock.calls[0][0]).toBe(content)
+    expect(morph.mock.calls[0][1]).toBe(placeEl)
+    expect(morph.mock.calls[0][2]).toBeGreaterThan(0)
+  })
+})
+
 describe('flyToken: its place gone before it lands (the feature scored, the follower back: confirm pressed quickly)', () => {
   afterEach(() => { delete HTMLElement.prototype.animate })
 

@@ -96,6 +96,7 @@ export const EVENTS = [
   { key: 'token-removed', sound: null, steps: { ...FLY, back: M }, variants: 'token', group: 'game.tokens' },
   { key: 'token-placed.TOWER_PIECE', sound: null, steps: { ...PLACED, back: M }, group: 'expansion.TOWER', label: 'game.event-type.tower-piece-placed' },
   { key: 'token-placed.BRIDGE', sound: null, steps: { ...PLACED, back: M }, group: 'expansion.BRIDGES_CASTLES_AND_BAZAARS', label: 'game.event-type.bridge-placed' },
+  { key: 'tile-placed.hill', sound: null, steps: FLY, group: 'expansion.HILLS_AND_SHEEP' },
   { key: 'token-placed.sheep', sound: 'bleat', steps: SHOWN, site: true, group: 'expansion.HILLS_AND_SHEEP' },
   { key: 'token-placed.wolf', sound: 'howl', steps: SHOWN, site: true, group: 'expansion.HILLS_AND_SHEEP' },
   { key: 'token-placed.big-top', sound: 'tadaa', steps: SHOWN, site: true, group: 'expansion.UNDER_THE_BIG_TOP' },

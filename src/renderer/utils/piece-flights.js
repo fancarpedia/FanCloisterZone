@@ -2,7 +2,8 @@
 // move in play, BEFORE its state is shown — the supplies and the City of Carcassonne are read while
 // they still hold them):
 // - a tower piece (The Tower) and a bridge (Bridges, Castles and Bazaars): from their player's
-//   supply, shown in the middle of the window, onto the tower / the bridge;
+//   supply, shown in the middle of the window, onto the tower / the bridge (a bridge turning into
+//   the bridge as the board draws it near the end, bridgeMorph);
 // - a follower placed from the City of Carcassonne (The Count): from its quarter, shown in the
 //   middle, onto its place.
 // As the other placements: the player who moved it on this computer has seen it, no stop in the
@@ -44,12 +45,45 @@ export function fromSupply (player, token) {
   return { from, content }
 }
 
+// the bridge's shape on the board (BridgeLayer's path, 900 wide, its middle at 450 450)
+const SVG_NS = 'http://www.w3.org/2000/svg'
+const BRIDGE_VIEW = '-10 350 920 200'
+
+/** A bridge flying onto the board turns, near the end of its flight (its last 40%), from the
+ *  supply's piece into the bridge as the board draws it (`pathEl`: the board's own, unseen till
+ *  it lands; the flight turns it as it lies there). */
+export function bridgeMorph (content, pathEl, ms) {
+  if (!content || !pathEl || typeof document === 'undefined') return
+  const piece = content.firstElementChild
+  const svg = document.createElementNS(SVG_NS, 'svg')
+  svg.setAttribute('viewBox', BRIDGE_VIEW)
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet')
+  svg.setAttribute('class', 'bridge-morph')
+  Object.assign(svg.style, { position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', overflow: 'visible', opacity: '0' })
+  const shape = pathEl.cloneNode(true)
+  shape.removeAttribute('transform')
+  shape.removeAttribute('data-place-anchor')
+  svg.appendChild(shape)
+  if (piece) Object.assign(piece.style, { position: 'absolute', left: '0', top: '0' })
+  content.appendChild(svg)
+  const delay = Math.round(ms * 0.6)
+  const duration = Math.max(1, Math.round(ms * 0.4))
+  if (svg.animate) {
+    svg.animate([{ opacity: 0 }, { opacity: 1 }], { delay, duration, fill: 'forwards' })
+    if (piece && piece.animate) piece.animate([{ opacity: 1 }, { opacity: 0 }], { delay, duration, fill: 'forwards' })
+  } else {
+    svg.style.opacity = '1'
+    if (piece) piece.style.opacity = '0'
+  }
+}
+
 /** Fly a piece onto the board's `key` place (`to()`: else its data-place-anchor), hiding the
- *  board's own till it lands (`undo`: taken back there by an undo, utils/undo-flights). */
-export function place (key, from, content, pause, event, to = () => document.querySelector(`[data-place-anchor="${key}"]`), undo = false) {
+ *  board's own till it lands (`undo`: taken back there by an undo, utils/undo-flights; `morph`:
+ *  flyToken's). */
+export function place (key, from, content, pause, event, to = () => document.querySelector(`[data-place-anchor="${key}"]`), undo = false, morph = null) {
   if (placingOnBoard.keys.includes(key)) return
   placingOnBoard.keys.push(key)
-  return flyToken(() => from, to, content, { pause, event, undo })
+  return flyToken(() => from, to, content, morph ? { pause, event, undo, morph } : { pause, event, undo })
     .finally(() => { placingOnBoard.keys = placingOnBoard.keys.filter(k => k !== key) })
 }
 
@@ -66,8 +100,10 @@ export function flyPlacedPieces (before, after, colorClass, byMe = false) {
       const player = ev.player != null ? ev.player : turnPlayer
       const { from, content } = fromSupply(player, ev.token)
       if (!content) continue
-      const key = ev.token === 'BRIDGE' ? bridgeKey(to.position, to.location) : towerKey(to.position)
-      place(key, from, content, !byMe, eventKey(ev))
+      const bridge = ev.token === 'BRIDGE'
+      const key = bridge ? bridgeKey(to.position, to.location) : towerKey(to.position)
+      // a bridge turns into the board's bridge as it comes down onto it
+      place(key, from, content, !byMe, eventKey(ev), undefined, false, bridge ? bridgeMorph : null)
     } else if (ev.type === 'meeple-deployed' && ev.from && isDistrict(ev.from.location)) {
       // the follower as it stood in its quarter (same id: it moves)
       const meeple = (before.deployedMeeples || []).find(m => m.player === ev.player && m.type === ev.meeple &&

@@ -79,10 +79,12 @@ export function spriteContent (asset, id, { boxClass = '', svgClass = '' } = {})
 // `event`: the game event it shows (utils/event-fx): its animation style — off (no flight), quick
 // (no stop in the middle) or full (as asked)
 // `undo`: a piece taken back by an undo, by the event's Return step
-export function flyToken (from, to, content, { pause = true, turn = {}, line = false, onStart = null, event = null, undo = false } = {}) {
+// `morph(content, placeEl, ms)`: called as it sets off for where it lands (placeEl: the element
+// there, ms: how long that flight takes) — e.g. to turn into the shape it has there (a bridge)
+export function flyToken (from, to, content, { pause = true, turn = {}, line = false, onStart = null, event = null, undo = false, morph = null } = {}) {
   // where it lands: its place looked up then, or where it was now (gone meanwhile: scored, …)
   const place = rememberedPlace(to)
-  const look = { turn, line, toEl: to }
+  const look = { turn, line, toEl: to, morph }
   return queueAnimation(() => {
     if (onStart) onStart()
     // its steps (utils/event-fx), read as it starts: another player's move stops in the middle
@@ -185,7 +187,7 @@ export async function flyBack (from, to, content, { event = null } = {}) {
 // One piece's flight (flyToken, flyTogether) by its steps (`plan`, utils/animation): from where it
 // was kept (`from()`), shown in the middle (`dx` right of it: side by side with others), onto its
 // place (`to()`, followed while it flies); turned as it lies at either end (`turn`, `line`).
-async function run (from, to, content, { turn = {}, line = false, toEl = null, dx = 0, plan }) {
+async function run (from, to, content, { turn = {}, line = false, toEl = null, dx = 0, plan, morph = null }) {
   if (!plan.length || typeof document === 'undefined') return
   const size = middleSize(SIZE)
   const cx = window.innerWidth / 2 + dx
@@ -201,9 +203,22 @@ async function run (from, to, content, { turn = {}, line = false, toEl = null, d
       middle: upright('scale(1)', turning),
       nothing: upright('scale(0.05)', turning),
       place: to,
-      end: e => (e ? lying(e, size, cx, cy, toDeg, line, turning) : null)
+      end: e => (e ? lying(e, size, cx, cy, toDeg, line, turning) : null),
+      hooks: morph ? { beforeTo: () => startMorph(box, content, elementOf(toEl), plan, morph) } : {}
     })
   } finally {
     box.remove()
   }
+}
+
+// a morph (flyToken) as the flight to where it lands starts: given how long that flight takes —
+// read from the animation just started (a tick later), else the plan's own `to` step
+function startMorph (box, content, placeEl, plan, morph) {
+  const planned = (plan.find(p => p.step === 'to') || {}).ms || 0
+  Promise.resolve().then(() => {
+    const animations = box.getAnimations ? box.getAnimations() : []
+    const last = animations[animations.length - 1]
+    const timing = last && last.effect && last.effect.getTiming ? last.effect.getTiming() : null
+    morph(content, placeEl, timing && typeof timing.duration === 'number' ? timing.duration : planned)
+  })
 }

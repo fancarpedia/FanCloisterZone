@@ -85,8 +85,31 @@
       </g>
     </g>
 
+    <!-- a tile placed on a hill (utils/hill-flight): where its flights land (data-place-anchor),
+         the face-down tile hidden under it once landed; the tile itself hidden till it lands -->
+    <g
+      v-for="pos in hillPlaces"
+      :key="'hill-' + positionAsKey(pos)"
+      :transform="transformPosition(pos)"
+    >
+      <rect
+        :data-place-anchor="tileKey(pos)"
+        :width="BASE_SIZE"
+        :height="BASE_SIZE"
+        fill="none"
+      />
+      <image
+        v-if="hillFlight.backs.includes(tileKey(pos))"
+        class="tile-back"
+        :href="TILE_BACK"
+        :width="BASE_SIZE"
+        :height="BASE_SIZE"
+      />
+    </g>
+
     <g
       v-for="bucket in layerBuckets"
+      v-show="!hidden(bucket.position)"
       :key="bucket.id"
       :transform="bucketTransform(bucket)"
       :opacity="bucket.opacity"
@@ -135,6 +158,10 @@ import { mapGetters, mapState } from 'vuex'
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import TileImage from '@/components/game/TileImage'
 import { BASE_SIZE } from '@/constants/ui'
+import { hillFlight, tileKey } from '@/utils/hill-flight'
+import { placingOnBoard } from '@/utils/token-flight'
+
+const TILE_BACK = require('~/assets/icons/back.svg')
 
 const PREVIEW_OPACITY = 0.8
 // Royal Privileges: a tile laid on a face-down token is not placed until the token is revealed;
@@ -153,6 +180,9 @@ export default {
       PREVIEW_OPACITY,
       AWAITING_REVEAL_TILT,
       BASE_SIZE,
+      TILE_BACK,
+      hillFlight,
+      placingOnBoard,
       TRIANGLE_SIZE: BASE_SIZE * 0.12,
       BORDER_SIZE: BASE_SIZE * 0.08,
       artworks: {},
@@ -190,6 +220,11 @@ export default {
     // the position of the held-back tile, whose token waits for its rotation, or null
     awaitingReveal () {
       return this.pendingTile ? this.pendingTile.position : null
+    },
+
+    // the placed tiles a hill flight is landing on (utils/hill-flight)
+    hillPlaces () {
+      return this.boardTiles.map(t => t.position).filter(pos => this.hidden(pos))
     },
 
     lastPlacements () {
@@ -234,6 +269,13 @@ export default {
   },
 
   methods: {
+    tileKey,
+
+    // a placed tile still flying in (utils/hill-flight)
+    hidden (position) {
+      return placingOnBoard.keys.includes(tileKey(position))
+    },
+
     bucketTransform (bucket) {
       const p = this.awaitingReveal
       if (!p || p[0] !== bucket.position[0] || p[1] !== bucket.position[1]) return bucket.transform
@@ -309,6 +351,9 @@ export default {
 .tiles-border
   +theme using ($theme)
     fill: map-get($theme, 'cards-bg')
+
+.tile-back
+  pointer-events: none
 
 .awaiting-reveal-frame
   fill: none

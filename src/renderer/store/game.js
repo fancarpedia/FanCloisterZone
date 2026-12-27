@@ -30,6 +30,7 @@ import { playBazaarSounds, playHistorySounds } from '@/utils/event-fx'
 import { rollNewDice } from '@/utils/dice-roll'
 import { flyScoresAndPrisoners } from '@/utils/score-flights'
 import { flyPlacedPieces } from '@/utils/piece-flights'
+import { flyHillPlacement, newHillPlacement } from '@/utils/hill-flight'
 import { justUndone, movedByMe } from '@/utils/local-move'
 import { flyUndone } from '@/utils/undo-flights'
 import { afterFlights, queueAnimation } from '@/utils/animation-queue'
@@ -1874,6 +1875,8 @@ export const actions = {
         rollNewDice(state.history, response.history)
         flyScoresAndPrisoners(state, response, getters.colorCssClass)
         flyPlacedPieces(state, response, getters.colorCssClass, movedByMe(this))
+        // a tile placed on a hill: the tile hidden under it face down, then the tile, from the deck
+        flyHillPlacement(this, state, newHillPlacement(state, response), movedByMe(this))
       }
       // an undo: what it took back flies back where it came from (read before the board changes)
       if (justUndone(this)) flyUndone(state, response, getters.colorCssClass, true)

@@ -2,11 +2,12 @@
   <g id="bridge-layer">
     <g
       v-for="bridge in bridges"
-      v-show="!placingOnBoard.keys.includes(bridgeKey(bridge.position, bridge.location))"
       :key="positionAsKey(bridge.position)"
       :transform="transformPosition(bridge.position)"
+      :visibility="placingOnBoard.keys.includes(bridgeKey(bridge.position, bridge.location)) ? 'hidden' : null"
     >
-      <!-- data-place-anchor: where a bridge just placed lands (utils/piece-flights); hidden till then -->
+      <!-- data-place-anchor: where a bridge just placed lands (utils/piece-flights); in place but
+           unseen till then (not display: none — the flight needs where it is to land on it) -->
       <path
         :data-place-anchor="bridgeKey(bridge.position, bridge.location)"
         d="M 0 540 L 0 360 L 900 360 L 900 540 L 765 540 C 765 392 135 392 135 540 Z"
