@@ -1875,8 +1875,9 @@ export const actions = {
         rollNewDice(state.history, response.history)
         flyScoresAndPrisoners(state, response, getters.colorCssClass)
         flyPlacedPieces(state, response, getters.colorCssClass, movedByMe(this))
-        // a tile placed on a hill: the tile hidden under it face down, then the tile, from the deck
-        flyHillPlacement(this, state, newHillPlacement(state, response), movedByMe(this))
+        // a tile placed on a hill: the tile hidden under it flies face down from the deck, the
+        // hill tile shown once it has landed
+        flyHillPlacement(state, newHillPlacement(state, response), movedByMe(this))
       }
       // an undo: what it took back flies back where it came from (read before the board changes)
       if (justUndone(this)) flyUndone(state, response, getters.colorCssClass, true)

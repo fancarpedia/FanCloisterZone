@@ -557,7 +557,7 @@
       "tile-auctioned": "Tile auctioned",
       "tile-discarded": "Tile discarded",
       "tile-placed": "Tile placed",
-      "tile-placed-hill": "Tile placed on a hill (a tile hidden under it)",
+      "tile-placed-hill": "Tile hidden under a hill",
       "token-placed": "Token placed",
       "token-placed-big-top": "Animal revealed under the Big Top",
       "token-placed-sheep": "Sheep drawn",
