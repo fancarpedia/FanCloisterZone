@@ -44,12 +44,21 @@ describe('add-on catalogue: only complete entries', () => {
     ['no address', { url: undefined }, 'the address is not https'],
     ['an unknown provider', { provider: 'ftp' }, 'unknown provider'],
     ['a version that is text', { version: '3' }, 'no version number'],
-    ['version zero', { version: 0 }, 'no version number']
+    ['no version', { version: undefined }, 'no version number'],
+    ['a negative version', { version: -1 }, 'no version number']
   ])('a version with %s is left out', (label, over, why) => {
     expect(versionRefusal(version(over))).toBe(why)
     const warn = vi.fn()
     expect(validCatalogueAddons({ addons: [entry({ versions: [version(over)] })] }, warn)).toEqual([])
     expect(warn).toHaveBeenCalled()
+  })
+
+  it('version zero is a version like any other', () => {
+    const warn = vi.fn()
+    const zero = entry({ key: 'butterfly-tiles', versions: [version({ version: 0 })] })
+    expect(versionRefusal(version({ version: 0 }))).toBe(null)
+    expect(validCatalogueAddons({ addons: [zero] }, warn)).toEqual([zero])
+    expect(warn).not.toHaveBeenCalled()
   })
 
   it('an add-on keeps its complete versions and loses the others', () => {

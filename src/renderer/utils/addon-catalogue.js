@@ -49,10 +49,10 @@ const isHttpsUrl = url => {
   }
 }
 
-/** Why a version of a catalogue entry cannot be installed - null when it can. */
+/** Why a version of a catalogue entry cannot be installed - null when it can. Version 0 is a real one. */
 export function versionRefusal (version) {
   if (!version || typeof version !== 'object') return 'not an object'
-  if (!Number.isFinite(version.version) || version.version <= 0) return 'no version number'
+  if (!Number.isFinite(version.version) || version.version < 0) return 'no version number'
   if (!PROVIDERS.has(version.provider)) return 'unknown provider'
   if (!isHttpsUrl(version.url)) return 'the address is not https'
   if (typeof version.sha256 !== 'string' || !SHA256_PATTERN.test(version.sha256.toLowerCase())) return 'no SHA-256 checksum'
