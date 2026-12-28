@@ -1,0 +1,11 @@
+{
+  "expansion.cleric-and-serf-description": "Kleryk trafia do gracza z największą liczbą zapunktowanych klasztorów, Poddany do najlepszej stodoły lub pola; ukańczaj cudze klasztory, aby zbierać żetony klasztoru.",
+  "game.common-supply": "Wspólny zasób",
+  "game.element.cloister-token": "Żeton klasztoru",
+  "game.element.cloister-tokens": "Żetony klasztoru",
+  "game.mini-follower.not-usable": "Zdobyty w tej turze — można go umieścić od następnej tury",
+  "game.placement.cleric-for-cloisters-plural": "Za 0 zapunktowanych klasztorów | Za 1 zapunktowany klasztor | Za {count} zapunktowane klasztory | Za {count} zapunktowanych klasztorów",
+  "game.placement.cloister-token-for-monasteries-plural": "Za 0 ukończonych klasztorów bez swojego podwładnego | Za 1 ukończony klasztor bez swojego podwładnego | Za {count} ukończone klasztory bez swojego podwładnego | Za {count} ukończonych klasztorów bez swojego podwładnego",
+  "menu.community": "Społeczność",
+  "menu.mute-sound": "Wycisz dźwięk"
+}

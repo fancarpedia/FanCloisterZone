@@ -1,0 +1,10 @@
+{
+  "game.placement-forbidden.bards-lute": "Es bliebe kein Gebiet für eine Barden-Note frei.",
+  "game.placement-forbidden.default": "Eine Erweiterungsregel verbietet, das Plättchen hier zu legen.",
+  "game.placement-forbidden.donkey": "Das Gebiet mit dem Esel würde fertiggestellt.",
+  "game.placement-forbidden.families": "Es würde Städte verschiedener Familien verbinden.",
+  "game.placement-forbidden.kingdom-palace": "Diese Stadt ist bereits eine Hauptstadt.",
+  "game.placement-forbidden.river": "Der Fluss kann nicht weiterfließen: Er würde zu sich selbst zurückkehren oder auf einen anderen Arm treffen.",
+  "game.placement-forbidden.river-flow": "Das Wasser würde in die falsche Richtung fließen.",
+  "game.placement-forbidden.shrine": "Ein Kloster und eine Kultstätte dürfen sich nur eins zu eins herausfordern."
+}

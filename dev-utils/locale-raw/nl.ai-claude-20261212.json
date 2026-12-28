@@ -1,0 +1,6 @@
+{
+  "game.action.flier-roll": "Vliegtuigworp",
+  "game.action.flier-roll-distance-plural": "Vliegt 0 tegels | Vliegt 1 tegel | Vliegt {count} tegels",
+  "game.placement.ransom-paid-to": "{prisoner} betaalde 3 punten aan {jailer}",
+  "game.placement.title.ransom-paid": "Losgeld betaald"
+}

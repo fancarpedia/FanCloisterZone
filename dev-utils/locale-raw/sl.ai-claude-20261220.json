@@ -1,0 +1,11 @@
+{
+  "expansion.cleric-and-serf-description": "Klerik gre k igralcu z največ točkovanimi samostani, Tlačan k najboljšemu skednju ali polju; dokončaj samostane drugih in zbiraj žetone samostana.",
+  "game.common-supply": "Skupna zaloga",
+  "game.element.cloister-token": "Žeton samostana",
+  "game.element.cloister-tokens": "Žetoni samostana",
+  "game.mini-follower.not-usable": "Pridobljen v tej potezi — postaviti ga je mogoče od naslednje poteze",
+  "game.placement.cleric-for-cloisters-plural": "Za 0 točkovanih samostanov | Za {count} točkovan samostan | Za {count} točkovana samostana | Za {count} točkovane samostane | Za {count} točkovanih samostanov",
+  "game.placement.cloister-token-for-monasteries-plural": "Za 0 dokončanih samostanov brez svojega človeščka | Za {count} dokončan samostan brez svojega človeščka | Za {count} dokončana samostana brez svojega človeščka | Za {count} dokončane samostane brez svojega človeščka | Za {count} dokončanih samostanov brez svojega človeščka",
+  "menu.community": "Skupnost",
+  "menu.mute-sound": "Utišaj zvok"
+}

@@ -1,0 +1,6 @@
+{
+  "game.action.flier-roll": "Бросок для летательного аппарата",
+  "game.action.flier-roll-distance-plural": "Пролетает 0 тайлов | Пролетает {count} тайл | Пролетает {count} тайла | Пролетает {count} тайлов",
+  "game.placement.ransom-paid-to": "{prisoner} заплатил 3 очка игроку {jailer}",
+  "game.placement.title.ransom-paid": "Выкуп уплачен"
+}

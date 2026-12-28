@@ -1,0 +1,11 @@
+{
+  "expansion.cleric-and-serf-description": "Dvasininkas atitenka žaidėjui, turinčiam daugiausia įvertintų vienuolynų, Baudžiauninkas — už geriausią tvartą ar lauką; užbaikite kitų žaidėjų vienuolynus ir rinkite vienuolyno žetonus.",
+  "game.common-supply": "Bendros atsargos",
+  "game.element.cloister-token": "Vienuolyno žetonas",
+  "game.element.cloister-tokens": "Vienuolyno žetonai",
+  "game.mini-follower.not-usable": "Gautas šį ėjimą — padėti galima nuo kito ėjimo",
+  "game.placement.cleric-for-cloisters-plural": "Už 0 įvertintų vienuolynų | Už {count} įvertintą vienuolyną | Už {count} įvertintus vienuolynus | Už {count} įvertintų vienuolynų",
+  "game.placement.cloister-token-for-monasteries-plural": "Už 0 užbaigtų vienuolynų be savo miplo | Už {count} užbaigtą vienuolyną be savo miplo | Už {count} užbaigtus vienuolynus be savo miplo | Už {count} užbaigtų vienuolynų be savo miplo",
+  "menu.community": "Bendruomenė",
+  "menu.mute-sound": "Nutildyti garsą"
+}

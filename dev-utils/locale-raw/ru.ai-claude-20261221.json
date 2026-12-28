@@ -1,0 +1,10 @@
+{
+  "game.placement-forbidden.bards-lute": "Не останется свободного объекта для ноты барда.",
+  "game.placement-forbidden.default": "Правило дополнения запрещает выкладывать тайл сюда.",
+  "game.placement-forbidden.donkey": "Это завершило бы объект с Ослом.",
+  "game.placement-forbidden.families": "Это соединило бы города разных семей.",
+  "game.placement-forbidden.kingdom-palace": "Этот город уже является столицей.",
+  "game.placement-forbidden.river": "Река не может продолжаться: она повернула бы на себя или упёрлась бы в другой рукав.",
+  "game.placement-forbidden.river-flow": "Вода потекла бы не в ту сторону.",
+  "game.placement-forbidden.shrine": "Монастырь и капище могут соревноваться только один на один."
+}

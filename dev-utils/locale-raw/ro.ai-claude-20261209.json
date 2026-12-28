@@ -1,0 +1,6 @@
+{
+  "dev.draw-order-end": "sfârșitul partidei",
+  "dev.pick-next-tile": "Alege următorul cartonaș",
+  "dev.pick-next-tile-hint": "Alege un cartonaș: partida se redeschide în starea actuală, cu acel cartonaș următorul",
+  "dev.remove-from-draw-order": "Elimină din ordinea tragerii"
+}

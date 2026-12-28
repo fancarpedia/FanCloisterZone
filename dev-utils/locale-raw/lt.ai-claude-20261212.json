@@ -1,0 +1,6 @@
+{
+  "game.action.flier-roll": "Skraidančios mašinos metimas",
+  "game.action.flier-roll-distance-plural": "Skrenda 0 plytelių | Skrenda {count} plytelę | Skrenda {count} plyteles | Skrenda {count} plytelių",
+  "game.placement.ransom-paid-to": "{prisoner} sumokėjo 3 taškus žaidėjui {jailer}",
+  "game.placement.title.ransom-paid": "Išpirka sumokėta"
+}

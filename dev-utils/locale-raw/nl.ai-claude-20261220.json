@@ -1,0 +1,11 @@
+{
+  "expansion.cleric-and-serf-description": "De Geestelijke gaat naar de speler met de meeste gewaardeerde kloosters, de Lijfeigene naar de beste herenboerderij of weide; voltooi kloosters van anderen om kloosterfiches te verzamelen.",
+  "game.common-supply": "Algemene voorraad",
+  "game.element.cloister-token": "Kloosterfiche",
+  "game.element.cloister-tokens": "Kloosterfiches",
+  "game.mini-follower.not-usable": "Deze beurt verdiend — kan vanaf de volgende beurt worden gezet",
+  "game.placement.cleric-for-cloisters-plural": "Voor 0 gewaardeerde kloosters | Voor 1 gewaardeerd klooster | Voor {count} gewaardeerde kloosters",
+  "game.placement.cloister-token-for-monasteries-plural": "Voor 0 voltooide kloosters zonder eigen meeple | Voor 1 voltooid klooster zonder eigen meeple | Voor {count} voltooide kloosters zonder eigen meeple",
+  "menu.community": "Community",
+  "menu.mute-sound": "Geluid dempen"
+}

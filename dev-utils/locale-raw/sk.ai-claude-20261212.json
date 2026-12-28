@@ -1,0 +1,6 @@
+{
+  "game.action.flier-roll": "Hod lietacieho stroja",
+  "game.action.flier-roll-distance-plural": "Letí o 0 kartičiek | Letí o 1 kartičku | Letí o {count} kartičky | Letí o {count} kartičiek",
+  "game.placement.ransom-paid-to": "{prisoner} zaplatil 3 body hráčovi {jailer}",
+  "game.placement.title.ransom-paid": "Zaplatené výkupné"
+}

@@ -15,5 +15,6 @@ src/main/config
 src/renderer/.DS_Store
 
 # locale pages saved from the wiki (input for update-locales-download), scratch only
+dev-utils/locale-raw/*
 dev-utils/locale-pages/*
 !dev-utils/locale-pages/README.md

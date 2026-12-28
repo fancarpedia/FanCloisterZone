@@ -1,0 +1,10 @@
+{
+  "game.placement-forbidden.bards-lute": "Neliktų laisvo objekto Bardų natai.",
+  "game.placement-forbidden.default": "Papildymo taisyklė draudžia dėti kortelę čia.",
+  "game.placement-forbidden.donkey": "Tai užbaigtų objektą su Asilu.",
+  "game.placement-forbidden.families": "Tai sujungtų skirtingų šeimų miestus.",
+  "game.placement-forbidden.kingdom-palace": "Šis miestas jau yra sostinė.",
+  "game.placement-forbidden.river": "Upė negali tęstis: ji apsisuktų atgal arba įsiremtų į kitą atšaką.",
+  "game.placement-forbidden.river-flow": "Vanduo tekėtų neteisinga kryptimi.",
+  "game.placement-forbidden.shrine": "Vienuolynas ir šventovė gali mesti iššūkį tik vienas prieš vieną."
+}

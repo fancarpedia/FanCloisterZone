@@ -28,3 +28,6 @@
 .editorconfig text
 .gitattributes text
 .gitignore text
+
+# shown by the Windows installer, whose text page needs CR LF
+/PRIVACY.md text eol=crlf

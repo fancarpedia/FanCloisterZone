@@ -1,0 +1,6 @@
+{
+  "game.action.flier-roll": "Met letečega stroja",
+  "game.action.flier-roll-distance-plural": "Preleti 0 ploščic | Preleti {count} ploščico | Preleti {count} ploščici | Preleti {count} ploščice | Preleti {count} ploščic",
+  "game.placement.ransom-paid-to": "{prisoner} je plačal 3 točke igralcu {jailer}",
+  "game.placement.title.ransom-paid": "Odkupnina plačana"
+}

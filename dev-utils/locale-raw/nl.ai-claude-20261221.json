@@ -1,0 +1,10 @@
+{
+  "game.placement-forbidden.bards-lute": "Er zou geen gebied vrij blijven voor een Bardennoot.",
+  "game.placement-forbidden.default": "Een uitbreidingsregel verbiedt het aanleggen van de tegel hier.",
+  "game.placement-forbidden.donkey": "Dit zou het project met de Ezel afbouwen.",
+  "game.placement-forbidden.families": "Dit zou steden van verschillende families verbinden.",
+  "game.placement-forbidden.kingdom-palace": "Deze stad is al een hoofdstad.",
+  "game.placement-forbidden.river": "De rivier kan niet verder: ze zou in zichzelf terugkeren of op een andere tak uitkomen.",
+  "game.placement-forbidden.river-flow": "Het water zou de verkeerde kant op stromen.",
+  "game.placement-forbidden.shrine": "Een klooster en een cultusplaats mogen elkaar alleen één op één uitdagen."
+}

@@ -1,0 +1,6 @@
+{
+  "game.action.flier-roll": "Tirada de la màquina voladora",
+  "game.action.flier-roll-distance-plural": "Vola 0 peces | Vola 1 peça | Vola {count} peces",
+  "game.placement.ransom-paid-to": "{prisoner} ha pagat 3 punts a {jailer}",
+  "game.placement.title.ransom-paid": "Rescat pagat"
+}
