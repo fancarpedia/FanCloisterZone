@@ -1,6 +1,0 @@
-{
-  "game.action.flier-roll": "Aruncare pentru aparatul de zbor",
-  "game.action.flier-roll-distance-plural": "Zboară 0 cartonașe | Zboară 1 cartonaș | Zboară {count} cartonașe | Zboară {count} de cartonașe",
-  "game.placement.ransom-paid-to": "{prisoner} a plătit 3 puncte lui {jailer}",
-  "game.placement.title.ransom-paid": "Răscumpărare plătită"
-}

@@ -1,6 +1,0 @@
-{
-  "game-setup.open-game.ready": "Pripravený",
-  "game-setup.open-game.ready-title": "Dajte hostiteľovi vedieť, že ste pripravení hrať",
-  "game-setup.open-game.not-ready-title": "Ste pripravení – kliknutím to vezmete späť",
-  "game-setup.open-game.waiting-for-ready": "Čaká sa na pripravenosť: {names}"
-}

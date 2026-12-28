@@ -1,6 +1,0 @@
-{
-  "game.action.flier-roll": "Rzut maszyny latającej",
-  "game.action.flier-roll-distance-plural": "Leci 0 płytek | Leci 1 płytkę | Leci {count} płytki | Leci {count} płytek",
-  "game.placement.ransom-paid-to": "{prisoner} zapłacił 3 punkty graczowi {jailer}",
-  "game.placement.title.ransom-paid": "Okup zapłacony"
-}

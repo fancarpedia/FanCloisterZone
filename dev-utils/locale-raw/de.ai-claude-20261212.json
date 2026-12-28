@@ -1,6 +1,0 @@
-{
-  "game.action.flier-roll": "Wurf der Flugmaschine",
-  "game.action.flier-roll-distance-plural": "Fliegt 0 Plättchen | Fliegt 1 Plättchen | Fliegt {count} Plättchen",
-  "game.placement.ransom-paid-to": "{prisoner} zahlte {jailer} 3 Punkte",
-  "game.placement.title.ransom-paid": "Lösegeld bezahlt"
-}

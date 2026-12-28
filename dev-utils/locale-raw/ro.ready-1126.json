@@ -1,6 +1,0 @@
-{
-  "game-setup.open-game.ready": "Gata",
-  "game-setup.open-game.ready-title": "Anunță gazda că ești gata de joc",
-  "game-setup.open-game.not-ready-title": "Ești gata – dă clic pentru a anula",
-  "game-setup.open-game.waiting-for-ready": "Încă nu sunt gata: {names}"
-}

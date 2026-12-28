@@ -1,6 +1,0 @@
-{
-  "game-setup.open-game.ready": "Listo",
-  "game-setup.open-game.ready-title": "Avise al anfitrión de que está listo para jugar",
-  "game-setup.open-game.not-ready-title": "Está listo: haga clic para deshacerlo",
-  "game-setup.open-game.waiting-for-ready": "Aún no están listos: {names}"
-}

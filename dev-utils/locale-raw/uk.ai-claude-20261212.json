@@ -1,6 +1,0 @@
-{
-  "game.action.flier-roll": "Кидок літальної машини",
-  "game.action.flier-roll-distance-plural": "Летить на 0 плиток | Летить на {count} плитку | Летить на {count} плитки | Летить на {count} плиток",
-  "game.placement.ransom-paid-to": "{prisoner} сплачує 3 очки гравцю {jailer}",
-  "game.placement.title.ransom-paid": "Викуп сплачено"
-}

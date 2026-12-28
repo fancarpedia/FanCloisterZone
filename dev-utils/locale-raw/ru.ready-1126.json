@@ -1,6 +1,0 @@
-{
-  "game-setup.open-game.ready": "Готов",
-  "game-setup.open-game.ready-title": "Сообщите хосту, что вы готовы играть",
-  "game-setup.open-game.not-ready-title": "Вы готовы — нажмите, чтобы отменить",
-  "game-setup.open-game.waiting-for-ready": "Ещё не готовы: {names}"
-}

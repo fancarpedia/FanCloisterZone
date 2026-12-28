@@ -1,6 +1,0 @@
-{
-  "game-setup.open-game.ready": "Pripravljen",
-  "game-setup.open-game.ready-title": "Sporoči gostitelju, da si pripravljen na igro",
-  "game-setup.open-game.not-ready-title": "Pripravljen si – klikni za preklic",
-  "game-setup.open-game.waiting-for-ready": "Še niso pripravljeni: {names}"
-}
