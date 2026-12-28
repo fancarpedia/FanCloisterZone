@@ -111,7 +111,8 @@ async function getLatestReleaseByChannel(channel, currentVersion) {
   return candidate
 }
 
-export default function (settings, appVersion) {
+/** `updatesEnabled()`: whether the player lets the app look for new releases (Settings > System). */
+export default function (settings, appVersion, { updatesEnabled = () => true } = {}) {
   // https://gist.github.com/the3moon/0e9325228f6334dabac6dadd7a3fc0b9
   electronLogger.hooks.push((msg, transport) => {
     if (transport !== electronLogger.transports.console) {
@@ -199,6 +200,7 @@ export default function (settings, appVersion) {
   // (a repeated check finding the same release stays quiet). Windows opened later get it from
   // winCreated.
   function checkForUpdate () {
+    if (!updatesEnabled()) return
     getLatestReleaseByChannel(channel, appVersion)
       .then(result => {
         if (!result) return
@@ -209,6 +211,7 @@ export default function (settings, appVersion) {
       .catch(err => console.error(err))
   }
 
+  let wasEnabled = updatesEnabled()
   checkForUpdate()
   // An app left running for days still learns about new releases: check again every 24 hours
   // after the launch. unref: the timer never keeps the app from quitting.
@@ -222,6 +225,13 @@ export default function (settings, appVersion) {
     },
     winClosed (_win) {
       if (win === _win) win = null
+    },
+
+    // the check just turned on: look now, not in up to 24 hours
+    settingsChanged () {
+      const enabled = updatesEnabled()
+      if (enabled && !wasEnabled) checkForUpdate()
+      wasEnabled = enabled
     }
   }
 }

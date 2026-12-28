@@ -7,7 +7,8 @@ import { autoUpdater } from 'electron-updater'
 import electronLogger from 'electron-log'
 import fs from 'fs'
 
-import settings, { getSettingsSync, applySettingsPatch } from './settings'
+import { isAllowed } from '../renderer/utils/privacy'
+import settings, { getSettingsSync, applySettingsPatch, onSettingsChange } from './settings'
 import menu from './modules/menu'
 import theme from './modules/theme'
 import dialog, { showUnfinishedGameDialog, showCloseAllGamesDialog } from './modules/dialog'
@@ -602,8 +603,19 @@ app.whenReady().then(() => {
     modules.push(winevents(settings))
     modules.push(localServer(settings))
     const appVersion = getAppVersion()
-    modules.push(updater(settings, appVersion))
+    const appUpdater = updater(settings, appVersion, { updatesEnabled: () => isAllowed(getSettingsSync(), 'checkForUpdates') })
+    modules.push(appUpdater)
     modules.push(installer())
+
+    initDiscordRpc()
+    onSettingsChange(() => {
+      appUpdater.settingsChanged()
+      if (discordStatusEnabled()) {
+        if (!discordRpc) initDiscordRpc()
+      } else {
+        destroyRpc()
+      }
+    })
 
     createWindow()
   })
@@ -637,18 +649,26 @@ app.on('before-quit', () => {
 let discordClientId = null
 let discordRpc = null
 
+// Settings > System: may the app show in Discord that the player is playing
+function discordStatusEnabled () {
+  return isAllowed(getSettingsSync(), 'discordStatus')
+}
+
 // Destroy Discord RPC
 function destroyRpc() {
   if (discordRpc) {
     try {
       discordRpc.removeAllListeners()
-      discordRpc.destroy();
-    } catch {} 
+      // rejects when Discord was not running (never connected)
+      Promise.resolve(discordRpc.destroy()).catch(() => {})
+    } catch {}
+    discordRpc = null
   }
 }
 
 // Init Discord RPC asynchronously
-async function initDiscordRpc() {
+async function initDiscordRpc () {
+  if (!discordStatusEnabled()) return
   if (!discordRpc) {
     if (process.env.NODE_ENV === 'production') {
       try {
@@ -658,6 +678,9 @@ async function initDiscordRpc() {
         console.warn('Failed to load Discord config:', e)
       }
     }
+
+    // meanwhile (the import above) turned off, or connected by another call
+    if (!discordStatusEnabled() || discordRpc) return
 
     if (!discordClientId) {
       console.warn('DISCORD_CLIENT_ID not set, Discord Rich Presence disabled')
@@ -690,9 +713,6 @@ async function initDiscordRpc() {
     })
   }
 }
-
-// Call the async function
-initDiscordRpc()
 
 /**
  * Helper function to set or update Discord Rich Presence

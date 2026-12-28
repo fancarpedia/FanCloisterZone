@@ -1,35 +1,15 @@
 <template>
-  <div>
-
-    <h4>{{ $t('settings.player.nickname') }}</h4>
-    <em>{{ $t('settings.player.nickname-description') }}</em>
-    <v-text-field
-      v-model="nickname"
-      outlined dense
-      hide-details
-    />
-
-    <h4>{{ $t('settings.player.preferred-color') }}</h4>
-    <em>{{ $t('settings.player.preferred-color-description') }}</em>
-    <div class="preferred-color">
-      <v-btn small :depressed="preferredColor !== null" @click="() => { preferredColor = null }">{{ $t('settings.player.none') }}</v-btn>
-      <v-btn
-        v-for="(n, i) in 9"
-        :key="i"
-        :class="`color color-${i} color-bg-important color-overlay`"
-        small
-        :depressed="preferredColor !== i "
-        @click="() => { preferredColor = i }"
-      >
-        <template v-if="preferredColor === i">x</template>
-      </v-btn>
-    </div>
-  </div>
+  <PlayerFields :nickname.sync="nickname" :preferred-color.sync="preferredColor" />
 </template>
 
 <script>
+import PlayerFields from '@/components/settings/PlayerFields'
 
 export default {
+  components: {
+    PlayerFields
+  },
+
   computed: {
     nickname: {
       get () { return this.$store.state.settings.nickname },
@@ -43,15 +23,3 @@ export default {
   }
 }
 </script>
-
-<style lang="sass" scoped>
-.preferred-color
-  display: flex
-
-  .v-btn
-    margin-right: 3px
-
-    &.color
-      padding: 0 !important
-      min-width: 30px !important
-</style>

@@ -300,6 +300,17 @@
     "saved-game-requires-missing-add-ons": "Uložená hra vyžaduje nasledujúce chýbajúce doplnky: {missing}",
     "test-scenarios": "Testovacie scenáre"
   },
+  "first-start": {
+    "title": "Vitajte vo FanCloisterZone",
+    "intro": "FanCloisterZone je určený hlavne na hranie online. Vyberte, čo môže aplikácia robiť sama. Na online hry nechajte všetko zapnuté.",
+    "auto-connect-online": "Aplikácia sa po spustení pripojí k serveru, aby ste videli otvorené hry a ostatných hráčov. Tí uvidia vašu prezývku. Ak túto možnosť vypnete, pripojíte sa tlačidlom.",
+    "check-for-updates": "Všetci hráči v online hre musia mať rovnakú verziu. Aplikácia zisťuje na GitHube, či existuje novšia verzia, a upozorní vás na ňu. Ak túto možnosť vypnete, možno sa nebudete môcť pripojiť k ostatným.",
+    "classic-artwork": "Hra bez nej nefunguje, preto sa táto možnosť nedá vypnúť. Aplikácia ju stiahne zo služby Mega po uložení a znova, keď sa aktualizuje.",
+    "auto-download-add-ons": "Niektoré rozšírenia a grafiky sú dostupné ako doplnky. Aplikácia sťahuje nové a aktualizované doplnky z GitHubu alebo z adresy uvedenej pri doplnku. Ak túto možnosť vypnete, môžete ich nainštalovať v Nastavenia > Doplnky.",
+    "discord-status": "Ak na tomto počítači beží Discord, vaši priatelia v ňom uvidia, že hráte. Hra funguje aj bez toho.",
+    "later": "Svoje voľby môžete neskôr zmeniť v Nastavenia > Hráč a Nastavenia > Systém > Súkromie.",
+    "confirm": "Uložiť a pokračovať"
+  },
   "game": {
     "action": {
       "bards-place-a-note": "Umiestnite notu",
@@ -1247,6 +1258,15 @@
         "separate": "Samostatné tlačidlá na paneli úloh (jedno pre každé okno)",
         "grouped": "Zoskupiť okná (aktívnu hru vyniesť do popredia, keď ste na ťahu)",
         "hint": "Mení spôsob, akým sa lobby a okná hier zobrazujú na paneli úloh systému Windows."
+      },
+      "privacy": {
+        "auto-connect-online": "Automaticky sa pripojiť k serveru Fan",
+        "auto-download-add-ons": "Automaticky sťahovať doplnky",
+        "classic-artwork": "Stiahnuť klasickú grafiku kartičiek (povinné)",
+        "check-for-updates": "Kontrolovať nové verzie aplikácie",
+        "discord-status": "Zobrazovať v Discorde, že hrám",
+        "policy": "Zásady ochrany súkromia",
+        "title": "Súkromie"
       },
       "test-runner-folder": "Priečinok s testami pre Test runner",
       "title": "Systém"

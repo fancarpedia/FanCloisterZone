@@ -450,6 +450,7 @@ import AppUpdateBox from '@/components/AppUpdateBox'
 import { STATUS_CONNECTED, STATUS_CONNECTING, STATUS_RECONNECTING } from '@/store/networking'
 import { resignDialogTexts } from '@/store/game'
 import { getAppVersion, getBuildBadge, isWeb } from '@/utils/version'
+import { isAllowed } from '@/utils/privacy'
 import { protocolMismatch, sortByCompatibility, OWN_PROTOCOL } from '@/utils/protocol-compat'
 
 const MISMATCH_ICONS = {
@@ -641,6 +642,11 @@ export default {
       this.maybeAutoConnect()
     },
 
+    // the first-start question was answered
+    '$store.state.settings.privacyAsked' () {
+      this.maybeAutoConnect()
+    },
+
     // The engine is probed asynchronously at startup; retry the auto-connect once it's ready
     // (its version is part of the connect handshake).
     engine () {
@@ -713,6 +719,7 @@ export default {
 
     maybeAutoConnect () {
       if (this.autoConnectTried) return
+      if (this.settingsLoaded && !isAllowed(this.$store.state.settings, 'autoConnectOnline')) return
       if (this.$store.state.networking.userDisconnected) return // the user pressed Disconnect — stay offline
       if (!this.settingsLoaded) return // wait for the nickname to load
       if (!this.engine) return // wait until the engine is probed (its version is sent on connect)

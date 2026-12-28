@@ -300,6 +300,17 @@
     "saved-game-requires-missing-add-ons": "Das gespeicherte Spiel benötigt fehlende Add-Ons: {missing}",
     "test-scenarios": "Testszenarien"
   },
+  "first-start": {
+    "title": "Welcome to FanCloisterZone",
+    "intro": "FanCloisterZone is made mainly for playing online. Choose what the app may do by itself. For online games, leave everything turned on.",
+    "auto-connect-online": "The app connects to the server when it starts, so you see open games and other players. They see your nickname. If you turn this off, you connect with a button.",
+    "check-for-updates": "Everyone in an online game needs the same version. The app asks GitHub for a newer version and tells you about it. If you turn this off, you may be unable to join others.",
+    "classic-artwork": "The game does not work without it, so this cannot be turned off. The app downloads it from Mega after you save, and again when it is updated.",
+    "auto-download-add-ons": "Some expansions and artworks come as add-ons. The app downloads new and updated ones from GitHub or from the address given for the add-on. If you turn this off, you can install them in Settings > Add-ons.",
+    "discord-status": "If Discord is running on this computer, your friends there can see that you are playing. The game works without this.",
+    "later": "You can change your choices later in Settings > Player and Settings > System > Privacy.",
+    "confirm": "Save and continue"
+  },
   "game": {
     "action": {
       "bards-place-a-note": "Lege eine Note",
@@ -1247,6 +1258,15 @@
         "separate": "Separate Taskleisten-Schaltflächen (eine pro Fenster)",
         "grouped": "Fenster gruppieren (aktives Spiel in den Vordergrund holen, wenn du am Zug bist)",
         "hint": "Ändert, wie Lobby- und Spielfenster in der Windows-Taskleiste erscheinen."
+      },
+      "privacy": {
+        "auto-connect-online": "Connect to the Fan server automatically",
+        "auto-download-add-ons": "Download add-ons automatically",
+        "classic-artwork": "Download the classic tile artwork (required)",
+        "check-for-updates": "Check for new versions of the app",
+        "discord-status": "Show in Discord that I am playing",
+        "policy": "Privacy policy",
+        "title": "Privacy"
       },
       "test-runner-folder": "Testläufer Ordner",
       "title": "System"

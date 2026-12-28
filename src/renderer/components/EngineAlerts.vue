@@ -15,7 +15,7 @@
          The web build defaults to the bundled `jcz/simplified` artwork and never requires classic,
          so this "default artwork not found" warning is wrong on ANY web build — suppress it there.
          (Desktop still defaults to classic and legitimately needs it on first run.) -->
-    <v-alert v-if="artworksLoaded && !hasClassicAddon && !isWeb" type="warning">
+    <v-alert v-if="artworksLoaded && !hasClassicAddon && !isWeb && privacyAsked" type="warning">
       {{ $t('settings.add-ons.artwork-not-found-internet-connection-is-needed') }}<br>
       {{ $t('settings.add-ons.please-check-connectivity-and-restart-app') }}<br>
       <small>{{ $t('settings.add-ons.add-on-url') }}: <a :href="$addons.getDefaultArtworkUrl()" @click.prevent="openLink($addons.getDefaultArtworkUrl())">{{ $addons.getDefaultArtworkUrl() }}</a></small>
@@ -34,7 +34,8 @@ export default {
     ...mapState({
       engine: state => state.engine,
       artworksLoaded: state => state.loaded.artworks,
-      hasClassicAddon: state => state.hasClassicAddon
+      hasClassicAddon: state => state.hasClassicAddon,
+      privacyAsked: state => state.settings.privacyAsked !== false
     }),
 
     // Any web build defaults to bundled simplified artwork and never requires the classic download.

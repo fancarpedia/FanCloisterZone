@@ -19,6 +19,16 @@
       <div class="taskbar-hint">{{ $t('settings.system.taskbar.hint') }}</div>
     </template>
 
+    <h4>{{ $t('settings.system.privacy.title') }}</h4>
+    <div class="checkboxes-wrapper privacy-switches">
+      <v-checkbox :input-value="true" disabled dense hide-details :label="$t('settings.system.privacy.classic-artwork')" />
+      <v-checkbox v-model="autoDownloadAddons" dense hide-details :label="$t('settings.system.privacy.auto-download-add-ons')" />
+      <v-checkbox v-model="autoConnectOnline" dense hide-details :label="$t('settings.system.privacy.auto-connect-online')" />
+      <v-checkbox v-model="checkForUpdates" dense hide-details :label="$t('settings.system.privacy.check-for-updates')" />
+      <v-checkbox v-model="discordStatus" dense hide-details :label="$t('settings.system.privacy.discord-status')" />
+    </div>
+    <a class="privacy-policy" :href="privacyPolicyUrl" @click.prevent="openPrivacyPolicy">{{ $t('settings.system.privacy.policy') }}</a>
+
     <h4>{{ $t('settings.system.test-runner-folder') }}</h4>
     <v-text-field
       v-model="testRunnerFolder"
@@ -36,11 +46,24 @@
 
 import fs from 'fs'
 import path from 'path'
-import { ipcRenderer } from 'electron'
+import { ipcRenderer, shell } from 'electron'
 import { mapState } from 'vuex'
+
+import { PRIVACY_POLICY_URL } from '@/constants/privacy'
+
+// a switch that is on unless turned off, the same in every window
+const sharedSwitch = key => ({
+  get () { return this.$store.state.settings[key] !== false },
+  set (val) { this.$store.dispatch('settings/updateShared', { [key]: !!val }) }
+})
 
 export default {
   computed: {
+    autoConnectOnline: sharedSwitch('autoConnectOnline'),
+    checkForUpdates: sharedSwitch('checkForUpdates'),
+    autoDownloadAddons: sharedSwitch('autoDownloadAddons'),
+    discordStatus: sharedSwitch('discordStatus'),
+
     isWindows () {
       return process.platform === 'win32'
     },
@@ -95,16 +118,31 @@ export default {
       set (val) { this.$store.dispatch('settings/update', { devChannel: val }) }
     }
   },
-  
-  data() {
+
+  data () {
     return {
-      folderError: null
+      folderError: null,
+      privacyPolicyUrl: PRIVACY_POLICY_URL
+    }
+  },
+
+  methods: {
+    openPrivacyPolicy () {
+      shell.openExternal(this.privacyPolicyUrl)
     }
   }
 }
 </script>
 
 <style lang="sass" scoped>
+.privacy-switches .v-input
+  margin-top: 4px
+
+.privacy-policy
+  display: inline-block
+  margin-top: 10px
+  font-size: 13px
+
 .taskbar-hint
   margin: -4px 0 16px
   font-size: 13px

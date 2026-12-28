@@ -14,6 +14,7 @@ import { File } from 'megajs'
 import { ipcRenderer } from 'electron'
 import fetch from 'node-fetch'
 import semver from 'semver'
+import { isAllowed, isAnswered } from '@/utils/privacy'
 import { getAppVersion, isWeb } from '@/utils/version'
 import { assetFileUrl } from '@/utils/asset-url'
 import { EventsBase } from '@/utils/events'
@@ -36,7 +37,7 @@ export async function moveAddonDirectory (srcPath, destPath, fsImpl = fs) {
   }
 }
 
-class Addons extends EventsBase {
+export class Addons extends EventsBase {
   constructor (ctx) {
     super()
 
@@ -55,6 +56,11 @@ class Addons extends EventsBase {
     this.addons = []
     this.downloadableInitialized = 0
     this.downloadable = []
+  }
+
+  // Settings > System: may the app download add-ons by itself
+  autoDownloadEnabled () {
+    return isAllowed(this.ctx.store.state.settings, 'autoDownloadAddons')
   }
 
   getDefaultArtworkUrl () {
@@ -459,6 +465,8 @@ class Addons extends EventsBase {
     // Game windows also skip the download: only the main (lobby) window fetches classic so multiple
     // windows never race on the archive or block game-window readiness on a ~32MB download.
     if (isWeb() || (this.ctx.$windows && this.ctx.$windows.isGameWindow())) return
+    // the game needs the classic artwork: no switch, but not before the first-start question
+    if (!isAnswered(this.ctx.store.state.settings)) return
     const classicArtwork = installedAddons.find(({ id }) => id === 'classic')
     if (classicArtwork) {
       if (!classicArtwork.outdated && !classicArtwork.error) {
@@ -579,6 +587,7 @@ class Addons extends EventsBase {
   }
 
   async updateOutdatedAddons () {
+    if (!this.autoDownloadEnabled()) return
     const installedAddons = this.addons
     const downloadable = await this.getDownloadable()
 

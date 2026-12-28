@@ -285,3 +285,14 @@ $nuxt.$t('index.local.saved-game')
 #### Append elements
 
 `OverviewElementTile.vue`
+
+## Code signing policy
+
+FanCloisterZone is applying to the SignPath Foundation for free code signing of its Windows version.
+Once approved: free code signing provided by [SignPath.io](https://signpath.io/), certificate by
+[SignPath Foundation](https://signpath.org/).
+
+- Committers and reviewers: [stanolacko](https://github.com/stanolacko)
+- Approvers: [stanolacko](https://github.com/stanolacko)
+- [Full code signing policy](CODE_SIGNING_POLICY.md)
+- [Privacy policy](PRIVACY.md)

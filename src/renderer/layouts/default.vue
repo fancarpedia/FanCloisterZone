@@ -51,6 +51,16 @@
       />
     </v-dialog>
 
+    <!-- the first start of the app: only an answer closes it -->
+    <v-dialog
+      :value="showFirstStart"
+      persistent
+      scrollable
+      max-width="700"
+    >
+      <FirstStartDialog v-if="showFirstStart" />
+    </v-dialog>
+
     <v-dialog
       v-model="savedScenarioDialog"
       max-width="600"
@@ -83,9 +93,11 @@ import debounce from 'lodash/debounce'
 
 import AboutDialog from '@/components/AboutDialog'
 import ErrorDialog from '@/components/ErrorDialog'
+import FirstStartDialog from '@/components/FirstStartDialog'
 import JoinGameDialog from '@/components/JoinGameDialog'
 import SettingsDialog from '@/components/SettingsDialog'
 import { getAppVersion, getBuildBadge, isWeb } from '@/utils/version'
+import { isAllowed, isAnswered } from '@/utils/privacy'
 import { joinErrorText } from '@/utils/networking'
 import { installReloadHook, takePendingRejoin } from '@/utils/reload-rejoin'
 import { markAutoDark } from '@/utils/auto-dark'
@@ -100,6 +112,7 @@ export default {
   components: {
     AboutDialog,
     ErrorDialog,
+    FirstStartDialog,
     JoinGameDialog,
     SettingsDialog
   },
@@ -157,6 +170,17 @@ export default {
     turnBasedProposable () {
       return this.onlineConnected && this.$store.getters['game/canProposeTurnBased'] &&
         !this.$store.getters['game/turnBasedBlockers'].length
+    },
+
+    // what may be downloaded by itself: 0 nothing yet, 1 the classic artwork, 2 add-ons too
+    allowedDownloads () {
+      const { settings } = this.$store.state
+      if (!isAnswered(settings)) return 0
+      return isAllowed(settings, 'autoDownloadAddons') ? 2 : 1
+    },
+
+    showFirstStart () {
+      return this.$store.state.loaded.settings && this.$store.state.settings.privacyAsked === false && !this.$windows.isGameWindow()
     },
 
     showJoinDialog: {
@@ -240,6 +264,15 @@ export default {
   },
 
   watch: {
+    // automatic downloads turned on, or the first-start question answered: do now what the start
+    // of the app left out
+    allowedDownloads (allowed, before) {
+      if (allowed > before && this.$store.state.loaded.settings) {
+        this.addonsUpdated = false
+        this.loadAddons()
+      }
+    },
+
     $route (to) {
       this.updateMenu()
       this.updateTitle()
@@ -584,7 +617,10 @@ export default {
         this.$store.dispatch('networking/reconnectOnline')
       }
     }, 1500)
-    await this.$store.dispatch('settings/registerChangeCallback', ['nickname', reconnectForNickname])
+    await this.$store.dispatch('settings/registerChangeCallback', ['nickname', () => {
+      // not on the first start, which connects with the name just chosen
+      if (this.$store.state.networking.connectionType === 'online') reconnectForNickname()
+    }])
 
     this.$addons.on('change', async () => {
       await this.loadAddons()
