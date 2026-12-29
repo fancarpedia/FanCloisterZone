@@ -2,7 +2,7 @@
   "@author": "Paloi Sciurala",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.46-ai",
+  "@version": "0.15.47-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fișier de configurație",
@@ -141,7 +141,7 @@
     "the-biggest-city": "Cel mai mare oraș",
     "the-longest-road": "Cel mai lung drum",
     "tiles": "Cartonașe",
-    "turn-points": "Punctele încasate în această tură, după confirmare",
+    "turn-points": "Puncte pe care această tură le aduce odată confirmate",
     "used-time": "Timp folosit"
   },
   "dev": {
@@ -179,6 +179,7 @@
     "shapes": "Forme",
     "size": "Mărime",
     "step-back-in-save": "Pas înapoi în salvare",
+    "step-back-to-tile-confirm": "Pas înapoi în salvare la cartonașul #{number} ({tile})? Jocul se redeschide cu el ca ultima mutare.",
     "step-back-to-tile-placement": "Pas înapoi la plasarea cartonașului",
     "step-back-to-tile-placement-hint": "Alege un cartonaș plasat: jocul se redeschide cu el ca ultima mutare",
     "step-back-to-tile-placement-in-save": "Pas înapoi la plasarea cartonașului în salvare",
@@ -335,6 +336,17 @@
     "saved-game-contains-tests": "Partida salvată conține teste",
     "saved-game-requires-missing-add-ons": "Partida salvată are nevoie de add-on-uri lipsă: {missing}",
     "test-scenarios": "Scenarii de test"
+  },
+  "first-start": {
+    "auto-connect-online": "Aplicația se conectează la server la pornire, așa că vezi partidele deschise și ceilalți jucători. Ei îți văd porecla. Dacă dezactivezi această opțiune, te conectezi cu un buton.",
+    "auto-download-add-ons": "Unele extensii și stiluri grafice vin ca add-on-uri. Aplicația le descarcă pe cele noi și pe cele actualizate de pe GitHub sau de la adresa indicată pentru add-on. Dacă dezactivezi această opțiune, le poți instala în Setări > Add-on-uri.",
+    "check-for-updates": "Toți jucătorii dintr-o partidă online au nevoie de aceeași versiune. Aplicația întreabă GitHub dacă există o versiune mai nouă și te anunță. Dacă dezactivezi această opțiune, s-ar putea să nu te poți alătura altora.",
+    "classic-artwork": "Jocul nu funcționează fără el, așa că această opțiune nu poate fi dezactivată. Aplicația îl descarcă de pe Mega după ce salvezi și din nou atunci când este actualizat.",
+    "confirm": "Salvează și continuă",
+    "discord-status": "Dacă Discord rulează pe acest calculator, prietenii tăi de acolo pot vedea că joci. Jocul funcționează și fără această opțiune.",
+    "intro": "FanCloisterZone este făcut în principal pentru jocul online. Alege ce are voie aplicația să facă de una singură. Pentru partidele online, lasă totul activat.",
+    "later": "Îți poți schimba alegerile mai târziu în Setări > Jucători și Setări > Sistem > Confidențialitate.",
+    "title": "Bun venit la FanCloisterZone"
   },
   "game": {
     "action": {
@@ -556,6 +568,7 @@
       "tile-auctioned": "Cartonaș licitat",
       "tile-discarded": "Cartonaș decartat",
       "tile-placed": "Cartonaș plasat",
+      "tile-placed-hill": "Cartonaș ascuns sub un deal",
       "token-placed": "Jeton plasat",
       "token-placed-big-top": "Animalul de sub cortul de circ, dezvăluit",
       "token-placed-sheep": "Oi trase",
@@ -732,6 +745,9 @@
       "river-flow": "Apa ar curge în sensul greșit.",
       "shrine": "O mănăstire și un lăcaș de cult se pot provoca reciproc numai unu la unu."
     },
+    "player-panel": {
+      "light-pieces": "Dă clic pentru a arăta piesele acestui jucător pe tablă, dă clic din nou pentru a le ascunde"
+    },
     "ransom": {
       "already-paid": "A fost deja răscumpărat un meeple în această tură — unul singur pe tură",
       "can": "Răscumpără pe 3 puncte",
@@ -901,9 +917,9 @@
       "set-game-title": "Setează titlul partidei",
       "share-the-key": "Împărtășește cheia cu alți jucători pentru a îi lăsa să se conecteze la partidă.",
       "start-failed": "Partida nu a început",
-      "start-no-answer": "Serverul nu a răspuns. Încearcă din nou.",
-      "start-offline": "Nu există conexiune la server. Încearcă din nou după ce revine.",
-      "starting": "Se pornește…",
+      "start-no-answer": "Serverul nu a răspuns. Te rugăm să încerci din nou.",
+      "start-offline": "Nu există conexiune la server. Te rugăm să încerci din nou după ce revine.",
+      "starting": "Începe…",
       "tournament-mode": "Modul turneu",
       "tournament-mode-hint": "Fără listă de cartonașe, fără indicii pentru teritorii și pentru câmpuri (majorități), fără evaluare finală potențială",
       "untitled-game": "partidă fără titlu",
@@ -1268,12 +1284,12 @@
       "new-version-available": "Este disponibilă o nouă versiune de FanCloisterZone.",
       "no-download-url": "Nu se cunoaște nicio adresă de descărcare pentru această versiune.",
       "no-downloaded-file": "Instalatorul descărcat nu a fost găsit.",
-      "quick-downloading": "Downloading the update",
-      "quick-error": "The quick update failed",
-      "quick-full-installer": "Download the full installer instead",
-      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
-      "quick-restart": "Restart now",
-      "quick-update": "Quick update ({size} MB)",
+      "quick-downloading": "Se descarcă actualizarea",
+      "quick-error": "Actualizarea rapidă a eșuat",
+      "quick-full-installer": "Descarcă în schimb instalatorul complet",
+      "quick-ready": "Actualizarea a fost descărcată. Repornește FanCloisterZone pentru a o finaliza.",
+      "quick-restart": "Repornește acum",
+      "quick-update": "Actualizare rapidă ({size} MB)",
       "release-notes": "Note despre lansare",
       "starting": "Începe",
       "update-to": "Actualizare la {version}"
@@ -1530,6 +1546,15 @@
       "dev": "Se testează funcții noi în timpul implementării",
       "folder-does-not-exists": "Directorul nu există",
       "path-is-not-directory": "Calea nu este un director",
+      "privacy": {
+        "auto-connect-online": "Conectează-te automat la serverul fanilor",
+        "auto-download-add-ons": "Descarcă automat add-on-urile",
+        "check-for-updates": "Verifică dacă există versiuni noi ale aplicației",
+        "classic-artwork": "Descarcă stilul grafic clasic al cartonașelor (obligatoriu)",
+        "discord-status": "Arată în Discord că joc",
+        "policy": "Politica de confidențialitate",
+        "title": "Confidențialitate"
+      },
       "stable": "Vreau doar să joc și să mă bucur de joc",
       "taskbar": {
         "grouped": "Grupează ferestrele (ridică în partea de sus partida activă atunci când este tura ta)",

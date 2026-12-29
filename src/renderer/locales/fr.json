@@ -2,7 +2,7 @@
   "@author": "Black Bear",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.46-ai",
+  "@version": "0.15.47-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Fichier de configuration",
@@ -179,6 +179,7 @@
     "shapes": "Formes",
     "size": "Taille",
     "step-back-in-save": "Un pas en arrière dans la partie sauvegardée",
+    "step-back-to-tile-confirm": "Revenir dans la partie sauvegardée à la tuile n°{number} ({tile}) ? La partie se rouvre avec elle comme dernier coup.",
     "step-back-to-tile-placement": "Revenir à la pose de tuile",
     "step-back-to-tile-placement-hint": "Choisissez une tuile posée : la partie se rouvre avec elle comme dernier coup",
     "step-back-to-tile-placement-in-save": "Revenir à la pose de tuile dans la partie sauvegardée",
@@ -335,6 +336,17 @@
     "saved-game-contains-tests": "La partie sauvegardée contient des tests",
     "saved-game-requires-missing-add-ons": "La partie sauvegardée nécessite des modules complémentaires manquants : {missing}",
     "test-scenarios": "Scénarios de test"
+  },
+  "first-start": {
+    "auto-connect-online": "L’application se connecte au serveur au démarrage, vous voyez ainsi les parties ouvertes et les autres joueurs. Ils voient votre surnom. Si vous désactivez cette option, vous vous connectez avec un bouton.",
+    "auto-download-add-ons": "Certaines extensions et illustrations sont fournies sous forme de modules complémentaires. L’application télécharge les nouveaux et ceux mis à jour depuis GitHub ou depuis l’adresse indiquée pour le module. Si vous désactivez cette option, vous pouvez les installer dans Paramètres > Modules complémentaires.",
+    "check-for-updates": "Tous les joueurs d’une partie en ligne doivent avoir la même version. L’application demande à GitHub s’il existe une version plus récente et vous en informe. Si vous désactivez cette option, vous risquez de ne pas pouvoir rejoindre les autres.",
+    "classic-artwork": "Le jeu ne fonctionne pas sans eux, cette option ne peut donc pas être désactivée. L’application les télécharge depuis Mega après l’enregistrement, puis à nouveau à chaque mise à jour.",
+    "confirm": "Enregistrer et continuer",
+    "discord-status": "Si Discord est lancé sur cet ordinateur, vos amis peuvent y voir que vous jouez. Le jeu fonctionne sans cette option.",
+    "intro": "FanCloisterZone est conçu avant tout pour jouer en ligne. Choisissez ce que l’application peut faire d’elle-même. Pour les parties en ligne, laissez tout activé.",
+    "later": "Vous pourrez modifier vos choix plus tard dans Paramètres > Joueur et Paramètres > Système > Confidentialité.",
+    "title": "Bienvenue dans FanCloisterZone"
   },
   "game": {
     "action": {
@@ -556,6 +568,7 @@
       "tile-auctioned": "Tuile mise aux enchères",
       "tile-discarded": "Tuile défaussée",
       "tile-placed": "Tuile posée",
+      "tile-placed-hill": "Tuile cachée sous une colline",
       "token-placed": "Jeton posé",
       "token-placed-big-top": "Animal révélé sous le Chapiteau",
       "token-placed-sheep": "Mouton pioché",
@@ -732,6 +745,9 @@
       "river-flow": "L’eau coulerait dans le mauvais sens.",
       "shrine": "Une abbaye et un lieu de culte ne peuvent se défier qu’à un contre un."
     },
+    "player-panel": {
+      "light-pieces": "Cliquez pour afficher les pions de ce joueur sur le plateau, cliquez à nouveau pour les masquer"
+    },
     "ransom": {
       "already-paid": "Un meeple a déjà été racheté ce tour — un seul par tour",
       "can": "Racheter pour 3 points",
@@ -900,9 +916,9 @@
       "ready-title": "Indiquez à l’hôte que vous êtes prêt à jouer",
       "set-game-title": "Définir le titre de la partie",
       "share-the-key": "Partagez la clé avec d’autres joueurs pour leur permettre de se connecter à la partie.",
-      "start-failed": "La partie n’a pas commencé",
+      "start-failed": "La partie n’a pas démarré",
       "start-no-answer": "Le serveur n’a pas répondu. Veuillez réessayer.",
-      "start-offline": "Aucune connexion au serveur. Veuillez réessayer une fois la connexion rétablie.",
+      "start-offline": "Aucune connexion au serveur. Veuillez réessayer dès qu’elle sera rétablie.",
       "starting": "Démarrage…",
       "tournament-mode": "Mode tournoi",
       "tournament-mode-hint": "Pas de liste des tuiles, pas d'aide pour les zones et les prés (majorités), pas de score final potentiel",
@@ -1268,12 +1284,12 @@
       "new-version-available": "Une nouvelle version de FanCloisterZone est disponible.",
       "no-download-url": "Aucune adresse de téléchargement n’est connue pour cette version.",
       "no-downloaded-file": "Le programme d’installation téléchargé est introuvable.",
-      "quick-downloading": "Downloading the update",
-      "quick-error": "The quick update failed",
-      "quick-full-installer": "Download the full installer instead",
-      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
-      "quick-restart": "Restart now",
-      "quick-update": "Quick update ({size} MB)",
+      "quick-downloading": "Téléchargement de la mise à jour",
+      "quick-error": "La mise à jour rapide a échoué",
+      "quick-full-installer": "Télécharger plutôt l’installateur complet",
+      "quick-ready": "La mise à jour est téléchargée. Redémarrez FanCloisterZone pour la terminer.",
+      "quick-restart": "Redémarrer maintenant",
+      "quick-update": "Mise à jour rapide ({size} Mo)",
       "release-notes": "Notes de version",
       "starting": "Début",
       "update-to": "Mise à jour vers {version}"
@@ -1530,6 +1546,15 @@
       "dev": "Test de nouvelles fonctionnalités pendant les implémentations",
       "folder-does-not-exists": "Le dossier n’existe pas",
       "path-is-not-directory": "Le chemin n’est pas un répertoire",
+      "privacy": {
+        "auto-connect-online": "Se connecter automatiquement au serveur Fan",
+        "auto-download-add-ons": "Télécharger automatiquement les modules complémentaires",
+        "check-for-updates": "Rechercher les nouvelles versions de l’application",
+        "classic-artwork": "Télécharger les graphismes classiques des tuiles (obligatoire)",
+        "discord-status": "Afficher dans Discord que je joue",
+        "policy": "Politique de confidentialité",
+        "title": "Confidentialité"
+      },
       "stable": "Je veux juste jouer et profiter du jeu",
       "taskbar": {
         "grouped": "Regrouper les fenêtres (afficher la partie active au premier plan lorsque c’est votre tour)",

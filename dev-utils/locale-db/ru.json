@@ -309,6 +309,11 @@
     "value": "Шаг назад в сохранённой игре",
     "source": "manual"
   },
+  "dev.step-back-to-tile-confirm": {
+    "en": "Step back in the save to tile #{number} ({tile})? The game reopens with it as the last move.",
+    "value": "Вернуться в сохранении к тайлу №{number} ({tile})? Игра откроется заново, и он будет последним ходом.",
+    "source": "ai-claude"
+  },
   "dev.step-back-to-tile-placement": {
     "en": "Step back to tile placement",
     "value": "Назад к выкладыванию тайла",
@@ -529,6 +534,51 @@
     "value": "Кусты завершают дороги и делят поля, цветы вашего цвета дают +3 очка, осёл не даёт завершить объекты на своём тайле, а окружённые мельницы приносят очки.",
     "source": "manual"
   },
+  "first-start.auto-connect-online": {
+    "en": "The app connects to the server when it starts, so you see open games and other players. They see your nickname. If you turn this off, you connect with a button.",
+    "value": "Приложение подключается к серверу при запуске, чтобы вы видели открытые игры и других игроков. Они видят ваш никнейм. Если отключить это, подключаться нужно будет кнопкой.",
+    "source": "ai-claude"
+  },
+  "first-start.auto-download-add-ons": {
+    "en": "Some expansions and artworks come as add-ons. The app downloads new and updated ones from GitHub or from the address given for the add-on. If you turn this off, you can install them in Settings > Add-ons.",
+    "value": "Некоторые дополнения игры и иллюстрации поставляются как дополнения приложения. Приложение загружает новые и обновлённые с GitHub или с адреса, указанного для дополнения. Если отключить это, их можно установить в разделе Настройки > Дополнения.",
+    "source": "ai-claude"
+  },
+  "first-start.check-for-updates": {
+    "en": "Everyone in an online game needs the same version. The app asks GitHub for a newer version and tells you about it. If you turn this off, you may be unable to join others.",
+    "value": "Всем участникам онлайн-игры нужна одна и та же версия. Приложение запрашивает у GitHub более новую версию и сообщает вам о ней. Если отключить это, вы, возможно, не сможете присоединиться к другим.",
+    "source": "ai-claude"
+  },
+  "first-start.classic-artwork": {
+    "en": "The game does not work without it, so this cannot be turned off. The app downloads it from Mega after you save, and again when it is updated.",
+    "value": "Без неё игра не работает, поэтому это нельзя отключить. Приложение загружает её с Mega после сохранения и повторно при её обновлении.",
+    "source": "ai-claude"
+  },
+  "first-start.confirm": {
+    "en": "Save and continue",
+    "value": "Сохранить и продолжить",
+    "source": "ai-claude"
+  },
+  "first-start.discord-status": {
+    "en": "If Discord is running on this computer, your friends there can see that you are playing. The game works without this.",
+    "value": "Если на этом компьютере запущен Discord, ваши друзья там видят, что вы играете. Игра работает и без этого.",
+    "source": "ai-claude"
+  },
+  "first-start.intro": {
+    "en": "FanCloisterZone is made mainly for playing online. Choose what the app may do by itself. For online games, leave everything turned on.",
+    "value": "FanCloisterZone создан в первую очередь для игры онлайн. Выберите, что приложение может делать само. Для онлайн-игр оставьте всё включённым.",
+    "source": "ai-claude"
+  },
+  "first-start.later": {
+    "en": "You can change your choices later in Settings > Player and Settings > System > Privacy.",
+    "value": "Изменить выбор можно позже в разделах Настройки > Игрок и Настройки > Система > Конфиденциальность.",
+    "source": "ai-claude"
+  },
+  "first-start.title": {
+    "en": "Welcome to FanCloisterZone",
+    "value": "Добро пожаловать в FanCloisterZone",
+    "source": "ai-claude"
+  },
   "game-setup.ai.change-level": {
     "en": "Change the AI level",
     "value": "Изменить уровень ИИ",
@@ -698,6 +748,26 @@
     "en": "Let the host know you are ready to play",
     "value": "Сообщите хосту, что вы готовы играть",
     "source": "manual"
+  },
+  "game-setup.open-game.start-failed": {
+    "en": "The game did not start",
+    "value": "Игра не началась",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-no-answer": {
+    "en": "The server did not answer. Please try again.",
+    "value": "Сервер не ответил. Пожалуйста, попробуйте ещё раз.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-offline": {
+    "en": "There is no connection to the server. Please try again once it is back.",
+    "value": "Нет подключения к серверу. Пожалуйста, попробуйте ещё раз, когда оно восстановится.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.starting": {
+    "en": "Starting…",
+    "value": "Запуск…",
+    "source": "ai-claude"
   },
   "game-setup.open-game.tournament-mode": {
     "en": "Tournament mode",
@@ -1604,6 +1674,11 @@
     "value": "Тайл выложен",
     "source": "ai-claude"
   },
+  "game.event-type.tile-placed-hill": {
+    "en": "Tile hidden under a hill",
+    "value": "Тайл спрятан под холмом",
+    "source": "ai-claude"
+  },
   "game.event-type.token-placed": {
     "en": "Token placed",
     "value": "Жетон размещён",
@@ -2104,6 +2179,11 @@
     "value": "Размещён тайл базара",
     "source": "ai-claude"
   },
+  "game.player-panel.light-pieces": {
+    "en": "Click to show this player's pieces on the board, click again to hide",
+    "value": "Кликните, чтобы показать фигуры этого игрока на поле, кликните ещё раз, чтобы скрыть",
+    "source": "ai-claude"
+  },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",
     "value": "В этом ходу мипл уже выкуплен — только один за ход",
@@ -2587,6 +2667,36 @@
   "index.update.no-downloaded-file": {
     "en": "The downloaded installer was not found.",
     "value": "Загруженный установщик не найден.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-downloading": {
+    "en": "Downloading the update",
+    "value": "Загрузка обновления",
+    "source": "ai-claude"
+  },
+  "index.update.quick-error": {
+    "en": "The quick update failed",
+    "value": "Ошибка быстрого обновления",
+    "source": "ai-claude"
+  },
+  "index.update.quick-full-installer": {
+    "en": "Download the full installer instead",
+    "value": "Загрузить полный установщик",
+    "source": "ai-claude"
+  },
+  "index.update.quick-ready": {
+    "en": "The update is downloaded. Restart FanCloisterZone to finish it.",
+    "value": "Обновление загружено. Перезапустите FanCloisterZone, чтобы завершить его.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-restart": {
+    "en": "Restart now",
+    "value": "Перезапустить сейчас",
+    "source": "ai-claude"
+  },
+  "index.update.quick-update": {
+    "en": "Quick update ({size} MB)",
+    "value": "Быстрое обновление ({size} МБ)",
     "source": "ai-claude"
   },
   "menu.community": {
@@ -3157,6 +3267,41 @@
   "settings.sounds.volume-description": {
     "en": "Every sound of the app plays at this volume. Mute silences them all (also Game > Mute Sound).",
     "value": "Все звуки приложения воспроизводятся с этой громкостью. «Без звука» отключает их все (также Игра > Выключить звук).",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-connect-online": {
+    "en": "Connect to the Fan server automatically",
+    "value": "Автоматически подключаться к фан-серверу",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-download-add-ons": {
+    "en": "Download add-ons automatically",
+    "value": "Автоматически загружать дополнения",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.check-for-updates": {
+    "en": "Check for new versions of the app",
+    "value": "Проверять наличие новых версий приложения",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.classic-artwork": {
+    "en": "Download the classic tile artwork (required)",
+    "value": "Загружать классическую графику тайлов (обязательно)",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.discord-status": {
+    "en": "Show in Discord that I am playing",
+    "value": "Показывать в Discord, что я играю",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.policy": {
+    "en": "Privacy policy",
+    "value": "Политика конфиденциальности",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.title": {
+    "en": "Privacy",
+    "value": "Конфиденциальность",
     "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {

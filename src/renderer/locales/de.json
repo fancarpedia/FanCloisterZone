@@ -2,7 +2,7 @@
   "@author": "Challa007 & Bombur",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.46-ai",
+  "@version": "0.15.47-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurationsdatei",
@@ -179,6 +179,7 @@
     "shapes": "Formen",
     "size": "Größe",
     "step-back-in-save": "Einen Schritt zurück im Spielstand",
+    "step-back-to-tile-confirm": "Im Spielstand zurück zu Plättchen #{number} ({tile})? Das Spiel wird mit ihm als letztem Zug neu geöffnet.",
     "step-back-to-tile-placement": "Zurück zum Legen eines Plättchens",
     "step-back-to-tile-placement-hint": "Wähle ein gelegtes Plättchen: Das Spiel wird mit ihm als letztem Zug neu geöffnet",
     "step-back-to-tile-placement-in-save": "Zurück zum Legen eines Plättchens im Spielstand",
@@ -335,6 +336,17 @@
     "saved-game-contains-tests": "Das gespeicherte Spiel enthält Tests",
     "saved-game-requires-missing-add-ons": "Das gespeicherte Spiel benötigt fehlende Add-Ons: {missing}",
     "test-scenarios": "Testszenarien"
+  },
+  "first-start": {
+    "auto-connect-online": "Die App verbindet sich beim Start mit dem Server, damit du offene Spiele und andere Spieler siehst. Sie sehen deinen Spitznamen. Wenn du das ausschaltest, verbindest du dich per Schaltfläche.",
+    "auto-download-add-ons": "Einige Erweiterungen und Grafiken gibt es als Add-Ons. Die App lädt neue und aktualisierte von GitHub oder von der für das Add-On angegebenen Adresse herunter. Wenn du das ausschaltest, kannst du sie unter Einstellungen > Add-Ons installieren.",
+    "check-for-updates": "Alle Spieler eines Online-Spiels brauchen dieselbe Version. Die App fragt GitHub nach einer neueren Version und informiert dich darüber. Wenn du das ausschaltest, kannst du anderen Spielen vielleicht nicht beitreten.",
+    "classic-artwork": "Ohne sie funktioniert das Spiel nicht, daher lässt sich das nicht ausschalten. Die App lädt sie nach dem Speichern von Mega herunter und erneut, wenn sie aktualisiert wird.",
+    "confirm": "Speichern und fortfahren",
+    "discord-status": "Wenn Discord auf diesem Computer läuft, können deine Freunde dort sehen, dass du spielst. Das Spiel funktioniert auch ohne.",
+    "intro": "FanCloisterZone ist vor allem für das Online-Spielen gemacht. Wähle, was die App von sich aus tun darf. Für Online-Spiele lass alles eingeschaltet.",
+    "later": "Du kannst deine Auswahl später unter Einstellungen > Spieler und Einstellungen > System > Datenschutz ändern.",
+    "title": "Willkommen bei FanCloisterZone"
   },
   "game": {
     "action": {
@@ -556,6 +568,7 @@
       "tile-auctioned": "Plättchen versteigert",
       "tile-discarded": "Plättchen abgelegt",
       "tile-placed": "Plättchen gelegt",
+      "tile-placed-hill": "Plättchen unter einem Hügel versteckt",
       "token-placed": "Marker gelegt",
       "token-placed-big-top": "Tier unter dem Zirkuszelt aufgedeckt",
       "token-placed-sheep": "Schaf gezogen",
@@ -732,6 +745,9 @@
       "river-flow": "Das Wasser würde in die falsche Richtung fließen.",
       "shrine": "Ein Kloster und eine Kultstätte dürfen sich nur eins zu eins herausfordern."
     },
+    "player-panel": {
+      "light-pieces": "Klicke, um die Figuren dieses Spielers auf dem Spielplan anzuzeigen, klicke erneut zum Ausblenden"
+    },
     "ransom": {
       "already-paid": "In diesem Zug wurde schon ein Meeple freigekauft — nur einer pro Zug",
       "can": "Für 3 Punkte freikaufen",
@@ -901,8 +917,8 @@
       "set-game-title": "Spielnamen festlegen",
       "share-the-key": "Teilen Sie den Spielschlüssel mit anderen Spielern, damit sie sich mit dem Spiel verbinden können.",
       "start-failed": "Das Spiel wurde nicht gestartet",
-      "start-no-answer": "Der Server hat nicht geantwortet. Bitte versuchen Sie es erneut.",
-      "start-offline": "Es besteht keine Verbindung zum Server. Bitte versuchen Sie es erneut, sobald sie wieder besteht.",
+      "start-no-answer": "Der Server hat nicht geantwortet. Bitte versuche es erneut.",
+      "start-offline": "Es besteht keine Verbindung zum Server. Bitte versuche es erneut, sobald sie wieder da ist.",
       "starting": "Wird gestartet…",
       "tournament-mode": "Turniermodus",
       "tournament-mode-hint": "Keine Plättchenliste, keine Gebiets- und Wiesenhinweise (Mehrheiten), keine mögliche Endwertung",
@@ -1268,12 +1284,12 @@
       "new-version-available": "Es ist eine neue Version von FanCloisterZone verfügbar.",
       "no-download-url": "Für diese Version ist keine Download-Adresse bekannt.",
       "no-downloaded-file": "Das heruntergeladene Installationsprogramm wurde nicht gefunden.",
-      "quick-downloading": "Downloading the update",
-      "quick-error": "The quick update failed",
-      "quick-full-installer": "Download the full installer instead",
-      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
-      "quick-restart": "Restart now",
-      "quick-update": "Quick update ({size} MB)",
+      "quick-downloading": "Update wird heruntergeladen",
+      "quick-error": "Das Schnell-Update ist fehlgeschlagen",
+      "quick-full-installer": "Stattdessen das vollständige Installationsprogramm herunterladen",
+      "quick-ready": "Das Update wurde heruntergeladen. Starte FanCloisterZone neu, um es abzuschließen.",
+      "quick-restart": "Jetzt neu starten",
+      "quick-update": "Schnell-Update ({size} MB)",
       "release-notes": "Versionshinweise",
       "starting": "Start",
       "update-to": "Aktualisiere auf {version}"
@@ -1530,6 +1546,15 @@
       "dev": "Test neuer Funktionen während der Implementierung",
       "folder-does-not-exists": "Der Ordner existiert nicht",
       "path-is-not-directory": "Du hast einen Dateinamen eingegeben, nicht einen Verzeichnispfad",
+      "privacy": {
+        "auto-connect-online": "Automatisch mit dem Fan-Server verbinden",
+        "auto-download-add-ons": "Add-Ons automatisch herunterladen",
+        "check-for-updates": "Nach neuen Versionen der App suchen",
+        "classic-artwork": "Klassische Plättchengrafik herunterladen (erforderlich)",
+        "discord-status": "In Discord anzeigen, dass ich spiele",
+        "policy": "Datenschutzerklärung",
+        "title": "Datenschutz"
+      },
       "stable": "Ich möchte nur spielen und das Spiel genießen",
       "taskbar": {
         "grouped": "Fenster gruppieren (aktives Spiel in den Vordergrund holen, wenn du am Zug bist)",

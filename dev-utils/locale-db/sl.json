@@ -309,6 +309,11 @@
     "value": "Korak nazaj v shranjeni igri",
     "source": "manual"
   },
+  "dev.step-back-to-tile-confirm": {
+    "en": "Step back in the save to tile #{number} ({tile})? The game reopens with it as the last move.",
+    "value": "Korak nazaj v shranjeni igri na ploščico #{number} ({tile})? Igra se znova odpre z njo kot zadnjo potezo.",
+    "source": "ai-claude"
+  },
   "dev.step-back-to-tile-placement": {
     "en": "Step back to tile placement",
     "value": "Korak nazaj na polaganje ploščice",
@@ -529,6 +534,51 @@
     "value": "Grmovje konča ceste in deli polja, rože tvoje barve dajo +3 točke, osel prepreči dokončanje območij na svoji ploščici, obkrožen mlin na veter pa prinese točke.",
     "source": "manual"
   },
+  "first-start.auto-connect-online": {
+    "en": "The app connects to the server when it starts, so you see open games and other players. They see your nickname. If you turn this off, you connect with a button.",
+    "value": "Aplikacija se ob zagonu poveže s strežnikom, da vidiš odprte igre in druge igralce. Oni vidijo tvoj vzdevek. Če to izklopiš, se povežeš z gumbom.",
+    "source": "ai-claude"
+  },
+  "first-start.auto-download-add-ons": {
+    "en": "Some expansions and artworks come as add-ons. The app downloads new and updated ones from GitHub or from the address given for the add-on. If you turn this off, you can install them in Settings > Add-ons.",
+    "value": "Nekatere razširitve in grafike so na voljo kot dodatki. Aplikacija prenese nove in posodobljene z GitHuba ali z naslova, navedenega za dodatek. Če to izklopiš, jih lahko namestiš v Nastavitve > Dodatki.",
+    "source": "ai-claude"
+  },
+  "first-start.check-for-updates": {
+    "en": "Everyone in an online game needs the same version. The app asks GitHub for a newer version and tells you about it. If you turn this off, you may be unable to join others.",
+    "value": "Vsi v spletni igri potrebujejo enako različico. Aplikacija vpraša GitHub po novejši različici in te o njej obvesti. Če to izklopiš, se morda ne boš mogel pridružiti drugim.",
+    "source": "ai-claude"
+  },
+  "first-start.classic-artwork": {
+    "en": "The game does not work without it, so this cannot be turned off. The app downloads it from Mega after you save, and again when it is updated.",
+    "value": "Igra brez nje ne deluje, zato tega ni mogoče izklopiti. Aplikacija jo prenese z Mega, ko shraniš, in znova, ko je posodobljena.",
+    "source": "ai-claude"
+  },
+  "first-start.confirm": {
+    "en": "Save and continue",
+    "value": "Shrani in nadaljuj",
+    "source": "ai-claude"
+  },
+  "first-start.discord-status": {
+    "en": "If Discord is running on this computer, your friends there can see that you are playing. The game works without this.",
+    "value": "Če je na tem računalniku zagnan Discord, lahko tvoji prijatelji tam vidijo, da igraš. Igra deluje tudi brez tega.",
+    "source": "ai-claude"
+  },
+  "first-start.intro": {
+    "en": "FanCloisterZone is made mainly for playing online. Choose what the app may do by itself. For online games, leave everything turned on.",
+    "value": "FanCloisterZone je namenjen predvsem igranju na spletu. Izberi, kaj sme aplikacija početi sama. Za spletne igre pusti vse vklopljeno.",
+    "source": "ai-claude"
+  },
+  "first-start.later": {
+    "en": "You can change your choices later in Settings > Player and Settings > System > Privacy.",
+    "value": "Izbire lahko pozneje spremeniš v Nastavitve > Igralec in Nastavitve > Sistem > Zasebnost.",
+    "source": "ai-claude"
+  },
+  "first-start.title": {
+    "en": "Welcome to FanCloisterZone",
+    "value": "Dobrodošli v FanCloisterZone",
+    "source": "ai-claude"
+  },
   "game-setup.ai.change-level": {
     "en": "Change the AI level",
     "value": "Spremeni raven AI",
@@ -698,6 +748,26 @@
     "en": "Let the host know you are ready to play",
     "value": "Sporoči gostitelju, da si pripravljen na igro",
     "source": "manual"
+  },
+  "game-setup.open-game.start-failed": {
+    "en": "The game did not start",
+    "value": "Igra se ni začela",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-no-answer": {
+    "en": "The server did not answer. Please try again.",
+    "value": "Strežnik ni odgovoril. Prosimo, poskusi znova.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-offline": {
+    "en": "There is no connection to the server. Please try again once it is back.",
+    "value": "Ni povezave s strežnikom. Prosimo, poskusi znova, ko bo spet vzpostavljena.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.starting": {
+    "en": "Starting…",
+    "value": "Začenjanje…",
+    "source": "ai-claude"
   },
   "game-setup.open-game.tournament-mode": {
     "en": "Tournament mode",
@@ -1604,6 +1674,11 @@
     "value": "Ploščica položena",
     "source": "ai-claude"
   },
+  "game.event-type.tile-placed-hill": {
+    "en": "Tile hidden under a hill",
+    "value": "Ploščica skrita pod hribom",
+    "source": "ai-claude"
+  },
   "game.event-type.token-placed": {
     "en": "Token placed",
     "value": "Žeton postavljen",
@@ -2104,6 +2179,11 @@
     "value": "Ploščica z bazarja položena",
     "source": "ai-claude"
   },
+  "game.player-panel.light-pieces": {
+    "en": "Click to show this player's pieces on the board, click again to hide",
+    "value": "Klikni za prikaz figur tega igralca na plošči, klikni znova za skritje",
+    "source": "ai-claude"
+  },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",
     "value": "V tej potezi je bil človeček že odkupljen — le eden na potezo",
@@ -2587,6 +2667,36 @@
   "index.update.no-downloaded-file": {
     "en": "The downloaded installer was not found.",
     "value": "Prenesenega namestitvenega programa ni mogoče najti.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-downloading": {
+    "en": "Downloading the update",
+    "value": "Prenašanje posodobitve",
+    "source": "ai-claude"
+  },
+  "index.update.quick-error": {
+    "en": "The quick update failed",
+    "value": "Hitra posodobitev ni uspela",
+    "source": "ai-claude"
+  },
+  "index.update.quick-full-installer": {
+    "en": "Download the full installer instead",
+    "value": "Namesto tega prenesi celoten namestitveni program",
+    "source": "ai-claude"
+  },
+  "index.update.quick-ready": {
+    "en": "The update is downloaded. Restart FanCloisterZone to finish it.",
+    "value": "Posodobitev je prenesena. Ponovno zaženi FanCloisterZone, da jo dokončaš.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-restart": {
+    "en": "Restart now",
+    "value": "Ponovno zaženi zdaj",
+    "source": "ai-claude"
+  },
+  "index.update.quick-update": {
+    "en": "Quick update ({size} MB)",
+    "value": "Hitra posodobitev ({size} MB)",
     "source": "ai-claude"
   },
   "menu.community": {
@@ -3157,6 +3267,41 @@
   "settings.sounds.volume-description": {
     "en": "Every sound of the app plays at this volume. Mute silences them all (also Game > Mute Sound).",
     "value": "Vsi zvoki aplikacije se predvajajo s to glasnostjo. Utišaj izklopi vse (tudi Igra > Utišaj zvok).",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-connect-online": {
+    "en": "Connect to the Fan server automatically",
+    "value": "Samodejno se poveži s Fan strežnikom",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-download-add-ons": {
+    "en": "Download add-ons automatically",
+    "value": "Samodejno prenašaj dodatke",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.check-for-updates": {
+    "en": "Check for new versions of the app",
+    "value": "Preverjaj nove različice aplikacije",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.classic-artwork": {
+    "en": "Download the classic tile artwork (required)",
+    "value": "Prenesi klasično grafiko ploščic (obvezno)",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.discord-status": {
+    "en": "Show in Discord that I am playing",
+    "value": "Pokaži v Discordu, da igram",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.policy": {
+    "en": "Privacy policy",
+    "value": "Pravilnik o zasebnosti",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.title": {
+    "en": "Privacy",
+    "value": "Zasebnost",
     "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {

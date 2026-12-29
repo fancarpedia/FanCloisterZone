@@ -2,7 +2,7 @@
   "@author": "J0anJosep",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.46-ai",
+  "@version": "0.15.47-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Fitxer de configuració",
@@ -179,6 +179,7 @@
     "shapes": "Formes",
     "size": "Mida",
     "step-back-in-save": "Un pas enrere a la partida desada",
+    "step-back-to-tile-confirm": "Voleu tornar enrere a la partida desada fins a la peça #{number} ({tile})? La partida es reobre amb ella com a última jugada.",
     "step-back-to-tile-placement": "Tornar a la col·locació de peça",
     "step-back-to-tile-placement-hint": "Tria una peça col·locada: la partida es reobre amb ella com a última jugada",
     "step-back-to-tile-placement-in-save": "Tornar a la col·locació de peça a la partida desada",
@@ -335,6 +336,17 @@
     "saved-game-contains-tests": "La partida desada conté proves.",
     "saved-game-requires-missing-add-ons": "La partida desada necessita els complements que fan falta: {missing}",
     "test-scenarios": "Escenaris de prova"
+  },
+  "first-start": {
+    "auto-connect-online": "L'aplicació es connecta al servidor en iniciar-se, de manera que veieu les partides obertes i els altres jugadors. Ells veuen el vostre sobrenom. Si ho desactiveu, us connectareu amb un botó.",
+    "auto-download-add-ons": "Algunes expansions i estils artístics es distribueixen com a complements. L'aplicació descarrega els nous i els actualitzats des de GitHub o des de l'adreça indicada per al complement. Si ho desactiveu, els podeu instal·lar a Opcions > Complements.",
+    "check-for-updates": "Tots els jugadors d'una partida en línia necessiten la mateixa versió. L'aplicació demana a GitHub si hi ha una versió més nova i us n'informa. Si ho desactiveu, potser no us podreu unir als altres.",
+    "classic-artwork": "El joc no funciona sense ells, per això no es pot desactivar. L'aplicació els descarrega des de Mega després de desar, i de nou quan s'actualitzen.",
+    "confirm": "Desa i continua",
+    "discord-status": "Si el Discord s'està executant en aquest ordinador, els vostres amics hi poden veure que esteu jugant. El joc funciona sense això.",
+    "intro": "FanCloisterZone està fet principalment per a jugar en línia. Trieu què pot fer l'aplicació per si mateixa. Per a les partides en línia, deixeu-ho tot activat.",
+    "later": "Podeu canviar les vostres tries més tard a Opcions > Jugador i Opcions > Sistema > Privadesa.",
+    "title": "Us donem la benvinguda a FanCloisterZone"
   },
   "game": {
     "action": {
@@ -556,6 +568,7 @@
       "tile-auctioned": "Peça subhastada",
       "tile-discarded": "Peça descartada",
       "tile-placed": "Peça col·locada",
+      "tile-placed-hill": "Peça amagada sota un turó",
       "token-placed": "Fitxa col·locada",
       "token-placed-big-top": "Animal revelat sota la Carpa",
       "token-placed-sheep": "Ovella treta",
@@ -732,6 +745,9 @@
       "river-flow": "L'aigua fluiria en sentit contrari.",
       "shrine": "Un monestir i un santuari només es poden desafiar d'un a un."
     },
+    "player-panel": {
+      "light-pieces": "Feu clic per a mostrar les figures d'aquest jugador al tauler, feu clic de nou per a amagar-les"
+    },
     "ransom": {
       "already-paid": "Ja s'ha rescatat un seguidor aquest torn — només un per torn",
       "can": "Rescata'l per 3 punts",
@@ -903,7 +919,7 @@
       "start-failed": "La partida no ha començat",
       "start-no-answer": "El servidor no ha respost. Torneu-ho a provar.",
       "start-offline": "No hi ha connexió amb el servidor. Torneu-ho a provar quan es restableixi.",
-      "starting": "S'està iniciant…",
+      "starting": "S'està començant…",
       "tournament-mode": "Mode torneig",
       "tournament-mode-hint": "Sense llista de peces, sense ajudes de zones i camps (majories), sense puntuació final potencial",
       "untitled-game": "partida sense nom",
@@ -1268,12 +1284,12 @@
       "new-version-available": "Hi ha una nova versió del FanCloisterZone disponible.",
       "no-download-url": "No es coneix cap adreça de descàrrega per a aquesta versió.",
       "no-downloaded-file": "No s'ha trobat l'instal·lador descarregat.",
-      "quick-downloading": "Downloading the update",
-      "quick-error": "The quick update failed",
-      "quick-full-installer": "Download the full installer instead",
-      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
-      "quick-restart": "Restart now",
-      "quick-update": "Quick update ({size} MB)",
+      "quick-downloading": "S'està descarregant l'actualització",
+      "quick-error": "L'actualització ràpida ha fallat",
+      "quick-full-installer": "Descarrega l'instal·lador complet",
+      "quick-ready": "S'ha descarregat l'actualització. Reinicieu FanCloisterZone per a completar-la.",
+      "quick-restart": "Reinicia ara",
+      "quick-update": "Actualització ràpida ({size} MB)",
       "release-notes": "Notes de la versió",
       "starting": "S'inicia",
       "update-to": "Actualitza a la versió {version}"
@@ -1530,6 +1546,15 @@
       "dev": "Proves de noves funcions durant la implementació",
       "folder-does-not-exists": "La carpeta no existeix",
       "path-is-not-directory": "El camí no és un directori",
+      "privacy": {
+        "auto-connect-online": "Connecta automàticament al servidor fan",
+        "auto-download-add-ons": "Descarrega els complements automàticament",
+        "check-for-updates": "Comprova si hi ha versions noves de l'aplicació",
+        "classic-artwork": "Descarrega els gràfics clàssics de les peces (obligatori)",
+        "discord-status": "Mostra al Discord que estic jugant",
+        "policy": "Política de privadesa",
+        "title": "Privadesa"
+      },
       "stable": "Només vull jugar i gaudir amb el joc",
       "taskbar": {
         "grouped": "Agrupa les finestres (porta al davant la partida activa quan sigui el vostre torn)",

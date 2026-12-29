@@ -2,7 +2,7 @@
   "@author": "Carlium & Meepledrone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.46-ai",
+  "@version": "0.15.47-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Archivo de configuración",
@@ -179,6 +179,7 @@
     "shapes": "Formas",
     "size": "Tamaño",
     "step-back-in-save": "Un paso atrás en la partida guardada",
+    "step-back-to-tile-confirm": "¿Volver en la partida guardada a la loseta #{number} ({tile})? La partida se reabre con ella como última jugada.",
     "step-back-to-tile-placement": "Volver a la colocación de loseta",
     "step-back-to-tile-placement-hint": "Elige una loseta colocada: la partida se reabre con ella como última jugada",
     "step-back-to-tile-placement-in-save": "Volver a la colocación de loseta en la partida guardada",
@@ -335,6 +336,17 @@
     "saved-game-contains-tests": "La partida guardada contiene pruebas",
     "saved-game-requires-missing-add-ons": "La partida guardada requiere add-ons que faltan: {missing}",
     "test-scenarios": "Escenarios de Prueba"
+  },
+  "first-start": {
+    "auto-connect-online": "La aplicación se conecta al servidor al iniciarse, así ves las partidas abiertas y a otros jugadores. Ellos ven tu seudónimo. Si lo desactivas, te conectas con un botón.",
+    "auto-download-add-ons": "Algunas expansiones y estilos gráficos vienen como add-ons. La aplicación descarga los nuevos y los actualizados desde GitHub o desde la dirección indicada para el add-on. Si lo desactivas, puedes instalarlos en Ajustes > Add-ons.",
+    "check-for-updates": "Todos los jugadores de una partida en línea necesitan la misma versión. La aplicación pregunta a GitHub si hay una versión más reciente y te avisa. Si lo desactivas, quizá no puedas unirte a otros.",
+    "classic-artwork": "El juego no funciona sin ellos, así que no se puede desactivar. La aplicación los descarga desde Mega después de guardar, y de nuevo cuando se actualizan.",
+    "confirm": "Guardar y continuar",
+    "discord-status": "Si Discord está abierto en este ordenador, tus amigos de allí pueden ver que estás jugando. El juego funciona sin esto.",
+    "intro": "FanCloisterZone está hecho sobre todo para jugar en línea. Elige lo que la aplicación puede hacer por sí sola. Para partidas en línea, deja todo activado.",
+    "later": "Puedes cambiar tus opciones más tarde en Ajustes > Jugador y Ajustes > Sistema > Privacidad.",
+    "title": "Bienvenido a FanCloisterZone"
   },
   "game": {
     "action": {
@@ -556,6 +568,7 @@
       "tile-auctioned": "Loseta subastada",
       "tile-discarded": "Loseta descartada",
       "tile-placed": "Loseta colocada",
+      "tile-placed-hill": "Loseta oculta bajo una colina",
       "token-placed": "Ficha colocada",
       "token-placed-big-top": "Animal revelado bajo la Carpa",
       "token-placed-sheep": "Oveja robada",
@@ -732,6 +745,9 @@
       "river-flow": "El agua fluiría en sentido contrario.",
       "shrine": "Un monasterio y un santuario solo pueden retarse uno contra uno."
     },
+    "player-panel": {
+      "light-pieces": "Haz clic para mostrar las piezas de este jugador en el tablero, haz clic otra vez para ocultarlas"
+    },
     "ransom": {
       "already-paid": "Ya se rescató un seguidor este turno — solo uno por turno",
       "can": "Rescatar por 3 puntos",
@@ -900,9 +916,9 @@
       "ready-title": "Avise al anfitrión de que está listo para jugar",
       "set-game-title": "Establecer título de la partida",
       "share-the-key": "Comparta la clave con otros jugadores para que puedan conectarse a la partida.",
-      "start-failed": "La partida no se ha iniciado",
-      "start-no-answer": "El servidor no ha respondido. Inténtelo de nuevo.",
-      "start-offline": "No hay conexión con el servidor. Inténtelo de nuevo cuando se restablezca.",
+      "start-failed": "La partida no se inició",
+      "start-no-answer": "El servidor no respondió. Inténtalo de nuevo.",
+      "start-offline": "No hay conexión con el servidor. Inténtalo de nuevo cuando se restablezca.",
       "starting": "Iniciando…",
       "tournament-mode": "Modo torneo",
       "tournament-mode-hint": "Sin lista de losetas, sin ayudas de zonas y campos (mayorías), sin puntuación final potencial",
@@ -1268,12 +1284,12 @@
       "new-version-available": "Una nueva versión de FanCloisterZone está disponible.",
       "no-download-url": "No se conoce ninguna dirección de descarga para esta versión.",
       "no-downloaded-file": "No se encontró el instalador descargado.",
-      "quick-downloading": "Downloading the update",
-      "quick-error": "The quick update failed",
-      "quick-full-installer": "Download the full installer instead",
-      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
-      "quick-restart": "Restart now",
-      "quick-update": "Quick update ({size} MB)",
+      "quick-downloading": "Descargando la actualización",
+      "quick-error": "La actualización rápida ha fallado",
+      "quick-full-installer": "Descargar el instalador completo en su lugar",
+      "quick-ready": "La actualización está descargada. Reinicia FanCloisterZone para completarla.",
+      "quick-restart": "Reiniciar ahora",
+      "quick-update": "Actualización rápida ({size} MB)",
       "release-notes": "Notas de la versión",
       "starting": "Iniciando",
       "update-to": "Actualizar a la versión {version}"
@@ -1530,6 +1546,15 @@
       "dev": "Probando nueva función durante implementaciones",
       "folder-does-not-exists": "La carpeta no existe",
       "path-is-not-directory": "La ruta no es un directorio",
+      "privacy": {
+        "auto-connect-online": "Conectarse automáticamente al servidor de fan",
+        "auto-download-add-ons": "Descargar add-ons automáticamente",
+        "check-for-updates": "Buscar nuevas versiones de la aplicación",
+        "classic-artwork": "Descargar los gráficos clásicos de las losetas (obligatorio)",
+        "discord-status": "Mostrar en Discord que estoy jugando",
+        "policy": "Política de privacidad",
+        "title": "Privacidad"
+      },
       "stable": "Solo quiero jugar y disfrutar del juego",
       "taskbar": {
         "grouped": "Agrupar ventanas (traer al frente la partida activa cuando sea tu turno)",

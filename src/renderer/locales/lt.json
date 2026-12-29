@@ -2,7 +2,7 @@
   "@author": "Stepukiss",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.46-ai",
+  "@version": "0.15.47-ai",
   "about": {
     "author": "Autorius",
     "configuration-file": "Nustatymų aplankas",
@@ -179,6 +179,7 @@
     "shapes": "Formos",
     "size": "Dydis",
     "step-back-in-save": "Žingsnis atgal išsaugotame žaidime",
+    "step-back-to-tile-confirm": "Grįžti išsaugotame žaidime į kortelę #{number} ({tile})? Žaidimas bus atvertas su ja kaip paskutiniu ėjimu.",
     "step-back-to-tile-placement": "Grįžti į kortelės padėjimą",
     "step-back-to-tile-placement-hint": "Pasirinkite padėtą kortelę: žaidimas bus atvertas su ja kaip paskutiniu ėjimu",
     "step-back-to-tile-placement-in-save": "Grįžti į kortelės padėjimą išsaugotame žaidime",
@@ -335,6 +336,17 @@
     "saved-game-contains-tests": "Išsaugotame žaidime yra testų",
     "saved-game-requires-missing-add-ons": "Išsaugotam žaidimui reikia trūkstamų priedų: {missing}",
     "test-scenarios": "Testų scenarijai"
+  },
+  "first-start": {
+    "auto-connect-online": "Paleista programa prisijungia prie serverio, kad matytumėte atvirus žaidimus ir kitus žaidėjus. Jie mato jūsų slapyvardį. Jei tai išjungsite, prisijungsite mygtuku.",
+    "auto-download-add-ons": "Kai kurie plėtiniai ir stiliai pateikiami kaip priedai. Programa atsisiunčia naujus ir atnaujintus iš GitHub arba iš priedui nurodyto adreso. Jei tai išjungsite, galėsite juos įdiegti per Nustatymai > Priedai(Add-ons).",
+    "check-for-updates": "Visiems žaidimo internete žaidėjams reikia tos pačios versijos. Programa teiraujasi GitHub, ar yra naujesnė versija, ir jums apie ją praneša. Jei tai išjungsite, galite nebegalėti prisijungti prie kitų.",
+    "classic-artwork": "Be jos žaidimas neveikia, todėl šio punkto išjungti negalima. Programa atsisiunčia ją iš Mega, kai išsaugote, ir dar kartą, kai ji atnaujinama.",
+    "confirm": "Išsaugoti ir tęsti",
+    "discord-status": "Jei šiame kompiuteryje veikia Discord, jūsų draugai ten gali matyti, kad žaidžiate. Žaidimas veikia ir be to.",
+    "intro": "FanCloisterZone pirmiausia skirta žaisti internete. Pasirinkite, ką programa gali daryti pati. Žaidimams internete palikite viską įjungta.",
+    "later": "Pasirinkimus vėliau galite pakeisti per Nustatymai > Žaidėjas ir Nustatymai > Sistema > Privatumas.",
+    "title": "Sveiki atvykę į FanCloisterZone"
   },
   "game": {
     "action": {
@@ -556,6 +568,7 @@
       "tile-auctioned": "Kortelė parduota aukcione",
       "tile-discarded": "Kortelė išmesta",
       "tile-placed": "Padėta kortelė",
+      "tile-placed-hill": "Kortelė paslėpta po kalva",
       "token-placed": "Padėtas žetonas",
       "token-placed-big-top": "Po Šapito atverstas gyvūnas",
       "token-placed-sheep": "Ištraukta avis",
@@ -732,6 +745,9 @@
       "river-flow": "Vanduo tekėtų neteisinga kryptimi.",
       "shrine": "Vienuolynas ir šventovė gali mesti iššūkį tik vienas prieš vieną."
     },
+    "player-panel": {
+      "light-pieces": "Spustelėkite, kad lentoje būtų parodytos šio žaidėjo figūrėlės, spustelėkite dar kartą, kad paslėptumėte"
+    },
     "ransom": {
       "already-paid": "Šį ėjimą Miplas jau išpirktas — tik vienas per ėjimą",
       "can": "Išpirkti už 3 taškus",
@@ -902,8 +918,8 @@
       "share-the-key": "Pasidalykite raktu su kitais žaidėjais, kad jie galėtų prisijungti prie žaidimo.",
       "start-failed": "Žaidimas neprasidėjo",
       "start-no-answer": "Serveris neatsakė. Bandykite dar kartą.",
-      "start-offline": "Nėra ryšio su serveriu. Bandykite dar kartą, kai ryšys bus atkurtas.",
-      "starting": "Paleidžiama…",
+      "start-offline": "Nėra ryšio su serveriu. Bandykite dar kartą, kai jis bus atkurtas.",
+      "starting": "Pradedama…",
       "tournament-mode": "Turnyro režimas",
       "tournament-mode-hint": "Be kortelių sąrašo, be objektų ir laukų užuominų (daugumos), be galimo galutinio rezultato",
       "untitled-game": "Nepavadintas žaidimas",
@@ -1268,12 +1284,12 @@
       "new-version-available": "Nauja FanCloisterZone versija yra prieinama",
       "no-download-url": "Šiai versijai nežinomas atsisiuntimo adresas.",
       "no-downloaded-file": "Atsisiųsta diegimo programa nerasta.",
-      "quick-downloading": "Downloading the update",
-      "quick-error": "The quick update failed",
-      "quick-full-installer": "Download the full installer instead",
-      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
-      "quick-restart": "Restart now",
-      "quick-update": "Quick update ({size} MB)",
+      "quick-downloading": "Atsisiunčiamas atnaujinimas",
+      "quick-error": "Greitasis atnaujinimas nepavyko",
+      "quick-full-installer": "Verčiau atsisiųsti visą diegimo programą",
+      "quick-ready": "Atnaujinimas atsisiųstas. Paleiskite FanCloisterZone iš naujo, kad jį užbaigtumėte.",
+      "quick-restart": "Paleisti iš naujo dabar",
+      "quick-update": "Greitasis atnaujinimas ({size} MB)",
       "release-notes": "Pastabos",
       "starting": "Prasideda",
       "update-to": "Atnaujinti į {version}"
@@ -1530,6 +1546,15 @@
       "dev": "Naujų funkcijų testavimas diegimo metu",
       "folder-does-not-exists": "Aplankas neegzistuoja",
       "path-is-not-directory": "Kelias nėra katalogas",
+      "privacy": {
+        "auto-connect-online": "Automatiškai prisijungti prie gerbėjų serverio",
+        "auto-download-add-ons": "Automatiškai atsisiųsti priedus",
+        "check-for-updates": "Tikrinti, ar yra naujų programos versijų",
+        "classic-artwork": "Atsisiųsti klasikinę kortelių grafiką (būtina)",
+        "discord-status": "Rodyti Discord, kad žaidžiu",
+        "policy": "Privatumo politika",
+        "title": "Privatumas"
+      },
       "stable": "Noriu tiesiog žaisti ir mėgautis žaidimu",
       "taskbar": {
         "grouped": "Grupuoti langus (iškelti aktyvų žaidimą į priekį, kai jūsų ėjimas)",

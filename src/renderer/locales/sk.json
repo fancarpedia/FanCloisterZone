@@ -2,7 +2,7 @@
   "@author": "Bumsakalaka",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.46-ai",
+  "@version": "0.15.47-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfiguračný súbor",
@@ -179,6 +179,7 @@
     "shapes": "Tvary",
     "size": "Veľkosť",
     "step-back-in-save": "Krok späť v uloženej hre",
+    "step-back-to-tile-confirm": "Vrátiť sa v uloženej hre na kartičku č. {number} ({tile})? Hra sa znovu otvorí s ňou ako posledným ťahom.",
     "step-back-to-tile-placement": "Krok späť na položenie kartičky",
     "step-back-to-tile-placement-hint": "Vyberte položenú kartičku: hra sa znovu otvorí s ňou ako posledným ťahom",
     "step-back-to-tile-placement-in-save": "Krok späť na položenie kartičky v uloženej hre",
@@ -335,6 +336,17 @@
     "saved-game-contains-tests": "Uložená hra obsahuje testy",
     "saved-game-requires-missing-add-ons": "Uložená hra vyžaduje nasledujúce chýbajúce doplnky: {missing}",
     "test-scenarios": "Testovacie scenáre"
+  },
+  "first-start": {
+    "auto-connect-online": "Aplikácia sa pri spustení pripojí k serveru, aby ste videli otvorené hry a ostatných hráčov. Oni vidia vašu prezývku. Ak túto možnosť vypnete, pripojíte sa tlačidlom.",
+    "auto-download-add-ons": "Niektoré rozšírenia a grafiky kartičiek sa dodávajú ako doplnky. Aplikácia sťahuje nové a aktualizované z GitHubu alebo z adresy uvedenej pri doplnku. Ak túto možnosť vypnete, môžete ich nainštalovať v časti Nastavenia > Doplnky / Add-ons.",
+    "check-for-updates": "Všetci hráči v online hre potrebujú rovnakú verziu. Aplikácia sa na GitHube opýta na novšiu verziu a upozorní vás na ňu. Ak túto možnosť vypnete, možno sa nebudete môcť pripojiť k ostatným.",
+    "classic-artwork": "Hra bez nej nefunguje, preto sa táto možnosť nedá vypnúť. Aplikácia ju stiahne zo služby Mega po uložení a znova pri každej jej aktualizácii.",
+    "confirm": "Uložiť a pokračovať",
+    "discord-status": "Ak na tomto počítači beží Discord, vaši priatelia tam uvidia, že hráte. Hra funguje aj bez toho.",
+    "intro": "FanCloisterZone je určený hlavne na hranie online. Vyberte, čo môže aplikácia robiť sama. Pre online hry nechajte všetko zapnuté.",
+    "later": "Svoj výber môžete neskôr zmeniť v časti Nastavenia > Hráč a Nastavenia > Systém > Súkromie.",
+    "title": "Vitajte vo FanCloisterZone"
   },
   "game": {
     "action": {
@@ -556,6 +568,7 @@
       "tile-auctioned": "Vydražená kartička",
       "tile-discarded": "Vyradená kartička",
       "tile-placed": "Položená kartička",
+      "tile-placed-hill": "Kartička skrytá pod kopcom",
       "token-placed": "Umiestnený žetón",
       "token-placed-big-top": "Odhalené zviera pod cirkusom",
       "token-placed-sheep": "Vytiahnutá ovca",
@@ -731,6 +744,9 @@
       "river": "Rieka nemôže pokračovať: stočila by sa späť do seba alebo by narazila na iné rameno.",
       "river-flow": "Voda by tiekla nesprávnym smerom.",
       "shrine": "Kláštor a svätyňa sa môžu vyzvať len jeden na jedného."
+    },
+    "player-panel": {
+      "light-pieces": "Kliknutím zobrazíte figúrky tohto hráča na ploche, ďalším kliknutím ich skryjete"
     },
     "ransom": {
       "already-paid": "V tomto ťahu už bol jeden spoločník vykúpený — len jeden za ťah",
@@ -1270,7 +1286,7 @@
       "no-downloaded-file": "Stiahnutý inštalátor sa nenašiel.",
       "quick-downloading": "Sťahuje sa aktualizácia",
       "quick-error": "Rýchla aktualizácia zlyhala",
-      "quick-full-installer": "Stiahnuť radšej celý inštalátor",
+      "quick-full-installer": "Stiahnuť namiesto toho úplný inštalátor",
       "quick-ready": "Aktualizácia je stiahnutá. Dokončíte ju reštartovaním FanCloisterZone.",
       "quick-restart": "Reštartovať teraz",
       "quick-update": "Rýchla aktualizácia ({size} MB)",
@@ -1530,6 +1546,15 @@
       "dev": "Testovanie nových možností počas ich programovania",
       "folder-does-not-exists": "Priečinok neexistuje",
       "path-is-not-directory": "Zadaná cesta nie je priečinok",
+      "privacy": {
+        "auto-connect-online": "Automaticky sa pripájať k fanúšikovskému serveru",
+        "auto-download-add-ons": "Automaticky sťahovať doplnky",
+        "check-for-updates": "Kontrolovať nové verzie aplikácie",
+        "classic-artwork": "Stiahnuť klasickú grafiku kartičiek (povinné)",
+        "discord-status": "Zobrazovať v Discorde, že hrám",
+        "policy": "Zásady ochrany súkromia",
+        "title": "Súkromie"
+      },
       "stable": "Chcem len hrať a užívať si hru",
       "taskbar": {
         "grouped": "Zoskupiť okná (aktívnu hru vyniesť do popredia, keď ste na ťahu)",

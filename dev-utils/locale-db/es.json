@@ -309,6 +309,11 @@
     "value": "Un paso atrás en la partida guardada",
     "source": "manual"
   },
+  "dev.step-back-to-tile-confirm": {
+    "en": "Step back in the save to tile #{number} ({tile})? The game reopens with it as the last move.",
+    "value": "¿Volver en la partida guardada a la loseta #{number} ({tile})? La partida se reabre con ella como última jugada.",
+    "source": "ai-claude"
+  },
   "dev.step-back-to-tile-placement": {
     "en": "Step back to tile placement",
     "value": "Volver a la colocación de loseta",
@@ -529,6 +534,51 @@
     "value": "Los arbustos cierran caminos y dividen campos, las flores de tu color suman +3 puntos, el burro impide completar elementos en su loseta y los molinos puntúan al rodearse.",
     "source": "manual"
   },
+  "first-start.auto-connect-online": {
+    "en": "The app connects to the server when it starts, so you see open games and other players. They see your nickname. If you turn this off, you connect with a button.",
+    "value": "La aplicación se conecta al servidor al iniciarse, así ves las partidas abiertas y a otros jugadores. Ellos ven tu seudónimo. Si lo desactivas, te conectas con un botón.",
+    "source": "ai-claude"
+  },
+  "first-start.auto-download-add-ons": {
+    "en": "Some expansions and artworks come as add-ons. The app downloads new and updated ones from GitHub or from the address given for the add-on. If you turn this off, you can install them in Settings > Add-ons.",
+    "value": "Algunas expansiones y estilos gráficos vienen como add-ons. La aplicación descarga los nuevos y los actualizados desde GitHub o desde la dirección indicada para el add-on. Si lo desactivas, puedes instalarlos en Ajustes > Add-ons.",
+    "source": "ai-claude"
+  },
+  "first-start.check-for-updates": {
+    "en": "Everyone in an online game needs the same version. The app asks GitHub for a newer version and tells you about it. If you turn this off, you may be unable to join others.",
+    "value": "Todos los jugadores de una partida en línea necesitan la misma versión. La aplicación pregunta a GitHub si hay una versión más reciente y te avisa. Si lo desactivas, quizá no puedas unirte a otros.",
+    "source": "ai-claude"
+  },
+  "first-start.classic-artwork": {
+    "en": "The game does not work without it, so this cannot be turned off. The app downloads it from Mega after you save, and again when it is updated.",
+    "value": "El juego no funciona sin ellos, así que no se puede desactivar. La aplicación los descarga desde Mega después de guardar, y de nuevo cuando se actualizan.",
+    "source": "ai-claude"
+  },
+  "first-start.confirm": {
+    "en": "Save and continue",
+    "value": "Guardar y continuar",
+    "source": "ai-claude"
+  },
+  "first-start.discord-status": {
+    "en": "If Discord is running on this computer, your friends there can see that you are playing. The game works without this.",
+    "value": "Si Discord está abierto en este ordenador, tus amigos de allí pueden ver que estás jugando. El juego funciona sin esto.",
+    "source": "ai-claude"
+  },
+  "first-start.intro": {
+    "en": "FanCloisterZone is made mainly for playing online. Choose what the app may do by itself. For online games, leave everything turned on.",
+    "value": "FanCloisterZone está hecho sobre todo para jugar en línea. Elige lo que la aplicación puede hacer por sí sola. Para partidas en línea, deja todo activado.",
+    "source": "ai-claude"
+  },
+  "first-start.later": {
+    "en": "You can change your choices later in Settings > Player and Settings > System > Privacy.",
+    "value": "Puedes cambiar tus opciones más tarde en Ajustes > Jugador y Ajustes > Sistema > Privacidad.",
+    "source": "ai-claude"
+  },
+  "first-start.title": {
+    "en": "Welcome to FanCloisterZone",
+    "value": "Bienvenido a FanCloisterZone",
+    "source": "ai-claude"
+  },
   "game-setup.ai.change-level": {
     "en": "Change the AI level",
     "value": "Cambiar el nivel de la IA",
@@ -698,6 +748,26 @@
     "en": "Let the host know you are ready to play",
     "value": "Avise al anfitrión de que está listo para jugar",
     "source": "manual"
+  },
+  "game-setup.open-game.start-failed": {
+    "en": "The game did not start",
+    "value": "La partida no se inició",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-no-answer": {
+    "en": "The server did not answer. Please try again.",
+    "value": "El servidor no respondió. Inténtalo de nuevo.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-offline": {
+    "en": "There is no connection to the server. Please try again once it is back.",
+    "value": "No hay conexión con el servidor. Inténtalo de nuevo cuando se restablezca.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.starting": {
+    "en": "Starting…",
+    "value": "Iniciando…",
+    "source": "ai-claude"
   },
   "game-setup.open-game.tournament-mode": {
     "en": "Tournament mode",
@@ -1604,6 +1674,11 @@
     "value": "Loseta colocada",
     "source": "ai-claude"
   },
+  "game.event-type.tile-placed-hill": {
+    "en": "Tile hidden under a hill",
+    "value": "Loseta oculta bajo una colina",
+    "source": "ai-claude"
+  },
   "game.event-type.token-placed": {
     "en": "Token placed",
     "value": "Ficha colocada",
@@ -2104,6 +2179,11 @@
     "value": "Loseta del bazar colocada",
     "source": "ai-claude"
   },
+  "game.player-panel.light-pieces": {
+    "en": "Click to show this player's pieces on the board, click again to hide",
+    "value": "Haz clic para mostrar las piezas de este jugador en el tablero, haz clic otra vez para ocultarlas",
+    "source": "ai-claude"
+  },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",
     "value": "Ya se rescató un seguidor este turno — solo uno por turno",
@@ -2587,6 +2667,36 @@
   "index.update.no-downloaded-file": {
     "en": "The downloaded installer was not found.",
     "value": "No se encontró el instalador descargado.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-downloading": {
+    "en": "Downloading the update",
+    "value": "Descargando la actualización",
+    "source": "ai-claude"
+  },
+  "index.update.quick-error": {
+    "en": "The quick update failed",
+    "value": "La actualización rápida ha fallado",
+    "source": "ai-claude"
+  },
+  "index.update.quick-full-installer": {
+    "en": "Download the full installer instead",
+    "value": "Descargar el instalador completo en su lugar",
+    "source": "ai-claude"
+  },
+  "index.update.quick-ready": {
+    "en": "The update is downloaded. Restart FanCloisterZone to finish it.",
+    "value": "La actualización está descargada. Reinicia FanCloisterZone para completarla.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-restart": {
+    "en": "Restart now",
+    "value": "Reiniciar ahora",
+    "source": "ai-claude"
+  },
+  "index.update.quick-update": {
+    "en": "Quick update ({size} MB)",
+    "value": "Actualización rápida ({size} MB)",
     "source": "ai-claude"
   },
   "menu.community": {
@@ -3157,6 +3267,41 @@
   "settings.sounds.volume-description": {
     "en": "Every sound of the app plays at this volume. Mute silences them all (also Game > Mute Sound).",
     "value": "Todos los sonidos de la aplicación suenan a este volumen. Silencio los apaga todos (también Partida > Silenciar sonido).",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-connect-online": {
+    "en": "Connect to the Fan server automatically",
+    "value": "Conectarse automáticamente al servidor de fan",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-download-add-ons": {
+    "en": "Download add-ons automatically",
+    "value": "Descargar add-ons automáticamente",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.check-for-updates": {
+    "en": "Check for new versions of the app",
+    "value": "Buscar nuevas versiones de la aplicación",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.classic-artwork": {
+    "en": "Download the classic tile artwork (required)",
+    "value": "Descargar los gráficos clásicos de las losetas (obligatorio)",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.discord-status": {
+    "en": "Show in Discord that I am playing",
+    "value": "Mostrar en Discord que estoy jugando",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.policy": {
+    "en": "Privacy policy",
+    "value": "Política de privacidad",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.title": {
+    "en": "Privacy",
+    "value": "Privacidad",
     "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {

@@ -264,6 +264,11 @@
     "value": "Un pas enrere a la partida desada",
     "source": "manual"
   },
+  "dev.step-back-to-tile-confirm": {
+    "en": "Step back in the save to tile #{number} ({tile})? The game reopens with it as the last move.",
+    "value": "Voleu tornar enrere a la partida desada fins a la peça #{number} ({tile})? La partida es reobre amb ella com a última jugada.",
+    "source": "ai-claude"
+  },
   "dev.step-back-to-tile-placement": {
     "en": "Step back to tile placement",
     "value": "Tornar a la col·locació de peça",
@@ -444,6 +449,51 @@
     "value": "Desa la configuració de la partida",
     "source": "manual"
   },
+  "first-start.auto-connect-online": {
+    "en": "The app connects to the server when it starts, so you see open games and other players. They see your nickname. If you turn this off, you connect with a button.",
+    "value": "L'aplicació es connecta al servidor en iniciar-se, de manera que veieu les partides obertes i els altres jugadors. Ells veuen el vostre sobrenom. Si ho desactiveu, us connectareu amb un botó.",
+    "source": "ai-claude"
+  },
+  "first-start.auto-download-add-ons": {
+    "en": "Some expansions and artworks come as add-ons. The app downloads new and updated ones from GitHub or from the address given for the add-on. If you turn this off, you can install them in Settings > Add-ons.",
+    "value": "Algunes expansions i estils artístics es distribueixen com a complements. L'aplicació descarrega els nous i els actualitzats des de GitHub o des de l'adreça indicada per al complement. Si ho desactiveu, els podeu instal·lar a Opcions > Complements.",
+    "source": "ai-claude"
+  },
+  "first-start.check-for-updates": {
+    "en": "Everyone in an online game needs the same version. The app asks GitHub for a newer version and tells you about it. If you turn this off, you may be unable to join others.",
+    "value": "Tots els jugadors d'una partida en línia necessiten la mateixa versió. L'aplicació demana a GitHub si hi ha una versió més nova i us n'informa. Si ho desactiveu, potser no us podreu unir als altres.",
+    "source": "ai-claude"
+  },
+  "first-start.classic-artwork": {
+    "en": "The game does not work without it, so this cannot be turned off. The app downloads it from Mega after you save, and again when it is updated.",
+    "value": "El joc no funciona sense ells, per això no es pot desactivar. L'aplicació els descarrega des de Mega després de desar, i de nou quan s'actualitzen.",
+    "source": "ai-claude"
+  },
+  "first-start.confirm": {
+    "en": "Save and continue",
+    "value": "Desa i continua",
+    "source": "ai-claude"
+  },
+  "first-start.discord-status": {
+    "en": "If Discord is running on this computer, your friends there can see that you are playing. The game works without this.",
+    "value": "Si el Discord s'està executant en aquest ordinador, els vostres amics hi poden veure que esteu jugant. El joc funciona sense això.",
+    "source": "ai-claude"
+  },
+  "first-start.intro": {
+    "en": "FanCloisterZone is made mainly for playing online. Choose what the app may do by itself. For online games, leave everything turned on.",
+    "value": "FanCloisterZone està fet principalment per a jugar en línia. Trieu què pot fer l'aplicació per si mateixa. Per a les partides en línia, deixeu-ho tot activat.",
+    "source": "ai-claude"
+  },
+  "first-start.later": {
+    "en": "You can change your choices later in Settings > Player and Settings > System > Privacy.",
+    "value": "Podeu canviar les vostres tries més tard a Opcions > Jugador i Opcions > Sistema > Privadesa.",
+    "source": "ai-claude"
+  },
+  "first-start.title": {
+    "en": "Welcome to FanCloisterZone",
+    "value": "Us donem la benvinguda a FanCloisterZone",
+    "source": "ai-claude"
+  },
   "game-setup.ai.change-level": {
     "en": "Change the AI level",
     "value": "Canvia el nivell de la IA",
@@ -618,6 +668,26 @@
     "en": "Let the host know you are ready to play",
     "value": "Feu saber a l'amfitrió que esteu preparat per jugar",
     "source": "manual"
+  },
+  "game-setup.open-game.start-failed": {
+    "en": "The game did not start",
+    "value": "La partida no ha començat",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-no-answer": {
+    "en": "The server did not answer. Please try again.",
+    "value": "El servidor no ha respost. Torneu-ho a provar.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-offline": {
+    "en": "There is no connection to the server. Please try again once it is back.",
+    "value": "No hi ha connexió amb el servidor. Torneu-ho a provar quan es restableixi.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.starting": {
+    "en": "Starting…",
+    "value": "S'està començant…",
+    "source": "ai-claude"
   },
   "game-setup.open-game.tournament-mode": {
     "en": "Tournament mode",
@@ -1489,6 +1559,11 @@
     "value": "Peça col·locada",
     "source": "ai-claude"
   },
+  "game.event-type.tile-placed-hill": {
+    "en": "Tile hidden under a hill",
+    "value": "Peça amagada sota un turó",
+    "source": "ai-claude"
+  },
   "game.event-type.token-placed": {
     "en": "Token placed",
     "value": "Fitxa col·locada",
@@ -1994,6 +2069,11 @@
     "value": "Peça del basar col·locada",
     "source": "ai-claude"
   },
+  "game.player-panel.light-pieces": {
+    "en": "Click to show this player's pieces on the board, click again to hide",
+    "value": "Feu clic per a mostrar les figures d'aquest jugador al tauler, feu clic de nou per a amagar-les",
+    "source": "ai-claude"
+  },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",
     "value": "Ja s'ha rescatat un seguidor aquest torn — només un per torn",
@@ -2437,6 +2517,36 @@
   "index.update.no-downloaded-file": {
     "en": "The downloaded installer was not found.",
     "value": "No s'ha trobat l'instal·lador descarregat.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-downloading": {
+    "en": "Downloading the update",
+    "value": "S'està descarregant l'actualització",
+    "source": "ai-claude"
+  },
+  "index.update.quick-error": {
+    "en": "The quick update failed",
+    "value": "L'actualització ràpida ha fallat",
+    "source": "ai-claude"
+  },
+  "index.update.quick-full-installer": {
+    "en": "Download the full installer instead",
+    "value": "Descarrega l'instal·lador complet",
+    "source": "ai-claude"
+  },
+  "index.update.quick-ready": {
+    "en": "The update is downloaded. Restart FanCloisterZone to finish it.",
+    "value": "S'ha descarregat l'actualització. Reinicieu FanCloisterZone per a completar-la.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-restart": {
+    "en": "Restart now",
+    "value": "Reinicia ara",
+    "source": "ai-claude"
+  },
+  "index.update.quick-update": {
+    "en": "Quick update ({size} MB)",
+    "value": "Actualització ràpida ({size} MB)",
     "source": "ai-claude"
   },
   "menu.community": {
@@ -3013,6 +3123,41 @@
     "en": "Path is not directory",
     "value": "El camí no és un directori",
     "source": "manual"
+  },
+  "settings.system.privacy.auto-connect-online": {
+    "en": "Connect to the Fan server automatically",
+    "value": "Connecta automàticament al servidor fan",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-download-add-ons": {
+    "en": "Download add-ons automatically",
+    "value": "Descarrega els complements automàticament",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.check-for-updates": {
+    "en": "Check for new versions of the app",
+    "value": "Comprova si hi ha versions noves de l'aplicació",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.classic-artwork": {
+    "en": "Download the classic tile artwork (required)",
+    "value": "Descarrega els gràfics clàssics de les peces (obligatori)",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.discord-status": {
+    "en": "Show in Discord that I am playing",
+    "value": "Mostra al Discord que estic jugant",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.policy": {
+    "en": "Privacy policy",
+    "value": "Política de privadesa",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.title": {
+    "en": "Privacy",
+    "value": "Privadesa",
+    "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",

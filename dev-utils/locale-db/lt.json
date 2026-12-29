@@ -344,6 +344,11 @@
     "value": "Žingsnis atgal išsaugotame žaidime",
     "source": "manual"
   },
+  "dev.step-back-to-tile-confirm": {
+    "en": "Step back in the save to tile #{number} ({tile})? The game reopens with it as the last move.",
+    "value": "Grįžti išsaugotame žaidime į kortelę #{number} ({tile})? Žaidimas bus atvertas su ja kaip paskutiniu ėjimu.",
+    "source": "ai-claude"
+  },
   "dev.step-back-to-tile-placement": {
     "en": "Step back to tile placement",
     "value": "Grįžti į kortelės padėjimą",
@@ -644,6 +649,51 @@
     "value": "Testų scenarijai",
     "source": "manual"
   },
+  "first-start.auto-connect-online": {
+    "en": "The app connects to the server when it starts, so you see open games and other players. They see your nickname. If you turn this off, you connect with a button.",
+    "value": "Paleista programa prisijungia prie serverio, kad matytumėte atvirus žaidimus ir kitus žaidėjus. Jie mato jūsų slapyvardį. Jei tai išjungsite, prisijungsite mygtuku.",
+    "source": "ai-claude"
+  },
+  "first-start.auto-download-add-ons": {
+    "en": "Some expansions and artworks come as add-ons. The app downloads new and updated ones from GitHub or from the address given for the add-on. If you turn this off, you can install them in Settings > Add-ons.",
+    "value": "Kai kurie plėtiniai ir stiliai pateikiami kaip priedai. Programa atsisiunčia naujus ir atnaujintus iš GitHub arba iš priedui nurodyto adreso. Jei tai išjungsite, galėsite juos įdiegti per Nustatymai > Priedai(Add-ons).",
+    "source": "ai-claude"
+  },
+  "first-start.check-for-updates": {
+    "en": "Everyone in an online game needs the same version. The app asks GitHub for a newer version and tells you about it. If you turn this off, you may be unable to join others.",
+    "value": "Visiems žaidimo internete žaidėjams reikia tos pačios versijos. Programa teiraujasi GitHub, ar yra naujesnė versija, ir jums apie ją praneša. Jei tai išjungsite, galite nebegalėti prisijungti prie kitų.",
+    "source": "ai-claude"
+  },
+  "first-start.classic-artwork": {
+    "en": "The game does not work without it, so this cannot be turned off. The app downloads it from Mega after you save, and again when it is updated.",
+    "value": "Be jos žaidimas neveikia, todėl šio punkto išjungti negalima. Programa atsisiunčia ją iš Mega, kai išsaugote, ir dar kartą, kai ji atnaujinama.",
+    "source": "ai-claude"
+  },
+  "first-start.confirm": {
+    "en": "Save and continue",
+    "value": "Išsaugoti ir tęsti",
+    "source": "ai-claude"
+  },
+  "first-start.discord-status": {
+    "en": "If Discord is running on this computer, your friends there can see that you are playing. The game works without this.",
+    "value": "Jei šiame kompiuteryje veikia Discord, jūsų draugai ten gali matyti, kad žaidžiate. Žaidimas veikia ir be to.",
+    "source": "ai-claude"
+  },
+  "first-start.intro": {
+    "en": "FanCloisterZone is made mainly for playing online. Choose what the app may do by itself. For online games, leave everything turned on.",
+    "value": "FanCloisterZone pirmiausia skirta žaisti internete. Pasirinkite, ką programa gali daryti pati. Žaidimams internete palikite viską įjungta.",
+    "source": "ai-claude"
+  },
+  "first-start.later": {
+    "en": "You can change your choices later in Settings > Player and Settings > System > Privacy.",
+    "value": "Pasirinkimus vėliau galite pakeisti per Nustatymai > Žaidėjas ir Nustatymai > Sistema > Privatumas.",
+    "source": "ai-claude"
+  },
+  "first-start.title": {
+    "en": "Welcome to FanCloisterZone",
+    "value": "Sveiki atvykę į FanCloisterZone",
+    "source": "ai-claude"
+  },
   "game-setup.ai.change-level": {
     "en": "Change the AI level",
     "value": "Pakeisti DI lygį",
@@ -823,6 +873,26 @@
     "en": "Let the host know you are ready to play",
     "value": "Praneškite šeimininkui, kad esate pasiruošę žaisti",
     "source": "manual"
+  },
+  "game-setup.open-game.start-failed": {
+    "en": "The game did not start",
+    "value": "Žaidimas neprasidėjo",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-no-answer": {
+    "en": "The server did not answer. Please try again.",
+    "value": "Serveris neatsakė. Bandykite dar kartą.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-offline": {
+    "en": "There is no connection to the server. Please try again once it is back.",
+    "value": "Nėra ryšio su serveriu. Bandykite dar kartą, kai jis bus atkurtas.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.starting": {
+    "en": "Starting…",
+    "value": "Pradedama…",
+    "source": "ai-claude"
   },
   "game-setup.open-game.tournament-mode": {
     "en": "Tournament mode",
@@ -1764,6 +1834,11 @@
     "value": "Padėta kortelė",
     "source": "ai-claude"
   },
+  "game.event-type.tile-placed-hill": {
+    "en": "Tile hidden under a hill",
+    "value": "Kortelė paslėpta po kalva",
+    "source": "ai-claude"
+  },
   "game.event-type.token-placed": {
     "en": "Token placed",
     "value": "Padėtas žetonas",
@@ -2274,6 +2349,11 @@
     "value": "Padėta turgaus kortelė",
     "source": "ai-claude"
   },
+  "game.player-panel.light-pieces": {
+    "en": "Click to show this player's pieces on the board, click again to hide",
+    "value": "Spustelėkite, kad lentoje būtų parodytos šio žaidėjo figūrėlės, spustelėkite dar kartą, kad paslėptumėte",
+    "source": "ai-claude"
+  },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",
     "value": "Šį ėjimą Miplas jau išpirktas — tik vienas per ėjimą",
@@ -2757,6 +2837,36 @@
   "index.update.no-downloaded-file": {
     "en": "The downloaded installer was not found.",
     "value": "Atsisiųsta diegimo programa nerasta.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-downloading": {
+    "en": "Downloading the update",
+    "value": "Atsisiunčiamas atnaujinimas",
+    "source": "ai-claude"
+  },
+  "index.update.quick-error": {
+    "en": "The quick update failed",
+    "value": "Greitasis atnaujinimas nepavyko",
+    "source": "ai-claude"
+  },
+  "index.update.quick-full-installer": {
+    "en": "Download the full installer instead",
+    "value": "Verčiau atsisiųsti visą diegimo programą",
+    "source": "ai-claude"
+  },
+  "index.update.quick-ready": {
+    "en": "The update is downloaded. Restart FanCloisterZone to finish it.",
+    "value": "Atnaujinimas atsisiųstas. Paleiskite FanCloisterZone iš naujo, kad jį užbaigtumėte.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-restart": {
+    "en": "Restart now",
+    "value": "Paleisti iš naujo dabar",
+    "source": "ai-claude"
+  },
+  "index.update.quick-update": {
+    "en": "Quick update ({size} MB)",
+    "value": "Greitasis atnaujinimas ({size} MB)",
     "source": "ai-claude"
   },
   "menu.community": {
@@ -3348,6 +3458,41 @@
     "en": "Path is not directory",
     "value": "Kelias nėra katalogas",
     "source": "manual"
+  },
+  "settings.system.privacy.auto-connect-online": {
+    "en": "Connect to the Fan server automatically",
+    "value": "Automatiškai prisijungti prie gerbėjų serverio",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-download-add-ons": {
+    "en": "Download add-ons automatically",
+    "value": "Automatiškai atsisiųsti priedus",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.check-for-updates": {
+    "en": "Check for new versions of the app",
+    "value": "Tikrinti, ar yra naujų programos versijų",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.classic-artwork": {
+    "en": "Download the classic tile artwork (required)",
+    "value": "Atsisiųsti klasikinę kortelių grafiką (būtina)",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.discord-status": {
+    "en": "Show in Discord that I am playing",
+    "value": "Rodyti Discord, kad žaidžiu",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.policy": {
+    "en": "Privacy policy",
+    "value": "Privatumo politika",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.title": {
+    "en": "Privacy",
+    "value": "Privatumas",
+    "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
     "en": "Group windows (raise the active game on top when it's your turn)",

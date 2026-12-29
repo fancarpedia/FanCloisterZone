@@ -2,7 +2,7 @@
   "@author": "Peťul",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.46-ai",
+  "@version": "0.15.47-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Konfigurační soubor",
@@ -179,6 +179,7 @@
     "shapes": "Tvary",
     "size": "Velikost",
     "step-back-in-save": "Krok zpět v uložené hře",
+    "step-back-to-tile-confirm": "Vrátit se v uložené hře na kartičku č. {number} ({tile})? Hra se znovu otevře s ní jako posledním tahem.",
     "step-back-to-tile-placement": "Krok zpět na položení kartičky",
     "step-back-to-tile-placement-hint": "Vyberte položenou kartičku: hra se znovu otevře s ní jako posledním tahem",
     "step-back-to-tile-placement-in-save": "Krok zpět na položení kartičky v uložené hře",
@@ -335,6 +336,17 @@
     "saved-game-contains-tests": "Uložená hra obsahuje testy",
     "saved-game-requires-missing-add-ons": "Uložená hra vyžaduje nasledující chybějící doplnky: {missing}",
     "test-scenarios": "Testovací scénáře"
+  },
+  "first-start": {
+    "auto-connect-online": "Aplikace se při spuštění připojí k serveru, takže vidíte otevřené hry a ostatní hráče. Oni vidí vaši přezdívku. Pokud to vypnete, připojíte se tlačítkem.",
+    "auto-download-add-ons": "Některá rozšíření a grafiky jsou dostupné jako doplňky. Aplikace stahuje nové a aktualizované z GitHubu nebo z adresy uvedené u doplňku. Pokud to vypnete, můžete je nainstalovat v Nastavení > Doplňky.",
+    "check-for-updates": "Všichni v online hře potřebují stejnou verzi. Aplikace se zeptá GitHubu na novější verzi a dá vám o ní vědět. Pokud to vypnete, možná se nebudete moci připojit k ostatním.",
+    "classic-artwork": "Hra bez ní nefunguje, proto ji nelze vypnout. Aplikace ji stáhne z Mega po uložení a znovu při každé její aktualizaci.",
+    "confirm": "Uložit a pokračovat",
+    "discord-status": "Pokud na tomto počítači běží Discord, vaši přátelé tam uvidí, že hrajete. Hra funguje i bez toho.",
+    "intro": "FanCloisterZone je určen hlavně pro hraní online. Vyberte, co smí aplikace dělat sama. Pro online hry nechte vše zapnuté.",
+    "later": "Své volby můžete později změnit v Nastavení > Hráč a Nastavení > Systém > Soukromí.",
+    "title": "Vítejte ve FanCloisterZone"
   },
   "game": {
     "action": {
@@ -556,6 +568,7 @@
       "tile-auctioned": "Vydražená kartička",
       "tile-discarded": "Vyřazená kartička",
       "tile-placed": "Položená kartička",
+      "tile-placed-hill": "Kartička skrytá pod kopcem",
       "token-placed": "Umístěný žeton",
       "token-placed-big-top": "Zvíře odhalené pod šapitó",
       "token-placed-sheep": "Vytažená ovce",
@@ -732,6 +745,9 @@
       "river-flow": "Voda by tekla špatným směrem.",
       "shrine": "Klášter a svatyně se mohou vyzvat jen jeden na jednoho."
     },
+    "player-panel": {
+      "light-pieces": "Kliknutím zobrazíte figurky tohoto hráče na herním plánu, dalším kliknutím je skryjete"
+    },
     "ransom": {
       "already-paid": "V tomto tahu už byl jeden družiník vykoupen — jen jeden za tah",
       "can": "Vykoupit za 3 body",
@@ -901,8 +917,8 @@
       "set-game-title": "Nastavte název hry",
       "share-the-key": "Nasdílejte kód hry ostatním hráčům, aby se mohli připojit ke hře.",
       "start-failed": "Hra se nespustila",
-      "start-no-answer": "Server neodpověděl. Zkuste to znovu.",
-      "start-offline": "Není spojení se serverem. Zkuste to znovu, až se obnoví.",
+      "start-no-answer": "Server neodpověděl. Zkuste to prosím znovu.",
+      "start-offline": "Chybí připojení k serveru. Zkuste to prosím znovu, až bude obnoveno.",
       "starting": "Spouští se…",
       "tournament-mode": "Turnajový režim",
       "tournament-mode-hint": "Bez seznamu kartiček, bez nápovědy útvarů a polí (většin), bez možného konečného skóre",
@@ -1268,12 +1284,12 @@
       "new-version-available": "Nová verze FanCloisterZone připravena ke stažení.",
       "no-download-url": "Pro tuto verzi není známa adresa ke stažení.",
       "no-downloaded-file": "Stažený instalační soubor nebyl nalezen.",
-      "quick-downloading": "Downloading the update",
-      "quick-error": "The quick update failed",
-      "quick-full-installer": "Download the full installer instead",
-      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
-      "quick-restart": "Restart now",
-      "quick-update": "Quick update ({size} MB)",
+      "quick-downloading": "Stahuje se aktualizace",
+      "quick-error": "Rychlá aktualizace se nezdařila",
+      "quick-full-installer": "Stáhnout místo toho úplný instalátor",
+      "quick-ready": "Aktualizace je stažena. Dokončíte ji restartováním FanCloisterZone.",
+      "quick-restart": "Restartovat nyní",
+      "quick-update": "Rychlá aktualizace ({size} MB)",
       "release-notes": "Poznámky k vydání",
       "starting": "Startování",
       "update-to": "Aktualizovat na {version}"
@@ -1530,6 +1546,15 @@
       "dev": "Testovaní nových možností v průběhu jejich programovaní",
       "folder-does-not-exists": "Složka neexistuje",
       "path-is-not-directory": "Zadaná cesta není složka",
+      "privacy": {
+        "auto-connect-online": "Automaticky se připojovat k Fan serveru",
+        "auto-download-add-ons": "Automaticky stahovat doplňky",
+        "check-for-updates": "Kontrolovat nové verze aplikace",
+        "classic-artwork": "Stáhnout klasickou grafiku kartiček (povinné)",
+        "discord-status": "Zobrazovat v Discordu, že hraji",
+        "policy": "Zásady ochrany osobních údajů",
+        "title": "Soukromí"
+      },
       "stable": "Chci jen hrát a užívat si hru",
       "taskbar": {
         "grouped": "Seskupit okna (aktivní hru vynést do popředí, když jste na tahu)",

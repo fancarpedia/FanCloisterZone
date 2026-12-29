@@ -309,6 +309,11 @@
     "value": "Einen Schritt zurück im Spielstand",
     "source": "manual"
   },
+  "dev.step-back-to-tile-confirm": {
+    "en": "Step back in the save to tile #{number} ({tile})? The game reopens with it as the last move.",
+    "value": "Im Spielstand zurück zu Plättchen #{number} ({tile})? Das Spiel wird mit ihm als letztem Zug neu geöffnet.",
+    "source": "ai-claude"
+  },
   "dev.step-back-to-tile-placement": {
     "en": "Step back to tile placement",
     "value": "Zurück zum Legen eines Plättchens",
@@ -529,6 +534,51 @@
     "value": "Büsche beenden Straßen und teilen Wiesen, passende Blumen bringen +3 Punkte, der Esel verhindert Fertigstellungen auf seinem Plättchen, Windmühlen punkten umbaut.",
     "source": "manual"
   },
+  "first-start.auto-connect-online": {
+    "en": "The app connects to the server when it starts, so you see open games and other players. They see your nickname. If you turn this off, you connect with a button.",
+    "value": "Die App verbindet sich beim Start mit dem Server, damit du offene Spiele und andere Spieler siehst. Sie sehen deinen Spitznamen. Wenn du das ausschaltest, verbindest du dich per Schaltfläche.",
+    "source": "ai-claude"
+  },
+  "first-start.auto-download-add-ons": {
+    "en": "Some expansions and artworks come as add-ons. The app downloads new and updated ones from GitHub or from the address given for the add-on. If you turn this off, you can install them in Settings > Add-ons.",
+    "value": "Einige Erweiterungen und Grafiken gibt es als Add-Ons. Die App lädt neue und aktualisierte von GitHub oder von der für das Add-On angegebenen Adresse herunter. Wenn du das ausschaltest, kannst du sie unter Einstellungen > Add-Ons installieren.",
+    "source": "ai-claude"
+  },
+  "first-start.check-for-updates": {
+    "en": "Everyone in an online game needs the same version. The app asks GitHub for a newer version and tells you about it. If you turn this off, you may be unable to join others.",
+    "value": "Alle Spieler eines Online-Spiels brauchen dieselbe Version. Die App fragt GitHub nach einer neueren Version und informiert dich darüber. Wenn du das ausschaltest, kannst du anderen Spielen vielleicht nicht beitreten.",
+    "source": "ai-claude"
+  },
+  "first-start.classic-artwork": {
+    "en": "The game does not work without it, so this cannot be turned off. The app downloads it from Mega after you save, and again when it is updated.",
+    "value": "Ohne sie funktioniert das Spiel nicht, daher lässt sich das nicht ausschalten. Die App lädt sie nach dem Speichern von Mega herunter und erneut, wenn sie aktualisiert wird.",
+    "source": "ai-claude"
+  },
+  "first-start.confirm": {
+    "en": "Save and continue",
+    "value": "Speichern und fortfahren",
+    "source": "ai-claude"
+  },
+  "first-start.discord-status": {
+    "en": "If Discord is running on this computer, your friends there can see that you are playing. The game works without this.",
+    "value": "Wenn Discord auf diesem Computer läuft, können deine Freunde dort sehen, dass du spielst. Das Spiel funktioniert auch ohne.",
+    "source": "ai-claude"
+  },
+  "first-start.intro": {
+    "en": "FanCloisterZone is made mainly for playing online. Choose what the app may do by itself. For online games, leave everything turned on.",
+    "value": "FanCloisterZone ist vor allem für das Online-Spielen gemacht. Wähle, was die App von sich aus tun darf. Für Online-Spiele lass alles eingeschaltet.",
+    "source": "ai-claude"
+  },
+  "first-start.later": {
+    "en": "You can change your choices later in Settings > Player and Settings > System > Privacy.",
+    "value": "Du kannst deine Auswahl später unter Einstellungen > Spieler und Einstellungen > System > Datenschutz ändern.",
+    "source": "ai-claude"
+  },
+  "first-start.title": {
+    "en": "Welcome to FanCloisterZone",
+    "value": "Willkommen bei FanCloisterZone",
+    "source": "ai-claude"
+  },
   "game-setup.ai.change-level": {
     "en": "Change the AI level",
     "value": "Stufe des Computergegners ändern",
@@ -698,6 +748,26 @@
     "en": "Let the host know you are ready to play",
     "value": "Teilen Sie dem Host mit, dass Sie spielbereit sind",
     "source": "manual"
+  },
+  "game-setup.open-game.start-failed": {
+    "en": "The game did not start",
+    "value": "Das Spiel wurde nicht gestartet",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-no-answer": {
+    "en": "The server did not answer. Please try again.",
+    "value": "Der Server hat nicht geantwortet. Bitte versuche es erneut.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-offline": {
+    "en": "There is no connection to the server. Please try again once it is back.",
+    "value": "Es besteht keine Verbindung zum Server. Bitte versuche es erneut, sobald sie wieder da ist.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.starting": {
+    "en": "Starting…",
+    "value": "Wird gestartet…",
+    "source": "ai-claude"
   },
   "game-setup.open-game.tournament-mode": {
     "en": "Tournament mode",
@@ -1599,6 +1669,11 @@
     "value": "Plättchen gelegt",
     "source": "ai-claude"
   },
+  "game.event-type.tile-placed-hill": {
+    "en": "Tile hidden under a hill",
+    "value": "Plättchen unter einem Hügel versteckt",
+    "source": "ai-claude"
+  },
   "game.event-type.token-placed": {
     "en": "Token placed",
     "value": "Marker gelegt",
@@ -2099,6 +2174,11 @@
     "value": "Basarplättchen gelegt",
     "source": "ai-claude"
   },
+  "game.player-panel.light-pieces": {
+    "en": "Click to show this player's pieces on the board, click again to hide",
+    "value": "Klicke, um die Figuren dieses Spielers auf dem Spielplan anzuzeigen, klicke erneut zum Ausblenden",
+    "source": "ai-claude"
+  },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",
     "value": "In diesem Zug wurde schon ein Meeple freigekauft — nur einer pro Zug",
@@ -2582,6 +2662,36 @@
   "index.update.no-downloaded-file": {
     "en": "The downloaded installer was not found.",
     "value": "Das heruntergeladene Installationsprogramm wurde nicht gefunden.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-downloading": {
+    "en": "Downloading the update",
+    "value": "Update wird heruntergeladen",
+    "source": "ai-claude"
+  },
+  "index.update.quick-error": {
+    "en": "The quick update failed",
+    "value": "Das Schnell-Update ist fehlgeschlagen",
+    "source": "ai-claude"
+  },
+  "index.update.quick-full-installer": {
+    "en": "Download the full installer instead",
+    "value": "Stattdessen das vollständige Installationsprogramm herunterladen",
+    "source": "ai-claude"
+  },
+  "index.update.quick-ready": {
+    "en": "The update is downloaded. Restart FanCloisterZone to finish it.",
+    "value": "Das Update wurde heruntergeladen. Starte FanCloisterZone neu, um es abzuschließen.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-restart": {
+    "en": "Restart now",
+    "value": "Jetzt neu starten",
+    "source": "ai-claude"
+  },
+  "index.update.quick-update": {
+    "en": "Quick update ({size} MB)",
+    "value": "Schnell-Update ({size} MB)",
     "source": "ai-claude"
   },
   "menu.community": {
@@ -3152,6 +3262,41 @@
   "settings.sounds.volume-description": {
     "en": "Every sound of the app plays at this volume. Mute silences them all (also Game > Mute Sound).",
     "value": "Jeder Ton der App wird mit dieser Lautstärke abgespielt. Stumm schaltet alle aus (auch Spiel > Ton stummschalten).",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-connect-online": {
+    "en": "Connect to the Fan server automatically",
+    "value": "Automatisch mit dem Fan-Server verbinden",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-download-add-ons": {
+    "en": "Download add-ons automatically",
+    "value": "Add-Ons automatisch herunterladen",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.check-for-updates": {
+    "en": "Check for new versions of the app",
+    "value": "Nach neuen Versionen der App suchen",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.classic-artwork": {
+    "en": "Download the classic tile artwork (required)",
+    "value": "Klassische Plättchengrafik herunterladen (erforderlich)",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.discord-status": {
+    "en": "Show in Discord that I am playing",
+    "value": "In Discord anzeigen, dass ich spiele",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.policy": {
+    "en": "Privacy policy",
+    "value": "Datenschutzerklärung",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.title": {
+    "en": "Privacy",
+    "value": "Datenschutz",
     "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {

@@ -784,6 +784,11 @@
     "value": "Крок назад у збереженій грі",
     "source": "manual"
   },
+  "dev.step-back-to-tile-confirm": {
+    "en": "Step back in the save to tile #{number} ({tile})? The game reopens with it as the last move.",
+    "value": "Повернутися у збереженій грі до тайла №{number} ({tile})? Гра відкриється знову з ним як останнім ходом.",
+    "source": "ai-claude"
+  },
   "dev.step-back-to-tile-placement": {
     "en": "Step back to tile placement",
     "value": "Назад до викладання тайла",
@@ -1489,6 +1494,51 @@
     "value": "Тестові сценарії",
     "source": "manual"
   },
+  "first-start.auto-connect-online": {
+    "en": "The app connects to the server when it starts, so you see open games and other players. They see your nickname. If you turn this off, you connect with a button.",
+    "value": "Застосунок підключається до сервера під час запуску, тож ви бачите відкриті ігри та інших гравців. Вони бачать ваш псевдонім. Якщо це вимкнути, підключатися доведеться кнопкою.",
+    "source": "ai-claude"
+  },
+  "first-start.auto-download-add-ons": {
+    "en": "Some expansions and artworks come as add-ons. The app downloads new and updated ones from GitHub or from the address given for the add-on. If you turn this off, you can install them in Settings > Add-ons.",
+    "value": "Деякі доповнення та графіка постачаються як додатки. Застосунок завантажує нові й оновлені з GitHub або з адреси, вказаної для додатка. Якщо це вимкнути, їх можна встановити в меню Налаштування > Додатки.",
+    "source": "ai-claude"
+  },
+  "first-start.check-for-updates": {
+    "en": "Everyone in an online game needs the same version. The app asks GitHub for a newer version and tells you about it. If you turn this off, you may be unable to join others.",
+    "value": "Усім учасникам онлайн-гри потрібна однакова версія. Застосунок запитує GitHub про новішу версію і повідомляє вам про неї. Якщо це вимкнути, ви можете втратити змогу приєднуватися до інших.",
+    "source": "ai-claude"
+  },
+  "first-start.classic-artwork": {
+    "en": "The game does not work without it, so this cannot be turned off. The app downloads it from Mega after you save, and again when it is updated.",
+    "value": "Без неї гра не працює, тому це не можна вимкнути. Застосунок завантажує її з Mega після збереження і знову, коли її оновлено.",
+    "source": "ai-claude"
+  },
+  "first-start.confirm": {
+    "en": "Save and continue",
+    "value": "Зберегти й продовжити",
+    "source": "ai-claude"
+  },
+  "first-start.discord-status": {
+    "en": "If Discord is running on this computer, your friends there can see that you are playing. The game works without this.",
+    "value": "Якщо на цьому комп’ютері запущено Discord, ваші друзі там бачать, що ви граєте. Гра працює і без цього.",
+    "source": "ai-claude"
+  },
+  "first-start.intro": {
+    "en": "FanCloisterZone is made mainly for playing online. Choose what the app may do by itself. For online games, leave everything turned on.",
+    "value": "FanCloisterZone створено передусім для гри онлайн. Виберіть, що застосунок може робити сам. Для онлайн-ігор залиште все ввімкненим.",
+    "source": "ai-claude"
+  },
+  "first-start.later": {
+    "en": "You can change your choices later in Settings > Player and Settings > System > Privacy.",
+    "value": "Свій вибір можна змінити пізніше в меню Налаштування > Гравець і Налаштування > Система > Конфіденційність.",
+    "source": "ai-claude"
+  },
+  "first-start.title": {
+    "en": "Welcome to FanCloisterZone",
+    "value": "Ласкаво просимо до FanCloisterZone",
+    "source": "ai-claude"
+  },
   "game-setup.additional-elements": {
     "en": "Additional elements",
     "value": "Додаткові елементи",
@@ -1828,6 +1878,26 @@
     "en": "Share the key with other players to let them connect to the game.",
     "value": "Поділіться ключем з іншими гравцями, щоб вони могли приєднатися до гри.",
     "source": "manual"
+  },
+  "game-setup.open-game.start-failed": {
+    "en": "The game did not start",
+    "value": "Гра не розпочалася",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-no-answer": {
+    "en": "The server did not answer. Please try again.",
+    "value": "Сервер не відповів. Будь ласка, спробуйте ще раз.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-offline": {
+    "en": "There is no connection to the server. Please try again once it is back.",
+    "value": "Немає підключення до сервера. Будь ласка, спробуйте ще раз, коли воно відновиться.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.starting": {
+    "en": "Starting…",
+    "value": "Запуск…",
+    "source": "ai-claude"
   },
   "game-setup.open-game.tournament-mode": {
     "en": "Tournament mode",
@@ -3914,6 +3984,11 @@
     "value": "Плитку викладено",
     "source": "ai-claude"
   },
+  "game.event-type.tile-placed-hill": {
+    "en": "Tile hidden under a hill",
+    "value": "Плитку сховано під пагорбом",
+    "source": "ai-claude"
+  },
   "game.event-type.token-placed": {
     "en": "Token placed",
     "value": "Жетон розміщено",
@@ -4739,6 +4814,11 @@
     "value": "Викладено плитку з базару",
     "source": "ai-claude"
   },
+  "game.player-panel.light-pieces": {
+    "en": "Click to show this player's pieces on the board, click again to hide",
+    "value": "Клацніть, щоб показати фігурки цього гравця на полі; клацніть ще раз, щоб приховати",
+    "source": "ai-claude"
+  },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",
     "value": "У цьому ході підданця вже викуплено — лише одного за хід",
@@ -5457,6 +5537,36 @@
   "index.update.no-downloaded-file": {
     "en": "The downloaded installer was not found.",
     "value": "Завантажений інсталятор не знайдено.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-downloading": {
+    "en": "Downloading the update",
+    "value": "Завантаження оновлення",
+    "source": "ai-claude"
+  },
+  "index.update.quick-error": {
+    "en": "The quick update failed",
+    "value": "Швидке оновлення не вдалося",
+    "source": "ai-claude"
+  },
+  "index.update.quick-full-installer": {
+    "en": "Download the full installer instead",
+    "value": "Натомість завантажити повний інсталятор",
+    "source": "ai-claude"
+  },
+  "index.update.quick-ready": {
+    "en": "The update is downloaded. Restart FanCloisterZone to finish it.",
+    "value": "Оновлення завантажено. Перезапустіть FanCloisterZone, щоб завершити його.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-restart": {
+    "en": "Restart now",
+    "value": "Перезапустити зараз",
+    "source": "ai-claude"
+  },
+  "index.update.quick-update": {
+    "en": "Quick update ({size} MB)",
+    "value": "Швидке оновлення ({size} МБ)",
     "source": "ai-claude"
   },
   "index.update.release-notes": {
@@ -6588,6 +6698,41 @@
     "en": "Path is not directory",
     "value": "Шлях не є текою",
     "source": "manual"
+  },
+  "settings.system.privacy.auto-connect-online": {
+    "en": "Connect to the Fan server automatically",
+    "value": "Автоматично підключатися до фанського сервера",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-download-add-ons": {
+    "en": "Download add-ons automatically",
+    "value": "Автоматично завантажувати додатки",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.check-for-updates": {
+    "en": "Check for new versions of the app",
+    "value": "Перевіряти наявність нових версій застосунку",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.classic-artwork": {
+    "en": "Download the classic tile artwork (required)",
+    "value": "Завантажити класичну графіку плиток (обов’язково)",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.discord-status": {
+    "en": "Show in Discord that I am playing",
+    "value": "Показувати в Discord, що я граю",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.policy": {
+    "en": "Privacy policy",
+    "value": "Політика конфіденційності",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.title": {
+    "en": "Privacy",
+    "value": "Конфіденційність",
+    "source": "ai-claude"
   },
   "settings.system.stable": {
     "en": "I want just to play and enjoy the game",

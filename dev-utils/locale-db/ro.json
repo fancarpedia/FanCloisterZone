@@ -224,6 +224,11 @@
     "value": "Un pas înapoi în partida salvată",
     "source": "manual"
   },
+  "dev.step-back-to-tile-confirm": {
+    "en": "Step back in the save to tile #{number} ({tile})? The game reopens with it as the last move.",
+    "value": "Pas înapoi în salvare la cartonașul #{number} ({tile})? Jocul se redeschide cu el ca ultima mutare.",
+    "source": "ai-claude"
+  },
   "errors.chat-not-in-game": {
     "en": "Only the players of the game may write to its chat",
     "value": "Doar jucătorii partidei pot scrie în chatul acesteia",
@@ -334,6 +339,51 @@
     "value": "Tufișurile închid drumuri și împart câmpuri, florile culorii tale dau +3 puncte, măgarul blochează finalizarea pe cartonașul lui, iar morile înconjurate aduc puncte.",
     "source": "manual"
   },
+  "first-start.auto-connect-online": {
+    "en": "The app connects to the server when it starts, so you see open games and other players. They see your nickname. If you turn this off, you connect with a button.",
+    "value": "Aplicația se conectează la server la pornire, așa că vezi partidele deschise și ceilalți jucători. Ei îți văd porecla. Dacă dezactivezi această opțiune, te conectezi cu un buton.",
+    "source": "ai-claude"
+  },
+  "first-start.auto-download-add-ons": {
+    "en": "Some expansions and artworks come as add-ons. The app downloads new and updated ones from GitHub or from the address given for the add-on. If you turn this off, you can install them in Settings > Add-ons.",
+    "value": "Unele extensii și stiluri grafice vin ca add-on-uri. Aplicația le descarcă pe cele noi și pe cele actualizate de pe GitHub sau de la adresa indicată pentru add-on. Dacă dezactivezi această opțiune, le poți instala în Setări > Add-on-uri.",
+    "source": "ai-claude"
+  },
+  "first-start.check-for-updates": {
+    "en": "Everyone in an online game needs the same version. The app asks GitHub for a newer version and tells you about it. If you turn this off, you may be unable to join others.",
+    "value": "Toți jucătorii dintr-o partidă online au nevoie de aceeași versiune. Aplicația întreabă GitHub dacă există o versiune mai nouă și te anunță. Dacă dezactivezi această opțiune, s-ar putea să nu te poți alătura altora.",
+    "source": "ai-claude"
+  },
+  "first-start.classic-artwork": {
+    "en": "The game does not work without it, so this cannot be turned off. The app downloads it from Mega after you save, and again when it is updated.",
+    "value": "Jocul nu funcționează fără el, așa că această opțiune nu poate fi dezactivată. Aplicația îl descarcă de pe Mega după ce salvezi și din nou atunci când este actualizat.",
+    "source": "ai-claude"
+  },
+  "first-start.confirm": {
+    "en": "Save and continue",
+    "value": "Salvează și continuă",
+    "source": "ai-claude"
+  },
+  "first-start.discord-status": {
+    "en": "If Discord is running on this computer, your friends there can see that you are playing. The game works without this.",
+    "value": "Dacă Discord rulează pe acest calculator, prietenii tăi de acolo pot vedea că joci. Jocul funcționează și fără această opțiune.",
+    "source": "ai-claude"
+  },
+  "first-start.intro": {
+    "en": "FanCloisterZone is made mainly for playing online. Choose what the app may do by itself. For online games, leave everything turned on.",
+    "value": "FanCloisterZone este făcut în principal pentru jocul online. Alege ce are voie aplicația să facă de una singură. Pentru partidele online, lasă totul activat.",
+    "source": "ai-claude"
+  },
+  "first-start.later": {
+    "en": "You can change your choices later in Settings > Player and Settings > System > Privacy.",
+    "value": "Îți poți schimba alegerile mai târziu în Setări > Jucători și Setări > Sistem > Confidențialitate.",
+    "source": "ai-claude"
+  },
+  "first-start.title": {
+    "en": "Welcome to FanCloisterZone",
+    "value": "Bun venit la FanCloisterZone",
+    "source": "ai-claude"
+  },
   "game-setup.ai.change-level": {
     "en": "Change the AI level",
     "value": "Schimbă nivelul IA",
@@ -408,6 +458,26 @@
     "en": "Let the host know you are ready to play",
     "value": "Anunță gazda că ești gata de joc",
     "source": "manual"
+  },
+  "game-setup.open-game.start-failed": {
+    "en": "The game did not start",
+    "value": "Partida nu a început",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-no-answer": {
+    "en": "The server did not answer. Please try again.",
+    "value": "Serverul nu a răspuns. Te rugăm să încerci din nou.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-offline": {
+    "en": "There is no connection to the server. Please try again once it is back.",
+    "value": "Nu există conexiune la server. Te rugăm să încerci din nou după ce revine.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.starting": {
+    "en": "Starting…",
+    "value": "Începe…",
+    "source": "ai-claude"
   },
   "game-setup.open-game.tournament-mode": {
     "en": "Tournament mode",
@@ -889,6 +959,11 @@
     "value": "Cartonaș plasat",
     "source": "ai-claude"
   },
+  "game.event-type.tile-placed-hill": {
+    "en": "Tile hidden under a hill",
+    "value": "Cartonaș ascuns sub un deal",
+    "source": "ai-claude"
+  },
   "game.event-type.token-placed": {
     "en": "Token placed",
     "value": "Jeton plasat",
@@ -1229,6 +1304,11 @@
     "value": "Cartonaș de la bazar plasat",
     "source": "ai-claude"
   },
+  "game.player-panel.light-pieces": {
+    "en": "Click to show this player's pieces on the board, click again to hide",
+    "value": "Dă clic pentru a arăta piesele acestui jucător pe tablă, dă clic din nou pentru a le ascunde",
+    "source": "ai-claude"
+  },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",
     "value": "Un meeple a fost deja răscumpărat în această tură — doar unul pe tură",
@@ -1433,6 +1513,36 @@
     "en": "Welcome, {name}",
     "value": "Bun venit, {name}",
     "source": "manual"
+  },
+  "index.update.quick-downloading": {
+    "en": "Downloading the update",
+    "value": "Se descarcă actualizarea",
+    "source": "ai-claude"
+  },
+  "index.update.quick-error": {
+    "en": "The quick update failed",
+    "value": "Actualizarea rapidă a eșuat",
+    "source": "ai-claude"
+  },
+  "index.update.quick-full-installer": {
+    "en": "Download the full installer instead",
+    "value": "Descarcă în schimb instalatorul complet",
+    "source": "ai-claude"
+  },
+  "index.update.quick-ready": {
+    "en": "The update is downloaded. Restart FanCloisterZone to finish it.",
+    "value": "Actualizarea a fost descărcată. Repornește FanCloisterZone pentru a o finaliza.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-restart": {
+    "en": "Restart now",
+    "value": "Repornește acum",
+    "source": "ai-claude"
+  },
+  "index.update.quick-update": {
+    "en": "Quick update ({size} MB)",
+    "value": "Actualizare rapidă ({size} MB)",
+    "source": "ai-claude"
   },
   "menu.community": {
     "en": "Community",
@@ -1712,6 +1822,41 @@
   "settings.sounds.volume-description": {
     "en": "Every sound of the app plays at this volume. Mute silences them all (also Game > Mute Sound).",
     "value": "Fiecare sunet al aplicației este redat la acest volum. Fără sonor le amuțește pe toate (de asemenea Partidă > Amuțește sonorul).",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-connect-online": {
+    "en": "Connect to the Fan server automatically",
+    "value": "Conectează-te automat la serverul fanilor",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-download-add-ons": {
+    "en": "Download add-ons automatically",
+    "value": "Descarcă automat add-on-urile",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.check-for-updates": {
+    "en": "Check for new versions of the app",
+    "value": "Verifică dacă există versiuni noi ale aplicației",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.classic-artwork": {
+    "en": "Download the classic tile artwork (required)",
+    "value": "Descarcă stilul grafic clasic al cartonașelor (obligatoriu)",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.discord-status": {
+    "en": "Show in Discord that I am playing",
+    "value": "Arată în Discord că joc",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.policy": {
+    "en": "Privacy policy",
+    "value": "Politica de confidențialitate",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.title": {
+    "en": "Privacy",
+    "value": "Confidențialitate",
     "source": "ai-claude"
   },
   "settings.transfer.export": {

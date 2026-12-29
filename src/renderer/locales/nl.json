@@ -2,7 +2,7 @@
   "@author": "Kiap1969 & Sinscerly",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.46-ai",
+  "@version": "0.15.47-ai",
   "about": {
     "author": "Auteur",
     "configuration-file": "Configuratiebestand",
@@ -179,6 +179,7 @@
     "shapes": "Vormen",
     "size": "Grootte",
     "step-back-in-save": "Stap terug in opgeslagen spel",
+    "step-back-to-tile-confirm": "Teruggaan in het opgeslagen spel naar tegel #{number} ({tile})? Het spel wordt heropend met die tegel als laatste zet.",
     "step-back-to-tile-placement": "Terug naar het leggen van een tegel",
     "step-back-to-tile-placement-hint": "Kies een gelegde tegel: het spel wordt heropend met die tegel als laatste zet",
     "step-back-to-tile-placement-in-save": "Terug naar het leggen van een tegel in opgeslagen spel",
@@ -335,6 +336,17 @@
     "saved-game-contains-tests": "Opgeslagen spel bevat tests",
     "saved-game-requires-missing-add-ons": "Opgeslagen spel vereist ontbrekende uitbreidingen: {missing}",
     "test-scenarios": "Testscenario's"
+  },
+  "first-start": {
+    "auto-connect-online": "De app maakt bij het opstarten verbinding met de server, zodat je open spellen en andere spelers ziet. Zij zien je bijnaam. Als je dit uitzet, maak je verbinding met een knop.",
+    "auto-download-add-ons": "Sommige uitbreidingen en illustraties zijn add-ons. De app downloadt nieuwe en bijgewerkte add-ons van GitHub of van het adres dat voor de add-on is opgegeven. Als je dit uitzet, kun je ze installeren via Instellingen > Add-ons.",
+    "check-for-updates": "Iedereen in een online spel heeft dezelfde versie nodig. De app vraagt GitHub naar een nieuwere versie en meldt die aan je. Als je dit uitzet, kun je mogelijk niet met anderen meespelen.",
+    "classic-artwork": "Het spel werkt niet zonder, dus dit kan niet worden uitgezet. De app downloadt ze van Mega nadat je hebt opgeslagen, en opnieuw wanneer ze zijn bijgewerkt.",
+    "confirm": "Opslaan en doorgaan",
+    "discord-status": "Als Discord op deze computer draait, kunnen je vrienden daar zien dat je aan het spelen bent. Het spel werkt ook zonder.",
+    "intro": "FanCloisterZone is vooral gemaakt om online te spelen. Kies wat de app zelf mag doen. Laat voor online spellen alles aan staan.",
+    "later": "Je kunt je keuzes later wijzigen in Instellingen > Speler en Instellingen > Systeem > Privacy.",
+    "title": "Welkom bij FanCloisterZone"
   },
   "game": {
     "action": {
@@ -556,6 +568,7 @@
       "tile-auctioned": "Tegel geveild",
       "tile-discarded": "Tegel afgelegd",
       "tile-placed": "Tegel gelegd",
+      "tile-placed-hill": "Tegel verborgen onder een heuvel",
       "token-placed": "Fiche gelegd",
       "token-placed-big-top": "Dier onthuld onder de Circustent",
       "token-placed-sheep": "Schaap getrokken",
@@ -732,6 +745,9 @@
       "river-flow": "Het water zou de verkeerde kant op stromen.",
       "shrine": "Een klooster en een cultusplaats mogen elkaar alleen één op één uitdagen."
     },
+    "player-panel": {
+      "light-pieces": "Klik om de speelstukken van deze speler op het bord te tonen, klik opnieuw om ze te verbergen"
+    },
     "ransom": {
       "already-paid": "Deze beurt is al een meeple vrijgekocht — slechts één per beurt",
       "can": "Vrijkopen voor 3 punten",
@@ -901,9 +917,9 @@
       "set-game-title": "Naam spel instellen",
       "share-the-key": "Deel de sleutel met andere spelers om ze met het spel te laten verbinden.",
       "start-failed": "Het spel is niet gestart",
-      "start-no-answer": "De server antwoordde niet. Probeer het opnieuw.",
-      "start-offline": "Er is geen verbinding met de server. Probeer het opnieuw zodra die is hersteld.",
-      "starting": "Bezig met starten…",
+      "start-no-answer": "De server heeft niet geantwoord. Probeer het opnieuw.",
+      "start-offline": "Er is geen verbinding met de server. Probeer het opnieuw zodra die er weer is.",
+      "starting": "Starten…",
       "tournament-mode": "Toernooimodus",
       "tournament-mode-hint": "Geen tegellijst, geen hulp voor gebieden en weiden (meerderheden), geen mogelijke eindscore",
       "untitled-game": "naamloos spel",
@@ -1268,12 +1284,12 @@
       "new-version-available": "Er is een nieuwe versie van FanCloisterZone beschikbaar.",
       "no-download-url": "Er is geen downloadadres bekend voor deze versie.",
       "no-downloaded-file": "Het gedownloade installatieprogramma is niet gevonden.",
-      "quick-downloading": "Downloading the update",
-      "quick-error": "The quick update failed",
-      "quick-full-installer": "Download the full installer instead",
-      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
-      "quick-restart": "Restart now",
-      "quick-update": "Quick update ({size} MB)",
+      "quick-downloading": "Update downloaden",
+      "quick-error": "De snelle update is mislukt",
+      "quick-full-installer": "Download in plaats daarvan het volledige installatieprogramma",
+      "quick-ready": "De update is gedownload. Herstart FanCloisterZone om deze te voltooien.",
+      "quick-restart": "Nu herstarten",
+      "quick-update": "Snelle update ({size} MB)",
       "release-notes": "Uitgave-opmerkingen",
       "starting": "Bezig met starten",
       "update-to": "Updaten naar {version}"
@@ -1530,6 +1546,15 @@
       "dev": "Nieuwe functies testen tijdens implementaties",
       "folder-does-not-exists": "Map bestaat niet",
       "path-is-not-directory": "Pad is geen directory",
+      "privacy": {
+        "auto-connect-online": "Automatisch verbinden met de fan-server",
+        "auto-download-add-ons": "Add-ons automatisch downloaden",
+        "check-for-updates": "Controleren op nieuwe versies van de app",
+        "classic-artwork": "Klassieke afbeeldingen van de tegels downloaden (vereist)",
+        "discord-status": "In Discord tonen dat ik aan het spelen ben",
+        "policy": "Privacybeleid",
+        "title": "Privacy"
+      },
       "stable": "Ik wil spelen en genieten van het spel",
       "taskbar": {
         "grouped": "Vensters groeperen (het actieve spel naar voren halen als jij aan zet bent)",

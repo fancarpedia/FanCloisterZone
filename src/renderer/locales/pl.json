@@ -2,7 +2,7 @@
   "@author": "Snearone",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.46-ai",
+  "@version": "0.15.47-ai",
   "about": {
     "author": "Autor",
     "configuration-file": "Plik konfiguracyjny",
@@ -179,6 +179,7 @@
     "shapes": "Kształty",
     "size": "Rozmiar",
     "step-back-in-save": "Krok wstecz w zapisanej grze",
+    "step-back-to-tile-confirm": "Cofnąć zapis do płytki nr {number} ({tile})? Gra otworzy się ponownie z nią jako ostatnim ruchem.",
     "step-back-to-tile-placement": "Cofnij do położenia kafelka",
     "step-back-to-tile-placement-hint": "Wybierz położony kafelek: gra otworzy się ponownie z nim jako ostatnim ruchem",
     "step-back-to-tile-placement-in-save": "Cofnij do położenia kafelka w zapisanej grze",
@@ -335,6 +336,17 @@
     "saved-game-contains-tests": "Zapisana gra zawiera testy",
     "saved-game-requires-missing-add-ons": "Zapisana gra wymaga brakujących rozszerzeń: {missing}",
     "test-scenarios": "Scenariusze testowe"
+  },
+  "first-start": {
+    "auto-connect-online": "Aplikacja łączy się z serwerem przy uruchomieniu, więc widzisz otwarte gry i innych graczy. Oni widzą twoją nazwę. Jeśli to wyłączysz, połączysz się przyciskiem.",
+    "auto-download-add-ons": "Niektóre rozszerzenia i grafiki są dostępne jako dodatki. Aplikacja pobiera nowe i zaktualizowane z GitHuba lub z adresu podanego dla dodatku. Jeśli to wyłączysz, możesz je zainstalować w Ustawienia > Dodatki.",
+    "check-for-updates": "Wszyscy w grze online potrzebują tej samej wersji. Aplikacja pyta GitHub o nowszą wersję i informuje cię o niej. Jeśli to wyłączysz, możesz nie móc dołączyć do innych.",
+    "classic-artwork": "Gra bez niej nie działa, więc nie można tego wyłączyć. Aplikacja pobiera ją z Mega po zapisaniu i ponownie po jej aktualizacji.",
+    "confirm": "Zapisz i kontynuuj",
+    "discord-status": "Jeśli na tym komputerze działa Discord, twoi znajomi mogą tam zobaczyć, że grasz. Gra działa bez tego.",
+    "intro": "FanCloisterZone jest tworzony głównie do gry online. Wybierz, co aplikacja może robić sama. Do gier online zostaw wszystko włączone.",
+    "later": "Swoje wybory możesz zmienić później w Ustawienia > Gracz i Ustawienia > System > Prywatność.",
+    "title": "Witaj w FanCloisterZone"
   },
   "game": {
     "action": {
@@ -556,6 +568,7 @@
       "tile-auctioned": "Płytka zlicytowana",
       "tile-discarded": "Płytka odrzucona",
       "tile-placed": "Płytka położona",
+      "tile-placed-hill": "Płytka ukryta pod wzgórzem",
       "token-placed": "Żeton umieszczony",
       "token-placed-big-top": "Zwierzę odkryte w Cyrku objazdowym",
       "token-placed-sheep": "Wylosowana owca",
@@ -732,6 +745,9 @@
       "river-flow": "Woda płynęłaby w złą stronę.",
       "shrine": "Klasztor i Siedziba Kultu mogą rzucać sobie wyzwanie tylko jeden na jeden."
     },
+    "player-panel": {
+      "light-pieces": "Kliknij, aby pokazać pionki tego gracza na planszy, kliknij ponownie, aby ukryć"
+    },
     "ransom": {
       "already-paid": "W tej turze wykupiono już podwładnego — tylko jednego na turę",
       "can": "Wykup za 3 punkty",
@@ -902,8 +918,8 @@
       "share-the-key": "Podziel się kluczem z innymi graczami, aby umożliwić im połączenie się z grą.",
       "start-failed": "Gra się nie rozpoczęła",
       "start-no-answer": "Serwer nie odpowiedział. Spróbuj ponownie.",
-      "start-offline": "Brak połączenia z serwerem. Spróbuj ponownie, gdy zostanie przywrócone.",
-      "starting": "Uruchamianie…",
+      "start-offline": "Brak połączenia z serwerem. Spróbuj ponownie, gdy wróci.",
+      "starting": "Rozpoczynanie…",
       "tournament-mode": "Tryb turniejowy",
       "tournament-mode-hint": "Bez listy płytek, bez podpowiedzi obszarów i pól (większości), bez potencjalnego wyniku końcowego",
       "untitled-game": "gra bez nazwy",
@@ -1268,12 +1284,12 @@
       "new-version-available": "Nowa wersja FanCloisterZone jest już dostępna.",
       "no-download-url": "Brak znanego adresu pobierania dla tej wersji.",
       "no-downloaded-file": "Nie znaleziono pobranego instalatora.",
-      "quick-downloading": "Downloading the update",
-      "quick-error": "The quick update failed",
-      "quick-full-installer": "Download the full installer instead",
-      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
-      "quick-restart": "Restart now",
-      "quick-update": "Quick update ({size} MB)",
+      "quick-downloading": "Pobieranie aktualizacji",
+      "quick-error": "Szybka aktualizacja nie powiodła się",
+      "quick-full-installer": "Pobierz zamiast tego pełny instalator",
+      "quick-ready": "Aktualizacja została pobrana. Uruchom ponownie FanCloisterZone, aby ją dokończyć.",
+      "quick-restart": "Uruchom ponownie teraz",
+      "quick-update": "Szybka aktualizacja ({size} MB)",
       "release-notes": "Informacje o wersji",
       "starting": "Rozpoczynanie",
       "update-to": "Aktualizacja do {version}"
@@ -1530,6 +1546,15 @@
       "dev": "Dla deweloperów i testerów.",
       "folder-does-not-exists": "Folder nie istnieje",
       "path-is-not-directory": "Ścieżka nie jest katalogiem",
+      "privacy": {
+        "auto-connect-online": "Łącz się automatycznie z Serwerem Fanowskim",
+        "auto-download-add-ons": "Pobieraj dodatki automatycznie",
+        "check-for-updates": "Sprawdzaj nowe wersje aplikacji",
+        "classic-artwork": "Pobierz klasyczną grafikę płytek (wymagane)",
+        "discord-status": "Pokazuj na Discordzie, że gram",
+        "policy": "Polityka prywatności",
+        "title": "Prywatność"
+      },
       "stable": "Działa dobrze i jest odpowiednia dla każdego.",
       "taskbar": {
         "grouped": "Grupuj okna (przenoś aktywną grę na wierzch, gdy jest twoja tura)",

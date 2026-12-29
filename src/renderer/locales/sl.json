@@ -2,7 +2,7 @@
   "@author": "TileLord | Erol",
   "@jcz-version": "5.12.1",
   "@fcz-version": "7.4.0",
-  "@version": "0.15.46-ai",
+  "@version": "0.15.47-ai",
   "about": {
     "author": "Avtor",
     "configuration-file": "Konfiguracijska datoteka",
@@ -179,6 +179,7 @@
     "shapes": "Oblike",
     "size": "Velikost",
     "step-back-in-save": "Korak nazaj v shranjeni igri",
+    "step-back-to-tile-confirm": "Korak nazaj v shranjeni igri na ploščico #{number} ({tile})? Igra se znova odpre z njo kot zadnjo potezo.",
     "step-back-to-tile-placement": "Korak nazaj na polaganje ploščice",
     "step-back-to-tile-placement-hint": "Izberi položeno ploščico: igra se znova odpre z njo kot zadnjo potezo",
     "step-back-to-tile-placement-in-save": "Korak nazaj na polaganje ploščice v shranjeni igri",
@@ -335,6 +336,17 @@
     "saved-game-contains-tests": "Shranjena igra vsebuje teste",
     "saved-game-requires-missing-add-ons": "Shranjena igra zahteva manjkajoče dodatke: {missing}",
     "test-scenarios": "Scenariji preizkušanja"
+  },
+  "first-start": {
+    "auto-connect-online": "Aplikacija se ob zagonu poveže s strežnikom, da vidiš odprte igre in druge igralce. Oni vidijo tvoj vzdevek. Če to izklopiš, se povežeš z gumbom.",
+    "auto-download-add-ons": "Nekatere razširitve in grafike so na voljo kot dodatki. Aplikacija prenese nove in posodobljene z GitHuba ali z naslova, navedenega za dodatek. Če to izklopiš, jih lahko namestiš v Nastavitve > Dodatki.",
+    "check-for-updates": "Vsi v spletni igri potrebujejo enako različico. Aplikacija vpraša GitHub po novejši različici in te o njej obvesti. Če to izklopiš, se morda ne boš mogel pridružiti drugim.",
+    "classic-artwork": "Igra brez nje ne deluje, zato tega ni mogoče izklopiti. Aplikacija jo prenese z Mega, ko shraniš, in znova, ko je posodobljena.",
+    "confirm": "Shrani in nadaljuj",
+    "discord-status": "Če je na tem računalniku zagnan Discord, lahko tvoji prijatelji tam vidijo, da igraš. Igra deluje tudi brez tega.",
+    "intro": "FanCloisterZone je namenjen predvsem igranju na spletu. Izberi, kaj sme aplikacija početi sama. Za spletne igre pusti vse vklopljeno.",
+    "later": "Izbire lahko pozneje spremeniš v Nastavitve > Igralec in Nastavitve > Sistem > Zasebnost.",
+    "title": "Dobrodošli v FanCloisterZone"
   },
   "game": {
     "action": {
@@ -556,6 +568,7 @@
       "tile-auctioned": "Ploščica na dražbi",
       "tile-discarded": "Ploščica zavržena",
       "tile-placed": "Ploščica položena",
+      "tile-placed-hill": "Ploščica skrita pod hribom",
       "token-placed": "Žeton postavljen",
       "token-placed-big-top": "Žival razkrita pod Velikim Šotorom",
       "token-placed-sheep": "Ovca izvlečena",
@@ -732,6 +745,9 @@
       "river-flow": "Voda bi tekla v napačno smer.",
       "shrine": "Samostan in svetišče se lahko izzivata le eden proti enemu."
     },
+    "player-panel": {
+      "light-pieces": "Klikni za prikaz figur tega igralca na plošči, klikni znova za skritje"
+    },
     "ransom": {
       "already-paid": "V tej potezi je bil človeček že odkupljen — le eden na potezo",
       "can": "Odkupi za 3 točke",
@@ -901,9 +917,9 @@
       "set-game-title": "Nastavi Naslov Igre",
       "share-the-key": "Deli ključ z drugimi igralci, da se lahko povežejo v igro.",
       "start-failed": "Igra se ni začela",
-      "start-no-answer": "Strežnik ni odgovoril. Poskusi znova.",
-      "start-offline": "Ni povezave s strežnikom. Poskusi znova, ko bo vzpostavljena.",
-      "starting": "Zaganjanje…",
+      "start-no-answer": "Strežnik ni odgovoril. Prosimo, poskusi znova.",
+      "start-offline": "Ni povezave s strežnikom. Prosimo, poskusi znova, ko bo spet vzpostavljena.",
+      "starting": "Začenjanje…",
       "tournament-mode": "Turnirski način",
       "tournament-mode-hint": "Brez seznama ploščic, brez namigov za objekte in polja (večine), brez možnega končnega rezultata",
       "untitled-game": "neimenovana igra",
@@ -1268,12 +1284,12 @@
       "new-version-available": "Na voljo je nova verzija FanCloisterZone.",
       "no-download-url": "Za to različico ni znan naslov za prenos.",
       "no-downloaded-file": "Prenesenega namestitvenega programa ni mogoče najti.",
-      "quick-downloading": "Downloading the update",
-      "quick-error": "The quick update failed",
-      "quick-full-installer": "Download the full installer instead",
-      "quick-ready": "The update is downloaded. Restart FanCloisterZone to finish it.",
-      "quick-restart": "Restart now",
-      "quick-update": "Quick update ({size} MB)",
+      "quick-downloading": "Prenašanje posodobitve",
+      "quick-error": "Hitra posodobitev ni uspela",
+      "quick-full-installer": "Namesto tega prenesi celoten namestitveni program",
+      "quick-ready": "Posodobitev je prenesena. Ponovno zaženi FanCloisterZone, da jo dokončaš.",
+      "quick-restart": "Ponovno zaženi zdaj",
+      "quick-update": "Hitra posodobitev ({size} MB)",
       "release-notes": "Opombe izdaje",
       "starting": "Zaganjanje",
       "update-to": "Posodobi na {version}"
@@ -1530,6 +1546,15 @@
       "dev": "Testiranje nove funkcije med izvajanjem",
       "folder-does-not-exists": "Mapa ne obstaja",
       "path-is-not-directory": "Pot ni direktorij",
+      "privacy": {
+        "auto-connect-online": "Samodejno se poveži s Fan strežnikom",
+        "auto-download-add-ons": "Samodejno prenašaj dodatke",
+        "check-for-updates": "Preverjaj nove različice aplikacije",
+        "classic-artwork": "Prenesi klasično grafiko ploščic (obvezno)",
+        "discord-status": "Pokaži v Discordu, da igram",
+        "policy": "Pravilnik o zasebnosti",
+        "title": "Zasebnost"
+      },
       "stable": "Želim samo igrati in uživati v igri",
       "taskbar": {
         "grouped": "Združi okna (aktivno igro postavi v ospredje, ko si na vrsti)",

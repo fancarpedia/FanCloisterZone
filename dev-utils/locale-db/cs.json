@@ -294,6 +294,11 @@
     "value": "Krok zpět v uložené hře",
     "source": "manual"
   },
+  "dev.step-back-to-tile-confirm": {
+    "en": "Step back in the save to tile #{number} ({tile})? The game reopens with it as the last move.",
+    "value": "Vrátit se v uložené hře na kartičku č. {number} ({tile})? Hra se znovu otevře s ní jako posledním tahem.",
+    "source": "ai-claude"
+  },
   "dev.step-back-to-tile-placement": {
     "en": "Step back to tile placement",
     "value": "Krok zpět na položení kartičky",
@@ -509,6 +514,51 @@
     "value": "Keře ukončují cesty a dělí louky, květiny vaší barvy přidají +3 body, osel brání dokončení prvků na své kartičce a větrné mlýny bodují, když jsou obklopené.",
     "source": "manual"
   },
+  "first-start.auto-connect-online": {
+    "en": "The app connects to the server when it starts, so you see open games and other players. They see your nickname. If you turn this off, you connect with a button.",
+    "value": "Aplikace se při spuštění připojí k serveru, takže vidíte otevřené hry a ostatní hráče. Oni vidí vaši přezdívku. Pokud to vypnete, připojíte se tlačítkem.",
+    "source": "ai-claude"
+  },
+  "first-start.auto-download-add-ons": {
+    "en": "Some expansions and artworks come as add-ons. The app downloads new and updated ones from GitHub or from the address given for the add-on. If you turn this off, you can install them in Settings > Add-ons.",
+    "value": "Některá rozšíření a grafiky jsou dostupné jako doplňky. Aplikace stahuje nové a aktualizované z GitHubu nebo z adresy uvedené u doplňku. Pokud to vypnete, můžete je nainstalovat v Nastavení > Doplňky.",
+    "source": "ai-claude"
+  },
+  "first-start.check-for-updates": {
+    "en": "Everyone in an online game needs the same version. The app asks GitHub for a newer version and tells you about it. If you turn this off, you may be unable to join others.",
+    "value": "Všichni v online hře potřebují stejnou verzi. Aplikace se zeptá GitHubu na novější verzi a dá vám o ní vědět. Pokud to vypnete, možná se nebudete moci připojit k ostatním.",
+    "source": "ai-claude"
+  },
+  "first-start.classic-artwork": {
+    "en": "The game does not work without it, so this cannot be turned off. The app downloads it from Mega after you save, and again when it is updated.",
+    "value": "Hra bez ní nefunguje, proto ji nelze vypnout. Aplikace ji stáhne z Mega po uložení a znovu při každé její aktualizaci.",
+    "source": "ai-claude"
+  },
+  "first-start.confirm": {
+    "en": "Save and continue",
+    "value": "Uložit a pokračovat",
+    "source": "ai-claude"
+  },
+  "first-start.discord-status": {
+    "en": "If Discord is running on this computer, your friends there can see that you are playing. The game works without this.",
+    "value": "Pokud na tomto počítači běží Discord, vaši přátelé tam uvidí, že hrajete. Hra funguje i bez toho.",
+    "source": "ai-claude"
+  },
+  "first-start.intro": {
+    "en": "FanCloisterZone is made mainly for playing online. Choose what the app may do by itself. For online games, leave everything turned on.",
+    "value": "FanCloisterZone je určen hlavně pro hraní online. Vyberte, co smí aplikace dělat sama. Pro online hry nechte vše zapnuté.",
+    "source": "ai-claude"
+  },
+  "first-start.later": {
+    "en": "You can change your choices later in Settings > Player and Settings > System > Privacy.",
+    "value": "Své volby můžete později změnit v Nastavení > Hráč a Nastavení > Systém > Soukromí.",
+    "source": "ai-claude"
+  },
+  "first-start.title": {
+    "en": "Welcome to FanCloisterZone",
+    "value": "Vítejte ve FanCloisterZone",
+    "source": "ai-claude"
+  },
   "game-setup.ai.change-level": {
     "en": "Change the AI level",
     "value": "Změnit úroveň AI",
@@ -678,6 +728,26 @@
     "en": "Let the host know you are ready to play",
     "value": "Dejte hostiteli vědět, že jste připraveni hrát",
     "source": "manual"
+  },
+  "game-setup.open-game.start-failed": {
+    "en": "The game did not start",
+    "value": "Hra se nespustila",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-no-answer": {
+    "en": "The server did not answer. Please try again.",
+    "value": "Server neodpověděl. Zkuste to prosím znovu.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.start-offline": {
+    "en": "There is no connection to the server. Please try again once it is back.",
+    "value": "Chybí připojení k serveru. Zkuste to prosím znovu, až bude obnoveno.",
+    "source": "ai-claude"
+  },
+  "game-setup.open-game.starting": {
+    "en": "Starting…",
+    "value": "Spouští se…",
+    "source": "ai-claude"
   },
   "game-setup.open-game.tournament-mode": {
     "en": "Tournament mode",
@@ -1579,6 +1649,11 @@
     "value": "Položená kartička",
     "source": "ai-claude"
   },
+  "game.event-type.tile-placed-hill": {
+    "en": "Tile hidden under a hill",
+    "value": "Kartička skrytá pod kopcem",
+    "source": "ai-claude"
+  },
   "game.event-type.token-placed": {
     "en": "Token placed",
     "value": "Umístěný žeton",
@@ -2079,6 +2154,11 @@
     "value": "Položená kartička z bazaru",
     "source": "ai-claude"
   },
+  "game.player-panel.light-pieces": {
+    "en": "Click to show this player's pieces on the board, click again to hide",
+    "value": "Kliknutím zobrazíte figurky tohoto hráče na herním plánu, dalším kliknutím je skryjete",
+    "source": "ai-claude"
+  },
   "game.ransom.already-paid": {
     "en": "A meeple was already bought back this turn — one per turn",
     "value": "V tomto tahu už byl jeden družiník vykoupen — jen jeden za tah",
@@ -2542,6 +2622,36 @@
   "index.update.no-downloaded-file": {
     "en": "The downloaded installer was not found.",
     "value": "Stažený instalační soubor nebyl nalezen.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-downloading": {
+    "en": "Downloading the update",
+    "value": "Stahuje se aktualizace",
+    "source": "ai-claude"
+  },
+  "index.update.quick-error": {
+    "en": "The quick update failed",
+    "value": "Rychlá aktualizace se nezdařila",
+    "source": "ai-claude"
+  },
+  "index.update.quick-full-installer": {
+    "en": "Download the full installer instead",
+    "value": "Stáhnout místo toho úplný instalátor",
+    "source": "ai-claude"
+  },
+  "index.update.quick-ready": {
+    "en": "The update is downloaded. Restart FanCloisterZone to finish it.",
+    "value": "Aktualizace je stažena. Dokončíte ji restartováním FanCloisterZone.",
+    "source": "ai-claude"
+  },
+  "index.update.quick-restart": {
+    "en": "Restart now",
+    "value": "Restartovat nyní",
+    "source": "ai-claude"
+  },
+  "index.update.quick-update": {
+    "en": "Quick update ({size} MB)",
+    "value": "Rychlá aktualizace ({size} MB)",
     "source": "ai-claude"
   },
   "menu.community": {
@@ -3102,6 +3212,41 @@
   "settings.sounds.volume-description": {
     "en": "Every sound of the app plays at this volume. Mute silences them all (also Game > Mute Sound).",
     "value": "Všechny zvuky aplikace se přehrávají s touto hlasitostí. Ztlumení je všechny vypne (také Hra > Ztlumit zvuk).",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-connect-online": {
+    "en": "Connect to the Fan server automatically",
+    "value": "Automaticky se připojovat k Fan serveru",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.auto-download-add-ons": {
+    "en": "Download add-ons automatically",
+    "value": "Automaticky stahovat doplňky",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.check-for-updates": {
+    "en": "Check for new versions of the app",
+    "value": "Kontrolovat nové verze aplikace",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.classic-artwork": {
+    "en": "Download the classic tile artwork (required)",
+    "value": "Stáhnout klasickou grafiku kartiček (povinné)",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.discord-status": {
+    "en": "Show in Discord that I am playing",
+    "value": "Zobrazovat v Discordu, že hraji",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.policy": {
+    "en": "Privacy policy",
+    "value": "Zásady ochrany osobních údajů",
+    "source": "ai-claude"
+  },
+  "settings.system.privacy.title": {
+    "en": "Privacy",
+    "value": "Soukromí",
     "source": "ai-claude"
   },
   "settings.system.taskbar.grouped": {
