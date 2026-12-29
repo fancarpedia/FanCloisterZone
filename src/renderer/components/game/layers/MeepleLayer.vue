@@ -19,6 +19,16 @@
         :height="MEEPLE_SIZE * meeple.sizeCoeficient"
         :href="`${MEEPLES_SVG}#${svgMeepleId(meeple)}`"
       />
+      <!-- its player lit from the panel (store board litPlayers): a pulsing ring in their colour -->
+      <circle
+        v-if="!meeple.selectable && litPlayers.includes(meeple.player)"
+        class="lit-ring color-stroke"
+        cx="0"
+        cy="0"
+        :r="BASE_SIZE * meeple.circleSizeCoeficient"
+        fill="none"
+        :stroke-width="BASE_SIZE * 0.035"
+      />
       <g
         v-if="meeple.selectable"
         :class="meepleSelect.css || 'meeple-select'"
@@ -83,6 +93,16 @@
             @click="ev => onSelect(ev, meeple.selectable)"
           />
         </g>
+        <!-- its player lit from the panel (store board litPlayers): a pulsing ring in their colour -->
+        <circle
+          v-if="!meeple.selectable && litPlayers.includes(meeple.player)"
+          class="lit-ring color-stroke"
+          cx="0"
+          cy="0"
+          :r="BASE_SIZE * 0.27"
+          fill="none"
+          :stroke-width="BASE_SIZE * 0.035"
+        />
         <g
           v-if="meeple.selectable"
           :class="meepleSelect.css || 'meeple-select'"
@@ -383,6 +403,8 @@ export default {
       meepleSelect: state => state.board.layers.MeepleSelectLayer,
       // { options: [figureId, …], local, player } — neutral figures selectable on the board
       neutralSelect: state => state.board.layers.NeutralFigureSelectLayer,
+      // the players whose pieces are ringed (a click on their supply row in the player panel)
+      litPlayers: state => state.board.litPlayers,
       rotate: state => state.board.rotate
     }),
 
@@ -1128,6 +1150,17 @@ export default {
 
   text
     fill: white !important
+
+// a lit player's pieces (litPlayers): the ring pulses
+.lit-ring
+  pointer-events: none
+  animation: lit-ring-pulse 1.6s ease-in-out infinite
+
+@keyframes lit-ring-pulse
+  0%, 100%
+    stroke-opacity: 1
+  50%
+    stroke-opacity: 0.3
 
 .fairy-select
   circle.color-stroke

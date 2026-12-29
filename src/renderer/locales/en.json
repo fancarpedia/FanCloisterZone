@@ -745,6 +745,9 @@
       "river-flow": "The water would flow the wrong way.",
       "shrine": "A monastery and a shrine may only challenge each other one to one."
     },
+    "player-panel": {
+      "light-pieces": "Click to show this player's pieces on the board, click again to hide"
+    },
     "ransom": {
       "already-paid": "A meeple was already bought back this turn — one per turn",
       "can": "Buy back for 3 points",

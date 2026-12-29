@@ -42,7 +42,11 @@ export const state = () => ({
   // action panel
   forbiddenPlacementOver: null,
   zoom: DEFAULT_ZOOM,
-  rotate: 0
+  rotate: 0,
+  // the players whose pieces are ringed on the board, a pulsing ring in their colour (a click on
+  // their supply row in the player panel turns it on and off, several at once — owner's rule
+  // 2026-12-29, as the choice rings look): [player index]
+  litPlayers: []
 })
 
 const delayedHideTimeout = {}
@@ -157,6 +161,12 @@ export const mutations = {
     state.rotate = rotate
   },
 
+  toggleLitPlayer (state, player) {
+    state.litPlayers = state.litPlayers.includes(player)
+      ? state.litPlayers.filter(p => p !== player)
+      : [...state.litPlayers, player]
+  },
+
   reset (state) {
     state.dragging = null
     state.pointsExpression = null
@@ -170,6 +180,7 @@ export const mutations = {
     state.forbiddenPlacementOver = null
     state.zoom = DEFAULT_ZOOM
     state.rotate = 0
+    state.litPlayers = []
   }
 }
 

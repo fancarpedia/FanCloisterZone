@@ -63,7 +63,14 @@
     </div>
     <!-- the clock's own row: only where the name (and its clock) is hidden — the smallest panels -->
     <PlayerClock v-if="timer" :player="index" class="row-clock" />
-    <div ref="resources" class="resources">
+    <!-- a click on the row (not on a prisoner: that pays its ransom) lights this player's pieces
+         on the board, another click turns it off (store board litPlayers) -->
+    <div
+      ref="resources"
+      :class="['resources', { 'lit-on-board': litOnBoard }]"
+      :title="$t('game.player-panel.light-pieces')"
+      @click="onResourcesClick"
+    >
       <PlayerSupplyItem
         v-for="({ follower, count, flying, place, closeMs }) in followers"
         :key="follower"
@@ -214,6 +221,11 @@ export default {
   },
 
   computed: {
+    // this player's pieces are lit on the board (onResourcesClick)
+    litOnBoard () {
+      return this.$store.state.board.litPlayers.includes(this.index)
+    },
+
     // an AI player's level, the robot icon's tooltip: "Easy AI" / "Medium AI"
     aiLevel () {
       return aiLevelOf(this.player)
@@ -382,6 +394,14 @@ export default {
     // the points as shown: a scoring of the move not yet flown in (utils/score-flights)
     shownPoints,
     pointsText,
+
+    // the supply row clicked: this player's pieces lit on the board, or no longer — the panel's
+    // own click (folding the supply, game.vue onAsideClick) is not done; a prisoner pays its ransom
+    onResourcesClick (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('.item-prisoner')) return
+      ev.stopPropagation()
+      this.$store.commit('board/toggleLitPlayer', this.index)
+    },
 
     // once the flights of this update have been queued (a macrotask later: after the board's
     // watchers and their next ticks) and have ended, the kinds back show
@@ -682,6 +702,12 @@ aside.shrink-3 .player-clock.row-clock
 .resources
   display: flex
   flex-wrap: wrap
+  cursor: pointer
+
+  // its pieces lit on the board
+  &.lit-on-board
+    border-radius: 6px
+    box-shadow: inset 0 0 0 2px rgba(255, 210, 90, 0.85)
 
   span.count
     display: inline-flex
