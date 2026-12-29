@@ -38,7 +38,8 @@ export const LOCAL_ONLY = [
   'userAddons', 'enabledArtworks', 'webArtworkMigrated',
   'recentSaves', 'recentSetupSaves', 'recentJoinedGames',
   'playOnlineUrl', 'playOnlineFanURL', 'localPlayOnline', 'localPlayOnlineUrl',
-  'devMode', 'devChannel', 'chatBulletOffsets', 'uploadedSounds'
+  'devMode', 'devChannel', 'privacyAsked', 'autoConnectOnline', 'checkForUpdates', 'autoDownloadAddons', 'discordStatus',
+  'chatBulletOffsets', 'uploadedSounds'
 ]
 
 /** Settings > Sounds & animations' own export: the events' sounds and animations (with the uploaded

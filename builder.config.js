@@ -73,6 +73,8 @@ const windowsOS = {
     target: 'nsis'
   },
   nsis: {
+    // the privacy policy as the first page
+    include: 'build-scripts/installer/privacy-page.nsh',
     differentialPackage: true,
     installerIcon: ICONS_DIR + 'win-icon-fan-6.1.ico',    // Installer Icon
     uninstallerIcon: ICONS_DIR + 'win-icon-fan-6.1.ico',  // Uninstaller icon

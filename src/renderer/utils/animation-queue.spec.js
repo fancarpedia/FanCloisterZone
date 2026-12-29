@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { afterAnimations, queueAfterScorings, queueAnimation, queueLast } from '@/utils/animation-queue'
+import { afterAllAnimations, afterAnimations, queueAfterScorings, queueAnimation, queueLast } from '@/utils/animation-queue'
 
 describe('queueAnimation', () => {
   it('one at a time, in the order queued; a failed one does not stop the next', async () => {
@@ -59,5 +59,15 @@ describe('queueAnimation', () => {
     queueAfterScorings(async () => { log.push('home') })
     await queueAnimation(async () => { log.push('next') })
     expect(log).toEqual(['home', 'next'])
+  })
+
+  it('afterAllAnimations: after the flights, the scorings and the pieces sent home (final stats)', async () => {
+    const log = []
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+    queueAnimation(async () => { await sleep(5); log.push('tile placed') })
+    queueLast(() => queueAnimation(async () => { await sleep(5); log.push('final points') }))
+    queueAfterScorings(async () => { await sleep(5); log.push('meeples home') })
+    await afterAllAnimations().then(() => log.push('stats'))
+    expect(log).toEqual(['tile placed', 'final points', 'meeples home', 'stats'])
   })
 })

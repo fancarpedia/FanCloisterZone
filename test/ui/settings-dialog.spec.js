@@ -81,6 +81,24 @@ describe.each(THEMES)('Settings dialog, %s theme', (name, dark) => {
     finish(wrapper)
   })
 
+  it('System: each privacy switch is on by default and shared by every window, the classic artwork is locked', async () => {
+    const send = vi.spyOn(ipcRenderer, 'send')
+    const wrapper = mountUi(SettingsDialog, { dark })
+    await settle()
+    await wrapper.findAll('.settings-menu .v-list-item').at(5).trigger('click')
+    await settle(20)
+    const boxes = wrapper.findAll('.privacy-switches input[type="checkbox"]')
+    expect(boxes.wrappers.map(b => b.element.getAttribute('aria-checked'))).toEqual(['true', 'true', 'true', 'true', 'true'])
+    expect(boxes.wrappers.map(b => b.element.disabled)).toEqual([true, false, false, false, false])
+    for (const [i, key] of ['autoDownloadAddons', 'autoConnectOnline', 'checkForUpdates', 'discordStatus'].entries()) {
+      await boxes.at(i + 1).trigger('click')
+      await settle()
+      expect(send).toHaveBeenCalledWith('broadcast-settings-update', { [key]: false })
+    }
+    send.mockRestore()
+    finish(wrapper)
+  })
+
   it('Close emits close', async () => {
     const wrapper = mountUi(SettingsDialog, { dark })
     await settle()

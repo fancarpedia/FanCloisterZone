@@ -33,7 +33,7 @@ import { flyPlacedPieces } from '@/utils/piece-flights'
 import { flyHillPlacement, newHillPlacement } from '@/utils/hill-flight'
 import { justUndone, movedByMe } from '@/utils/local-move'
 import { flyUndone } from '@/utils/undo-flights'
-import { afterFlights, queueAnimation } from '@/utils/animation-queue'
+import { afterAllAnimations, afterFlights, queueAnimation } from '@/utils/animation-queue'
 import { quietly } from '@/utils/quiet'
 import { canFlyRedeal, flyRedeals, flyStartDeal, landAll, newRedeals } from '@/utils/royal-privileges-flight'
 import { appRoot } from '@/utils/app-root'
@@ -1949,7 +1949,12 @@ export const actions = {
       }
 
       if (gameFinished) {
-        commit('showGameStats', true)
+        // the final stats open once the final scoring's points and the pieces sent home have
+        // landed (not over them); the result goes to the server at once
+        const finishedId = state.id
+        afterAllAnimations().then(() => {
+          if (state.id === finishedId && state.phase === 'GameOverPhase') commit('showGameStats', true)
+        })
         dispatch('apply', {
           type: 'GAME_FINISHED',
           payload: {

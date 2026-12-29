@@ -62,6 +62,20 @@ export function queueLast (start) {
   return run
 }
 
+/** Resolves once everything the update being shown animates has ended: its flights (afterFlights),
+ *  the scorings waiting for them (queueLast) and the pieces sent home after those
+ *  (queueAfterScorings) — the final stats open only then (owner's rule 2026-12-28). */
+export async function afterAllAnimations () {
+  await new Promise(resolve => setTimeout(resolve, 0))
+  let seenTail, seenLast
+  do {
+    seenLast = lastTail
+    await seenLast
+    seenTail = tail
+    await settled()
+  } while (seenTail !== tail || seenLast !== lastTail)
+}
+
 /** Run `fn` as queueAnimation does, but after the scorings queued until now (queueLast) have been
  *  shown: the meeples and figures a move sends home fly once its points have landed (owner's rule
  *  2026-12-27: points first, then the pieces back to the supplies). None waiting: at once in the

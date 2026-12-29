@@ -43,7 +43,7 @@ import groupBy from 'lodash/groupBy'
 
 import LayerMixin from '@/components/game/layers/LayerMixin'
 import { placingOnBoard } from '@/utils/token-flight'
-import { scoreFlights } from '@/utils/score-flights'
+import { historyTurnKey, scoreFlights } from '@/utils/score-flights'
 import { BASE_SIZE } from '@/constants/ui'
 
 // Royal Privileges: a score on a face-down token's spot sits above the token (drawn 420 high
@@ -56,6 +56,11 @@ const ABOVE_TOKEN = 335
 const CORNER_FIGURE_SIZE = { barn: BASE_SIZE * 0.32, obelisk: BASE_SIZE * 0.32 * 1.5 }
 const BULLET_HALF_HEIGHT = 120 // the score's rect below: 240 high
 const GAP = 20
+
+// a Kingdoms score (engine ScoreKingdomPointer: the capital, with the fields and the cities it
+// counted): its position is the player's Kingdom Palace tile, where the score sits (owner's rule
+// 2026-12-29), not on the capital city's point
+const isKingdomScore = ptr => !!(ptr && ptr.featurePointer && Array.isArray(ptr.fields) && Array.isArray(ptr.cities))
 
 export default {
   mixins: [LayerMixin],
@@ -95,7 +100,7 @@ export default {
           if (ev.type === 'points') {
             ev.points.forEach(p => {
               if (p.ptr) {
-                const item = { ...p, id: `${h.turn}/${turnIdx}` }
+                const item = { ...p, id: `${historyTurnKey(h)}/${turnIdx}` }
                 if (this.gameEnd && i !== len - 1) {
                   item.inGame = true
                 }
@@ -116,11 +121,13 @@ export default {
       return groupBy(items, item =>
         Array.isArray(item.ptr)
           ? this.positionAsKey(item.ptr)
-          : (item.ptr && Object.prototype.hasOwnProperty.call(item.ptr, 'featurePointer'))
-            ? this.pointerAsKey(item.ptr.featurePointer)
-            : (item.ptr && Object.prototype.hasOwnProperty.call(item.ptr, 'positions'))
-              ? this.positionsAsKey(item.ptr.positions)
-              : this.pointerAsKey(item.ptr)
+          : isKingdomScore(item.ptr)
+            ? this.positionAsKey(item.ptr.featurePointer.position)
+            : (item.ptr && Object.prototype.hasOwnProperty.call(item.ptr, 'featurePointer'))
+              ? this.pointerAsKey(item.ptr.featurePointer)
+              : (item.ptr && Object.prototype.hasOwnProperty.call(item.ptr, 'positions'))
+                ? this.positionsAsKey(item.ptr.positions)
+                : this.pointerAsKey(item.ptr)
       )
       //    return groupBy(items, item => Array.isArray(item.ptr) ? this.positionAsKey(item.ptr) : ((item.ptr.hasOwnProperty("featurePointer") ? this.positionsAsKey(item.ptr.featurePointer) : ((item.ptr.hasOwnProperty("positions") ? this.positionsAsKey(item.ptr.positions) : this.pointerAsKey(item.ptr))))))
     }
@@ -149,6 +156,9 @@ export default {
     transformPointer (ptr) {
       if (Array.isArray(ptr)) {
         return this.transformPosition(ptr) + ` translate(${BASE_SIZE / 2} ${BASE_SIZE / 2})`
+      }
+      if (isKingdomScore(ptr)) {
+        return this.transformPosition(ptr.featurePointer.position) + ` translate(${BASE_SIZE / 2} ${BASE_SIZE / 2})`
       }
       if (ptr.featurePointer) {
         if (typeof ptr.meepleId === 'string' && /\.(obelisk|barn)\./.test(ptr.meepleId)) {

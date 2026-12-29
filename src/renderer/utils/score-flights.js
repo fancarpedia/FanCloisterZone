@@ -73,17 +73,31 @@ export function holdPoints (points, sign = 1) {
   scoreFlights.held = held
 }
 
-/** The events a move added, with their place in the history and their turn's player: [{ turn, idx, ev, player }]. */
+// the steps of the game's end in the history: the castle knights sent home, the final scoring
+const endStep = h => !!(h && (h.finalScoring || h.beforeFinalScoring))
+
+/** A history entry's turn as the board's scores name it: its number, or the step of the game's
+ *  end it is (they have no number). */
+export function historyTurnKey (h) {
+  if (h && h.turn != null) return h.turn
+  if (h && h.beforeFinalScoring) return 'before-final'
+  return h && h.finalScoring ? 'final' : h && h.turn
+}
+
+/** The events a move added, with their place in the history and their turn's player: [{ turn, idx, ev, player }].
+ *  At most one new turn; the game's last move may also bring the end's steps (the castle knights
+ *  sent home, the final scoring). */
 export function newTurnEvents (before, after) {
   if (!Array.isArray(before) || !Array.isArray(after) || !before.length) return []
   const grown = after.length - before.length
-  if (grown < 0 || grown > 1) return []
+  const turns = grown - after.slice(before.length).filter(endStep).length
+  if (grown < 0 || turns > 1) return []
   const out = []
   for (let t = before.length - 1; t < after.length; t++) {
     const h = after[t]
     const was = (before[t] && before[t].events) || []
     const now = (h && h.events) || []
-    for (let i = was.length; i < now.length; i++) out.push({ turn: h.turn, idx: i, ev: now[i], player: h.player })
+    for (let i = was.length; i < now.length; i++) out.push({ turn: historyTurnKey(h), idx: i, ev: now[i], player: h.player })
   }
   return out
 }

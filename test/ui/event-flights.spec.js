@@ -51,6 +51,25 @@ describe('a die rolled', () => {
 })
 
 describe('points and prisoners', () => {
+  it('the last move with the castle knights sent home and the final scoring: their scores fly too, each by its own id', () => {
+    const before = { history: [{ turn: 9, events: [] }] }
+    const final = { type: 'points', points: [{ player: 1, points: 8, name: 'field', ptr: { position: [1, -1] } }] }
+    const castle = { type: 'meeple-returned', player: 0 }
+    const after = {
+      history: [
+        { turn: 9, events: [] },
+        { beforeFinalScoring: true, events: [castle] },
+        { finalScoring: true, events: [final] }
+      ]
+    }
+    expect(newTurnEvents(before.history, after.history)).toEqual([
+      { turn: 'before-final', idx: 0, ev: castle },
+      { turn: 'final', idx: 0, ev: final }
+    ])
+    // two new turns at once (a loaded game): nothing
+    expect(newTurnEvents(before.history, [...before.history, { turn: 10, events: [] }, { turn: 11, events: [] }])).toEqual([])
+  })
+
   it('a scoring\'s chips fly from its score on the board to the scores — last, its points shown as they land', async () => {
     setEventFxSettings({})
     const before = { players: [{ points: 0 }, { points: 0 }], history: [{ turn: 3, events: [] }] }

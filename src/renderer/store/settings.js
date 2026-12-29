@@ -67,6 +67,12 @@ export const state = () => ({
   localPlayOnlineUrl: 'localhost:8000/ws',
   devMode: process.env.NODE_ENV === 'development',
   devChannel: 'stable',
+  // what the app does over the network by itself (Settings > System > Privacy; PRIVACY.md)
+  privacyAsked: isWeb(), // the first start asks (components/FirstStartDialog.vue), desktop only
+  autoConnectOnline: true, // to the Fan server, when the online lobby opens
+  checkForUpdates: true,
+  autoDownloadAddons: true, // new and updated add-ons; the classic artwork is always downloaded
+  discordStatus: true,
   // horizontal positions of the draggable chat launcher bullets (px from the window's right edge)
   chatBulletOffsets: {},
   // Windows taskbar behaviour for the multi-window app:
@@ -156,6 +162,11 @@ export const actions = {
       if (!settings.nickname) {
         missingKey = true
         settings.nickname = os.userInfo().username
+      }
+      // an installation from before the first-start question: it is not asked
+      if (settings.privacyAsked === undefined) {
+        missingKey = true
+        settings.privacyAsked = true
       }
       // migrate legacy play online settings
       if (settings.playOnlineUrl === null || settings.playOnlineUrl === 'play.jcloisterzone.com/ws') {

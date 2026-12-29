@@ -6,6 +6,16 @@ export const SETTINGS_FILE = process.env.JCZ_CONFIG || path.join(app.getPath('us
 
 let settings = null
 let saving = false
+const changeListeners = []
+
+/** `listener()` is called after the settings changed: saved by a window, patched, or edited in the file. */
+export function onSettingsChange (listener) {
+  changeListeners.push(listener)
+}
+
+function notifyChange () {
+  changeListeners.forEach(listener => listener())
+}
 
 export function isSaveInProgress () {
   return saving
@@ -17,13 +27,15 @@ export async function getSettings () {
 
 // Synchronous access to the in-memory settings (already loaded before any window is created).
 export function getSettingsSync () {
-  return settings || {}
+  // no file yet = the first start: the player was not asked about automatic connections
+  return settings || { privacyAsked: false }
 }
 
 export async function loadSettings () {
   try {
     await fs.promises.access(SETTINGS_FILE, fs.constants.R_OK)
     settings = JSON.parse(await fs.promises.readFile(SETTINGS_FILE))
+    notifyChange()
     return settings
   } catch {
     return null
@@ -33,12 +45,21 @@ export async function loadSettings () {
 // Authoritative single-writer patch for SHARED settings (e.g. the dev "Use Local Play Online"
 // toggle). Merges `update` into the on-disk settings once, from the main process — so windows
 // don't each re-save their full (possibly stale) blob and clobber each other's value.
-export async function applySettingsPatch (update) {
+// One patch after the other: each merges into what the one before it wrote.
+let lastPatch = Promise.resolve()
+
+export function applySettingsPatch (update) {
+  lastPatch = lastPatch.catch(() => {}).then(() => writePatch(update))
+  return lastPatch
+}
+
+async function writePatch (update) {
   saving = true
   try {
     const merged = { ...(settings || {}), ...update }
     await fs.promises.writeFile(SETTINGS_FILE, JSON.stringify(merged, null, 2))
     settings = merged
+    notifyChange()
     return merged
   } finally {
     saving = false
@@ -55,6 +76,7 @@ export default async function () {
     await fs.promises.writeFile(SETTINGS_FILE, JSON.stringify(data, null, 2))
     settings = data
     saving = false
+    notifyChange()
     // Tell every OTHER window about it. The fs watcher cannot be relied on here: it is skipped
     // while isSaveInProgress(), and modules/settingsWatch keeps a single module-level watcher, so
     // only the most recently created window would ever be notified. Without this, a language (or
